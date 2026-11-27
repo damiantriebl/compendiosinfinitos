@@ -1,3 +1,4 @@
+import { DEFAULT_LOCALE, HTML_LANG, type Locale } from "@repo/i18n";
 import { asInt, readAbilities, readAbilityList, readSkills, withSign } from "./normalize";
 import { ABILITIES, SKILLS, SKILL_LIST, type Ability, type Skill } from "./tables";
 
@@ -105,11 +106,11 @@ export abstract class Creature {
     return this.overrides.pp ?? 10 + this.skillValue("PER");
   }
 
-  /** "Percepción +5, Sigilo +4": solo las que tienen competencia, en orden alfabético como en los bloques. */
-  skillsAsText(): string {
+  /** "Percepción +5, Sigilo +4": solo las que tienen competencia, en orden alfabético (del idioma) como en los bloques. */
+  skillsAsText(locale: Locale = DEFAULT_LOCALE): string {
     return SKILL_LIST.filter((s) => this.proficiencies.has(s))
-      .map((s) => `${SKILLS[s].name} ${withSign(this.skillValue(s))}`)
-      .sort((a, b) => a.localeCompare(b, "es"))
+      .map((s) => `${SKILLS[s].name[locale]} ${withSign(this.skillValue(s))}`)
+      .sort((a, b) => a.localeCompare(b, HTML_LANG[locale]))
       .join(", ");
   }
 

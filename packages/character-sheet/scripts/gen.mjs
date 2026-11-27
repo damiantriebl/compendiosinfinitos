@@ -2,7 +2,8 @@
 /**
  * Codegen de la hoja (T2). Lee `source/dnd-2024-sheet.map.json` (fuente de verdad) y el PDF
  * original, y escribe:
- *   - src/generated/fields.gen.ts           FIELDS, FieldKey, FIELDS_BY_KEY, SECTIONS, ACCESSIBLE_NAME
+ *   - src/generated/fields.gen.ts           FIELDS, FieldKey, FIELDS_BY_KEY, SECTIONS, ACCESSIBLE_NAME, y los textos
+ *                                           por idioma: FIELD_LABELS, ACCESSIBLE_NAMES, SECTION_TEXTS
  *   - src/generated/sheet.schema.json       JSON Schema (draft 2020-12) de un personaje
  *   - apps/api/character_sheet/fields.py    FIELDS = {clave: {pdf_id, type, on}} para volcar al PDF
  *   - apps/api/character_sheet/__init__.py
@@ -21,6 +22,11 @@
  *     línea), aunque en el PDF sean textarea_. Un campo text_ nunca es multilínea.
  *   - ACCESSIBLE_NAME (único en toda la hoja): en tablas "<tabla corta>, fila N, <columna>";
  *     fuera de tablas el label del mapa, o "<título de sección>: <label>" si el label se repite.
+ *   - Idiomas: el mapa está en español. Las traducciones viven en `source/i18n/<idioma>.json`, por clave:
+ *     `labels` (campos fuera de tablas), `cells` (celdas de tabla, iguales en todas las filas), `sections`
+ *     (títulos), `columns` (encabezados de tabla), `tables` (nombre corto para el nombre accesible) y `row`
+ *     ("fila"). Los nombres accesibles de cada idioma siguen la misma regla y tienen que ser únicos en ese
+ *     idioma. Si falta o sobra una clave en una traducción, el codegen falla (`checkTranslations`).
  *   - on: estado "activado" de cada casilla, la clave de /AP /N distinta de /Off (sin "/").
  *     Se lee con scripts/read_checkboxes.py (pypdf del python3 del sistema).
  */
@@ -49,12 +55,120 @@ const HEADER = "GENERADO por scripts/gen.mjs — no editar";
 const MIN_MULTILINE_HEIGHT = 24;
 const SHAPES = new Set(["diamond", "circle"]);
 const TYPES = new Set(["text", "checkbox"]);
-/** Nombre corto de cada tabla para el nombre accesible de sus celdas. */
+/** Nombre corto de cada tabla para el nombre accesible de sus celdas (español; el resto, en su JSON). */
 const SHORT_TABLE_NAME = { weapons_and_cantrips: "Armas", cantrips_and_spells: "Conjuros" };
+const ROW_WORD = "fila";
+
+/** Idiomas traducidos (el español es el del mapa). Coincide con `LOCALES` de `@repo/i18n`. */
+export const TRANSLATED_LOCALES = ["en", "pt"];
+export const TRANSLATIONS_DIR = join(PACKAGE_DIR, "source/i18n");
 
 /** Aplica la regla de multilínea (ver cabecera). */
 export function isMultiline(pdfId, bbox) {
   return pdfId.startsWith("textarea_") && bbox[3] > MIN_MULTILINE_HEIGHT;
+}
+
+/** Las claves que una traducción tiene que cubrir, sacadas del mapa. */
+function requiredKeys(map) {
+  const keys = { labels: [], cells: {}, sections: [], columns: {}, tables: [] };
+  for (const page of map.pages) {
+    for (const s of page.sections) {
+      keys.sections.push(s.key);
+      if (s.kind === "table") {
+        keys.tables.push(s.key);
+        keys.cells[s.key] = [...new Set(s.rows.flatMap((r) => r.cells.map((c) => c.key)))];
+        keys.columns[s.key] = s.columns?.length ?? 0;
+      } else {
+        for (const f of s.fields) keys.labels.push(f.key);
+      }
+    }
+  }
+  return keys;
+}
+
+/**
+ * Problemas de una traducción frente al mapa: claves que faltan, que sobran, textos vacíos y columnas de menos
+ * o de más. Lista vacía = completa.
+ * @param {any} map
+ * @param {any} translation contenido de source/i18n/<idioma>.json
+ * @returns {string[]}
+ */
+export function checkTranslations(map, translation) {
+  const keys = requiredKeys(map);
+  const problems = [];
+  const isText = (v) => typeof v === "string" && v.trim() !== "";
+  const compare = (where, expected, actual = {}) => {
+    for (const k of expected) if (!isText(actual[k])) problems.push(`falta ${where}.${k}`);
+    for (const k of Object.keys(actual)) if (!expected.includes(k)) problems.push(`sobra ${where}.${k}`);
+  };
+  if (!isText(translation?.row)) problems.push("falta row");
+  compare("labels", keys.labels, translation?.labels);
+  compare("sections", keys.sections, translation?.sections);
+  compare("tables", keys.tables, translation?.tables);
+  for (const t of keys.tables) {
+    compare(`cells.${t}`, keys.cells[t], translation?.cells?.[t]);
+    const columns = translation?.columns?.[t] ?? [];
+    if (columns.length !== keys.columns[t] || !columns.every(isText)) {
+      problems.push(`columns.${t}: se esperaban ${keys.columns[t]} textos`);
+    }
+  }
+  for (const k of Object.keys(translation?.cells ?? {})) if (!keys.tables.includes(k)) problems.push(`sobra cells.${k}`);
+  for (const k of Object.keys(translation?.columns ?? {})) {
+    if (!keys.tables.includes(k)) problems.push(`sobra columns.${k}`);
+  }
+  return problems;
+}
+
+/** Lee `source/i18n/<idioma>.json` de cada idioma traducido. */
+export function readTranslations(dir = TRANSLATIONS_DIR) {
+  return Object.fromEntries(
+    TRANSLATED_LOCALES.map((l) => [l, JSON.parse(readFileSync(join(dir, `${l}.json`), "utf8"))]),
+  );
+}
+
+/** El español, con la misma forma que las traducciones, a partir del mapa. */
+function spanishTexts(map) {
+  const out = { row: ROW_WORD, tables: SHORT_TABLE_NAME, labels: {}, cells: {}, sections: {}, columns: {} };
+  for (const page of map.pages) {
+    for (const s of page.sections) {
+      out.sections[s.key] = s.title;
+      if (s.kind === "table") {
+        out.columns[s.key] = s.columns ?? [];
+        out.cells[s.key] = Object.fromEntries(s.rows.flatMap((r) => r.cells.map((c) => [c.key, c.label])));
+      } else {
+        for (const f of s.fields) out.labels[f.key] = f.label;
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Label y nombre accesible de cada campo en un idioma (misma regla que ACCESSIBLE_NAME). Lanza si un nombre
+ * accesible se repite.
+ */
+function localizeFields(fields, texts, locale) {
+  const labelOf = (f) => (f.table ? texts.cells[f.field.section][f.cell] : texts.labels[f.field.key]);
+  const repeats = new Map();
+  for (const f of fields) if (!f.table) repeats.set(labelOf(f), (repeats.get(labelOf(f)) ?? 0) + 1);
+  const result = fields.map((f) => {
+    const label = labelOf(f);
+    const section = texts.sections[f.field.section];
+    let name;
+    if (f.table) {
+      const column = texts.columns[f.field.section]?.[f.cellIndex] ?? label;
+      name = `${texts.tables[f.field.section] ?? section}, ${texts.row} ${f.row}, ${column}`;
+    } else {
+      name = repeats.get(label) > 1 ? `${section}: ${label}` : label;
+    }
+    return { key: f.field.key, label, accessibleName: name };
+  });
+  const seen = new Set();
+  for (const r of result) {
+    if (seen.has(r.accessibleName)) throw new Error(`accessibleName repetido en ${locale}: ${r.accessibleName}`);
+    seen.add(r.accessibleName);
+  }
+  return result;
 }
 
 /** Aplana el mapa a la lista de campos con forma de `Field` (+ `accessibleName`). */
@@ -78,46 +192,33 @@ export function flatten(map) {
       field.shape = raw.shape;
     }
     if (raw.role) field.role = raw.role;
-    output.push({ field, baseName: extra.name, sectionTitle: extra.title });
+    output.push({ field, table: extra.table, cell: extra.cell, cellIndex: extra.cellIndex, row: extra.row });
   };
 
   for (const page of map.pages) {
     for (const s of page.sections) {
       if (s.page !== page.page) throw new Error(`sección ${s.key} con página inconsistente`);
-      const base = { page: page.page, section: s.key, title: s.title };
+      const base = { page: page.page, section: s.key };
       const info = { title: s.title, page: page.page };
       if (s.kind === "table") {
         info.table = true;
         info.columns = s.columns;
         info.rows = s.rows.length;
-        const short = SHORT_TABLE_NAME[s.key] ?? s.title;
         for (const row of s.rows) {
           row.cells.forEach((c, i) => {
-            const column = s.columns?.[i] ?? c.label;
-            convert(c, {
-              ...base,
-              key: `${s.key}.${row.row}.${c.key}`,
-              name: `${short}, fila ${row.row}, ${column}`,
-            });
+            convert(c, { ...base, key: `${s.key}.${row.row}.${c.key}`, table: true, cell: c.key, cellIndex: i, row: row.row });
           });
         }
       } else {
-        for (const f of s.fields) convert(f, { ...base, key: f.key, name: null });
+        for (const f of s.fields) convert(f, { ...base, key: f.key, table: false });
       }
       sections.push([s.key, info]);
     }
   }
 
-  // Nombre accesible: label, o "<sección>: <label>" si el label se repite fuera de tablas.
-  const repeats = new Map();
-  for (const { field, baseName } of output) {
-    if (baseName === null) repeats.set(field.label, (repeats.get(field.label) ?? 0) + 1);
-  }
-  const fields = output.map(({ field, baseName, sectionTitle }) => ({
-    ...field,
-    accessibleName:
-      baseName ?? (repeats.get(field.label) > 1 ? `${sectionTitle}: ${field.label}` : field.label),
-  }));
+  // Nombre accesible en español; los demás idiomas usan la misma regla (`localizeFields`).
+  const names = localizeFields(output, spanishTexts(map), "es");
+  const fields = output.map(({ field }, i) => ({ ...field, accessibleName: names[i].accessibleName }));
 
   for (const prop of ["key", "pdfId", "accessibleName"]) {
     const seen = new Set();
@@ -130,12 +231,12 @@ export function flatten(map) {
   if (total !== undefined && total !== fields.length) {
     throw new Error(`el mapa declara ${total} campos y se encontraron ${fields.length}`);
   }
-  return { fields, sections };
+  return { fields, sections, entries: output };
 }
 
 const js = (v) => JSON.stringify(v);
 
-function tsText(fields, sections) {
+function tsText(fields, sections, localized) {
   const lines = fields.map((f) => {
     const parts = [
       `key: ${js(f.key)}`,
@@ -154,8 +255,15 @@ function tsText(fields, sections) {
   const keys = fields.map((f) => `  | ${js(f.key)}`);
   const names = fields.map((f) => `  ${js(f.key)}: ${js(f.accessibleName)},`);
   const secs = sections.map(([k, v]) => `  ${js(k)}: ${js(v)},`);
+  // Textos por idioma: un bloque `<idioma>: { clave: texto }` por cada idioma traducido.
+  const block = (locale, entries) =>
+    `  ${locale}: {\n${entries.map(([k, v]) => `    ${js(k)}: ${js(v)},`).join("\n")}\n  },`;
+  const perLocale = (value) =>
+    TRANSLATED_LOCALES.map((l) => block(l, localized[l].fields.map((r) => [r.key, r[value]]))).join("\n");
+  const sectionTexts = TRANSLATED_LOCALES.map((l) => block(l, localized[l].sections)).join("\n");
   return `// ${HEADER}
-// Fuente: packages/character-sheet/source/dnd-2024-sheet.map.json
+// Fuente: packages/character-sheet/source/dnd-2024-sheet.map.json y source/i18n/*.json
+import type { Localized } from "@repo/i18n";
 import type { Field } from "../types";
 
 /** Clave de cada uno de los ${fields.length} campos de la hoja. */
@@ -186,6 +294,32 @@ export interface SectionInfo {
 /** Secciones del mapa, en orden. */
 export const SECTIONS: Readonly<Record<string, SectionInfo>> = {
 ${secs.join("\n")}
+};
+
+/** Textos de una sección en un idioma: título y, en tablas, encabezados de columna. */
+export interface SectionText {
+  title: string;
+  columns?: readonly string[];
+}
+
+/** Label de cada campo por idioma. El español es el del mapa (igual a \`FIELDS[i].label\`). */
+export const FIELD_LABELS: Localized<Readonly<Record<FieldKey, string>>> = {
+  es: Object.fromEntries(FIELDS.map((f) => [f.key, f.label])) as Record<FieldKey, string>,
+${perLocale("label")}
+};
+
+/** Nombre accesible único de cada campo por idioma. En tablas: "Weapons, row 3, Damage & Type". */
+export const ACCESSIBLE_NAMES: Localized<Readonly<Record<FieldKey, string>>> = {
+  es: ACCESSIBLE_NAME,
+${perLocale("accessibleName")}
+};
+
+/** Título (y columnas, en tablas) de cada sección por idioma. */
+export const SECTION_TEXTS: Localized<Readonly<Record<string, SectionText>>> = {
+  es: Object.fromEntries(
+    Object.entries(SECTIONS).map(([k, s]) => [k, s.columns ? { title: s.title, columns: s.columns } : { title: s.title }]),
+  ),
+${sectionTexts}
 };
 `;
 }
@@ -263,10 +397,20 @@ __all__ = ["FIELDS"]
  * @param {any} map contenido de dnd-2024-sheet.map.json
  * @param {Record<string, {ft: string, on: string | null}> | null} checkboxes salida de read_checkboxes.py; null omite los .py
  */
-export function generate(map, checkboxes) {
-  const { fields, sections } = flatten(map);
+export function generate(map, checkboxes, translations = readTranslations()) {
+  const { fields, sections, entries } = flatten(map);
+  const localized = {};
+  for (const locale of TRANSLATED_LOCALES) {
+    const t = translations[locale];
+    const problems = checkTranslations(map, t);
+    if (problems.length) throw new Error(`traducción ${locale} incompleta: ${problems.join("; ")}`);
+    localized[locale] = {
+      fields: localizeFields(entries, t, locale),
+      sections: sections.map(([k, v]) => [k, v.table ? { title: t.sections[k], columns: t.columns[k] } : { title: t.sections[k] }]),
+    };
+  }
   const output = {
-    [OUTPUTS.ts]: tsText(fields, sections),
+    [OUTPUTS.ts]: tsText(fields, sections, localized),
     [OUTPUTS.schema]: schemaText(fields),
   };
   if (checkboxes) {

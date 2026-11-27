@@ -5,7 +5,7 @@ export default defineConfig({
   use: { baseURL: "http://localhost:3100" },
   webServer: {
     command: "pnpm exec next dev --port 3100",
-    url: "http://localhost:3100/hoja",
+    url: "http://localhost:3100/es",
     reuseExistingServer: true,
     timeout: 120_000,
   },

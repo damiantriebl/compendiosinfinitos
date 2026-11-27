@@ -1,136 +1,173 @@
+import type { Localized } from "@repo/i18n";
+
+/** Texto en los tres idiomas: español, inglés (SRD 5.2) y portugués (terminología oficial de Brasil). */
+const t = (es: string, en: string, pt: string): Localized => ({ es, en, pt });
+
+/** El mismo texto en los tres idiomas (homebrew, nombres propios). */
+export const sameInAllLocales = (text: string): Localized => ({ es: text, en: text, pt: text });
+
 export const ABILITIES = ["STR", "DEX", "CON", "INT", "WIS", "CHA"] as const;
 export type Ability = (typeof ABILITIES)[number];
 
-/** Nombre y abreviatura en español (lo que se muestra) y nombre en inglés (para normalizar). */
-export const ABILITY_INFO: Record<Ability, { name: string; abbr: string; en: string }> = {
-  STR: { name: "Fuerza", abbr: "FUE", en: "Strength" },
-  DEX: { name: "Destreza", abbr: "DES", en: "Dexterity" },
-  CON: { name: "Constitución", abbr: "CON", en: "Constitution" },
-  INT: { name: "Inteligencia", abbr: "INT", en: "Intelligence" },
-  WIS: { name: "Sabiduría", abbr: "SAB", en: "Wisdom" },
-  CHA: { name: "Carisma", abbr: "CAR", en: "Charisma" },
+/** Nombre y abreviatura por idioma (lo que se muestra y lo que acepta la normalización). */
+export const ABILITY_INFO: Record<Ability, { name: Localized; abbr: Localized }> = {
+  STR: { name: t("Fuerza", "Strength", "Força"), abbr: t("FUE", "STR", "FOR") },
+  DEX: { name: t("Destreza", "Dexterity", "Destreza"), abbr: t("DES", "DEX", "DES") },
+  CON: { name: t("Constitución", "Constitution", "Constituição"), abbr: t("CON", "CON", "CON") },
+  INT: { name: t("Inteligencia", "Intelligence", "Inteligência"), abbr: t("INT", "INT", "INT") },
+  WIS: { name: t("Sabiduría", "Wisdom", "Sabedoria"), abbr: t("SAB", "WIS", "SAB") },
+  CHA: { name: t("Carisma", "Charisma", "Carisma"), abbr: t("CAR", "CHA", "CAR") },
 };
 
 /** Pericias con acrónimo de 3 letras. En la hoja: `${ability.toLowerCase()}.${key}`. */
 export const SKILLS = {
-  ATH: { name: "Atletismo", en: "Athletics", ability: "STR", key: "athletics" },
-  ACR: { name: "Acrobacias", en: "Acrobatics", ability: "DEX", key: "acrobatics" },
-  SLE: { name: "Juego de manos", en: "Sleight of Hand", ability: "DEX", key: "sleight_of_hand" },
-  STE: { name: "Sigilo", en: "Stealth", ability: "DEX", key: "stealth" },
-  ARC: { name: "Conocimiento arcano", en: "Arcana", ability: "INT", key: "arcana" },
-  HIS: { name: "Historia", en: "History", ability: "INT", key: "history" },
-  INV: { name: "Investigación", en: "Investigation", ability: "INT", key: "investigation" },
-  NAT: { name: "Naturaleza", en: "Nature", ability: "INT", key: "nature" },
-  REL: { name: "Religión", en: "Religion", ability: "INT", key: "religion" },
-  MED: { name: "Medicina", en: "Medicine", ability: "WIS", key: "medicine" },
-  PER: { name: "Percepción", en: "Perception", ability: "WIS", key: "perception" },
-  INS: { name: "Perspicacia", en: "Insight", ability: "WIS", key: "insight" },
-  SUR: { name: "Supervivencia", en: "Survival", ability: "WIS", key: "survival" },
-  ANI: { name: "Trato con animales", en: "Animal Handling", ability: "WIS", key: "animal_handling" },
-  DEC: { name: "Engaño", en: "Deception", ability: "CHA", key: "deception" },
-  PRF: { name: "Interpretación", en: "Performance", ability: "CHA", key: "performance" },
-  ITM: { name: "Intimidación", en: "Intimidation", ability: "CHA", key: "intimidation" },
-  PRS: { name: "Persuasión", en: "Persuasion", ability: "CHA", key: "persuasion" },
-} as const satisfies Record<string, { name: string; en: string; ability: Ability; key: string }>;
+  ATH: { name: t("Atletismo", "Athletics", "Atletismo"), ability: "STR", key: "athletics" },
+  ACR: { name: t("Acrobacias", "Acrobatics", "Acrobacia"), ability: "DEX", key: "acrobatics" },
+  SLE: { name: t("Juego de manos", "Sleight of Hand", "Prestidigitação"), ability: "DEX", key: "sleight_of_hand" },
+  STE: { name: t("Sigilo", "Stealth", "Furtividade"), ability: "DEX", key: "stealth" },
+  ARC: { name: t("Conocimiento arcano", "Arcana", "Arcanismo"), ability: "INT", key: "arcana" },
+  HIS: { name: t("Historia", "History", "História"), ability: "INT", key: "history" },
+  INV: { name: t("Investigación", "Investigation", "Investigação"), ability: "INT", key: "investigation" },
+  NAT: { name: t("Naturaleza", "Nature", "Natureza"), ability: "INT", key: "nature" },
+  REL: { name: t("Religión", "Religion", "Religião"), ability: "INT", key: "religion" },
+  MED: { name: t("Medicina", "Medicine", "Medicina"), ability: "WIS", key: "medicine" },
+  PER: { name: t("Percepción", "Perception", "Percepção"), ability: "WIS", key: "perception" },
+  INS: { name: t("Perspicacia", "Insight", "Intuição"), ability: "WIS", key: "insight" },
+  SUR: { name: t("Supervivencia", "Survival", "Sobrevivência"), ability: "WIS", key: "survival" },
+  ANI: { name: t("Trato con animales", "Animal Handling", "Lidar com Animais"), ability: "WIS", key: "animal_handling" },
+  DEC: { name: t("Engaño", "Deception", "Enganação"), ability: "CHA", key: "deception" },
+  PRF: { name: t("Interpretación", "Performance", "Atuação"), ability: "CHA", key: "performance" },
+  ITM: { name: t("Intimidación", "Intimidation", "Intimidação"), ability: "CHA", key: "intimidation" },
+  PRS: { name: t("Persuasión", "Persuasion", "Persuasão"), ability: "CHA", key: "persuasion" },
+} as const satisfies Record<string, { name: Localized; ability: Ability; key: string }>;
 export type Skill = keyof typeof SKILLS;
 export const SKILL_LIST = Object.keys(SKILLS) as Skill[];
 
 export const ALIGNMENTS = {
-  LG: { name: "Legal bueno" }, NG: { name: "Neutral bueno" }, CG: { name: "Caótico bueno" },
-  LN: { name: "Legal neutral" }, N: { name: "Neutral" }, CN: { name: "Caótico neutral" },
-  LE: { name: "Legal malvado" }, NE: { name: "Neutral malvado" }, CE: { name: "Caótico malvado" },
-  U: { name: "Sin alineamiento" },
-} as const satisfies Record<string, { name: string }>;
+  LG: { name: t("Legal bueno", "Lawful Good", "Leal e Bom") },
+  NG: { name: t("Neutral bueno", "Neutral Good", "Neutro e Bom") },
+  CG: { name: t("Caótico bueno", "Chaotic Good", "Caótico e Bom") },
+  LN: { name: t("Legal neutral", "Lawful Neutral", "Leal e Neutro") },
+  N: { name: t("Neutral", "Neutral", "Neutro") },
+  CN: { name: t("Caótico neutral", "Chaotic Neutral", "Caótico e Neutro") },
+  LE: { name: t("Legal malvado", "Lawful Evil", "Leal e Mau") },
+  NE: { name: t("Neutral malvado", "Neutral Evil", "Neutro e Mau") },
+  CE: { name: t("Caótico malvado", "Chaotic Evil", "Caótico e Mau") },
+  U: { name: t("Sin alineamiento", "Unaligned", "Sem tendência") },
+} as const satisfies Record<string, { name: Localized }>;
 export type Alignment = keyof typeof ALIGNMENTS;
 
-/** Tamaño → nombre, abreviatura en español (la de la hoja) y dado de golpe de las criaturas de ese tamaño. */
+/**
+ * Tamaño → nombre, abreviatura de la hoja por idioma y dado de golpe de las criaturas de ese tamaño.
+ * En inglés la abreviatura coincide con el id.
+ */
 export const SIZES = {
-  T: { name: "Diminuto", abbr: "D", hitDie: 4 },
-  S: { name: "Pequeño", abbr: "P", hitDie: 6 },
-  M: { name: "Mediano", abbr: "M", hitDie: 8 },
-  L: { name: "Grande", abbr: "G", hitDie: 10 },
-  H: { name: "Enorme", abbr: "E", hitDie: 12 },
-  G: { name: "Gargantuesco", abbr: "Ga", hitDie: 20 },
-} as const satisfies Record<string, { name: string; abbr: string; hitDie: number }>;
+  T: { name: t("Diminuto", "Tiny", "Miúdo"), abbr: t("D", "T", "Mi"), hitDie: 4 },
+  S: { name: t("Pequeño", "Small", "Pequeno"), abbr: t("P", "S", "P"), hitDie: 6 },
+  M: { name: t("Mediano", "Medium", "Médio"), abbr: t("M", "M", "M"), hitDie: 8 },
+  L: { name: t("Grande", "Large", "Grande"), abbr: t("G", "L", "G"), hitDie: 10 },
+  H: { name: t("Enorme", "Huge", "Enorme"), abbr: t("E", "H", "E"), hitDie: 12 },
+  G: { name: t("Gargantuesco", "Gargantuan", "Imenso"), abbr: t("Ga", "G", "Im"), hitDie: 20 },
+} as const satisfies Record<string, { name: Localized; abbr: Localized; hitDie: number }>;
 export type Size = keyof typeof SIZES;
 
 export const DAMAGE_TYPES = {
-  bludgeoning: { name: "contundente" }, slashing: { name: "cortante" }, piercing: { name: "perforante" },
-  acid: { name: "ácido" }, cold: { name: "frío" }, fire: { name: "fuego" }, force: { name: "fuerza" },
-  necrotic: { name: "necrótico" }, psychic: { name: "psíquico" }, radiant: { name: "radiante" },
-  lightning: { name: "relámpago" }, thunder: { name: "trueno" }, poison: { name: "veneno" },
-} as const satisfies Record<string, { name: string }>;
+  bludgeoning: { name: t("contundente", "Bludgeoning", "contundente") },
+  slashing: { name: t("cortante", "Slashing", "cortante") },
+  piercing: { name: t("perforante", "Piercing", "perfurante") },
+  acid: { name: t("ácido", "Acid", "ácido") },
+  cold: { name: t("frío", "Cold", "frio") },
+  fire: { name: t("fuego", "Fire", "fogo") },
+  force: { name: t("fuerza", "Force", "energia") },
+  necrotic: { name: t("necrótico", "Necrotic", "necrótico") },
+  psychic: { name: t("psíquico", "Psychic", "psíquico") },
+  radiant: { name: t("radiante", "Radiant", "radiante") },
+  lightning: { name: t("relámpago", "Lightning", "elétrico") },
+  thunder: { name: t("trueno", "Thunder", "trovejante") },
+  poison: { name: t("veneno", "Poison", "veneno") },
+} as const satisfies Record<string, { name: Localized }>;
 export type DamageType = keyof typeof DAMAGE_TYPES;
 
 export const WEAPON_PROPERTIES = {
-  finesse: { name: "sutil" }, light: { name: "ligera" }, thrown: { name: "arrojadiza" },
-  versatile: { name: "versátil" }, two_handed: { name: "a dos manos" }, ranged: { name: "distancia" },
-  reach: { name: "alcance" }, heavy: { name: "pesada" },
-} as const satisfies Record<string, { name: string }>;
+  finesse: { name: t("sutil", "Finesse", "acuidade") },
+  light: { name: t("ligera", "Light", "leve") },
+  thrown: { name: t("arrojadiza", "Thrown", "arremesso") },
+  versatile: { name: t("versátil", "Versatile", "versátil") },
+  two_handed: { name: t("a dos manos", "Two-Handed", "duas mãos") },
+  ranged: { name: t("distancia", "Ranged", "distância") },
+  reach: { name: t("alcance", "Reach", "alcance") },
+  heavy: { name: t("pesada", "Heavy", "pesada") },
+} as const satisfies Record<string, { name: Localized }>;
 export type WeaponProperty = keyof typeof WEAPON_PROPERTIES;
 
-export type WeaponCategory = "simple" | "martial";
+/** Categorías de arma, como se escriben en el campo «Armas» de la hoja. */
+export const WEAPON_CATEGORIES = {
+  simple: { name: t("Sencillas", "Simple", "Simples") },
+  martial: { name: t("Marciales", "Martial", "Marciais") },
+} as const satisfies Record<string, { name: Localized }>;
+export type WeaponCategory = keyof typeof WEAPON_CATEGORIES;
+
 export interface WeaponData {
-  name: string;
+  name: Localized;
   category: WeaponCategory;
   die: string;
   damageType: DamageType;
   properties: readonly WeaponProperty[];
 }
 
-const w = (name: string, category: WeaponCategory, die: string, damageType: DamageType, ...properties: WeaponProperty[]): WeaponData =>
+const w = (name: Localized, category: WeaponCategory, die: string, damageType: DamageType, ...properties: WeaponProperty[]): WeaponData =>
   ({ name, category, die, damageType, properties });
 
 /** Armas del reglamento 2024 (subconjunto). Lo que no esté acá viaja como arma propia. */
 export const WEAPONS = {
-  quarterstaff: w("Bastón", "simple", "1d6", "bludgeoning", "versatile"),
-  dagger: w("Daga", "simple", "1d4", "piercing", "finesse", "light", "thrown"),
-  club: w("Garrote", "simple", "1d4", "bludgeoning", "light"),
-  greatclub: w("Gran clava", "simple", "1d8", "bludgeoning", "two_handed"),
-  handaxe: w("Hacha de mano", "simple", "1d6", "slashing", "light", "thrown"),
-  sickle: w("Hoz", "simple", "1d4", "slashing", "light"),
-  javelin: w("Jabalina", "simple", "1d6", "piercing", "thrown"),
-  spear: w("Lanza", "simple", "1d6", "piercing", "thrown", "versatile"),
-  light_hammer: w("Martillo ligero", "simple", "1d4", "bludgeoning", "light", "thrown"),
-  mace: w("Maza", "simple", "1d6", "bludgeoning"),
-  shortbow: w("Arco corto", "simple", "1d6", "piercing", "ranged", "two_handed"),
-  light_crossbow: w("Ballesta ligera", "simple", "1d8", "piercing", "ranged", "two_handed"),
-  dart: w("Dardo", "simple", "1d4", "piercing", "finesse", "thrown"),
-  sling: w("Honda", "simple", "1d4", "bludgeoning", "ranged"),
-  halberd: w("Alabarda", "martial", "1d10", "slashing", "heavy", "reach", "two_handed"),
-  longbow: w("Arco largo", "martial", "1d8", "piercing", "ranged", "heavy", "two_handed"),
-  scimitar: w("Cimitarra", "martial", "1d6", "slashing", "finesse", "light"),
-  shortsword: w("Espada corta", "martial", "1d6", "piercing", "finesse", "light"),
-  longsword: w("Espada larga", "martial", "1d8", "slashing", "versatile"),
-  rapier: w("Estoque", "martial", "1d8", "piercing", "finesse"),
-  greataxe: w("Gran hacha", "martial", "1d12", "slashing", "heavy", "two_handed"),
-  battleaxe: w("Hacha de batalla", "martial", "1d8", "slashing", "versatile"),
-  whip: w("Látigo", "martial", "1d4", "slashing", "finesse", "reach"),
-  greatsword: w("Mandoble", "martial", "2d6", "slashing", "heavy", "two_handed"),
-  flail: w("Mangual", "martial", "1d8", "bludgeoning"),
-  warhammer: w("Martillo de guerra", "martial", "1d8", "bludgeoning", "versatile"),
+  quarterstaff: w(t("Bastón", "Quarterstaff", "Bordão"), "simple", "1d6", "bludgeoning", "versatile"),
+  dagger: w(t("Daga", "Dagger", "Adaga"), "simple", "1d4", "piercing", "finesse", "light", "thrown"),
+  club: w(t("Garrote", "Club", "Clava"), "simple", "1d4", "bludgeoning", "light"),
+  greatclub: w(t("Gran clava", "Greatclub", "Clava Grande"), "simple", "1d8", "bludgeoning", "two_handed"),
+  handaxe: w(t("Hacha de mano", "Handaxe", "Machadinha"), "simple", "1d6", "slashing", "light", "thrown"),
+  sickle: w(t("Hoz", "Sickle", "Foice Curta"), "simple", "1d4", "slashing", "light"),
+  javelin: w(t("Jabalina", "Javelin", "Azagaia"), "simple", "1d6", "piercing", "thrown"),
+  spear: w(t("Lanza", "Spear", "Lança"), "simple", "1d6", "piercing", "thrown", "versatile"),
+  light_hammer: w(t("Martillo ligero", "Light Hammer", "Martelo Leve"), "simple", "1d4", "bludgeoning", "light", "thrown"),
+  mace: w(t("Maza", "Mace", "Maça"), "simple", "1d6", "bludgeoning"),
+  shortbow: w(t("Arco corto", "Shortbow", "Arco Curto"), "simple", "1d6", "piercing", "ranged", "two_handed"),
+  light_crossbow: w(t("Ballesta ligera", "Light Crossbow", "Besta Leve"), "simple", "1d8", "piercing", "ranged", "two_handed"),
+  dart: w(t("Dardo", "Dart", "Dardo"), "simple", "1d4", "piercing", "finesse", "thrown"),
+  sling: w(t("Honda", "Sling", "Funda"), "simple", "1d4", "bludgeoning", "ranged"),
+  halberd: w(t("Alabarda", "Halberd", "Alabarda"), "martial", "1d10", "slashing", "heavy", "reach", "two_handed"),
+  longbow: w(t("Arco largo", "Longbow", "Arco Longo"), "martial", "1d8", "piercing", "ranged", "heavy", "two_handed"),
+  scimitar: w(t("Cimitarra", "Scimitar", "Cimitarra"), "martial", "1d6", "slashing", "finesse", "light"),
+  shortsword: w(t("Espada corta", "Shortsword", "Espada Curta"), "martial", "1d6", "piercing", "finesse", "light"),
+  longsword: w(t("Espada larga", "Longsword", "Espada Longa"), "martial", "1d8", "slashing", "versatile"),
+  rapier: w(t("Estoque", "Rapier", "Rapieira"), "martial", "1d8", "piercing", "finesse"),
+  greataxe: w(t("Gran hacha", "Greataxe", "Machado Grande"), "martial", "1d12", "slashing", "heavy", "two_handed"),
+  battleaxe: w(t("Hacha de batalla", "Battleaxe", "Machado de Batalha"), "martial", "1d8", "slashing", "versatile"),
+  whip: w(t("Látigo", "Whip", "Chicote"), "martial", "1d4", "slashing", "finesse", "reach"),
+  greatsword: w(t("Mandoble", "Greatsword", "Espada Grande"), "martial", "2d6", "slashing", "heavy", "two_handed"),
+  flail: w(t("Mangual", "Flail", "Mangual"), "martial", "1d8", "bludgeoning"),
+  warhammer: w(t("Martillo de guerra", "Warhammer", "Martelo de Guerra"), "martial", "1d8", "bludgeoning", "versatile"),
 } as const satisfies Record<string, WeaponData>;
 export type WeaponId = keyof typeof WEAPONS;
 
 export type ArmorType = "light" | "medium" | "heavy";
 export const ARMOR = {
-  padded: { name: "Acolchada", type: "light", ac: 11 },
-  leather: { name: "Cuero", type: "light", ac: 11 },
-  studded_leather: { name: "Cuero tachonado", type: "light", ac: 12 },
-  hide: { name: "Pieles", type: "medium", ac: 12 },
-  chain_shirt: { name: "Camisote de mallas", type: "medium", ac: 13 },
-  scale_mail: { name: "Cota de escamas", type: "medium", ac: 14 },
-  breastplate: { name: "Coraza", type: "medium", ac: 14 },
-  half_plate: { name: "Media armadura", type: "medium", ac: 15 },
-  ring_mail: { name: "Cota de anillas", type: "heavy", ac: 14 },
-  chain_mail: { name: "Cota de mallas", type: "heavy", ac: 16 },
-  splint: { name: "Bandas", type: "heavy", ac: 17 },
-  plate: { name: "Placas", type: "heavy", ac: 18 },
-} as const satisfies Record<string, { name: string; type: ArmorType; ac: number }>;
+  padded: { name: t("Acolchada", "Padded Armor", "Acolchoada"), type: "light", ac: 11 },
+  leather: { name: t("Cuero", "Leather Armor", "Couro"), type: "light", ac: 11 },
+  studded_leather: { name: t("Cuero tachonado", "Studded Leather Armor", "Couro Batido"), type: "light", ac: 12 },
+  hide: { name: t("Pieles", "Hide Armor", "Gibão de Peles"), type: "medium", ac: 12 },
+  chain_shirt: { name: t("Camisote de mallas", "Chain Shirt", "Camisão de Malha"), type: "medium", ac: 13 },
+  scale_mail: { name: t("Cota de escamas", "Scale Mail", "Brunea"), type: "medium", ac: 14 },
+  breastplate: { name: t("Coraza", "Breastplate", "Peitoral"), type: "medium", ac: 14 },
+  half_plate: { name: t("Media armadura", "Half Plate Armor", "Meia-Armadura"), type: "medium", ac: 15 },
+  ring_mail: { name: t("Cota de anillas", "Ring Mail", "Cota de Anéis"), type: "heavy", ac: 14 },
+  chain_mail: { name: t("Cota de mallas", "Chain Mail", "Cota de Malha"), type: "heavy", ac: 16 },
+  splint: { name: t("Bandas", "Splint Armor", "Cota de Talas"), type: "heavy", ac: 17 },
+  plate: { name: t("Placas", "Plate Armor", "Armadura de Placas"), type: "heavy", ac: 18 },
+} as const satisfies Record<string, { name: Localized; type: ArmorType; ac: number }>;
 export type ArmorId = keyof typeof ARMOR;
 
 export interface ClassData {
-  name: string;
+  name: Localized;
   hitDie: number;
   saves: readonly Ability[];
   weapons: readonly WeaponCategory[];
@@ -150,40 +187,102 @@ export interface ClassData {
 
 const ALL_ARMOR: readonly ArmorType[] = ["light", "medium", "heavy"];
 export const CLASSES = {
-  barbarian: { name: "Bárbaro", hitDie: 12, saves: ["STR", "CON"], weapons: ["simple", "martial"], armor: ["light", "medium"], shields: true, unarmoredDefense: "CON", priority: ["STR", "CON", "DEX", "WIS", "CHA", "INT"], multiclass: { shields: true, weapons: ["martial"] } },
-  bard: { name: "Bardo", hitDie: 8, saves: ["DEX", "CHA"], weapons: ["simple"], armor: ["light"], shields: false, spellcasting: "CHA", priority: ["CHA", "DEX", "CON", "WIS", "INT", "STR"], multiclass: { armor: ["light"] } },
-  warlock: { name: "Brujo", hitDie: 8, saves: ["WIS", "CHA"], weapons: ["simple"], armor: ["light"], shields: false, spellcasting: "CHA", priority: ["CHA", "CON", "DEX", "WIS", "INT", "STR"], multiclass: { armor: ["light"] } },
-  cleric: { name: "Clérigo", hitDie: 8, saves: ["WIS", "CHA"], weapons: ["simple"], armor: ["light", "medium"], shields: true, spellcasting: "WIS", priority: ["WIS", "CON", "STR", "CHA", "DEX", "INT"], multiclass: { armor: ["light", "medium"], shields: true } },
-  druid: { name: "Druida", hitDie: 8, saves: ["INT", "WIS"], weapons: ["simple"], armor: ["light"], shields: true, spellcasting: "WIS", priority: ["WIS", "CON", "DEX", "INT", "CHA", "STR"], multiclass: { armor: ["light"], shields: true } },
-  ranger: { name: "Explorador", hitDie: 10, saves: ["STR", "DEX"], weapons: ["simple", "martial"], armor: ["light", "medium"], shields: true, spellcasting: "WIS", priority: ["DEX", "WIS", "CON", "STR", "INT", "CHA"], multiclass: { armor: ["light", "medium"], shields: true, weapons: ["martial"] } },
-  fighter: { name: "Guerrero", hitDie: 10, saves: ["STR", "CON"], weapons: ["simple", "martial"], armor: ALL_ARMOR, shields: true, priority: ["STR", "CON", "DEX", "WIS", "CHA", "INT"], multiclass: { armor: ["light", "medium"], shields: true, weapons: ["martial"] } },
-  sorcerer: { name: "Hechicero", hitDie: 6, saves: ["CON", "CHA"], weapons: ["simple"], armor: [], shields: false, spellcasting: "CHA", priority: ["CHA", "CON", "DEX", "WIS", "INT", "STR"], multiclass: {} },
-  wizard: { name: "Mago", hitDie: 6, saves: ["INT", "WIS"], weapons: ["simple"], armor: [], shields: false, spellcasting: "INT", priority: ["INT", "CON", "DEX", "WIS", "CHA", "STR"], multiclass: {} },
-  monk: { name: "Monje", hitDie: 8, saves: ["STR", "DEX"], weapons: ["simple"], martialIf: ["light"], armor: [], shields: false, unarmoredDefense: "WIS", priority: ["DEX", "WIS", "CON", "STR", "INT", "CHA"], multiclass: {} },
-  paladin: { name: "Paladín", hitDie: 10, saves: ["WIS", "CHA"], weapons: ["simple", "martial"], armor: ALL_ARMOR, shields: true, spellcasting: "CHA", priority: ["STR", "CHA", "CON", "WIS", "DEX", "INT"], multiclass: { armor: ["light", "medium"], shields: true, weapons: ["martial"] } },
-  rogue: { name: "Pícaro", hitDie: 8, saves: ["DEX", "INT"], weapons: ["simple"], martialIf: ["finesse", "light"], armor: ["light"], shields: false, priority: ["DEX", "INT", "CON", "CHA", "WIS", "STR"], multiclass: { armor: ["light"] } },
+  barbarian: { name: t("Bárbaro", "Barbarian", "Bárbaro"), hitDie: 12, saves: ["STR", "CON"], weapons: ["simple", "martial"], armor: ["light", "medium"], shields: true, unarmoredDefense: "CON", priority: ["STR", "CON", "DEX", "WIS", "CHA", "INT"], multiclass: { shields: true, weapons: ["martial"] } },
+  bard: { name: t("Bardo", "Bard", "Bardo"), hitDie: 8, saves: ["DEX", "CHA"], weapons: ["simple"], armor: ["light"], shields: false, spellcasting: "CHA", priority: ["CHA", "DEX", "CON", "WIS", "INT", "STR"], multiclass: { armor: ["light"] } },
+  warlock: { name: t("Brujo", "Warlock", "Bruxo"), hitDie: 8, saves: ["WIS", "CHA"], weapons: ["simple"], armor: ["light"], shields: false, spellcasting: "CHA", priority: ["CHA", "CON", "DEX", "WIS", "INT", "STR"], multiclass: { armor: ["light"] } },
+  cleric: { name: t("Clérigo", "Cleric", "Clérigo"), hitDie: 8, saves: ["WIS", "CHA"], weapons: ["simple"], armor: ["light", "medium"], shields: true, spellcasting: "WIS", priority: ["WIS", "CON", "STR", "CHA", "DEX", "INT"], multiclass: { armor: ["light", "medium"], shields: true } },
+  druid: { name: t("Druida", "Druid", "Druida"), hitDie: 8, saves: ["INT", "WIS"], weapons: ["simple"], armor: ["light"], shields: true, spellcasting: "WIS", priority: ["WIS", "CON", "DEX", "INT", "CHA", "STR"], multiclass: { armor: ["light"], shields: true } },
+  ranger: { name: t("Explorador", "Ranger", "Patrulheiro"), hitDie: 10, saves: ["STR", "DEX"], weapons: ["simple", "martial"], armor: ["light", "medium"], shields: true, spellcasting: "WIS", priority: ["DEX", "WIS", "CON", "STR", "INT", "CHA"], multiclass: { armor: ["light", "medium"], shields: true, weapons: ["martial"] } },
+  fighter: { name: t("Guerrero", "Fighter", "Guerreiro"), hitDie: 10, saves: ["STR", "CON"], weapons: ["simple", "martial"], armor: ALL_ARMOR, shields: true, priority: ["STR", "CON", "DEX", "WIS", "CHA", "INT"], multiclass: { armor: ["light", "medium"], shields: true, weapons: ["martial"] } },
+  sorcerer: { name: t("Hechicero", "Sorcerer", "Feiticeiro"), hitDie: 6, saves: ["CON", "CHA"], weapons: ["simple"], armor: [], shields: false, spellcasting: "CHA", priority: ["CHA", "CON", "DEX", "WIS", "INT", "STR"], multiclass: {} },
+  wizard: { name: t("Mago", "Wizard", "Mago"), hitDie: 6, saves: ["INT", "WIS"], weapons: ["simple"], armor: [], shields: false, spellcasting: "INT", priority: ["INT", "CON", "DEX", "WIS", "CHA", "STR"], multiclass: {} },
+  monk: { name: t("Monje", "Monk", "Monge"), hitDie: 8, saves: ["STR", "DEX"], weapons: ["simple"], martialIf: ["light"], armor: [], shields: false, unarmoredDefense: "WIS", priority: ["DEX", "WIS", "CON", "STR", "INT", "CHA"], multiclass: {} },
+  paladin: { name: t("Paladín", "Paladin", "Paladino"), hitDie: 10, saves: ["WIS", "CHA"], weapons: ["simple", "martial"], armor: ALL_ARMOR, shields: true, spellcasting: "CHA", priority: ["STR", "CHA", "CON", "WIS", "DEX", "INT"], multiclass: { armor: ["light", "medium"], shields: true, weapons: ["martial"] } },
+  rogue: { name: t("Pícaro", "Rogue", "Ladino"), hitDie: 8, saves: ["DEX", "INT"], weapons: ["simple"], martialIf: ["finesse", "light"], armor: ["light"], shields: false, priority: ["DEX", "INT", "CON", "CHA", "WIS", "STR"], multiclass: { armor: ["light"] } },
   /** Gente común: sin salvaciones de clase, solo armas sencillas. */
-  civilian: { name: "Civil", hitDie: 8, saves: [], weapons: ["simple"], armor: [], shields: false, priority: ["CON", "WIS", "CHA", "DEX", "STR", "INT"], multiclass: {} },
+  civilian: { name: t("Civil", "Civilian", "Civil"), hitDie: 8, saves: [], weapons: ["simple"], armor: [], shields: false, priority: ["CON", "WIS", "CHA", "DEX", "STR", "INT"], multiclass: {} },
 } as const satisfies Record<string, ClassData>;
 export type ClassId = keyof typeof CLASSES;
 
-/** `darkvision` en metros. */
-export interface SpeciesData { name: string; size: Size; speed: number; darkvision?: number; traits: string }
+/** `darkvision` en metros. `traits`: los rasgos de especie, por idioma. */
+export interface SpeciesData { name: Localized; size: Size; speed: number; darkvision?: number; traits: Localized }
 export const SPECIES = {
-  aasimar: { name: "Aasimar", size: "M", speed: 9, darkvision: 18, traits: "Resistencia celestial. Manos curativas. Portador de luz." },
-  dragonborn: { name: "Dracónido", size: "M", speed: 9, darkvision: 18, traits: "Arma de aliento. Resistencia al daño de su linaje." },
-  elf: { name: "Elfo", size: "M", speed: 9, darkvision: 18, traits: "Linaje feérico. Sentidos agudos. Trance." },
-  dwarf: { name: "Enano", size: "M", speed: 9, darkvision: 36, traits: "Resistencia enana. Aguante enano. Afinidad con la piedra." },
-  gnome: { name: "Gnomo", size: "S", speed: 9, darkvision: 18, traits: "Astucia gnoma. Linaje gnomo." },
-  goliath: { name: "Goliat", size: "M", speed: 10.5, traits: "Ascendencia gigante. Complexión poderosa." },
-  human: { name: "Humano", size: "M", speed: 9, traits: "Ingenioso. Hábil. Versátil." },
-  halfling: { name: "Mediano", size: "S", speed: 9, traits: "Valiente. Agilidad mediana. Afortunado. Sigilo natural." },
-  orc: { name: "Orco", size: "M", speed: 9, darkvision: 36, traits: "Descarga de adrenalina. Aguante implacable." },
-  tiefling: { name: "Tiefling", size: "M", speed: 9, darkvision: 18, traits: "Legado infernal. Presencia de otro mundo." },
+  aasimar: {
+    name: t("Aasimar", "Aasimar", "Aasimar"), size: "M", speed: 9, darkvision: 18,
+    traits: t(
+      "Resistencia celestial. Manos curativas. Portador de luz.",
+      "Celestial Resistance. Healing Hands. Light Bearer.",
+      "Resistência Celestial. Mãos Curativas. Portador da Luz.",
+    ),
+  },
+  dragonborn: {
+    name: t("Dracónido", "Dragonborn", "Draconato"), size: "M", speed: 9, darkvision: 18,
+    traits: t(
+      "Arma de aliento. Resistencia al daño de su linaje.",
+      "Breath Weapon. Damage Resistance of their ancestry.",
+      "Arma de Sopro. Resistência a Dano da sua ancestralidade.",
+    ),
+  },
+  elf: {
+    name: t("Elfo", "Elf", "Elfo"), size: "M", speed: 9, darkvision: 18,
+    traits: t(
+      "Linaje feérico. Sentidos agudos. Trance.",
+      "Fey Ancestry. Keen Senses. Trance.",
+      "Ancestralidade Feérica. Sentidos Aguçados. Transe.",
+    ),
+  },
+  dwarf: {
+    name: t("Enano", "Dwarf", "Anão"), size: "M", speed: 9, darkvision: 36,
+    traits: t(
+      "Resistencia enana. Aguante enano. Afinidad con la piedra.",
+      "Dwarven Resilience. Dwarven Toughness. Stonecunning.",
+      "Resiliência Anã. Robustez Anã. Especialização em Rochas.",
+    ),
+  },
+  gnome: {
+    name: t("Gnomo", "Gnome", "Gnomo"), size: "S", speed: 9, darkvision: 18,
+    traits: t("Astucia gnoma. Linaje gnomo.", "Gnomish Cunning. Gnomish Lineage.", "Astúcia Gnômica. Linhagem Gnômica."),
+  },
+  goliath: {
+    name: t("Goliat", "Goliath", "Golias"), size: "M", speed: 10.5,
+    traits: t(
+      "Ascendencia gigante. Complexión poderosa.",
+      "Giant Ancestry. Powerful Build.",
+      "Ancestralidade Gigante. Constituição Poderosa.",
+    ),
+  },
+  human: {
+    name: t("Humano", "Human", "Humano"), size: "M", speed: 9,
+    traits: t("Ingenioso. Hábil. Versátil.", "Resourceful. Skillful. Versatile.", "Engenhoso. Habilidoso. Versátil."),
+  },
+  halfling: {
+    name: t("Mediano", "Halfling", "Halfling"), size: "S", speed: 9,
+    traits: t(
+      "Valiente. Agilidad mediana. Afortunado. Sigilo natural.",
+      "Brave. Halfling Nimbleness. Luck. Naturally Stealthy.",
+      "Corajoso. Agilidade Halfling. Sortudo. Furtividade Natural.",
+    ),
+  },
+  orc: {
+    name: t("Orco", "Orc", "Orc"), size: "M", speed: 9, darkvision: 36,
+    traits: t(
+      "Descarga de adrenalina. Aguante implacable.",
+      "Adrenaline Rush. Relentless Endurance.",
+      "Descarga de Adrenalina. Resistência Implacável.",
+    ),
+  },
+  tiefling: {
+    name: t("Tiefling", "Tiefling", "Tiefling"), size: "M", speed: 9, darkvision: 18,
+    traits: t(
+      "Legado infernal. Presencia de otro mundo.",
+      "Fiendish Legacy. Otherworldly Presence.",
+      "Legado Infernal. Presença Sobrenatural.",
+    ),
+  },
 } as const satisfies Record<string, SpeciesData>;
 export type SpeciesId = keyof typeof SPECIES;
 /** Para especies fuera de tabla (homebrew): se conserva el texto como nombre y se usan estos valores. */
-export const GENERIC_SPECIES: Omit<SpeciesData, "name"> = { size: "M", speed: 9, traits: "" };
+export const GENERIC_SPECIES: Omit<SpeciesData, "name"> = { size: "M", speed: 9, traits: sameInAllLocales("") };
 
 /** Valor de desafío → bonificador de competencia y PX. */
 export const CHALLENGE_RATINGS: Record<string, { proficiencyBonus: number; xp: number }> = Object.fromEntries(

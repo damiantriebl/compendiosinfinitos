@@ -1,0 +1,234 @@
+{
+  "site": {
+    "name": "Compendios Infinitos",
+    "description": "Civiles, forja, herbolario, arcana y bestiario para tu mesa de rol, en un solo compendio."
+  },
+  "header": {
+    "tomesNav": "Los tomos",
+    "createCivilian": "Crear civil",
+    "signIn": "Ingresar",
+    "language": "Idioma"
+  },
+  "footer": {
+    "backToTop": "Volver arriba"
+  },
+  "tomes": {
+    "openTome": "Abrir tomo",
+    "featured": "Tomo principal",
+    "generateWithAi": "Generar con IA",
+    "blankSheet": "Hoja en blanco",
+    "civilians": {
+      "name": "Civiles",
+      "description": "Gente común para tu mesa, con hoja completa.",
+      "contents": "Herreras, posaderos, guardias y vecinos, generados con su hoja de personaje."
+    },
+    "forge": {
+      "name": "Forja",
+      "description": "Armas, armaduras y herrajes.",
+      "contents": "Espadas, escudos, cotas y todo lo que sale del yunque."
+    },
+    "herbarium": {
+      "name": "Herbolario",
+      "description": "Plantas, venenos y plasmas.",
+      "contents": "Hierbas, raíces, venenos, ungüentos y plasmas."
+    },
+    "arcana": {
+      "name": "Arcana",
+      "description": "Conjuros, rituales y reliquias.",
+      "contents": "Conjuros, fórmulas, rituales y objetos encantados."
+    },
+    "bestiary": {
+      "name": "Bestiario",
+      "description": "Criaturas, espíritus y bestias.",
+      "contents": "Criaturas, espíritus y bestias, con su ficha y su lámina."
+    }
+  },
+  "home": {
+    "eyebrow": "Índice general",
+    "titleTop": "Compendios",
+    "titleBottom": "Infinitos",
+    "lede": "Civiles, forja, herbolario, arcana y bestiario para tu mesa de rol, en un solo compendio.",
+    "createCivilian": "Crear un civil",
+    "openTomes": "Abrir los tomos",
+    "tomesTitle": "Los tomos",
+    "tomesEyebrow": "Cinco tomos, un compendio",
+    "bestiaryTitle": "Del bestiario",
+    "allCreatures": "Ver todas las criaturas",
+    "openEntry": "Abrir ficha",
+    "plate": "Ilustración de la criatura",
+    "lamplighter": {
+      "name": "Farolera",
+      "tags": ["Espíritu menor", "Caminos y cruces", "Activa al anochecer"],
+      "description": "Enciende los faroles de los cruces que ya nadie recuerda. Quien sigue su luz siempre llega, aunque no adonde quería.",
+      "note": "No ataca si se la saluda por su oficio. Acepta aceite, mecha o una historia a cambio de señalar el camino; miente una vez por viajero, y nunca avisa cuál."
+    },
+    "ashwalker": {
+      "name": "Cenizo",
+      "tag": "Bestia mayor · Salinas",
+      "description": "Camina sobre la sal sin dejar huella. Las caravanas le dejan agua dulce en los mojones para que no las siga.",
+      "note": "Ve por el temblor del suelo, no por los ojos. Quien se queda quieto es, para él, parte del paisaje."
+    }
+  },
+  "tome": {
+    "eyebrow": "Tomo",
+    "comingSoon": "En preparación",
+    "comingSoonText": "Este tomo todavía se está escribiendo. Acá vas a poder crear y guardar:",
+    "back": "Volver a los tomos"
+  },
+  "signIn": {
+    "title": "Ingresar",
+    "description": "Las cuentas del compendio, en preparación.",
+    "text": "Las cuentas todavía están en preparación. Pronto vas a poder ingresar para guardar tus personajes y tus tomos.",
+    "back": "Volver al compendio"
+  },
+  "civilians": {
+    "title": "Civiles",
+    "description": "Generá civiles para tu mesa de rol, con su hoja de personaje completa.",
+    "eyebrow": "Tomo principal",
+    "lede": "Gente común para tu mesa: describí a quién necesitás y el compendio completa su hoja. También podés llenarla a mano.",
+    "blankSheet": "Hoja en blanco",
+    "generateWithAi": "Generar con IA",
+    "drawer": {
+      "eyebrow": "Generador",
+      "title": "Nuevo civil",
+      "description": "Contá a quién buscás. Lo que dejes en «Que lo decida la IA» se inventa. Al generar se reemplaza lo que haya en la hoja.",
+      "descriptionLabel": "Descripción",
+      "descriptionPlaceholder": "Herrera tuerta de un pueblo minero, desconfía de los magos…",
+      "letAiDecide": "Que lo decida la IA",
+      "species": "Especie",
+      "profession": "Oficio",
+      "age": "Edad",
+      "tone": "Tono",
+      "submit": "Generar civil",
+      "generating": "Generando…",
+      "trialNotice": "Versión de prueba: por ahora el generador no usa IA real.",
+      "invalidSheet": "La ficha generada no es válida. Probá de nuevo."
+    },
+    "options": {
+      "species": {
+        "human": "Humano",
+        "elf": "Elfo",
+        "dwarf": "Enano",
+        "halfling": "Mediano",
+        "gnome": "Gnomo",
+        "orc": "Orco",
+        "tiefling": "Tiefling",
+        "dragonborn": "Dracónido"
+      },
+      "profession": {
+        "blacksmith": "Herrería",
+        "innkeeper": "Posada",
+        "guard": "Guardia",
+        "farmer": "Granja",
+        "merchant": "Comercio",
+        "priest": "Templo",
+        "scribe": "Escribanía",
+        "sailor": "Puerto",
+        "minstrel": "Juglaría",
+        "healer": "Curandería"
+      },
+      "age": {
+        "young": "Joven",
+        "adult": "Adulto",
+        "elder": "Anciano"
+      },
+      "tone": {
+        "everyday": "Cotidiano",
+        "quaint": "Pintoresco",
+        "grim": "Sombrío",
+        "mysterious": "Misterioso"
+      }
+    }
+  },
+  "sheetDev": {
+    "primitivesTitle": "Primitivas de la hoja",
+    "primitivesDescription": "Muestrario de las piezas con las que se dibuja la hoja de personaje.",
+    "abilitiesTitle": "Hoja: atributos (desarrollo)",
+    "headerTitle": "Hoja: cabecera (desarrollo)",
+    "devDescription": "Página de desarrollo de la hoja de personaje.",
+    "sample": {
+      "background": "Sabia",
+      "class": "Maga",
+      "species": "Elfa",
+      "subclass": "Adivinación",
+      "speed": "9 m",
+      "features": "Recuperación arcana. Una vez por día, al terminar un descanso corto, recuperás espacios de conjuro gastados cuyo nivel combinado sea igual o menor a la mitad de tu nivel de mago.\n\nPortento. Al terminar un descanso largo tirá dos d20 y anotá los resultados. Podés reemplazar cualquier tirada de ataque, salvación o prueba de característica tuya o de una criatura que veas.\n\nAdivinación experta. Cuando lanzás un conjuro de adivinación de nivel 2 o más con un espacio, recuperás un espacio gastado de nivel inferior.\n\nTercer ojo. Como acción adicional elegís visión en la oscuridad, visión etérea, comprensión mayor o ver lo invisible hasta tu próximo descanso.\n\nEste texto sigue y sigue para que la caja desborde y aparezca la marca en la esquina inferior derecha.",
+      "featuresCol2": "Lanzamiento de conjuros. Inteligencia como aptitud mágica.",
+      "speciesTraits": "Visión en la oscuridad 18 m.\nAscendencia feérica.\nTrance.",
+      "feats": "Alerta\nIniciado en la magia (clérigo)",
+      "weapons": "Armas sencillas",
+      "tools": "Útiles de caligrafía"
+    },
+    "primitives": {
+      "showcase": "Muestrario de primitivas",
+      "characterName": "Nombre del personaje",
+      "background": "Trasfondo",
+      "class": "Clase",
+      "species": "Especie",
+      "subclass": "Subclase",
+      "level": "Nivel",
+      "xp": "PX",
+      "experiencePoints": "Puntos de experiencia",
+      "armorClassLine1": "Clase de",
+      "armorClassLine2": "armadura",
+      "armorClass": "Clase de armadura",
+      "shield": "Escudo",
+      "hitPoints": "Puntos de golpe",
+      "current": "Actuales",
+      "temp": "Temp",
+      "max": "Máx.",
+      "hitPointsCurrent": "Puntos de golpe actuales",
+      "hitPointsTemp": "Puntos de golpe temporales",
+      "hitPointsMax": "Puntos de golpe máximos",
+      "deathSaves": "T.S. contra\nmuerte",
+      "successes": "Éxitos",
+      "failures": "Fallos",
+      "success": "Éxito {n}",
+      "failure": "Fallo {n}",
+      "strength": "Fuerza",
+      "wisdom": "Sabiduría",
+      "athletics": "Atletismo",
+      "medicine": "Medicina",
+      "perception": "Percepción",
+      "insight": "Perspicacia",
+      "score": "Puntuación",
+      "savingThrow": "Tirada de salvación",
+      "modifierOf": "Modificador de {name}",
+      "scoreOf": "Puntuación de {name}",
+      "saveProficiencyOf": "Competencia en salvación de {name}",
+      "saveOf": "Salvación de {name}",
+      "proficiencyIn": "Competencia en {name}",
+      "heroicInspiration": "Inspiración heroica",
+      "heroicInspirationHeading": "Inspiración\nheroica",
+      "initiative": "Iniciativa",
+      "speed": "Velocidad",
+      "size": "Tamaño",
+      "passivePerception": "Percepción pasiva",
+      "classFeatures": "Rasgos de clase",
+      "classFeaturesColumn": "Rasgos de clase, columna {n}",
+      "training": "Entrenamiento y competencias",
+      "armor": "Armaduras",
+      "armorTypes": ["Ligeras", "Medias", "Pesadas", "Escudos"],
+      "armorTraining": ["Armadura ligera", "Armadura media", "Armadura pesada", "Escudos"],
+      "weapons": "Armas",
+      "tools": "Herramientas",
+      "speciesTraits": "Rasgos de especie",
+      "feats": "Dotes",
+      "variants": "Variantes",
+      "bevel0": "bisel 0",
+      "bevel3": "bisel 3",
+      "bevel9": "bisel 9, doble, 1,5 pt",
+      "medallion": "medallón",
+      "simpleShield": "escudo simple",
+      "circleNoBox": "círculo sin caja",
+      "gridAndDots": "rejilla y puntos",
+      "markersNote": "Marcadores: vacío, marcado, pericia; foco con Tab",
+      "circleEmpty": "Círculo vacío",
+      "circleFilled": "Círculo marcado",
+      "circleExpertise": "Círculo con pericia",
+      "diamondEmpty": "Rombo vacío",
+      "diamondFilled": "Rombo marcado",
+      "diamondExpertise": "Rombo con pericia"
+    }
+  }
+}

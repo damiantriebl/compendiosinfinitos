@@ -1,5 +1,13 @@
+import { DEFAULT_LOCALE, type Locale, type Localized } from "@repo/i18n";
 import type { ReactNode } from "react";
 import { PAGE_HEIGHT, PAGE_WIDTH } from "../measurements";
+
+/** Nombre accesible de la página. */
+const PAGE_LABEL: Localized = {
+  es: "Hoja de personaje, página",
+  en: "Character sheet, page",
+  pt: "Ficha de personagem, página",
+};
 
 /**
  * Una página de la hoja (603.12 × 774 pt). Dos capas:
@@ -9,15 +17,18 @@ import { PAGE_HEIGHT, PAGE_WIDTH } from "../measurements";
  */
 export function Page({
   number,
+  locale = DEFAULT_LOCALE,
   decoration,
   children,
 }: {
   number: 1 | 2;
+  /** Idioma del nombre accesible de la página. Por defecto `es`. */
+  locale?: Locale;
   decoration?: ReactNode;
   children?: ReactNode;
 }) {
   return (
-    <section className="sheet-page" aria-label={`Hoja de personaje, página ${number}`} data-page={number}>
+    <section className="sheet-page" aria-label={`${PAGE_LABEL[locale]} ${number}`} data-page={number}>
       <svg
         className="sheet-decoration"
         viewBox={`0 0 ${PAGE_WIDTH} ${PAGE_HEIGHT}`}

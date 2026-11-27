@@ -1,4 +1,7 @@
+import { DEFAULT_LOCALE, type Locale, type Localized } from "@repo/i18n";
 import { Creature, type CreatureBase, type CreaturePayload } from "./creature";
+import { formatDistance } from "./format";
+import { SENSES } from "./monster";
 import { asInt, asList, asObject, asText, findId, readAlignment, readDice, withSign } from "./normalize";
 import {
   readFeatRefs, readSpellRefs, readTraits, traitFromLine, traitsAsText, uidsOf,
@@ -6,12 +9,18 @@ import {
 } from "./refs";
 import {
   ABILITIES, ABILITY_INFO, ALIGNMENTS, ARMOR, CLASSES, DAMAGE_TYPES, GENERIC_SPECIES, SIZES, SKILLS, SKILL_LIST,
-  SPECIES, WEAPONS, WEAPON_PROPERTIES,
+  SPECIES, WEAPONS, WEAPON_CATEGORIES, WEAPON_PROPERTIES, sameInAllLocales,
   type Ability, type Alignment, type ArmorId, type ArmorType, type ClassData, type ClassId, type DamageType,
   type SpeciesData, type WeaponCategory, type WeaponData, type WeaponId, type WeaponProperty,
 } from "./tables";
 
 export type SheetValuesRecord = Record<string, string | boolean>;
+
+/** Opciones de `toSheetValues`: el catálogo resuelve los `uid`; `locale` es el idioma del texto (por defecto `es`). */
+export interface SheetValuesOptions { catalog?: Catalog; locale?: Locale }
+
+/** Marca de truco en la columna de nivel de conjuros: T (truco), C (cantrip), T (truque). */
+export const CANTRIP_MARK: Localized = { es: "T", en: "C", pt: "T" };
 
 export const COINS = ["cp", "sp", "ep", "gp", "pp"] as const;
 export type Coin = (typeof COINS)[number];
@@ -56,8 +65,11 @@ export interface CivilianPayload extends CreaturePayload {
 /** Clase con su nivel, ya normalizada. */
 export interface ClassLevel { id: ClassId; level: number; subclass?: string }
 
-/** `id` solo en las de tabla; las propias sin datos son solo un nombre (sin ataque calculado). */
-export interface ResolvedWeapon { id?: WeaponId; name: string; data?: WeaponData; custom: boolean }
+/**
+ * `id` solo en las de tabla; las propias sin datos son solo un nombre (sin ataque calculado).
+ * `name` está en los tres idiomas; en las propias es el mismo texto en todos.
+ */
+export interface ResolvedWeapon { id?: WeaponId; name: Localized; data?: WeaponData; custom: boolean }
 
 interface CivilianData extends CreatureBase {
   name: string;
@@ -131,7 +143,10 @@ export class Civilian extends Creature {
 
   // ── Entrada ─────────────────────────────────────────────
 
-  /** Normaliza el JSON del modelo/API. Tolera ids, nombres en español, tildes y mayúsculas; corrige y avisa. */
+  /**
+   * Normaliza el JSON del modelo/API. Tolera ids, nombres en cualquiera de los tres idiomas, tildes y
+   * mayúsculas; corrige y avisa (los avisos, en español).
+   */
   static fromPayload(raw: unknown): Civilian {
     const o = asObject(raw);
     const warnings: string[] = [];
@@ -154,7 +169,7 @@ export class Civilian extends Creature {
         const id = findId(WEAPONS, x);
         if (id) return [{ id, name: WEAPONS[id].name, data: WEAPONS[id], custom: false }];
         warnings.push(`weapons: «${x}» fuera de tabla; va sin ataque calculado.`);
-        return [{ name: x.trim(), custom: true }];
+        return [{ name: sameInAllLocales(x.trim()), custom: true }];
       }
       if (x && typeof x === "object") {
         const p = x as Partial<Record<keyof CustomWeaponPayload, unknown>>;
@@ -162,7 +177,8 @@ export class Civilian extends Creature {
         const damageType = findId(DAMAGE_TYPES, p.dmg);
         if (weaponName && readDice(p.dice) && damageType) {
           const properties = asList(p.props).flatMap((prop) => findId(WEAPON_PROPERTIES, prop) ?? []);
-          return [{ name: weaponName, custom: true, data: { name: weaponName, category: "simple", die: p.dice as string, damageType, properties } }];
+          const localizedName = sameInAllLocales(weaponName);
+          return [{ name: localizedName, custom: true, data: { name: localizedName, category: "simple", die: p.dice as string, damageType, properties } }];
         }
         warnings.push("weapons: arma propia incompleta (name, dice, dmg); se descarta.");
       }
@@ -272,8 +288,10 @@ export class Civilian extends Creature {
    * Reconstruye el civil desde la hoja (p. ej. después de que el usuario la editó) para mandarlo compacto.
    * La maestría no tiene casilla: se deduce si el valor escrito es mod + 2×competencia.
    * La clase se lee como "Guerrero 3 / Mago 2"; sin números, es una sola clase con el nivel del campo `level`.
+   * `locale` es el idioma en que está escrita la hoja: clases, especie, armas y alineamiento se buscan primero
+   * en ese idioma (y después en los otros dos) y viajan como ids.
    */
-  static fromSheetValues(v: SheetValuesRecord): Civilian {
+  static fromSheetValues(v: SheetValuesRecord, locale: Locale = DEFAULT_LOCALE): Civilian {
     const s = (k: string) => (typeof v[k] === "string" ? (v[k] as string) : undefined);
     const abilities = Object.fromEntries(ABILITIES.map((a) => [a, Number(s(`${a.toLowerCase()}.score`) ?? 10)]));
     const level = Number(s("level") ?? 1) || 1;
@@ -308,19 +326,24 @@ export class Civilian extends Creature {
       return m ? { name: m[1]!, lvl: Number(m[2]) } : { name: part, lvl: undefined };
     });
     const subclasses = splitSlash(s("subclass")).map((p) => (p === NO_SUBCLASS ? undefined : p));
+    // Lo que no está en la tabla viaja tal cual: `fromPayload` lo descarta o lo conserva, con aviso.
+    const classId = (name: string) => findId(CLASSES, name, locale) ?? name;
     const classFields = parsed.length > 1
-      ? { cls: parsed.map((p, i) => ({ id: p.name, lvl: p.lvl ?? 1, ...(subclasses[i] ? { sub: subclasses[i] } : {}) })) }
-      : { cls: parsed[0]?.name, lvl: parsed[0]?.lvl ?? level, sub: s("subclass") };
+      ? { cls: parsed.map((p, i) => ({ id: classId(p.name), lvl: p.lvl ?? 1, ...(subclasses[i] ? { sub: subclasses[i] } : {}) })) }
+      : { cls: parsed[0] && classId(parsed[0].name), lvl: parsed[0]?.lvl ?? level, sub: s("subclass") };
 
-    const weapons = Array.from({ length: WEAPON_ROWS }, (_, i) => s(`weapons_and_cantrips.${i + 1}.name`)).filter(Boolean);
+    const weapons = Array.from({ length: WEAPON_ROWS }, (_, i) => s(`weapons_and_cantrips.${i + 1}.name`))
+      .filter((n): n is string => Boolean(n))
+      .map((n) => findId(WEAPONS, n, locale) ?? n);
+    const species = s("species");
     const split = (k: string) => asList(s(k));
     return Civilian.fromPayload({
-      name: s("name"), species: s("species"), bg: s("background"), ...classFields,
+      name: s("name"), species: (species && findId(SPECIES, species, locale)) ?? species, bg: s("background"), ...classFields,
       abilities, prof, expertise, saves, weapons, tools: split("tools"), langs: split("languages"),
       gear: split("equipment"), traits: lines("class_features_col1").map(traitFromLine),
       feats: lines("feats").map(traitFromLine), spells,
       look: s("appearance"), story: s("backstory_personality"),
-      align: readAlignment(s("alignment")),
+      align: readAlignment(s("alignment"), locale),
       coins: Object.fromEntries(COINS.map((c) => [c, Number(s(c) ?? 0)])),
     } satisfies Partial<Record<keyof CivilianPayload, unknown>>);
     // Nota: armadura y escudo no se reconstruyen (la hoja no los guarda por nombre), y los conjuros y
@@ -349,7 +372,7 @@ export class Civilian extends Creature {
   }
 
   get speciesData(): SpeciesData {
-    return SPECIES[this.species as keyof typeof SPECIES] ?? { ...GENERIC_SPECIES, name: this.species };
+    return SPECIES[this.species as keyof typeof SPECIES] ?? { ...GENERIC_SPECIES, name: sameInAllLocales(this.species) };
   }
 
   get proficiencyBonus(): number {
@@ -422,15 +445,18 @@ export class Civilian extends Creature {
     return weapon.category === "martial" && (this.classData.martialIf ?? []).some((p) => weapon.properties.includes(p));
   }
 
-  /** Bonificador de ataque y daño. A distancia usa DEX; sutil, la mejor entre STR y DEX; el resto, STR. */
-  attack(weapon: ResolvedWeapon): { bonus: number; damage: string } | undefined {
+  /**
+   * Bonificador de ataque y daño ("1d4+2 contundente", con el tipo de daño en `locale`).
+   * A distancia usa DEX; sutil, la mejor entre STR y DEX; el resto, STR.
+   */
+  attack(weapon: ResolvedWeapon, locale: Locale = DEFAULT_LOCALE): { bonus: number; damage: string } | undefined {
     if (!weapon.data) return undefined;
     const { properties, die, damageType } = weapon.data;
     const str = this.mod("STR");
     const dex = this.mod("DEX");
     const mod = properties.includes("ranged") ? dex : properties.includes("finesse") ? Math.max(str, dex) : str;
     const prof = weapon.custom || this.isProficientWith(weapon.data) ? this.proficiencyBonus : 0;
-    return { bonus: mod + prof, damage: `${die}${mod ? withSign(mod) : ""} ${DAMAGE_TYPES[damageType].name}` };
+    return { bonus: mod + prof, damage: `${die}${mod ? withSign(mod) : ""} ${DAMAGE_TYPES[damageType].name[locale]}` };
   }
 
   /** La de la primera clase lanzadora, en orden (la hoja tiene un solo campo). */
@@ -457,7 +483,7 @@ export class Civilian extends Creature {
     return this.speciesData.speed;
   }
 
-  /** `uid` que hay que pedirle a la base antes de `toSheetValues(catalog)`. */
+  /** `uid` que hay que pedirle a la base antes de `toSheetValues({ catalog })`. */
   get spellUids(): string[] {
     return uidsOf(this.spells);
   }
@@ -466,10 +492,10 @@ export class Civilian extends Creature {
     return uidsOf(this.feats);
   }
 
-  /** "Guerrero" con una sola clase; "Guerrero 3 / Mago 2" en multiclase. */
-  get classLabel(): string {
-    if (!this.isMulticlass) return this.classData.name;
-    return this.classes.map((c) => `${CLASSES[c.id].name} ${c.level}`).join(" / ");
+  /** "Guerrero" con una sola clase; "Guerrero 3 / Mago 2" en multiclase ("Fighter 3 / Wizard 2" en inglés). */
+  classLabel(locale: Locale = DEFAULT_LOCALE): string {
+    if (!this.isMulticlass) return this.classData.name[locale];
+    return this.classes.map((c) => `${CLASSES[c.id].name[locale]} ${c.level}`).join(" / ");
   }
 
   /** Subclases unidas con " / ". En multiclase, las clases sin subclase llevan "—" para conservar el orden. */
@@ -495,9 +521,10 @@ export class Civilian extends Creature {
     if (this.weapons.length) {
       payload.weapons = this.weapons.map((w) => {
         if (w.id) return w.id;
-        if (!w.data) return w.name;
+        // Las propias tienen el mismo nombre en los tres idiomas.
+        if (!w.data) return w.name[DEFAULT_LOCALE];
         const { die, damageType, properties } = w.data;
-        return { name: w.name, dice: die, dmg: damageType, ...(properties.length ? { props: [...properties] } : {}) };
+        return { name: w.name[DEFAULT_LOCALE], dice: die, dmg: damageType, ...(properties.length ? { props: [...properties] } : {}) };
       });
     }
     if (this.armor) payload.armor = this.armor;
@@ -524,8 +551,10 @@ export class Civilian extends Creature {
   /**
    * Expande todo a las claves de la hoja de personaje (`@repo/character-sheet`). Las casillas en false se omiten.
    * `catalog` resuelve los `uid` de conjuros y dotes; un `uid` que no esté se muestra tal cual.
+   * `locale` (por defecto `es`) elige el idioma de los nombres de tabla, las unidades (pies en inglés,
+   * metros en español y portugués) y los textos que se generan.
    */
-  toSheetValues(catalog: Catalog = {}): SheetValuesRecord {
+  toSheetValues({ catalog = {}, locale = DEFAULT_LOCALE }: SheetValuesOptions = {}): SheetValuesRecord {
     const v: SheetValuesRecord = {};
     const put = (k: string, value: string | number | boolean | undefined) => {
       if (value === undefined || value === false || value === "") return;
@@ -536,9 +565,9 @@ export class Civilian extends Creature {
 
     put("name", this.name);
     put("background", this.background);
-    put("class", this.classLabel);
+    put("class", this.classLabel(locale));
     put("subclass", this.subclassLabel);
-    put("species", species.name);
+    put("species", species.name[locale]);
     put("level", this.level);
     put("ac", this.ac);
     put("hp_max", this.hpMax);
@@ -546,8 +575,8 @@ export class Civilian extends Creature {
     put("hit_dice_max", this.hitDice);
     put("proficiency_bonus", withSign(this.proficiencyBonus));
     put("initiative", withSign(this.initiative));
-    put("speed", `${String(this.speed).replace(".", ",")} m`);
-    put("size", SIZES[species.size].abbr);
+    put("speed", formatDistance(this.speed, locale));
+    put("size", SIZES[species.size].abbr[locale]);
     put("passive_perception", this.passivePerception);
 
     for (const a of ABILITIES) {
@@ -566,11 +595,11 @@ export class Civilian extends Creature {
 
     this.weapons.slice(0, WEAPON_ROWS).forEach((weapon, i) => {
       const row = `weapons_and_cantrips.${i + 1}`;
-      const atk = this.attack(weapon);
-      put(`${row}.name`, weapon.name);
+      const atk = this.attack(weapon, locale);
+      put(`${row}.name`, weapon.name[locale]);
       put(`${row}.attack_bonus_dc`, atk && withSign(atk.bonus));
       put(`${row}.damage_type`, atk?.damage);
-      put(`${row}.notes`, weapon.data?.properties.map((p) => WEAPON_PROPERTIES[p].name).join(", "));
+      put(`${row}.notes`, weapon.data?.properties.map((p) => WEAPON_PROPERTIES[p].name[locale]).join(", "));
     });
 
     put("class_features_col1", traitsAsText(this.traits));
@@ -580,7 +609,7 @@ export class Civilian extends Creature {
       const row = `cantrips_and_spells.${i + 1}`;
       const spell: Partial<SpellInfo> & { name: string } = typeof ref === "string" ? (catalog.spells?.[ref] ?? { name: ref }) : ref;
       put(`${row}.name`, spell.name);
-      put(`${row}.level`, spell.lvl === undefined ? undefined : spell.lvl === 0 ? "T" : spell.lvl);
+      put(`${row}.level`, spell.lvl === undefined ? undefined : spell.lvl === 0 ? CANTRIP_MARK[locale] : spell.lvl);
       put(`${row}.casting_time`, spell.time);
       put(`${row}.range`, spell.range);
       put(`${row}.concentration`, spell.conc === true);
@@ -588,19 +617,21 @@ export class Civilian extends Creature {
       put(`${row}.material`, spell.mat === true);
       put(`${row}.notes`, spell.notes);
     });
-    const darkvision = species.darkvision ? `Visión en la oscuridad (${species.darkvision} m).\n` : "";
-    put("species_traits", `${darkvision}${species.traits}`.trim());
+    const darkvision = species.darkvision
+      ? `${SENSES.darkvision[locale]} (${formatDistance(species.darkvision, locale)}).\n`
+      : "";
+    put("species_traits", `${darkvision}${species.traits[locale]}`.trim());
     put("armor_light", training.armor.has("light"));
     put("armor_medium", training.armor.has("medium"));
     put("armor_heavy", training.armor.has("heavy"));
     put("shields", training.shields);
     put("weapons", (["simple", "martial"] as const).filter((c) => training.weapons.has(c))
-      .map((c) => (c === "simple" ? "Sencillas" : "Marciales")).join(", "));
+      .map((c) => WEAPON_CATEGORIES[c].name[locale]).join(", "));
     put("tools", this.tools.join(", "));
 
     const sa = this.spellcastingAbility;
     if (sa) {
-      put("spellcasting_ability", ABILITY_INFO[sa].abbr);
+      put("spellcasting_ability", ABILITY_INFO[sa].abbr[locale]);
       put("spellcasting_mod", withSign(this.mod(sa)));
       put("spell_save_dc", this.spellSaveDc);
       put("spell_attack_bonus", withSign(this.spellAttackBonus!));
@@ -608,16 +639,20 @@ export class Civilian extends Creature {
 
     put("appearance", this.appearance);
     put("backstory_personality", this.backstory);
-    put("alignment", this.alignment && ALIGNMENTS[this.alignment].name);
+    put("alignment", this.alignment && ALIGNMENTS[this.alignment].name[locale]);
     put("languages", this.languages.join(", "));
     put("equipment", this.equipment.join(", "));
     for (const c of COINS) put(c, this.coins[c] || undefined);
     return v;
   }
 
-  /** "Dagna Picoroca · enano, civil 1" o "… · enano, guerrero 3 / mago 2": para mostrar después de generar. */
-  get summary(): string {
-    const cls = this.isMulticlass ? this.classLabel : `${this.classLabel} ${this.level}`;
-    return `${this.name} · ${this.speciesData.name.toLowerCase()}, ${cls.toLowerCase()}`;
+  /**
+   * "Dagna Picoroca · enano, civil 1" o "… · enano, guerrero 3 / mago 2": para mostrar después de generar.
+   * En inglés: "Dagna Picoroca · dwarf, fighter 3 / wizard 2".
+   */
+  summary(locale: Locale = DEFAULT_LOCALE): string {
+    const label = this.classLabel(locale);
+    const cls = this.isMulticlass ? label : `${label} ${this.level}`;
+    return `${this.name} · ${this.speciesData.name[locale].toLocaleLowerCase(locale)}, ${cls.toLocaleLowerCase(locale)}`;
   }
 }

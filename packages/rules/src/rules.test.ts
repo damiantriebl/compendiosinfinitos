@@ -148,13 +148,13 @@ describe("Civilian: tolerant normalization", () => {
     expect(c.classId).toBe("civilian");
     expect(c.species).toBe("Kenku");
     expect(c.speciesData.speed).toBe(9);
-    expect(c.speciesData.name).toBe("Kenku");
+    expect(c.speciesData.name.es).toBe("Kenku");
     expect(c.warnings).toHaveLength(2);
   });
 
   it("weapons outside the table and custom weapons", () => {
     const c = civilian({ weapons: ["Silla rota", { name: "Pala", dice: "1d6", dmg: "bludgeoning" }] });
-    expect(c.weapons.map((w) => w.name)).toEqual(["Silla rota", "Pala"]);
+    expect(c.weapons.map((w) => w.name.es)).toEqual(["Silla rota", "Pala"]);
     expect(c.attack(c.weapons[0]!)).toBeUndefined();
     expect(c.attack(c.weapons[1]!)).toEqual({ bonus: 4, damage: "1d6+2 contundente" });
   });
@@ -197,7 +197,7 @@ describe("Civilian: output", () => {
     expect(v["dex.stealth_prof"]).toBeUndefined();
     expect(v.species_traits).toMatch(/Visión en la oscuridad \(36 m\)/);
     expect(civilian({ species: "gnome" }).toSheetValues().size).toBe("P");
-    expect(civilian().summary).toBe("Dagna Picoroca · enano, civil 1");
+    expect(civilian().summary()).toBe("Dagna Picoroca · enano, civil 1");
   });
 
   it("every toSheetValues key exists in the character sheet", () => {
@@ -247,7 +247,7 @@ describe("Civilian: multiclass", () => {
       shields: true,
       weapons: "Sencillas, Marciales",
     });
-    expect(c.summary).toBe("Dagna Picoroca · enano, guerrero 3 / mago 2");
+    expect(c.summary()).toBe("Dagna Picoroca · enano, guerrero 3 / mago 2");
     expect(c.toJSON()).toMatchObject({ cls: FIGHTER_WIZARD.cls });
     expect(c.toJSON().lvl).toBeUndefined();
   });
@@ -330,7 +330,7 @@ describe("Monster", () => {
   });
 
   it("size by id, Spanish name or non-colliding Spanish abbreviation", () => {
-    expect(["L", "Grande", "grande", "P", "Ga", "G"].map(readSize)).toEqual(["L", "L", "L", "S", "G", "G"]);
+    expect(["L", "Grande", "grande", "P", "Ga", "G"].map((s) => readSize(s))).toEqual(["L", "L", "L", "S", "G", "G"]);
   });
 
   it("stat block with computed attacks", () => {
@@ -376,10 +376,13 @@ describe("Payload v1: refs, overrides and traits", () => {
 
   it("the catalog resolves uids on the sheet; an unknown uid is shown as is", () => {
     const c = civilian({ cls: "wizard", spells: ["sp_fire_bolt", "sp_missing"], feats: ["ft_alert"] });
-    const v = c.toSheetValues({
+    const catalog = {
       spells: { sp_fire_bolt: { name: "Descarga de fuego", lvl: 0, time: "1 acción", range: "36 m" } },
       feats: { ft_alert: { name: "Alerta", desc: "+competencia a la iniciativa." } },
-    });
+    };
+    const v = c.toSheetValues({ catalog });
+    expect(c.toSheetValues({ catalog, locale: "en" })["cantrips_and_spells.1.level"]).toBe("C");
+    expect(c.toSheetValues({ catalog, locale: "pt" })["cantrips_and_spells.1.level"]).toBe("T");
     expect(v).toMatchObject({
       "cantrips_and_spells.1.name": "Descarga de fuego",
       "cantrips_and_spells.1.level": "T",

@@ -1,30 +1,32 @@
 "use client";
 
+import type { Locale } from "@repo/i18n";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
-import { useField } from "../state";
-import { ACCESSIBLE_NAME, FIELDS, type FieldKey } from "../generated/fields.gen";
+import { useField, useSheetLocale } from "../state";
+import { FIELDS } from "../generated/fields.gen";
+import { accessibleName } from "../localization";
 import { position, pt } from "../measurements";
 import type { Field } from "../types";
 
-/** Render alternativo por campo: devolver `undefined` deja el control genérico. */
-export type RenderField = (field: Field) => ReactNode | undefined;
-
-/** Nombre accesible único del campo (en tablas: "Armas, fila 3, Daño y tipo"). */
-export const accessibleName = (field: Field): string =>
-  ACCESSIBLE_NAME[field.key as FieldKey] ?? field.label;
+/**
+ * Render alternativo por campo: devolver `undefined` deja el control genérico. Recibe el idioma de la hoja
+ * (`render` no es un componente y no puede leer el contexto).
+ */
+export type RenderField = (field: Field, locale: Locale) => ReactNode | undefined;
 
 /**
  * Coloca todos los campos de una página en su bbox. Por defecto usa controles genéricos
  * (input / textarea / checkbox); `render` permite que una sección dibuje los suyos.
  */
 export function ControlLayer({ page, render }: { page: 1 | 2; render?: RenderField }) {
+  const locale = useSheetLocale();
   return (
     <>
       <style href="sheet-generic-controls" precedence="default">
         {GENERIC_CSS}
       </style>
       {FIELDS.filter((f) => f.page === page).map((field) => {
-        const custom = render?.(field);
+        const custom = render?.(field, locale);
         return custom !== undefined ? (
           <Fragment key={field.key}>{custom}</Fragment>
         ) : (
@@ -41,10 +43,11 @@ const fontPt = (height: number) => Math.min(Math.max(height * 0.7, 6), 14);
 /** Control genérico de un campo, posicionado en su bbox y conectado al estado. */
 export function GenericControl({ field }: { field: Field }) {
   const [value, setValue] = useField(field.key);
+  const locale = useSheetLocale();
   const common = {
     name: field.key,
     "data-pdf-id": field.pdfId,
-    "aria-label": accessibleName(field),
+    "aria-label": accessibleName(field, locale),
   };
 
   if (field.type === "checkbox") {

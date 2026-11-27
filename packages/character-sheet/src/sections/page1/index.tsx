@@ -1,5 +1,6 @@
 "use client";
 
+import { DEFAULT_LOCALE, type Locale } from "@repo/i18n";
 import type { ReactNode } from "react";
 import type { Field } from "../../types";
 import { SheetDefs } from "../../primitives";
@@ -22,6 +23,11 @@ export function Page1Decoration() {
 }
 
 /** Control de cada campo de la página 1; `undefined` deja el control genérico. */
-export function renderPage1(field: Field): ReactNode | undefined {
-  return renderHeader(field) ?? renderAbilities(field) ?? renderRightColumn(field) ?? renderTraining(field);
+export function renderPage1(field: Field, locale: Locale = DEFAULT_LOCALE): ReactNode | undefined {
+  return (
+    renderHeader(field, locale) ??
+    renderAbilities(field, locale) ??
+    renderRightColumn(field, locale) ??
+    renderTraining(field, locale)
+  );
 }

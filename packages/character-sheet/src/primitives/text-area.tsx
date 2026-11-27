@@ -1,11 +1,19 @@
 "use client";
 
+import type { Localized } from "@repo/i18n";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
-import { useField } from "../state";
+import { useField, useSheetLocale } from "../state";
 import type { Field } from "../types";
 import { alignCss, asText, fontSize, joinClasses, positionStyle, type Align } from "./controls-common";
 
-export const OVERFLOW_TEXT = "El texto no entra en la caja";
+/** Aviso de texto desbordado, por idioma. */
+export const OVERFLOW_TEXTS: Localized = {
+  es: "El texto no entra en la caja",
+  en: "The text does not fit in the box",
+  pt: "O texto não cabe na caixa",
+};
+/** El aviso en español (idioma por defecto). */
+export const OVERFLOW_TEXT = OVERFLOW_TEXTS.es;
 
 export interface TextAreaProps {
   field: Field;
@@ -44,6 +52,7 @@ export function TextArea({
   const ref = useRef<HTMLTextAreaElement>(null);
   const [overflows, setOverflows] = useState(false);
   const noticeId = useId();
+  const overflowText = OVERFLOW_TEXTS[useSheetLocale()];
   const text = asText(value);
 
   // Se mide al cambiar el texto y cuando cambia el tamaño de la caja (la página escala con el ancho).
@@ -77,8 +86,8 @@ export function TextArea({
         style={{ fontSize: fontSize(size), textAlign: alignCss[align] }}
       />
       {overflows && (
-        <span id={noticeId} className="sheet-area__overflow" title={OVERFLOW_TEXT}>
-          <span className="sheet-visually-hidden">{OVERFLOW_TEXT}</span>
+        <span id={noticeId} className="sheet-area__overflow" title={overflowText}>
+          <span className="sheet-visually-hidden">{overflowText}</span>
         </span>
       )}
     </div>

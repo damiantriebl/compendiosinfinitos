@@ -6,9 +6,11 @@
  *
  * Sin overlay de referencia: cada marco envuelve los bbox del mapa con el mismo margen.
  */
+import { DEFAULT_LOCALE, translate, type Locale, type Localized } from "@repo/i18n";
 import type { ReactNode } from "react";
 import { FIELDS_BY_KEY, type FieldKey } from "../../generated/fields.gen";
-import { accessibleName } from "../../page/ControlLayer";
+import { accessibleName } from "../../localization";
+import { useSheetLocale } from "../../state";
 import { TextArea } from "../../primitives/text-area";
 import { TextField } from "../../primitives/text-field";
 import { Box, Caption, Heading } from "../../primitives/decoration";
@@ -36,13 +38,23 @@ const FRAMES = {
   coins: [663, 100],
 } as const satisfies Record<string, readonly [number, number]>;
 
-const COINS: readonly { coinKey: FieldKey; abbr: string; name: string }[] = [
-  { coinKey: "cp", abbr: "PC", name: "cobre" },
-  { coinKey: "sp", abbr: "PP", name: "plata" },
-  { coinKey: "ep", abbr: "PE", name: "electro" },
-  { coinKey: "gp", abbr: "PO", name: "oro" },
-  { coinKey: "pp", abbr: "PPT", name: "platino" },
+const COINS: readonly { coinKey: FieldKey; abbr: Localized; name: Localized }[] = [
+  { coinKey: "cp", abbr: { es: "PC", en: "CP", pt: "PC" }, name: { es: "cobre", en: "copper", pt: "cobre" } },
+  { coinKey: "sp", abbr: { es: "PP", en: "SP", pt: "PP" }, name: { es: "plata", en: "silver", pt: "prata" } },
+  { coinKey: "ep", abbr: { es: "PE", en: "EP", pt: "PE" }, name: { es: "electro", en: "electrum", pt: "electro" } },
+  { coinKey: "gp", abbr: { es: "PO", en: "GP", pt: "PO" }, name: { es: "oro", en: "gold", pt: "ouro" } },
+  { coinKey: "pp", abbr: { es: "PPT", en: "PP", pt: "PL" }, name: { es: "platino", en: "platinum", pt: "platina" } },
 ];
+
+const TEXT = {
+  appearance: { es: "Aspecto", en: "Appearance", pt: "Aparência" },
+  backstory: { es: "Historia y personalidad", en: "Backstory & Personality", pt: "História e Personalidade" },
+  alignment: { es: "Alineamiento", en: "Alignment", pt: "Tendência" },
+  languages: { es: "Idiomas", en: "Languages", pt: "Idiomas" },
+  equipment: { es: "Equipo", en: "Equipment", pt: "Equipamento" },
+  attunement: { es: "Sintonización", en: "Magic Item Attunement", pt: "Sintonização com Itens Mágicos" },
+  coins: { es: "Monedas", en: "Coins", pt: "Moedas" },
+} as const satisfies Record<string, Localized>;
 
 const bbox = (key: FieldKey): Bbox => FIELDS_BY_KEY[key].bbox;
 
@@ -78,50 +90,67 @@ function Divider({ y }: { y: number }) {
 }
 
 export function RightColumn2Decoration() {
+  const locale = useSheetLocale();
+  const t = (text: Localized) => translate(text, locale);
   const alignment = bbox("alignment");
   const equipment = bbox("equipment");
   const attunement1 = bbox("attunement_1");
   return (
     <g className="sheet-page2-right">
       <g className="sheet-appearance">
-        <Frame frame={FRAMES.appearance} title="Aspecto" />
+        <Frame frame={FRAMES.appearance} title={t(TEXT.appearance)} />
         <DotsArea areaKey="appearance" />
       </g>
 
       <g className="sheet-backstory">
-        <Frame frame={FRAMES.backstory} title="Historia y personalidad" />
+        <Frame frame={FRAMES.backstory} title={t(TEXT.backstory)} />
         <DotsArea areaKey="backstory_personality" />
         <Caption
           x={alignment[0] + 0.5}
           y={alignment[1] + alignment[3] + 6.3}
-          text="Alineamiento"
+          text={t(TEXT.alignment)}
           size={5.6}
           weight={600}
         />
       </g>
 
       <g className="sheet-languages">
-        <Frame frame={FRAMES.languages} title="Idiomas" />
+        <Frame frame={FRAMES.languages} title={t(TEXT.languages)} />
         <DotsArea areaKey="languages" />
       </g>
 
       <g className="sheet-equipment">
-        <Frame frame={FRAMES.equipment} title="Equipo" />
+        <Frame frame={FRAMES.equipment} title={t(TEXT.equipment)} />
         <DotsArea areaKey="equipment" />
         <Divider y={equipment[1] + equipment[3] + 3} />
-        <Caption x={COL.x + 6} y={attunement1[1] - 3.2} text="Sintonización" size={5.2} weight={600} />
+        <Caption
+          x={COL.x + 6}
+          y={attunement1[1] - 3.2}
+          text={t(TEXT.attunement)}
+          size={5.2}
+          weight={600}
+          maxWidth={COL.w - 12}
+        />
       </g>
 
       <g className="sheet-coins">
-        <Frame frame={FRAMES.coins} title="Monedas" />
+        <Frame frame={FRAMES.coins} title={t(TEXT.coins)} />
         {COINS.map(({ coinKey, abbr, name }) => {
           const [x, y, w, h] = bbox(coinKey);
           const cx = x + w / 2;
           return (
             <g key={coinKey}>
-              <Caption x={cx} y={y - 7} text={abbr} size={6} weight={700} anchor="middle" />
+              <Caption x={cx} y={y - 7} text={t(abbr)} size={6} weight={700} anchor="middle" />
               <Box x={x - 2} y={y - 4} w={w + 4} h={h + 8} bevel={3} strokeWidth={0.9} />
-              <Caption x={cx} y={y + h + 11.5} text={name} size={4.6} anchor="middle" uppercase={false} />
+              <Caption
+                x={cx}
+                y={y + h + 11.5}
+                text={t(name)}
+                size={4.6}
+                anchor="middle"
+                uppercase={false}
+                maxWidth={w + 6}
+              />
             </g>
           );
         })}
@@ -132,9 +161,9 @@ export function RightColumn2Decoration() {
 
 const SECTION_SET: ReadonlySet<string> = new Set(RIGHT_COLUMN_2_SECTIONS);
 
-export function renderRightColumn2(field: Field): ReactNode | undefined {
+export function renderRightColumn2(field: Field, locale: Locale = DEFAULT_LOCALE): ReactNode | undefined {
   if (!SECTION_SET.has(field.section)) return undefined;
-  const aria = accessibleName(field);
+  const aria = accessibleName(field, locale);
   if (field.type === "checkbox") return <Marker field={field} ariaLabel={aria} shape="diamond" />;
   if (field.multiline) return <TextArea field={field} ariaLabel={aria} size={7} />;
   if (field.section === "coins") return <TextField field={field} ariaLabel={aria} number size={8} />;

@@ -1,14 +1,20 @@
 "use client";
 
+import type { Localized } from "@repo/i18n";
 import { useId, type CSSProperties, type KeyboardEvent } from "react";
-import { useField } from "../state";
+import { useField, useSheetLocale } from "../state";
 import type { Field, Shape } from "../types";
 import { joinClasses, positionStyle } from "./controls-common";
 
 /** Clave donde se guarda el segundo nivel (pericia) de un marcador triestado. Es dato de la app, no del PDF. */
 export const skillKey = (key: string): string => `extra.expertise.${key}`;
 
-const TRI_STATE_LABELS = ["sin competencia", "competencia", "pericia"] as const;
+/** Estado de un marcador triestado, para lectores de pantalla. */
+const TRI_STATE_LABELS: Localized<readonly [string, string, string]> = {
+  es: ["sin competencia", "competencia", "pericia"],
+  en: ["not proficient", "proficiency", "expertise"],
+  pt: ["sem proficiência", "proficiência", "especialização"],
+};
 
 export interface MarkerProps {
   field: Field;
@@ -43,6 +49,7 @@ export function Marker({
   const [value, setValue] = useField(field.key);
   const [extra, setExtra] = useField(skillKey(field.key));
   const stateId = useId();
+  const locale = useSheetLocale();
   const checked = value === true;
   const state: 0 | 1 | 2 = !checked ? 0 : triState && extra === true ? 2 : 1;
 
@@ -91,7 +98,7 @@ export function Marker({
       <span className="sheet-marker__drawing" aria-hidden />
       {triState && (
         <span id={stateId} className="sheet-visually-hidden">
-          {TRI_STATE_LABELS[state]}
+          {TRI_STATE_LABELS[locale][state]}
         </span>
       )}
     </label>

@@ -89,27 +89,63 @@ export const captionWidth = (text: string, size: number): number =>
   [...text].reduce((a, c) => a + (c === " " ? 0.4 : /[MW]/i.test(c) ? 1.06 : /[IJ.,:]/i.test(c) ? 0.46 : 0.84), 0) *
   size;
 
+/** Ancho aproximado de un texto en minúscula sin tracking (Montserrat Medium), en pt. */
+const lowercaseWidth = (text: string, size: number): number =>
+  [...text].reduce(
+    (a, c) =>
+      a +
+      (c === " "
+        ? 0.27
+        : /[.,:;'/()]/.test(c)
+          ? 0.3
+          : /[ijlftr]/.test(c)
+            ? 0.33
+            : /[mwMW]/.test(c)
+              ? 0.9
+              : /\p{Lu}|\d/u.test(c)
+                ? 0.72
+                : 0.58),
+    0,
+  ) * size;
+
+/**
+ * Ancho aproximado de un rótulo tal como lo dibuja `Caption` / `Heading`: en mayúsculas con tracking
+ * (`captionWidth`) o, con `uppercase` en false, en minúscula sin tracking. Sirve para achicar textos que no entran
+ * (las traducciones suelen ser más largas que el español).
+ */
+export const textWidth = (text: string, size: number, uppercase = true): number =>
+  uppercase ? captionWidth(text.toUpperCase(), size) : lowercaseWidth(text, size);
+
+/** Cuerpo que hace entrar `text` (cada línea, si tiene `\n`) en `maxWidth` sin pasar de `size`. */
+export const fitSize = (text: string, size: number, maxWidth: number, uppercase = true): number => {
+  const width = Math.max(...text.split("\n").map((l) => textWidth(l, size, uppercase)));
+  return width > maxWidth ? Math.floor((size * maxWidth * 100) / width) / 100 : size;
+};
+
 /**
  * Rótulo de sección centrado arriba de una caja. Remate: rombo sobre el borde, rótulo flanqueado por rombitos,
  * y debajo un filete en huso que se abre desde un rombo central hacia dos puntas.
+ * Si el rótulo no entra en la caja (p. ej. una traducción larga) se achica el cuerpo; línea base y filete no se mueven.
  */
 export function Heading({
   x,
   y,
   w,
   text,
-  size = 7.5,
+  size: requested = 7.5,
   baseline,
   rule = true,
   finial = true,
 }: HeadingProps) {
   const cx = x + w / 2;
   const lines = text.split("\n");
-  const y0 = y + (baseline ?? size * 1.55);
-  const yb = y0 + (lines.length - 1) * size * 1.22; // base de la última línea
-  const half = Math.max(...lines.map((l) => captionWidth(l, size))) / 2;
-  const yr = yb + size * 0.62; // filete
   const margin = Math.min(10, w * 0.06);
+  const maxWidth = w - 2 * margin;
+  const size = fitSize(text, requested, maxWidth);
+  const y0 = y + (baseline ?? requested * 1.55);
+  const yb = y0 + (lines.length - 1) * requested * 1.22; // base de la última línea
+  const half = Math.max(...lines.map((l) => textWidth(l, size))) / 2;
+  const yr = yb + requested * 0.62; // filete
   const flank = cx + half + 5 < x + w - margin ? half + 5 : null;
   return (
     <g {...decorative} className="sheet-heading">
@@ -124,6 +160,7 @@ export function Heading({
         x={r2(cx + size * 0.06)}
         y={r2(y0)}
         textAnchor="middle"
+        data-max-width={r2(maxWidth)}
         style={{
           ...inkFill,
           fontSize: size,
@@ -133,7 +170,7 @@ export function Heading({
         }}
       >
         {lines.map((l, i) => (
-          <tspan key={i} x={r2(cx + size * 0.06)} y={r2(y0 + i * size * 1.22)}>
+          <tspan key={i} x={r2(cx + size * 0.06)} y={r2(y0 + i * requested * 1.22)}>
             {l.toUpperCase()}
           </tspan>
         ))}
@@ -366,10 +403,22 @@ export interface CaptionProps {
   anchor?: "start" | "middle" | "end";
   /** Por defecto true: MAYÚSCULAS con tracking 0,08em. Con false, minúscula sin tracking (ítems de habilidad). */
   uppercase?: boolean;
+  /** Ancho disponible en pt. Si el texto no entra se achica el cuerpo (ver `fitSize`). */
+  maxWidth?: number;
 }
 
 /** Rótulo de campo en SVG (Montserrat Medium MAYÚSCULAS 5,5 pt). Decorativo: el nombre accesible va en el control. */
-export function Caption({ x, y, text, size = 5.5, weight = 500, anchor = "start", uppercase = true }: CaptionProps) {
+export function Caption({
+  x,
+  y,
+  text,
+  size: requested = 5.5,
+  weight = 500,
+  anchor = "start",
+  uppercase = true,
+  maxWidth,
+}: CaptionProps) {
+  const size = maxWidth === undefined ? requested : fitSize(text, requested, maxWidth, uppercase);
   return (
     <text
       {...decorative}
@@ -377,6 +426,7 @@ export function Caption({ x, y, text, size = 5.5, weight = 500, anchor = "start"
       x={r2(x)}
       y={r2(y)}
       textAnchor={anchor}
+      data-max-width={maxWidth === undefined ? undefined : r2(maxWidth)}
       style={{
         ...inkFill,
         fontSize: size,

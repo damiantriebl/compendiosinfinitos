@@ -10,9 +10,11 @@
  * Los marcos se midieron sobre ov-1.png (838 px ≙ 603,12 pt). Cajas de valor, rótulos de columna y retículas
  * se derivan de los bbox del mapa, así envuelven a los campos sin moverlos.
  */
+import { DEFAULT_LOCALE, translate, type Locale, type Localized } from "@repo/i18n";
 import type { ReactNode } from "react";
 import { FIELDS_BY_KEY, type FieldKey } from "../../generated/fields.gen";
-import { accessibleName } from "../../page/ControlLayer";
+import { accessibleName } from "../../localization";
+import { useSheetLocale } from "../../state";
 import { TextArea } from "../../primitives/text-area";
 import { TextField } from "../../primitives/text-field";
 import { Box, Caption, captionWidth, Heading } from "../../primitives/decoration";
@@ -34,22 +36,31 @@ export const RIGHT_COLUMN_SECTIONS = [
 /** Bordes de la columna derecha (pt). */
 const COL = { x: 221.5, end: 591.5 } as const;
 
-const STATS: readonly { statKey: FieldKey; title: string }[] = [
-  { statKey: "initiative", title: "Iniciativa" },
-  { statKey: "speed", title: "Velocidad" },
-  { statKey: "size", title: "Tamaño" },
-  { statKey: "passive_perception", title: "Percepción pasiva" },
+const STATS: readonly { statKey: FieldKey; title: Localized }[] = [
+  { statKey: "initiative", title: { es: "Iniciativa", en: "Initiative", pt: "Iniciativa" } },
+  { statKey: "speed", title: { es: "Velocidad", en: "Speed", pt: "Deslocamento" } },
+  { statKey: "size", title: { es: "Tamaño", en: "Size", pt: "Tamanho" } },
+  { statKey: "passive_perception", title: { es: "Percepción pasiva", en: "Passive Perception", pt: "Percepção Passiva" } },
 ];
 /** Caja de cada stat: centrada en su campo. */
 const STAT = { y: 111.5, w: 84, h: 44.5 } as const;
 
 const WEAPONS_FRAME: Bbox = [COL.x, 164, COL.end - COL.x, 155];
-const WEAPON_COLUMNS: readonly { cell: string; title: string }[] = [
-  { cell: "name", title: "Nombre" },
-  { cell: "attack_bonus_dc", title: "Bonif. atq./CD" },
-  { cell: "damage_type", title: "Daño y tipo" },
-  { cell: "notes", title: "Notas" },
+const WEAPON_COLUMNS: readonly { cell: string; title: Localized }[] = [
+  { cell: "name", title: { es: "Nombre", en: "Name", pt: "Nome" } },
+  // «Bônus de Ataque/CD» no entra en la columna: se abrevia como el español.
+  { cell: "attack_bonus_dc", title: { es: "Bonif. atq./CD", en: "Atk Bonus/DC", pt: "Bônus Atq./CD" } },
+  { cell: "damage_type", title: { es: "Daño y tipo", en: "Damage & Type", pt: "Dano e Tipo" } },
+  { cell: "notes", title: { es: "Notas", en: "Notes", pt: "Notas" } },
 ];
+
+/** Títulos de las cajas. */
+const TEXT = {
+  weapons: { es: "Armas y trucos de daño", en: "Weapons & Damage Cantrips", pt: "Armas e Truques de Dano" },
+  classFeatures: { es: "Rasgos de clase", en: "Class Features", pt: "Características de Classe" },
+  speciesTraits: { es: "Atributos de especie", en: "Species Traits", pt: "Traços de Espécie" },
+  feats: { es: "Dotes", en: "Feats", pt: "Talentos" },
+} as const satisfies Record<string, Localized>;
 
 const FEATURES_FRAME: Bbox = [COL.x, 327.5, COL.end - COL.x, 232];
 const SPECIES_FRAME: Bbox = [COL.x, 568.5, 178, 195];
@@ -66,7 +77,8 @@ const bbox = (key: string): Bbox => {
 /** Cuerpo del título que entra en `width` sin pasar de `max`. */
 const fittingSize = (text: string, width: number, max: number) => Math.min(max, width / captionWidth(text, 1));
 
-function StatBox({ statKey, title }: { statKey: FieldKey; title: string }) {
+function StatBox({ statKey, title: localized }: { statKey: FieldKey; title: Localized }) {
+  const title = translate(localized, useSheetLocale());
   const [fx, fy, fw, fh] = bbox(statKey);
   const x = fx + fw / 2 - STAT.w / 2;
   return (
@@ -111,23 +123,30 @@ function AreaBox({ frame, title, areas, className }: { frame: Bbox; title: strin
 }
 
 function WeaponsTable() {
+  const locale = useSheetLocale();
   const [x, y, w, h] = WEAPONS_FRAME;
   const yColumns = y + 28;
   return (
     <g className="sheet-weapons">
       <Box x={x} y={y} w={w} h={h} bevel={6} double />
-      <Heading x={x} y={y} w={w} text="Armas y trucos de daño" size={7} baseline={11.5} />
-      {WEAPON_COLUMNS.map(({ cell, title }) => (
-        <Caption
-          key={cell}
-          x={bbox(`weapons_and_cantrips.1.${cell}`)[0] + 1.5}
-          y={yColumns}
-          text={title}
-          size={5}
-          weight={600}
-          uppercase={false}
-        />
-      ))}
+      <Heading x={x} y={y} w={w} text={translate(TEXT.weapons, locale)} size={7} baseline={11.5} />
+      {WEAPON_COLUMNS.map(({ cell, title }, i) => {
+        const left = bbox(`weapons_and_cantrips.1.${cell}`)[0] + 1.5;
+        const next = WEAPON_COLUMNS[i + 1];
+        const right = next ? bbox(`weapons_and_cantrips.1.${next.cell}`)[0] : x + w - 6;
+        return (
+          <Caption
+            key={cell}
+            x={left}
+            y={yColumns}
+            text={translate(title, locale)}
+            size={5}
+            weight={600}
+            uppercase={false}
+            maxWidth={right - left - 1}
+          />
+        );
+      })}
       <g {...decorative}>
         <path d={`M${r2(x + 6)},${r2(yColumns + 3)} H${r2(x + w - 6)}`} style={softStroke(0.6)} />
         <path d={diamondPath(x + 6, yColumns + 3, 2, 2)} style={lineFill} />
@@ -139,6 +158,8 @@ function WeaponsTable() {
 
 /** Decoración SVG de la columna derecha de la página 1. */
 export function RightColumnDecoration() {
+  const locale = useSheetLocale();
+  const t = (text: Localized) => translate(text, locale);
   return (
     <g className="sheet-right-column">
       {STATS.map((s) => (
@@ -148,16 +169,16 @@ export function RightColumnDecoration() {
       <AreaBox
         className="sheet-class-features"
         frame={FEATURES_FRAME}
-        title="Rasgos de clase"
+        title={t(TEXT.classFeatures)}
         areas={[bbox("class_features_col1"), bbox("class_features_col2")]}
       />
       <AreaBox
         className="sheet-species"
         frame={SPECIES_FRAME}
-        title="Atributos de especie"
+        title={t(TEXT.speciesTraits)}
         areas={[bbox("species_traits")]}
       />
-      <AreaBox className="sheet-feats" frame={FEATS_FRAME} title="Dotes" areas={[bbox("feats")]} />
+      <AreaBox className="sheet-feats" frame={FEATS_FRAME} title={t(TEXT.feats)} areas={[bbox("feats")]} />
     </g>
   );
 }
@@ -167,9 +188,9 @@ export function RightColumnDecoration() {
 const SECTION_SET: ReadonlySet<string> = new Set(RIGHT_COLUMN_SECTIONS);
 
 /** Stats: número grande. Armas: texto sobre línea. Rasgos, especie y dotes: área de texto. */
-export function renderRightColumn(field: Field): ReactNode | undefined {
+export function renderRightColumn(field: Field, locale: Locale = DEFAULT_LOCALE): ReactNode | undefined {
   if (!SECTION_SET.has(field.section)) return undefined;
-  const aria = accessibleName(field);
+  const aria = accessibleName(field, locale);
   if (field.section === "quick_stats") return <TextField field={field} ariaLabel={aria} number size={12} />;
   if (field.section === "weapons_and_cantrips") {
     const centered = field.key.endsWith(".attack_bonus_dc");

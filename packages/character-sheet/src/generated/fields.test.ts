@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, test } from "vitest";
 import { generate, OUTPUTS, readCheckboxes, readMap } from "../../scripts/gen.mjs";
-import { ACCESSIBLE_NAME, FIELDS, FIELDS_BY_KEY } from "./fields.gen";
+import { LOCALES } from "@repo/i18n";
+import { ACCESSIBLE_NAME, ACCESSIBLE_NAMES, FIELDS, FIELDS_BY_KEY } from "./fields.gen";
 
 const ROOT = resolve(__dirname, "../../../..");
 const read = (path: string) => readFileSync(join(ROOT, path), "utf8");
@@ -25,6 +26,12 @@ describe("generated fields", () => {
     expect(new Set(FIELDS.map((f) => f.pdfId)).size).toBe(410);
     expect(new Set(Object.values(ACCESSIBLE_NAME)).size).toBe(410);
     expect(Object.keys(FIELDS_BY_KEY)).toHaveLength(410);
+  });
+
+  test.each(LOCALES)("accessible names are unique in %s", (locale) => {
+    const names = ACCESSIBLE_NAMES[locale];
+    expect(Object.keys(names)).toHaveLength(410);
+    expect(new Set(Object.values(names)).size).toBe(410);
   });
 
   test("table keys and shapes", () => {

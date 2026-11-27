@@ -1,3 +1,5 @@
+"use client";
+
 /**
  * Cabecera de la página 1 (T5): identidad, nivel/PX, clase de armadura, puntos de golpe, dados de golpe,
  * tiradas de salvación contra muerte y la banda divisoria.
@@ -6,13 +8,13 @@
  * - `renderHeader`: render por campo para `ControlLayer`; `undefined` fuera de estas secciones.
  *
  * Toda la geometría sale de los bbox del mapa (ver `FIELDS_BY_KEY`) medidos contra `ov-1.png`.
- * Sin directiva "use client": la decoración sirve en server components; los controles se usan dentro
- * de `ControlLayer`, que ya es cliente.
+ * Es "use client" porque la decoración lee el idioma del contexto (`useSheetLocale`).
  */
+import { DEFAULT_LOCALE, translate, type Locale, type Localized } from "@repo/i18n";
 import type { ReactNode } from "react";
-import { useField } from "../../state";
+import { useField, useSheetLocale } from "../../state";
 import { position } from "../../measurements";
-import { accessibleName } from "../../page/ControlLayer";
+import { accessibleName } from "../../localization";
 import { ArmorClassShield, Band, Box, Caption, Heading, Medallion } from "../../primitives/decoration";
 import { TextField } from "../../primitives/text-field";
 import { Marker } from "../../primitives/marker";
@@ -51,13 +53,32 @@ const VITALS = { x: 373, w: 221, div1: 487, div2: 537 } as const;
 const SHIELD_DIAMOND: Bbox = [336, 72, 8, 8];
 
 /** Líneas de escritura del bloque de identidad: [x1, x2, y] y su rótulo debajo. */
-const IDENTITY_LINES: { x1: number; x2: number; y: number; caption: string }[] = [
-  { x1: 25, x2: 250, y: 30.5, caption: "Nombre del personaje" },
-  { x1: 25, x2: 143, y: 51.5, caption: "Trasfondo" },
-  { x1: 148, x2: 250, y: 51.5, caption: "Clase" },
-  { x1: 25, x2: 143, y: 72.5, caption: "Especie" },
-  { x1: 148, x2: 250, y: 72.5, caption: "Subclase" },
+const IDENTITY_LINES: { x1: number; x2: number; y: number; caption: Localized }[] = [
+  { x1: 25, x2: 250, y: 30.5, caption: { es: "Nombre del personaje", en: "Character Name", pt: "Nome do Personagem" } },
+  { x1: 25, x2: 143, y: 51.5, caption: { es: "Trasfondo", en: "Background", pt: "Antecedente" } },
+  { x1: 148, x2: 250, y: 51.5, caption: { es: "Clase", en: "Class", pt: "Classe" } },
+  { x1: 25, x2: 143, y: 72.5, caption: { es: "Especie", en: "Species", pt: "Espécie" } },
+  { x1: 148, x2: 250, y: 72.5, caption: { es: "Subclase", en: "Subclass", pt: "Subclasse" } },
 ];
+
+/** Textos de la decoración. */
+const TEXT = {
+  level: { es: "Nivel", en: "Level", pt: "Nível" },
+  xp: { es: "PX", en: "XP", pt: "XP" },
+  // «Clase de armadura» en dos renglones dentro del escudo.
+  armorClass1: { es: "Clase de", en: "Armor", pt: "Classe de" },
+  armorClass2: { es: "Armadura", en: "Class", pt: "Armadura" },
+  shield: { es: "Escudo", en: "Shield", pt: "Escudo" },
+  hitPoints: { es: "Puntos de golpe", en: "Hit Points", pt: "Pontos de Vida" },
+  current: { es: "Actuales", en: "Current", pt: "Atuais" },
+  temp: { es: "Temp", en: "Temp", pt: "Temp." },
+  max: { es: "Máx.", en: "Max", pt: "Máx." },
+  hitDice: { es: "Dados de\ngolpe", en: "Hit\nDice", pt: "Dados de\nVida" },
+  spent: { es: "Gastados", en: "Spent", pt: "Gastos" },
+  deathSaves: { es: "T.S.\ncontra\nmuerte", en: "Death\nSaves", pt: "Testes\ncontra a\nMorte" },
+  successes: { es: "Éxitos", en: "Successes", pt: "Sucessos" },
+  failures: { es: "Fallos", en: "Failures", pt: "Falhas" },
+} as const satisfies Record<string, Localized>;
 
 /** Separación entre la línea de escritura y la línea base del rótulo. */
 const BELOW_LINE = 6.3;
@@ -85,6 +106,8 @@ const line = (x1: number, x2: number, y: number, width = 0.8) => (
 
 /** Fragmento SVG de la cabecera de la página 1. Va dentro del `<svg>` de la página, después de `SheetDefs`. */
 export function HeaderDecoration() {
+  const locale = useSheetLocale();
+  const t = (text: Localized) => translate(text, locale);
   const height = BOTTOM - TOP;
   const deathCx = (VITALS.div2 + VITALS.x + VITALS.w) / 2;
   return (
@@ -93,25 +116,32 @@ export function HeaderDecoration() {
       <Box x={IDENTITY.x} y={TOP} w={IDENTITY.w} h={height} double bevel={6} />
       <CornerFinial x={IDENTITY.x} y={TOP} side={1} />
       {IDENTITY_LINES.map((l) => (
-        <g key={l.caption}>
+        <g key={l.caption.es}>
           {line(l.x1, l.x2, l.y)}
-          <Caption x={l.x1 + 0.5} y={l.y + BELOW_LINE} text={l.caption} size={5.8} weight={600} />
+          <Caption
+            x={l.x1 + 0.5}
+            y={l.y + BELOW_LINE}
+            text={t(l.caption)}
+            size={5.8}
+            weight={600}
+            maxWidth={l.x2 - l.x1 - 1}
+          />
         </g>
       ))}
 
       {/* ---------------- Nivel / PX (tapa el borde derecho de la identidad) */}
       <Medallion x={MEDALLION.x} y={MEDALLION.y} w={MEDALLION.w} h={MEDALLION.h} divider={0.605} />
       <Box x={261} y={26.5} w={30} h={20} bevel={3} strokeWidth={0.9} />
-      <Caption x={277} y={53} text="Nivel" size={5.6} weight={600} anchor="middle" />
+      <Caption x={277} y={53} text={t(TEXT.level)} size={5.6} weight={600} anchor="middle" maxWidth={34} />
       {line(260, 294, 69.5, 0.7)}
-      <Caption x={277} y={75.6} text="PX" size={5.6} weight={600} anchor="middle" />
+      <Caption x={277} y={75.6} text={t(TEXT.xp)} size={5.6} weight={600} anchor="middle" maxWidth={30} />
 
       {/* ---------------- Clase de armadura */}
       <ArmorClassShield x={SHIELD.x} y={SHIELD.y} w={SHIELD.w} h={SHIELD.h} />
-      <Caption x={340} y={20.6} text="Clase de" size={6.1} weight={700} anchor="middle" />
-      <Caption x={340} y={27.2} text="Armadura" size={6.1} weight={700} anchor="middle" />
+      <Caption x={340} y={20.6} text={t(TEXT.armorClass1)} size={6.1} weight={700} anchor="middle" maxWidth={46} />
+      <Caption x={340} y={27.2} text={t(TEXT.armorClass2)} size={6.1} weight={700} anchor="middle" maxWidth={46} />
       <Box x={318} y={29} w={41} h={28} bevel={3} strokeWidth={0.7} />
-      <Caption x={340} y={67.6} text="Escudo" size={5} anchor="middle" />
+      <Caption x={340} y={67.6} text={t(TEXT.shield)} size={5} anchor="middle" maxWidth={36} />
       <path
         d={diamondPath(SHIELD_DIAMOND[0] + 4, SHIELD_DIAMOND[1] + 4, 8, 8)}
         style={{ ...lineStroke(0.9), ...paperFill, stroke: "var(--sheet-ink)" }}
@@ -127,33 +157,33 @@ export function HeaderDecoration() {
         </g>
       ))}
 
-      <Heading x={VITALS.x} y={TOP} w={VITALS.div1 - VITALS.x} text="Puntos de golpe" size={8} />
+      <Heading x={VITALS.x} y={TOP} w={VITALS.div1 - VITALS.x} text={t(TEXT.hitPoints)} size={8} />
       <path d={`M432.5,${TOP + 24} V79`} style={softStroke(0.7)} />
       {line(379, 427, 72)}
-      <Caption x={379.5} y={78.3} text="Actuales" size={5.6} weight={600} />
+      <Caption x={379.5} y={78.3} text={t(TEXT.current)} size={5.6} weight={600} maxWidth={47} />
       {line(438, 482, 50)}
-      <Caption x={438.5} y={56.3} text="Temp" size={5.6} weight={600} />
+      <Caption x={438.5} y={56.3} text={t(TEXT.temp)} size={5.6} weight={600} maxWidth={43} />
       {line(438, 482, 72)}
-      <Caption x={438.5} y={78.3} text="Máx." size={5.6} weight={600} />
+      <Caption x={438.5} y={78.3} text={t(TEXT.max)} size={5.6} weight={600} maxWidth={43} />
 
       <Heading
         x={VITALS.div1}
         y={TOP}
         w={VITALS.div2 - VITALS.div1}
-        text={"Dados de\ngolpe"}
+        text={t(TEXT.hitDice)}
         size={6.3}
         baseline={10}
       />
       {line(490, 534, 50)}
-      <Caption x={491} y={56.3} text="Gastados" size={5.6} weight={600} />
+      <Caption x={491} y={56.3} text={t(TEXT.spent)} size={5.6} weight={600} maxWidth={43} />
       {line(490, 534, 72)}
-      <Caption x={491} y={78.3} text="Máx." size={5.6} weight={600} />
+      <Caption x={491} y={78.3} text={t(TEXT.max)} size={5.6} weight={600} maxWidth={43} />
 
       <Heading
         x={VITALS.div2}
         y={TOP}
         w={VITALS.x + VITALS.w - VITALS.div2}
-        text={"T.S.\ncontra\nmuerte"}
+        text={t(TEXT.deathSaves)}
         size={6.1}
         baseline={8.8}
       />
@@ -164,8 +194,8 @@ export function HeaderDecoration() {
           <path d={diamondPath(578, y, 3, 3)} style={lineFill} />
         </g>
       ))}
-      <Caption x={deathCx - 1.5} y={56.3} text="Éxitos" size={5.6} weight={600} anchor="middle" />
-      <Caption x={deathCx - 1.5} y={78.3} text="Fallos" size={5.6} weight={600} anchor="middle" />
+      <Caption x={deathCx - 1.5} y={56.3} text={t(TEXT.successes)} size={5.6} weight={600} anchor="middle" maxWidth={50} />
+      <Caption x={deathCx - 1.5} y={78.3} text={t(TEXT.failures)} size={5.6} weight={600} anchor="middle" maxWidth={50} />
 
       {/* ---------------- Banda divisoria (y ≈ 89–101) */}
       <Band x={8} y={89.5} w={587} h={12} cartouche={150} />
@@ -178,13 +208,14 @@ export function HeaderDecoration() {
 /** Rombo «Escudo» de la clase de armadura: casilla real sin `data-pdf-id` (no existe en el PDF). */
 function ShieldMarker() {
   const [value, setValue] = useField(SHIELD_KEY);
+  const locale = useSheetLocale();
   const checked = value === true;
   return (
     <span className="sheet-marker" data-shape="diamond" data-state={checked ? 1 : 0} style={position(SHIELD_DIAMOND)}>
       <input
         type="checkbox"
         name={SHIELD_KEY}
-        aria-label="Escudo"
+        aria-label={translate(TEXT.shield, locale)}
         checked={checked}
         onChange={() => setValue(!checked)}
         className="sheet-control sheet-marker__input"
@@ -206,9 +237,9 @@ const SIZE: Record<string, number> = {
 };
 
 /** Controles de la cabecera. Devuelve `undefined` para campos de otras secciones (control genérico). */
-export function renderHeader(field: Field): ReactNode | undefined {
+export function renderHeader(field: Field, locale: Locale = DEFAULT_LOCALE): ReactNode | undefined {
   if (!SECTIONS.has(field.section)) return undefined;
-  const aria = accessibleName(field);
+  const aria = accessibleName(field, locale);
   if (field.type === "checkbox") {
     return <Marker field={field} ariaLabel={aria} shape="diamond" />;
   }
