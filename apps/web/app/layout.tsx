@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
 import { Bodoni_Moda, Courier_Prime, EB_Garamond } from "next/font/google";
-import { FiltrosPergamino } from "@repo/ui/components/filtros-pergamino";
-import { Textura } from "./_compendio/FiltrosPergamino";
-import { Cabecera, Pie } from "./_compendio/Marco";
+import { ParchmentFilters } from "@repo/ui/components/parchment-filters";
+import { Texture } from "./_compendium/decorations";
+import { Footer, Header } from "./_compendium/frame";
 import "./globals.css";
 
 const bodoni = Bodoni_Moda({
   subsets: ["latin"],
   style: ["normal", "italic"],
-  variable: "--fuente-bodoni",
+  variable: "--typeface-bodoni",
 });
 const garamond = EB_Garamond({
   subsets: ["latin"],
   style: ["normal", "italic"],
-  variable: "--fuente-garamond",
+  variable: "--typeface-garamond",
 });
 const courier = Courier_Prime({
   subsets: ["latin"],
   weight: ["400", "700"],
-  variable: "--fuente-courier",
+  variable: "--typeface-courier",
 });
 
 export const metadata: Metadata = {
@@ -30,13 +30,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="es" className={`${bodoni.variable} ${garamond.variable} ${courier.variable}`}>
       <body>
-        <div className="ci-marco">
-          <FiltrosPergamino />
-          <Textura capa="manchas" />
-          <Cabecera />
+        <div className="ci-frame">
+          <ParchmentFilters />
+          <Texture layer="stains" />
+          <Header />
           {children}
-          <Pie />
-          <Textura capa="grano" />
+          <Footer />
+          <Texture layer="grain" />
         </div>
       </body>
     </html>

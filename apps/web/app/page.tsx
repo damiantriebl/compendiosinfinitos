@@ -2,14 +2,14 @@ import { buttonVariants } from "@repo/ui/components/button";
 import { Card } from "@repo/ui/components/card";
 import { Separator } from "@repo/ui/components/separator";
 import Link from "next/link";
-import { Ondas } from "./_compendio/FiltrosPergamino";
-import { TarjetaDestacada, TarjetaTomo } from "./_compendio/Marco";
-import { TOMOS } from "./_compendio/tomos";
+import { Waves } from "./_compendium/decorations";
+import { FeaturedTomeCard, TomeCard } from "./_compendium/frame";
+import { TOMES } from "./_compendium/tomes";
 
-const principal = TOMOS.find((t) => t.destacado);
-const resto = TOMOS.filter((t) => !t.destacado);
+const featured = TOMES.find((t) => t.featured);
+const rest = TOMES.filter((t) => !t.featured);
 
-function RosaDeLosVientos() {
+function CompassRose() {
   return (
     <svg aria-hidden="true" viewBox="0 0 520 520" fill="none" stroke="#6b5a3e" strokeWidth={1} style={{ display: "block", width: "100%", height: "auto" }}>
       <circle cx="260" cy="260" r="252" />
@@ -36,51 +36,51 @@ function RosaDeLosVientos() {
   );
 }
 
-function Paleta({ colores }: { colores: string[] }) {
+function Palette({ colors }: { colors: string[] }) {
   return (
-    <div aria-hidden="true" className="ci-paleta">
-      {colores.map((c) => (
+    <div aria-hidden="true" className="ci-palette">
+      {colors.map((c) => (
         <span key={c} style={{ background: c }} />
       ))}
     </div>
   );
 }
 
-function Miniaturas() {
+function Thumbnails() {
   return (
-    <div aria-hidden="true" className="ci-miniaturas">
-      <span className="ci-rayado" />
-      <span className="ci-rayado" />
+    <div aria-hidden="true" className="ci-thumbnails">
+      <span className="ci-hatched" />
+      <span className="ci-hatched" />
     </div>
   );
 }
 
-function Lamina() {
+function Plate() {
   return (
-    <figure className="ci-rayado ci-lamina">
-      <figcaption className="rotulo">Ilustración de la criatura</figcaption>
+    <figure className="ci-hatched ci-plate">
+      <figcaption className="eyebrow">Ilustración de la criatura</figcaption>
     </figure>
   );
 }
 
-export default function Inicio() {
+export default function Home() {
   return (
     <main>
       <section className="relative z-1 mt-6">
-        <Ondas style={{ bottom: 0, height: 230 }} />
-        <div className="ci-contenedor ci-portada__cuerpo">
-          <div className="ci-portada__texto">
+        <Waves style={{ bottom: 0, height: 230 }} />
+        <div className="ci-container ci-hero__body">
+          <div className="ci-hero__text">
             <div className="flex flex-wrap items-center gap-4">
-              <Paleta colores={["#2b2118", "#6b5a3e", "#8f3324", "#2f6462", "#f7f1e1"]} />
-              <span className="rotulo text-tinta-suave">Índice general</span>
+              <Palette colors={["#2b2118", "#6b5a3e", "#8f3324", "#2f6462", "#f7f1e1"]} />
+              <span className="eyebrow text-ink-soft">Índice general</span>
             </div>
-            <h1 className="display ci-portada__titulo">
+            <h1 className="display ci-hero__title">
               <span className="uppercase">Compendios</span>
               <br />
               <em className="font-normal italic">Infinitos</em>
             </h1>
             <Separator className="max-w-140" />
-            <p className="ci-portada__bajada">
+            <p className="ci-hero__lede">
               Civiles, forja, herbolario, arcana y bestiario para tu mesa de rol, en un solo compendio.
             </p>
             <div className="flex flex-wrap gap-3">
@@ -92,31 +92,31 @@ export default function Inicio() {
               </a>
             </div>
           </div>
-          <div aria-hidden="true" className="ci-portada__rosa">
-            <RosaDeLosVientos />
+          <div aria-hidden="true" className="ci-hero__compass">
+            <CompassRose />
           </div>
         </div>
       </section>
 
-      <section id="tomos" aria-labelledby="tomos-titulo" className="ci-contenedor mt-10 scroll-mt-6">
-        <div className="ci-seccion-titulo">
-          <h2 id="tomos-titulo" className="display ci-h2">
+      <section id="tomos" aria-labelledby="tomes-title" className="ci-container mt-10 scroll-mt-6">
+        <div className="ci-section-title">
+          <h2 id="tomes-title" className="display ci-h2">
             Los tomos
           </h2>
-          <span className="rotulo text-tinta-suave">Cinco tomos, un compendio</span>
+          <span className="eyebrow text-ink-soft">Cinco tomos, un compendio</span>
         </div>
-        {principal && <TarjetaDestacada tomo={principal} />}
-        <div className="ci-tomos">
-          {resto.map((t) => (
-            <TarjetaTomo key={t.slug} tomo={t} />
+        {featured && <FeaturedTomeCard tome={featured} />}
+        <div className="ci-tomes">
+          {rest.map((t) => (
+            <TomeCard key={t.slug} tome={t} />
           ))}
         </div>
       </section>
 
-      <section aria-labelledby="bestiario-titulo" className="mt-24">
-        <div className="ci-contenedor">
-          <div className="ci-seccion-titulo">
-            <h2 id="bestiario-titulo" className="display ci-h2">
+      <section aria-labelledby="bestiary-title" className="mt-24">
+        <div className="ci-container">
+          <div className="ci-section-title">
+            <h2 id="bestiary-title" className="display ci-h2">
               Del bestiario
             </h2>
             <Link href="/bestiario" className={buttonVariants({ variant: "link", size: "inline", className: "text-[13px]" })}>
@@ -125,13 +125,13 @@ export default function Inicio() {
           </div>
         </div>
 
-        <article className="ci-contenedor mt-7">
-          <Card superficie="aguada">
-            <Ondas style={{ top: 316, height: 140, opacity: 0.8 }} />
-            <div className="ci-ficha__fila items-start">
+        <article className="ci-container mt-7">
+          <Card surface="wash">
+            <Waves style={{ top: 316, height: 140, opacity: 0.8 }} />
+            <div className="ci-entry__row items-start">
               <div className="flex max-w-55 flex-[1_1_180px] flex-col gap-4">
-                <Paleta colores={["#2b2118", "#7a5a16", "#c8922e", "#e9dcb4", "#55676b"]} />
-                <p className="rotulo m-0 leading-[1.6] tracking-[0.12em] text-tinta-media">
+                <Palette colors={["#2b2118", "#7a5a16", "#c8922e", "#e9dcb4", "#55676b"]} />
+                <p className="eyebrow m-0 leading-[1.6] tracking-[0.12em] text-ink-medium">
                   Espíritu menor
                   <br />
                   Caminos y cruces
@@ -139,11 +139,11 @@ export default function Inicio() {
                   Activa al anochecer
                 </p>
               </div>
-              <Lamina />
+              <Plate />
               <div className="flex min-w-0 flex-[1_1_340px] flex-col items-start gap-3.5 pt-2">
-                <h3 className="display ci-h3-grande">Farolera</h3>
+                <h3 className="display ci-h3-large">Farolera</h3>
                 <Separator />
-                <p className="ficha-texto max-w-[46ch]">
+                <p className="mono-caps max-w-[46ch]">
                   Enciende los faroles de los cruces que ya nadie recuerda. Quien sigue su luz siempre llega, aunque no adonde quería.
                 </p>
                 <Link href="/bestiario" className={buttonVariants({ variant: "outline" })}>
@@ -151,9 +151,9 @@ export default function Inicio() {
                 </Link>
               </div>
             </div>
-            <div className="ci-ficha__pie">
-              <Miniaturas />
-              <p className="ci-ficha__nota">
+            <div className="ci-entry__footer">
+              <Thumbnails />
+              <p className="ci-entry__note">
                 No ataca si se la saluda por su oficio. Acepta aceite, mecha o una historia a cambio de señalar el camino; miente una vez
                 por viajero, y nunca avisa cuál.
               </p>
@@ -161,33 +161,33 @@ export default function Inicio() {
           </Card>
         </article>
 
-        <article className="ci-contenedor mt-22">
+        <article className="ci-container mt-22">
           <div className="mb-5 flex flex-wrap items-end gap-x-7 gap-y-2">
-            <h3 className="display ci-h3-grande">Cenizo</h3>
+            <h3 className="display ci-h3-large">Cenizo</h3>
             <Separator className="mb-3.5 w-auto flex-[1_1_120px]" />
-            <span className="rotulo mb-2 text-tinta-suave">Bestia mayor · Salinas</span>
+            <span className="eyebrow mb-2 text-ink-soft">Bestia mayor · Salinas</span>
           </div>
-          <Card superficie="aguada">
-            <div className="ci-ficha__fila items-end pt-11 pb-7">
+          <Card surface="wash">
+            <div className="ci-entry__row items-end pt-11 pb-7">
               <div className="flex min-w-0 flex-[1_1_300px] flex-col items-start gap-4 self-start">
-                <Paleta colores={["#3a342c", "#8c8474", "#cfc8b4", "#f4eede", "#8f3324"]} />
-                <p className="ficha-texto max-w-[42ch]">
+                <Palette colors={["#3a342c", "#8c8474", "#cfc8b4", "#f4eede", "#8f3324"]} />
+                <p className="mono-caps max-w-[42ch]">
                   Camina sobre la sal sin dejar huella. Las caravanas le dejan agua dulce en los mojones para que no las siga.
                 </p>
                 <Link href="/bestiario" className={buttonVariants({ variant: "outline" })}>
                   Abrir ficha
                 </Link>
               </div>
-              <Lamina />
+              <Plate />
               <div aria-hidden="true" className="min-w-0 max-w-130 flex-[1_1_320px]">
-                <Salinas />
+                <SaltFlats />
               </div>
             </div>
-            <div className="ci-ficha__pie">
-              <p className="ci-ficha__nota">
+            <div className="ci-entry__footer">
+              <p className="ci-entry__note">
                 Ve por el temblor del suelo, no por los ojos. Quien se queda quieto es, para él, parte del paisaje.
               </p>
-              <Miniaturas />
+              <Thumbnails />
             </div>
           </Card>
         </article>
@@ -196,8 +196,8 @@ export default function Inicio() {
   );
 }
 
-function Salinas() {
-  const vetas = [
+function SaltFlats() {
+  const veins = [
     "M30 400C22 320 66 276 48 200S76 96 40 24",
     "M58 400C70 330 34 282 62 214S110 128 98 52",
     "M92 400C76 336 132 292 114 226S86 134 142 70",
@@ -214,7 +214,7 @@ function Salinas() {
   ];
   return (
     <svg aria-hidden="true" viewBox="0 0 520 400" fill="none" stroke="#6b5a3e" strokeWidth={1} style={{ display: "block", width: "100%", height: "auto" }}>
-      {vetas.map((d) => (
+      {veins.map((d) => (
         <path key={d} d={d} />
       ))}
       <path d="M0 392C80 372 150 398 240 380S400 366 520 388" />

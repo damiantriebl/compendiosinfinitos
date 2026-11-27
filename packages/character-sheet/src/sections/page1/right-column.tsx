@@ -1,0 +1,179 @@
+"use client";
+
+/**
+ * Página 1, columna derecha: stats rápidas (iniciativa, velocidad, tamaño, percepción pasiva), tabla de armas y trucos
+ * de daño, rasgos de clase, atributos de especie y dotes.
+ *
+ * - `RightColumnDecoration`: fragmento SVG en pt (necesita `<SheetDefs/>` aparte por las retículas).
+ * - `renderRightColumn`: controles propios para esas secciones (`undefined` para el resto).
+ *
+ * Los marcos se midieron sobre ov-1.png (838 px ≙ 603,12 pt). Cajas de valor, rótulos de columna y retículas
+ * se derivan de los bbox del mapa, así envuelven a los campos sin moverlos.
+ */
+import type { ReactNode } from "react";
+import { FIELDS_BY_KEY, type FieldKey } from "../../generated/fields.gen";
+import { accessibleName } from "../../page/ControlLayer";
+import { TextArea } from "../../primitives/text-area";
+import { TextField } from "../../primitives/text-field";
+import { Box, Caption, captionWidth, Heading } from "../../primitives/decoration";
+import { Grid } from "../../primitives/grid";
+import { decorative, diamondPath, lineFill, r2, softStroke } from "../../primitives/svg-common";
+import type { Bbox, Field } from "../../types";
+
+/** Secciones del mapa que resuelve este módulo. */
+export const RIGHT_COLUMN_SECTIONS = [
+  "quick_stats",
+  "weapons_and_cantrips",
+  "class_features",
+  "species_traits",
+  "feats",
+] as const;
+
+/* ------------------------------------------------------------- geometría */
+
+/** Bordes de la columna derecha (pt). */
+const COL = { x: 221.5, end: 591.5 } as const;
+
+const STATS: readonly { statKey: FieldKey; title: string }[] = [
+  { statKey: "initiative", title: "Iniciativa" },
+  { statKey: "speed", title: "Velocidad" },
+  { statKey: "size", title: "Tamaño" },
+  { statKey: "passive_perception", title: "Percepción pasiva" },
+];
+/** Caja de cada stat: centrada en su campo. */
+const STAT = { y: 111.5, w: 84, h: 44.5 } as const;
+
+const WEAPONS_FRAME: Bbox = [COL.x, 164, COL.end - COL.x, 155];
+const WEAPON_COLUMNS: readonly { cell: string; title: string }[] = [
+  { cell: "name", title: "Nombre" },
+  { cell: "attack_bonus_dc", title: "Bonif. atq./CD" },
+  { cell: "damage_type", title: "Daño y tipo" },
+  { cell: "notes", title: "Notas" },
+];
+
+const FEATURES_FRAME: Bbox = [COL.x, 327.5, COL.end - COL.x, 232];
+const SPECIES_FRAME: Bbox = [COL.x, 568.5, 178, 195];
+const FEATS_FRAME: Bbox = [405.5, 568.5, COL.end - 405.5, 195];
+
+const bbox = (key: string): Bbox => {
+  const field = FIELDS_BY_KEY[key as FieldKey];
+  if (!field) throw new Error(`Campo inexistente en el mapa: ${key}`);
+  return field.bbox;
+};
+
+/* ------------------------------------------------------------ decoración */
+
+/** Cuerpo del título que entra en `width` sin pasar de `max`. */
+const fittingSize = (text: string, width: number, max: number) => Math.min(max, width / captionWidth(text, 1));
+
+function StatBox({ statKey, title }: { statKey: FieldKey; title: string }) {
+  const [fx, fy, fw, fh] = bbox(statKey);
+  const x = fx + fw / 2 - STAT.w / 2;
+  return (
+    <g className="sheet-stat">
+      <Box x={x} y={STAT.y} w={STAT.w} h={STAT.h} bevel={6} double />
+      <Heading
+        x={x}
+        y={STAT.y}
+        w={STAT.w}
+        text={title}
+        size={fittingSize(title, STAT.w - 12, 6.5)}
+        baseline={9.5}
+      />
+      <Box x={fx - 3} y={fy - 1.5} w={fw + 6} h={fh + 3} bevel={3} strokeWidth={0.8} />
+    </g>
+  );
+}
+
+/** Contorno fino del área escribible con su retícula. */
+function GridArea({ area }: { area: Bbox }) {
+  const [x, y, w, h] = area;
+  return (
+    <g {...decorative}>
+      <Grid x={x} y={y} w={w} h={h} pattern="lines" />
+      <rect x={r2(x)} y={r2(y)} width={r2(w)} height={r2(h)} style={softStroke(0.6)} />
+    </g>
+  );
+}
+
+/** Caja con encabezado y una o más áreas reticuladas (rasgos, especie, dotes). */
+function AreaBox({ frame, title, areas, className }: { frame: Bbox; title: string; areas: Bbox[]; className: string }) {
+  const [x, y, w, h] = frame;
+  return (
+    <g className={className}>
+      <Box x={x} y={y} w={w} h={h} bevel={6} double />
+      <Heading x={x} y={y} w={w} text={title} size={7} baseline={11} />
+      {areas.map((a) => (
+        <GridArea key={a.join(",")} area={a} />
+      ))}
+    </g>
+  );
+}
+
+function WeaponsTable() {
+  const [x, y, w, h] = WEAPONS_FRAME;
+  const yColumns = y + 28;
+  return (
+    <g className="sheet-weapons">
+      <Box x={x} y={y} w={w} h={h} bevel={6} double />
+      <Heading x={x} y={y} w={w} text="Armas y trucos de daño" size={7} baseline={11.5} />
+      {WEAPON_COLUMNS.map(({ cell, title }) => (
+        <Caption
+          key={cell}
+          x={bbox(`weapons_and_cantrips.1.${cell}`)[0] + 1.5}
+          y={yColumns}
+          text={title}
+          size={5}
+          weight={600}
+          uppercase={false}
+        />
+      ))}
+      <g {...decorative}>
+        <path d={`M${r2(x + 6)},${r2(yColumns + 3)} H${r2(x + w - 6)}`} style={softStroke(0.6)} />
+        <path d={diamondPath(x + 6, yColumns + 3, 2, 2)} style={lineFill} />
+        <path d={diamondPath(x + w - 6, yColumns + 3, 2, 2)} style={lineFill} />
+      </g>
+    </g>
+  );
+}
+
+/** Decoración SVG de la columna derecha de la página 1. */
+export function RightColumnDecoration() {
+  return (
+    <g className="sheet-right-column">
+      {STATS.map((s) => (
+        <StatBox key={s.statKey} {...s} />
+      ))}
+      <WeaponsTable />
+      <AreaBox
+        className="sheet-class-features"
+        frame={FEATURES_FRAME}
+        title="Rasgos de clase"
+        areas={[bbox("class_features_col1"), bbox("class_features_col2")]}
+      />
+      <AreaBox
+        className="sheet-species"
+        frame={SPECIES_FRAME}
+        title="Atributos de especie"
+        areas={[bbox("species_traits")]}
+      />
+      <AreaBox className="sheet-feats" frame={FEATS_FRAME} title="Dotes" areas={[bbox("feats")]} />
+    </g>
+  );
+}
+
+/* -------------------------------------------------------------- controles */
+
+const SECTION_SET: ReadonlySet<string> = new Set(RIGHT_COLUMN_SECTIONS);
+
+/** Stats: número grande. Armas: texto sobre línea. Rasgos, especie y dotes: área de texto. */
+export function renderRightColumn(field: Field): ReactNode | undefined {
+  if (!SECTION_SET.has(field.section)) return undefined;
+  const aria = accessibleName(field);
+  if (field.section === "quick_stats") return <TextField field={field} ariaLabel={aria} number size={12} />;
+  if (field.section === "weapons_and_cantrips") {
+    const centered = field.key.endsWith(".attack_bonus_dc");
+    return <TextField field={field} ariaLabel={aria} line size={7} align={centered ? "center" : "left"} />;
+  }
+  return <TextArea field={field} ariaLabel={aria} size={7} />;
+}

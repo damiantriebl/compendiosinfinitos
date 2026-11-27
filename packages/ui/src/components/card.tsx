@@ -4,34 +4,34 @@ import { cn } from "@repo/ui/lib/utils";
 
 /**
  * Tarjeta del compendio. La superficie es una capa decorativa detrás del contenido:
- * - `rasgado`: hoja de papel con borde rasgado y sombra (requiere `<FiltrosPergamino />` en el layout).
- * - `aguada`: mancha de aguada con borde irregular (ídem).
- * - `lisa`: papel liso con filete, sin filtros.
+ * - `torn`: hoja de papel con borde rasgado y sombra (requiere `<ParchmentFilters />` en el layout).
+ * - `wash`: mancha de aguada con borde irregular (ídem).
+ * - `plain`: papel liso con filete, sin filtros.
  */
 const cardVariants = cva("group/card relative isolate flex flex-col text-card-foreground [--card-spacing:--spacing(7)]", {
   variants: {
-    superficie: {
-      rasgado: "",
-      aguada: "",
-      lisa: "rounded-lg border border-sepia/50 bg-card",
+    surface: {
+      torn: "",
+      wash: "",
+      plain: "rounded-lg border border-sepia/50 bg-card",
     },
   },
-  defaultVariants: { superficie: "rasgado" },
+  defaultVariants: { surface: "torn" },
 });
 
 function Card({
   className,
-  superficie = "rasgado",
+  surface = "torn",
   children,
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof cardVariants>) {
   return (
-    <div data-slot="card" data-superficie={superficie} className={cn(cardVariants({ superficie }), className)} {...props}>
-      {superficie !== "lisa" && (
+    <div data-slot="card" data-surface={surface} className={cn(cardVariants({ surface }), className)} {...props}>
+      {surface !== "plain" && (
         <div
           aria-hidden="true"
-          data-slot="card-superficie"
-          className={cn("-z-10", superficie === "rasgado" ? "superficie-rasgado" : "superficie-aguada")}
+          data-slot="card-surface"
+          className={cn("-z-10", surface === "torn" ? "surface-torn" : "surface-wash")}
         />
       )}
       {children}

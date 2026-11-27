@@ -7,7 +7,7 @@
 @import "@repo/ui/globals.css";
 
 @theme {
-  --container-compendio: 1248px;
+  --container-compendium: 1248px;
 }
 
 @layer base {
@@ -20,7 +20,7 @@
 
 @layer components {
   /* ── Marco común ─────────────────────────────────────────── */
-  .ci-marco {
+  .ci-frame {
     position: relative;
     min-height: 100vh;
     overflow: hidden;
@@ -28,30 +28,30 @@
     flex-direction: column;
   }
 
-  .ci-capa {
+  .ci-layer {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
   }
-  .ci-capa--fondo {
+  .ci-layer--back {
     z-index: 0;
   }
-  .ci-capa--grano {
+  .ci-layer--grain {
     z-index: 5;
   }
 
-  .ci-contenedor {
+  .ci-container {
     position: relative;
     z-index: 1;
     width: 100%;
-    max-width: var(--container-compendio);
+    max-width: var(--container-compendium);
     margin-inline: auto;
     padding-inline: 24px;
   }
 
-  .ci-ondas {
+  .ci-waves {
     position: absolute;
     left: 0;
     width: 100%;
@@ -66,7 +66,7 @@
     letter-spacing: 0.02em;
     text-transform: uppercase;
   }
-  .ci-h3-grande {
+  .ci-h3-large {
     font-size: clamp(44px, 5.4vw, 76px);
     line-height: 1;
     letter-spacing: -0.01em;
@@ -76,49 +76,49 @@
   /* ── Cabecera ─────────────────────────────────────────── */
   /* Marca | menú | botones en una línea; si no entra, el menú baja a su propia fila
      y la marca y los botones siguen juntos arriba. */
-  .ci-cabecera__franja {
+  .ci-header__bar {
     display: grid;
     grid-template-columns: auto 1fr auto;
-    grid-template-areas: "marca nav acciones";
+    grid-template-areas: "brand nav actions";
     align-items: center;
     gap: 6px 22px;
     min-height: 72px;
     padding: 10px 26px;
   }
-  .ci-cabecera__franja .ci-marca {
-    grid-area: marca;
+  .ci-header__bar .ci-brand {
+    grid-area: brand;
   }
-  .ci-cabecera__franja .ci-nav {
+  .ci-header__bar .ci-nav {
     grid-area: nav;
     justify-content: flex-end;
   }
-  .ci-cabecera__acciones {
-    grid-area: acciones;
+  .ci-header__actions {
+    grid-area: actions;
     display: flex;
     gap: 10px;
   }
   @media (max-width: 1240px) {
-    .ci-cabecera__franja {
+    .ci-header__bar {
       grid-template-columns: auto 1fr;
-      grid-template-areas: "marca acciones" "nav nav";
+      grid-template-areas: "brand actions" "nav nav";
     }
-    .ci-cabecera__acciones {
+    .ci-header__actions {
       justify-self: end;
     }
-    .ci-cabecera__franja .ci-nav {
+    .ci-header__bar .ci-nav {
       justify-content: flex-start;
     }
   }
   @media (max-width: 620px) {
-    .ci-cabecera__franja {
+    .ci-header__bar {
       grid-template-columns: 1fr;
-      grid-template-areas: "marca" "acciones" "nav";
+      grid-template-areas: "brand" "actions" "nav";
     }
-    .ci-cabecera__acciones {
+    .ci-header__actions {
       justify-self: start;
     }
   }
-  .ci-marca__nombre {
+  .ci-brand__name {
     font-family: var(--font-display);
     font-weight: 600;
     font-size: 17px;
@@ -127,14 +127,14 @@
     white-space: nowrap;
   }
   @media (max-width: 420px) {
-    .ci-marca__nombre {
+    .ci-brand__name {
       font-size: 14px;
       letter-spacing: 0.08em;
     }
   }
 
   /* ── Portada ─────────────────────────────────────────── */
-  .ci-portada__cuerpo {
+  .ci-hero__body {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -142,7 +142,7 @@
     padding-top: 56px;
     padding-bottom: 150px;
   }
-  .ci-portada__texto {
+  .ci-hero__text {
     flex: 1 1 480px;
     min-width: 0;
     display: flex;
@@ -150,77 +150,77 @@
     align-items: flex-start;
     gap: 22px;
   }
-  .ci-portada__titulo {
+  .ci-hero__title {
     font-size: clamp(40px, 6.4vw, 92px);
     line-height: 0.94;
     letter-spacing: -0.012em;
   }
-  .ci-portada__bajada {
+  .ci-hero__lede {
     max-width: 44ch;
     font-size: 21px;
     line-height: 1.45;
     text-wrap: pretty;
   }
-  .ci-portada__rosa {
+  .ci-hero__compass {
     flex: 0 1 440px;
     max-width: 100%;
     margin: 0 auto;
   }
-  .ci-paleta {
+  .ci-palette {
     display: flex;
     width: 110px;
     height: 34px;
-    border: 1px solid var(--tinta);
+    border: 1px solid var(--ink);
   }
-  .ci-paleta > span {
+  .ci-palette > span {
     flex: 1;
   }
 
   /* ── Encabezado de sección ─────────────────────────────────── */
-  .ci-seccion-titulo {
+  .ci-section-title {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
     gap: 4px 24px;
     padding-bottom: 10px;
-    border-bottom: 1px solid var(--tinta);
+    border-bottom: 1px solid var(--ink);
   }
 
   /* ── Tomos ─────────────────────────────────────────── */
-  .ci-tomos {
+  .ci-tomes {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
     gap: 28px;
     margin-top: 36px;
   }
-  /* Cada tarjeta de tomo va levemente girada (--giro) y se endereza al pasar el mouse. */
-  .ci-tomo [data-slot="card-superficie"] {
-    transform: rotate(var(--giro, 0deg));
+  /* Cada tarjeta de tomo va levemente girada (--tilt) y se endereza al pasar el mouse. */
+  .ci-tome [data-slot="card-surface"] {
+    transform: rotate(var(--tilt, 0deg));
     filter: drop-shadow(0 7px 10px rgba(58, 40, 16, 0.26));
     transition: transform 160ms ease;
   }
-  .ci-tomo [data-slot="card-superficie"]::before {
+  .ci-tome [data-slot="card-surface"]::before {
     box-shadow: inset 0 0 26px rgba(133, 100, 48, 0.34);
   }
-  .ci-tomo:hover [data-slot="card-superficie"] {
+  .ci-tome:hover [data-slot="card-surface"] {
     transform: rotate(0deg) translateY(-3px);
   }
   @media (prefers-reduced-motion: reduce) {
-    .ci-tomo [data-slot="card-superficie"] {
+    .ci-tome [data-slot="card-surface"] {
       transition: none;
     }
   }
 
   /* ── Fichas del bestiario ─────────────────────────────────── */
-  .ci-ficha__fila {
+  .ci-entry__row {
     position: relative;
     display: flex;
     flex-wrap: wrap;
     gap: 32px 48px;
     padding: 48px clamp(20px, 4.5vw, 56px) 32px;
   }
-  .ci-ficha__pie {
+  .ci-entry__footer {
     position: relative;
     display: flex;
     flex-wrap: wrap;
@@ -228,19 +228,19 @@
     gap: 20px 28px;
     padding: 0 clamp(20px, 4.5vw, 56px) 44px;
   }
-  .ci-ficha__nota {
+  .ci-entry__note {
     flex: 1 1 320px;
     max-width: 60ch;
     font-size: 19px;
     line-height: 1.5;
     text-wrap: pretty;
   }
-  .ci-rayado {
-    border: 1px solid var(--tinta);
+  .ci-hatched {
+    border: 1px solid var(--ink);
     background-color: rgba(247, 241, 225, 0.84);
     background-image: repeating-linear-gradient(135deg, rgba(92, 74, 51, 0.13) 0 1px, rgba(92, 74, 51, 0) 1px 10px);
   }
-  .ci-lamina {
+  .ci-plate {
     flex: 0 0 auto;
     margin: 0 auto;
     width: 250px;
@@ -251,28 +251,28 @@
     justify-content: center;
     padding: 0 18px 22px;
     border-style: dashed;
-    border-color: var(--tinta-suave);
+    border-color: var(--ink-soft);
     border-radius: 125px 125px 3px 3px;
   }
-  .ci-lamina figcaption {
+  .ci-plate figcaption {
     padding: 4px 8px;
-    background: var(--papel);
-    color: var(--tinta-suave);
+    background: var(--paper);
+    color: var(--ink-soft);
     text-align: center;
     font-size: 11px;
     letter-spacing: 0.14em;
   }
-  .ci-miniaturas {
+  .ci-thumbnails {
     display: flex;
     gap: 12px;
   }
-  .ci-miniaturas > span {
+  .ci-thumbnails > span {
     width: 84px;
     height: 84px;
   }
 
   /* ── Pie ─────────────────────────────────────────── */
-  .ci-pie__fila {
+  .ci-footer__row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -285,11 +285,11 @@
 
 /* ── Hoja de personaje apoyada sobre el pergamino ─────────────── */
 @media screen {
-  .ci-hoja-sobre-pergamino .hoja {
+  .ci-sheet-on-parchment .sheet {
     /* Rellena máscaras de rótulos y marcadores: con el tono del pergamino no se ven las líneas de atrás. */
-    --hoja-papel: var(--pergamino);
+    --sheet-paper: var(--parchment);
   }
-  .ci-hoja-sobre-pergamino .hoja-pagina {
+  .ci-sheet-on-parchment .sheet-page {
     background: transparent;
   }
 }

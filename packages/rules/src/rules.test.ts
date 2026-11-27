@@ -1,0 +1,380 @@
+import { FIELDS } from "@repo/character-sheet/fields";
+import { describe, expect, it } from "vitest";
+import { Civilian, type CivilianPayload } from "./civilian";
+import { Creature } from "./creature";
+import { Dice, mulberry32 } from "./dice";
+import { Monster, type MonsterPayload } from "./monster";
+import { PayloadError, readSize } from "./normalize";
+import { CLASSES } from "./tables";
+
+const DAGNA: CivilianPayload = {
+  name: "Dagna Picoroca",
+  species: "dwarf",
+  bg: "Artesano",
+  cls: "civilian",
+  lvl: 1,
+  ab: { STR: 14, DEX: 10, CON: 15, INT: 12, WIS: 11, CHA: 8 },
+  prof: ["ATH", "INV"],
+  weapons: ["light_hammer"],
+  tools: ["Herramientas de herrero"],
+  langs: ["Común", "Enano"],
+  gear: ["Mandil de cuero", "Tenazas"],
+  traits: "Ojo de forja.",
+  look: "Tuerta.",
+  story: "Desconfía de los magos.",
+  align: "LN",
+  coins: { cp: 12, sp: 4 },
+};
+
+const civilian = (changes: Partial<CivilianPayload> = {}) => Civilian.fromPayload({ ...DAGNA, ...changes });
+const withAb = (ab: Partial<CivilianPayload["ab"]>) => ({ ...DAGNA.ab, ...ab });
+
+describe("Creature: shared rules", () => {
+  it("ability modifier", () => {
+    expect([1, 9, 10, 11, 12, 30].map(Creature.modifier)).toEqual([-5, -1, 0, 0, 1, 10]);
+  });
+
+  it("skills: without proficiency, with proficiency and with expertise", () => {
+    const c = civilian({ exp: ["ATH"] });
+    expect(c.skillValue("ATH")).toBe(2 + 2 * 2); // STR +2, maestría
+    expect(c.skillValue("INV")).toBe(1 + 2); // INT +1, competencia
+    expect(c.skillValue("STE")).toBe(0); // DEX +0
+    expect(c.passivePerception).toBe(10);
+  });
+
+  it("expertise without proficiency adds the proficiency and warns", () => {
+    const c = civilian({ exp: ["STE"] });
+    expect(c.proficiencies.has("STE")).toBe(true);
+    expect(c.skillValue("STE")).toBe(4);
+    expect(c.warnings.some((w) => w.includes("STE"))).toBe(true);
+  });
+});
+
+describe("Civilian: computed values", () => {
+  it("proficiency bonus by level", () => {
+    expect([1, 4, 5, 9, 13, 17, 20].map((lvl) => civilian({ lvl }).proficiencyBonus)).toEqual([2, 2, 3, 4, 5, 6, 6]);
+  });
+
+  it("saving throws come from the class", () => {
+    const f = civilian({ cls: "fighter" });
+    expect([...f.saveProficiencies]).toEqual(["STR", "CON"]);
+    expect(f.save("STR")).toBe(2 + 2);
+    expect(f.save("DEX")).toBe(0);
+    expect(civilian().saveProficiencies.size).toBe(0);
+  });
+
+  it("AC: unarmored, light, medium with cap, heavy, shield", () => {
+    const dex16 = withAb({ DEX: 16 });
+    expect(civilian().ac).toBe(10);
+    expect(civilian({ ab: dex16 }).ac).toBe(13);
+    expect(civilian({ ab: dex16, armor: "studded_leather" }).ac).toBe(15);
+    expect(civilian({ ab: dex16, armor: "breastplate" }).ac).toBe(16);
+    expect(civilian({ ab: dex16, armor: "plate" }).ac).toBe(18);
+    expect(civilian({ ab: dex16, armor: "plate", shield: true }).ac).toBe(20);
+  });
+
+  it("AC: Barbarian and Monk unarmored defense (the Monk loses it with a shield)", () => {
+    expect(civilian({ cls: "barbarian", ab: withAb({ DEX: 16 }) }).ac).toBe(10 + 3 + 2);
+    const monk = withAb({ DEX: 16, WIS: 16 });
+    expect(civilian({ cls: "monk", ab: monk }).ac).toBe(10 + 3 + 3);
+    expect(civilian({ cls: "monk", ab: monk, shield: true }).ac).toBe(10 + 3 + 2);
+  });
+
+  it("hit points and hit dice", () => {
+    expect(civilian().hpMax).toBe(8 + 2);
+    const f = civilian({ cls: "fighter", lvl: 5 });
+    expect(f.hpMax).toBe(10 + 2 + 4 * (5 + 1 + 2));
+    expect(f.hitDice).toBe("5d10");
+  });
+
+  it("attacks: finesse and ranged use DEX; martial weapons depend on the class", () => {
+    const ab = withAb({ STR: 10, DEX: 16 });
+    const weapon = (c: Civilian, id: string) => c.attack(c.weapons.find((w) => w.id === id)!);
+
+    const c = civilian({ ab, weapons: ["dagger", "shortbow", "rapier"] });
+    expect(weapon(c, "dagger")).toEqual({ bonus: 5, damage: "1d4+3 perforante" });
+    expect(weapon(c, "shortbow")?.bonus).toBe(5);
+    expect(weapon(c, "rapier")?.bonus).toBe(3); // Civil: sin competencia con marciales
+
+    const rogue = civilian({ cls: "rogue", ab, weapons: ["rapier"] });
+    expect(weapon(rogue, "rapier")?.bonus).toBe(5); // marcial con sutil
+
+    const monk = civilian({ cls: "monk", ab, weapons: ["longsword"] });
+    expect(weapon(monk, "longsword")).toEqual({ bonus: 0, damage: "1d8 cortante" }); // STR +0, sin competencia
+  });
+
+  it("spellcasting from the class ability", () => {
+    const wizard = civilian({ cls: "wizard", ab: withAb({ INT: 16 }) });
+    expect(wizard.spellcastingAbility).toBe("INT");
+    expect(wizard.spellSaveDc).toBe(8 + 2 + 3);
+    expect(wizard.spellAttackBonus).toBe(5);
+    expect(civilian().spellSaveDc).toBeUndefined();
+  });
+});
+
+describe("Civilian: tolerant normalization", () => {
+  it("skills by acronym or Spanish/English name, without duplicates; warns on unknown ones", () => {
+    const c = civilian({ prof: ["percepción", "per", "Percepción", "perception", "Volar"] as never });
+    expect([...c.proficiencies]).toEqual(["PER"]);
+    expect(c.warnings).toContain("prof: pericia desconocida «Volar».");
+  });
+
+  it("abilities by Spanish or English name, clamped to 1–30", () => {
+    const c = Civilian.fromPayload({ ...DAGNA, ab: { fuerza: 35, Dexterity: 10, con: 15, INT: 12, sab: 11, Carisma: 0 } });
+    expect(c.abilities.STR).toBe(30);
+    expect(c.abilities.CHA).toBe(1);
+    expect(c.warnings.filter((w) => w.includes("fuera de rango"))).toHaveLength(2);
+  });
+
+  it("no abilities, no creature", () => {
+    expect(() => Civilian.fromPayload({ ...DAGNA, ab: { STR: 10 } })).toThrow(PayloadError);
+    expect(() => Civilian.fromPayload("no es json")).toThrow(PayloadError);
+  });
+
+  it("accepts a JSON string, ids and Spanish names without accents", () => {
+    const c = Civilian.fromPayload(JSON.stringify({ ...DAGNA, cls: "paladin", align: "legal neutral" }));
+    expect(c.classId).toBe("paladin");
+    expect(c.alignment).toBe("LN");
+    const es = civilian({ cls: "Paladín", species: "Enano", weapons: ["Daga", "martillo ligero"], armor: "Cuero tachonado" });
+    expect(es.classId).toBe("paladin");
+    expect(es.species).toBe("dwarf");
+    expect(es.weapons.map((w) => w.id)).toEqual(["dagger", "light_hammer"]);
+    expect(es.armor).toBe("studded_leather");
+    expect(es.warnings).toEqual([]);
+  });
+
+  it("class or species outside the table: civilian / generic values, with warning", () => {
+    const c = civilian({ cls: "Nigromante", species: "Kenku" });
+    expect(c.classId).toBe("civilian");
+    expect(c.species).toBe("Kenku");
+    expect(c.speciesData.speed).toBe(9);
+    expect(c.speciesData.name).toBe("Kenku");
+    expect(c.warnings).toHaveLength(2);
+  });
+
+  it("weapons outside the table and custom weapons", () => {
+    const c = civilian({ weapons: ["Silla rota", { name: "Pala", dice: "1d6", dmg: "bludgeoning" }] });
+    expect(c.weapons.map((w) => w.name)).toEqual(["Silla rota", "Pala"]);
+    expect(c.attack(c.weapons[0]!)).toBeUndefined();
+    expect(c.attack(c.weapons[1]!)).toEqual({ bonus: 4, damage: "1d6+2 contundente" });
+  });
+});
+
+describe("Civilian: output", () => {
+  it("toJSON carries nothing computed", () => {
+    const json = JSON.parse(JSON.stringify(civilian()));
+    expect(Object.keys(json).sort()).toEqual(
+      ["ab", "align", "bg", "cls", "coins", "gear", "langs", "look", "lvl", "name", "prof", "species", "story", "tools", "traits", "weapons"],
+    );
+    expect(json.weapons).toEqual(["light_hammer"]);
+  });
+
+  it("toSheetValues produces the expected values", () => {
+    const v = civilian().toSheetValues();
+    expect(v).toMatchObject({
+      name: "Dagna Picoroca",
+      class: "Civil",
+      species: "Enano",
+      ac: "10",
+      hp_max: "10",
+      hit_dice_max: "1d8",
+      proficiency_bonus: "+2",
+      size: "M",
+      speed: "9 m",
+      "str.mod": "+2",
+      "str.athletics": "+4",
+      "str.athletics_prof": true,
+      "int.investigation": "+3",
+      "cha.persuasion": "-1",
+      "weapons_and_cantrips.1.name": "Martillo ligero",
+      "weapons_and_cantrips.1.attack_bonus_dc": "+4",
+      "weapons_and_cantrips.1.damage_type": "1d4+2 contundente",
+      "weapons_and_cantrips.1.notes": "ligera, arrojadiza",
+      alignment: "Legal neutral",
+      weapons: "Sencillas",
+      cp: "12",
+    });
+    expect(v["dex.stealth_prof"]).toBeUndefined();
+    expect(v.species_traits).toMatch(/Visión en la oscuridad \(36 m\)/);
+    expect(civilian({ species: "gnome" }).toSheetValues().size).toBe("P");
+    expect(civilian().summary).toBe("Dagna Picoroca · enano, civil 1");
+  });
+
+  it("every toSheetValues key exists in the character sheet", () => {
+    const keys = new Set<string>(FIELDS.map((f) => f.key));
+    const wizard = civilian({ cls: "wizard", weapons: ["dagger", "quarterstaff", "dart"], exp: ["INV"] });
+    const missing = Object.keys(wizard.toSheetValues()).filter((k) => !keys.has(k));
+    expect(missing).toEqual([]);
+  });
+
+  it("round trip through the sheet keeps the civilian (except armor and shield)", () => {
+    const c = civilian({ exp: ["ATH"], sub: "Herrería fina", lvl: 6 });
+    expect(Civilian.fromSheetValues(c.toSheetValues()).toJSON()).toEqual(c.toJSON());
+  });
+});
+
+describe("Civilian: multiclass", () => {
+  const FIGHTER_WIZARD: Partial<CivilianPayload> = {
+    cls: [{ id: "fighter", lvl: 3, sub: "champion" }, { id: "wizard", lvl: 2, sub: "evoker" }],
+    lvl: undefined,
+  };
+
+  it("single-class form is unchanged", () => {
+    const c = civilian({ cls: "fighter", lvl: 4, sub: "champion" });
+    expect(c.classes).toEqual([{ id: "fighter", level: 4, subclass: "champion" }]);
+    expect(c.toJSON()).toMatchObject({ cls: "fighter", lvl: 4, sub: "champion" });
+    expect(c.toSheetValues()).toMatchObject({ class: "Guerrero", level: "4", subclass: "champion", hit_dice_max: "4d10" });
+  });
+
+  it("fighter 3 / wizard 2: total level, starting-class saves, grouped hit dice, full fighter training", () => {
+    const c = civilian(FIGHTER_WIZARD);
+    const con = 2;
+    expect(c.level).toBe(5);
+    expect(c.classId).toBe("fighter");
+    expect(c.proficiencyBonus).toBe(3);
+    expect([...c.saveProficiencies]).toEqual(["STR", "CON"]);
+    expect(c.hpMax).toBe(10 + con + 2 * (6 + con) + 2 * (4 + con));
+    expect(c.hitDice).toBe("3d10 + 2d6");
+    expect(c.spellcastingAbility).toBe("INT");
+    expect(c.toSheetValues()).toMatchObject({
+      class: "Guerrero 3 / Mago 2",
+      level: "5",
+      subclass: "champion / evoker",
+      hit_dice_max: "3d10 + 2d6",
+      armor_light: true,
+      armor_medium: true,
+      armor_heavy: true,
+      shields: true,
+      weapons: "Sencillas, Marciales",
+    });
+    expect(c.summary).toBe("Dagna Picoroca · enano, guerrero 3 / mago 2");
+    expect(c.toJSON()).toMatchObject({ cls: FIGHTER_WIZARD.cls });
+    expect(c.toJSON().lvl).toBeUndefined();
+  });
+
+  it("wizard 1 / fighter 1: wizard saves, only the fighter multiclass training", () => {
+    const c = civilian({ cls: [{ id: "wizard", lvl: 1 }, { id: "fighter", lvl: 1 }], lvl: undefined });
+    expect([...c.saveProficiencies]).toEqual(["INT", "WIS"]);
+    expect(c.hpMax).toBe(6 + 2 + (6 + 2));
+    const t = c.training;
+    expect([...t.armor].sort()).toEqual(["light", "medium"]);
+    expect(t.shields).toBe(true);
+    expect(t.weapons.has("martial")).toBe(true);
+    expect(c.warnings).toEqual([]);
+  });
+
+  it("tolerant list: strings, Spanish names, unknown and repeated classes, level cap", () => {
+    const strings = civilian({ cls: ["fighter", "Mago"] as never, lvl: undefined });
+    expect(strings.classes.map((c) => [c.id, c.level])).toEqual([["fighter", 1], ["wizard", 1]]);
+    expect(strings.warnings.filter((w) => w.includes("sin nivel"))).toHaveLength(2);
+
+    const messy = civilian({
+      cls: [{ id: "Guerrero", lvl: 12 }, { id: "Nigromante", lvl: 3 }, { id: "fighter", lvl: 2 }, { id: "rogue", lvl: 9 }],
+      lvl: undefined,
+    });
+    expect(messy.classes.map((c) => [c.id, c.level])).toEqual([["fighter", 14], ["rogue", 6]]);
+    expect(messy.level).toBe(20);
+    expect(messy.warnings.some((w) => w.includes("Nigromante"))).toBe(true);
+    expect(messy.warnings.some((w) => w.includes("repetida"))).toBe(true);
+    expect(messy.warnings.some((w) => w.includes("fuera de rango"))).toBe(true);
+
+    expect(civilian({ cls: [{ id: "Nigromante", lvl: 3 }] }).classId).toBe("civilian");
+    expect(civilian({ cls: [{ id: "fighter", lvl: 3 }], lvl: 7 }).warnings.some((w) => w.startsWith("lvl:"))).toBe(true);
+  });
+
+  it("unarmored defense does not stack: the first class that has it", () => {
+    const ab = withAb({ DEX: 16, WIS: 16, CON: 14 });
+    expect(civilian({ cls: [{ id: "monk", lvl: 1 }, { id: "barbarian", lvl: 1 }], ab }).ac).toBe(10 + 3 + 3);
+    expect(civilian({ cls: [{ id: "barbarian", lvl: 1 }, { id: "monk", lvl: 1 }], ab }).ac).toBe(10 + 3 + 2);
+  });
+
+  it("round trip through the sheet keeps the multiclass", () => {
+    const c = civilian({ ...FIGHTER_WIZARD, exp: ["ATH"] });
+    expect(Civilian.fromSheetValues(c.toSheetValues()).toJSON()).toEqual(c.toJSON());
+    const partial = civilian({ cls: [{ id: "fighter", lvl: 3 }, { id: "wizard", lvl: 2, sub: "evoker" }] });
+    expect(partial.toSheetValues().subclass).toBe("— / evoker");
+    expect(Civilian.fromSheetValues(partial.toSheetValues()).toJSON()).toEqual(partial.toJSON());
+  });
+});
+
+describe("Monster", () => {
+  const CENIZO: MonsterPayload = {
+    name: "Cenizo",
+    size: "L",
+    type: "Monstruosidad",
+    align: "N",
+    cr: "5",
+    ac: 15,
+    ac_note: "armadura natural",
+    hd: 10,
+    ab: { STR: 19, DEX: 12, CON: 16, INT: 4, WIS: 14, CHA: 6 },
+    prof: ["PER", "STE"],
+    senses: { tremorsense: 18 },
+    speed: { walk: 12, burrow: 6 },
+    actions: [
+      { name: "Multiataque", desc: "Hace dos ataques de Pisotón." },
+      { name: "Pisotón", dice: "2d8", dmg: "bludgeoning" },
+    ],
+  };
+
+  it("proficiency and XP come from the challenge rating", () => {
+    const m = Monster.fromPayload(CENIZO);
+    expect(m.proficiencyBonus).toBe(3);
+    expect(m.xp).toBe(1800);
+    expect(Monster.fromPayload({ ...CENIZO, cr: 0.25 }).cr).toBe("1/4");
+    expect(Monster.fromPayload({ ...CENIZO, cr: "30" }).proficiencyBonus).toBe(9);
+  });
+
+  it("hit points from size and hit dice", () => {
+    expect(Monster.fromPayload(CENIZO).hp).toEqual({ average: 85, formula: "10d10 + 30" });
+  });
+
+  it("size by id, Spanish name or non-colliding Spanish abbreviation", () => {
+    expect(["L", "Grande", "grande", "P", "Ga", "G"].map(readSize)).toEqual(["L", "L", "L", "S", "G", "G"]);
+  });
+
+  it("stat block with computed attacks", () => {
+    const block = Monster.fromPayload(CENIZO).toStatBlock();
+    expect(block.line).toBe("Grande monstruosidad, neutral");
+    expect(block.hp).toBe("85 (10d10 + 30)");
+    expect(block.skills).toBe("Percepción +5, Sigilo +4");
+    expect(block.senses).toBe("Sentido sísmico 18 m, Percepción pasiva 15");
+    expect(block.speed).toBe("12 m, excavar 6 m");
+    expect(block.actions).toEqual([
+      { name: "Multiataque", text: "Hace dos ataques de Pisotón." },
+      { name: "Pisotón", text: "Ataque cuerpo a cuerpo: +7, alcance 1,5 m. Impacto: 13 (2d8 + 4) de daño contundente." },
+    ]);
+    expect(block.cr).toMatch(/^5 \(PX 1.?800; BC \+3\)$/);
+  });
+
+  it("chosen saving throws travel and add up", () => {
+    const m = Monster.fromPayload({ ...CENIZO, saves: ["CON", "sabiduria"] as never });
+    expect(m.save("CON")).toBe(3 + 3);
+    expect(m.save("WIS")).toBe(2 + 3);
+    expect(m.toJSON().saves).toEqual(["CON", "WIS"]);
+    expect(Monster.fromPayload({ ...CENIZO, saves: ["wisdom"] as never }).toJSON().saves).toEqual(["WIS"]);
+  });
+
+  it("toJSON is stable on a round trip", () => {
+    const m = Monster.fromPayload(CENIZO);
+    expect(Monster.fromPayload(m.toJSON()).toJSON()).toEqual(m.toJSON());
+  });
+});
+
+describe("Dice: the tool", () => {
+  it("4d6 drop lowest stays between 3 and 18", () => {
+    const dice = new Dice(mulberry32(42));
+    const rolls = Array.from({ length: 2000 }, () => dice.fourD6DropLowest());
+    expect(Math.min(...rolls)).toBeGreaterThanOrEqual(3);
+    expect(Math.max(...rolls)).toBeLessThanOrEqual(18);
+  });
+
+  it("same seed, same roll", () => {
+    expect(new Dice(mulberry32(7)).rollAbilityScores()).toEqual(new Dice(mulberry32(7)).rollAbilityScores());
+  });
+
+  it("assign follows the class priority", () => {
+    const ab = Dice.assign([8, 15, 12, 14, 10, 13], CLASSES.wizard.priority);
+    expect(ab).toEqual({ INT: 15, CON: 14, DEX: 13, WIS: 12, CHA: 10, STR: 8 });
+  });
+});

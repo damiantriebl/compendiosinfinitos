@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Civiles } from "./Civiles";
+import { Civilians } from "./civilians";
 
 export const metadata: Metadata = {
   title: "Civiles",
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 type Props = { searchParams: Promise<{ generar?: string | string[] }> };
 
 /** `/civiles?generar` abre el generador apenas carga la página (lo usa el botón de la portada). */
-export default async function PaginaCiviles({ searchParams }: Props) {
-  const { generar } = await searchParams;
-  return <Civiles abiertoInicial={generar !== undefined} />;
+export default async function CiviliansPage({ searchParams }: Props) {
+  const { generar: generate } = await searchParams;
+  return <Civilians initialOpen={generate !== undefined} />;
 }

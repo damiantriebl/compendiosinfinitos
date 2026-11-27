@@ -1,0 +1,231 @@
+/*
+ * Estilos de los controles HTML de la hoja (TextField, TextArea, Marker).
+ * Las primitivas SVG no dependen de este archivo (llevan sus colores en `style`).
+ * Usa los tokens de `styles.css`: --sheet-paper, --sheet-ink, --sheet-line, --sheet-line-soft, --sheet-focus, --sheet-pt.
+ */
+
+.sheet-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------- base */
+
+.sheet-control {
+  box-sizing: border-box;
+  margin: 0;
+  font-family: inherit;
+  color: var(--sheet-ink);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+}
+
+/* ---------------------------------------------------------- TextField */
+
+.sheet-field {
+  display: block;
+  padding: 0 calc(1.5 * var(--sheet-pt));
+  font-weight: 500;
+  line-height: 1;
+  text-overflow: ellipsis;
+  appearance: none;
+}
+
+.sheet-field--line {
+  border-bottom: max(1px, calc(0.8 * var(--sheet-pt))) solid var(--sheet-line);
+}
+
+.sheet-field--number {
+  padding: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: 0.02em;
+}
+
+.sheet-field::placeholder,
+.sheet-area__text::placeholder {
+  color: var(--sheet-line-soft);
+  opacity: 1;
+}
+
+.sheet-field:hover:not(:focus),
+.sheet-area__text:hover:not(:focus) {
+  background: color-mix(in srgb, var(--sheet-focus) 18%, transparent);
+}
+
+/*
+ * Edición: tinte tenue, rectangular y sin contorno. Los campos de una línea lo desvanecen en las puntas;
+ * las áreas grandes llevan un tinte plano.
+ */
+.sheet-field:focus-visible,
+.sheet-field:focus {
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--sheet-focus) 45%, transparent) max(6px, 8%),
+    color-mix(in srgb, var(--sheet-focus) 45%, transparent) calc(100% - max(6px, 8%)),
+    transparent
+  );
+  box-shadow: none;
+}
+
+.sheet-area__text:focus {
+  background: color-mix(in srgb, var(--sheet-focus) 22%, transparent);
+  box-shadow: none;
+}
+
+/* ----------------------------------------------------------- TextArea */
+
+/* `position: relative` ancla la marca; si se posiciona con `position()`, el `absolute` inline también sirve. */
+.sheet-area {
+  position: relative;
+  box-sizing: border-box;
+}
+
+.sheet-area__text {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: calc(1.5 * var(--sheet-pt)) calc(2 * var(--sheet-pt));
+  font-weight: 500;
+  line-height: 1.35;
+  resize: none;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+/* Renglones: una línea fina cada interlineado (1.35em), alineada con el texto. */
+.sheet-area__text--ruled {
+  background-image: linear-gradient(to bottom, transparent calc(1.35em - 1px), var(--sheet-line-soft) calc(1.35em - 1px));
+  background-size: 100% 1.35em;
+  background-attachment: local;
+  background-position: 0 calc(1.5 * var(--sheet-pt));
+}
+
+/* Marca de desborde: triángulo en la esquina inferior derecha. */
+.sheet-area__overflow {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: max(10px, calc(8 * var(--sheet-pt)));
+  height: max(10px, calc(8 * var(--sheet-pt)));
+  background: linear-gradient(135deg, transparent 50%, var(--sheet-ink) 50%);
+  cursor: help;
+  pointer-events: auto;
+}
+
+/* ------------------------------------------------------------ Marker */
+
+.sheet-marker {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  /* el dibujo ocupa el bbox; el input puede excederlo */
+  overflow: visible;
+}
+
+/* El input ocupa exactamente el bbox (lo mide el e2e y lo usa el export al PDF). */
+.sheet-marker__input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+/* Área de clic: al menos 16 px, centrada en el bbox, sin afectar el dibujo. Como el contenedor es un
+   <label>, un clic en este pseudo-elemento alterna la casilla. */
+.sheet-marker::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 16px);
+  height: max(100%, 16px);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.sheet-marker__drawing {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: max(1px, calc(0.9 * var(--sheet-pt))) solid var(--sheet-ink);
+  padding: max(1px, calc(0.9 * var(--sheet-pt)));
+  background: var(--sheet-paper);
+  background-clip: content-box;
+  pointer-events: none;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.sheet-marker[data-shape="circle"] .sheet-marker__drawing {
+  border-radius: 50%;
+}
+
+/* Rombo: un cuadrado girado 45° que entra justo en el bbox (lado = 1/√2 del bbox). */
+.sheet-marker[data-shape="diamond"] .sheet-marker__drawing {
+  inset: 14.645%;
+  transform: rotate(45deg);
+}
+
+.sheet-marker__input:checked + .sheet-marker__drawing {
+  background-color: var(--sheet-ink);
+}
+
+/* Pericia: anillo extra por fuera del dibujo. */
+.sheet-marker[data-state="2"] .sheet-marker__drawing::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * max(2px, calc(1.6 * var(--sheet-pt))) - max(1px, calc(0.9 * var(--sheet-pt))));
+  border: max(1px, calc(0.7 * var(--sheet-pt))) solid var(--sheet-ink);
+  border-radius: inherit;
+}
+
+.sheet-marker__input:hover + .sheet-marker__drawing {
+  box-shadow: 0 0 0 max(2px, calc(1.5 * var(--sheet-pt))) color-mix(in srgb, var(--sheet-focus) 70%, transparent);
+}
+
+.sheet-marker__input:focus-visible + .sheet-marker__drawing {
+  box-shadow: 0 0 0 max(3px, calc(2 * var(--sheet-pt))) var(--sheet-focus);
+  outline: 1px solid var(--sheet-ink);
+  outline-offset: max(3px, calc(2 * var(--sheet-pt)));
+}
+
+/* ----------------------------------------------------------- Impresión */
+
+@media print {
+  .sheet-field,
+  .sheet-area__text {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .sheet-field::placeholder,
+  .sheet-area__text::placeholder {
+    color: transparent;
+  }
+  .sheet-area__text {
+    overflow: hidden;
+  }
+  .sheet-area__overflow {
+    display: none;
+  }
+  .sheet-marker__drawing {
+    box-shadow: none !important;
+    outline: none !important;
+  }
+}

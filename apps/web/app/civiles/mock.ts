@@ -1,199 +1,217 @@
 /**
  * Generador de civiles de mentira. Simula el pipeline real en dos pasos:
- *   1. la "tool" de dados tira los atributos y los reparte (acá: `Dados` de @repo/reglas);
+ *   1. la "tool" de dados tira los atributos y los reparte (acá: `Dice` de @repo/rules);
  *   2. el "modelo" elige competencias, equipo y narrativa (acá: tablas por oficio).
- * Devuelve el JSON compacto (`FichaCivilApi`): nada calculado. Lo calculado lo pone `FichaCivil.aHoja()`.
+ * Devuelve el JSON compacto (`CivilianPayload`): nada calculado. Lo calculado lo pone `Civilian.toSheetValues()`.
  * Es determinístico para una misma entrada + semilla.
  */
-import { Dados, mulberry32, type Alineamiento, type ArmaPropiaApi, type Atributo, type FichaCivilApi, type Pericia } from "@repo/reglas";
-import { EDADES, ESPECIES, OFICIOS, TONOS, type CivilGenerado, type EntradaCivil, type Especie, type Oficio } from "./contrato";
+import { Dice, mulberry32, type Ability, type Alignment, type CivilianPayload, type Skill } from "@repo/rules";
+import {
+  AGES,
+  PROFESSIONS,
+  SPECIES_OPTIONS,
+  TONES,
+  labelOf,
+  type Age,
+  type CivilianRequest,
+  type CivilianSpecies,
+  type GeneratedCivilian,
+  type Profession,
+  type Tone,
+} from "./contract";
 
-interface DatosOficio {
-  trasfondo: string;
+/** Arma de tabla (id) o propia (`{ name, dice, dmg, props }`). */
+type PayloadWeapon = NonNullable<CivilianPayload["weapons"]>[number];
+
+interface ProfessionData {
+  /** Trasfondo: texto libre que se muestra en la hoja. */
+  background: string;
   /** Atributo que la tool prioriza al repartir las tiradas. */
-  atributo: Atributo;
-  comp: [Pericia, Pericia];
-  arm: string | ArmaPropiaApi;
-  armd?: string;
-  her: string[];
-  equ: string[];
-  ras: string;
+  ability: Ability;
+  prof: [Skill, Skill];
+  weapon: PayloadWeapon;
+  armor?: string;
+  tools: string[];
+  gear: string[];
+  trait: string;
 }
 
-const OFICIO: Record<Oficio, DatosOficio> = {
-  Herrería: {
-    trasfondo: "Artesano",
-    atributo: "FUE",
-    comp: ["ATL", "INV"],
-    arm: "Martillo ligero",
-    her: ["Herramientas de herrero"],
-    equ: ["Mandil de cuero", "Tenazas", "Saco de clavos"],
-    ras: "Ojo de forja: tasa a simple vista el valor y la calidad de cualquier objeto de metal.",
+const PROFESSION_DATA: Record<Profession, ProfessionData> = {
+  blacksmith: {
+    background: "Artesano",
+    ability: "STR",
+    prof: ["ATH", "INV"],
+    weapon: "light_hammer",
+    tools: ["Herramientas de herrero"],
+    gear: ["Mandil de cuero", "Tenazas", "Saco de clavos"],
+    trait: "Ojo de forja: tasa a simple vista el valor y la calidad de cualquier objeto de metal.",
   },
-  Posada: {
-    trasfondo: "Mercader",
-    atributo: "CAR",
-    comp: ["PSP", "PSU"],
-    arm: { n: "Cuchillo de cocina", dd: "1d4", td: "perforante", p: ["sutil", "ligera"] },
-    her: ["Utensilios de cocinero"],
-    equ: ["Delantal", "Llavero de la posada", "Libro de cuentas", "Odre de vino"],
-    ras: "Oídos de barra: sabe qué forastero llegó, cuándo y con quién habló.",
+  innkeeper: {
+    background: "Mercader",
+    ability: "CHA",
+    prof: ["INS", "PRS"],
+    weapon: { name: "Cuchillo de cocina", dice: "1d4", dmg: "piercing", props: ["finesse", "light"] },
+    tools: ["Utensilios de cocinero"],
+    gear: ["Delantal", "Llavero de la posada", "Libro de cuentas", "Odre de vino"],
+    trait: "Oídos de barra: sabe qué forastero llegó, cuándo y con quién habló.",
   },
-  Guardia: {
-    trasfondo: "Soldado",
-    atributo: "FUE",
-    comp: ["ATL", "ITM"],
-    arm: "Lanza",
-    armd: "Acolchada",
-    her: ["Juego de dados"],
-    equ: ["Farol", "Silbato", "Insignia de la ronda"],
-    ras: "Ronda nocturna: conoce cada callejón, portón y atajo de su barrio.",
+  guard: {
+    background: "Soldado",
+    ability: "STR",
+    prof: ["ATH", "ITM"],
+    weapon: "spear",
+    armor: "padded",
+    tools: ["Juego de dados"],
+    gear: ["Farol", "Silbato", "Insignia de la ronda"],
+    trait: "Ronda nocturna: conoce cada callejón, portón y atajo de su barrio.",
   },
-  Granja: {
-    trasfondo: "Granjero",
-    atributo: "CON",
-    comp: ["TAN", "NAT"],
-    arm: "Hoz",
-    her: ["Herramientas de carpintero"],
-    equ: ["Sombrero de paja", "Saco de semillas", "Cuerda de cáñamo"],
-    ras: "Tiempo de cosecha: predice el clima del día siguiente mirando el cielo.",
+  farmer: {
+    background: "Granjero",
+    ability: "CON",
+    prof: ["ANI", "NAT"],
+    weapon: "sickle",
+    tools: ["Herramientas de carpintero"],
+    gear: ["Sombrero de paja", "Saco de semillas", "Cuerda de cáñamo"],
+    trait: "Tiempo de cosecha: predice el clima del día siguiente mirando el cielo.",
   },
-  Comercio: {
-    trasfondo: "Mercader",
-    atributo: "CAR",
-    comp: ["PSU", "PSP"],
-    arm: "Daga",
-    her: ["Herramientas de navegante"],
-    equ: ["Balanza", "Pesas", "Ábaco", "Carta de crédito de un gremio"],
-    ras: "Regateo: consigue un descuento justo en casi cualquier mercado.",
+  merchant: {
+    background: "Mercader",
+    ability: "CHA",
+    prof: ["PRS", "INS"],
+    weapon: "dagger",
+    tools: ["Herramientas de navegante"],
+    gear: ["Balanza", "Pesas", "Ábaco", "Carta de crédito de un gremio"],
+    trait: "Regateo: consigue un descuento justo en casi cualquier mercado.",
   },
-  Templo: {
-    trasfondo: "Acólito",
-    atributo: "SAB",
-    comp: ["REL", "PSP"],
-    arm: "Bastón",
-    her: ["Útiles de caligrafía"],
-    equ: ["Hábito", "Símbolo sagrado de madera", "Incienso", "Libro de oraciones"],
-    ras: "Refugio de fe: el templo de su orden le da techo y comida.",
+  priest: {
+    background: "Acólito",
+    ability: "WIS",
+    prof: ["REL", "INS"],
+    weapon: "quarterstaff",
+    tools: ["Útiles de caligrafía"],
+    gear: ["Hábito", "Símbolo sagrado de madera", "Incienso", "Libro de oraciones"],
+    trait: "Refugio de fe: el templo de su orden le da techo y comida.",
   },
-  Escribanía: {
-    trasfondo: "Escriba",
-    atributo: "INT",
-    comp: ["INV", "HIS"],
-    arm: "Daga",
-    her: ["Útiles de caligrafía"],
-    equ: ["Pluma", "Tinta", "Pergaminos", "Sello de lacre"],
-    ras: "Letra fina: falsifica o reconoce firmas y documentos oficiales.",
+  scribe: {
+    background: "Escriba",
+    ability: "INT",
+    prof: ["INV", "HIS"],
+    weapon: "dagger",
+    tools: ["Útiles de caligrafía"],
+    gear: ["Pluma", "Tinta", "Pergaminos", "Sello de lacre"],
+    trait: "Letra fina: falsifica o reconoce firmas y documentos oficiales.",
   },
-  Puerto: {
-    trasfondo: "Marinero",
-    atributo: "DES",
-    comp: ["ACR", "PER"],
-    arm: "Garrote",
-    her: ["Herramientas de navegante"],
-    equ: ["Cuerda de seda", "Gancho de estiba", "Pipa", "Amuleto de la marea"],
-    ras: "Pasaje: consigue lugar en un barco a cambio de trabajo a bordo.",
+  sailor: {
+    background: "Marinero",
+    ability: "DEX",
+    prof: ["ACR", "PER"],
+    weapon: "club",
+    tools: ["Herramientas de navegante"],
+    gear: ["Cuerda de seda", "Gancho de estiba", "Pipa", "Amuleto de la marea"],
+    trait: "Pasaje: consigue lugar en un barco a cambio de trabajo a bordo.",
   },
-  Juglaría: {
-    trasfondo: "Artista ambulante",
-    atributo: "CAR",
-    comp: ["IPT", "JDM"],
-    arm: "Daga",
-    her: ["Laúd"],
-    equ: ["Ropa vistosa", "Cancionero", "Máscara de feria"],
-    ras: "A la gorra: con una función en la plaza paga cena y cama para la noche.",
+  minstrel: {
+    background: "Artista ambulante",
+    ability: "CHA",
+    prof: ["PRF", "SLE"],
+    weapon: "dagger",
+    tools: ["Laúd"],
+    gear: ["Ropa vistosa", "Cancionero", "Máscara de feria"],
+    trait: "A la gorra: con una función en la plaza paga cena y cama para la noche.",
   },
-  Curandería: {
-    trasfondo: "Ermitaño",
-    atributo: "SAB",
-    comp: ["MED", "NAT"],
-    arm: "Bastón",
-    her: ["Útiles de herborista"],
-    equ: ["Vendas", "Frascos de ungüento", "Morral de hierbas"],
-    ras: "Mano de curandera: estabiliza a un herido sin tirar Medicina.",
+  healer: {
+    background: "Ermitaño",
+    ability: "WIS",
+    prof: ["MED", "NAT"],
+    weapon: "quarterstaff",
+    tools: ["Útiles de herborista"],
+    gear: ["Vendas", "Frascos de ungüento", "Morral de hierbas"],
+    trait: "Mano de curandera: estabiliza a un herido sin tirar Medicina.",
   },
 };
 
-const NOMBRES: Record<Especie, string[]> = {
-  Humano: ["Marta Ollero", "Bruno Cañas", "Inés de Valdeluz", "Tomás Herrera", "Lucía Bermejo", "Ramiro Soto"],
-  Elfo: ["Ilvaren Sauce", "Thaelis Brumaverde", "Naeris Alba", "Aelar Hojarasca"],
-  Enano: ["Brunhilda Yunquefirme", "Thorgrim Barbagris", "Dagna Picoroca", "Orsik Martilloviejo"],
-  Mediano: ["Rosalba Pieligero", "Milo Buenamesa", "Pipa Colinaverde", "Lindo Mantequero"],
-  Gnomo: ["Nimbra Engranaje", "Fizz Tornillo", "Orla Chispazo", "Bimpo Relojero"],
-  Orco: ["Grasha Dientefrío", "Murok Puñoancho", "Shura Cenizas", "Dench Medialuna"],
-  Tiefling: ["Penitencia", "Cenicienta Morra", "Lástima Orbe", "Silencio Vadeo"],
-  Dracónido: ["Arjhan Escamacobre", "Sora Ventisca", "Kriv Brasa", "Nala Escarcha"],
+const NAMES: Record<CivilianSpecies, string[]> = {
+  human: ["Marta Ollero", "Bruno Cañas", "Inés de Valdeluz", "Tomás Herrera", "Lucía Bermejo", "Ramiro Soto"],
+  elf: ["Ilvaren Sauce", "Thaelis Brumaverde", "Naeris Alba", "Aelar Hojarasca"],
+  dwarf: ["Brunhilda Yunquefirme", "Thorgrim Barbagris", "Dagna Picoroca", "Orsik Martilloviejo"],
+  halfling: ["Rosalba Pieligero", "Milo Buenamesa", "Pipa Colinaverde", "Lindo Mantequero"],
+  gnome: ["Nimbra Engranaje", "Fizz Tornillo", "Orla Chispazo", "Bimpo Relojero"],
+  orc: ["Grasha Dientefrío", "Murok Puñoancho", "Shura Cenizas", "Dench Medialuna"],
+  tiefling: ["Penitencia", "Cenicienta Morra", "Lástima Orbe", "Silencio Vadeo"],
+  dragonborn: ["Arjhan Escamacobre", "Sora Ventisca", "Kriv Brasa", "Nala Escarcha"],
 };
 
-const IDIOMA_ESPECIE: Record<Especie, string> = {
-  Humano: "una lengua regional",
-  Elfo: "Élfico",
-  Enano: "Enano",
-  Mediano: "Mediano",
-  Gnomo: "Gnómico",
-  Orco: "Orco",
-  Tiefling: "Infernal",
-  Dracónido: "Dracónico",
+const SPECIES_LANGUAGE: Record<CivilianSpecies, string> = {
+  human: "una lengua regional",
+  elf: "Élfico",
+  dwarf: "Enano",
+  halfling: "Mediano",
+  gnome: "Gnómico",
+  orc: "Orco",
+  tiefling: "Infernal",
+  dragonborn: "Dracónico",
 };
 
-const ASPECTO = {
-  Joven: ["Manos inquietas y la ropa heredada de un hermano mayor.", "Mira todo con ganas de irse lejos.", "Tiene una cicatriz nueva de la que habla con orgullo."],
-  Adulto: ["Hombros cansados y la mirada de quien hace cuentas.", "Ropa remendada con cuidado; las botas, impecables.", "Huele siempre a su oficio."],
-  Anciano: ["Espalda curva, voz firme y una memoria temible.", "Usa un bastón que no necesita.", "Tiene más arrugas que historias, y muchas historias."],
-} as const;
+const APPEARANCE: Record<Age, readonly string[]> = {
+  young: ["Manos inquietas y la ropa heredada de un hermano mayor.", "Mira todo con ganas de irse lejos.", "Tiene una cicatriz nueva de la que habla con orgullo."],
+  adult: ["Hombros cansados y la mirada de quien hace cuentas.", "Ropa remendada con cuidado; las botas, impecables.", "Huele siempre a su oficio."],
+  elder: ["Espalda curva, voz firme y una memoria temible.", "Usa un bastón que no necesita.", "Tiene más arrugas que historias, y muchas historias."],
+};
 
-const PERSONALIDAD = {
-  Cotidiano: ["Cumple con lo suyo y espera lo mismo de los demás.", "Le gustan las rutinas y desconfía de las novedades."],
-  Pintoresco: ["Tiene un apodo para cada cliente y un refrán para cada ocasión.", "Colecciona cosas inútiles y las regala con ceremonia."],
-  Sombrío: ["Perdió a alguien hace poco y todavía no lo dice en voz alta.", "Debe dinero a la gente equivocada."],
-  Misterioso: ["Sabe cosas que no debería saber y nunca explica cómo.", "Desaparece una noche por luna y vuelve con barro en las botas."],
-} as const;
+const PERSONALITY: Record<Tone, readonly string[]> = {
+  everyday: ["Cumple con lo suyo y espera lo mismo de los demás.", "Le gustan las rutinas y desconfía de las novedades."],
+  quaint: ["Tiene un apodo para cada cliente y un refrán para cada ocasión.", "Colecciona cosas inútiles y las regala con ceremonia."],
+  grim: ["Perdió a alguien hace poco y todavía no lo dice en voz alta.", "Debe dinero a la gente equivocada."],
+  mysterious: ["Sabe cosas que no debería saber y nunca explica cómo.", "Desaparece una noche por luna y vuelve con barro en las botas."],
+};
 
-const ALINEAMIENTOS: Alineamiento[] = ["LB", "NB", "LN", "N", "CB", "CN"];
+const ALIGNMENT_OPTIONS: Alignment[] = ["LG", "NG", "LN", "N", "CG", "CN"];
 
-function hash(texto: string) {
+function hash(text: string) {
   let h = 2166136261;
-  for (let i = 0; i < texto.length; i++) h = Math.imul(h ^ texto.charCodeAt(i), 16777619);
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
   return h >>> 0;
 }
 
-export function generarCivilMock(entrada: EntradaCivil): CivilGenerado {
-  const azar = mulberry32(hash(JSON.stringify({ ...entrada, semilla: undefined })) ^ (entrada.semilla ?? 0));
-  const dados = new Dados(azar);
-  const elegir = <T,>(lista: readonly T[]): T => lista[Math.floor(azar() * lista.length)]!;
+export function generateCivilianMock(request: CivilianRequest): GeneratedCivilian {
+  const rng = mulberry32(hash(JSON.stringify({ ...request, seed: undefined })) ^ (request.seed ?? 0));
+  const dice = new Dice(rng);
+  const pick = <T,>(list: readonly T[]): T => list[Math.floor(rng() * list.length)]!;
 
-  const especie = entrada.especie ?? elegir(ESPECIES);
-  const oficio = entrada.oficio ?? elegir(OFICIOS);
-  const edad = entrada.edad ?? elegir(EDADES);
-  const tono = entrada.tono ?? elegir(TONOS);
-  const datos = OFICIO[oficio];
+  const species = request.species ?? pick(SPECIES_OPTIONS).id;
+  const profession = request.profession ?? pick(PROFESSIONS).id;
+  const age = request.age ?? pick(AGES).id;
+  const tone = request.tone ?? pick(TONES).id;
+  const data = PROFESSION_DATA[profession];
+  const professionLabel = labelOf(PROFESSIONS, profession);
 
   // Paso 1, la tool: 3d6 (gente común) repartidos con el atributo del oficio primero.
   // Los ancianos priorizan SAB sobre FUE.
-  const prioridad: Atributo[] = [datos.atributo, "CON", "SAB", "DES", "CAR", "INT", "FUE"];
-  if (edad === "Anciano") prioridad.splice(1, 0, "SAB");
-  const atr = Dados.asignar(dados.tiradaDeAtributos("3d6"), [...new Set(prioridad)]);
+  const priority: Ability[] = [data.ability, "CON", "WIS", "DEX", "CHA", "INT", "STR"];
+  if (age === "elder") priority.splice(1, 0, "WIS");
+  const ab = Dice.assign(dice.rollAbilityScores("3d6"), [...new Set(priority)]);
 
   // Paso 2, el "modelo": elecciones y narrativa. Ningún número calculado.
-  const ficha: FichaCivilApi = {
-    nom: elegir(NOMBRES[especie]),
-    esp: especie,
-    tra: datos.trasfondo,
-    cla: "Civil",
-    niv: 1,
-    atr,
-    comp: [...datos.comp],
-    arm: [datos.arm],
-    ...(datos.armd ? { armd: datos.armd } : {}),
-    her: datos.her,
-    idi: ["Común", IDIOMA_ESPECIE[especie]],
-    equ: datos.equ,
-    ras: `Oficio: ${oficio}. ${datos.ras}`,
-    asp: elegir(ASPECTO[edad]),
-    his: [entrada.descripcion, elegir(PERSONALIDAD[tono])].filter(Boolean).join("\n\n"),
-    ali: elegir(ALINEAMIENTOS),
-    mon: { pc: dados.d(20) + 5, pp: dados.d(10), po: dados.d(4) - 1 },
+  const payload: CivilianPayload = {
+    name: pick(NAMES[species]),
+    species,
+    bg: data.background,
+    cls: "civilian",
+    lvl: 1,
+    ab,
+    prof: [...data.prof],
+    weapons: [data.weapon],
+    ...(data.armor ? { armor: data.armor } : {}),
+    tools: data.tools,
+    langs: ["Común", SPECIES_LANGUAGE[species]],
+    gear: data.gear,
+    traits: `Oficio: ${professionLabel}. ${data.trait}`,
+    look: pick(APPEARANCE[age]),
+    story: [request.description, pick(PERSONALITY[tone])].filter(Boolean).join("\n\n"),
+    align: pick(ALIGNMENT_OPTIONS),
+    coins: { cp: dice.d(20) + 5, sp: dice.d(10), gp: dice.d(4) - 1 },
   };
 
-  return { ficha, resumen: `${ficha.nom} · ${especie.toLowerCase()}, ${oficio.toLowerCase()}, ${edad.toLowerCase()}` };
+  const summary = [labelOf(SPECIES_OPTIONS, species), professionLabel, labelOf(AGES, age)].map((s) => s.toLowerCase()).join(", ");
+  return { payload, summary: `${payload.name} · ${summary}` };
 }

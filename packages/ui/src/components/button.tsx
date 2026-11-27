@@ -14,16 +14,16 @@ const buttonVariantsBase = cva(
       variant: {
         /** Acción principal: tinta llena sobre crema. */
         default:
-          "border-primary bg-primary font-semibold text-primary-foreground hover:border-tinta hover:bg-tinta hover:text-primary-foreground",
+          "border-primary bg-primary font-semibold text-primary-foreground hover:border-ink hover:bg-ink hover:text-primary-foreground",
         /** Acción secundaria: papel translúcido con filete sepia. */
-        outline: "border-sepia bg-papel/70 text-tinta hover:bg-papel hover:text-tinta",
-        secondary: "border-sepia/40 bg-secondary text-secondary-foreground hover:bg-aguada/70 hover:text-tinta",
-        ghost: "text-tinta hover:bg-papel/70 hover:text-tinta",
-        destructive: "border-acento bg-acento text-crema hover:border-acento-hover hover:bg-acento-hover hover:text-crema",
-        /** Link en rótulo: Courier en mayúsculas, color acento y subrayado. */
-        link: "font-mono text-[12px] font-bold tracking-[0.16em] uppercase rounded-none border-0 text-acento underline underline-offset-4 hover:text-acento-hover",
+        outline: "border-sepia bg-paper/70 text-ink hover:bg-paper hover:text-ink",
+        secondary: "border-sepia/40 bg-secondary text-secondary-foreground hover:bg-wash/70 hover:text-ink",
+        ghost: "text-ink hover:bg-paper/70 hover:text-ink",
+        destructive: "border-oxblood bg-oxblood text-cream hover:border-oxblood-hover hover:bg-oxblood-hover hover:text-cream",
+        /** Link en rótulo: Courier en mayúsculas, color oxblood (acento) y subrayado. */
+        link: "font-mono text-[12px] font-bold tracking-[0.16em] uppercase rounded-none border-0 text-oxblood underline underline-offset-4 hover:text-oxblood-hover",
         /** Ítem de navegación: rótulo en tinta; se subraya en hover y en la página actual. */
-        nav: "font-mono text-[12px] font-bold tracking-[0.16em] uppercase rounded-none border-0 text-tinta underline-offset-5 hover:text-acento hover:underline aria-[current=page]:text-acento aria-[current=page]:underline",
+        nav: "font-mono text-[12px] font-bold tracking-[0.16em] uppercase rounded-none border-0 text-ink underline-offset-5 hover:text-oxblood hover:underline aria-[current=page]:text-oxblood aria-[current=page]:underline",
       },
       size: {
         default: "min-h-11 px-5 text-[17px]",
@@ -45,8 +45,8 @@ const buttonVariantsBase = cva(
 );
 
 /** Clases de botón ya resueltas con `cn` (tailwind-merge), para usar sobre `<Link>` y `<a>`. */
-function buttonVariants({ className, ...variantes }: VariantProps<typeof buttonVariantsBase> & { className?: string } = {}) {
-  return cn(buttonVariantsBase(variantes), className);
+function buttonVariants({ className, ...variants }: VariantProps<typeof buttonVariantsBase> & { className?: string } = {}) {
+  return cn(buttonVariantsBase(variants), className);
 }
 
 function Button({
@@ -60,7 +60,7 @@ function Button({
       data-slot="button"
       className={
         typeof className === "function"
-          ? (estado) => buttonVariants({ variant, size, className: className(estado) })
+          ? (state) => buttonVariants({ variant, size, className: className(state) })
           : buttonVariants({ variant, size, className })
       }
       {...props}

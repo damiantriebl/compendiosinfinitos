@@ -2,49 +2,49 @@
 
 /**
  * Página de desarrollo de la cabecera de la página 1 (T5). Cliente porque `render` es una función
- * y no puede cruzar de un server component a `HojaPersonaje`.
+ * y no puede cruzar de un server component a `CharacterSheet`.
  */
-import { HojaPersonaje } from "@repo/hoja";
-import { DefsHoja } from "../../../../../../packages/hoja/src/primitivas/reticula";
+import { CharacterSheet } from "@repo/character-sheet";
+import { SheetDefs } from "../../../../../../packages/character-sheet/src/primitives/grid";
 import {
-  DecoracionCabecera,
-  renderCabecera,
-} from "../../../../../../packages/hoja/src/secciones/pagina1/cabecera";
+  HeaderDecoration,
+  renderHeader,
+} from "../../../../../../packages/character-sheet/src/sections/page1/header";
 
-const INICIAL = {
-  nombre: "Ilsa Brandavel",
-  trasfondo: "Sabia",
-  clase: "Maga",
-  especie: "Elfa",
-  subclase: "Adivinación",
-  nivel: "5",
-  px: "6500",
-  ca: "15",
-  "extra.escudo": true,
-  pg_actuales: "27",
-  pg_temp: "4",
-  pg_max: "32",
-  dg_gastados: "2",
-  dg_max: "5d6",
-  exito_1: true,
-  exito_2: true,
-  fallo_1: true,
+const INITIAL = {
+  name: "Ilsa Brandavel",
+  background: "Sabia",
+  class: "Maga",
+  species: "Elfa",
+  subclass: "Adivinación",
+  level: "5",
+  xp: "6500",
+  ac: "15",
+  "extra.shield": true,
+  hp_current: "27",
+  hp_temp: "4",
+  hp_max: "32",
+  hit_dice_spent: "2",
+  hit_dice_max: "5d6",
+  death_success_1: true,
+  death_success_2: true,
+  death_failure_1: true,
 };
 
-export default function CabeceraDevPage() {
+export default function HeaderDevPage() {
   return (
     <main style={{ width: 838, margin: 0, padding: 0 }}>
-      <HojaPersonaje
-        inicial={INICIAL}
-        decoracion={{
+      <CharacterSheet
+        initial={INITIAL}
+        decoration={{
           1: (
             <>
-              <DefsHoja />
-              <DecoracionCabecera />
+              <SheetDefs />
+              <HeaderDecoration />
             </>
           ),
         }}
-        render={renderCabecera}
+        render={renderHeader}
       />
     </main>
   );

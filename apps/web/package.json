@@ -12,8 +12,8 @@
     "e2e": "playwright test"
   },
   "dependencies": {
-    "@repo/hoja": "workspace:*",
-    "@repo/reglas": "workspace:*",
+    "@repo/character-sheet": "workspace:*",
+    "@repo/rules": "workspace:*",
     "@repo/ui": "workspace:*",
     "lucide-react": "^1.80.0",
     "next": "16.3.8",

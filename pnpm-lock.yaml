@@ -59,12 +59,12 @@ importers:
 
   apps/web:
     dependencies:
-      '@repo/hoja':
+      '@repo/character-sheet':
         specifier: workspace:*
-        version: link:../../packages/hoja
-      '@repo/reglas':
+        version: link:../../packages/character-sheet
+      '@repo/rules':
         specifier: workspace:*
-        version: link:../../packages/reglas
+        version: link:../../packages/rules
       '@repo/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -115,43 +115,7 @@ importers:
         specifier: 7.0.2
         version: 7.0.2
 
-  packages/eslint-config:
-    devDependencies:
-      '@babel/core':
-        specifier: 8.0.1
-        version: 8.0.1
-      '@babel/eslint-parser':
-        specifier: 8.0.1
-        version: 8.0.1(@babel/core@8.0.1)(eslint@10.9.1(jiti@2.7.0)(supports-color@7.2.0))
-      '@babel/preset-typescript':
-        specifier: 8.0.1
-        version: 8.0.1(@babel/core@8.0.1)
-      '@eslint/js':
-        specifier: 10.0.1
-        version: 10.0.1(eslint@10.9.1(jiti@2.7.0)(supports-color@7.2.0))
-      '@next/eslint-plugin-next':
-        specifier: 16.3.4
-        version: 16.3.4(eslint@10.9.1(jiti@2.7.0)(supports-color@7.2.0))
-      eslint:
-        specifier: 10.9.1
-        version: 10.9.1(jiti@2.7.0)(supports-color@7.2.0)
-      eslint-config-prettier:
-        specifier: 10.1.8
-        version: 10.1.8(eslint@10.9.1(jiti@2.7.0)(supports-color@7.2.0))
-      eslint-plugin-only-warn:
-        specifier: 1.2.1
-        version: 1.2.1
-      eslint-plugin-react-hooks:
-        specifier: 7.1.1
-        version: 7.1.1(eslint@10.9.1(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      eslint-plugin-turbo:
-        specifier: 2.10.12
-        version: 2.10.12(eslint@10.9.1(jiti@2.7.0)(supports-color@7.2.0))(turbo@2.11.13)
-      globals:
-        specifier: 17.12.0
-        version: 17.12.0
-
-  packages/hoja:
+  packages/character-sheet:
     devDependencies:
       '@repo/eslint-config':
         specifier: workspace:*
@@ -193,14 +157,50 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.4.1)(jsdom@31.0.1)(vite@8.3.8(@types/node@26.4.1)(jiti@2.7.0))
 
-  packages/reglas:
+  packages/eslint-config:
     devDependencies:
+      '@babel/core':
+        specifier: 8.0.1
+        version: 8.0.1
+      '@babel/eslint-parser':
+        specifier: 8.0.1
+        version: 8.0.1(@babel/core@8.0.1)(eslint@10.9.1(jiti@2.7.0)(supports-color@7.2.0))
+      '@babel/preset-typescript':
+        specifier: 8.0.1
+        version: 8.0.1(@babel/core@8.0.1)
+      '@eslint/js':
+        specifier: 10.0.1
+        version: 10.0.1(eslint@10.9.1(jiti@2.7.0)(supports-color@7.2.0))
+      '@next/eslint-plugin-next':
+        specifier: 16.3.4
+        version: 16.3.4(eslint@10.9.1(jiti@2.7.0)(supports-color@7.2.0))
+      eslint:
+        specifier: 10.9.1
+        version: 10.9.1(jiti@2.7.0)(supports-color@7.2.0)
+      eslint-config-prettier:
+        specifier: 10.1.8
+        version: 10.1.8(eslint@10.9.1(jiti@2.7.0)(supports-color@7.2.0))
+      eslint-plugin-only-warn:
+        specifier: 1.2.1
+        version: 1.2.1
+      eslint-plugin-react-hooks:
+        specifier: 7.1.1
+        version: 7.1.1(eslint@10.9.1(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      eslint-plugin-turbo:
+        specifier: 2.10.12
+        version: 2.10.12(eslint@10.9.1(jiti@2.7.0)(supports-color@7.2.0))(turbo@2.11.13)
+      globals:
+        specifier: 17.12.0
+        version: 17.12.0
+
+  packages/rules:
+    devDependencies:
+      '@repo/character-sheet':
+        specifier: workspace:*
+        version: link:../character-sheet
       '@repo/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
-      '@repo/hoja':
-        specifier: workspace:*
-        version: link:../hoja
       '@repo/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config

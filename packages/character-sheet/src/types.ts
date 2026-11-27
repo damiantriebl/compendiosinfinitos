@@ -1,0 +1,30 @@
+/** Tipos compartidos de la hoja. Contrato entre codegen (T2), página (T3), primitivas (T4) y secciones (T5). */
+
+/** [x, y, ancho, alto] en pt, origen arriba a la izquierda (igual que el mapa). */
+export type Bbox = readonly [number, number, number, number];
+
+export type Shape = "circle" | "diamond";
+
+export interface Field {
+  /** Clave semántica. En tablas: `<tabla>.<fila>.<celda>`, p. ej. `weapons_and_cantrips.3.damage_type`. */
+  key: string;
+  /** Rótulo legible del mapa, se usa como nombre accesible. */
+  label: string;
+  type: "text" | "checkbox";
+  /** true si el campo es un área de varias líneas. */
+  multiline: boolean;
+  /** Id original del campo en el PDF. Va en `data-pdf-id`. */
+  pdfId: string;
+  bbox: Bbox;
+  page: 1 | 2;
+  /** `key` de la sección del mapa (p. ej. `ability_dex`). */
+  section: string;
+  /** Solo casillas. */
+  shape?: Shape;
+  /** Rol extra del mapa (p. ej. "círculo grande"). */
+  role?: string;
+}
+
+/** Valores de la hoja: texto o casilla, por clave. */
+export type FieldValue = string | boolean;
+export type SheetValues = Record<string, FieldValue>;

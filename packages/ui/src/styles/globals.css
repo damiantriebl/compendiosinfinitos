@@ -11,37 +11,37 @@
 /* ── Paleta ─────────────────────────────────────────── */
 :root {
   /* Colores de marca (nombres del lienzo). */
-  --pergamino: #efe8d5;
-  --papel: #f7f1e1;
-  --aguada: #e0d4b4;
-  --tinta: #2b2118;
-  --tinta-media: #3d3023;
-  --tinta-suave: #5c4a33;
+  --parchment: #efe8d5;
+  --paper: #f7f1e1;
+  --wash: #e0d4b4;
+  --ink: #2b2118;
+  --ink-medium: #3d3023;
+  --ink-soft: #5c4a33;
   --sepia: #6b5a3e;
-  --acento: #8f3324;
-  --acento-hover: #5e1f15;
-  --crema: #f8f1df;
+  --oxblood: #8f3324;
+  --oxblood-hover: #5e1f15;
+  --cream: #f8f1df;
 
   /* Roles semánticos de shadcn. Ojo: `accent` en shadcn es la superficie de hover, no el color de marca
-     (ese es `acento`). */
-  --background: var(--pergamino);
-  --foreground: var(--tinta);
-  --card: var(--papel);
-  --card-foreground: var(--tinta);
-  --popover: var(--papel);
-  --popover-foreground: var(--tinta);
-  --primary: var(--tinta-suave);
-  --primary-foreground: var(--crema);
-  --secondary: var(--aguada);
-  --secondary-foreground: var(--tinta);
-  --muted: var(--aguada);
-  --muted-foreground: var(--tinta-suave);
-  --accent: var(--papel);
-  --accent-foreground: var(--tinta);
-  --destructive: var(--acento);
+     (ese es `oxblood`). */
+  --background: var(--parchment);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink-soft);
+  --primary-foreground: var(--cream);
+  --secondary: var(--wash);
+  --secondary-foreground: var(--ink);
+  --muted: var(--wash);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--paper);
+  --accent-foreground: var(--ink);
+  --destructive: var(--oxblood);
   --border: var(--sepia);
   --input: var(--sepia);
-  --ring: var(--tinta);
+  --ring: var(--ink);
   --radius: 0.25rem;
 
   color-scheme: light;
@@ -67,39 +67,39 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --color-pergamino: var(--pergamino);
-  --color-papel: var(--papel);
-  --color-aguada: var(--aguada);
-  --color-tinta: var(--tinta);
-  --color-tinta-media: var(--tinta-media);
-  --color-tinta-suave: var(--tinta-suave);
+  --color-parchment: var(--parchment);
+  --color-paper: var(--paper);
+  --color-wash: var(--wash);
+  --color-ink: var(--ink);
+  --color-ink-medium: var(--ink-medium);
+  --color-ink-soft: var(--ink-soft);
   --color-sepia: var(--sepia);
-  --color-acento: var(--acento);
-  --color-acento-hover: var(--acento-hover);
-  --color-crema: var(--crema);
+  --color-oxblood: var(--oxblood);
+  --color-oxblood-hover: var(--oxblood-hover);
+  --color-cream: var(--cream);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
 
-  /* Las variables --fuente-* las define cada app con next/font. */
-  --font-display: var(--fuente-bodoni), Didot, "Bodoni MT", "Times New Roman", serif;
-  --font-serif: var(--fuente-garamond), Georgia, "Times New Roman", serif;
-  --font-mono: var(--fuente-courier), "Courier New", monospace;
+  /* Las variables --typeface-* las define cada app con next/font. */
+  --font-display: var(--typeface-bodoni), Didot, "Bodoni MT", "Times New Roman", serif;
+  --font-serif: var(--typeface-garamond), Georgia, "Times New Roman", serif;
+  --font-mono: var(--typeface-courier), "Courier New", monospace;
 }
 
 /* ── Tipografía del sistema ─────────────────────────────────── */
-/* Rótulo: Courier en mayúsculas espaciadas (nav, etiquetas, "Abrir tomo"). */
-@utility rotulo {
+/* Eyebrow (rótulo): Courier en mayúsculas espaciadas (nav, etiquetas, "Abrir tomo"). */
+@utility eyebrow {
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
-/* Texto de ficha: Courier en mayúsculas, para párrafos cortos. */
-@utility ficha-texto {
+/* Mono-caps (texto de ficha): Courier en mayúsculas, para párrafos cortos. */
+@utility mono-caps {
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 13px;
@@ -130,27 +130,27 @@
 }
 
 /* ── Superficies de pergamino ─────────────────────────────────── */
-/* Usan los filtros de <FiltrosPergamino />. Se aplican como capa absoluta detrás del contenido. */
+/* Usan los filtros de <ParchmentFilters />. Se aplican como capa absoluta detrás del contenido. */
 @layer components {
   /* Hoja de papel con borde rasgado (filtro ci-deckle) y sombra. */
-  .superficie-rasgado {
+  .surface-torn {
     position: absolute;
     inset: 0;
     filter: drop-shadow(0 5px 8px rgba(58, 40, 16, 0.24));
   }
-  .superficie-rasgado::before {
+  .surface-torn::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: var(--papel);
+    background: var(--paper);
     box-shadow: inset 0 0 22px rgba(133, 100, 48, 0.34);
     filter: url(#ci-deckle);
   }
   /* Aguada con borde irregular (filtro ci-wash-edge). */
-  .superficie-aguada {
+  .surface-wash {
     position: absolute;
     inset: 0;
-    background: var(--aguada);
+    background: var(--wash);
     filter: url(#ci-wash-edge);
   }
 }
