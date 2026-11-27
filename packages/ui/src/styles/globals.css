@@ -1,0 +1,156 @@
+/*
+ * Design system de Compendios Infinitos — pergamino y tinta.
+ * Tokens de shadcn mapeados a la paleta del lienzo de Design (Main.dc.html).
+ * Las apps lo importan con `@import "@repo/ui/globals.css"` y declaran su propio `@source` hacia este paquete.
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@source "../components";
+
+/* ── Paleta ─────────────────────────────────────────── */
+:root {
+  /* Colores de marca (nombres del lienzo). */
+  --pergamino: #efe8d5;
+  --papel: #f7f1e1;
+  --aguada: #e0d4b4;
+  --tinta: #2b2118;
+  --tinta-media: #3d3023;
+  --tinta-suave: #5c4a33;
+  --sepia: #6b5a3e;
+  --acento: #8f3324;
+  --acento-hover: #5e1f15;
+  --crema: #f8f1df;
+
+  /* Roles semánticos de shadcn. Ojo: `accent` en shadcn es la superficie de hover, no el color de marca
+     (ese es `acento`). */
+  --background: var(--pergamino);
+  --foreground: var(--tinta);
+  --card: var(--papel);
+  --card-foreground: var(--tinta);
+  --popover: var(--papel);
+  --popover-foreground: var(--tinta);
+  --primary: var(--tinta-suave);
+  --primary-foreground: var(--crema);
+  --secondary: var(--aguada);
+  --secondary-foreground: var(--tinta);
+  --muted: var(--aguada);
+  --muted-foreground: var(--tinta-suave);
+  --accent: var(--papel);
+  --accent-foreground: var(--tinta);
+  --destructive: var(--acento);
+  --border: var(--sepia);
+  --input: var(--sepia);
+  --ring: var(--tinta);
+  --radius: 0.25rem;
+
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-pergamino: var(--pergamino);
+  --color-papel: var(--papel);
+  --color-aguada: var(--aguada);
+  --color-tinta: var(--tinta);
+  --color-tinta-media: var(--tinta-media);
+  --color-tinta-suave: var(--tinta-suave);
+  --color-sepia: var(--sepia);
+  --color-acento: var(--acento);
+  --color-acento-hover: var(--acento-hover);
+  --color-crema: var(--crema);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+
+  /* Las variables --fuente-* las define cada app con next/font. */
+  --font-display: var(--fuente-bodoni), Didot, "Bodoni MT", "Times New Roman", serif;
+  --font-serif: var(--fuente-garamond), Georgia, "Times New Roman", serif;
+  --font-mono: var(--fuente-courier), "Courier New", monospace;
+}
+
+/* ── Tipografía del sistema ─────────────────────────────────── */
+/* Rótulo: Courier en mayúsculas espaciadas (nav, etiquetas, "Abrir tomo"). */
+@utility rotulo {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+/* Texto de ficha: Courier en mayúsculas, para párrafos cortos. */
+@utility ficha-texto {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-wrap: pretty;
+}
+/* Títulos en Bodoni. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background font-serif text-foreground;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  :where(a, button, input, [role="button"]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+/* ── Superficies de pergamino ─────────────────────────────────── */
+/* Usan los filtros de <FiltrosPergamino />. Se aplican como capa absoluta detrás del contenido. */
+@layer components {
+  /* Hoja de papel con borde rasgado (filtro ci-deckle) y sombra. */
+  .superficie-rasgado {
+    position: absolute;
+    inset: 0;
+    filter: drop-shadow(0 5px 8px rgba(58, 40, 16, 0.24));
+  }
+  .superficie-rasgado::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--papel);
+    box-shadow: inset 0 0 22px rgba(133, 100, 48, 0.34);
+    filter: url(#ci-deckle);
+  }
+  /* Aguada con borde irregular (filtro ci-wash-edge). */
+  .superficie-aguada {
+    position: absolute;
+    inset: 0;
+    background: var(--aguada);
+    filter: url(#ci-wash-edge);
+  }
+}

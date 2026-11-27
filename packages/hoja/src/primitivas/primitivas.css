@@ -1,0 +1,231 @@
+/*
+ * Estilos de los controles HTML de la hoja (CampoTexto, AreaTexto, Marcador).
+ * Las primitivas SVG no dependen de este archivo (llevan sus colores en `style`).
+ * Usa los tokens de `estilos.css`: --hoja-papel, --hoja-tinta, --hoja-linea, --hoja-linea-suave, --hoja-foco, --hoja-pt.
+ */
+
+.hoja-visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------- base */
+
+.hoja-control {
+  box-sizing: border-box;
+  margin: 0;
+  font-family: inherit;
+  color: var(--hoja-tinta);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+}
+
+/* ---------------------------------------------------------- CampoTexto */
+
+.hoja-campo {
+  display: block;
+  padding: 0 calc(1.5 * var(--hoja-pt));
+  font-weight: 500;
+  line-height: 1;
+  text-overflow: ellipsis;
+  appearance: none;
+}
+
+.hoja-campo--linea {
+  border-bottom: max(1px, calc(0.8 * var(--hoja-pt))) solid var(--hoja-linea);
+}
+
+.hoja-campo--numero {
+  padding: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: 0.02em;
+}
+
+.hoja-campo::placeholder,
+.hoja-area__texto::placeholder {
+  color: var(--hoja-linea-suave);
+  opacity: 1;
+}
+
+.hoja-campo:hover:not(:focus),
+.hoja-area__texto:hover:not(:focus) {
+  background: color-mix(in srgb, var(--hoja-foco) 18%, transparent);
+}
+
+/*
+ * Edición: tinte tenue, rectangular y sin contorno. Los campos de una línea lo desvanecen en las puntas;
+ * las áreas grandes llevan un tinte plano.
+ */
+.hoja-campo:focus-visible,
+.hoja-campo:focus {
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--hoja-foco) 45%, transparent) max(6px, 8%),
+    color-mix(in srgb, var(--hoja-foco) 45%, transparent) calc(100% - max(6px, 8%)),
+    transparent
+  );
+  box-shadow: none;
+}
+
+.hoja-area__texto:focus {
+  background: color-mix(in srgb, var(--hoja-foco) 22%, transparent);
+  box-shadow: none;
+}
+
+/* ----------------------------------------------------------- AreaTexto */
+
+/* `position: relative` ancla la marca; si se posiciona con `posicion()`, el `absolute` inline también sirve. */
+.hoja-area {
+  position: relative;
+  box-sizing: border-box;
+}
+
+.hoja-area__texto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: calc(1.5 * var(--hoja-pt)) calc(2 * var(--hoja-pt));
+  font-weight: 500;
+  line-height: 1.35;
+  resize: none;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+/* Renglones: una línea fina cada interlineado (1.35em), alineada con el texto. */
+.hoja-area__texto--renglones {
+  background-image: linear-gradient(to bottom, transparent calc(1.35em - 1px), var(--hoja-linea-suave) calc(1.35em - 1px));
+  background-size: 100% 1.35em;
+  background-attachment: local;
+  background-position: 0 calc(1.5 * var(--hoja-pt));
+}
+
+/* Marca de desborde: triángulo en la esquina inferior derecha. */
+.hoja-area__desborde {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: max(10px, calc(8 * var(--hoja-pt)));
+  height: max(10px, calc(8 * var(--hoja-pt)));
+  background: linear-gradient(135deg, transparent 50%, var(--hoja-tinta) 50%);
+  cursor: help;
+  pointer-events: auto;
+}
+
+/* ------------------------------------------------------------ Marcador */
+
+.hoja-marcador {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  /* el dibujo ocupa el bbox; el input puede excederlo */
+  overflow: visible;
+}
+
+/* El input ocupa exactamente el bbox (lo mide el e2e y lo usa el export al PDF). */
+.hoja-marcador__input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+/* Área de clic: al menos 16 px, centrada en el bbox, sin afectar el dibujo. Como el contenedor es un
+   <label>, un clic en este pseudo-elemento alterna la casilla. */
+.hoja-marcador::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 16px);
+  height: max(100%, 16px);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.hoja-marcador__dibujo {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: max(1px, calc(0.9 * var(--hoja-pt))) solid var(--hoja-tinta);
+  padding: max(1px, calc(0.9 * var(--hoja-pt)));
+  background: var(--hoja-papel);
+  background-clip: content-box;
+  pointer-events: none;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.hoja-marcador[data-forma="circulo"] .hoja-marcador__dibujo {
+  border-radius: 50%;
+}
+
+/* Rombo: un cuadrado girado 45° que entra justo en el bbox (lado = 1/√2 del bbox). */
+.hoja-marcador[data-forma="rombo"] .hoja-marcador__dibujo {
+  inset: 14.645%;
+  transform: rotate(45deg);
+}
+
+.hoja-marcador__input:checked + .hoja-marcador__dibujo {
+  background-color: var(--hoja-tinta);
+}
+
+/* Pericia: anillo extra por fuera del dibujo. */
+.hoja-marcador[data-estado="2"] .hoja-marcador__dibujo::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * max(2px, calc(1.6 * var(--hoja-pt))) - max(1px, calc(0.9 * var(--hoja-pt))));
+  border: max(1px, calc(0.7 * var(--hoja-pt))) solid var(--hoja-tinta);
+  border-radius: inherit;
+}
+
+.hoja-marcador__input:hover + .hoja-marcador__dibujo {
+  box-shadow: 0 0 0 max(2px, calc(1.5 * var(--hoja-pt))) color-mix(in srgb, var(--hoja-foco) 70%, transparent);
+}
+
+.hoja-marcador__input:focus-visible + .hoja-marcador__dibujo {
+  box-shadow: 0 0 0 max(3px, calc(2 * var(--hoja-pt))) var(--hoja-foco);
+  outline: 1px solid var(--hoja-tinta);
+  outline-offset: max(3px, calc(2 * var(--hoja-pt)));
+}
+
+/* ----------------------------------------------------------- Impresión */
+
+@media print {
+  .hoja-campo,
+  .hoja-area__texto {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .hoja-campo::placeholder,
+  .hoja-area__texto::placeholder {
+    color: transparent;
+  }
+  .hoja-area__texto {
+    overflow: hidden;
+  }
+  .hoja-area__desborde {
+    display: none;
+  }
+  .hoja-marcador__dibujo {
+    box-shadow: none !important;
+    outline: none !important;
+  }
+}
