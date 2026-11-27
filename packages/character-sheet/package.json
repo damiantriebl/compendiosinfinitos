@@ -32,5 +32,8 @@
     "react-dom": "19.2.8",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "@repo/i18n": "workspace:*"
   }
 }
