@@ -139,7 +139,7 @@ describe("i18n: monster stat block", () => {
 
   it("English: SRD wording and feet", () => {
     const b = monster.toStatBlock("en");
-    expect(b.line).toBe("Large Monstruosidad, Neutral");
+    expect(b.line).toBe("Large Monstrosity, Neutral");
     expect(b.speed).toBe("40 ft., Burrow 20 ft.");
     expect(b.senses).toBe("Tremorsense 60 ft., Passive Perception 15");
     expect(b.skills).toBe("Perception +5, Stealth +4");
@@ -153,7 +153,7 @@ describe("i18n: monster stat block", () => {
 
   it("Portuguese: Brazilian wording and meters", () => {
     const b = monster.toStatBlock("pt");
-    expect(b.line).toBe("Grande monstruosidad, neutro");
+    expect(b.line).toBe("Grande monstruosidade, neutro");
     expect(b.speed).toBe("12 m, escavação 6 m");
     expect(b.senses).toBe("Sentido Sísmico 18 m, Percepção Passiva 15");
     expect(b.skills).toBe("Furtividade +4, Percepção +5");
@@ -231,3 +231,29 @@ describe("i18n: multilingual normalization", () => {
     expect([pt.classId, pt.level, pt.species, pt.alignment]).toEqual(["rogue", 4, "dwarf", "NE"]);
   });
 });
+
+describe("creature types", () => {
+  const base = {
+    name: "Sombra", size: "M", cr: "1/2", ac: 12, hd: 3,
+    abilities: { STR: 6, DEX: 14, CON: 13, INT: 6, WIS: 10, CHA: 8 },
+  } as const;
+
+  it("accepts the id or the name in any language and travels as id", () => {
+    for (const type of ["undead", "Muerto viviente", "Morto-vivo", "UNDEAD"]) {
+      expect(Monster.fromPayload({ ...base, type }).toJSON().type).toBe("undead");
+    }
+    const m = Monster.fromPayload({ ...base, type: "undead", tag: "sombra" });
+    expect(m.toStatBlock("es").line).toBe("Mediano muerto viviente (sombra), sin alineamiento");
+    expect(m.toStatBlock("en").line).toBe("Medium Undead (sombra), Unaligned");
+    expect(m.toStatBlock("pt").line).toMatch(/^Médio morto-vivo \(sombra\), /);
+    expect(m.toJSON().tag).toBe("sombra");
+  });
+
+  it("keeps a homebrew type as text, with a warning", () => {
+    const m = Monster.fromPayload({ ...base, type: "Engendro de tinta" });
+    expect(m.type).toBe("Engendro de tinta");
+    expect(m.toStatBlock("en").line).toBe("Medium Engendro de tinta, Unaligned");
+    expect(m.warnings.some((w) => w.startsWith("type:"))).toBe(true);
+  });
+});
+

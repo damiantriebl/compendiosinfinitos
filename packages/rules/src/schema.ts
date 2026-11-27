@@ -7,8 +7,8 @@ import { OVERRIDE_KEYS, PAYLOAD_VERSION } from "./creature";
 import { COINS } from "./civilian";
 import { SENSES, SPEEDS } from "./monster";
 import {
-  ABILITIES, ALIGNMENTS, ARMOR, CHALLENGE_RATINGS, CLASSES, DAMAGE_TYPES, SIZES, SKILL_LIST, SPECIES, WEAPONS,
-  WEAPON_PROPERTIES,
+  ABILITIES, ALIGNMENTS, ARMOR, CHALLENGE_RATINGS, CLASSES, CREATURE_TYPES, DAMAGE_TYPES, SIZES, SKILL_LIST, SPECIES,
+  WEAPONS, WEAPON_PROPERTIES,
 } from "./tables";
 
 type Schema = Record<string, unknown>;
@@ -103,7 +103,8 @@ export function monsterPayloadSchema(): Schema {
       ...base(),
       name: str(),
       size: oneOfEnum(keys(SIZES)),
-      type: str("Tipo de criatura, en español."),
+      type: { anyOf: [oneOfEnum(keys(CREATURE_TYPES)), str("Tipo homebrew: texto libre.")] },
+      tag: str("Etiqueta entre paréntesis después del tipo: \"Elfo\", \"cambiaformas\"."),
       align: oneOfEnum(keys(ALIGNMENTS)),
       cr: oneOfEnum(keys(CHALLENGE_RATINGS), "Valor de desafío."),
       ac: int(1, 30),

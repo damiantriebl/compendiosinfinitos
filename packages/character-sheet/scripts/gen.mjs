@@ -28,13 +28,13 @@
  *     ("fila"). Los nombres accesibles de cada idioma siguen la misma regla y tienen que ser únicos en ese
  *     idioma. Si falta o sobra una clave en una traducción, el codegen falla (`checkTranslations`).
  *   - on: estado "activado" de cada casilla, la clave de /AP /N distinta de /Off (sin "/").
- *     Se lee con scripts/read_checkboxes.py (pypdf del python3 del sistema).
+ *     Se lee con scripts/read_checkboxes.py y pypdf, del entorno de apps/api (ver scripts/python.mjs).
  */
 /* global process */
-import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { runPython } from "./python.mjs";
 
 const PACKAGE_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = resolve(PACKAGE_DIR, "../..");
@@ -428,11 +428,7 @@ export function readMap(path = MAP_PATH) {
 export function readCheckboxes(pdfPath = PDF_PATH) {
   let output;
   try {
-    output = execFileSync("python3", ["-I", READER_PATH, pdfPath], {
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "pipe"],
-      maxBuffer: 16 * 1024 * 1024,
-    });
+    output = runPython([READER_PATH, pdfPath]);
   } catch (e) {
     const detail = e.stderr?.toString().trim() || e.message;
     throw new Error(`No se pudieron leer las casillas del PDF (${pdfPath}): ${detail}`, { cause: e });

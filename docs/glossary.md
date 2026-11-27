@@ -4,8 +4,9 @@ Fuente única para nombrar cosas en el código. La regla general está en `AGENT
 CSS y claves de datos en inglés; comentarios, JSDoc, commits y texto de interfaz en español.
 
 Para términos de reglas se usan los de la SRD 2024 en inglés. Cuando un dato se **muestra** al usuario, la tabla
-guarda un `id` en inglés y un `name` (o `label`) en español: el código y el JSON usan el `id`, la interfaz muestra
-el `name`. La normalización acepta las dos formas.
+guarda un `id` en inglés y un `name` en los tres idiomas del sitio (es · en · pt, ver `docs/i18n.md`): el código y el
+JSON usan el `id`, la interfaz muestra el `name` del idioma de la página. La normalización acepta el id o el nombre
+en cualquiera de los tres idiomas.
 
 ## Paquetes y carpetas
 
@@ -93,29 +94,229 @@ Las **rutas públicas** no cambian (son contenido): `/civiles`, `/ingresar`, `/h
 
 ### Enumeraciones (id → texto que se muestra)
 
-- **Alineamientos:** `LG` Legal bueno · `NG` Neutral bueno · `CG` Caótico bueno · `LN` Legal neutral · `N` Neutral ·
-  `CN` Caótico neutral · `LE` Legal malvado · `NE` Neutral malvado · `CE` Caótico malvado · `U` Sin alineamiento.
-- **Tamaños:** `T` Diminuto · `S` Pequeño · `M` Mediano · `L` Grande · `H` Enorme · `G` Gargantuesco.
-  En la hoja se escribe la abreviatura en español (`abbr`: D, P, M, G, E, Ga).
-- **Tipos de daño:** `bludgeoning` contundente · `slashing` cortante · `piercing` perforante · `acid` ácido ·
-  `cold` frío · `fire` fuego · `force` fuerza · `necrotic` necrótico · `psychic` psíquico · `radiant` radiante ·
-  `lightning` relámpago · `thunder` trueno · `poison` veneno.
-- **Propiedades de arma:** `finesse` sutil · `light` ligera · `thrown` arrojadiza · `versatile` versátil ·
-  `two_handed` a dos manos · `ranged` distancia · `reach` alcance · `heavy` pesada.
-- **Categorías:** `simple` sencilla · `martial` marcial. **Armaduras:** `light` ligera · `medium` media · `heavy` pesada.
-- **Clases (id):** `barbarian bard warlock cleric druid ranger fighter sorcerer wizard monk paladin rogue civilian`
-  (nombres: Bárbaro, Bardo, Brujo, Clérigo, Druida, Explorador, Guerrero, Hechicero, Mago, Monje, Paladín, Pícaro, Civil).
-- **Especies (id):** `aasimar dragonborn elf dwarf gnome goliath human halfling orc tiefling`
-  (Aasimar, Dracónido, Elfo, Enano, Gnomo, Goliat, Humano, Mediano, Orco, Tiefling).
-- **Armas (id):** `quarterstaff dagger club greatclub handaxe sickle javelin spear light_hammer mace shortbow
-  light_crossbow dart sling halberd longbow scimitar shortsword longsword rapier greataxe battleaxe whip greatsword
-  flail warhammer` (Bastón, Daga, Garrote, Gran clava, Hacha de mano, Hoz, Jabalina, Lanza, Martillo ligero, Maza,
-  Arco corto, Ballesta ligera, Dardo, Honda, Alabarda, Arco largo, Cimitarra, Espada corta, Espada larga, Estoque,
-  Gran hacha, Hacha de batalla, Látigo, Mandoble, Mangual, Martillo de guerra).
-- **Armaduras (id):** `padded leather studded_leather hide chain_shirt scale_mail breastplate half_plate ring_mail
-  chain_mail splint plate` (Acolchada, Cuero, Cuero tachonado, Pieles, Camisote de mallas, Cota de escamas, Coraza,
-  Media armadura, Cota de anillas, Cota de mallas, Bandas, Placas).
-- **Monedas:** `cp` pc · `sp` pp · `ep` pe · `gp` po · `pp` ppt (cobre, plata, electro, oro, platino).
+Tablas generadas desde `packages/rules/src/tables.ts` (y `monster.ts`): si cambian ahí, regenerar esta sección.
+El portugués usa la terminología oficial de D&D en Brasil; el inglés, la SRD 5.2.
+
+- **Categorías de arma:** `simple` · `martial`. **Tipos de armadura:** `light` · `medium` · `heavy`.
+- **Monedas:** `cp` · `sp` · `ep` · `gp` · `pp` (cobre, plata, electro, oro, platino). En la hoja: es PC PP PE PO PPT,
+  en CP SP EP GP PP, pt PC PP PE PO PL.
+- **Distancias:** se guardan en metros; en inglés se muestran en pies (1,5 m = 5 ft).
+
+#### Atributos
+
+Entre paréntesis, la abreviatura de cada idioma.
+
+| id | es | en | pt |
+|---|---|---|---|
+| `STR` | Fuerza (FUE) | Strength (STR) | Força (FOR) |
+| `DEX` | Destreza (DES) | Dexterity (DEX) | Destreza (DES) |
+| `CON` | Constitución (CON) | Constitution (CON) | Constituição (CON) |
+| `INT` | Inteligencia (INT) | Intelligence (INT) | Inteligência (INT) |
+| `WIS` | Sabiduría (SAB) | Wisdom (WIS) | Sabedoria (SAB) |
+| `CHA` | Carisma (CAR) | Charisma (CHA) | Carisma (CAR) |
+
+#### Pericias
+
+| acr. | es | en | pt |
+|---|---|---|---|
+| `ATH` | Atletismo | Athletics | Atletismo |
+| `ACR` | Acrobacias | Acrobatics | Acrobacia |
+| `SLE` | Juego de manos | Sleight of Hand | Prestidigitação |
+| `STE` | Sigilo | Stealth | Furtividade |
+| `ARC` | Conocimiento arcano | Arcana | Arcanismo |
+| `HIS` | Historia | History | História |
+| `INV` | Investigación | Investigation | Investigação |
+| `NAT` | Naturaleza | Nature | Natureza |
+| `REL` | Religión | Religion | Religião |
+| `MED` | Medicina | Medicine | Medicina |
+| `PER` | Percepción | Perception | Percepção |
+| `INS` | Perspicacia | Insight | Intuição |
+| `SUR` | Supervivencia | Survival | Sobrevivência |
+| `ANI` | Trato con animales | Animal Handling | Lidar com Animais |
+| `DEC` | Engaño | Deception | Enganação |
+| `PRF` | Interpretación | Performance | Atuação |
+| `ITM` | Intimidación | Intimidation | Intimidação |
+| `PRS` | Persuasión | Persuasion | Persuasão |
+
+#### Alineamientos
+
+| id | es | en | pt |
+|---|---|---|---|
+| `LG` | Legal bueno | Lawful Good | Leal e Bom |
+| `NG` | Neutral bueno | Neutral Good | Neutro e Bom |
+| `CG` | Caótico bueno | Chaotic Good | Caótico e Bom |
+| `LN` | Legal neutral | Lawful Neutral | Leal e Neutro |
+| `N` | Neutral | Neutral | Neutro |
+| `CN` | Caótico neutral | Chaotic Neutral | Caótico e Neutro |
+| `LE` | Legal malvado | Lawful Evil | Leal e Mau |
+| `NE` | Neutral malvado | Neutral Evil | Neutro e Mau |
+| `CE` | Caótico malvado | Chaotic Evil | Caótico e Mau |
+| `U` | Sin alineamiento | Unaligned | Sem tendência |
+
+#### Tamaños
+
+Entre paréntesis, la abreviatura que se escribe en la hoja.
+
+| id | es | en | pt |
+|---|---|---|---|
+| `T` | Diminuto (D) | Tiny (T) | Miúdo (Mi) |
+| `S` | Pequeño (P) | Small (S) | Pequeno (P) |
+| `M` | Mediano (M) | Medium (M) | Médio (M) |
+| `L` | Grande (G) | Large (L) | Grande (G) |
+| `H` | Enorme (E) | Huge (H) | Enorme (E) |
+| `G` | Gargantuesco (Ga) | Gargantuan (G) | Imenso (Im) |
+
+#### Tipos de criatura
+
+| id | es | en | pt |
+|---|---|---|---|
+| `aberration` | Aberración | Aberration | Aberração |
+| `beast` | Bestia | Beast | Fera |
+| `celestial` | Celestial | Celestial | Celestial |
+| `construct` | Constructo | Construct | Constructo |
+| `dragon` | Dragón | Dragon | Dragão |
+| `elemental` | Elemental | Elemental | Elemental |
+| `fey` | Feérico | Fey | Fada |
+| `fiend` | Infernal | Fiend | Corruptor |
+| `giant` | Gigante | Giant | Gigante |
+| `humanoid` | Humanoide | Humanoid | Humanoide |
+| `monstrosity` | Monstruosidad | Monstrosity | Monstruosidade |
+| `ooze` | Cieno | Ooze | Limo |
+| `plant` | Planta | Plant | Planta |
+| `undead` | Muerto viviente | Undead | Morto-vivo |
+
+#### Tipos de daño
+
+| id | es | en | pt |
+|---|---|---|---|
+| `bludgeoning` | contundente | Bludgeoning | contundente |
+| `slashing` | cortante | Slashing | cortante |
+| `piercing` | perforante | Piercing | perfurante |
+| `acid` | ácido | Acid | ácido |
+| `cold` | frío | Cold | frio |
+| `fire` | fuego | Fire | fogo |
+| `force` | fuerza | Force | energia |
+| `necrotic` | necrótico | Necrotic | necrótico |
+| `psychic` | psíquico | Psychic | psíquico |
+| `radiant` | radiante | Radiant | radiante |
+| `lightning` | relámpago | Lightning | elétrico |
+| `thunder` | trueno | Thunder | trovejante |
+| `poison` | veneno | Poison | veneno |
+
+#### Propiedades de arma
+
+| id | es | en | pt |
+|---|---|---|---|
+| `finesse` | sutil | Finesse | acuidade |
+| `light` | ligera | Light | leve |
+| `thrown` | arrojadiza | Thrown | arremesso |
+| `versatile` | versátil | Versatile | versátil |
+| `two_handed` | a dos manos | Two-Handed | duas mãos |
+| `ranged` | distancia | Ranged | distância |
+| `reach` | alcance | Reach | alcance |
+| `heavy` | pesada | Heavy | pesada |
+
+#### Clases
+
+| id | es | en | pt |
+|---|---|---|---|
+| `barbarian` | Bárbaro | Barbarian | Bárbaro |
+| `bard` | Bardo | Bard | Bardo |
+| `warlock` | Brujo | Warlock | Bruxo |
+| `cleric` | Clérigo | Cleric | Clérigo |
+| `druid` | Druida | Druid | Druida |
+| `ranger` | Explorador | Ranger | Patrulheiro |
+| `fighter` | Guerrero | Fighter | Guerreiro |
+| `sorcerer` | Hechicero | Sorcerer | Feiticeiro |
+| `wizard` | Mago | Wizard | Mago |
+| `monk` | Monje | Monk | Monge |
+| `paladin` | Paladín | Paladin | Paladino |
+| `rogue` | Pícaro | Rogue | Ladino |
+| `civilian` | Civil | Civilian | Civil |
+
+#### Especies
+
+| id | es | en | pt |
+|---|---|---|---|
+| `aasimar` | Aasimar | Aasimar | Aasimar |
+| `dragonborn` | Dracónido | Dragonborn | Draconato |
+| `elf` | Elfo | Elf | Elfo |
+| `dwarf` | Enano | Dwarf | Anão |
+| `gnome` | Gnomo | Gnome | Gnomo |
+| `goliath` | Goliat | Goliath | Golias |
+| `human` | Humano | Human | Humano |
+| `halfling` | Mediano | Halfling | Halfling |
+| `orc` | Orco | Orc | Orc |
+| `tiefling` | Tiefling | Tiefling | Tiefling |
+
+#### Armas
+
+| id | es | en | pt |
+|---|---|---|---|
+| `quarterstaff` | Bastón | Quarterstaff | Bordão |
+| `dagger` | Daga | Dagger | Adaga |
+| `club` | Garrote | Club | Clava |
+| `greatclub` | Gran clava | Greatclub | Clava Grande |
+| `handaxe` | Hacha de mano | Handaxe | Machadinha |
+| `sickle` | Hoz | Sickle | Foice Curta |
+| `javelin` | Jabalina | Javelin | Azagaia |
+| `spear` | Lanza | Spear | Lança |
+| `light_hammer` | Martillo ligero | Light Hammer | Martelo Leve |
+| `mace` | Maza | Mace | Maça |
+| `shortbow` | Arco corto | Shortbow | Arco Curto |
+| `light_crossbow` | Ballesta ligera | Light Crossbow | Besta Leve |
+| `dart` | Dardo | Dart | Dardo |
+| `sling` | Honda | Sling | Funda |
+| `halberd` | Alabarda | Halberd | Alabarda |
+| `longbow` | Arco largo | Longbow | Arco Longo |
+| `scimitar` | Cimitarra | Scimitar | Cimitarra |
+| `shortsword` | Espada corta | Shortsword | Espada Curta |
+| `longsword` | Espada larga | Longsword | Espada Longa |
+| `rapier` | Estoque | Rapier | Rapieira |
+| `greataxe` | Gran hacha | Greataxe | Machado Grande |
+| `battleaxe` | Hacha de batalla | Battleaxe | Machado de Batalha |
+| `whip` | Látigo | Whip | Chicote |
+| `greatsword` | Mandoble | Greatsword | Espada Grande |
+| `flail` | Mangual | Flail | Mangual |
+| `warhammer` | Martillo de guerra | Warhammer | Martelo de Guerra |
+
+#### Armaduras
+
+| id | es | en | pt |
+|---|---|---|---|
+| `padded` | Acolchada | Padded Armor | Acolchoada |
+| `leather` | Cuero | Leather Armor | Couro |
+| `studded_leather` | Cuero tachonado | Studded Leather Armor | Couro Batido |
+| `hide` | Pieles | Hide Armor | Gibão de Peles |
+| `chain_shirt` | Camisote de mallas | Chain Shirt | Camisão de Malha |
+| `scale_mail` | Cota de escamas | Scale Mail | Brunea |
+| `breastplate` | Coraza | Breastplate | Peitoral |
+| `half_plate` | Media armadura | Half Plate Armor | Meia-Armadura |
+| `ring_mail` | Cota de anillas | Ring Mail | Cota de Anéis |
+| `chain_mail` | Cota de mallas | Chain Mail | Cota de Malha |
+| `splint` | Bandas | Splint Armor | Cota de Talas |
+| `plate` | Placas | Plate Armor | Armadura de Placas |
+
+#### Velocidades (bloque de monstruo)
+
+Caminar va sin texto.
+
+| id | es | en | pt |
+|---|---|---|---|
+| `walk` |  |  |  |
+| `fly` | volar | Fly | voo |
+| `swim` | nadar | Swim | natação |
+| `climb` | trepar | Climb | escalada |
+| `burrow` | excavar | Burrow | escavação |
+
+#### Sentidos
+
+| id | es | en | pt |
+|---|---|---|---|
+| `darkvision` | Visión en la oscuridad | Darkvision | Visão no Escuro |
+| `blindsight` | Visión ciega | Blindsight | Percepção às Cegas |
+| `truesight` | Visión verdadera | Truesight | Visão Verdadeira |
+| `tremorsense` | Sentido sísmico | Tremorsense | Sentido Sísmico |
 
 ## Claves de la hoja de personaje (`map.json` → `fields.gen.ts` → `fields.py`)
 
@@ -239,7 +440,8 @@ La app trae de la base los `spellUids` / `featUids` y se los pasa a `toSheetValu
 `{ name, dice, dmg, props? }`) · `armor` · `shield` · `tools` · `langs` · `gear` · `traits` `[{ name, desc? }]` ·
 `feats` · `spells` · `look` · `story` · `align` · `coins` `{ cp, sp, ep, gp, pp }`.
 
-**Monster:** `name` · `size` · `type` · `align` · `cr` · `ac` · `ac_note` · `hd` · `speed` `{ walk, fly, swim, climb,
+**Monster:** `name` · `size` · `type` (id de tipo de criatura, o texto si es homebrew) · `tag` (texto entre
+paréntesis después del tipo) · `align` · `cr` · `ac` · `ac_note` · `hd` · `speed` `{ walk, fly, swim, climb,
 burrow }` · `senses` `{ darkvision, blindsight, truesight, tremorsense }` · `langs` · `res` · `imm` · `vuln` ·
 `cond_imm` · `traits` `[{ name, desc? }]` · `actions` `[{ name, kind: "melee" | "ranged", ability?, hit?,
 save?: { ability, dc?, from?, half? }, dice?, dmg?, reach?, desc? }]` · `reactions` · `legendary` · `desc`.

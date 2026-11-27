@@ -1,23 +1,16 @@
-import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, test } from "vitest";
 import { generate, OUTPUTS, readCheckboxes, readMap } from "../../scripts/gen.mjs";
+import { hasPypdf as pythonHasPypdf } from "../../scripts/python.mjs";
 import { LOCALES } from "@repo/i18n";
 import { ACCESSIBLE_NAME, ACCESSIBLE_NAMES, FIELDS, FIELDS_BY_KEY } from "./fields.gen";
 
 const ROOT = resolve(__dirname, "../../../..");
 const read = (path: string) => readFileSync(join(ROOT, path), "utf8");
 
-/** El python3 del sistema con pypdf; sin él se saltea la comparación de fields.py. */
-const hasPypdf = (() => {
-  try {
-    execFileSync("python3", ["-I", "-c", "import pypdf"], { stdio: "ignore" });
-    return true;
-  } catch {
-    return false;
-  }
-})();
+/** Python con pypdf (el entorno de apps/api vía uv); sin él se saltea la comparación de fields.py. */
+const hasPypdf = pythonHasPypdf();
 
 describe("generated fields", () => {
   test("there are 410, with unique keys, pdfIds and accessible names", () => {

@@ -6,8 +6,8 @@ import {
 } from "./normalize";
 import { readTraits, type TraitPayload } from "./refs";
 import {
-  ABILITIES, ABILITY_INFO, ALIGNMENTS, CHALLENGE_RATINGS, DAMAGE_TYPES, SIZES,
-  type Ability, type Alignment, type DamageType, type Size,
+  ABILITIES, ABILITY_INFO, ALIGNMENTS, CHALLENGE_RATINGS, CREATURE_TYPES, DAMAGE_TYPES, SIZES,
+  type Ability, type Alignment, type CreatureTypeId, type DamageType, type Size,
 } from "./tables";
 
 const t = (es: string, en: string, pt: string): Localized => ({ es, en, pt });
@@ -64,8 +64,10 @@ export interface ActionPayload {
 export interface MonsterPayload extends CreaturePayload {
   name: string;
   size: Size;
-  /** Tipo de criatura (texto que se muestra): Bestia, Dragón, No muerto, … */
-  type: string;
+  /** Tipo de criatura: id de `CREATURE_TYPES` (`dragon`, `undead`…), o texto si es homebrew. */
+  type: CreatureTypeId | (string & {});
+  /** Etiqueta entre paréntesis que sigue al tipo: "(Elfo)", "(cambiaformas)". Texto libre. */
+  tag?: string;
   align?: Alignment;
   /** Valor de desafío: "1/4", "5". De acá salen competencia y PX. */
   cr: string;
@@ -118,6 +120,7 @@ interface MonsterData extends CreatureBase {
   name: string;
   size: Size;
   type: string;
+  tag?: string;
   alignment: Alignment;
   cr: string;
   ac: number;
@@ -172,7 +175,9 @@ const damagePhrase = (type: DamageType, locale: Locale) => {
 export class Monster extends Creature {
   readonly name: string;
   readonly size: Size;
+  /** Id de `CREATURE_TYPES`, o el texto tal cual si el tipo no está en la tabla. */
   readonly type: string;
+  readonly tag?: string;
   readonly alignment: Alignment;
   readonly cr: string;
   readonly baseAc: number;
@@ -196,6 +201,7 @@ export class Monster extends Creature {
     this.name = d.name;
     this.size = d.size;
     this.type = d.type;
+    this.tag = d.tag;
     this.alignment = d.alignment;
     this.cr = d.cr;
     this.baseAc = d.ac;
@@ -273,7 +279,8 @@ export class Monster extends Creature {
         ...base,
         name: asText(o.name, 80) ?? "Criatura sin nombre",
         size,
-        type: asText(o.type, 40) ?? "Monstruosidad",
+        type: Monster.readType(o.type, warnings),
+        tag: asText(o.tag, 40),
         alignment: readAlignment(o.align) ?? "U",
         cr,
         ac: asInt(o.ac, 1, 30, 10, "ac", warnings),
@@ -294,6 +301,24 @@ export class Monster extends Creature {
       },
       warnings,
     );
+  }
+
+  /** Id de la tabla (acepta el nombre en cualquier idioma); si no está, el texto tal cual, con aviso. */
+  private static readType(raw: unknown, warnings: string[]): string {
+    const id = findId(CREATURE_TYPES, raw);
+    if (id) return id;
+    const text = asText(raw, 40);
+    if (text) {
+      warnings.push(`type: «${text}» no está en la tabla; se muestra tal cual.`);
+      return text;
+    }
+    warnings.push("type: falta el tipo de criatura; queda monstruosidad.");
+    return "monstrosity";
+  }
+
+  /** Nombre del tipo en el idioma pedido (o el texto homebrew tal cual). */
+  typeName(locale: Locale = DEFAULT_LOCALE): string {
+    return CREATURE_TYPES[this.type as CreatureTypeId]?.name[locale] ?? this.type;
   }
 
   private static readCr(raw: unknown, warnings: string[]): string {
@@ -379,7 +404,8 @@ export class Monster extends Creature {
 
   toJSON(): MonsterPayload {
     const payload: MonsterPayload = {
-      name: this.name, size: this.size, type: this.type, cr: this.cr, ac: this.baseAc, hd: this.hitDiceCount,
+      name: this.name, size: this.size, type: this.type, ...(this.tag ? { tag: this.tag } : {}),
+      cr: this.cr, ac: this.baseAc, hd: this.hitDiceCount,
       ...this.basePayload(),
     };
     if (this.alignment !== "U") payload.align = this.alignment;
@@ -419,7 +445,7 @@ export class Monster extends Creature {
     const asResolved = (t: TraitPayload): ResolvedAction => ({ name: t.name, text: t.desc ?? "" });
     return {
       name: this.name,
-      line: `${SIZES[this.size].name[locale]} ${lower(this.type)}, ${lower(ALIGNMENTS[this.alignment].name[locale])}`,
+      line: `${SIZES[this.size].name[locale]} ${lower(this.typeName(locale))}${this.tag ? ` (${this.tag})` : ""}, ${lower(ALIGNMENTS[this.alignment].name[locale])}`,
       ac: `${this.baseAc}${this.acNote ? ` (${this.acNote})` : ""}`,
       hp: `${hpAverage} (${formula})`,
       initiative: `${withSign(this.initiative)} (${10 + this.initiative})`,

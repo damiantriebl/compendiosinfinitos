@@ -284,6 +284,25 @@ export type SpeciesId = keyof typeof SPECIES;
 /** Para especies fuera de tabla (homebrew): se conserva el texto como nombre y se usan estos valores. */
 export const GENERIC_SPECIES: Omit<SpeciesData, "name"> = { size: "M", speed: 9, traits: sameInAllLocales("") };
 
+/** Tipos de criatura de la SRD 2024. Un tipo fuera de tabla (homebrew) viaja como texto y se muestra tal cual. */
+export const CREATURE_TYPES = {
+  aberration: { name: t("Aberración", "Aberration", "Aberração") },
+  beast: { name: t("Bestia", "Beast", "Fera") },
+  celestial: { name: t("Celestial", "Celestial", "Celestial") },
+  construct: { name: t("Constructo", "Construct", "Constructo") },
+  dragon: { name: t("Dragón", "Dragon", "Dragão") },
+  elemental: { name: t("Elemental", "Elemental", "Elemental") },
+  fey: { name: t("Feérico", "Fey", "Fada") },
+  fiend: { name: t("Infernal", "Fiend", "Corruptor") },
+  giant: { name: t("Gigante", "Giant", "Gigante") },
+  humanoid: { name: t("Humanoide", "Humanoid", "Humanoide") },
+  monstrosity: { name: t("Monstruosidad", "Monstrosity", "Monstruosidade") },
+  ooze: { name: t("Cieno", "Ooze", "Limo") },
+  plant: { name: t("Planta", "Plant", "Planta") },
+  undead: { name: t("Muerto viviente", "Undead", "Morto-vivo") },
+} as const satisfies Record<string, { name: Localized }>;
+export type CreatureTypeId = keyof typeof CREATURE_TYPES;
+
 /** Valor de desafío → bonificador de competencia y PX. */
 export const CHALLENGE_RATINGS: Record<string, { proficiencyBonus: number; xp: number }> = Object.fromEntries(
   ([
