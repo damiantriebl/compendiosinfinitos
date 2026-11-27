@@ -1,9 +1,13 @@
-import { Creature, type AbilityScores, type CreaturePayload } from "./creature";
+import { Creature, type CreatureBase, type CreaturePayload } from "./creature";
 import { asInt, asList, asObject, asText, findId, readAlignment, readDice, withSign } from "./normalize";
+import {
+  readFeatRefs, readSpellRefs, readTraits, traitFromLine, traitsAsText, uidsOf,
+  type Catalog, type FeatInfo, type FeatRef, type SpellInfo, type SpellRef, type TraitPayload,
+} from "./refs";
 import {
   ABILITIES, ABILITY_INFO, ALIGNMENTS, ARMOR, CLASSES, DAMAGE_TYPES, GENERIC_SPECIES, SIZES, SKILLS, SKILL_LIST,
   SPECIES, WEAPONS, WEAPON_PROPERTIES,
-  type Ability, type Alignment, type ArmorId, type ArmorType, type ClassData, type ClassId, type DamageType, type Skill,
+  type Ability, type Alignment, type ArmorId, type ArmorType, type ClassData, type ClassId, type DamageType,
   type SpeciesData, type WeaponCategory, type WeaponData, type WeaponId, type WeaponProperty,
 } from "./tables";
 
@@ -37,8 +41,12 @@ export interface CivilianPayload extends CreaturePayload {
   tools?: string[];
   langs?: string[];
   gear?: string[];
-  /** Rasgos propios (oficio, dotes…). Los de especie los pone la tabla. */
-  traits?: string;
+  /** Rasgos propios (de clase, de oficio…). Los de especie los pone la tabla. */
+  traits?: TraitPayload[];
+  /** Dotes: `uid` de la base, o `{ name, desc? }` si es homebrew. */
+  feats?: FeatRef[];
+  /** Conjuros y trucos: `uid` de la base, o los datos mínimos si es homebrew. */
+  spells?: SpellRef[];
   look?: string;
   story?: string;
   align?: Alignment;
@@ -51,10 +59,7 @@ export interface ClassLevel { id: ClassId; level: number; subclass?: string }
 /** `id` solo en las de tabla; las propias sin datos son solo un nombre (sin ataque calculado). */
 export interface ResolvedWeapon { id?: WeaponId; name: string; data?: WeaponData; custom: boolean }
 
-interface CivilianData {
-  abilities: AbilityScores;
-  proficiencies: Skill[];
-  expertise: Skill[];
+interface CivilianData extends CreatureBase {
   name: string;
   species: string;
   background?: string;
@@ -65,7 +70,9 @@ interface CivilianData {
   tools: string[];
   languages: string[];
   equipment: string[];
-  traits?: string;
+  traits: TraitPayload[];
+  feats: FeatRef[];
+  spells: SpellRef[];
   appearance?: string;
   backstory?: string;
   alignment?: Alignment;
@@ -73,6 +80,7 @@ interface CivilianData {
 }
 
 const WEAPON_ROWS = 6;
+const SPELL_ROWS = 30;
 const MAX_LEVEL = 20;
 /** En la hoja, subclase vacía de una clase dentro de una multiclase. */
 const NO_SUBCLASS = "—";
@@ -90,14 +98,18 @@ export class Civilian extends Creature {
   readonly tools: readonly string[];
   readonly languages: readonly string[];
   readonly equipment: readonly string[];
-  readonly traits?: string;
+  readonly traits: readonly TraitPayload[];
+  /** `uid` de la base o dote en línea. */
+  readonly feats: readonly FeatRef[];
+  /** `uid` de la base o conjuro en línea. */
+  readonly spells: readonly SpellRef[];
   readonly appearance?: string;
   readonly backstory?: string;
   readonly alignment?: Alignment;
   readonly coins: Readonly<Record<Coin, number>>;
 
   private constructor(d: CivilianData, warnings: string[]) {
-    super(d.abilities, d.proficiencies, d.expertise, warnings);
+    super(d, warnings);
     this.name = d.name;
     this.species = d.species;
     this.background = d.background;
@@ -109,6 +121,8 @@ export class Civilian extends Creature {
     this.languages = d.languages;
     this.equipment = d.equipment;
     this.traits = d.traits;
+    this.feats = d.feats;
+    this.spells = d.spells;
     this.appearance = d.appearance;
     this.backstory = d.backstory;
     this.alignment = d.alignment;
@@ -173,7 +187,9 @@ export class Civilian extends Creature {
         tools: asList(o.tools),
         languages: asList(o.langs),
         equipment: asList(o.gear),
-        traits: asText(o.traits),
+        traits: readTraits(o.traits, "traits", warnings),
+        feats: readFeatRefs(o.feats, warnings),
+        spells: readSpellRefs(o.spells, warnings),
         appearance: asText(o.look),
         backstory: asText(o.story),
         alignment: readAlignment(o.align),
@@ -259,17 +275,31 @@ export class Civilian extends Creature {
    */
   static fromSheetValues(v: SheetValuesRecord): Civilian {
     const s = (k: string) => (typeof v[k] === "string" ? (v[k] as string) : undefined);
-    const ab = Object.fromEntries(ABILITIES.map((a) => [a, Number(s(`${a.toLowerCase()}.score`) ?? 10)]));
+    const abilities = Object.fromEntries(ABILITIES.map((a) => [a, Number(s(`${a.toLowerCase()}.score`) ?? 10)]));
     const level = Number(s("level") ?? 1) || 1;
     const pb = 2 + Math.floor((level - 1) / 4);
-    const prof: Skill[] = [];
-    const exp: Skill[] = [];
+    const prof: string[] = [];
+    const expertise: string[] = [];
     for (const skill of SKILL_LIST) {
       const { ability, key } = SKILLS[skill];
       const k = `${ability.toLowerCase()}.${key}`;
       if (v[`${k}_prof`] !== true) continue;
       prof.push(skill);
-      if (Number(s(k)) === Creature.modifier(ab[ability] ?? 10) + 2 * pb) exp.push(skill);
+      if (Number(s(k)) === Creature.modifier(abilities[ability] ?? 10) + 2 * pb) expertise.push(skill);
+    }
+    // Las salvaciones tildadas viajan todas: las de la clase se descartan solas al comparar en `toJSON`.
+    const saves = ABILITIES.filter((a) => v[`${a.toLowerCase()}.save_prof`] === true);
+    const lines = (k: string) => (s(k) ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
+    const spells: SpellInfo[] = [];
+    for (let i = 1; i <= SPELL_ROWS; i++) {
+      const row = `cantrips_and_spells.${i}`;
+      const spellName = s(`${row}.name`);
+      if (!spellName) continue;
+      spells.push({
+        name: spellName, lvl: Number(s(`${row}.level`) ?? 0) || 0,
+        time: s(`${row}.casting_time`), range: s(`${row}.range`), notes: s(`${row}.notes`),
+        conc: v[`${row}.concentration`] === true, ritual: v[`${row}.ritual`] === true, mat: v[`${row}.material`] === true,
+      });
     }
 
     const splitSlash = (text: string | undefined) => (text ?? "").split("/").map((p) => p.trim()).filter(Boolean);
@@ -286,12 +316,15 @@ export class Civilian extends Creature {
     const split = (k: string) => asList(s(k));
     return Civilian.fromPayload({
       name: s("name"), species: s("species"), bg: s("background"), ...classFields,
-      ab, prof, exp, weapons, tools: split("tools"), langs: split("languages"), gear: split("equipment"),
-      traits: s("class_features_col1"), look: s("appearance"), story: s("backstory_personality"),
+      abilities, prof, expertise, saves, weapons, tools: split("tools"), langs: split("languages"),
+      gear: split("equipment"), traits: lines("class_features_col1").map(traitFromLine),
+      feats: lines("feats").map(traitFromLine), spells,
+      look: s("appearance"), story: s("backstory_personality"),
       align: readAlignment(s("alignment")),
       coins: Object.fromEntries(COINS.map((c) => [c, Number(s(c) ?? 0)])),
     } satisfies Partial<Record<keyof CivilianPayload, unknown>>);
-    // Nota: armadura y escudo no se reconstruyen (la hoja no los guarda por nombre).
+    // Nota: armadura y escudo no se reconstruyen (la hoja no los guarda por nombre), y los conjuros y
+    // dotes vuelven como datos en línea, sin su `uid`.
   }
 
   // ── Reglas (todo lo calculado) ─────────────────────────────
@@ -323,9 +356,9 @@ export class Civilian extends Creature {
     return 2 + Math.floor((this.level - 1) / 4);
   }
 
-  /** Solo las de la clase inicial (en multiclase no se suman). */
+  /** Las de la clase inicial (en multiclase no se suman) más las que vengan en `saves` (dotes). */
   get saveProficiencies(): ReadonlySet<Ability> {
-    return new Set(this.classData.saves);
+    return new Set<Ability>([...this.classData.saves, ...this.extraSaves]);
   }
 
   /**
@@ -333,6 +366,7 @@ export class Civilian extends Creature {
    * promedio fijo de su dado (dado/2 + 1) + CON. Mínimo 1 por nivel.
    */
   get hpMax(): number {
+    if (this.overrides.hp !== undefined) return this.overrides.hp;
     const con = this.mod("CON");
     return this.classes.reduce((total, c, i) => {
       const { hitDie } = CLASSES[c.id];
@@ -367,6 +401,7 @@ export class Civilian extends Creature {
   }
 
   get ac(): number {
+    if (this.overrides.ac !== undefined) return this.overrides.ac;
     const dex = this.mod("DEX");
     const shield = this.shield ? 2 : 0;
     if (!this.armor) {
@@ -413,6 +448,24 @@ export class Civilian extends Creature {
     return a ? this.proficiencyBonus + this.mod(a) : undefined;
   }
 
+  /** Velocidad en metros: la de la especie, salvo que se fije en `over.speed`. */
+  get speed(): number {
+    return this.overrides.speed ?? this.speedOfSpecies;
+  }
+
+  private get speedOfSpecies(): number {
+    return this.speciesData.speed;
+  }
+
+  /** `uid` que hay que pedirle a la base antes de `toSheetValues(catalog)`. */
+  get spellUids(): string[] {
+    return uidsOf(this.spells);
+  }
+
+  get featUids(): string[] {
+    return uidsOf(this.feats);
+  }
+
   /** "Guerrero" con una sola clase; "Guerrero 3 / Mago 2" en multiclase. */
   get classLabel(): string {
     if (!this.isMulticlass) return this.classData.name;
@@ -452,7 +505,14 @@ export class Civilian extends Creature {
     if (this.tools.length) payload.tools = [...this.tools];
     if (this.languages.length) payload.langs = [...this.languages];
     if (this.equipment.length) payload.gear = [...this.equipment];
-    if (this.traits) payload.traits = this.traits;
+    if (this.traits.length) payload.traits = this.traits.map((t) => ({ ...t }));
+    if (this.feats.length) payload.feats = this.feats.map((f) => (typeof f === "string" ? f : { ...f }));
+    if (this.spells.length) payload.spells = this.spells.map((sp) => (typeof sp === "string" ? sp : { ...sp }));
+    // Las salvaciones de la clase no viajan: se deducen.
+    const classSaves = new Set<Ability>(this.classData.saves);
+    const extra = ABILITIES.filter((a) => this.extraSaves.has(a) && !classSaves.has(a));
+    if (extra.length) payload.saves = extra;
+    else delete payload.saves;
     if (this.appearance) payload.look = this.appearance;
     if (this.backstory) payload.story = this.backstory;
     if (this.alignment) payload.align = this.alignment;
@@ -461,8 +521,11 @@ export class Civilian extends Creature {
     return payload;
   }
 
-  /** Expande todo a las claves de la hoja de personaje (`@repo/character-sheet`). Las casillas en false se omiten. */
-  toSheetValues(): SheetValuesRecord {
+  /**
+   * Expande todo a las claves de la hoja de personaje (`@repo/character-sheet`). Las casillas en false se omiten.
+   * `catalog` resuelve los `uid` de conjuros y dotes; un `uid` que no esté se muestra tal cual.
+   */
+  toSheetValues(catalog: Catalog = {}): SheetValuesRecord {
     const v: SheetValuesRecord = {};
     const put = (k: string, value: string | number | boolean | undefined) => {
       if (value === undefined || value === false || value === "") return;
@@ -483,7 +546,7 @@ export class Civilian extends Creature {
     put("hit_dice_max", this.hitDice);
     put("proficiency_bonus", withSign(this.proficiencyBonus));
     put("initiative", withSign(this.initiative));
-    put("speed", `${String(species.speed).replace(".", ",")} m`);
+    put("speed", `${String(this.speed).replace(".", ",")} m`);
     put("size", SIZES[species.size].abbr);
     put("passive_perception", this.passivePerception);
 
@@ -510,7 +573,21 @@ export class Civilian extends Creature {
       put(`${row}.notes`, weapon.data?.properties.map((p) => WEAPON_PROPERTIES[p].name).join(", "));
     });
 
-    put("class_features_col1", this.traits);
+    put("class_features_col1", traitsAsText(this.traits));
+    const feats = this.feats.map((f): FeatInfo => (typeof f === "string" ? (catalog.feats?.[f] ?? { name: f }) : f));
+    put("feats", traitsAsText(feats));
+    this.spells.slice(0, SPELL_ROWS).forEach((ref, i) => {
+      const row = `cantrips_and_spells.${i + 1}`;
+      const spell: Partial<SpellInfo> & { name: string } = typeof ref === "string" ? (catalog.spells?.[ref] ?? { name: ref }) : ref;
+      put(`${row}.name`, spell.name);
+      put(`${row}.level`, spell.lvl === undefined ? undefined : spell.lvl === 0 ? "T" : spell.lvl);
+      put(`${row}.casting_time`, spell.time);
+      put(`${row}.range`, spell.range);
+      put(`${row}.concentration`, spell.conc === true);
+      put(`${row}.ritual`, spell.ritual === true);
+      put(`${row}.material`, spell.mat === true);
+      put(`${row}.notes`, spell.notes);
+    });
     const darkvision = species.darkvision ? `Visión en la oscuridad (${species.darkvision} m).\n` : "";
     put("species_traits", `${darkvision}${species.traits}`.trim());
     put("armor_light", training.armor.has("light"));

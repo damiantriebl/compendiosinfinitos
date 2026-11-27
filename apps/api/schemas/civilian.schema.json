@@ -1,0 +1,550 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://repo.local/rules/civilian.schema.json",
+  "title": "CivilianPayload",
+  "description": "Ficha compacta de un personaje. Solo elecciones y narrativa: nada que se pueda calcular.",
+  "type": "object",
+  "properties": {
+    "v": {
+      "const": 1,
+      "description": "Versión del formato."
+    },
+    "abilities": {
+      "type": "object",
+      "properties": {
+        "STR": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "DEX": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "CON": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "INT": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "WIS": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "CHA": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        }
+      },
+      "required": [
+        "STR",
+        "DEX",
+        "CON",
+        "INT",
+        "WIS",
+        "CHA"
+      ],
+      "additionalProperties": false,
+      "description": "Puntuaciones. No calcular modificadores."
+    },
+    "prof": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "ATH",
+          "ACR",
+          "SLE",
+          "STE",
+          "ARC",
+          "HIS",
+          "INV",
+          "NAT",
+          "REL",
+          "MED",
+          "PER",
+          "INS",
+          "SUR",
+          "ANI",
+          "DEC",
+          "PRF",
+          "ITM",
+          "PRS"
+        ]
+      },
+      "description": "Pericias con competencia."
+    },
+    "expertise": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "ATH",
+          "ACR",
+          "SLE",
+          "STE",
+          "ARC",
+          "HIS",
+          "INV",
+          "NAT",
+          "REL",
+          "MED",
+          "PER",
+          "INS",
+          "SUR",
+          "ANI",
+          "DEC",
+          "PRF",
+          "ITM",
+          "PRS"
+        ]
+      },
+      "description": "Pericias con maestría (competencia doble)."
+    },
+    "saves": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "STR",
+          "DEX",
+          "CON",
+          "INT",
+          "WIS",
+          "CHA"
+        ]
+      },
+      "description": "Salvaciones con competencia. En civiles, solo las que se suman a las de la clase."
+    },
+    "over": {
+      "type": "object",
+      "properties": {
+        "ac": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9999
+        },
+        "hp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9999
+        },
+        "init": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9999
+        },
+        "pp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9999
+        },
+        "speed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9999
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Solo si un valor NO sale del cálculo normal (objeto mágico, dote). Si no, omitir."
+    },
+    "name": {
+      "type": "string"
+    },
+    "species": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "aasimar",
+            "dragonborn",
+            "elf",
+            "dwarf",
+            "gnome",
+            "goliath",
+            "human",
+            "halfling",
+            "orc",
+            "tiefling"
+          ]
+        },
+        {
+          "type": "string",
+          "description": "Especie homebrew: texto libre."
+        }
+      ]
+    },
+    "bg": {
+      "type": "string",
+      "description": "Trasfondo."
+    },
+    "cls": {
+      "description": "Una clase (con `lvl` y `sub` en la raíz) o multiclase: la primera es la clase inicial.",
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "barbarian",
+            "bard",
+            "warlock",
+            "cleric",
+            "druid",
+            "ranger",
+            "fighter",
+            "sorcerer",
+            "wizard",
+            "monk",
+            "paladin",
+            "rogue",
+            "civilian"
+          ]
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "enum": [
+                  "barbarian",
+                  "bard",
+                  "warlock",
+                  "cleric",
+                  "druid",
+                  "ranger",
+                  "fighter",
+                  "sorcerer",
+                  "wizard",
+                  "monk",
+                  "paladin",
+                  "rogue",
+                  "civilian"
+                ]
+              },
+              "lvl": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+              },
+              "sub": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "lvl"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    "sub": {
+      "type": "string",
+      "description": "Subclase, solo con una clase."
+    },
+    "lvl": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20,
+      "description": "Nivel, solo con una clase."
+    },
+    "weapons": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "quarterstaff",
+              "dagger",
+              "club",
+              "greatclub",
+              "handaxe",
+              "sickle",
+              "javelin",
+              "spear",
+              "light_hammer",
+              "mace",
+              "shortbow",
+              "light_crossbow",
+              "dart",
+              "sling",
+              "halberd",
+              "longbow",
+              "scimitar",
+              "shortsword",
+              "longsword",
+              "rapier",
+              "greataxe",
+              "battleaxe",
+              "whip",
+              "greatsword",
+              "flail",
+              "warhammer"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "dice": {
+                "type": "string",
+                "pattern": "^\\d{1,2}d\\d{1,3}$",
+                "description": "Dados: \"2d6\"."
+              },
+              "dmg": {
+                "type": "string",
+                "enum": [
+                  "bludgeoning",
+                  "slashing",
+                  "piercing",
+                  "acid",
+                  "cold",
+                  "fire",
+                  "force",
+                  "necrotic",
+                  "psychic",
+                  "radiant",
+                  "lightning",
+                  "thunder",
+                  "poison"
+                ]
+              },
+              "props": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "finesse",
+                    "light",
+                    "thrown",
+                    "versatile",
+                    "two_handed",
+                    "ranged",
+                    "reach",
+                    "heavy"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "name",
+              "dice",
+              "dmg"
+            ],
+            "additionalProperties": false,
+            "description": "Arma fuera de tabla."
+          }
+        ]
+      }
+    },
+    "armor": {
+      "type": "string",
+      "enum": [
+        "padded",
+        "leather",
+        "studded_leather",
+        "hide",
+        "chain_shirt",
+        "scale_mail",
+        "breastplate",
+        "half_plate",
+        "ring_mail",
+        "chain_mail",
+        "splint",
+        "plate"
+      ]
+    },
+    "shield": {
+      "type": "boolean"
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "langs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "gear": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "traits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Rasgos propios. Los de especie no: salen de la tabla."
+    },
+    "feats": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "description": "uid de la base."
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "desc": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false,
+            "description": "Dote homebrew."
+          }
+        ]
+      }
+    },
+    "spells": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "description": "uid de la base."
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "lvl": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9,
+                "description": "0 es truco."
+              },
+              "time": {
+                "type": "string"
+              },
+              "range": {
+                "type": "string"
+              },
+              "conc": {
+                "type": "boolean"
+              },
+              "ritual": {
+                "type": "boolean"
+              },
+              "mat": {
+                "type": "boolean"
+              },
+              "notes": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "lvl"
+            ],
+            "additionalProperties": false,
+            "description": "Conjuro homebrew."
+          }
+        ]
+      }
+    },
+    "look": {
+      "type": "string",
+      "description": "Aspecto."
+    },
+    "story": {
+      "type": "string",
+      "description": "Historia y personalidad."
+    },
+    "align": {
+      "type": "string",
+      "enum": [
+        "LG",
+        "NG",
+        "CG",
+        "LN",
+        "N",
+        "CN",
+        "LE",
+        "NE",
+        "CE",
+        "U"
+      ]
+    },
+    "coins": {
+      "type": "object",
+      "properties": {
+        "cp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "sp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "ep": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "gp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "pp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Monedas."
+    }
+  },
+  "required": [
+    "name",
+    "species",
+    "cls",
+    "abilities"
+  ],
+  "additionalProperties": false
+}

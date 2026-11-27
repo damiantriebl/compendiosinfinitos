@@ -9,7 +9,8 @@
   "scripts": {
     "test": "vitest run",
     "check-types": "tsc --noEmit",
-    "lint": "eslint . --max-warnings 0"
+    "lint": "eslint . --max-warnings 0",
+    "schema": "vitest run src/schema.test.ts -u"
   },
   "devDependencies": {
     "@repo/character-sheet": "workspace:*",

@@ -1,0 +1,130 @@
+/**
+ * JSON Schema de los payloads, generado desde las tablas: una sola fuente para TypeScript, Python y el modelo.
+ * Sirve para la salida estructurada del LLM (los `enum` evitan ids inventados) y para validar en FastAPI.
+ * Los archivos quedan en `apps/api/schemas/`; se regeneran con `pnpm --filter @repo/rules schema`.
+ */
+import { OVERRIDE_KEYS, PAYLOAD_VERSION } from "./creature";
+import { COINS } from "./civilian";
+import { SENSES, SPEEDS } from "./monster";
+import {
+  ABILITIES, ALIGNMENTS, ARMOR, CHALLENGE_RATINGS, CLASSES, DAMAGE_TYPES, SIZES, SKILL_LIST, SPECIES, WEAPONS,
+  WEAPON_PROPERTIES,
+} from "./tables";
+
+type Schema = Record<string, unknown>;
+
+const keys = (o: object) => Object.keys(o);
+const str = (description?: string): Schema => ({ type: "string", ...(description ? { description } : {}) });
+const int = (minimum: number, maximum: number, description?: string): Schema =>
+  ({ type: "integer", minimum, maximum, ...(description ? { description } : {}) });
+const oneOfEnum = (values: readonly string[], description?: string): Schema =>
+  ({ type: "string", enum: [...values], ...(description ? { description } : {}) });
+const list = (items: Schema, description?: string): Schema => ({ type: "array", items, ...(description ? { description } : {}) });
+const obj = (properties: Record<string, Schema>, required: string[] = [], description?: string): Schema =>
+  ({ type: "object", properties, required, additionalProperties: false, ...(description ? { description } : {}) });
+const numbersBy = (names: readonly string[], max: number, description: string): Schema =>
+  obj(Object.fromEntries(names.map((n) => [n, int(0, max)])), [], description);
+
+const DICE = { type: "string", pattern: "^\\d{1,2}d\\d{1,3}$", description: "Dados: \"2d6\"." };
+const ability = (description?: string) => oneOfEnum(ABILITIES, description);
+const trait = obj({ name: str(), desc: str() }, ["name"]);
+
+const base = (): Record<string, Schema> => ({
+  v: { const: PAYLOAD_VERSION, description: "Versión del formato." },
+  abilities: obj(Object.fromEntries(ABILITIES.map((a) => [a, int(1, 30)])), [...ABILITIES], "Puntuaciones. No calcular modificadores."),
+  prof: list(oneOfEnum(SKILL_LIST), "Pericias con competencia."),
+  expertise: list(oneOfEnum(SKILL_LIST), "Pericias con maestría (competencia doble)."),
+  saves: list(ability(), "Salvaciones con competencia. En civiles, solo las que se suman a las de la clase."),
+  over: numbersBy(OVERRIDE_KEYS, 9999, "Solo si un valor NO sale del cálculo normal (objeto mágico, dote). Si no, omitir."),
+});
+
+export function civilianPayloadSchema(): Schema {
+  const classId = oneOfEnum(keys(CLASSES));
+  return {
+    $schema: "https://json-schema.org/draft/2020-12/schema",
+    $id: "https://repo.local/rules/civilian.schema.json",
+    title: "CivilianPayload",
+    description: "Ficha compacta de un personaje. Solo elecciones y narrativa: nada que se pueda calcular.",
+    ...obj({
+      ...base(),
+      name: str(),
+      species: { anyOf: [oneOfEnum(keys(SPECIES)), str("Especie homebrew: texto libre.")] },
+      bg: str("Trasfondo."),
+      cls: {
+        description: "Una clase (con `lvl` y `sub` en la raíz) o multiclase: la primera es la clase inicial.",
+        anyOf: [classId, list(obj({ id: classId, lvl: int(1, 20), sub: str() }, ["id", "lvl"]))],
+      },
+      sub: str("Subclase, solo con una clase."),
+      lvl: int(1, 20, "Nivel, solo con una clase."),
+      weapons: list({
+        anyOf: [
+          oneOfEnum(keys(WEAPONS)),
+          obj({ name: str(), dice: DICE, dmg: oneOfEnum(keys(DAMAGE_TYPES)), props: list(oneOfEnum(keys(WEAPON_PROPERTIES))) },
+            ["name", "dice", "dmg"], "Arma fuera de tabla."),
+        ],
+      }),
+      armor: oneOfEnum(keys(ARMOR)),
+      shield: { type: "boolean" },
+      tools: list(str()),
+      langs: list(str()),
+      gear: list(str()),
+      traits: list(trait, "Rasgos propios. Los de especie no: salen de la tabla."),
+      feats: list({ anyOf: [str("uid de la base."), obj({ name: str(), desc: str() }, ["name"], "Dote homebrew.")] }),
+      spells: list({
+        anyOf: [
+          str("uid de la base."),
+          obj({
+            name: str(), lvl: int(0, 9, "0 es truco."), time: str(), range: str(),
+            conc: { type: "boolean" }, ritual: { type: "boolean" }, mat: { type: "boolean" }, notes: str(),
+          }, ["name", "lvl"], "Conjuro homebrew."),
+        ],
+      }),
+      look: str("Aspecto."),
+      story: str("Historia y personalidad."),
+      align: oneOfEnum(keys(ALIGNMENTS)),
+      coins: numbersBy(COINS, 1_000_000, "Monedas."),
+    }, ["name", "species", "cls", "abilities"]),
+  };
+}
+
+export function monsterPayloadSchema(): Schema {
+  const save = obj({
+    ability: ability("Atributo con el que salva el objetivo."),
+    dc: int(1, 40, "Solo si la CD no es 8 + competencia + modificador."),
+    from: ability("Atributo del monstruo del que sale la CD."),
+    half: { type: "boolean", description: "Con éxito, mitad de daño." },
+  }, ["ability"]);
+  return {
+    $schema: "https://json-schema.org/draft/2020-12/schema",
+    $id: "https://repo.local/rules/monster.schema.json",
+    title: "MonsterPayload",
+    description: "Ficha compacta de un monstruo. Los números de ataque, daño promedio, CD y PG se calculan.",
+    ...obj({
+      ...base(),
+      name: str(),
+      size: oneOfEnum(keys(SIZES)),
+      type: str("Tipo de criatura, en español."),
+      align: oneOfEnum(keys(ALIGNMENTS)),
+      cr: oneOfEnum(keys(CHALLENGE_RATINGS), "Valor de desafío."),
+      ac: int(1, 30),
+      ac_note: str(),
+      hd: int(1, 99, "Cantidad de dados de golpe."),
+      speed: numbersBy(keys(SPEEDS), 300, "Metros."),
+      senses: numbersBy(keys(SENSES), 300, "Metros."),
+      langs: list(str()),
+      res: list(str()),
+      imm: list(str()),
+      vuln: list(str()),
+      cond_imm: list(str()),
+      traits: list(trait),
+      actions: list(obj({
+        name: str(), kind: oneOfEnum(["melee", "ranged"]), ability: ability("Atributo del ataque."),
+        hit: int(-10, 30, "Solo si el bonificador no es modificador + competencia."),
+        save, dice: DICE, dmg: oneOfEnum(keys(DAMAGE_TYPES)), reach: str(), desc: str(),
+      }, ["name"])),
+      reactions: list(trait),
+      legendary: list(trait),
+      desc: str(),
+    }, ["name", "size", "type", "cr", "ac", "hd", "abilities"]),
+  };
+}

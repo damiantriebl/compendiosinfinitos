@@ -1,10 +1,11 @@
-import { Creature, type AbilityScores, type CreaturePayload } from "./creature";
+import { Creature, type CreatureBase, type CreaturePayload } from "./creature";
 import {
-  asInt, asList, asObject, asText, average, findId, readAbility, readAbilityList, readAlignment, readDice, readSize, withSign,
+  asInt, asList, asObject, asText, average, findId, readAbility, readAlignment, readDice, readSize, withSign,
 } from "./normalize";
+import { readTraits, type TraitPayload } from "./refs";
 import {
-  ABILITIES, ALIGNMENTS, CHALLENGE_RATINGS, DAMAGE_TYPES, SIZES,
-  type Ability, type Alignment, type DamageType, type Size, type Skill,
+  ABILITIES, ABILITY_INFO, ALIGNMENTS, CHALLENGE_RATINGS, DAMAGE_TYPES, SIZES,
+  type Ability, type Alignment, type DamageType, type Size,
 } from "./tables";
 
 /** Tipo de movimiento → texto que se antepone en el bloque (caminar va sin texto). */
@@ -13,15 +14,31 @@ export const SENSES = { darkvision: "Visión en la oscuridad", blindsight: "Visi
 type SpeedKey = keyof typeof SPEEDS;
 type SenseKey = keyof typeof SENSES;
 
-export interface TraitPayload { name: string; desc: string }
+/** Acción que pide una tirada de salvación (alientos, miradas, venenos). */
+export interface SavePayload {
+  /** Atributo con el que salva el objetivo. */
+  ability: Ability;
+  /** CD fijada a mano. Si falta, se calcula: 8 + competencia + modificador de `from`. */
+  dc?: number;
+  /** Atributo del monstruo del que sale la CD. Por defecto, su atributo más alto. */
+  from?: Ability;
+  /** Con éxito, mitad de daño. */
+  half?: boolean;
+}
 
-/** Acción. Si trae `dice`, es un ataque: bonificador y daño se calculan. Si no, es solo texto (Multiataque…). */
+/**
+ * Acción. Con `dice` es un ataque (bonificador y daño se calculan); con `save` pide una salvación
+ * (la CD se calcula). Sin ninguno, es solo texto (Multiataque…).
+ */
 export interface ActionPayload {
   name: string;
   /** "melee" cuerpo a cuerpo (por defecto) o "ranged" a distancia. */
   kind?: "melee" | "ranged";
   /** Atributo del ataque. Por defecto STR (melee) o DEX (ranged). */
-  ab?: Ability;
+  ability?: Ability;
+  /** Bonificador de ataque fijado a mano. Si falta, se calcula: modificador + competencia. */
+  hit?: number;
+  save?: SavePayload;
   dice?: string;
   dmg?: DamageType;
   reach?: string;
@@ -43,8 +60,6 @@ export interface MonsterPayload extends CreaturePayload {
   hd: number;
   speed?: Partial<Record<SpeedKey, number>>;
   senses?: Partial<Record<SenseKey, number>>;
-  /** Los monstruos eligen salvaciones: viajan (en civiles salen de la clase). */
-  saves?: Ability[];
   langs?: string[];
   res?: string[];
   imm?: string[];
@@ -83,10 +98,7 @@ export interface MonsterStatBlock {
   description?: string;
 }
 
-interface MonsterData {
-  abilities: AbilityScores;
-  proficiencies: Skill[];
-  expertise: Skill[];
+interface MonsterData extends CreatureBase {
   name: string;
   size: Size;
   type: string;
@@ -97,7 +109,6 @@ interface MonsterData {
   hitDiceCount: number;
   speeds: Partial<Record<SpeedKey, number>>;
   senses: Partial<Record<SenseKey, number>>;
-  saves: Ability[];
   languages: string[];
   resistances: string[];
   immunities: string[];
@@ -123,7 +134,6 @@ export class Monster extends Creature {
   readonly hitDiceCount: number;
   readonly speeds: Readonly<Partial<Record<SpeedKey, number>>>;
   readonly senses: Readonly<Partial<Record<SenseKey, number>>>;
-  readonly saves: ReadonlySet<Ability>;
   readonly languages: readonly string[];
   readonly resistances: readonly string[];
   readonly immunities: readonly string[];
@@ -136,7 +146,7 @@ export class Monster extends Creature {
   readonly description?: string;
 
   private constructor(d: MonsterData, warnings: string[]) {
-    super(d.abilities, d.proficiencies, d.expertise, warnings);
+    super(d, warnings);
     this.name = d.name;
     this.size = d.size;
     this.type = d.type;
@@ -147,7 +157,6 @@ export class Monster extends Creature {
     this.hitDiceCount = d.hitDiceCount;
     this.speeds = d.speeds;
     this.senses = d.senses;
-    this.saves = new Set(d.saves);
     this.languages = d.languages;
     this.resistances = d.resistances;
     this.immunities = d.immunities;
@@ -177,14 +186,22 @@ export class Monster extends Creature {
         keys.filter((k) => r[k] != null).map((k) => [k, asInt(r[k], 0, 300, 0, `${field}.${k}`, warnings)]),
       ) as Partial<Record<K, number>>;
     };
-    const traits = (raw: unknown, field: string): TraitPayload[] =>
-      (Array.isArray(raw) ? raw : []).flatMap((x) => {
-        const name = asText((x as TraitPayload)?.name, 60);
-        const desc = asText((x as TraitPayload)?.desc);
-        if (name && desc) return [{ name, desc }];
-        warnings.push(`${field}: rasgo sin nombre o descripción; se descarta.`);
-        return [];
-      });
+    const traits = (raw: unknown, field: string) => readTraits(raw, field, warnings);
+    const readSave = (raw: unknown, actionName: string): SavePayload | undefined => {
+      if (raw == null) return undefined;
+      const r = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
+      const ability = readAbility(r.ability ?? r.ab);
+      if (!ability) {
+        warnings.push(`actions.${actionName}: salvación sin atributo válido; se omite.`);
+        return undefined;
+      }
+      const save: SavePayload = { ability };
+      if (r.dc != null) save.dc = asInt(r.dc, 1, 40, 10, `actions.${actionName}.save.dc`, warnings);
+      const from = readAbility(r.from);
+      if (from) save.from = from;
+      if (r.half === true) save.half = true;
+      return save;
+    };
     const actions = (Array.isArray(o.actions) ? o.actions : []).flatMap((x): ActionPayload[] => {
       const a = x as Partial<Record<keyof ActionPayload, unknown>>;
       const name = asText(a?.name, 60);
@@ -195,7 +212,9 @@ export class Monster extends Creature {
       return [{
         name,
         kind: a.kind === "ranged" ? "ranged" : "melee",
-        ab: readAbility(a.ab),
+        ability: readAbility(a.ability ?? (a as Record<string, unknown>).ab),
+        hit: a.hit == null ? undefined : asInt(a.hit, -10, 30, 0, `actions.${name}.hit`, warnings),
+        save: readSave(a.save, name),
         dice: readDice(a.dice) ? (a.dice as string) : undefined,
         dmg,
         reach: asText(a.reach, 30),
@@ -216,7 +235,6 @@ export class Monster extends Creature {
         hitDiceCount: asInt(o.hd, 1, 99, 1, "hd", warnings),
         speeds: { walk: 9, ...numbers(o.speed, Object.keys(SPEEDS) as SpeedKey[], "speed") },
         senses: numbers(o.senses, Object.keys(SENSES) as SenseKey[], "senses"),
-        saves: readAbilityList(o.saves, "saves", warnings),
         languages: asList(o.langs),
         resistances: asList(o.res),
         immunities: asList(o.imm),
@@ -251,35 +269,54 @@ export class Monster extends Creature {
   }
 
   get saveProficiencies(): ReadonlySet<Ability> {
-    return this.saves;
+    return this.extraSaves;
   }
 
   get hitDie(): number {
     return SIZES[this.size].hitDie;
   }
 
-  /** PG promedio y fórmula: "45 (6d10 + 12)". */
+  /** PG promedio y fórmula: "45 (6d10 + 12)". El promedio se puede fijar en `over.hp`. */
   get hp(): { average: number; formula: string } {
     const n = this.hitDiceCount;
     const extra = n * this.mod("CON");
     return {
-      average: Math.max(1, average(n, this.hitDie, extra)),
+      average: this.overrides.hp ?? Math.max(1, average(n, this.hitDie, extra)),
       formula: `${n}d${this.hitDie}${extra ? ` ${extra > 0 ? "+" : "−"} ${Math.abs(extra)}` : ""}`,
     };
   }
 
   /** Percepción pasiva incluye competencia en PER si la tiene (heredado de Creature). */
 
+  /** CD de una acción con salvación: la fijada, o 8 + competencia + modificador (por defecto, el más alto). */
+  saveDc(save: SavePayload): number {
+    if (save.dc !== undefined) return save.dc;
+    const mod = save.from ? this.mod(save.from) : Math.max(...ABILITIES.map((a) => this.mod(a)));
+    return 8 + this.proficiencyBonus + mod;
+  }
+
   resolveAction(a: ActionPayload): ResolvedAction {
     const dice = readDice(a.dice);
+    const damageType = a.dmg ? ` de daño ${DAMAGE_TYPES[a.dmg].name}` : "";
+    const tail = a.desc ? ` ${a.desc}` : "";
+
+    if (a.save) {
+      // En las salvaciones el daño no suma modificador.
+      const head = `Tirada de salvación de ${ABILITY_INFO[a.save.ability].name}: CD ${this.saveDc(a.save)}${a.reach ? `, ${a.reach}` : ""}.`;
+      if (!dice) return { name: a.name, text: `${head}${tail}` };
+      const damage = `${average(dice.count, dice.sides)} (${a.dice})${damageType}`;
+      const success = a.save.half ? " Éxito: mitad de daño." : "";
+      return { name: a.name, text: `${head} Fallo: ${damage}.${success}${tail}` };
+    }
+
     if (!dice) return { name: a.name, text: a.desc ?? "" };
-    const ability = a.ab ?? (a.kind === "ranged" ? "DEX" : "STR");
+    const ability = a.ability ?? (a.kind === "ranged" ? "DEX" : "STR");
     const mod = this.mod(ability);
     const kind = a.kind === "ranged" ? "Ataque a distancia" : "Ataque cuerpo a cuerpo";
     const reach = a.reach ?? (a.kind === "ranged" ? "alcance 24/96 m" : "alcance 1,5 m");
-    const damage = `${average(dice.count, dice.sides, mod)} (${a.dice}${mod ? ` ${mod > 0 ? "+" : "−"} ${Math.abs(mod)}` : ""})${a.dmg ? ` de daño ${DAMAGE_TYPES[a.dmg].name}` : ""}`;
-    const text = `${kind}: ${withSign(mod + this.proficiencyBonus)}, ${reach}. Impacto: ${damage}.${a.desc ? ` ${a.desc}` : ""}`;
-    return { name: a.name, text };
+    const damage = `${average(dice.count, dice.sides, mod)} (${a.dice}${mod ? ` ${mod > 0 ? "+" : "−"} ${Math.abs(mod)}` : ""})${damageType}`;
+    const hit = a.hit ?? mod + this.proficiencyBonus;
+    return { name: a.name, text: `${kind}: ${withSign(hit)}, ${reach}. Impacto: ${damage}.${tail}` };
   }
 
   // ── Salida ─────────────────────────────────────────────
@@ -293,11 +330,12 @@ export class Monster extends Creature {
     if (this.acNote) payload.ac_note = this.acNote;
     if (Object.keys(this.speeds).length) payload.speed = { ...this.speeds };
     if (Object.keys(this.senses).length) payload.senses = { ...this.senses };
-    if (this.saves.size) payload.saves = ABILITIES.filter((a) => this.saves.has(a));
     const lists = { langs: this.languages, res: this.resistances, imm: this.immunities, vuln: this.vulnerabilities, cond_imm: this.conditionImmunities } as const;
     for (const [k, l] of Object.entries(lists)) if (l.length) (payload as unknown as Record<string, unknown>)[k] = [...l];
     if (this.traits.length) payload.traits = [...this.traits];
-    if (this.actions.length) payload.actions = [...this.actions];
+    // Sin claves en `undefined`: el payload tiene que sobrevivir intacto a JSON.stringify.
+    const clean = <T extends object>(x: T) => Object.fromEntries(Object.entries(x).filter(([, val]) => val !== undefined)) as T;
+    if (this.actions.length) payload.actions = this.actions.map(clean);
     if (this.reactions.length) payload.reactions = [...this.reactions];
     if (this.legendary.length) payload.legendary = [...this.legendary];
     if (this.description) payload.desc = this.description;
@@ -314,7 +352,7 @@ export class Monster extends Creature {
       `Percepción pasiva ${this.passivePerception}`,
     ].join(", ");
     const { average: hpAverage, formula } = this.hp;
-    const asResolved = (t: TraitPayload): ResolvedAction => ({ name: t.name, text: t.desc });
+    const asResolved = (t: TraitPayload): ResolvedAction => ({ name: t.name, text: t.desc ?? "" });
     return {
       name: this.name,
       line: `${SIZES[this.size].name} ${this.type.toLowerCase()}, ${ALIGNMENTS[this.alignment].name.toLowerCase()}`,

@@ -5,7 +5,7 @@
  * Devuelve el JSON compacto (`CivilianPayload`): nada calculado. Lo calculado lo pone `Civilian.toSheetValues()`.
  * Es determinístico para una misma entrada + semilla.
  */
-import { Dice, mulberry32, type Ability, type Alignment, type CivilianPayload, type Skill } from "@repo/rules";
+import { traitFromLine, Dice, mulberry32, type Ability, type Alignment, type CivilianPayload, type Skill } from "@repo/rules";
 import {
   AGES,
   PROFESSIONS,
@@ -198,14 +198,14 @@ export function generateCivilianMock(request: CivilianRequest): GeneratedCivilia
     bg: data.background,
     cls: "civilian",
     lvl: 1,
-    ab,
+    abilities: ab,
     prof: [...data.prof],
     weapons: [data.weapon],
     ...(data.armor ? { armor: data.armor } : {}),
     tools: data.tools,
     langs: ["Común", SPECIES_LANGUAGE[species]],
     gear: data.gear,
-    traits: `Oficio: ${professionLabel}. ${data.trait}`,
+    traits: [{ name: "Oficio", desc: professionLabel }, traitFromLine(data.trait)],
     look: pick(APPEARANCE[age]),
     story: [request.description, pick(PERSONALITY[tone])].filter(Boolean).join("\n\n"),
     align: pick(ALIGNMENT_OPTIONS),

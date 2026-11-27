@@ -220,20 +220,29 @@ CSS: `.hoja` → `.sheet` · `.hoja-pagina` → `.sheet-page` · resto `.hoja-*`
 Archivos: `tablas.ts` tables · `normalizar.ts` normalize · `dados.ts` dice · `ficha.ts` creature · `ficha-civil.ts`
 civilian · `ficha-bestia.ts` monster · `reglas.test.ts` rules.test.
 
-### JSON compacto (payload)
+### JSON compacto (payload), versión 1
 
-**Común:** `ab` (puntuaciones `{STR…CHA}`) · `prof` (skills con competencia) · `exp` (skills con maestría).
+Regla: viaja solo lo que no se puede calcular. Si un valor calculable viene igual (en `over`, `hit` o `dc`),
+gana sobre el cálculo. El esquema para Python y para el modelo se genera desde las tablas:
+`pnpm --filter @repo/rules schema` escribe `apps/api/schemas/{civilian,monster}.schema.json`.
+
+**Común:** `v` (versión, hoy 1) · `abilities` (puntuaciones `{STR…CHA}`) · `prof` (skills con competencia) ·
+`expertise` (skills con maestría) · `saves` (salvaciones con competencia: en monstruos todas, en civiles solo las
+que se suman a las de la clase) · `over` `{ ac, hp, init, pp, speed }` (valores fijados a mano).
+
+**Referencias a la base:** conjuros y dotes viajan como `uid` (string). Si es homebrew y no está en la base, viaja
+el dato mínimo en línea: conjuro `{ name, lvl, time?, range?, conc?, ritual?, mat?, notes? }`, dote `{ name, desc? }`.
+La app trae de la base los `spellUids` / `featUids` y se los pasa a `toSheetValues(catalog)`.
 
 **Civilian:** `name` · `species` · `bg` · `cls` (id de clase, con `sub` y `lvl` en la raíz; o multiclase
-`[{ id, lvl, sub? }, …]`, la primera es la clase inicial y se ignoran `sub`/`lvl` de la raíz) · `sub` · `lvl` ·
-`weapons` (id de tabla o arma propia
-`{ name, dice, dmg, props? }`) · `armor` · `shield` · `tools` · `langs` · `gear` · `traits` · `look` · `story` ·
-`align` · `coins` `{ cp, sp, ep, gp, pp }`.
+`[{ id, lvl, sub? }, …]`, la primera es la clase inicial) · `sub` · `lvl` · `weapons` (id de tabla o arma propia
+`{ name, dice, dmg, props? }`) · `armor` · `shield` · `tools` · `langs` · `gear` · `traits` `[{ name, desc? }]` ·
+`feats` · `spells` · `look` · `story` · `align` · `coins` `{ cp, sp, ep, gp, pp }`.
 
 **Monster:** `name` · `size` · `type` · `align` · `cr` · `ac` · `ac_note` · `hd` · `speed` `{ walk, fly, swim, climb,
-burrow }` · `senses` `{ darkvision, blindsight, truesight, tremorsense }` · `saves` · `langs` · `res` · `imm` ·
-`vuln` · `cond_imm` · `traits` `[{ name, desc }]` · `actions` `[{ name, kind: "melee" | "ranged", ab?, dice?, dmg?,
-reach?, desc? }]` · `reactions` · `legendary` · `desc`.
+burrow }` · `senses` `{ darkvision, blindsight, truesight, tremorsense }` · `langs` · `res` · `imm` · `vuln` ·
+`cond_imm` · `traits` `[{ name, desc? }]` · `actions` `[{ name, kind: "melee" | "ranged", ability?, hit?,
+save?: { ability, dc?, from?, half? }, dice?, dmg?, reach?, desc? }]` · `reactions` · `legendary` · `desc`.
 
 ## `@repo/ui` y `apps/web`
 
