@@ -1,11 +1,11 @@
 {
   "site": {
     "name": "Compendios Infinitos",
-    "description": "Civis, forja, herbário, arcana e bestiário para a sua mesa de RPG, em um só compêndio."
+    "description": "Personagens, forja, herbário, arcana e bestiário para a sua mesa de RPG, em um só compêndio."
   },
   "header": {
     "tomesNav": "Os tomos",
-    "createCivilian": "Criar civil",
+    "createCharacter": "Criar personagem",
     "signIn": "Entrar",
     "language": "Idioma"
   },
@@ -17,10 +17,10 @@
     "featured": "Tomo principal",
     "generateWithAi": "Gerar com IA",
     "blankSheet": "Ficha em branco",
-    "civilians": {
-      "name": "Civis",
-      "description": "Gente comum para a sua mesa, com ficha completa.",
-      "contents": "Ferreiras, estalajadeiros, guardas e vizinhos, gerados com a sua ficha de personagem."
+    "characters": {
+      "name": "Personagens",
+      "description": "Personagens de qualquer classe para a sua mesa, com ficha completa.",
+      "contents": "Ferreiras, estalajadeiros, guerreiros, patrulheiros e druidas, gerados com a sua ficha de personagem."
     },
     "forge": {
       "name": "Forja",
@@ -47,8 +47,8 @@
     "eyebrow": "Índice geral",
     "titleTop": "Compendios",
     "titleBottom": "Infinitos",
-    "lede": "Civis, forja, herbário, arcana e bestiário para a sua mesa de RPG, em um só compêndio.",
-    "createCivilian": "Criar um civil",
+    "lede": "Personagens, forja, herbário, arcana e bestiário para a sua mesa de RPG, em um só compêndio.",
+    "createCharacter": "Criar um personagem",
     "openTomes": "Abrir os tomos",
     "tomesTitle": "Os tomos",
     "tomesEyebrow": "Cinco tomos, um compêndio",
@@ -81,51 +81,48 @@
     "text": "As contas ainda estão em preparação. Em breve você vai poder entrar para guardar seus personagens e seus tomos.",
     "back": "Voltar ao compêndio"
   },
-  "civilians": {
-    "title": "Civis",
-    "description": "Gere civis para a sua mesa de RPG, com a ficha de personagem completa.",
+  "characters": {
+    "title": "Personagens",
+    "description": "Gere personagens para a sua mesa de RPG, com a ficha de personagem completa.",
     "eyebrow": "Tomo principal",
-    "lede": "Gente comum para a sua mesa: descreva quem você precisa e o compêndio completa a ficha. Você também pode preenchê-la à mão.",
+    "lede": "Personagens de qualquer classe para a sua mesa: descreva quem você precisa e o compêndio completa a ficha. Você também pode preenchê-la à mão.",
     "blankSheet": "Ficha em branco",
     "generateWithAi": "Gerar com IA",
     "drawer": {
       "eyebrow": "Gerador",
-      "title": "Novo civil",
-      "description": "Conte quem você procura. O que ficar em “A IA decide” é inventado. Ao gerar, o que estiver na ficha é substituído.",
+      "title": "Novo personagem",
+      "description": "Conte quem você procura. O que ficar em “A IA decide” é inventado.",
+      "keepTitle": "O que já está na ficha fica.",
+      "keepBody": "Se você escreveu o nome, a espécie ou o nível, eles são mantidos como estão: a IA só completa o que está vazio. Para começar do zero, use “Ficha em branco”.",
       "descriptionLabel": "Descrição",
       "descriptionPlaceholder": "Ferreira caolha de uma vila mineradora, desconfia de magos…",
       "letAiDecide": "A IA decide",
-      "species": "Espécie",
-      "profession": "Ofício",
+      "setting": "Ambiente",
+      "disposition": "Atitude",
       "age": "Idade",
       "tone": "Tom",
-      "submit": "Gerar civil",
+      "toneHint": "Escolha até 3 tons para combinar, ou nenhum e deixe a IA decidir.",
+      "submit": "Gerar personagem",
       "generating": "Gerando…",
       "trialNotice": "Versão de teste: por enquanto o gerador não usa IA de verdade.",
       "invalidSheet": "A ficha gerada não é válida. Tente de novo."
     },
     "options": {
-      "species": {
-        "human": "Humano",
-        "elf": "Elfo",
-        "dwarf": "Anão",
-        "halfling": "Halfling",
-        "gnome": "Gnomo",
-        "orc": "Orc",
-        "tiefling": "Tiefling",
-        "dragonborn": "Draconato"
+      "setting": {
+        "village": "Aldeia",
+        "city": "Cidade",
+        "port": "Porto",
+        "road": "Estrada",
+        "frontier": "Fronteira",
+        "underworld": "Submundo"
       },
-      "profession": {
-        "blacksmith": "Ferreiro",
-        "innkeeper": "Estalajadeiro",
-        "guard": "Guarda",
-        "farmer": "Lavrador",
-        "merchant": "Mercador",
-        "priest": "Sacerdote",
-        "scribe": "Escriba",
-        "sailor": "Marinheiro",
-        "minstrel": "Menestrel",
-        "healer": "Curandeiro"
+      "disposition": {
+        "friendly": "Amigável",
+        "helpful": "Prestativa",
+        "wary": "Desconfiada",
+        "indifferent": "Indiferente",
+        "greedy": "Interesseira",
+        "hostile": "Hostil"
       },
       "age": {
         "young": "Jovem",
@@ -136,7 +133,15 @@
         "everyday": "Cotidiano",
         "quaint": "Pitoresco",
         "grim": "Sombrio",
-        "mysterious": "Misterioso"
+        "mysterious": "Misterioso",
+        "comic": "Cômico",
+        "heroic": "Heroico",
+        "tragic": "Trágico",
+        "sinister": "Sinistro",
+        "whimsical": "Extravagante",
+        "melancholic": "Melancólico",
+        "gritty": "Cru",
+        "warm": "Acolhedor"
       }
     }
   },

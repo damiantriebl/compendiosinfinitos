@@ -1,13 +1,13 @@
 import { FIELDS } from "@repo/character-sheet/fields";
 import { describe, expect, it } from "vitest";
-import { Civilian, type CivilianPayload } from "./civilian";
+import { Character, type CharacterPayload } from "./character";
 import { Creature } from "./creature";
 import { Dice, mulberry32 } from "./dice";
 import { Monster, type MonsterPayload } from "./monster";
 import { PayloadError, readSize } from "./normalize";
 import { CLASSES } from "./tables";
 
-const DAGNA: CivilianPayload = {
+const DAGNA: CharacterPayload = {
   name: "Dagna Picoroca",
   species: "dwarf",
   bg: "Artesano",
@@ -26,8 +26,8 @@ const DAGNA: CivilianPayload = {
   coins: { cp: 12, sp: 4 },
 };
 
-const civilian = (changes: Partial<CivilianPayload> = {}) => Civilian.fromPayload({ ...DAGNA, ...changes });
-const withAb = (ab: Partial<CivilianPayload["abilities"]>) => ({ ...DAGNA.abilities, ...ab });
+const character = (changes: Partial<CharacterPayload> = {}) => Character.fromPayload({ ...DAGNA, ...changes });
+const withAb = (ab: Partial<CharacterPayload["abilities"]>) => ({ ...DAGNA.abilities, ...ab });
 
 describe("Creature: shared rules", () => {
   it("ability modifier", () => {
@@ -35,7 +35,7 @@ describe("Creature: shared rules", () => {
   });
 
   it("skills: without proficiency, with proficiency and with expertise", () => {
-    const c = civilian({ expertise: ["ATH"] });
+    const c = character({ expertise: ["ATH"] });
     expect(c.skillValue("ATH")).toBe(2 + 2 * 2); // STR +2, maestría
     expect(c.skillValue("INV")).toBe(1 + 2); // INT +1, competencia
     expect(c.skillValue("STE")).toBe(0); // DEX +0
@@ -43,99 +43,99 @@ describe("Creature: shared rules", () => {
   });
 
   it("expertise without proficiency adds the proficiency and warns", () => {
-    const c = civilian({ expertise: ["STE"] });
+    const c = character({ expertise: ["STE"] });
     expect(c.proficiencies.has("STE")).toBe(true);
     expect(c.skillValue("STE")).toBe(4);
     expect(c.warnings.some((w) => w.includes("STE"))).toBe(true);
   });
 });
 
-describe("Civilian: computed values", () => {
+describe("Character: computed values", () => {
   it("proficiency bonus by level", () => {
-    expect([1, 4, 5, 9, 13, 17, 20].map((lvl) => civilian({ lvl }).proficiencyBonus)).toEqual([2, 2, 3, 4, 5, 6, 6]);
+    expect([1, 4, 5, 9, 13, 17, 20].map((lvl) => character({ lvl }).proficiencyBonus)).toEqual([2, 2, 3, 4, 5, 6, 6]);
   });
 
   it("saving throws come from the class", () => {
-    const f = civilian({ cls: "fighter" });
+    const f = character({ cls: "fighter" });
     expect([...f.saveProficiencies]).toEqual(["STR", "CON"]);
     expect(f.save("STR")).toBe(2 + 2);
     expect(f.save("DEX")).toBe(0);
-    expect(civilian().saveProficiencies.size).toBe(0);
+    expect(character().saveProficiencies.size).toBe(0);
   });
 
   it("AC: unarmored, light, medium with cap, heavy, shield", () => {
     const dex16 = withAb({ DEX: 16 });
-    expect(civilian().ac).toBe(10);
-    expect(civilian({ abilities: dex16 }).ac).toBe(13);
-    expect(civilian({ abilities: dex16, armor: "studded_leather" }).ac).toBe(15);
-    expect(civilian({ abilities: dex16, armor: "breastplate" }).ac).toBe(16);
-    expect(civilian({ abilities: dex16, armor: "plate" }).ac).toBe(18);
-    expect(civilian({ abilities: dex16, armor: "plate", shield: true }).ac).toBe(20);
+    expect(character().ac).toBe(10);
+    expect(character({ abilities: dex16 }).ac).toBe(13);
+    expect(character({ abilities: dex16, armor: "studded_leather" }).ac).toBe(15);
+    expect(character({ abilities: dex16, armor: "breastplate" }).ac).toBe(16);
+    expect(character({ abilities: dex16, armor: "plate" }).ac).toBe(18);
+    expect(character({ abilities: dex16, armor: "plate", shield: true }).ac).toBe(20);
   });
 
   it("AC: Barbarian and Monk unarmored defense (the Monk loses it with a shield)", () => {
-    expect(civilian({ cls: "barbarian", abilities: withAb({ DEX: 16 }) }).ac).toBe(10 + 3 + 2);
+    expect(character({ cls: "barbarian", abilities: withAb({ DEX: 16 }) }).ac).toBe(10 + 3 + 2);
     const monk = withAb({ DEX: 16, WIS: 16 });
-    expect(civilian({ cls: "monk", abilities: monk }).ac).toBe(10 + 3 + 3);
-    expect(civilian({ cls: "monk", abilities: monk, shield: true }).ac).toBe(10 + 3 + 2);
+    expect(character({ cls: "monk", abilities: monk }).ac).toBe(10 + 3 + 3);
+    expect(character({ cls: "monk", abilities: monk, shield: true }).ac).toBe(10 + 3 + 2);
   });
 
   it("hit points and hit dice", () => {
-    expect(civilian().hpMax).toBe(8 + 2);
-    const f = civilian({ cls: "fighter", lvl: 5 });
+    expect(character().hpMax).toBe(8 + 2);
+    const f = character({ cls: "fighter", lvl: 5 });
     expect(f.hpMax).toBe(10 + 2 + 4 * (5 + 1 + 2));
     expect(f.hitDice).toBe("5d10");
   });
 
   it("attacks: finesse and ranged use DEX; martial weapons depend on the class", () => {
     const ab = withAb({ STR: 10, DEX: 16 });
-    const weapon = (c: Civilian, id: string) => c.attack(c.weapons.find((w) => w.id === id)!);
+    const weapon = (c: Character, id: string) => c.attack(c.weapons.find((w) => w.id === id)!);
 
-    const c = civilian({ abilities: ab, weapons: ["dagger", "shortbow", "rapier"] });
+    const c = character({ abilities: ab, weapons: ["dagger", "shortbow", "rapier"] });
     expect(weapon(c, "dagger")).toEqual({ bonus: 5, damage: "1d4+3 perforante" });
     expect(weapon(c, "shortbow")?.bonus).toBe(5);
     expect(weapon(c, "rapier")?.bonus).toBe(3); // Civil: sin competencia con marciales
 
-    const rogue = civilian({ cls: "rogue", abilities: ab, weapons: ["rapier"] });
+    const rogue = character({ cls: "rogue", abilities: ab, weapons: ["rapier"] });
     expect(weapon(rogue, "rapier")?.bonus).toBe(5); // marcial con sutil
 
-    const monk = civilian({ cls: "monk", abilities: ab, weapons: ["longsword"] });
+    const monk = character({ cls: "monk", abilities: ab, weapons: ["longsword"] });
     expect(weapon(monk, "longsword")).toEqual({ bonus: 0, damage: "1d8 cortante" }); // STR +0, sin competencia
   });
 
   it("spellcasting from the class ability", () => {
-    const wizard = civilian({ cls: "wizard", abilities: withAb({ INT: 16 }) });
+    const wizard = character({ cls: "wizard", abilities: withAb({ INT: 16 }) });
     expect(wizard.spellcastingAbility).toBe("INT");
     expect(wizard.spellSaveDc).toBe(8 + 2 + 3);
     expect(wizard.spellAttackBonus).toBe(5);
-    expect(civilian().spellSaveDc).toBeUndefined();
+    expect(character().spellSaveDc).toBeUndefined();
   });
 });
 
-describe("Civilian: tolerant normalization", () => {
+describe("Character: tolerant normalization", () => {
   it("skills by acronym or Spanish/English name, without duplicates; warns on unknown ones", () => {
-    const c = civilian({ prof: ["percepción", "per", "Percepción", "perception", "Volar"] as never });
+    const c = character({ prof: ["percepción", "per", "Percepción", "perception", "Volar"] as never });
     expect([...c.proficiencies]).toEqual(["PER"]);
     expect(c.warnings).toContain("prof: pericia desconocida «Volar».");
   });
 
   it("abilities by Spanish or English name, clamped to 1–30", () => {
-    const c = Civilian.fromPayload({ ...DAGNA, abilities: { fuerza: 35, Dexterity: 10, con: 15, INT: 12, sab: 11, Carisma: 0 } });
+    const c = Character.fromPayload({ ...DAGNA, abilities: { fuerza: 35, Dexterity: 10, con: 15, INT: 12, sab: 11, Carisma: 0 } });
     expect(c.abilities.STR).toBe(30);
     expect(c.abilities.CHA).toBe(1);
     expect(c.warnings.filter((w) => w.includes("fuera de rango"))).toHaveLength(2);
   });
 
   it("no abilities, no creature", () => {
-    expect(() => Civilian.fromPayload({ ...DAGNA, abilities: { STR: 10 } })).toThrow(PayloadError);
-    expect(() => Civilian.fromPayload("no es json")).toThrow(PayloadError);
+    expect(() => Character.fromPayload({ ...DAGNA, abilities: { STR: 10 } })).toThrow(PayloadError);
+    expect(() => Character.fromPayload("no es json")).toThrow(PayloadError);
   });
 
   it("accepts a JSON string, ids and Spanish names without accents", () => {
-    const c = Civilian.fromPayload(JSON.stringify({ ...DAGNA, cls: "paladin", align: "legal neutral" }));
+    const c = Character.fromPayload(JSON.stringify({ ...DAGNA, cls: "paladin", align: "legal neutral" }));
     expect(c.classId).toBe("paladin");
     expect(c.alignment).toBe("LN");
-    const es = civilian({ cls: "Paladín", species: "Enano", weapons: ["Daga", "martillo ligero"], armor: "Cuero tachonado" });
+    const es = character({ cls: "Paladín", species: "Enano", weapons: ["Daga", "martillo ligero"], armor: "Cuero tachonado" });
     expect(es.classId).toBe("paladin");
     expect(es.species).toBe("dwarf");
     expect(es.weapons.map((w) => w.id)).toEqual(["dagger", "light_hammer"]);
@@ -144,7 +144,7 @@ describe("Civilian: tolerant normalization", () => {
   });
 
   it("class or species outside the table: civilian / generic values, with warning", () => {
-    const c = civilian({ cls: "Nigromante", species: "Kenku" });
+    const c = character({ cls: "Nigromante", species: "Kenku" });
     expect(c.classId).toBe("civilian");
     expect(c.species).toBe("Kenku");
     expect(c.speciesData.speed).toBe(9);
@@ -153,16 +153,16 @@ describe("Civilian: tolerant normalization", () => {
   });
 
   it("weapons outside the table and custom weapons", () => {
-    const c = civilian({ weapons: ["Silla rota", { name: "Pala", dice: "1d6", dmg: "bludgeoning" }] });
+    const c = character({ weapons: ["Silla rota", { name: "Pala", dice: "1d6", dmg: "bludgeoning" }] });
     expect(c.weapons.map((w) => w.name.es)).toEqual(["Silla rota", "Pala"]);
     expect(c.attack(c.weapons[0]!)).toBeUndefined();
     expect(c.attack(c.weapons[1]!)).toEqual({ bonus: 4, damage: "1d6+2 contundente" });
   });
 });
 
-describe("Civilian: output", () => {
+describe("Character: output", () => {
   it("toJSON carries nothing computed", () => {
-    const json = JSON.parse(JSON.stringify(civilian()));
+    const json = JSON.parse(JSON.stringify(character()));
     expect(Object.keys(json).sort()).toEqual(
       ["abilities", "align", "bg", "cls", "coins", "gear", "langs", "look", "lvl", "name", "prof", "species", "story", "tools", "traits", "v", "weapons"],
     );
@@ -170,7 +170,7 @@ describe("Civilian: output", () => {
   });
 
   it("toSheetValues produces the expected values", () => {
-    const v = civilian().toSheetValues();
+    const v = character().toSheetValues();
     expect(v).toMatchObject({
       name: "Dagna Picoroca",
       class: "Civil",
@@ -196,38 +196,38 @@ describe("Civilian: output", () => {
     });
     expect(v["dex.stealth_prof"]).toBeUndefined();
     expect(v.species_traits).toMatch(/Visión en la oscuridad \(36 m\)/);
-    expect(civilian({ species: "gnome" }).toSheetValues().size).toBe("P");
-    expect(civilian().summary()).toBe("Dagna Picoroca · enano, civil 1");
+    expect(character({ species: "gnome" }).toSheetValues().size).toBe("P");
+    expect(character().summary()).toBe("Dagna Picoroca · enano, civil 1");
   });
 
   it("every toSheetValues key exists in the character sheet", () => {
     const keys = new Set<string>(FIELDS.map((f) => f.key));
-    const wizard = civilian({ cls: "wizard", weapons: ["dagger", "quarterstaff", "dart"], expertise: ["INV"] });
+    const wizard = character({ cls: "wizard", weapons: ["dagger", "quarterstaff", "dart"], expertise: ["INV"] });
     const missing = Object.keys(wizard.toSheetValues()).filter((k) => !keys.has(k));
     expect(missing).toEqual([]);
   });
 
-  it("round trip through the sheet keeps the civilian (except armor and shield)", () => {
-    const c = civilian({ expertise: ["ATH"], sub: "Herrería fina", lvl: 6 });
-    expect(Civilian.fromSheetValues(c.toSheetValues()).toJSON()).toEqual(c.toJSON());
+  it("round trip through the sheet keeps the character (except armor and shield)", () => {
+    const c = character({ expertise: ["ATH"], sub: "Herrería fina", lvl: 6 });
+    expect(Character.fromSheetValues(c.toSheetValues()).toJSON()).toEqual(c.toJSON());
   });
 });
 
-describe("Civilian: multiclass", () => {
-  const FIGHTER_WIZARD: Partial<CivilianPayload> = {
+describe("Character: multiclass", () => {
+  const FIGHTER_WIZARD: Partial<CharacterPayload> = {
     cls: [{ id: "fighter", lvl: 3, sub: "champion" }, { id: "wizard", lvl: 2, sub: "evoker" }],
     lvl: undefined,
   };
 
   it("single-class form is unchanged", () => {
-    const c = civilian({ cls: "fighter", lvl: 4, sub: "champion" });
+    const c = character({ cls: "fighter", lvl: 4, sub: "champion" });
     expect(c.classes).toEqual([{ id: "fighter", level: 4, subclass: "champion" }]);
     expect(c.toJSON()).toMatchObject({ cls: "fighter", lvl: 4, sub: "champion" });
     expect(c.toSheetValues()).toMatchObject({ class: "Guerrero", level: "4", subclass: "champion", hit_dice_max: "4d10" });
   });
 
   it("fighter 3 / wizard 2: total level, starting-class saves, grouped hit dice, full fighter training", () => {
-    const c = civilian(FIGHTER_WIZARD);
+    const c = character(FIGHTER_WIZARD);
     const con = 2;
     expect(c.level).toBe(5);
     expect(c.classId).toBe("fighter");
@@ -253,7 +253,7 @@ describe("Civilian: multiclass", () => {
   });
 
   it("wizard 1 / fighter 1: wizard saves, only the fighter multiclass training", () => {
-    const c = civilian({ cls: [{ id: "wizard", lvl: 1 }, { id: "fighter", lvl: 1 }], lvl: undefined });
+    const c = character({ cls: [{ id: "wizard", lvl: 1 }, { id: "fighter", lvl: 1 }], lvl: undefined });
     expect([...c.saveProficiencies]).toEqual(["INT", "WIS"]);
     expect(c.hpMax).toBe(6 + 2 + (6 + 2));
     const t = c.training;
@@ -264,11 +264,11 @@ describe("Civilian: multiclass", () => {
   });
 
   it("tolerant list: strings, Spanish names, unknown and repeated classes, level cap", () => {
-    const strings = civilian({ cls: ["fighter", "Mago"] as never, lvl: undefined });
+    const strings = character({ cls: ["fighter", "Mago"] as never, lvl: undefined });
     expect(strings.classes.map((c) => [c.id, c.level])).toEqual([["fighter", 1], ["wizard", 1]]);
     expect(strings.warnings.filter((w) => w.includes("sin nivel"))).toHaveLength(2);
 
-    const messy = civilian({
+    const messy = character({
       cls: [{ id: "Guerrero", lvl: 12 }, { id: "Nigromante", lvl: 3 }, { id: "fighter", lvl: 2 }, { id: "rogue", lvl: 9 }],
       lvl: undefined,
     });
@@ -278,22 +278,22 @@ describe("Civilian: multiclass", () => {
     expect(messy.warnings.some((w) => w.includes("repetida"))).toBe(true);
     expect(messy.warnings.some((w) => w.includes("fuera de rango"))).toBe(true);
 
-    expect(civilian({ cls: [{ id: "Nigromante", lvl: 3 }] }).classId).toBe("civilian");
-    expect(civilian({ cls: [{ id: "fighter", lvl: 3 }], lvl: 7 }).warnings.some((w) => w.startsWith("lvl:"))).toBe(true);
+    expect(character({ cls: [{ id: "Nigromante", lvl: 3 }] }).classId).toBe("civilian");
+    expect(character({ cls: [{ id: "fighter", lvl: 3 }], lvl: 7 }).warnings.some((w) => w.startsWith("lvl:"))).toBe(true);
   });
 
   it("unarmored defense does not stack: the first class that has it", () => {
     const ab = withAb({ DEX: 16, WIS: 16, CON: 14 });
-    expect(civilian({ cls: [{ id: "monk", lvl: 1 }, { id: "barbarian", lvl: 1 }], abilities: ab }).ac).toBe(10 + 3 + 3);
-    expect(civilian({ cls: [{ id: "barbarian", lvl: 1 }, { id: "monk", lvl: 1 }], abilities: ab }).ac).toBe(10 + 3 + 2);
+    expect(character({ cls: [{ id: "monk", lvl: 1 }, { id: "barbarian", lvl: 1 }], abilities: ab }).ac).toBe(10 + 3 + 3);
+    expect(character({ cls: [{ id: "barbarian", lvl: 1 }, { id: "monk", lvl: 1 }], abilities: ab }).ac).toBe(10 + 3 + 2);
   });
 
   it("round trip through the sheet keeps the multiclass", () => {
-    const c = civilian({ ...FIGHTER_WIZARD, expertise: ["ATH"] });
-    expect(Civilian.fromSheetValues(c.toSheetValues()).toJSON()).toEqual(c.toJSON());
-    const partial = civilian({ cls: [{ id: "fighter", lvl: 3 }, { id: "wizard", lvl: 2, sub: "evoker" }] });
+    const c = character({ ...FIGHTER_WIZARD, expertise: ["ATH"] });
+    expect(Character.fromSheetValues(c.toSheetValues()).toJSON()).toEqual(c.toJSON());
+    const partial = character({ cls: [{ id: "fighter", lvl: 3 }, { id: "wizard", lvl: 2, sub: "evoker" }] });
     expect(partial.toSheetValues().subclass).toBe("— / evoker");
-    expect(Civilian.fromSheetValues(partial.toSheetValues()).toJSON()).toEqual(partial.toJSON());
+    expect(Character.fromSheetValues(partial.toSheetValues()).toJSON()).toEqual(partial.toJSON());
   });
 });
 
@@ -363,7 +363,7 @@ describe("Monster", () => {
 
 describe("Payload v1: refs, overrides and traits", () => {
   it("spells and feats travel as uid, or inline when homebrew", () => {
-    const c = civilian({
+    const c = character({
       cls: "wizard",
       spells: ["sp_fire_bolt", "sp_fire_bolt", { name: "Chispa de fragua", lvl: 1, time: "1 acción", conc: true }],
       feats: ["ft_alert", { name: "Mano firme", desc: "Ventaja al forjar." }],
@@ -375,7 +375,7 @@ describe("Payload v1: refs, overrides and traits", () => {
   });
 
   it("the catalog resolves uids on the sheet; an unknown uid is shown as is", () => {
-    const c = civilian({ cls: "wizard", spells: ["sp_fire_bolt", "sp_missing"], feats: ["ft_alert"] });
+    const c = character({ cls: "wizard", spells: ["sp_fire_bolt", "sp_missing"], feats: ["ft_alert"] });
     const catalog = {
       spells: { sp_fire_bolt: { name: "Descarga de fuego", lvl: 0, time: "1 acción", range: "36 m" } },
       feats: { ft_alert: { name: "Alerta", desc: "+competencia a la iniciativa." } },
@@ -395,40 +395,40 @@ describe("Payload v1: refs, overrides and traits", () => {
   });
 
   it("a specified value wins over the computed one", () => {
-    const c = civilian({ over: { ac: 17, hp: 30, init: 5, pp: 14, speed: 12 } });
+    const c = character({ over: { ac: 17, hp: 30, init: 5, pp: 14, speed: 12 } });
     expect([c.ac, c.hpMax, c.initiative, c.passivePerception, c.speed]).toEqual([17, 30, 5, 14, 12]);
     expect(c.toSheetValues()).toMatchObject({ ac: "17", hp_max: "30", initiative: "+5", passive_perception: "14", speed: "12 m" });
     expect(c.toJSON().over).toEqual({ ac: 17, hp: 30, init: 5, pp: 14, speed: 12 });
-    expect(civilian({ over: { vuelo: 3 } as never }).warnings.some((w) => w.includes("vuelo"))).toBe(true);
+    expect(character({ over: { vuelo: 3 } as never }).warnings.some((w) => w.includes("vuelo"))).toBe(true);
   });
 
   it("extra save proficiencies add to the class ones and only the extra travel", () => {
-    const c = civilian({ cls: "fighter", saves: ["WIS", "STR"] });
+    const c = character({ cls: "fighter", saves: ["WIS", "STR"] });
     expect([...c.saveProficiencies].sort()).toEqual(["CON", "STR", "WIS"]);
     expect(c.toJSON().saves).toEqual(["WIS"]);
     expect(c.toSheetValues()["wis.save_prof"]).toBe(true);
   });
 
   it("traits are named entries; plain text is split per line", () => {
-    const c = Civilian.fromPayload({ ...DAGNA, traits: "Ojo de forja: tasa el metal.\nMadrugadora" });
+    const c = Character.fromPayload({ ...DAGNA, traits: "Ojo de forja: tasa el metal.\nMadrugadora" });
     expect(c.traits).toEqual([{ name: "Ojo de forja", desc: "tasa el metal." }, { name: "Madrugadora" }]);
     expect(c.toSheetValues().class_features_col1).toBe("Ojo de forja: tasa el metal.\nMadrugadora");
   });
 
   it("round trip through the sheet keeps traits, extra saves and inline spells", () => {
-    const c = civilian({
+    const c = character({
       cls: "wizard", saves: ["CON"],
       spells: [{ name: "Chispa de fragua", lvl: 1, time: "1 acción", conc: true }],
       feats: [{ name: "Mano firme", desc: "Ventaja al forjar." }],
     });
-    expect(Civilian.fromSheetValues(c.toSheetValues()).toJSON()).toEqual(c.toJSON());
+    expect(Character.fromSheetValues(c.toSheetValues()).toJSON()).toEqual(c.toJSON());
   });
 
   it("version and legacy short keys", () => {
-    expect(civilian().toJSON().v).toBe(1);
-    expect(civilian({ v: 2 }).warnings.some((w) => w.startsWith("v:"))).toBe(true);
+    expect(character().toJSON().v).toBe(1);
+    expect(character({ v: 2 }).warnings.some((w) => w.startsWith("v:"))).toBe(true);
     const { abilities, ...rest } = DAGNA;
-    const legacy = Civilian.fromPayload({ ...rest, ab: abilities, exp: ["ATH"] });
+    const legacy = Character.fromPayload({ ...rest, ab: abilities, exp: ["ATH"] });
     expect(legacy.abilities.STR).toBe(14);
     expect(legacy.expertise.has("ATH")).toBe(true);
   });

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://repo.local/rules/civilian.schema.json",
-  "title": "CivilianPayload",
+  "$id": "https://repo.local/rules/character.schema.json",
+  "title": "CharacterPayload",
   "description": "Ficha compacta de un personaje. Solo elecciones y narrativa: nada que se pueda calcular.",
   "type": "object",
   "properties": {
@@ -121,7 +121,7 @@
           "CHA"
         ]
       },
-      "description": "Salvaciones con competencia. En civiles, solo las que se suman a las de la clase."
+      "description": "Salvaciones con competencia. En personajes, solo las que se suman a las de la clase."
     },
     "over": {
       "type": "object",

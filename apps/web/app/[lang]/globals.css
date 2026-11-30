@@ -51,6 +51,101 @@
     padding-inline: 24px;
   }
 
+  /* ── Nota en papiro del generador: lo de la ficha se conserva ── */
+  /* Trozo de papiro rasgado y un poco torcido, escrito a mano. El borde roto sale del filtro ci-deckle. */
+  .ci-papyrus {
+    position: relative;
+    isolation: isolate;
+    margin: 6px 4px 12px;
+    padding: 16px 20px 18px;
+    rotate: -1.2deg;
+    color: #3a2a17;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.15;
+    text-wrap: pretty;
+  }
+  .ci-papyrus strong {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--oxblood);
+    font-size: 25px;
+    font-weight: 700;
+  }
+  .ci-papyrus__paper {
+    z-index: -1;
+  }
+  /* Papiro: fibras horizontales y verticales cruzadas sobre un tono más dorado que el pergamino. */
+  .ci-papyrus__paper::before {
+    background:
+      repeating-linear-gradient(0deg, rgba(120, 88, 40, 0.1) 0 1px, transparent 1px 5px),
+      repeating-linear-gradient(90deg, rgba(120, 88, 40, 0.035) 0 2px, transparent 2px 17px),
+      radial-gradient(ellipse at 30% 40%, #efdcab 0%, #e3c98f 70%, #d6b97a 100%);
+    box-shadow: inset 0 0 18px rgba(120, 80, 30, 0.45);
+  }
+
+  /* ── Chips de tono del generador ────────────────────────── */
+  .ci-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ci-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px 8px;
+    border: 1px solid color-mix(in oklab, var(--sepia) 45%, transparent);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--paper) 70%, transparent);
+    color: var(--ink-medium);
+    font-family: var(--font-serif, serif);
+    font-size: 15px;
+    line-height: 1.1;
+    cursor: pointer;
+    box-shadow: 0 1px 0 color-mix(in oklab, var(--sepia) 18%, transparent);
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      box-shadow 150ms ease,
+      transform 150ms ease;
+  }
+  .ci-chip:hover:not(:disabled) {
+    border-color: var(--oxblood);
+    color: var(--oxblood);
+    background: var(--paper);
+  }
+  .ci-chip:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: none;
+  }
+  .ci-chip:focus-visible {
+    outline: 2px solid var(--oxblood);
+    outline-offset: 2px;
+  }
+  .ci-chip[aria-pressed="true"] {
+    border-color: var(--oxblood);
+    background: var(--oxblood);
+    color: var(--cream);
+    box-shadow: inset 0 1px 2px color-mix(in oklab, black 25%, transparent);
+  }
+  .ci-chip[aria-pressed="true"]:hover {
+    background: var(--oxblood-hover);
+    border-color: var(--oxblood-hover);
+    color: var(--cream);
+  }
+  /* Tilde antes del texto en los elegidos: se distinguen también sin depender del color. */
+  .ci-chip[aria-pressed="true"]::before {
+    /* Texto alternativo vacío: el lector de pantalla ya anuncia aria-pressed. */
+    content: "✓" / "";
+    font-size: 13px;
+  }
+  .ci-chip:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+
   .ci-waves {
     position: absolute;
     left: 0;

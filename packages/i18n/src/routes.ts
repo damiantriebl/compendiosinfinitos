@@ -2,9 +2,10 @@
  * Rutas traducidas. Las carpetas de `apps/web/app/[lang]/` usan el segmento canónico (en inglés); la URL
  * pública usa el segmento traducido. El proxy traduce en los dos sentidos con estas funciones:
  *
- *   /es/civiles  ──rewrite──►  /es/civilians   (carpeta app/[lang]/civilians)
- *   /pt/civis    ──rewrite──►  /pt/civilians
- *   /es/civilians ─redirect─►  /es/civiles     (la URL canónica de cada idioma es la traducida)
+ *   /es/personajes   ──rewrite──►   /es/characters   (carpeta app/[lang]/characters)
+ *   /pt/personagens  ──rewrite──►   /pt/characters
+ *   /es/characters   ─redirect─►    /es/personajes   (la URL canónica de cada idioma es la traducida)
+ *   /es/civiles      ─redirect─►    /es/personajes   (segmento viejo: ver LEGACY_SEGMENTS)
  */
 import { LOCALES, type Locale, type Localized } from "./locales";
 
@@ -13,7 +14,7 @@ import { LOCALES, type Locale, type Localized } from "./locales";
  * `[tome]`). Un segmento que no está acá se deja igual en todos los idiomas.
  */
 export const SEGMENTS = {
-  civilians: { es: "civiles", en: "civilians", pt: "civis" },
+  characters: { es: "personajes", en: "characters", pt: "personagens" },
   "sign-in": { es: "ingresar", en: "sign-in", pt: "entrar" },
   sheet: { es: "hoja", en: "sheet", pt: "ficha" },
   primitives: { es: "primitivas", en: "primitives", pt: "primitivas" },
@@ -26,7 +27,18 @@ export const SEGMENTS = {
 } as const satisfies Record<string, Localized>;
 export type CanonicalSegment = keyof typeof SEGMENTS;
 
-/** Parámetro de consulta que abre el generador de civiles. */
+/**
+ * Segmentos que ya no se usan → segmento canónico actual, en cualquier idioma. Mantienen vivos los links viejos:
+ * el proxy los lee como la página nueva y redirige a su URL traducida.
+ */
+const LEGACY_SEGMENTS: Readonly<Record<string, CanonicalSegment>> = {
+  // El tomo "Civiles" pasó a "Personajes": genera personajes de cualquier clase, no solo gente común.
+  civiles: "characters",
+  civis: "characters",
+  civilians: "characters",
+};
+
+/** Parámetro de consulta que abre el generador de personajes. */
 export const GENERATE_PARAM: Localized = { es: "generar", en: "generate", pt: "gerar" };
 
 /** Al leer se acepta el nombre del parámetro en cualquier idioma. */
@@ -40,17 +52,17 @@ const TO_CANONICAL: Record<Locale, Map<string, string>> = Object.fromEntries(
 const mapSegments = (path: string, fn: (segment: string) => string) =>
   path.split("/").map((s) => (s ? fn(decodeURIComponent(s)) : s)).join("/");
 
-/** Ruta canónica (sin prefijo de idioma) → ruta pública traducida, sin prefijo. `/civilians` → `/civiles`. */
+/** Ruta canónica (sin prefijo de idioma) → ruta pública traducida, sin prefijo. `/characters` → `/personajes`. */
 export function localizePath(canonicalPath: string, locale: Locale): string {
   return mapSegments(canonicalPath, (s) => (SEGMENTS as Record<string, Localized>)[s]?.[locale] ?? s);
 }
 
-/** Ruta pública traducida (sin prefijo) → ruta canónica. `/civis` (pt) → `/civilians`. */
+/** Ruta pública traducida (sin prefijo) → ruta canónica. `/personagens` (pt) → `/characters`. */
 export function canonicalizePath(localizedPath: string, locale: Locale): string {
-  return mapSegments(localizedPath, (s) => TO_CANONICAL[locale].get(s) ?? s);
+  return mapSegments(localizedPath, (s) => TO_CANONICAL[locale].get(s) ?? LEGACY_SEGMENTS[s] ?? s);
 }
 
-/** Ruta pública completa, con prefijo: `href("es", "/civilians")` → `/es/civiles`. */
+/** Ruta pública completa, con prefijo: `href("es", "/characters")` → `/es/personajes`. */
 export function href(locale: Locale, canonicalPath = "/"): string {
   const localized = localizePath(canonicalPath, locale);
   return localized === "/" ? `/${locale}` : `/${locale}${localized}`;
@@ -62,7 +74,7 @@ export function alternates(canonicalPath: string): Localized {
 }
 
 /**
- * Separa una URL pública en idioma y ruta canónica. `/pt/civis` → `{ locale: "pt", canonical: "/civilians" }`.
+ * Separa una URL pública en idioma y ruta canónica. `/pt/personagens` → `{ locale: "pt", canonical: "/characters" }`.
  * Devuelve `undefined` si la ruta no empieza con un idioma.
  */
 export function parsePath(pathname: string): { locale: Locale; canonical: string; localized: string } | undefined {

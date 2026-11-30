@@ -14,8 +14,11 @@ export function CharacterSheet({
   decoration,
   render,
   style,
+  onValuesChange,
 }: {
   initial?: SheetValues;
+  /** Avisa cada vez que cambian los valores de la hoja. */
+  onValuesChange?: (values: SheetValues) => void;
   /** Idioma de labels, nombres accesibles y decoración. Por defecto `es`. */
   locale?: Locale;
   /** Decoración SVG por página (la agregan las secciones). Lee el idioma con `useSheetLocale()`. */
@@ -26,7 +29,7 @@ export function CharacterSheet({
 }) {
   return (
     <div className="sheet" style={style}>
-      <SheetProvider initial={initial} locale={locale}>
+      <SheetProvider initial={initial} locale={locale} onValuesChange={onValuesChange}>
         <Page number={1} locale={locale} decoration={decoration?.[1]}>
           <ControlLayer page={1} render={render} />
         </Page>

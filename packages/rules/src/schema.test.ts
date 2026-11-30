@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { civilianPayloadSchema, monsterPayloadSchema } from "./schema";
+import { characterPayloadSchema, monsterPayloadSchema } from "./schema";
 
 const API_SCHEMAS = "../../../apps/api/schemas";
 const asFile = (schema: unknown) => `${JSON.stringify(schema, null, 2)}\n`;
@@ -9,8 +9,8 @@ const asFile = (schema: unknown) => `${JSON.stringify(schema, null, 2)}\n`;
  * Si cambió una tabla o una interface: `pnpm --filter @repo/rules schema` los reescribe.
  */
 describe("payload schemas", () => {
-  it("civilian.schema.json is up to date", async () => {
-    await expect(asFile(civilianPayloadSchema())).toMatchFileSnapshot(`${API_SCHEMAS}/civilian.schema.json`);
+  it("character.schema.json is up to date", async () => {
+    await expect(asFile(characterPayloadSchema())).toMatchFileSnapshot(`${API_SCHEMAS}/character.schema.json`);
   });
 
   it("monster.schema.json is up to date", async () => {

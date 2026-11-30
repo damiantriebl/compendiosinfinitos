@@ -29,6 +29,33 @@ const WAVES: { d: string; dash?: string }[] = [
   { d: "M-20 228C200 210 380 214 560 228S900 232 1080 214S1340 220 1460 226" },
 ];
 
+const RULE: { d: string; dash?: string }[] = [
+  { d: "M0 6C34 2 66 10 104 6S170 1 208 6S280 11 318 6S376 2 400 5" },
+  { d: "M0 10C40 7 74 13 112 10S182 6 222 10S292 14 330 10S384 7 400 9", dash: "36 8 3 8" },
+];
+
+/**
+ * Filete fino ondulado para dividir secciones: dos de las líneas topográficas de `Waves`, a escala de divisor.
+ * `vector-effect` mantiene el trazo en 1px aunque el SVG se estire a todo el ancho.
+ */
+export function WavyRule({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 400 16"
+      preserveAspectRatio="none"
+      fill="none"
+      stroke="#6b5a3e"
+      strokeWidth={1}
+      className={`block h-3.5 w-full shrink-0 opacity-70 ${className ?? ""}`}
+    >
+      {RULE.map(({ d, dash }) => (
+        <path key={d} d={d} strokeDasharray={dash} vectorEffect="non-scaling-stroke" />
+      ))}
+    </svg>
+  );
+}
+
 /** Líneas topográficas a todo el ancho. */
 export function Waves({ style, className }: { style?: CSSProperties; className?: string }) {
   return (

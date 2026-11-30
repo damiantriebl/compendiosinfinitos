@@ -94,8 +94,8 @@ export default async function Home() {
             <Separator className="max-w-140" />
             <p className="ci-hero__lede">{t.lede}</p>
             <div className="flex flex-wrap gap-3">
-              <Link href={`${href(locale, "/civilians")}?${GENERATE_PARAM[locale]}`} className={buttonVariants({ size: "lg" })}>
-                {t.createCivilian}
+              <Link href={`${href(locale, "/characters")}?${GENERATE_PARAM[locale]}`} className={buttonVariants({ size: "lg" })}>
+                {t.createCharacter}
               </Link>
               <a href="#tomes" className={buttonVariants({ variant: "outline", size: "lg" })}>
                 {t.openTomes}

@@ -4,7 +4,7 @@
  * Los archivos quedan en `apps/api/schemas/`; se regeneran con `pnpm --filter @repo/rules schema`.
  */
 import { OVERRIDE_KEYS, PAYLOAD_VERSION } from "./creature";
-import { COINS } from "./civilian";
+import { COINS } from "./character";
 import { SENSES, SPEEDS } from "./monster";
 import {
   ABILITIES, ALIGNMENTS, ARMOR, CHALLENGE_RATINGS, CLASSES, CREATURE_TYPES, DAMAGE_TYPES, SIZES, SKILL_LIST, SPECIES,
@@ -34,16 +34,16 @@ const base = (): Record<string, Schema> => ({
   abilities: obj(Object.fromEntries(ABILITIES.map((a) => [a, int(1, 30)])), [...ABILITIES], "Puntuaciones. No calcular modificadores."),
   prof: list(oneOfEnum(SKILL_LIST), "Pericias con competencia."),
   expertise: list(oneOfEnum(SKILL_LIST), "Pericias con maestría (competencia doble)."),
-  saves: list(ability(), "Salvaciones con competencia. En civiles, solo las que se suman a las de la clase."),
+  saves: list(ability(), "Salvaciones con competencia. En personajes, solo las que se suman a las de la clase."),
   over: numbersBy(OVERRIDE_KEYS, 9999, "Solo si un valor NO sale del cálculo normal (objeto mágico, dote). Si no, omitir."),
 });
 
-export function civilianPayloadSchema(): Schema {
+export function characterPayloadSchema(): Schema {
   const classId = oneOfEnum(keys(CLASSES));
   return {
     $schema: "https://json-schema.org/draft/2020-12/schema",
-    $id: "https://repo.local/rules/civilian.schema.json",
-    title: "CivilianPayload",
+    $id: "https://repo.local/rules/character.schema.json",
+    title: "CharacterPayload",
     description: "Ficha compacta de un personaje. Solo elecciones y narrativa: nada que se pueda calcular.",
     ...obj({
       ...base(),

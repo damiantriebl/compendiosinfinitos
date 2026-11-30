@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 /** Id canónico del tomo: es su segmento de ruta (carpeta o valor de `[tome]`) y su clave en el diccionario. */
-export type TomeId = "civilians" | "forge" | "herbarium" | "arcana" | "bestiary";
+export type TomeId = "characters" | "forge" | "herbarium" | "arcana" | "bestiary";
 
 /**
  * Lo fijo de cada tomo. El nombre, la descripción y el contenido están en el diccionario
@@ -31,7 +31,7 @@ const stroke = {
 
 export const TOMES: Tome[] = [
   {
-    id: "civilians",
+    id: "characters",
     tilt: "-0.5deg",
     featured: true,
     hasOwnPage: true,

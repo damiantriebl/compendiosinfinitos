@@ -5,7 +5,7 @@
  *
  * La cabecera vive en el layout (Server Component, sin acceso a la ruta actual), así que este pedacito lee la
  * URL con `usePathname()` y arma, con `parsePath` + `alternates`, el link a la misma página en cada idioma.
- * Sirve tanto con la URL traducida (`/es/civiles`) como con la canónica: las dos dan la misma ruta canónica.
+ * Sirve tanto con la URL traducida (`/es/personajes`) como con la canónica: las dos dan la misma ruta canónica.
  *
  * Cada opción es un link de verdad (`<a>` vía `Menu.LinkItem` de Base UI): navega sin JS propio. El menú
  * resuelve el teclado: Enter/Espacio abre, flechas recorren, Escape cierra y devuelve el foco al disparador.

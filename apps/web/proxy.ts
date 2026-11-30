@@ -1,10 +1,10 @@
 /**
  * Elige el idioma y traduce las rutas (contrato en `docs/i18n.md`).
  *
- * - Sin prefijo (`/`, `/civiles`, URLs viejas): la ruta se lee como española y se redirige a la misma página
+ * - Sin prefijo (`/`, `/personajes`, URLs viejas): la ruta se lee como española y se redirige a la misma página
  *   en el idioma de la cookie `NEXT_LOCALE`, o el de `Accept-Language`, o español.
- * - Con prefijo: la URL pública es la traducida. La canónica sin traducir (`/es/civilians`) redirige a la
- *   traducida (`/es/civiles`); la traducida se reescribe a la carpeta canónica (`/es/civilians`).
+ * - Con prefijo: la URL pública es la traducida. La canónica sin traducir (`/es/characters`) redirige a la
+ *   traducida (`/es/personajes`); la traducida se reescribe a la carpeta canónica (`/es/characters`).
  * - Toda respuesta con prefijo deja la cookie con ese idioma, así el selector se recuerda.
  */
 import {

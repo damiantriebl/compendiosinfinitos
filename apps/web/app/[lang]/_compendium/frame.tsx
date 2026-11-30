@@ -38,8 +38,8 @@ export async function Header() {
           </nav>
           <div className="ci-header__actions">
             <LanguageSwitcher locale={locale} label={dict.header.language} />
-            <Link href={`${href(locale, "/civilians")}?${GENERATE_PARAM[locale]}`} className={buttonVariants()}>
-              {dict.header.createCivilian}
+            <Link href={`${href(locale, "/characters")}?${GENERATE_PARAM[locale]}`} className={buttonVariants()}>
+              {dict.header.createCharacter}
             </Link>
             <Link href={href(locale, "/sign-in")} className={buttonVariants({ variant: "outline" })}>
               {dict.header.signIn}

@@ -19,7 +19,7 @@ en cualquiera de los tres idiomas.
 | `apps/web/app/_compendio/` | `apps/web/app/_compendium/` |
 | `apps/web/app/[tomo]/` | `apps/web/app/[tome]/` |
 
-Las **rutas públicas** no cambian (son contenido): `/civiles`, `/ingresar`, `/hoja`, `/hoja/primitivas`,
+Las **rutas públicas** no cambian (son contenido): `/personajes` (antes `/civiles`), `/ingresar`, `/hoja`, `/hoja/primitivas`,
 `/hoja/dev/*`, los slugs `/forja`, `/herbolario`… y el parámetro `?generar`.
 
 ## Reglas de rol (dominio)
@@ -60,7 +60,8 @@ Las **rutas públicas** no cambian (son contenido): `/civiles`, `/ingresar`, `/h
 | PX | XP | |
 | bestiario | bestiary | |
 | criatura / monstruo | creature / monster | `Beast` NO: es un tipo de criatura |
-| civil | civilian | |
+| personaje (el generado, de cualquier clase) | character | El tomo, el generador y el payload (`Character`, `CharacterPayload`) |
+| civil | civilian | Solo la clase de quien no tiene clase de aventurero (`cls: "civilian"`) |
 | oficio | profession | |
 | arma / armadura / escudo | weapon / armor / shield | |
 | tipo de daño | damage type | |
@@ -405,7 +406,7 @@ CSS: `.hoja` → `.sheet` · `.hoja-pagina` → `.sheet-page` · resto `.hoja-*`
 | Antes | Ahora |
 |---|---|
 | `Ficha` (abstracta) | `Creature` |
-| `FichaCivil` · `FichaCivilApi` | `Civilian` · `CivilianPayload` |
+| `FichaCivil` · `FichaCivilApi` | `Character` · `CharacterPayload` (primero `Civilian` · `CivilianPayload`) |
 | `FichaBestia` · `FichaBestiaApi` | `Monster` · `MonsterPayload` |
 | `FichaBaseApi` | `CreaturePayload` |
 | `BloqueBestia` · `AccionResuelta` | `MonsterStatBlock` · `ResolvedAction` |
@@ -419,23 +420,23 @@ CSS: `.hoja` → `.sheet` · `.hoja-pagina` → `.sheet-page` · resto `.hoja-*`
 | normalizar: `objeto texto lista entero buscarEn leer* conSigno promedio normalizarClave` | `asObject asText asList asInt findId read* withSign average normalizeKey` |
 
 Archivos: `tablas.ts` tables · `normalizar.ts` normalize · `dados.ts` dice · `ficha.ts` creature · `ficha-civil.ts`
-civilian · `ficha-bestia.ts` monster · `reglas.test.ts` rules.test.
+character (antes civilian) · `ficha-bestia.ts` monster · `reglas.test.ts` rules.test.
 
 ### JSON compacto (payload), versión 1
 
 Regla: viaja solo lo que no se puede calcular. Si un valor calculable viene igual (en `over`, `hit` o `dc`),
 gana sobre el cálculo. El esquema para Python y para el modelo se genera desde las tablas:
-`pnpm --filter @repo/rules schema` escribe `apps/api/schemas/{civilian,monster}.schema.json`.
+`pnpm --filter @repo/rules schema` escribe `apps/api/schemas/{character,monster}.schema.json`.
 
 **Común:** `v` (versión, hoy 1) · `abilities` (puntuaciones `{STR…CHA}`) · `prof` (skills con competencia) ·
-`expertise` (skills con maestría) · `saves` (salvaciones con competencia: en monstruos todas, en civiles solo las
+`expertise` (skills con maestría) · `saves` (salvaciones con competencia: en monstruos todas, en personajes solo las
 que se suman a las de la clase) · `over` `{ ac, hp, init, pp, speed }` (valores fijados a mano).
 
 **Referencias a la base:** conjuros y dotes viajan como `uid` (string). Si es homebrew y no está en la base, viaja
 el dato mínimo en línea: conjuro `{ name, lvl, time?, range?, conc?, ritual?, mat?, notes? }`, dote `{ name, desc? }`.
 La app trae de la base los `spellUids` / `featUids` y se los pasa a `toSheetValues(catalog)`.
 
-**Civilian:** `name` · `species` · `bg` · `cls` (id de clase, con `sub` y `lvl` en la raíz; o multiclase
+**Character:** `name` · `species` · `bg` · `cls` (id de clase, con `sub` y `lvl` en la raíz; o multiclase
 `[{ id, lvl, sub? }, …]`, la primera es la clase inicial) · `sub` · `lvl` · `weapons` (id de tabla o arma propia
 `{ name, dice, dmg, props? }`) · `armor` · `shield` · `tools` · `langs` · `gear` · `traits` `[{ name, desc? }]` ·
 `feats` · `spells` · `look` · `story` · `align` · `coins` `{ cp, sp, ep, gp, pp }`.
@@ -472,10 +473,10 @@ Web: `_compendio/FiltrosPergamino.tsx` → `_compendium/decorations.tsx` (`Textu
 FeaturedTomeCard) · `tomos.tsx` → `tomes.tsx` (`Tomo` Tome: `nombre` name, `descripcion` description, `contenido`
 contents, `giro` tilt, `icono` icon, `destacado` featured, `paginaPropia` hasOwnPage; `TOMOS` TOMES,
 `TOMOS_CON_PAGINA` TOMES_WITH_GENERIC_PAGE).
-Civiles: `contrato.ts` → `contract.ts` (`EntradaCivil` CivilianRequest `{ description, species, profession, age, tone,
-seed }`, `CivilGenerado` GeneratedCivilian `{ payload, summary }`, `ResultadoGeneracion` GenerationResult,
-`normalizarEntrada` normalizeRequest; listas `SPECIES_OPTIONS`, `PROFESSIONS`, `AGES`, `TONES` con id inglés + label
-español) · `generar.ts` → `generate.ts` (`generarCivil` generateCivilian) · `mock.ts` (`generarCivilMock`
-generateCivilianMock) · `Civiles.tsx` → `civilians.tsx` (`Civiles` Civilians). Profesiones: `blacksmith innkeeper
+Personajes (antes Civiles; carpeta `characters/`): `contrato.ts` → `contract.ts` (`EntradaCivil` CharacterRequest
+`{ description, species, profession, age, tone, seed }`, `CivilGenerado` GeneratedCharacter `{ payload, summary }`,
+`ResultadoGeneracion` GenerationResult, `normalizarEntrada` normalizeRequest; listas `SPECIES_OPTIONS`, `PROFESSIONS`,
+`AGES`, `TONES` con id inglés + label español) · `generar.ts` → `generate.ts` (`generarCivil` generateCharacter) ·
+`mock.ts` (`generarCivilMock` generateCharacterMock) · `Civiles.tsx` → `characters.tsx` (`Civiles` Characters). Profesiones: `blacksmith innkeeper
 guard farmer merchant priest scribe sailor minstrel healer`; edades `young adult elder`; tonos `everyday quaint grim
 mysterious`. Los `name=` de los campos del formulario también en inglés.

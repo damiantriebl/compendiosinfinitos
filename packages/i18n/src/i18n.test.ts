@@ -5,8 +5,8 @@ import { alternates, canonicalizePath, hasGenerateParam, href, localizePath, par
 
 describe("routes", () => {
   it("localizes canonical paths segment by segment", () => {
-    expect(localizePath("/civilians", "es")).toBe("/civiles");
-    expect(localizePath("/civilians", "pt")).toBe("/civis");
+    expect(localizePath("/characters", "es")).toBe("/personajes");
+    expect(localizePath("/characters", "pt")).toBe("/personagens");
     expect(localizePath("/sheet/dev/abilities", "es")).toBe("/hoja/dev/atributos");
     expect(localizePath("/forge", "en")).toBe("/forge");
     expect(localizePath("/", "pt")).toBe("/");
@@ -14,29 +14,38 @@ describe("routes", () => {
   });
 
   it("canonicalizes in each locale and round-trips", () => {
-    expect(canonicalizePath("/civis", "pt")).toBe("/civilians");
+    expect(canonicalizePath("/personagens", "pt")).toBe("/characters");
     expect(canonicalizePath("/hoja/primitivas", "es")).toBe("/sheet/primitives");
     // "forja" es la forja en español y en portugués, pero no en inglés.
     expect(canonicalizePath("/forja", "pt")).toBe("/forge");
     expect(canonicalizePath("/forja", "en")).toBe("/forja");
-    for (const path of ["/civilians", "/sign-in", "/sheet/primitives", "/sheet/dev/header", "/bestiary", "/"]) {
+    for (const path of ["/characters", "/sign-in", "/sheet/primitives", "/sheet/dev/header", "/bestiary", "/"]) {
       for (const locale of ["es", "en", "pt"] as const) {
         expect(canonicalizePath(localizePath(path, locale), locale)).toBe(path);
       }
     }
   });
 
+  it("reads the old Civiles segments as the characters page, so old links keep working", () => {
+    expect(canonicalizePath("/civiles", "es")).toBe("/characters");
+    expect(canonicalizePath("/civis", "pt")).toBe("/characters");
+    expect(canonicalizePath("/civilians", "en")).toBe("/characters");
+    expect(parsePath("/es/civilians")?.canonical).toBe("/characters");
+    // Nunca se generan: las URLs públicas son las nuevas.
+    expect(localizePath("/characters", "es")).toBe("/personajes");
+  });
+
   it("builds public hrefs with the locale prefix", () => {
-    expect(href("es", "/civilians")).toBe("/es/civiles");
+    expect(href("es", "/characters")).toBe("/es/personajes");
     expect(href("en")).toBe("/en");
     expect(alternates("/herbarium")).toEqual({ es: "/es/herbolario", en: "/en/herbarium", pt: "/pt/herbario" });
   });
 
   it("parses public paths", () => {
-    expect(parsePath("/pt/civis")).toEqual({ locale: "pt", canonical: "/civilians", localized: "/civis" });
+    expect(parsePath("/pt/personagens")).toEqual({ locale: "pt", canonical: "/characters", localized: "/personagens" });
     expect(parsePath("/es")).toEqual({ locale: "es", canonical: "/", localized: "/" });
-    expect(parsePath("/civiles")).toBeUndefined();
-    expect(parsePath("/fr/civiles")).toBeUndefined();
+    expect(parsePath("/personajes")).toBeUndefined();
+    expect(parsePath("/fr/personajes")).toBeUndefined();
   });
 
   it("accepts the generate param in any locale", () => {

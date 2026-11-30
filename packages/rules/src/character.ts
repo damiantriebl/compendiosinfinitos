@@ -31,7 +31,7 @@ export interface CustomWeaponPayload { name: string; dice: string; dmg: DamageTy
 /** Una clase dentro de una multiclase. */
 export interface ClassEntry { id: string; lvl: number; sub?: string }
 
-export interface CivilianPayload extends CreaturePayload {
+export interface CharacterPayload extends CreaturePayload {
   name: string;
   /** Especie: id de la tabla; si no está, se conserva el texto. */
   species: string;
@@ -71,7 +71,7 @@ export interface ClassLevel { id: ClassId; level: number; subclass?: string }
  */
 export interface ResolvedWeapon { id?: WeaponId; name: Localized; data?: WeaponData; custom: boolean }
 
-interface CivilianData extends CreatureBase {
+interface CharacterData extends CreatureBase {
   name: string;
   species: string;
   background?: string;
@@ -97,7 +97,7 @@ const MAX_LEVEL = 20;
 /** En la hoja, subclase vacía de una clase dentro de una multiclase. */
 const NO_SUBCLASS = "—";
 
-export class Civilian extends Creature {
+export class Character extends Creature {
   readonly name: string;
   /** Id de `SPECIES`, o el texto tal cual si la especie no está en la tabla. */
   readonly species: string;
@@ -120,7 +120,7 @@ export class Civilian extends Creature {
   readonly alignment?: Alignment;
   readonly coins: Readonly<Record<Coin, number>>;
 
-  private constructor(d: CivilianData, warnings: string[]) {
+  private constructor(d: CharacterData, warnings: string[]) {
     super(d, warnings);
     this.name = d.name;
     this.species = d.species;
@@ -147,7 +147,7 @@ export class Civilian extends Creature {
    * Normaliza el JSON del modelo/API. Tolera ids, nombres en cualquiera de los tres idiomas, tildes y
    * mayúsculas; corrige y avisa (los avisos, en español).
    */
-  static fromPayload(raw: unknown): Civilian {
+  static fromPayload(raw: unknown): Character {
     const o = asObject(raw);
     const warnings: string[] = [];
     const base = Creature.readBase(o, warnings);
@@ -159,7 +159,7 @@ export class Civilian extends Creature {
     const species = speciesId ?? asText(o.species, 40) ?? "human";
     if (!speciesId) warnings.push(`species: «${species}» no está en la tabla; se usan tamaño M y 9 m.`);
 
-    const classes = Civilian.readClasses(o, warnings);
+    const classes = Character.readClasses(o, warnings);
 
     const armor = findId(ARMOR, o.armor);
     if (o.armor != null && !armor) warnings.push(`armor: «${String(o.armor)}» no está en la tabla; se ignora.`);
@@ -190,7 +190,7 @@ export class Civilian extends Creature {
       COINS.map((c) => [c, asInt(rawCoins[c], 0, 1_000_000, 0, `coins.${c}`, warnings)]),
     ) as Record<Coin, number>;
 
-    return new Civilian(
+    return new Character(
       {
         ...base,
         name,
@@ -285,13 +285,13 @@ export class Civilian extends Creature {
   }
 
   /**
-   * Reconstruye el civil desde la hoja (p. ej. después de que el usuario la editó) para mandarlo compacto.
+   * Reconstruye el personaje desde la hoja (p. ej. después de que el usuario la editó) para mandarlo compacto.
    * La maestría no tiene casilla: se deduce si el valor escrito es mod + 2×competencia.
    * La clase se lee como "Guerrero 3 / Mago 2"; sin números, es una sola clase con el nivel del campo `level`.
    * `locale` es el idioma en que está escrita la hoja: clases, especie, armas y alineamiento se buscan primero
    * en ese idioma (y después en los otros dos) y viajan como ids.
    */
-  static fromSheetValues(v: SheetValuesRecord, locale: Locale = DEFAULT_LOCALE): Civilian {
+  static fromSheetValues(v: SheetValuesRecord, locale: Locale = DEFAULT_LOCALE): Character {
     const s = (k: string) => (typeof v[k] === "string" ? (v[k] as string) : undefined);
     const abilities = Object.fromEntries(ABILITIES.map((a) => [a, Number(s(`${a.toLowerCase()}.score`) ?? 10)]));
     const level = Number(s("level") ?? 1) || 1;
@@ -337,7 +337,7 @@ export class Civilian extends Creature {
       .map((n) => findId(WEAPONS, n, locale) ?? n);
     const species = s("species");
     const split = (k: string) => asList(s(k));
-    return Civilian.fromPayload({
+    return Character.fromPayload({
       name: s("name"), species: (species && findId(SPECIES, species, locale)) ?? species, bg: s("background"), ...classFields,
       abilities, prof, expertise, saves, weapons, tools: split("tools"), langs: split("languages"),
       gear: split("equipment"), traits: lines("class_features_col1").map(traitFromLine),
@@ -345,7 +345,7 @@ export class Civilian extends Creature {
       look: s("appearance"), story: s("backstory_personality"),
       align: readAlignment(s("alignment"), locale),
       coins: Object.fromEntries(COINS.map((c) => [c, Number(s(c) ?? 0)])),
-    } satisfies Partial<Record<keyof CivilianPayload, unknown>>);
+    } satisfies Partial<Record<keyof CharacterPayload, unknown>>);
     // Nota: armadura y escudo no se reconstruyen (la hoja no los guarda por nombre), y los conjuros y
     // dotes vuelven como datos en línea, sin su `uid`.
   }
@@ -508,8 +508,8 @@ export class Civilian extends Creature {
   // ── Salida ─────────────────────────────────────────────
 
   /** JSON compacto, sin nada calculado. Es lo que viaja por la API y lo que usa `JSON.stringify`. */
-  toJSON(): CivilianPayload {
-    const payload: CivilianPayload = this.isMulticlass
+  toJSON(): CharacterPayload {
+    const payload: CharacterPayload = this.isMulticlass
       ? {
         name: this.name, species: this.species,
         cls: this.classes.map((c) => ({ id: c.id, lvl: c.level, ...(c.subclass ? { sub: c.subclass } : {}) })),

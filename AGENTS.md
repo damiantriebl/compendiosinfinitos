@@ -19,6 +19,6 @@ This block is written and re-added by `turbo` before repository-scoped commands 
 - **Explicaciones en español.** Comentarios en el código, JSDoc, mensajes de commit y todo lo que la IA le
   explica a la persona en el chat van en español.
 - **Texto de interfaz en español.** Lo que ve el usuario final (etiquetas, botones, mensajes de error, rutas
-  públicas como `/civiles`, metadata) se queda en español: es contenido, no código.
+  públicas como `/personajes`, metadata) se queda en español: es contenido, no código.
 - Términos de reglas de rol: usar los nombres de la SRD en inglés de D&D 2024 (ability, skill, saving throw,
   proficiency, expertise, challenge rating, hit dice…). El glosario completo está en `docs/glossary.md`.

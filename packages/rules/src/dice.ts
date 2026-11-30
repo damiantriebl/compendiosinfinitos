@@ -33,7 +33,7 @@ export class Dice {
     return x! + y! + z!;
   }
 
-  /** 3d6 directo, para civiles más "de a pie" si se prefiere. */
+  /** 3d6 directo, para personajes más "de a pie" si se prefiere. */
   threeD6(): number {
     return this.roll(3, 6).reduce((s, n) => s + n, 0);
   }

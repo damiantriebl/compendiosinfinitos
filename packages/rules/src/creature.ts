@@ -19,17 +19,17 @@ const OVERRIDE_LIMITS: Record<OverrideKey, readonly [number, number]> = {
   ac: [1, 40], hp: [1, 9999], init: [-10, 30], pp: [1, 50], speed: [0, 300],
 };
 
-/** Lo que comparten civiles y monstruos en el payload. Nada calculado, salvo lo que se fije en `over`. */
+/** Lo que comparten personajes y monstruos en el payload. Nada calculado, salvo lo que se fije en `over`. */
 export interface CreaturePayload {
   /** Versión del formato (`PAYLOAD_VERSION`). */
   v?: number;
-  /** Puntuaciones por acrónimo. Las pone la tool de dados (civiles) o el modelo (monstruos). */
+  /** Puntuaciones por acrónimo. Las pone la tool de dados (personajes) o el modelo (monstruos). */
   abilities: AbilityScores;
   /** Pericias con competencia, por acrónimo: ["ATH", "PER"]. */
   prof?: Skill[];
   /** Pericias con maestría (competencia doble). Implican competencia. */
   expertise?: Skill[];
-  /** Salvaciones con competencia. Monstruos: todas. Civiles: las que se suman a las de la clase (dotes). */
+  /** Salvaciones con competencia. Monstruos: todas. Personajes: las que se suman a las de la clase (dotes). */
   saves?: Ability[];
   /** Valores fijados a mano: ganan sobre el cálculo. */
   over?: Overrides;
@@ -73,9 +73,9 @@ export abstract class Creature {
     this.warnings = warnings;
   }
 
-  /** Civiles: por nivel. Monstruos: por VD. */
+  /** Personajes: por nivel. Monstruos: por VD. */
   abstract get proficiencyBonus(): number;
-  /** Civiles: las de la clase inicial más las del payload. Monstruos: las del payload. */
+  /** Personajes: las de la clase inicial más las del payload. Monstruos: las del payload. */
   abstract get saveProficiencies(): ReadonlySet<Ability>;
   /** Forma compacta para la API. `JSON.stringify(creature)` la usa. */
   abstract toJSON(): CreaturePayload;

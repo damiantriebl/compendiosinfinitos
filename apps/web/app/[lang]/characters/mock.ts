@@ -1,30 +1,48 @@
 /**
- * Generador de civiles de mentira. Simula el pipeline real en dos pasos:
+ * Generador de personajes de mentira. Simula el pipeline real en dos pasos:
  *   1. la "tool" de dados tira los atributos y los reparte (acá: `Dice` de @repo/rules);
- *   2. el "modelo" elige competencias, equipo y narrativa (acá: tablas por oficio), en el idioma pedido.
- * Devuelve el JSON compacto (`CivilianPayload`): nada calculado. Lo calculado lo pone `Civilian.toSheetValues()`.
+ *   2. el "modelo" elige clase, competencias, equipo y narrativa (acá: tablas por oficio y por clase), en el
+ *      idioma pedido.
+ * La clase sale de la hoja, o de la descripción ("una exploradora de la frontera"), o es `civilian`. Los conjuros
+ * todavía no: van por id cuando exista la base.
+ * Devuelve el JSON compacto (`CharacterPayload`): nada calculado. Lo calculado lo pone `Character.toSheetValues()`.
  * Es determinístico para una misma entrada + semilla (el idioma no cambia las tiradas ni las elecciones).
  *
  * El texto libre (trasfondo, equipo, herramientas, idiomas, rasgos, aspecto, historia) se escribe en el idioma
  * de la petición, como lo va a hacer el modelo real. Los nombres de las personas son iguales en los tres.
  */
 import { translate, type Locale, type Localized } from "@repo/i18n";
-import { traitFromLine, Dice, mulberry32, type Ability, type Alignment, type CivilianPayload, type Skill } from "@repo/rules";
+import {
+  CLASSES,
+  Dice,
+  findId,
+  mulberry32,
+  traitFromLine,
+  type Ability,
+  type Alignment,
+  type ArmorId,
+  type CharacterPayload,
+  type ClassId,
+  type Skill,
+  type WeaponId,
+} from "@repo/rules";
 import {
   AGES,
   PROFESSIONS,
   SPECIES_OPTIONS,
   TONES,
   type Age,
-  type CivilianRequest,
-  type CivilianSpecies,
-  type GeneratedCivilian,
+  type CharacterRequest,
+  type CharacterSpecies,
+  type Disposition,
+  type GeneratedCharacter,
+  type Setting,
   type Profession,
   type Tone,
 } from "./contract";
 
 /** Arma de tabla (id) o propia (`{ name, dice, dmg, props }`). */
-type PayloadWeapon = NonNullable<CivilianPayload["weapons"]>[number];
+type PayloadWeapon = NonNullable<CharacterPayload["weapons"]>[number];
 
 /** Arma propia con el nombre en los tres idiomas; se escribe en el idioma de la petición. */
 type LocalizedWeapon = string | (Omit<Exclude<PayloadWeapon, string>, "name"> & { name: Localized });
@@ -234,7 +252,7 @@ const PROFESSION_DATA: Record<Profession, ProfessionData> = {
   },
 };
 
-const NAMES: Record<CivilianSpecies, string[]> = {
+const NAMES: Record<CharacterSpecies, string[]> = {
   human: ["Marta Ollero", "Bruno Cañas", "Inés de Valdeluz", "Tomás Herrera", "Lucía Bermejo", "Ramiro Soto"],
   elf: ["Ilvaren Sauce", "Thaelis Brumaverde", "Naeris Alba", "Aelar Hojarasca"],
   dwarf: ["Brunhilda Yunquefirme", "Thorgrim Barbagris", "Dagna Picoroca", "Orsik Martilloviejo"],
@@ -247,7 +265,7 @@ const NAMES: Record<CivilianSpecies, string[]> = {
 
 const COMMON: Localized = { es: "Común", en: "Common", pt: "Comum" };
 
-const SPECIES_LANGUAGE: Record<CivilianSpecies, Localized> = {
+const SPECIES_LANGUAGE: Record<CharacterSpecies, Localized> = {
   human: { es: "una lengua regional", en: "a regional language", pt: "uma língua regional" },
   elf: { es: "Élfico", en: "Elvish", pt: "Élfico" },
   dwarf: { es: "Enano", en: "Dwarvish", pt: "Anão" },
@@ -359,6 +377,170 @@ const PERSONALITY: Record<Tone, readonly Localized[]> = {
       pt: "Some uma noite a cada lua e volta com lama nas botas.",
     },
   ],
+  comic: [
+    {
+      es: "Se ríe de sus propios chistes antes de terminarlos.",
+      en: "Laughs at their own jokes before finishing them.",
+      pt: "Ri das próprias piadas antes de terminá-las.",
+    },
+    {
+      es: "Tropieza siempre con el mismo escalón y le echa la culpa a un duende.",
+      en: "Always trips on the same step and blames a sprite.",
+      pt: "Tropeça sempre no mesmo degrau e põe a culpa num duende.",
+    },
+  ],
+  heroic: [
+    {
+      es: "Una vez se plantó frente a unos bandidos y no piensa dejar que lo olviden.",
+      en: "Once stood up to a gang of bandits and won't let anyone forget it.",
+      pt: "Uma vez enfrentou uns bandidos e não deixa ninguém esquecer.",
+    },
+    {
+      es: "Defiende a los más débiles aunque le cueste caro.",
+      en: "Stands up for the weak even when it costs them dearly.",
+      pt: "Defende os mais fracos mesmo quando isso custa caro.",
+    },
+  ],
+  tragic: [
+    {
+      es: "Prometió volver por alguien y llegó tarde.",
+      en: "Promised to come back for someone and arrived too late.",
+      pt: "Prometeu voltar por alguém e chegou tarde demais.",
+    },
+    {
+      es: "Su familia cayó en desgracia por un error que nunca confesó.",
+      en: "Their family fell from grace over a mistake they never confessed.",
+      pt: "A família caiu em desgraça por um erro que nunca confessou.",
+    },
+  ],
+  sinister: [
+    {
+      es: "Sonríe demasiado y anota quién le debe favores.",
+      en: "Smiles too much and keeps a list of who owes them favors.",
+      pt: "Sorri demais e anota quem lhe deve favores.",
+    },
+    {
+      es: "En su sótano se oyen ruidos que no explica.",
+      en: "Noises come from their cellar that they never explain.",
+      pt: "Do porão vêm barulhos que nunca explica.",
+    },
+  ],
+  whimsical: [
+    {
+      es: "Le habla a su gato como a un consejero de la corte.",
+      en: "Talks to their cat as if it were a royal advisor.",
+      pt: "Fala com o gato como se fosse um conselheiro da corte.",
+    },
+    {
+      es: "Pinta caras en las piedras del camino para que nadie viaje solo.",
+      en: "Paints faces on roadside stones so no one travels alone.",
+      pt: "Pinta rostos nas pedras do caminho para que ninguém viaje sozinho.",
+    },
+  ],
+  melancholic: [
+    {
+      es: "Canta en voz baja canciones de un pueblo que ya no existe.",
+      en: "Quietly sings songs from a village that no longer exists.",
+      pt: "Canta baixinho canções de uma aldeia que já não existe.",
+    },
+    {
+      es: "Guarda una carta que nunca se animó a mandar.",
+      en: "Keeps a letter they never dared to send.",
+      pt: "Guarda uma carta que nunca teve coragem de enviar.",
+    },
+  ],
+  gritty: [
+    {
+      es: "Sobrevivió a dos inviernos de hambre y no tira ni una miga.",
+      en: "Survived two famine winters and never wastes a crumb.",
+      pt: "Sobreviveu a dois invernos de fome e não desperdiça uma migalha.",
+    },
+    {
+      es: "Tiene una cicatriz por cada deuda cobrada.",
+      en: "Has a scar for every debt collected.",
+      pt: "Tem uma cicatriz para cada dívida cobrada.",
+    },
+  ],
+  warm: [
+    {
+      es: "Siempre hay un plato de sopa de más para quien llegue.",
+      en: "There's always an extra bowl of soup for whoever shows up.",
+      pt: "Sempre há um prato de sopa a mais para quem chegar.",
+    },
+    {
+      es: "Se sabe el nombre de todos los chicos del barrio.",
+      en: "Knows the name of every child in the neighborhood.",
+      pt: "Sabe o nome de todas as crianças do bairro.",
+    },
+  ],
+};
+
+/** Una línea de historia por entorno elegido (si no eligieron, no se agrega nada). */
+const SETTING_LINE: Record<Setting, Localized> = {
+  village: {
+    es: "Vive en una aldea donde todos se conocen y nadie guarda un secreto mucho tiempo.",
+    en: "Lives in a village where everyone knows everyone and no secret lasts long.",
+    pt: "Vive numa aldeia onde todos se conhecem e nenhum segredo dura muito.",
+  },
+  city: {
+    es: "Se gana la vida entre el ruido de una gran ciudad, donde un favor vale más que una moneda.",
+    en: "Makes a living amid the noise of a great city, where a favor is worth more than a coin.",
+    pt: "Ganha a vida no barulho de uma grande cidade, onde um favor vale mais que uma moeda.",
+  },
+  port: {
+    es: "Vive en un puerto y se entera de todo lo que llega con la marea.",
+    en: "Lives in a port town and hears about everything the tide brings in.",
+    pt: "Vive num porto e fica sabendo de tudo o que chega com a maré.",
+  },
+  road: {
+    es: "Pasa la vida en el camino, de posta en posta, sin quedarse mucho en ningún lado.",
+    en: "Spends life on the road, from waystation to waystation, never staying long.",
+    pt: "Passa a vida na estrada, de posto em posto, sem ficar muito em lugar nenhum.",
+  },
+  frontier: {
+    es: "Vive en la frontera, donde el último fuerte queda a dos días de marcha.",
+    en: "Lives on the frontier, two days' march from the nearest fort.",
+    pt: "Vive na fronteira, a dois dias de marcha do forte mais próximo.",
+  },
+  underworld: {
+    es: "Se mueve por los bajos fondos y sabe qué puertas no hay que golpear.",
+    en: "Moves through the underworld and knows which doors not to knock on.",
+    pt: "Circula pelos submundos e sabe em quais portas não se deve bater.",
+  },
+};
+
+/** Cómo recibe al grupo de aventureros. */
+const DISPOSITION_LINE: Record<Disposition, Localized> = {
+  friendly: {
+    es: "Con los aventureros es amable: los recibe con una sonrisa y un vaso de algo.",
+    en: "Is friendly with adventurers: greets them with a smile and a drink.",
+    pt: "É amável com aventureiros: recebe-os com um sorriso e uma bebida.",
+  },
+  helpful: {
+    es: "Ayuda al grupo de buena gana, siempre que no lo metan en problemas.",
+    en: "Gladly helps the party, as long as it doesn't get them into trouble.",
+    pt: "Ajuda o grupo de bom grado, desde que não o metam em encrenca.",
+  },
+  wary: {
+    es: "Desconfía de los forasteros armados y mide cada palabra delante del grupo.",
+    en: "Distrusts armed strangers and weighs every word in front of the party.",
+    pt: "Desconfia de forasteiros armados e mede cada palavra diante do grupo.",
+  },
+  indifferent: {
+    es: "Le dan igual los aventureros mientras no le hagan perder el día.",
+    en: "Couldn't care less about adventurers as long as they don't waste their day.",
+    pt: "Pouco se importa com aventureiros, desde que não o façam perder o dia.",
+  },
+  greedy: {
+    es: "Ve al grupo como una bolsa de monedas con patas: todo tiene precio.",
+    en: "Sees the party as a purse with legs: everything has a price.",
+    pt: "Vê o grupo como uma bolsa de moedas com pernas: tudo tem preço.",
+  },
+  hostile: {
+    es: "No quiere aventureros cerca: la última vez que pasaron, algo se quemó.",
+    en: "Wants no adventurers around: the last time some came through, something burned down.",
+    pt: "Não quer aventureiros por perto: da última vez que passaram, algo pegou fogo.",
+  },
 };
 
 const ALIGNMENT_OPTIONS: Alignment[] = ["LG", "NG", "LN", "N", "CG", "CN"];
@@ -373,9 +555,62 @@ function weaponIn(weapon: LocalizedWeapon, locale: Locale): PayloadWeapon {
   return typeof weapon === "string" ? weapon : { ...weapon, name: translate(weapon.name, locale) };
 }
 
-export function generateCivilianMock(request: CivilianRequest): GeneratedCivilian {
+type AdventurerClass = Exclude<ClassId, "civilian">;
+
+/** Equipo de partida de cada clase de aventurero. El oficio sigue aportando trasfondo, herramientas y equipo. */
+const CLASS_KIT: Record<AdventurerClass, { weapon: WeaponId; armor?: ArmorId; shield?: boolean }> = {
+  barbarian: { weapon: "greataxe" },
+  bard: { weapon: "rapier", armor: "leather" },
+  cleric: { weapon: "mace", armor: "chain_shirt", shield: true },
+  druid: { weapon: "quarterstaff", armor: "leather", shield: true },
+  fighter: { weapon: "longsword", armor: "chain_mail", shield: true },
+  monk: { weapon: "quarterstaff" },
+  paladin: { weapon: "longsword", armor: "chain_mail", shield: true },
+  ranger: { weapon: "longbow", armor: "leather" },
+  rogue: { weapon: "shortsword", armor: "leather" },
+  sorcerer: { weapon: "dagger" },
+  warlock: { weapon: "dagger", armor: "leather" },
+  wizard: { weapon: "quarterstaff" },
+};
+
+/**
+ * Formas de una palabra para reconocer la clase en femenino: "exploradora" → "explorador", "maga" → "mago",
+ * "monja" → "monje". Los plurales no se tocan, para que "desconfía de los magos" no arme un mago.
+ */
+function wordForms(word: string): string[] {
+  if (!word.endsWith("a")) return [word];
+  const stem = word.slice(0, -1);
+  return [word, `${stem}o`, `${stem}e`, stem];
+}
+
+/**
+ * La clase del personaje: la que el usuario ya escribió en la hoja ("Guerrero 3 / Mago 2" → la primera); si no,
+ * la que nombra la descripción ("una druida del bosque"); si no, `civilian` (gente común).
+ */
+function resolveClass({ sheet, description, locale }: CharacterRequest): ClassId {
+  const written = typeof sheet?.class === "string" ? sheet.class.split("/")[0]!.replace(/\d+/g, "").trim() : "";
+  const fromSheet = written ? findId(CLASSES, written, locale) : undefined;
+  if (fromSheet) return fromSheet;
+  const words = (description ?? "").toLowerCase().split(/[^\p{L}]+/u).filter((w) => w.length >= 3);
+  for (const word of words) {
+    for (const form of wordForms(word)) {
+      const id = findId(CLASSES, form, locale);
+      if (id) return id;
+    }
+  }
+  return "civilian";
+}
+
+/** El nivel que ya está en la hoja; si no, 1 para gente común y de 1 a 5 para aventureros. */
+function resolveLevel({ sheet }: CharacterRequest, cls: ClassId, dice: Dice): number {
+  const written = Number.parseInt(String(sheet?.level ?? ""), 10);
+  if (written >= 1 && written <= 20) return written;
+  return cls === "civilian" ? 1 : dice.d(5);
+}
+
+export function generateCharacterMock(request: CharacterRequest): GeneratedCharacter {
   const { locale } = request;
-  // El idioma no entra en la semilla: el mismo pedido da el mismo civil en cualquier idioma.
+  // El idioma no entra en la semilla: el mismo pedido da el mismo personaje en cualquier idioma.
   const rng = mulberry32(hash(JSON.stringify({ ...request, seed: undefined, locale: undefined })) ^ (request.seed ?? 0));
   const dice = new Dice(rng);
   const pick = <T,>(list: readonly T[]): T => list[Math.floor(rng() * list.length)]!;
@@ -384,32 +619,46 @@ export function generateCivilianMock(request: CivilianRequest): GeneratedCivilia
   const species = request.species ?? pick(SPECIES_OPTIONS);
   const profession = request.profession ?? pick(PROFESSIONS);
   const age = request.age ?? pick(AGES);
-  const tone = request.tone ?? pick(TONES);
+  // Una frase de personalidad por tono elegido; si no eligieron ninguno, uno al azar.
+  const tones = request.tones?.length ? request.tones : [pick(TONES)];
   const data = PROFESSION_DATA[profession];
+  const cls = resolveClass(request);
+  const kit = cls === "civilian" ? undefined : CLASS_KIT[cls];
 
-  // Paso 1, la tool: 3d6 (gente común) repartidos con el atributo del oficio primero.
-  // Los ancianos priorizan SAB sobre FUE.
-  const priority: Ability[] = [data.ability, "CON", "WIS", "DEX", "CHA", "INT", "STR"];
+  // Paso 1, la tool. Gente común: 3d6 con el atributo del oficio primero. Aventureros: 4d6 descartando el menor,
+  // con la prioridad de su clase. Los ancianos priorizan SAB.
+  const priority: Ability[] = kit ? [...CLASSES[cls].priority] : [data.ability, "CON", "WIS", "DEX", "CHA", "INT", "STR"];
   if (age === "elder") priority.splice(1, 0, "WIS");
-  const ab = Dice.assign(dice.rollAbilityScores("3d6"), [...new Set(priority)]);
+  const ab = Dice.assign(dice.rollAbilityScores(kit ? "4d6" : "3d6"), [...new Set(priority)]);
+  const lvl = resolveLevel(request, cls, dice);
+  const professionWeapon = weaponIn(data.weapon, locale);
 
   // Paso 2, el "modelo": elecciones y narrativa. Ningún número calculado.
-  const payload: CivilianPayload = {
+  const payload: CharacterPayload = {
     name: pick(NAMES[species]),
     species,
     bg: t(data.background),
-    cls: "civilian",
-    lvl: 1,
+    cls,
+    lvl,
     abilities: ab,
     prof: [...data.prof],
-    weapons: [weaponIn(data.weapon, locale)],
-    ...(data.armor ? { armor: data.armor } : {}),
+    weapons: kit && kit.weapon !== professionWeapon ? [kit.weapon, professionWeapon] : [professionWeapon],
+    ...((kit?.armor ?? data.armor) ? { armor: kit?.armor ?? data.armor } : {}),
+    ...(kit?.shield ? { shield: true } : {}),
     tools: translate(data.tools, locale),
     langs: [t(COMMON), t(SPECIES_LANGUAGE[species])],
     gear: translate(data.gear, locale),
     traits: [{ name: t(TRADE_TRAIT), desc: t(data.label) }, traitFromLine(t(data.trait))],
     look: t(pick(APPEARANCE[age])),
-    story: [request.description, t(pick(PERSONALITY[tone]))].filter(Boolean).join("\n\n"),
+    story: [
+      request.description,
+      tones.map((tone) => t(pick(PERSONALITY[tone]))).join(" "),
+      [request.setting && t(SETTING_LINE[request.setting]), request.disposition && t(DISPOSITION_LINE[request.disposition])]
+        .filter(Boolean)
+        .join(" "),
+    ]
+      .filter(Boolean)
+      .join("\n\n"),
     align: pick(ALIGNMENT_OPTIONS),
     coins: { cp: dice.d(20) + 5, sp: dice.d(10), gp: dice.d(4) - 1 },
   };

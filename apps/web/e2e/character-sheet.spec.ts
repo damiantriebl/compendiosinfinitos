@@ -31,7 +31,7 @@ const WIDTH_PT = 603.12;
 const HEIGHT_PT = 774;
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/es/civiles");
+  await page.goto("/es/personajes");
   await expect(page.locator(".sheet-page")).toHaveCount(2);
 });
 

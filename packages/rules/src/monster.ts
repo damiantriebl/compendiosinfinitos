@@ -20,7 +20,7 @@ export const SPEEDS = {
   climb: t("trepar", "Climb", "escalada"),
   burrow: t("excavar", "Burrow", "escavação"),
 } as const satisfies Record<string, Localized>;
-/** Sentidos especiales, por idioma. `darkvision` también lo usa la hoja de los civiles. */
+/** Sentidos especiales, por idioma. `darkvision` también lo usa la hoja de los personajes. */
 export const SENSES = {
   darkvision: t("Visión en la oscuridad", "Darkvision", "Visão no Escuro"),
   blindsight: t("Visión ciega", "Blindsight", "Percepção às Cegas"),

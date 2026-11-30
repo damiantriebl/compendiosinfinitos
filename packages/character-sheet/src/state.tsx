@@ -1,7 +1,7 @@
 "use client";
 
 import { DEFAULT_LOCALE, type Locale } from "@repo/i18n";
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { FieldValue, SheetValues } from "./types";
 
 interface SheetContextValue {
@@ -18,14 +18,25 @@ const SheetLocaleContext = createContext<Locale>(DEFAULT_LOCALE);
 export function SheetProvider({
   initial = {},
   locale = DEFAULT_LOCALE,
+  onValuesChange,
   children,
 }: {
   initial?: SheetValues;
   /** Idioma de labels, nombres accesibles y decoración. Por defecto `es`. */
   locale?: Locale;
+  /** Avisa cada vez que cambian los valores (también al montar), para que el padre pueda leer la hoja. */
+  onValuesChange?: (values: SheetValues) => void;
   children: ReactNode;
 }) {
   const [values, setValues] = useState<SheetValues>(initial);
+  // El callback va en un ref: si el padre pasa una función nueva en cada render, no se vuelve a disparar.
+  const onValuesChangeRef = useRef(onValuesChange);
+  useEffect(() => {
+    onValuesChangeRef.current = onValuesChange;
+  });
+  useEffect(() => {
+    onValuesChangeRef.current?.(values);
+  }, [values]);
   const setValue = useCallback(
     (key: string, value: FieldValue) => setValues((v) => ({ ...v, [key]: value })),
     [],

@@ -1,11 +1,11 @@
 {
   "site": {
     "name": "Compendios Infinitos",
-    "description": "Townsfolk, forge, herbarium, arcana and bestiary for your tabletop game, all in one compendium."
+    "description": "Characters, forge, herbarium, arcana and bestiary for your tabletop game, all in one compendium."
   },
   "header": {
     "tomesNav": "The tomes",
-    "createCivilian": "Create a townsperson",
+    "createCharacter": "Create a character",
     "signIn": "Sign in",
     "language": "Language"
   },
@@ -17,10 +17,10 @@
     "featured": "Main tome",
     "generateWithAi": "Generate with AI",
     "blankSheet": "Blank sheet",
-    "civilians": {
-      "name": "Townsfolk",
-      "description": "Ordinary people for your table, with a full character sheet.",
-      "contents": "Blacksmiths, innkeepers, guards and neighbors, generated with their character sheet."
+    "characters": {
+      "name": "Characters",
+      "description": "Characters of any class for your table, with a full character sheet.",
+      "contents": "Blacksmiths, innkeepers, warriors, rangers and druids, generated with their character sheet."
     },
     "forge": {
       "name": "Forge",
@@ -47,8 +47,8 @@
     "eyebrow": "General index",
     "titleTop": "Compendios",
     "titleBottom": "Infinitos",
-    "lede": "Townsfolk, forge, herbarium, arcana and bestiary for your tabletop game, all in one compendium.",
-    "createCivilian": "Create a townsperson",
+    "lede": "Characters, forge, herbarium, arcana and bestiary for your tabletop game, all in one compendium.",
+    "createCharacter": "Create a character",
     "openTomes": "Open the tomes",
     "tomesTitle": "The tomes",
     "tomesEyebrow": "Five tomes, one compendium",
@@ -81,51 +81,48 @@
     "text": "Accounts are still in the works. Soon you'll be able to sign in to save your characters and your tomes.",
     "back": "Back to the compendium"
   },
-  "civilians": {
-    "title": "Townsfolk",
-    "description": "Generate townsfolk for your tabletop game, each with a complete character sheet.",
+  "characters": {
+    "title": "Characters",
+    "description": "Generate characters for your tabletop game, each with a complete character sheet.",
     "eyebrow": "Main tome",
-    "lede": "Ordinary people for your table: describe who you need and the compendium fills in their sheet. You can also fill it in by hand.",
+    "lede": "Characters of any class for your table: describe who you need and the compendium fills in their sheet. You can also fill it in by hand.",
     "blankSheet": "Blank sheet",
     "generateWithAi": "Generate with AI",
     "drawer": {
       "eyebrow": "Generator",
-      "title": "New townsperson",
-      "description": "Tell us who you're looking for. Anything left on “Let the AI decide” gets made up. Generating replaces whatever is on the sheet.",
+      "title": "New character",
+      "description": "Tell us who you are looking for. Anything left on “Let the AI decide” gets made up.",
+      "keepTitle": "Whatever is already on the sheet stays.",
+      "keepBody": "If you wrote the name, species or level, they are kept as is: the AI only fills in what is empty. To start from scratch, use “Blank sheet”.",
       "descriptionLabel": "Description",
       "descriptionPlaceholder": "One-eyed blacksmith from a mining village, wary of wizards…",
       "letAiDecide": "Let the AI decide",
-      "species": "Species",
-      "profession": "Trade",
+      "setting": "Setting",
+      "disposition": "Attitude",
       "age": "Age",
       "tone": "Tone",
-      "submit": "Generate townsperson",
+      "toneHint": "Pick up to 3 tones to combine, or none and let the AI decide.",
+      "submit": "Generate character",
       "generating": "Generating…",
       "trialNotice": "Preview version: the generator doesn't use real AI yet.",
       "invalidSheet": "The generated sheet isn't valid. Please try again."
     },
     "options": {
-      "species": {
-        "human": "Human",
-        "elf": "Elf",
-        "dwarf": "Dwarf",
-        "halfling": "Halfling",
-        "gnome": "Gnome",
-        "orc": "Orc",
-        "tiefling": "Tiefling",
-        "dragonborn": "Dragonborn"
+      "setting": {
+        "village": "Village",
+        "city": "City",
+        "port": "Port",
+        "road": "Road",
+        "frontier": "Frontier",
+        "underworld": "Underworld"
       },
-      "profession": {
-        "blacksmith": "Blacksmith",
-        "innkeeper": "Innkeeper",
-        "guard": "Guard",
-        "farmer": "Farmer",
-        "merchant": "Merchant",
-        "priest": "Priest",
-        "scribe": "Scribe",
-        "sailor": "Sailor",
-        "minstrel": "Minstrel",
-        "healer": "Healer"
+      "disposition": {
+        "friendly": "Friendly",
+        "helpful": "Helpful",
+        "wary": "Wary",
+        "indifferent": "Indifferent",
+        "greedy": "Greedy",
+        "hostile": "Hostile"
       },
       "age": {
         "young": "Young",
@@ -136,7 +133,15 @@
         "everyday": "Everyday",
         "quaint": "Quaint",
         "grim": "Grim",
-        "mysterious": "Mysterious"
+        "mysterious": "Mysterious",
+        "comic": "Comic",
+        "heroic": "Heroic",
+        "tragic": "Tragic",
+        "sinister": "Sinister",
+        "whimsical": "Whimsical",
+        "melancholic": "Melancholic",
+        "gritty": "Gritty",
+        "warm": "Warm"
       }
     }
   },

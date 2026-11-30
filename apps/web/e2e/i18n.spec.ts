@@ -21,52 +21,60 @@ test("the NEXT_LOCALE cookie wins over Accept-Language", async ({ request }) => 
 });
 
 test("a path without prefix is read as Spanish and redirected", async ({ request }) => {
-  expect(await redirectOf(request, "/civiles", { "Accept-Language": "es-AR,es;q=0.9" })).toBe("/es/civiles");
+  expect(await redirectOf(request, "/personajes", { "Accept-Language": "es-AR,es;q=0.9" })).toBe("/es/personajes");
   // Un idioma que no se ofrece cae en español; la query se conserva (Next la reescribe como `?generar=`).
-  expect(await redirectOf(request, "/civiles?generar", { "Accept-Language": "fr-FR" })).toMatch(/^\/es\/civiles\?generar=?$/);
+  expect(await redirectOf(request, "/personajes?generar", { "Accept-Language": "fr-FR" })).toMatch(/^\/es\/personajes\?generar=?$/);
   // Con el navegador en inglés, la misma URL vieja lleva a la página en inglés.
-  expect(await redirectOf(request, "/civiles", { "Accept-Language": "en-US" })).toBe("/en/civilians");
+  expect(await redirectOf(request, "/personajes", { "Accept-Language": "en-US" })).toBe("/en/characters");
 });
 
-test("/civiles without prefix lands on /es/civiles in the browser", async ({ browser }) => {
+test("/personajes without prefix lands on /es/personajes in the browser", async ({ browser }) => {
   const context = await browser.newContext({ locale: "es-AR" });
   const page = await context.newPage();
-  await page.goto("/civiles");
-  await expect(page).toHaveURL(/\/es\/civiles$/);
+  await page.goto("/personajes");
+  await expect(page).toHaveURL(/\/es\/personajes$/);
   await context.close();
 });
 
 test("a canonical path that isn't the translated one redirects", async ({ request }) => {
-  expect(await redirectOf(request, "/es/civilians")).toBe("/es/civiles");
+  expect(await redirectOf(request, "/es/characters")).toBe("/es/personajes");
   expect(await redirectOf(request, "/pt/sheet/primitives")).toBe("/pt/ficha/primitivas");
 });
 
-test("/en/civilians loads in English", async ({ page }) => {
-  await page.goto("/en/civilians");
-  await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByRole("heading", { level: 1, name: "Townsfolk" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Generate with AI" }).first()).toBeVisible();
-  await expect(page).toHaveTitle("Townsfolk · Compendios Infinitos");
+test("old Civiles links redirect to the characters page", async ({ request }) => {
+  // Primero el link sin prefijo: después, la cookie que dejan las redirecciones con prefijo le ganaría al navegador.
+  expect(await redirectOf(request, "/civiles", { "Accept-Language": "es-AR" })).toBe("/es/personajes");
+  expect(await redirectOf(request, "/es/civiles")).toBe("/es/personajes");
+  expect(await redirectOf(request, "/pt/civis")).toBe("/pt/personagens");
+  expect(await redirectOf(request, "/en/civilians")).toBe("/en/characters");
 });
 
-test("/pt/civis loads in Brazilian Portuguese", async ({ page }) => {
-  await page.goto("/pt/civis");
-  await expect(page).toHaveURL(/\/pt\/civis$/);
+test("/en/characters loads in English", async ({ page }) => {
+  await page.goto("/en/characters");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.getByRole("heading", { level: 1, name: "Characters" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Generate with AI" }).first()).toBeVisible();
+  await expect(page).toHaveTitle("Characters · Compendios Infinitos");
+});
+
+test("/pt/personagens loads in Brazilian Portuguese", async ({ page }) => {
+  await page.goto("/pt/personagens");
+  await expect(page).toHaveURL(/\/pt\/personagens$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
-  await expect(page.getByRole("heading", { level: 1, name: "Civis" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Personagens" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Gerar com IA" }).first()).toBeVisible();
 });
 
 test("pages declare their alternates (hreflang) and canonical URL", async ({ page }) => {
-  await page.goto("/pt/civis");
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/pt\/civis$/);
-  await expect(page.locator('link[rel="alternate"][hreflang="es"]')).toHaveAttribute("href", /\/es\/civiles$/);
-  await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute("href", /\/en\/civilians$/);
-  await expect(page.locator('link[rel="alternate"][hreflang="pt-BR"]')).toHaveAttribute("href", /\/pt\/civis$/);
+  await page.goto("/pt/personagens");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/pt\/personagens$/);
+  await expect(page.locator('link[rel="alternate"][hreflang="es"]')).toHaveAttribute("href", /\/es\/personajes$/);
+  await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute("href", /\/en\/characters$/);
+  await expect(page.locator('link[rel="alternate"][hreflang="pt-BR"]')).toHaveAttribute("href", /\/pt\/personagens$/);
 });
 
 test("the language dropdown keeps the current page", async ({ page, context }) => {
-  await page.goto("/es/civiles");
+  await page.goto("/es/personajes");
   const trigger = page.getByRole("button", { name: "Idioma (ES)" });
   const menu = page.getByRole("menu");
   // Si el clic llega antes de que React hidrate el botón, el menú no se abre: se reintenta hasta que abra.
@@ -81,9 +89,9 @@ test("the language dropdown keeps the current page", async ({ page, context }) =
   await expect(menu.getByRole("menuitem", { name: "Português" })).toHaveAttribute("hreflang", "pt-BR");
 
   await menu.getByRole("menuitem", { name: "English" }).click();
-  await expect(page).toHaveURL(/\/en\/civilians$/);
+  await expect(page).toHaveURL(/\/en\/characters$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByRole("heading", { level: 1, name: "Townsfolk" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Characters" })).toBeVisible();
 
   // Con teclado: Enter abre, flechas recorren, Enter sigue el link.
   const englishTrigger = page.getByRole("button", { name: "Language (EN)" });
@@ -102,9 +110,9 @@ test("the language dropdown keeps the current page", async ({ page, context }) =
   }
   await expect(portuguese).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/pt\/civis$/);
+  await expect(page).toHaveURL(/\/pt\/personagens$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
-  await expect(page.getByRole("heading", { level: 1, name: "Civis" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Personagens" })).toBeVisible();
 
   // El idioma elegido queda en la cookie: la raíz ahora lleva al portugués.
   const cookies = await context.cookies();

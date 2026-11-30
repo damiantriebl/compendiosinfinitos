@@ -18,14 +18,18 @@ export function Dnd2024Sheet({
   initial,
   locale,
   style,
+  onValuesChange,
 }: {
   initial?: SheetValues;
   locale?: Locale;
   style?: CSSProperties;
+  /** Avisa cada vez que cambian los valores (p. ej. para mandar lo cargado al generador). */
+  onValuesChange?: (values: SheetValues) => void;
 }) {
   return (
     <CharacterSheet
       initial={initial}
+      onValuesChange={onValuesChange}
       locale={locale}
       style={style}
       decoration={{ 1: <Page1Decoration />, 2: <Page2Decoration /> }}

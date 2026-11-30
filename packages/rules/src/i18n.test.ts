@@ -1,13 +1,13 @@
 import { FIELDS } from "@repo/character-sheet/fields";
 import { LOCALES } from "@repo/i18n";
 import { describe, expect, it } from "vitest";
-import { Civilian, type CivilianPayload } from "./civilian";
+import { Character, type CharacterPayload } from "./character";
 import { formatDistance, metersToFeet } from "./format";
 import { Monster, type MonsterPayload } from "./monster";
 import { findId, readAbility, readAlignment, readSize, readSkill } from "./normalize";
 import { CLASSES, SPECIES, WEAPONS } from "./tables";
 
-const DAGNA: CivilianPayload = {
+const DAGNA: CharacterPayload = {
   name: "Dagna Picoroca",
   species: "dwarf",
   cls: "civilian",
@@ -17,11 +17,11 @@ const DAGNA: CivilianPayload = {
   weapons: ["light_hammer"],
   align: "LN",
 };
-const FIGHTER_WIZARD: Partial<CivilianPayload> = {
+const FIGHTER_WIZARD: Partial<CharacterPayload> = {
   cls: [{ id: "fighter", lvl: 3, sub: "champion" }, { id: "wizard", lvl: 2 }],
   lvl: undefined,
 };
-const civilian = (changes: Partial<CivilianPayload> = {}) => Civilian.fromPayload({ ...DAGNA, ...changes });
+const character = (changes: Partial<CharacterPayload> = {}) => Character.fromPayload({ ...DAGNA, ...changes });
 
 describe("i18n: distances", () => {
   it("meters to feet in steps of 5; meters with a decimal comma", () => {
@@ -33,9 +33,9 @@ describe("i18n: distances", () => {
   });
 });
 
-describe("i18n: civilian sheet", () => {
+describe("i18n: character sheet", () => {
   it("English sheet: SRD names and feet", () => {
-    const v = civilian().toSheetValues({ locale: "en" });
+    const v = character().toSheetValues({ locale: "en" });
     expect(v).toMatchObject({
       class: "Civilian",
       species: "Dwarf",
@@ -49,13 +49,13 @@ describe("i18n: civilian sheet", () => {
       weapons: "Simple",
     });
     expect(v.species_traits).toBe("Darkvision (120 ft).\nDwarven Resilience. Dwarven Toughness. Stonecunning.");
-    expect(civilian({ species: "goliath" }).toSheetValues({ locale: "en" }).speed).toBe("35 ft");
-    expect(civilian({ species: "gnome" }).toSheetValues({ locale: "en" }).size).toBe("S");
-    expect(civilian().summary("en")).toBe("Dagna Picoroca · dwarf, civilian 1");
+    expect(character({ species: "goliath" }).toSheetValues({ locale: "en" }).speed).toBe("35 ft");
+    expect(character({ species: "gnome" }).toSheetValues({ locale: "en" }).size).toBe("S");
+    expect(character().summary("en")).toBe("Dagna Picoroca · dwarf, civilian 1");
   });
 
   it("Portuguese sheet: Brazilian terms and meters", () => {
-    const v = civilian({ species: "goliath", armor: "studded_leather", abilities: { ...DAGNA.abilities, DEX: 16 } })
+    const v = character({ species: "goliath", armor: "studded_leather", abilities: { ...DAGNA.abilities, DEX: 16 } })
       .toSheetValues({ locale: "pt" });
     expect(v).toMatchObject({
       class: "Civil",
@@ -68,13 +68,13 @@ describe("i18n: civilian sheet", () => {
       alignment: "Leal e Neutro",
       weapons: "Simples",
     });
-    expect(civilian().toSheetValues({ locale: "pt" }).species_traits).toMatch(/^Visão no Escuro \(36 m\)\.\nResiliência Anã/);
-    expect(civilian({ species: "gnome" }).toSheetValues({ locale: "pt" }).size).toBe("P");
-    expect(civilian().summary("pt")).toBe("Dagna Picoroca · anão, civil 1");
+    expect(character().toSheetValues({ locale: "pt" }).species_traits).toMatch(/^Visão no Escuro \(36 m\)\.\nResiliência Anã/);
+    expect(character({ species: "gnome" }).toSheetValues({ locale: "pt" }).size).toBe("P");
+    expect(character().summary("pt")).toBe("Dagna Picoroca · anão, civil 1");
   });
 
   it("multiclass label, training and spellcasting ability in each language", () => {
-    const c = civilian(FIGHTER_WIZARD);
+    const c = character(FIGHTER_WIZARD);
     expect(c.toSheetValues({ locale: "en" })).toMatchObject({
       class: "Fighter 3 / Wizard 2", weapons: "Simple, Martial", spellcasting_ability: "INT",
     });
@@ -82,13 +82,13 @@ describe("i18n: civilian sheet", () => {
       class: "Guerreiro 3 / Mago 2", weapons: "Simples, Marciais", spellcasting_ability: "INT",
     });
     expect(c.summary("en")).toBe("Dagna Picoroca · dwarf, fighter 3 / wizard 2");
-    const cleric = civilian({ cls: "cleric" });
+    const cleric = character({ cls: "cleric" });
     expect(LOCALES.map((l) => cleric.toSheetValues({ locale: l }).spellcasting_ability)).toEqual(["SAB", "WIS", "SAB"]);
   });
 
   it("every key exists in the character sheet, in every language", () => {
     const keys = new Set<string>(FIELDS.map((f) => f.key));
-    const wizard = civilian({ cls: "wizard", weapons: ["dagger", "quarterstaff", "dart"], expertise: ["INV"] });
+    const wizard = character({ cls: "wizard", weapons: ["dagger", "quarterstaff", "dart"], expertise: ["INV"] });
     for (const locale of LOCALES) {
       expect(Object.keys(wizard.toSheetValues({ locale })).filter((k) => !keys.has(k))).toEqual([]);
     }
@@ -96,13 +96,13 @@ describe("i18n: civilian sheet", () => {
 
   it("round trip through the sheet in each language", () => {
     const cases = [
-      civilian({ ...FIGHTER_WIZARD, expertise: ["ATH"], species: "halfling", align: "CG", weapons: ["dagger", "rapier", "Silla rota"] }),
-      civilian({ cls: "ranger", lvl: 4, sub: "Cazador", species: "Kenku", align: "U", weapons: ["longbow", "shortsword"] }),
-      civilian({ cls: "warlock", species: "elf", align: "NE", weapons: ["quarterstaff"] }),
+      character({ ...FIGHTER_WIZARD, expertise: ["ATH"], species: "halfling", align: "CG", weapons: ["dagger", "rapier", "Silla rota"] }),
+      character({ cls: "ranger", lvl: 4, sub: "Cazador", species: "Kenku", align: "U", weapons: ["longbow", "shortsword"] }),
+      character({ cls: "warlock", species: "elf", align: "NE", weapons: ["quarterstaff"] }),
     ];
     for (const locale of LOCALES) {
       for (const c of cases) {
-        const back = Civilian.fromSheetValues(c.toSheetValues({ locale }), locale);
+        const back = Character.fromSheetValues(c.toSheetValues({ locale }), locale);
         expect(back.toJSON()).toEqual(c.toJSON());
       }
     }
@@ -206,7 +206,7 @@ describe("i18n: multilingual normalization", () => {
   });
 
   it("a payload written in Portuguese or English normalizes without warnings", () => {
-    const pt = Civilian.fromPayload({
+    const pt = Character.fromPayload({
       ...DAGNA,
       cls: "Guerreiro", species: "Anão", weapons: ["Adaga", "Martelo Leve"], armor: "Couro Batido",
       prof: ["Furtividade", "Percepção"], align: "Leal e Bom",
@@ -217,17 +217,17 @@ describe("i18n: multilingual normalization", () => {
     expect([...pt.proficiencies]).toEqual(["STE", "PER"]);
     expect(pt.warnings).toEqual([]);
 
-    const en = Civilian.fromPayload({ ...DAGNA, cls: [{ id: "Fighter", lvl: 3 }, { id: "Wizard", lvl: 2 }], species: "Halfling", lvl: undefined });
+    const en = Character.fromPayload({ ...DAGNA, cls: [{ id: "Fighter", lvl: 3 }, { id: "Wizard", lvl: 2 }], species: "Halfling", lvl: undefined });
     expect(en.classes.map((c) => c.id)).toEqual(["fighter", "wizard"]);
     expect(en.species).toBe("halfling");
     expect(en.warnings).toEqual([]);
   });
 
   it("fromSheetValues reads the class written in the sheet's language", () => {
-    const c = Civilian.fromSheetValues({ name: "Ana", class: "Fighter 3 / Wizard 2", species: "Dwarf", alignment: "Chaotic Good" }, "en");
+    const c = Character.fromSheetValues({ name: "Ana", class: "Fighter 3 / Wizard 2", species: "Dwarf", alignment: "Chaotic Good" }, "en");
     expect(c.classes.map((x) => [x.id, x.level])).toEqual([["fighter", 3], ["wizard", 2]]);
     expect([c.species, c.alignment]).toEqual(["dwarf", "CG"]);
-    const pt = Civilian.fromSheetValues({ name: "Ana", class: "Ladino", level: "4", species: "Anão", alignment: "Neutro e Mau" }, "pt");
+    const pt = Character.fromSheetValues({ name: "Ana", class: "Ladino", level: "4", species: "Anão", alignment: "Neutro e Mau" }, "pt");
     expect([pt.classId, pt.level, pt.species, pt.alignment]).toEqual(["rogue", 4, "dwarf", "NE"]);
   });
 });

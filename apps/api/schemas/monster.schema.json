@@ -121,7 +121,7 @@
           "CHA"
         ]
       },
-      "description": "Salvaciones con competencia. En civiles, solo las que se suman a las de la clase."
+      "description": "Salvaciones con competencia. En personajes, solo las que se suman a las de la clase."
     },
     "over": {
       "type": "object",
