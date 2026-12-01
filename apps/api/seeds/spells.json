@@ -1,0 +1,770 @@
+[
+  {
+    "id": 1,
+    "level": 0,
+    "school": "evocation",
+    "names": {
+      "es": "Descarga de fuego",
+      "en": "Fire Bolt",
+      "pt": "Raio de Fogo"
+    },
+    "descriptions": {
+      "es": "Arrojás una mota de fuego. Hacé un ataque de conjuro a distancia: si impacta, 1d10 de daño de fuego. Los objetos inflamables que no se lleven puestos se prenden. El daño sube a 2d10, 3d10 y 4d10 en los niveles 5, 11 y 17.",
+      "en": "You hurl a mote of fire. Make a ranged spell attack; on a hit, the target takes 1d10 Fire damage. A flammable object hit that isn't worn or carried starts burning. Damage increases to 2d10, 3d10 and 4d10 at levels 5, 11 and 17.",
+      "pt": "Você arremessa uma partícula de fogo. Faça um ataque de magia à distância: se acertar, 1d10 de dano de fogo. Objetos inflamáveis não vestidos nem carregados pegam fogo. O dano sobe para 2d10, 3d10 e 4d10 nos níveis 5, 11 e 17."
+    },
+    "casting_time": {
+      "es": "1 acción",
+      "en": "1 action",
+      "pt": "1 ação"
+    },
+    "range": {
+      "es": "36 m",
+      "en": "120 feet",
+      "pt": "36 m"
+    },
+    "concentration": false,
+    "ritual": false,
+    "material": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
+    "source": "srd-5.2"
+  },
+  {
+    "id": 2,
+    "level": 0,
+    "school": "evocation",
+    "names": {
+      "es": "Luz",
+      "en": "Light",
+      "pt": "Luz"
+    },
+    "descriptions": {
+      "es": "Un objeto que tocás emite luz brillante en 6 m y tenue 6 m más durante 1 hora. Cubrirlo con algo opaco bloquea la luz. Termina si lo lanzás de nuevo.",
+      "en": "An object you touch sheds Bright Light in a 20-foot radius and Dim Light for an additional 20 feet for 1 hour. Covering it with something opaque blocks the light. The spell ends if you cast it again.",
+      "pt": "Um objeto que você toca emite luz plena em 6 m e penumbra por mais 6 m durante 1 hora. Cobri-lo com algo opaco bloqueia a luz. Termina se você conjurá-la de novo."
+    },
+    "casting_time": {
+      "es": "1 acción",
+      "en": "1 action",
+      "pt": "1 ação"
+    },
+    "range": {
+      "es": "Toque",
+      "en": "Touch",
+      "pt": "Toque"
+    },
+    "concentration": false,
+    "ritual": false,
+    "material": true,
+    "classes": [
+      "bard",
+      "cleric",
+      "sorcerer",
+      "wizard"
+    ],
+    "source": "srd-5.2"
+  },
+  {
+    "id": 3,
+    "level": 0,
+    "school": "divination",
+    "names": {
+      "es": "Orientación",
+      "en": "Guidance",
+      "pt": "Orientação"
+    },
+    "descriptions": {
+      "es": "Tocás a una criatura voluntaria y elegís una habilidad. Hasta que termine el conjuro, puede sumar 1d4 a una prueba de característica con esa habilidad.",
+      "en": "You touch a willing creature and choose a skill. Until the spell ends, it adds 1d4 to any ability check using that skill.",
+      "pt": "Você toca uma criatura voluntária e escolhe uma perícia. Até a magia terminar, ela soma 1d4 a qualquer teste de atributo com essa perícia."
+    },
+    "casting_time": {
+      "es": "1 acción",
+      "en": "1 action",
+      "pt": "1 ação"
+    },
+    "range": {
+      "es": "Toque",
+      "en": "Touch",
+      "pt": "Toque"
+    },
+    "concentration": true,
+    "ritual": false,
+    "material": false,
+    "classes": [
+      "cleric",
+      "druid"
+    ],
+    "source": "srd-5.2"
+  },
+  {
+    "id": 4,
+    "level": 0,
+    "school": "transmutation",
+    "names": {
+      "es": "Druidismo",
+      "en": "Druidcraft",
+      "pt": "Arte Druídica"
+    },
+    "descriptions": {
+      "es": "Susurrás a los espíritus de la naturaleza: predecís el clima de 24 horas, hacés brotar una flor, creás un efecto sensorial inofensivo o encendés o apagás una llama pequeña.",
+      "en": "Whispering to the spirits of nature, you predict the weather for 24 hours, make a flower bloom, create a harmless sensory effect, or light or snuff out a small flame.",
+      "pt": "Sussurrando aos espíritos da natureza, você prevê o clima por 24 horas, faz uma flor desabrochar, cria um efeito sensorial inofensivo ou acende ou apaga uma pequena chama."
+    },
+    "casting_time": {
+      "es": "1 acción",
+      "en": "1 action",
+      "pt": "1 ação"
+    },
+    "range": {
+      "es": "9 m",
+      "en": "30 feet",
+      "pt": "9 m"
+    },
+    "concentration": false,
+    "ritual": false,
+    "material": false,
+    "classes": [
+      "druid"
+    ],
+    "source": "srd-5.2"
+  },
+  {
+    "id": 5,
+    "level": 0,
+    "school": "evocation",
+    "names": {
+      "es": "Llama sagrada",
+      "en": "Sacred Flame",
+      "pt": "Chama Sagrada"
+    },
+    "descriptions": {
+      "es": "Un resplandor flamígero cae sobre una criatura que ves. Debe superar una salvación de Destreza o recibe 1d8 de daño radiante; no gana beneficio de la cobertura. Sube a 2d8, 3d8 y 4d8 en los niveles 5, 11 y 17.",
+      "en": "Flame-like radiance descends on a creature you can see. It must succeed on a Dexterity saving throw or take 1d8 Radiant damage; it gains no benefit from Half or Three-Quarters Cover. Increases to 2d8, 3d8 and 4d8 at levels 5, 11 and 17.",
+      "pt": "Um brilho flamejante desce sobre uma criatura que você vê. Ela deve passar numa salvaguarda de Destreza ou sofre 1d8 de dano radiante, sem benefício de cobertura. Sobe para 2d8, 3d8 e 4d8 nos níveis 5, 11 e 17."
+    },
+    "casting_time": {
+      "es": "1 acción",
+      "en": "1 action",
+      "pt": "1 ação"
+    },
+    "range": {
+      "es": "18 m",
+      "en": "60 feet",
+      "pt": "18 m"
+    },
+    "concentration": false,
+    "ritual": false,
+    "material": false,
+    "classes": [
+      "cleric"
+    ],
+    "source": "srd-5.2"
+  },
+  {
+    "id": 6,
+    "level": 0,
+    "school": "conjuration",
+    "names": {
+      "es": "Mano de mago",
+      "en": "Mage Hand",
+      "pt": "Mão Mágica"
+    },
+    "descriptions": {
+      "es": "Aparece una mano espectral flotante durante 1 minuto. Con una acción mágica la controlás: manipula objetos, abre puertas o recipientes y mueve hasta 5 kg. No ataca ni activa objetos mágicos.",
+      "en": "A spectral, floating hand appears for 1 minute. As a Magic action you control it to manipulate an object, open a door or container, or move up to 10 pounds. It can't attack or activate magic items.",
+      "pt": "Uma mão espectral flutuante aparece por 1 minuto. Com uma ação de Magia você a controla para manipular objetos, abrir portas ou recipientes e mover até 5 kg. Não ataca nem ativa itens mágicos."
+    },
+    "casting_time": {
+      "es": "1 acción",
+      "en": "1 action",
+      "pt": "1 ação"
+    },
+    "range": {
+      "es": "9 m",
+      "en": "30 feet",
+      "pt": "9 m"
+    },
+    "concentration": false,
+    "ritual": false,
+    "material": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
+    "source": "srd-5.2"
+  },
+  {
+    "id": 7,
+    "level": 0,
+    "school": "conjuration",
+    "names": {
+      "es": "Crear llama",
+      "en": "Produce Flame",
+      "pt": "Produzir Chama"
+    },
+    "descriptions": {
+      "es": "Una llama aparece en tu mano durante 10 minutos: luz brillante en 6 m. Podés arrojarla con una acción mágica: ataque de conjuro a distancia (18 m), 1d8 de daño de fuego. Sube a 2d8, 3d8 y 4d8 en los niveles 5, 11 y 17.",
+      "en": "A flame appears in your hand for 10 minutes, shedding Bright Light in a 20-foot radius. As a Magic action you can hurl it: ranged spell attack (60 feet), 1d8 Fire damage. Increases to 2d8, 3d8 and 4d8 at levels 5, 11 and 17.",
+      "pt": "Uma chama surge na sua mão por 10 minutos: luz plena em 6 m. Com uma ação de Magia pode arremessá-la: ataque de magia à distância (18 m), 1d8 de dano de fogo. Sobe para 2d8, 3d8 e 4d8 nos níveis 5, 11 e 17."
+    },
+    "casting_time": {
+      "es": "1 acción adicional",
+      "en": "1 bonus action",
+      "pt": "1 ação bônus"
+    },
+    "range": {
+      "es": "Personal",
+      "en": "Self",
+      "pt": "Pessoal"
+    },
+    "concentration": false,
+    "ritual": false,
+    "material": false,
+    "classes": [
+      "druid"
+    ],
+    "source": "srd-5.2"
+  },
+  {
+    "id": 8,
+    "level": 1,
+    "school": "evocation",
+    "names": {
+      "es": "Proyectil mágico",
+      "en": "Magic Missile",
+      "pt": "Mísseis Mágicos"
+    },
+    "descriptions": {
+      "es": "Creás tres dardos de fuerza que impactan siempre: cada uno hace 1d4+1 de daño de fuerza a una criatura que elijas. Un dardo más por cada nivel de espacio por encima de 1.",
+      "en": "You create three glowing darts of magical force that automatically hit; each deals 1d4 + 1 Force damage to a creature of your choice. One more dart for each spell slot level above 1.",
+      "pt": "Você cria três dardos de energia que sempre acertam: cada um causa 1d4+1 de dano de energia a uma criatura à sua escolha. Um dardo a mais por nível de espaço acima de 1."
+    },
+    "casting_time": {
+      "es": "1 acción",
+      "en": "1 action",
+      "pt": "1 ação"
+    },
+    "range": {
+      "es": "36 m",
+      "en": "120 feet",
+      "pt": "36 m"
+    },
+    "concentration": false,
+    "ritual": false,
+    "material": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
+    "source": "srd-5.2"
+  },
+  {
+    "id": 9,
+    "level": 1,
+    "school": "abjuration",
+    "names": {
+      "es": "Curar heridas",
+      "en": "Cure Wounds",
+      "pt": "Curar Ferimentos"
+    },
+    "descriptions": {
+      "es": "Una criatura que tocás recupera 2d8 + tu modificador de característica de lanzamiento en puntos de golpe. +2d8 por cada nivel de espacio por encima de 1.",
+      "en": "A creature you touch regains 2d8 + your spellcasting ability modifier Hit Points. +2d8 for each spell slot level above 1.",
+      "pt": "Uma criatura que você toca recupera 2d8 + seu modificador de atributo de conjuração em pontos de vida. +2d8 por nível de espaço acima de 1."
+    },
+    "casting_time": {
+      "es": "1 acción",
+      "en": "1 action",
+      "pt": "1 ação"
+    },
+    "range": {
+      "es": "Toque",
+      "en": "Touch",
+      "pt": "Toque"
+    },
+    "concentration": false,
+    "ritual": false,
+    "material": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "paladin",
+      "ranger"
+    ],
+    "source": "srd-5.2"
+  },
+  {
+    "id": 10,
+    "level": 1,
+    "school": "abjuration",
+    "names": {
+      "es": "Palabra de curación",
+      "en": "Healing Word",
+      "pt": "Palavra Curativa"
+    },
+    "descriptions": {
+      "es": "Una criatura que ves recupera 2d4 + tu modificador de característica de lanzamiento en puntos de golpe. +2d4 por cada nivel de espacio por encima de 1.",
+      "en": "A creature you can see regains 2d4 + your spellcasting ability modifier Hit Points. +2d4 for each spell slot level above 1.",
+      "pt": "Uma criatura que você vê recupera 2d4 + seu modificador de atributo de conjuração em pontos de vida. +2d4 por nível de espaço acima de 1."
+    },
+    "casting_time": {
+      "es": "1 acción adicional",
+      "en": "1 bonus action",
+      "pt": "1 ação bônus"
+    },
+    "range": {
+      "es": "18 m",
+      "en": "60 feet",
+      "pt": "18 m"
+    },
+    "concentration": false,
+    "ritual": false,
+    "material": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "druid"
+    ],
+    "source": "srd-5.2"
+  },
+  {
+    "id": 11,
+    "level": 1,
+    "school": "divination",
+    "names": {
+      "es": "Detectar magia",
+      "en": "Detect Magic",
+      "pt": "Detectar Magia"
+    },
+    "descriptions": {
+      "es": "Durante 10 minutos percibís la magia a 9 m o menos. Con una acción mágica ves un aura alrededor de criaturas u objetos mágicos y conocés su escuela. Lo bloquean 30 cm de piedra o 2,5 cm de metal.",
+      "en": "For 10 minutes you sense the presence of magical effects within 30 feet. As a Magic action you can see a faint aura around any visible creature or object that bears magic, and learn its school. Blocked by 1 foot of stone or 1 inch of metal.",
+      "pt": "Por 10 minutos você sente magia a até 9 m. Com uma ação de Magia vê uma aura ao redor de criaturas ou objetos mágicos e descobre sua escola. Bloqueada por 30 cm de pedra ou 2,5 cm de metal."
+    },
+    "casting_time": {
+      "es": "1 acción",
+      "en": "1 action",
+      "pt": "1 ação"
+    },
+    "range": {
+      "es": "Personal",
+      "en": "Self",
+      "pt": "Pessoal"
+    },
+    "concentration": true,
+    "ritual": true,
+    "material": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "paladin",
+      "ranger",
+      "sorcerer",
+      "wizard"
+    ],
+    "source": "srd-5.2"
+  },
+  {
+    "id": 12,
+    "level": 1,
+    "school": "abjuration",
+    "names": {
+      "es": "Escudo",
+      "en": "Shield",
+      "pt": "Escudo Arcano"
+    },
+    "descriptions": {
+      "es": "Reacción al recibir un impacto o ser blanco de Proyectil mágico: +5 a la CA hasta el inicio de tu próximo turno, también contra el ataque que la provocó, y no recibís daño de Proyectil mágico.",
+      "en": "Reaction when you are hit by an attack roll or targeted by Magic Missile: +5 bonus to AC until the start of your next turn, including against the triggering attack, and you take no damage from Magic Missile.",
+      "pt": "Reação ao ser atingido por um ataque ou alvo de Mísseis Mágicos: +5 na CA até o início do seu próximo turno, inclusive contra o ataque que a provocou, e você não sofre dano de Mísseis Mágicos."
+    },
+    "casting_time": {
+      "es": "1 reacción",
+      "en": "1 reaction",
+      "pt": "1 reação"
+    },
+    "range": {
+      "es": "Personal",
+      "en": "Self",
+      "pt": "Pessoal"
+    },
+    "concentration": false,
+    "ritual": false,
+    "material": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
+    "source": "srd-5.2"
+  },
+  {
+    "id": 13,
+    "level": 1,
+    "school": "conjuration",
+    "names": {
+      "es": "Enmarañar",
+      "en": "Entangle",
+      "pt": "Constrição"
+    },
+    "descriptions": {
+      "es": "Plantas brotan en un cuadrado de 6 m: es terreno difícil. Cada criatura en el área supera una salvación de Fuerza o queda apresada; puede liberarse con una acción y una prueba de Fuerza (Atletismo).",
+      "en": "Grasping plants sprout in a 20-foot square, which becomes Difficult Terrain. Each creature in the area must succeed on a Strength saving throw or have the Restrained condition; it can use an action to make a Strength (Athletics) check to free itself.",
+      "pt": "Plantas brotam num quadrado de 6 m, que vira terreno difícil. Cada criatura na área deve passar numa salvaguarda de Força ou fica impedida; pode usar uma ação e um teste de Força (Atletismo) para se soltar."
+    },
+    "casting_time": {
+      "es": "1 acción",
+      "en": "1 action",
+      "pt": "1 ação"
+    },
+    "range": {
+      "es": "27 m",
+      "en": "90 feet",
+      "pt": "27 m"
+    },
+    "concentration": true,
+    "ritual": false,
+    "material": false,
+    "classes": [
+      "druid",
+      "ranger"
+    ],
+    "source": "srd-5.2"
+  },
+  {
+    "id": 14,
+    "level": 1,
+    "school": "divination",
+    "names": {
+      "es": "Marca del cazador",
+      "en": "Hunter's Mark",
+      "pt": "Marca do Caçador"
+    },
+    "descriptions": {
+      "es": "Marcás a una criatura como tu presa: le hacés 1d6 de daño de fuerza extra con cada ataque que impacte y tenés ventaja en Percepción y Supervivencia para encontrarla. Si cae a 0 PG, podés mover la marca.",
+      "en": "You magically mark one creature as your quarry: you deal an extra 1d6 Force damage when you hit it with an attack roll, and you have Advantage on Wisdom (Perception or Survival) checks to find it. If it drops to 0 HP, you can move the mark.",
+      "pt": "Você marca uma criatura como sua presa: causa 1d6 de dano de energia extra ao acertá-la com um ataque e tem vantagem em Percepção e Sobrevivência para encontrá-la. Se ela cair a 0 PV, você pode mover a marca."
+    },
+    "casting_time": {
+      "es": "1 acción adicional",
+      "en": "1 bonus action",
+      "pt": "1 ação bônus"
+    },
+    "range": {
+      "es": "27 m",
+      "en": "90 feet",
+      "pt": "27 m"
+    },
+    "concentration": true,
+    "ritual": false,
+    "material": false,
+    "classes": [
+      "ranger"
+    ],
+    "source": "srd-5.2"
+  },
+  {
+    "id": 15,
+    "level": 1,
+    "school": "enchantment",
+    "names": {
+      "es": "Bendición",
+      "en": "Bless",
+      "pt": "Bênção"
+    },
+    "descriptions": {
+      "es": "Bendecís hasta tres criaturas: cuando hacen una tirada de ataque o una salvación, suman 1d4. Una criatura más por cada nivel de espacio por encima de 1.",
+      "en": "You bless up to three creatures within range. Whenever a target makes an attack roll or a saving throw, it adds 1d4 to the roll. One additional target for each spell slot level above 1.",
+      "pt": "Você abençoa até três criaturas: ao fazer um ataque ou uma salvaguarda, elas somam 1d4. Uma criatura a mais por nível de espaço acima de 1."
+    },
+    "casting_time": {
+      "es": "1 acción",
+      "en": "1 action",
+      "pt": "1 ação"
+    },
+    "range": {
+      "es": "9 m",
+      "en": "30 feet",
+      "pt": "9 m"
+    },
+    "concentration": true,
+    "ritual": false,
+    "material": true,
+    "classes": [
+      "cleric",
+      "paladin"
+    ],
+    "source": "srd-5.2"
+  },
+  {
+    "id": 16,
+    "level": 1,
+    "school": "conjuration",
+    "names": {
+      "es": "Bayas nutritivas",
+      "en": "Goodberry",
+      "pt": "Bom-Fruto"
+    },
+    "descriptions": {
+      "es": "Aparecen diez bayas mágicas en tu mano durante 24 horas. Comer una con una acción adicional cura 1 PG y alimenta por un día.",
+      "en": "Ten magic-infused berries appear in your hand and last for 24 hours. A creature can take a Bonus Action to eat one, regaining 1 Hit Point and getting enough nourishment for one day.",
+      "pt": "Dez frutinhas mágicas aparecem na sua mão por 24 horas. Comer uma com uma ação bônus cura 1 PV e alimenta por um dia."
+    },
+    "casting_time": {
+      "es": "1 acción",
+      "en": "1 action",
+      "pt": "1 ação"
+    },
+    "range": {
+      "es": "Personal",
+      "en": "Self",
+      "pt": "Pessoal"
+    },
+    "concentration": false,
+    "ritual": false,
+    "material": true,
+    "classes": [
+      "druid",
+      "ranger"
+    ],
+    "source": "srd-5.2"
+  },
+  {
+    "id": 17,
+    "level": 1,
+    "school": "conjuration",
+    "names": {
+      "es": "Encontrar familiar",
+      "en": "Find Familiar",
+      "pt": "Convocar Familiar"
+    },
+    "descriptions": {
+      "es": "Conseguís un familiar espiritual con forma de animal pequeño (búho, gato, rana…). Obedece tus órdenes, actúa en tu turno y podés ver y oír a través de sus sentidos.",
+      "en": "You gain the service of a familiar, a spirit that takes an animal form you choose (owl, cat, frog…). It obeys your commands, acts on your turn, and you can perceive through its senses.",
+      "pt": "Você obtém um familiar espiritual em forma de pequeno animal (coruja, gato, sapo…). Ele obedece suas ordens, age no seu turno e você pode perceber pelos sentidos dele."
+    },
+    "casting_time": {
+      "es": "1 hora",
+      "en": "1 hour",
+      "pt": "1 hora"
+    },
+    "range": {
+      "es": "3 m",
+      "en": "10 feet",
+      "pt": "3 m"
+    },
+    "concentration": false,
+    "ritual": true,
+    "material": true,
+    "classes": [
+      "wizard"
+    ],
+    "source": "srd-5.2"
+  },
+  {
+    "id": 18,
+    "level": 2,
+    "school": "conjuration",
+    "names": {
+      "es": "Paso brumoso",
+      "en": "Misty Step",
+      "pt": "Passo Nebuloso"
+    },
+    "descriptions": {
+      "es": "Envuelto en niebla plateada, te teletransportás hasta 9 m a un espacio desocupado que veas.",
+      "en": "Briefly surrounded by silvery mist, you teleport up to 30 feet to an unoccupied space you can see.",
+      "pt": "Envolto por uma névoa prateada, você se teletransporta até 9 m para um espaço desocupado que possa ver."
+    },
+    "casting_time": {
+      "es": "1 acción adicional",
+      "en": "1 bonus action",
+      "pt": "1 ação bônus"
+    },
+    "range": {
+      "es": "Personal",
+      "en": "Self",
+      "pt": "Pessoal"
+    },
+    "concentration": false,
+    "ritual": false,
+    "material": false,
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
+    "source": "srd-5.2"
+  },
+  {
+    "id": 19,
+    "level": 2,
+    "school": "evocation",
+    "names": {
+      "es": "Arma espiritual",
+      "en": "Spiritual Weapon",
+      "pt": "Arma Espiritual"
+    },
+    "descriptions": {
+      "es": "Creás un arma espectral flotante. Al lanzarlo, y luego con una acción adicional, la movés 6 m y hacés un ataque de conjuro cuerpo a cuerpo: 1d8 + tu modificador de daño de fuerza.",
+      "en": "You create a floating spectral force that resembles a weapon. When you cast it, and later as a Bonus Action, you can move it 20 feet and make a melee spell attack: 1d8 + your spellcasting ability modifier Force damage.",
+      "pt": "Você cria uma arma espectral flutuante. Ao conjurar, e depois com uma ação bônus, pode movê-la 6 m e fazer um ataque de magia corpo a corpo: 1d8 + seu modificador de dano de energia."
+    },
+    "casting_time": {
+      "es": "1 acción adicional",
+      "en": "1 bonus action",
+      "pt": "1 ação bônus"
+    },
+    "range": {
+      "es": "18 m",
+      "en": "60 feet",
+      "pt": "18 m"
+    },
+    "concentration": true,
+    "ritual": false,
+    "material": false,
+    "classes": [
+      "cleric"
+    ],
+    "source": "srd-5.2"
+  },
+  {
+    "id": 20,
+    "level": 2,
+    "school": "abjuration",
+    "names": {
+      "es": "Pasar sin rastro",
+      "en": "Pass without Trace",
+      "pt": "Passos sem Pegadas"
+    },
+    "descriptions": {
+      "es": "Un aura de 9 m te rodea durante 1 hora: vos y las criaturas que elijas en ella suman +10 a las pruebas de Sigilo y no dejan rastro.",
+      "en": "You radiate a concealing aura in a 30-foot Emanation for 1 hour. While in the aura, you and each creature you choose have a +10 bonus to Dexterity (Stealth) checks and leave no tracks.",
+      "pt": "Uma aura de 9 m o envolve por 1 hora: você e as criaturas que escolher nela somam +10 em testes de Furtividade e não deixam rastros."
+    },
+    "casting_time": {
+      "es": "1 acción",
+      "en": "1 action",
+      "pt": "1 ação"
+    },
+    "range": {
+      "es": "Personal",
+      "en": "Self",
+      "pt": "Pessoal"
+    },
+    "concentration": true,
+    "ritual": false,
+    "material": true,
+    "classes": [
+      "druid",
+      "ranger"
+    ],
+    "source": "srd-5.2"
+  },
+  {
+    "id": 21,
+    "level": 3,
+    "school": "evocation",
+    "names": {
+      "es": "Bola de fuego",
+      "en": "Fireball",
+      "pt": "Bola de Fogo"
+    },
+    "descriptions": {
+      "es": "Una explosión de llamas en una esfera de 6 m: cada criatura hace una salvación de Destreza y recibe 8d6 de daño de fuego, o la mitad si la supera. +1d6 por cada nivel de espacio por encima de 3.",
+      "en": "A bright streak blossoms into a 20-foot-radius Sphere of flame. Each creature in it makes a Dexterity saving throw, taking 8d6 Fire damage on a failed save or half as much on a success. +1d6 for each spell slot level above 3.",
+      "pt": "Uma explosão de chamas numa esfera de 6 m: cada criatura faz uma salvaguarda de Destreza e sofre 8d6 de dano de fogo, ou metade se passar. +1d6 por nível de espaço acima de 3."
+    },
+    "casting_time": {
+      "es": "1 acción",
+      "en": "1 action",
+      "pt": "1 ação"
+    },
+    "range": {
+      "es": "45 m",
+      "en": "150 feet",
+      "pt": "45 m"
+    },
+    "concentration": false,
+    "ritual": false,
+    "material": true,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
+    "source": "srd-5.2"
+  },
+  {
+    "id": 22,
+    "level": 3,
+    "school": "necromancy",
+    "names": {
+      "es": "Revivir",
+      "en": "Revivify",
+      "pt": "Revivificar"
+    },
+    "descriptions": {
+      "es": "Tocás a una criatura que murió hace menos de 1 minuto: vuelve a la vida con 1 PG. No funciona si murió de vejez ni restaura partes del cuerpo perdidas. Consume un diamante de 300 po.",
+      "en": "You touch a creature that has died within the last minute. It returns to life with 1 Hit Point. It can't restore a creature that died of old age or restore missing body parts. Consumes a diamond worth 300+ GP.",
+      "pt": "Você toca uma criatura que morreu há menos de 1 minuto: ela volta à vida com 1 PV. Não funciona em quem morreu de velhice nem restaura partes perdidas. Consome um diamante de 300 PO."
+    },
+    "casting_time": {
+      "es": "1 acción",
+      "en": "1 action",
+      "pt": "1 ação"
+    },
+    "range": {
+      "es": "Toque",
+      "en": "Touch",
+      "pt": "Toque"
+    },
+    "concentration": false,
+    "ritual": false,
+    "material": true,
+    "classes": [
+      "cleric",
+      "druid",
+      "paladin",
+      "ranger"
+    ],
+    "source": "srd-5.2"
+  },
+  {
+    "id": 23,
+    "level": 3,
+    "school": "conjuration",
+    "names": {
+      "es": "Espíritus guardianes",
+      "en": "Spirit Guardians",
+      "pt": "Guardiões Espirituais"
+    },
+    "descriptions": {
+      "es": "Espíritus protectores te rodean en un aura de 4,5 m durante 10 minutos. Las criaturas que elijas tienen la velocidad a la mitad en el aura y, al entrar o terminar su turno en ella, salvan por Sabiduría o reciben 3d8 de daño radiante o necrótico (mitad si superan).",
+      "en": "Protective spirits flit around you in a 15-foot Emanation for 10 minutes. Creatures you choose have their Speed halved in it, and when one enters or ends its turn there it makes a Wisdom saving throw, taking 3d8 Radiant or Necrotic damage on a failure or half on a success.",
+      "pt": "Espíritos protetores o cercam numa aura de 4,5 m por 10 minutos. Criaturas escolhidas têm deslocamento reduzido à metade nela e, ao entrar ou terminar o turno nela, fazem salvaguarda de Sabedoria ou sofrem 3d8 de dano radiante ou necrótico (metade se passarem)."
+    },
+    "casting_time": {
+      "es": "1 acción",
+      "en": "1 action",
+      "pt": "1 ação"
+    },
+    "range": {
+      "es": "Personal",
+      "en": "Self",
+      "pt": "Pessoal"
+    },
+    "concentration": true,
+    "ritual": false,
+    "material": true,
+    "classes": [
+      "cleric"
+    ],
+    "source": "srd-5.2"
+  }
+]

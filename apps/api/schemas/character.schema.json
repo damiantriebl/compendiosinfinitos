@@ -412,8 +412,9 @@
       "items": {
         "anyOf": [
           {
-            "type": "string",
-            "description": "uid de la base."
+            "type": "integer",
+            "minimum": 1,
+            "description": "Id de la base."
           },
           {
             "type": "object",
@@ -439,8 +440,9 @@
       "items": {
         "anyOf": [
           {
-            "type": "string",
-            "description": "uid de la base."
+            "type": "integer",
+            "minimum": 1,
+            "description": "Id de la base."
           },
           {
             "type": "object",

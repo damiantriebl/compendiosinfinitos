@@ -1,7 +1,7 @@
 /**
  * Referencias a contenido que vive en la base de datos (conjuros, dotes) y rasgos con nombre.
- * En el payload viaja el `uid` (un string) para no gastar tokens; si es homebrew y no está en la base,
- * viaja la información mínima en línea. Los `uid` se resuelven con un `Catalog` que arma la app desde la DB.
+ * En el payload viaja el id entero de la base (`spells: [3, 18]`) para no gastar tokens; si es homebrew y no está
+ * en la base, viaja la información mínima en línea. Los ids se resuelven con un `Catalog` que arma la app desde la DB.
  */
 import { asText } from "./normalize";
 
@@ -21,39 +21,40 @@ export interface SpellInfo {
 
 export interface FeatInfo { name: string; desc?: string }
 
-/** `uid` de la base, o la información en línea si no está en la base. */
-export type SpellRef = string | SpellInfo;
-export type FeatRef = string | FeatInfo;
+/** Id entero de la base, o la información en línea si no está en la base. */
+export type SpellRef = number | SpellInfo;
+export type FeatRef = number | FeatInfo;
 
-/** Lo que la app trae de la base para los `uid` de una ficha. */
+/** Lo que la app trae de la base para los ids de una ficha. */
 export interface Catalog {
-  spells?: Readonly<Record<string, SpellInfo>>;
-  feats?: Readonly<Record<string, FeatInfo>>;
+  spells?: Readonly<Record<number, SpellInfo>>;
+  feats?: Readonly<Record<number, FeatInfo>>;
 }
 
 /** Rasgo con nombre: de clase, de oficio, de monstruo. */
 export interface TraitPayload { name: string; desc?: string }
 
 const items = (raw: unknown): unknown[] => (Array.isArray(raw) ? raw : raw == null ? [] : [raw]);
-const asUid = (x: unknown): string | undefined => {
-  if (typeof x === "number") return String(x);
-  return typeof x === "string" && x.trim() ? x.trim() : undefined;
+/** Id de la base: entero positivo. Tolera `"3"` (un modelo puede mandarlo como texto); `"sp_x"` ya no es id. */
+const asId = (x: unknown): number | undefined => {
+  const n = typeof x === "number" ? x : typeof x === "string" && /^\s*\d+\s*$/.test(x) ? Number(x) : NaN;
+  return Number.isInteger(n) && n >= 1 ? n : undefined;
 };
 const asRecord = (x: unknown): Record<string, unknown> => (x && typeof x === "object" ? (x as Record<string, unknown>) : {});
 
 export function readSpellRefs(raw: unknown, warnings: string[]): SpellRef[] {
-  const seen = new Set<string>();
+  const seen = new Set<number>();
   return items(raw).flatMap((x): SpellRef[] => {
-    const uid = asUid(x);
-    if (uid) {
-      if (seen.has(uid)) return [];
-      seen.add(uid);
-      return [uid];
+    const id = asId(x);
+    if (id !== undefined) {
+      if (seen.has(id)) return [];
+      seen.add(id);
+      return [id];
     }
     const o = asRecord(x);
     const name = asText(o.name, 80);
     if (!name) {
-      warnings.push("spells: conjuro sin uid ni nombre; se descarta.");
+      warnings.push("spells: conjuro sin id ni nombre; se descarta.");
       return [];
     }
     const lvl = Math.round(Number(o.lvl ?? 0));
@@ -74,18 +75,18 @@ export function readSpellRefs(raw: unknown, warnings: string[]): SpellRef[] {
 }
 
 export function readFeatRefs(raw: unknown, warnings: string[]): FeatRef[] {
-  const seen = new Set<string>();
+  const seen = new Set<number>();
   return items(raw).flatMap((x): FeatRef[] => {
-    const uid = asUid(x);
-    if (uid) {
-      if (seen.has(uid)) return [];
-      seen.add(uid);
-      return [uid];
+    const id = asId(x);
+    if (id !== undefined) {
+      if (seen.has(id)) return [];
+      seen.add(id);
+      return [id];
     }
     const o = asRecord(x);
     const name = asText(o.name, 80);
     if (!name) {
-      warnings.push("feats: dote sin uid ni nombre; se descarta.");
+      warnings.push("feats: dote sin id ni nombre; se descarta.");
       return [];
     }
     const desc = asText(o.desc);
@@ -119,5 +120,5 @@ export function readTraits(raw: unknown, field: string, warnings: string[]): Tra
 export const traitsAsText = (traits: readonly TraitPayload[]) =>
   traits.map((t) => (t.desc ? `${t.name}: ${t.desc}` : t.name)).join("\n");
 
-/** Los `uid` de una lista de referencias: lo que hay que pedirle a la base. */
-export const uidsOf = (refs: readonly (string | object)[]) => refs.filter((r): r is string => typeof r === "string");
+/** Los ids de una lista de referencias: lo que hay que pedirle a la base. */
+export const idsOf = (refs: readonly (number | object)[]) => refs.filter((r): r is number => typeof r === "number");

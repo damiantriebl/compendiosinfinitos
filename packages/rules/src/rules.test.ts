@@ -362,23 +362,29 @@ describe("Monster", () => {
 });
 
 describe("Payload v1: refs, overrides and traits", () => {
-  it("spells and feats travel as uid, or inline when homebrew", () => {
+  it("spells and feats travel as integer ids, or inline when homebrew", () => {
     const c = character({
       cls: "wizard",
-      spells: ["sp_fire_bolt", "sp_fire_bolt", { name: "Chispa de fragua", lvl: 1, time: "1 acción", conc: true }],
-      feats: ["ft_alert", { name: "Mano firme", desc: "Ventaja al forjar." }],
+      spells: [10, 10, { name: "Chispa de fragua", lvl: 1, time: "1 acción", conc: true }],
+      feats: [1, { name: "Mano firme", desc: "Ventaja al forjar." }],
     });
-    expect(c.spellUids).toEqual(["sp_fire_bolt"]);
-    expect(c.featUids).toEqual(["ft_alert"]);
-    expect(c.toJSON().spells).toEqual(["sp_fire_bolt", { name: "Chispa de fragua", lvl: 1, time: "1 acción", conc: true }]);
-    expect(c.toJSON().feats).toEqual(["ft_alert", { name: "Mano firme", desc: "Ventaja al forjar." }]);
+    expect(c.spellIds).toEqual([10]);
+    expect(c.featIds).toEqual([1]);
+    expect(c.toJSON().spells).toEqual([10, { name: "Chispa de fragua", lvl: 1, time: "1 acción", conc: true }]);
+    expect(c.toJSON().feats).toEqual([1, { name: "Mano firme", desc: "Ventaja al forjar." }]);
   });
 
-  it("the catalog resolves uids on the sheet; an unknown uid is shown as is", () => {
-    const c = character({ cls: "wizard", spells: ["sp_fire_bolt", "sp_missing"], feats: ["ft_alert"] });
+  it("a numeric string becomes an id; old text uids and zero are dropped with a warning", () => {
+    const c = character({ cls: "wizard", spells: ["3", "sp_fire_bolt", 0] as never });
+    expect(c.spellIds).toEqual([3]);
+    expect(c.warnings.some((w) => w.startsWith("spells:"))).toBe(true);
+  });
+
+  it("the catalog resolves ids on the sheet; an unknown id is shown as is", () => {
+    const c = character({ cls: "wizard", spells: [10, 999], feats: [1] });
     const catalog = {
-      spells: { sp_fire_bolt: { name: "Descarga de fuego", lvl: 0, time: "1 acción", range: "36 m" } },
-      feats: { ft_alert: { name: "Alerta", desc: "+competencia a la iniciativa." } },
+      spells: { 10: { name: "Descarga de fuego", lvl: 0, time: "1 acción", range: "36 m" } },
+      feats: { 1: { name: "Alerta", desc: "+competencia a la iniciativa." } },
     };
     const v = c.toSheetValues({ catalog });
     expect(c.toSheetValues({ catalog, locale: "en" })["cantrips_and_spells.1.level"]).toBe("C");
@@ -387,7 +393,7 @@ describe("Payload v1: refs, overrides and traits", () => {
       "cantrips_and_spells.1.name": "Descarga de fuego",
       "cantrips_and_spells.1.level": "T",
       "cantrips_and_spells.1.range": "36 m",
-      "cantrips_and_spells.2.name": "sp_missing",
+      "cantrips_and_spells.2.name": "999",
       feats: "Alerta: +competencia a la iniciativa.",
     });
     const keys = new Set<string>(FIELDS.map((f) => f.key));

@@ -4,7 +4,7 @@ import { formatDistance } from "./format";
 import { SENSES } from "./monster";
 import { asInt, asList, asObject, asText, findId, readAlignment, readDice, withSign } from "./normalize";
 import {
-  readFeatRefs, readSpellRefs, readTraits, traitFromLine, traitsAsText, uidsOf,
+  readFeatRefs, readSpellRefs, readTraits, traitFromLine, traitsAsText, idsOf,
   type Catalog, type FeatInfo, type FeatRef, type SpellInfo, type SpellRef, type TraitPayload,
 } from "./refs";
 import {
@@ -16,7 +16,7 @@ import {
 
 export type SheetValuesRecord = Record<string, string | boolean>;
 
-/** Opciones de `toSheetValues`: el catálogo resuelve los `uid`; `locale` es el idioma del texto (por defecto `es`). */
+/** Opciones de `toSheetValues`: el catálogo resuelve los ids; `locale` es el idioma del texto (por defecto `es`). */
 export interface SheetValuesOptions { catalog?: Catalog; locale?: Locale }
 
 /** Marca de truco en la columna de nivel de conjuros: T (truco), C (cantrip), T (truque). */
@@ -52,9 +52,9 @@ export interface CharacterPayload extends CreaturePayload {
   gear?: string[];
   /** Rasgos propios (de clase, de oficio…). Los de especie los pone la tabla. */
   traits?: TraitPayload[];
-  /** Dotes: `uid` de la base, o `{ name, desc? }` si es homebrew. */
+  /** Dotes: id de la base, o `{ name, desc? }` si es homebrew. */
   feats?: FeatRef[];
-  /** Conjuros y trucos: `uid` de la base, o los datos mínimos si es homebrew. */
+  /** Conjuros y trucos: id de la base, o los datos mínimos si es homebrew. */
   spells?: SpellRef[];
   look?: string;
   story?: string;
@@ -111,9 +111,9 @@ export class Character extends Creature {
   readonly languages: readonly string[];
   readonly equipment: readonly string[];
   readonly traits: readonly TraitPayload[];
-  /** `uid` de la base o dote en línea. */
+  /** Id de la base o dote en línea. */
   readonly feats: readonly FeatRef[];
-  /** `uid` de la base o conjuro en línea. */
+  /** Id de la base o conjuro en línea. */
   readonly spells: readonly SpellRef[];
   readonly appearance?: string;
   readonly backstory?: string;
@@ -347,7 +347,7 @@ export class Character extends Creature {
       coins: Object.fromEntries(COINS.map((c) => [c, Number(s(c) ?? 0)])),
     } satisfies Partial<Record<keyof CharacterPayload, unknown>>);
     // Nota: armadura y escudo no se reconstruyen (la hoja no los guarda por nombre), y los conjuros y
-    // dotes vuelven como datos en línea, sin su `uid`.
+    // dotes vuelven como datos en línea, sin su id.
   }
 
   // ── Reglas (todo lo calculado) ─────────────────────────────
@@ -483,13 +483,13 @@ export class Character extends Creature {
     return this.speciesData.speed;
   }
 
-  /** `uid` que hay que pedirle a la base antes de `toSheetValues({ catalog })`. */
-  get spellUids(): string[] {
-    return uidsOf(this.spells);
+  /** Ids que hay que pedirle a la base antes de `toSheetValues({ catalog })`. */
+  get spellIds(): number[] {
+    return idsOf(this.spells);
   }
 
-  get featUids(): string[] {
-    return uidsOf(this.feats);
+  get featIds(): number[] {
+    return idsOf(this.feats);
   }
 
   /** "Guerrero" con una sola clase; "Guerrero 3 / Mago 2" en multiclase ("Fighter 3 / Wizard 2" en inglés). */
@@ -533,8 +533,8 @@ export class Character extends Creature {
     if (this.languages.length) payload.langs = [...this.languages];
     if (this.equipment.length) payload.gear = [...this.equipment];
     if (this.traits.length) payload.traits = this.traits.map((t) => ({ ...t }));
-    if (this.feats.length) payload.feats = this.feats.map((f) => (typeof f === "string" ? f : { ...f }));
-    if (this.spells.length) payload.spells = this.spells.map((sp) => (typeof sp === "string" ? sp : { ...sp }));
+    if (this.feats.length) payload.feats = this.feats.map((f) => (typeof f === "number" ? f : { ...f }));
+    if (this.spells.length) payload.spells = this.spells.map((sp) => (typeof sp === "number" ? sp : { ...sp }));
     // Las salvaciones de la clase no viajan: se deducen.
     const classSaves = new Set<Ability>(this.classData.saves);
     const extra = ABILITIES.filter((a) => this.extraSaves.has(a) && !classSaves.has(a));
@@ -550,7 +550,7 @@ export class Character extends Creature {
 
   /**
    * Expande todo a las claves de la hoja de personaje (`@repo/character-sheet`). Las casillas en false se omiten.
-   * `catalog` resuelve los `uid` de conjuros y dotes; un `uid` que no esté se muestra tal cual.
+   * `catalog` resuelve los ids de conjuros y dotes; un id que no esté se muestra tal cual.
    * `locale` (por defecto `es`) elige el idioma de los nombres de tabla, las unidades (pies en inglés,
    * metros en español y portugués) y los textos que se generan.
    */
@@ -603,11 +603,11 @@ export class Character extends Creature {
     });
 
     put("class_features_col1", traitsAsText(this.traits));
-    const feats = this.feats.map((f): FeatInfo => (typeof f === "string" ? (catalog.feats?.[f] ?? { name: f }) : f));
+    const feats = this.feats.map((f): FeatInfo => (typeof f === "number" ? (catalog.feats?.[f] ?? { name: String(f) }) : f));
     put("feats", traitsAsText(feats));
     this.spells.slice(0, SPELL_ROWS).forEach((ref, i) => {
       const row = `cantrips_and_spells.${i + 1}`;
-      const spell: Partial<SpellInfo> & { name: string } = typeof ref === "string" ? (catalog.spells?.[ref] ?? { name: ref }) : ref;
+      const spell: Partial<SpellInfo> & { name: string } = typeof ref === "number" ? (catalog.spells?.[ref] ?? { name: String(ref) }) : ref;
       put(`${row}.name`, spell.name);
       put(`${row}.level`, spell.lvl === undefined ? undefined : spell.lvl === 0 ? CANTRIP_MARK[locale] : spell.lvl);
       put(`${row}.casting_time`, spell.time);

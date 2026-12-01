@@ -50,6 +50,25 @@ fuente única del formato. Las demás columnas se derivan del payload en el serv
 | `payload` | `jsonb` | El payload compacto completo |
 | `created_at`, `updated_at` | `timestamptz` | En UTC; `created_at` tiene índice |
 
+### Catálogo: `spells`, `spell_classes` y `feats`
+
+Conjuros y dotes de la SRD 5.2 (`apps/api/catalog/models.py`). Los ids son **enteros fijos** que salen del archivo
+de datos (`apps/api/seeds/*.json`), sin secuencia y sin reusarse: el payload los referencia (`spells: [3, 18]`) y
+tienen que apuntar a lo mismo en `dev`, `test` y `main`. Como viven dentro del JSONB de `characters`, no hay clave
+foránea desde el personaje. Los textos van por idioma en JSONB (`{ es, en, pt }`), con fallback a `en`.
+
+- `spells`: `id`, `level` (0 = truco), `school`, `names`, `descriptions`, `casting_time`, `range`,
+  `concentration`, `ritual`, `material`, `source`.
+- `spell_classes`: `(spell_id → spells.id, class_id)`, PK compuesta e índice `(class_id, spell_id)`.
+- `feats`: `id`, `category` (`origin`, `general`, `fighting_style`, `epic_boon`), `names`, `descriptions`,
+  `prerequisite`, `source`.
+
+`pnpm db:seed` carga los archivos con un upsert por id (idempotente). Se niega a correr si `DATABASE_URL` no es
+`dev`; `--force` lo permite, por ejemplo en un branch de ensayo.
+
+Contenido de la SRD 5.2 de Wizards of the Coast, licencia [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/).
+Las descripciones del seed son resúmenes, no el texto completo.
+
 ## API (`/personajes`)
 
 | Método y ruta | Qué hace |
@@ -59,6 +78,10 @@ fuente única del formato. Las demás columnas se derivan del payload en el serv
 | `GET /personajes/{id}` | El personaje completo, con el payload → 200 o 404 |
 | `PUT /personajes/{id}` | Reemplaza `payload` y `locale`, y recalcula las columnas → 200 o 404 |
 | `DELETE /personajes/{id}` | 204 o 404 |
+| `GET /conjuros?clase=&nivel_max=&locale=` | `[{ id, level, name, school }]`, ordenado por `(level, id)`: el generador depende de ese orden |
+| `GET /conjuros/{id}?locale=` | Conjuro completo en el idioma pedido, con sus clases → 200 o 404 |
+| `GET /dotes?categoria=&locale=` | `[{ id, category, name }]`, ordenado por id |
+| `GET /dotes/{id}?locale=` | Dote completa → 200 o 404 |
 
 Con el servidor levantado, la documentación interactiva está en `http://localhost:8000/docs`. Las rutas todavía
 no tienen autenticación: hay que sumarla, junto con un dueño por personaje, antes de desplegar.
@@ -72,10 +95,22 @@ Desde `apps/api`:
    `dev`.
 3. **Revisar el archivo a mano.** Alembic no detecta renombres (los toma como borrar y crear) y no sabe convertir
    datos existentes.
-4. `pnpm db:migrate`: aplica en `dev`. Correr `pnpm test`: el fixture lleva `test` a la última migración.
-5. Aplicar en `main` solo con la URL directa de `main`, y solo para ese comando:
+4. `pnpm db:rehearse`: ensaya la migración en un branch efímero copiado de `dev` (ver abajo).
+5. `pnpm db:migrate`: aplica en `dev`. Correr `pnpm test`: el fixture lleva `test` a la última migración.
+6. Aplicar en `main` solo con la URL directa de `main`, y solo para ese comando:
    `DATABASE_URL_UNPOOLED='<url directa de main>' uv run alembic upgrade head`.
-6. Verificar con el MCP de Neon: `compare_database_schema` de `dev` contra `main` tiene que dar un diff vacío.
+7. Verificar con el MCP de Neon: `compare_database_schema` de `dev` contra `main` tiene que dar un diff vacío.
 
 Si se cambia el esquema de una tabla con datos, conviene hacer un snapshot o una branch de respaldo de `main`
-antes del paso 5.
+antes del paso 6.
+
+### Ensayo (`pnpm db:rehearse`)
+
+`apps/api/scripts/rehearse_migration.py` crea el branch `rehearsal-<fecha>` desde `dev`, con sus datos, y corre
+`alembic upgrade head`, `alembic check` (falla si hay modelos cambiados sin migración), `alembic downgrade -1` y
+otra vez `upgrade head`. Al final borra el branch, salga bien o mal, y sale con código 1 si algún paso falló.
+
+- `--parent main`: ensaya contra una copia de producción, antes del paso 6.
+- `--keep`: conserva el branch para inspeccionarlo (hay que borrarlo a mano).
+
+Necesita `NEON_API_KEY` en `.env` (consola de Neon → Account settings → API keys).

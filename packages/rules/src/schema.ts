@@ -69,10 +69,10 @@ export function characterPayloadSchema(): Schema {
       langs: list(str()),
       gear: list(str()),
       traits: list(trait, "Rasgos propios. Los de especie no: salen de la tabla."),
-      feats: list({ anyOf: [str("uid de la base."), obj({ name: str(), desc: str() }, ["name"], "Dote homebrew.")] }),
+      feats: list({ anyOf: [{ type: "integer", minimum: 1, description: "Id de la base." }, obj({ name: str(), desc: str() }, ["name"], "Dote homebrew.")] }),
       spells: list({
         anyOf: [
-          str("uid de la base."),
+          { type: "integer", minimum: 1, description: "Id de la base." },
           obj({
             name: str(), lvl: int(0, 9, "0 es truco."), time: str(), range: str(),
             conc: { type: "boolean" }, ritual: { type: "boolean" }, mat: { type: "boolean" }, notes: str(),

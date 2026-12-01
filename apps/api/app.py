@@ -2,10 +2,13 @@
 
 from fastapi import FastAPI
 
+from catalog.routes import feats_router, spells_router
 from characters.routes import router as characters_router
 
 app = FastAPI(title="Compendios Infinitos API")
 app.include_router(characters_router)
+app.include_router(spells_router)
+app.include_router(feats_router)
 
 
 @app.get("/health")
