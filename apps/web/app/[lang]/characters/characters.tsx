@@ -14,6 +14,7 @@ import { WavyRule } from "../_compendium/decorations";
 import type { Dictionary } from "../dictionaries";
 import { AGES, DISPOSITIONS, filledValues, MAX_TONES, SETTINGS, TONES, type Tone } from "./contract";
 import { handwriting } from "./fonts";
+import { saveCharacter } from "./actions";
 import { generateCharacter } from "./generate";
 
 /**
@@ -45,12 +46,32 @@ export function Characters({ initialOpen = false, locale, dict }: CharactersProp
   // Lo que hay escrito en la hoja ahora mismo. Es un ref: leerlo solo hace falta al generar.
   const sheetRef = useRef<SheetValues>({});
   const formId = useId();
+  // Id en la base del personaje abierto: sin id, "Guardar" crea; con id, reemplaza.
+  const [savedId, setSavedId] = useState<string | null>(null);
+  const [saveStatus, setSaveStatus] = useState<string | null>(null);
+  const [saving, startSaving] = useTransition();
 
   function load(next: SheetValues, text: string | null) {
     sheetRef.current = next;
     setValues(next);
     setVersion((n) => n + 1);
     setSummary(text);
+    // Una hoja nueva es otro personaje.
+    setSavedId(null);
+    setSaveStatus(null);
+  }
+
+  function save() {
+    setSaveStatus(null);
+    startSaving(async () => {
+      const result = await saveCharacter(filledValues(sheetRef.current), locale, savedId ?? undefined);
+      if (!result.ok) {
+        setSaveStatus(result.error);
+        return;
+      }
+      setSavedId(result.id);
+      setSaveStatus(dict.saved);
+    });
   }
 
   function toggleTone(tone: Tone) {
@@ -106,6 +127,9 @@ export function Characters({ initialOpen = false, locale, dict }: CharactersProp
           <p aria-live="polite" className="eyebrow m-0 min-h-[1lh] text-oxblood">
             {summary}
           </p>
+          <p role="status" className="m-0 min-h-[1lh] text-ink-soft">
+            {saveStatus}
+          </p>
         </div>
         <div className="flex flex-wrap gap-3">
           {Object.keys(values).length > 0 && (
@@ -113,6 +137,9 @@ export function Characters({ initialOpen = false, locale, dict }: CharactersProp
               {dict.blankSheet}
             </Button>
           )}
+          <Button variant="outline" onClick={save} disabled={saving}>
+            {saving ? dict.saving : dict.save}
+          </Button>
           <Button size="lg" onClick={() => setOpen(true)}>
             <Sparkles aria-hidden="true" />
             {dict.generateWithAi}

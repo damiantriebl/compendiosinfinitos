@@ -87,6 +87,9 @@
     "eyebrow": "Tomo principal",
     "lede": "Personajes de cualquier clase para tu mesa: describí a quién necesitás y el compendio completa su hoja. También podés llenarla a mano.",
     "blankSheet": "Hoja en blanco",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "saved": "Guardado en el compendio.",
     "generateWithAi": "Generar con IA",
     "drawer": {
       "eyebrow": "Generador",

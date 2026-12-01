@@ -87,6 +87,9 @@
     "eyebrow": "Main tome",
     "lede": "Characters of any class for your table: describe who you need and the compendium fills in their sheet. You can also fill it in by hand.",
     "blankSheet": "Blank sheet",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved to the compendium.",
     "generateWithAi": "Generate with AI",
     "drawer": {
       "eyebrow": "Generator",
