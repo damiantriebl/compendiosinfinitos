@@ -1,11 +1,11 @@
-# Arranca todo el monorepo en modo dev (web :3000, docs :3001, api :8000).
+# Arranca todo el monorepo en modo dev (web :3000, api :8000).
 # Uso: pnpm dev:all   (o: pwsh -File scripts/dev.ps1)
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
-$ports = 3000, 3001, 8000
+$ports = 3000, 8000
 
 # 1. Liberar puertos ocupados por procesos huérfanos de este proyecto.
 foreach ($port in $ports) {
@@ -46,6 +46,6 @@ if (-not (Test-Path (Join-Path $root 'apps/api/.venv'))) {
 }
 
 # 4. Levantar todo con turbo.
-Write-Host "`nweb  -> http://localhost:3000`ndocs -> http://localhost:3001`napi  -> http://127.0.0.1:8000`n" -ForegroundColor Green
+Write-Host "`nweb  -> http://localhost:3000`napi  -> http://127.0.0.1:8000`n" -ForegroundColor Green
 # --ui=stream: la TUI de turbo crashea (0xC0000409) cuando se anida pnpm -> pwsh -> pnpm.
 pnpm exec turbo run dev --ui=stream
