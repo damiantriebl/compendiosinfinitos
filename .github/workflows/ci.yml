@@ -1,0 +1,61 @@
+# CI: lint, tipos, tests y build de todo el monorepo en cada PR y en main.
+# El deploy lo hace la integración de Git de Vercel; este workflow solo valida.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    name: Web y paquetes (Node)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+
+      # pnpm toma la versión de `packageManager` del package.json raíz.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # La API (Python) va en su propio job; acá se excluye del grafo de turbo.
+      - name: Lint, tipos, tests y build
+        run: pnpm exec turbo run lint check-types test build --filter=!@repo/api
+
+  api:
+    name: API (Python)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: apps/api/uv.lock
+
+      - run: uv sync --locked
+
+      # Sin TEST_DATABASE_URL los tests que tocan la base se saltean;
+      # esos corren contra un branch efímero en el workflow `neon-preview`.
+      - name: Tests unitarios
+        run: uv run pytest

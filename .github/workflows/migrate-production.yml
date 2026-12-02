@@ -1,0 +1,44 @@
+# Ambiente production: al mergear a main se aplican las migraciones de Alembic
+# en el branch de producción de Neon. Vercel despliega en paralelo, así que las
+# migraciones tienen que ser compatibles hacia atrás (expand/contract).
+name: Migrar producción
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/api/migrations/**"
+  workflow_dispatch:
+
+concurrency:
+  group: migrate-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  migrate:
+    name: alembic upgrade head
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # El environment guarda los secretos de producción y permite exigir aprobación.
+    environment: production
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: apps/api/uv.lock
+
+      - run: uv sync --locked
+
+      - name: Aplicar migraciones
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: uv run alembic upgrade head
