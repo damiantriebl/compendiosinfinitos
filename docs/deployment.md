@@ -18,8 +18,12 @@ El deploy lo hace la **integración de Git de Vercel**: cada push a un PR crea p
   y los tests de la API con `uv`.
 - **`neon-preview.yml`**: en PRs que tocan `apps/api/**`. Crea el branch `preview/pr-N` a partir de `main`,
   aplica las migraciones de Alembic y corre los tests de la API contra esa base. Al cerrar el PR lo borra.
-- **`migrate-production.yml`**: al mergear a `main` cambios en `apps/api/migrations/**` (o a mano desde
-  Actions). Corre `alembic upgrade head` sobre Neon `main` usando el environment `production` de GitHub.
+- **`migrate-production.yml`**: al mergear a `main` cambios en `apps/api/migrations/**` o `apps/api/seeds/**`
+  (o a mano desde Actions). Corre `alembic upgrade head` y carga el catálogo (`scripts/seed.py --force`, un
+  upsert idempotente) sobre Neon `main` usando el environment `production` de GitHub.
+
+`main` está protegida con el ruleset **Proteger main**: solo entra por PR con squash, con los checks
+`Web y paquetes (Node)` y `API (Python)` en verde y la rama al día; sin force push ni borrado.
 
 Vercel y la migración de producción corren en paralelo, así que **toda migración tiene que ser compatible
 hacia atrás** (expand/contract): primero se agrega, después se deja de usar y recién en otro PR se borra.

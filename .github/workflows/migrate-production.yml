@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - "apps/api/migrations/**"
+      - "apps/api/seeds/**"
   workflow_dispatch:
 
 concurrency:
@@ -42,3 +43,10 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: uv run alembic upgrade head
+
+      # El catálogo (conjuros y dotes de la SRD) es contenido de referencia, no datos de
+      # usuarios: el seed es un upsert por id, así que correrlo de nuevo es seguro.
+      - name: Cargar catálogo
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: uv run python scripts/seed.py --force
