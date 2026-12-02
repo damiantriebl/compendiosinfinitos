@@ -1,0 +1,242 @@
+{
+  "site": {
+    "name": "Compendios Infinitos",
+    "description": "Characters, forge, herbarium, arcana and bestiary for your tabletop game, all in one compendium."
+  },
+  "header": {
+    "tomesNav": "The tomes",
+    "createCharacter": "Create a character",
+    "signIn": "Sign in",
+    "language": "Language"
+  },
+  "footer": {
+    "backToTop": "Back to top"
+  },
+  "tomes": {
+    "openTome": "Open tome",
+    "featured": "Main tome",
+    "generateWithAi": "Generate with AI",
+    "blankSheet": "Blank sheet",
+    "characters": {
+      "name": "Characters",
+      "description": "Characters of any class for your table, with a full character sheet.",
+      "contents": "Blacksmiths, innkeepers, warriors, rangers and druids, generated with their character sheet."
+    },
+    "forge": {
+      "name": "Forge",
+      "description": "Weapons, armor and ironwork.",
+      "contents": "Swords, shields, mail and everything else that comes off the anvil."
+    },
+    "herbarium": {
+      "name": "Herbarium",
+      "description": "Plants, poisons and plasms.",
+      "contents": "Herbs, roots, poisons, salves and plasms."
+    },
+    "arcana": {
+      "name": "Arcana",
+      "description": "Spells, rituals and relics.",
+      "contents": "Spells, formulas, rituals and enchanted items."
+    },
+    "bestiary": {
+      "name": "Bestiary",
+      "description": "Creatures, spirits and beasts.",
+      "contents": "Creatures, spirits and beasts, each with its stat block and plate."
+    }
+  },
+  "home": {
+    "eyebrow": "General index",
+    "titleTop": "Compendios",
+    "titleBottom": "Infinitos",
+    "lede": "Characters, forge, herbarium, arcana and bestiary for your tabletop game, all in one compendium.",
+    "createCharacter": "Create a character",
+    "openTomes": "Open the tomes",
+    "tomesTitle": "The tomes",
+    "tomesEyebrow": "Five tomes, one compendium",
+    "bestiaryTitle": "From the bestiary",
+    "allCreatures": "See all creatures",
+    "openEntry": "Open entry",
+    "plate": "Creature illustration",
+    "lamplighter": {
+      "name": "Lamplighter",
+      "tags": ["Lesser spirit", "Roads and crossroads", "Active at dusk"],
+      "description": "She lights the lanterns at crossroads no one remembers anymore. Whoever follows her light always arrives, though not always where they meant to go.",
+      "note": "She won't attack if greeted by her trade. She'll take oil, a wick or a story in exchange for pointing the way; she lies once to every traveler, and never says when."
+    },
+    "ashwalker": {
+      "name": "Ashwalker",
+      "tag": "Greater beast · Salt flats",
+      "description": "It walks across the salt without leaving a trace. Caravans leave fresh water at the cairns so it won't follow them.",
+      "note": "It sees through the trembling of the ground, not with its eyes. To it, whoever stands still is part of the landscape."
+    }
+  },
+  "tome": {
+    "eyebrow": "Tome",
+    "comingSoon": "Coming soon",
+    "comingSoonText": "This tome is still being written. Here you'll be able to create and save:",
+    "back": "Back to the tomes"
+  },
+  "signIn": {
+    "title": "Sign in",
+    "description": "Compendium accounts, coming soon.",
+    "text": "Accounts are still in the works. Soon you'll be able to sign in to save your characters and your tomes.",
+    "back": "Back to the compendium"
+  },
+  "characters": {
+    "title": "Characters",
+    "description": "Generate characters for your tabletop game, each with a complete character sheet.",
+    "eyebrow": "Main tome",
+    "lede": "Characters of any class for your table: describe who you need and the compendium fills in their sheet. You can also fill it in by hand.",
+    "blankSheet": "Blank sheet",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved to the compendium.",
+    "generateWithAi": "Generate with AI",
+    "drawer": {
+      "eyebrow": "Generator",
+      "title": "New character",
+      "description": "Tell us who you are looking for. Anything left on “Let the AI decide” gets made up.",
+      "keepTitle": "Whatever is already on the sheet stays.",
+      "keepBody": "If you wrote the name, species or level, they are kept as is: the AI only fills in what is empty. To start from scratch, use “Blank sheet”.",
+      "descriptionLabel": "Description",
+      "descriptionPlaceholder": "One-eyed blacksmith from a mining village, wary of wizards…",
+      "letAiDecide": "Let the AI decide",
+      "setting": "Setting",
+      "disposition": "Attitude",
+      "age": "Age",
+      "tone": "Tone",
+      "toneHint": "Pick up to 3 tones to combine, or none and let the AI decide.",
+      "submit": "Generate character",
+      "generating": "Generating…",
+      "trialNotice": "Preview version: the generator doesn't use real AI yet.",
+      "invalidSheet": "The generated sheet isn't valid. Please try again."
+    },
+    "options": {
+      "setting": {
+        "village": "Village",
+        "city": "City",
+        "port": "Port",
+        "road": "Road",
+        "frontier": "Frontier",
+        "underworld": "Underworld"
+      },
+      "disposition": {
+        "friendly": "Friendly",
+        "helpful": "Helpful",
+        "wary": "Wary",
+        "indifferent": "Indifferent",
+        "greedy": "Greedy",
+        "hostile": "Hostile"
+      },
+      "age": {
+        "young": "Young",
+        "adult": "Adult",
+        "elder": "Elder"
+      },
+      "tone": {
+        "everyday": "Everyday",
+        "quaint": "Quaint",
+        "grim": "Grim",
+        "mysterious": "Mysterious",
+        "comic": "Comic",
+        "heroic": "Heroic",
+        "tragic": "Tragic",
+        "sinister": "Sinister",
+        "whimsical": "Whimsical",
+        "melancholic": "Melancholic",
+        "gritty": "Gritty",
+        "warm": "Warm"
+      }
+    }
+  },
+  "sheetDev": {
+    "primitivesTitle": "Sheet primitives",
+    "primitivesDescription": "Showcase of the building blocks used to draw the character sheet.",
+    "abilitiesTitle": "Sheet: abilities (development)",
+    "headerTitle": "Sheet: header (development)",
+    "devDescription": "Character sheet development page.",
+    "sample": {
+      "background": "Sage",
+      "class": "Wizard",
+      "species": "Elf",
+      "subclass": "Diviner",
+      "speed": "30 ft",
+      "features": "Arcane Recovery. Once per day, when you finish a Short Rest, you regain expended spell slots with a combined level equal to no more than half your Wizard level.\n\nPortent. When you finish a Long Rest, roll two d20s and record the numbers. You can replace any attack roll, saving throw or ability check made by you or a creature you can see.\n\nExpert Divination. When you cast a Divination spell of level 2 or higher using a spell slot, you regain one expended spell slot of a lower level.\n\nThe Third Eye. As a Bonus Action, choose Darkvision, Ethereal Sight, Greater Comprehension or See Invisibility until your next rest.\n\nThis text keeps going and going so the box overflows and the marker shows up in the bottom-right corner.",
+      "featuresCol2": "Spellcasting. Intelligence is your spellcasting ability.",
+      "speciesTraits": "Darkvision 60 ft.\nFey Ancestry.\nTrance.",
+      "feats": "Alert\nMagic Initiate (Cleric)",
+      "weapons": "Simple weapons",
+      "tools": "Calligrapher's Supplies"
+    },
+    "primitives": {
+      "showcase": "Primitives showcase",
+      "characterName": "Character name",
+      "background": "Background",
+      "class": "Class",
+      "species": "Species",
+      "subclass": "Subclass",
+      "level": "Level",
+      "xp": "XP",
+      "experiencePoints": "Experience points",
+      "armorClassLine1": "Armor",
+      "armorClassLine2": "class",
+      "armorClass": "Armor Class",
+      "shield": "Shield",
+      "hitPoints": "Hit points",
+      "current": "Current",
+      "temp": "Temp",
+      "max": "Max",
+      "hitPointsCurrent": "Current hit points",
+      "hitPointsTemp": "Temporary hit points",
+      "hitPointsMax": "Maximum hit points",
+      "deathSaves": "Death\nsaves",
+      "successes": "Successes",
+      "failures": "Failures",
+      "success": "Success {n}",
+      "failure": "Failure {n}",
+      "strength": "Strength",
+      "wisdom": "Wisdom",
+      "athletics": "Athletics",
+      "medicine": "Medicine",
+      "perception": "Perception",
+      "insight": "Insight",
+      "score": "Score",
+      "savingThrow": "Saving throw",
+      "modifierOf": "{name} modifier",
+      "scoreOf": "{name} score",
+      "saveProficiencyOf": "{name} saving throw proficiency",
+      "saveOf": "{name} saving throw",
+      "proficiencyIn": "{name} proficiency",
+      "heroicInspiration": "Heroic inspiration",
+      "heroicInspirationHeading": "Heroic\ninspiration",
+      "initiative": "Initiative",
+      "speed": "Speed",
+      "size": "Size",
+      "passivePerception": "Passive perception",
+      "classFeatures": "Class features",
+      "classFeaturesColumn": "Class features, column {n}",
+      "training": "Equipment training & proficiencies",
+      "armor": "Armor",
+      "armorTypes": ["Light", "Medium", "Heavy", "Shields"],
+      "armorTraining": ["Light armor", "Medium armor", "Heavy armor", "Shields"],
+      "weapons": "Weapons",
+      "tools": "Tools",
+      "speciesTraits": "Species traits",
+      "feats": "Feats",
+      "variants": "Variants",
+      "bevel0": "bevel 0",
+      "bevel3": "bevel 3",
+      "bevel9": "bevel 9, double, 1.5 pt",
+      "medallion": "medallion",
+      "simpleShield": "simple shield",
+      "circleNoBox": "circle without box",
+      "gridAndDots": "grid and dots",
+      "markersNote": "Markers: empty, checked, expertise; focus with Tab",
+      "circleEmpty": "Empty circle",
+      "circleFilled": "Checked circle",
+      "circleExpertise": "Circle with expertise",
+      "diamondEmpty": "Empty diamond",
+      "diamondFilled": "Checked diamond",
+      "diamondExpertise": "Diamond with expertise"
+    }
+  }
+}

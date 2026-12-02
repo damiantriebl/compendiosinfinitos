@@ -1,0 +1,30 @@
+@import "./primitives/primitives.css";
+/* Tokens y base de la hoja. Monocromo, Montserrat. La fuente la carga la app (next/font) en --sheet-font. */
+.sheet {
+  --sheet-paper: #fbfaf7;
+  --sheet-ink: #1a1a1a;
+  --sheet-line: #8c8c8c;
+  --sheet-line-soft: #c9c9c9;
+  --sheet-grid: #d9d9d9;
+  --sheet-focus: #fff1b8;
+  font-family: var(--sheet-font, "Montserrat"), Arial, sans-serif;
+  color: var(--sheet-ink);
+}
+
+.sheet-page {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 603.12 / 774;
+  container-type: inline-size;
+  background: var(--sheet-paper);
+  overflow: hidden;
+  /* 1 pt de la página, escalado al ancho real. */
+  --sheet-pt: calc(100cqw / 603.12);
+}
+
+@media print {
+  .sheet-page {
+    background: #fff;
+    break-after: page;
+  }
+}

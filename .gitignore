@@ -36,3 +36,9 @@ yarn-error.log*
 # Misc
 .DS_Store
 *.pem
+test-results
+playwright-report
+__pycache__
+
+# Capturas y logs del MCP de Playwright (revisiones visuales)
+.playwright-mcp

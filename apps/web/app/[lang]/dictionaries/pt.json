@@ -1,0 +1,242 @@
+{
+  "site": {
+    "name": "Compendios Infinitos",
+    "description": "Personagens, forja, herbário, arcana e bestiário para a sua mesa de RPG, em um só compêndio."
+  },
+  "header": {
+    "tomesNav": "Os tomos",
+    "createCharacter": "Criar personagem",
+    "signIn": "Entrar",
+    "language": "Idioma"
+  },
+  "footer": {
+    "backToTop": "Voltar ao topo"
+  },
+  "tomes": {
+    "openTome": "Abrir tomo",
+    "featured": "Tomo principal",
+    "generateWithAi": "Gerar com IA",
+    "blankSheet": "Ficha em branco",
+    "characters": {
+      "name": "Personagens",
+      "description": "Personagens de qualquer classe para a sua mesa, com ficha completa.",
+      "contents": "Ferreiras, estalajadeiros, guerreiros, patrulheiros e druidas, gerados com a sua ficha de personagem."
+    },
+    "forge": {
+      "name": "Forja",
+      "description": "Armas, armaduras e ferragens.",
+      "contents": "Espadas, escudos, cotas de malha e tudo o que sai da bigorna."
+    },
+    "herbarium": {
+      "name": "Herbário",
+      "description": "Plantas, venenos e plasmas.",
+      "contents": "Ervas, raízes, venenos, unguentos e plasmas."
+    },
+    "arcana": {
+      "name": "Arcana",
+      "description": "Magias, rituais e relíquias.",
+      "contents": "Magias, fórmulas, rituais e itens encantados."
+    },
+    "bestiary": {
+      "name": "Bestiário",
+      "description": "Criaturas, espíritos e feras.",
+      "contents": "Criaturas, espíritos e feras, com sua ficha e sua prancha."
+    }
+  },
+  "home": {
+    "eyebrow": "Índice geral",
+    "titleTop": "Compendios",
+    "titleBottom": "Infinitos",
+    "lede": "Personagens, forja, herbário, arcana e bestiário para a sua mesa de RPG, em um só compêndio.",
+    "createCharacter": "Criar um personagem",
+    "openTomes": "Abrir os tomos",
+    "tomesTitle": "Os tomos",
+    "tomesEyebrow": "Cinco tomos, um compêndio",
+    "bestiaryTitle": "Do bestiário",
+    "allCreatures": "Ver todas as criaturas",
+    "openEntry": "Abrir ficha",
+    "plate": "Ilustração da criatura",
+    "lamplighter": {
+      "name": "Faroleira",
+      "tags": ["Espírito menor", "Caminhos e encruzilhadas", "Ativa ao anoitecer"],
+      "description": "Acende os lampiões das encruzilhadas de que ninguém mais se lembra. Quem segue a sua luz sempre chega, ainda que não aonde queria.",
+      "note": "Não ataca se for cumprimentada pelo seu ofício. Aceita óleo, pavio ou uma história em troca de apontar o caminho; mente uma vez para cada viajante, e nunca avisa quando."
+    },
+    "ashwalker": {
+      "name": "Cinzento",
+      "tag": "Fera maior · Salinas",
+      "description": "Caminha sobre o sal sem deixar rastro. As caravanas deixam água doce nos marcos de pedra para que ele não as siga.",
+      "note": "Enxerga pelo tremor do chão, não pelos olhos. Para ele, quem fica parado é parte da paisagem."
+    }
+  },
+  "tome": {
+    "eyebrow": "Tomo",
+    "comingSoon": "Em preparação",
+    "comingSoonText": "Este tomo ainda está sendo escrito. Aqui você vai poder criar e guardar:",
+    "back": "Voltar aos tomos"
+  },
+  "signIn": {
+    "title": "Entrar",
+    "description": "As contas do compêndio, em preparação.",
+    "text": "As contas ainda estão em preparação. Em breve você vai poder entrar para guardar seus personagens e seus tomos.",
+    "back": "Voltar ao compêndio"
+  },
+  "characters": {
+    "title": "Personagens",
+    "description": "Gere personagens para a sua mesa de RPG, com a ficha de personagem completa.",
+    "eyebrow": "Tomo principal",
+    "lede": "Personagens de qualquer classe para a sua mesa: descreva quem você precisa e o compêndio completa a ficha. Você também pode preenchê-la à mão.",
+    "blankSheet": "Ficha em branco",
+    "save": "Salvar",
+    "saving": "Salvando…",
+    "saved": "Salvo no compêndio.",
+    "generateWithAi": "Gerar com IA",
+    "drawer": {
+      "eyebrow": "Gerador",
+      "title": "Novo personagem",
+      "description": "Conte quem você procura. O que ficar em “A IA decide” é inventado.",
+      "keepTitle": "O que já está na ficha fica.",
+      "keepBody": "Se você escreveu o nome, a espécie ou o nível, eles são mantidos como estão: a IA só completa o que está vazio. Para começar do zero, use “Ficha em branco”.",
+      "descriptionLabel": "Descrição",
+      "descriptionPlaceholder": "Ferreira caolha de uma vila mineradora, desconfia de magos…",
+      "letAiDecide": "A IA decide",
+      "setting": "Ambiente",
+      "disposition": "Atitude",
+      "age": "Idade",
+      "tone": "Tom",
+      "toneHint": "Escolha até 3 tons para combinar, ou nenhum e deixe a IA decidir.",
+      "submit": "Gerar personagem",
+      "generating": "Gerando…",
+      "trialNotice": "Versão de teste: por enquanto o gerador não usa IA de verdade.",
+      "invalidSheet": "A ficha gerada não é válida. Tente de novo."
+    },
+    "options": {
+      "setting": {
+        "village": "Aldeia",
+        "city": "Cidade",
+        "port": "Porto",
+        "road": "Estrada",
+        "frontier": "Fronteira",
+        "underworld": "Submundo"
+      },
+      "disposition": {
+        "friendly": "Amigável",
+        "helpful": "Prestativa",
+        "wary": "Desconfiada",
+        "indifferent": "Indiferente",
+        "greedy": "Interesseira",
+        "hostile": "Hostil"
+      },
+      "age": {
+        "young": "Jovem",
+        "adult": "Adulto",
+        "elder": "Idoso"
+      },
+      "tone": {
+        "everyday": "Cotidiano",
+        "quaint": "Pitoresco",
+        "grim": "Sombrio",
+        "mysterious": "Misterioso",
+        "comic": "Cômico",
+        "heroic": "Heroico",
+        "tragic": "Trágico",
+        "sinister": "Sinistro",
+        "whimsical": "Extravagante",
+        "melancholic": "Melancólico",
+        "gritty": "Cru",
+        "warm": "Acolhedor"
+      }
+    }
+  },
+  "sheetDev": {
+    "primitivesTitle": "Primitivas da ficha",
+    "primitivesDescription": "Mostruário das peças com que a ficha de personagem é desenhada.",
+    "abilitiesTitle": "Ficha: atributos (desenvolvimento)",
+    "headerTitle": "Ficha: cabeçalho (desenvolvimento)",
+    "devDescription": "Página de desenvolvimento da ficha de personagem.",
+    "sample": {
+      "background": "Sábia",
+      "class": "Maga",
+      "species": "Elfa",
+      "subclass": "Adivinhação",
+      "speed": "9 m",
+      "features": "Recuperação Arcana. Uma vez por dia, ao terminar um Descanso Curto, você recupera espaços de magia gastos cujo nível combinado seja igual ou menor que a metade do seu nível de Mago.\n\nPortento. Ao terminar um Descanso Longo, role dois d20 e anote os resultados. Você pode substituir qualquer jogada de ataque, teste de resistência ou teste de atributo feito por você ou por uma criatura que você possa ver.\n\nAdivinhação Especializada. Quando você conjura uma magia de Adivinhação de nível 2 ou superior usando um espaço, recupera um espaço gasto de nível inferior.\n\nO Terceiro Olho. Como Ação Bônus, escolha Visão no Escuro, Visão Etérea, Compreensão Maior ou Ver o Invisível até o seu próximo descanso.\n\nEste texto continua e continua para que a caixa transborde e apareça a marca no canto inferior direito.",
+      "featuresCol2": "Conjuração. Inteligência como atributo de conjuração.",
+      "speciesTraits": "Visão no Escuro 18 m.\nAncestralidade Feérica.\nTranse.",
+      "feats": "Alerta\nIniciado em Magia (Clérigo)",
+      "weapons": "Armas simples",
+      "tools": "Suprimentos de Caligrafia"
+    },
+    "primitives": {
+      "showcase": "Mostruário de primitivas",
+      "characterName": "Nome do personagem",
+      "background": "Antecedente",
+      "class": "Classe",
+      "species": "Espécie",
+      "subclass": "Subclasse",
+      "level": "Nível",
+      "xp": "XP",
+      "experiencePoints": "Pontos de experiência",
+      "armorClassLine1": "Classe de",
+      "armorClassLine2": "armadura",
+      "armorClass": "Classe de Armadura",
+      "shield": "Escudo",
+      "hitPoints": "Pontos de Vida",
+      "current": "Atuais",
+      "temp": "Temp",
+      "max": "Máx.",
+      "hitPointsCurrent": "Pontos de Vida atuais",
+      "hitPointsTemp": "Pontos de Vida temporários",
+      "hitPointsMax": "Pontos de Vida máximos",
+      "deathSaves": "Testes contra\na morte",
+      "successes": "Sucessos",
+      "failures": "Falhas",
+      "success": "Sucesso {n}",
+      "failure": "Falha {n}",
+      "strength": "Força",
+      "wisdom": "Sabedoria",
+      "athletics": "Atletismo",
+      "medicine": "Medicina",
+      "perception": "Percepção",
+      "insight": "Intuição",
+      "score": "Valor",
+      "savingThrow": "Teste de resistência",
+      "modifierOf": "Modificador de {name}",
+      "scoreOf": "Valor de {name}",
+      "saveProficiencyOf": "Proficiência em teste de resistência de {name}",
+      "saveOf": "Teste de resistência de {name}",
+      "proficiencyIn": "Proficiência em {name}",
+      "heroicInspiration": "Inspiração heroica",
+      "heroicInspirationHeading": "Inspiração\nheroica",
+      "initiative": "Iniciativa",
+      "speed": "Deslocamento",
+      "size": "Tamanho",
+      "passivePerception": "Percepção passiva",
+      "classFeatures": "Características de classe",
+      "classFeaturesColumn": "Características de classe, coluna {n}",
+      "training": "Treinamento e proficiências",
+      "armor": "Armaduras",
+      "armorTypes": ["Leves", "Médias", "Pesadas", "Escudos"],
+      "armorTraining": ["Armadura leve", "Armadura média", "Armadura pesada", "Escudos"],
+      "weapons": "Armas",
+      "tools": "Ferramentas",
+      "speciesTraits": "Traços de espécie",
+      "feats": "Talentos",
+      "variants": "Variantes",
+      "bevel0": "bisel 0",
+      "bevel3": "bisel 3",
+      "bevel9": "bisel 9, duplo, 1,5 pt",
+      "medallion": "medalhão",
+      "simpleShield": "escudo simples",
+      "circleNoBox": "círculo sem caixa",
+      "gridAndDots": "grade e pontos",
+      "markersNote": "Marcadores: vazio, marcado, especialização; foco com Tab",
+      "circleEmpty": "Círculo vazio",
+      "circleFilled": "Círculo marcado",
+      "circleExpertise": "Círculo com especialização",
+      "diamondEmpty": "Losango vazio",
+      "diamondFilled": "Losango marcado",
+      "diamondExpertise": "Losango com especialização"
+    }
+  }
+}

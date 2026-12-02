@@ -1,0 +1,404 @@
+/*
+ * Compendios Infinitos — estilos propios de la app web.
+ * Tokens, tipografía, botones, tarjetas y superficies de pergamino viven en el design system (@repo/ui).
+ * Acá queda solo el layout de las páginas y la decoración que no es un componente.
+ * Todo va en @layer components para que las utilidades de Tailwind puedan pisarlo.
+ */
+@import "@repo/ui/globals.css";
+
+@theme {
+  --container-compendium: 1248px;
+}
+
+@layer base {
+  html,
+  body {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  /* ── Marco común ─────────────────────────────────────────── */
+  .ci-frame {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ci-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .ci-layer--back {
+    z-index: 0;
+  }
+  .ci-layer--grain {
+    z-index: 5;
+  }
+
+  .ci-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: var(--container-compendium);
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+
+  /* ── Nota en papiro del generador: lo de la ficha se conserva ── */
+  /* Trozo de papiro rasgado y un poco torcido, escrito a mano. El borde roto sale del filtro ci-deckle. */
+  .ci-papyrus {
+    position: relative;
+    isolation: isolate;
+    margin: 6px 4px 12px;
+    padding: 16px 20px 18px;
+    rotate: -1.2deg;
+    color: #3a2a17;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.15;
+    text-wrap: pretty;
+  }
+  .ci-papyrus strong {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--oxblood);
+    font-size: 25px;
+    font-weight: 700;
+  }
+  .ci-papyrus__paper {
+    z-index: -1;
+  }
+  /* Papiro: fibras horizontales y verticales cruzadas sobre un tono más dorado que el pergamino. */
+  .ci-papyrus__paper::before {
+    background:
+      repeating-linear-gradient(0deg, rgba(120, 88, 40, 0.1) 0 1px, transparent 1px 5px),
+      repeating-linear-gradient(90deg, rgba(120, 88, 40, 0.035) 0 2px, transparent 2px 17px),
+      radial-gradient(ellipse at 30% 40%, #efdcab 0%, #e3c98f 70%, #d6b97a 100%);
+    box-shadow: inset 0 0 18px rgba(120, 80, 30, 0.45);
+  }
+
+  /* ── Chips de tono del generador ────────────────────────── */
+  .ci-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ci-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px 8px;
+    border: 1px solid color-mix(in oklab, var(--sepia) 45%, transparent);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--paper) 70%, transparent);
+    color: var(--ink-medium);
+    font-family: var(--font-serif, serif);
+    font-size: 15px;
+    line-height: 1.1;
+    cursor: pointer;
+    box-shadow: 0 1px 0 color-mix(in oklab, var(--sepia) 18%, transparent);
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      box-shadow 150ms ease,
+      transform 150ms ease;
+  }
+  .ci-chip:hover:not(:disabled) {
+    border-color: var(--oxblood);
+    color: var(--oxblood);
+    background: var(--paper);
+  }
+  .ci-chip:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: none;
+  }
+  .ci-chip:focus-visible {
+    outline: 2px solid var(--oxblood);
+    outline-offset: 2px;
+  }
+  .ci-chip[aria-pressed="true"] {
+    border-color: var(--oxblood);
+    background: var(--oxblood);
+    color: var(--cream);
+    box-shadow: inset 0 1px 2px color-mix(in oklab, black 25%, transparent);
+  }
+  .ci-chip[aria-pressed="true"]:hover {
+    background: var(--oxblood-hover);
+    border-color: var(--oxblood-hover);
+    color: var(--cream);
+  }
+  /* Tilde antes del texto en los elegidos: se distinguen también sin depender del color. */
+  .ci-chip[aria-pressed="true"]::before {
+    /* Texto alternativo vacío: el lector de pantalla ya anuncia aria-pressed. */
+    content: "✓" / "";
+    font-size: 13px;
+  }
+  .ci-chip:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+
+  .ci-waves {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+  }
+
+  /* ── Títulos grandes (tamaños fluidos del lienzo) ─────────────── */
+  .ci-h2 {
+    font-size: clamp(30px, 8.5vw, 44px);
+    overflow-wrap: anywhere;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .ci-h3-large {
+    font-size: clamp(44px, 5.4vw, 76px);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  /* ── Cabecera ─────────────────────────────────────────── */
+  /* Marca | menú | botones en una línea; si no entra, el menú baja a su propia fila
+     y la marca y los botones siguen juntos arriba. */
+  .ci-header__bar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "brand nav actions";
+    align-items: center;
+    gap: 6px 22px;
+    min-height: 72px;
+    padding: 10px 26px;
+  }
+  .ci-header__bar .ci-brand {
+    grid-area: brand;
+  }
+  .ci-header__bar .ci-nav {
+    grid-area: nav;
+    justify-content: flex-end;
+  }
+  .ci-header__actions {
+    grid-area: actions;
+    display: flex;
+    gap: 10px;
+  }
+  /* `HeaderBar` mide si el menú entra (depende del idioma) y pone data-layout="stacked" si no entra.
+     Antes de hidratar no hay data-layout: se usa el ancho de la ventana como aproximación. */
+  .ci-header__bar[data-layout="stacked"] {
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "brand actions" "nav nav";
+  }
+  .ci-header__bar[data-layout="stacked"] .ci-header__actions {
+    justify-self: end;
+  }
+  .ci-header__bar[data-layout="stacked"] .ci-nav {
+    justify-content: flex-start;
+  }
+  @media (max-width: 1240px) {
+    .ci-header__bar:not([data-layout]) {
+      grid-template-columns: auto 1fr;
+      grid-template-areas: "brand actions" "nav nav";
+    }
+    .ci-header__bar:not([data-layout]) .ci-header__actions {
+      justify-self: end;
+    }
+    .ci-header__bar:not([data-layout]) .ci-nav {
+      justify-content: flex-start;
+    }
+  }
+  @media (max-width: 620px) {
+    .ci-header__bar,
+    .ci-header__bar[data-layout] {
+      grid-template-columns: 1fr;
+      grid-template-areas: "brand" "actions" "nav";
+    }
+    .ci-header__bar .ci-header__actions,
+    .ci-header__bar[data-layout] .ci-header__actions {
+      justify-self: start;
+    }
+  }
+  .ci-brand__name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  @media (max-width: 420px) {
+    .ci-brand__name {
+      font-size: 14px;
+      letter-spacing: 0.08em;
+    }
+  }
+
+  /* ── Portada ─────────────────────────────────────────── */
+  .ci-hero__body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px 56px;
+    padding-top: 56px;
+    padding-bottom: 150px;
+  }
+  .ci-hero__text {
+    flex: 1 1 480px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+  .ci-hero__title {
+    font-size: clamp(40px, 6.4vw, 92px);
+    line-height: 0.94;
+    letter-spacing: -0.012em;
+  }
+  .ci-hero__lede {
+    max-width: 44ch;
+    font-size: 21px;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  .ci-hero__compass {
+    flex: 0 1 440px;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  .ci-palette {
+    display: flex;
+    width: 110px;
+    height: 34px;
+    border: 1px solid var(--ink);
+  }
+  .ci-palette > span {
+    flex: 1;
+  }
+
+  /* ── Encabezado de sección ─────────────────────────────────── */
+  .ci-section-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 24px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  /* ── Tomos ─────────────────────────────────────────── */
+  .ci-tomes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+    gap: 28px;
+    margin-top: 36px;
+  }
+  /* Cada tarjeta de tomo va levemente girada (--tilt) y se endereza al pasar el mouse. */
+  .ci-tome [data-slot="card-surface"] {
+    transform: rotate(var(--tilt, 0deg));
+    filter: drop-shadow(0 7px 10px rgba(58, 40, 16, 0.26));
+    transition: transform 160ms ease;
+  }
+  .ci-tome [data-slot="card-surface"]::before {
+    box-shadow: inset 0 0 26px rgba(133, 100, 48, 0.34);
+  }
+  .ci-tome:hover [data-slot="card-surface"] {
+    transform: rotate(0deg) translateY(-3px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ci-tome [data-slot="card-surface"] {
+      transition: none;
+    }
+  }
+
+  /* ── Fichas del bestiario ─────────────────────────────────── */
+  .ci-entry__row {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 48px;
+    padding: 48px clamp(20px, 4.5vw, 56px) 32px;
+  }
+  .ci-entry__footer {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 28px;
+    padding: 0 clamp(20px, 4.5vw, 56px) 44px;
+  }
+  .ci-entry__note {
+    flex: 1 1 320px;
+    max-width: 60ch;
+    font-size: 19px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .ci-hatched {
+    border: 1px solid var(--ink);
+    background-color: rgba(247, 241, 225, 0.84);
+    background-image: repeating-linear-gradient(135deg, rgba(92, 74, 51, 0.13) 0 1px, rgba(92, 74, 51, 0) 1px 10px);
+  }
+  .ci-plate {
+    flex: 0 0 auto;
+    margin: 0 auto;
+    width: 250px;
+    max-width: 100%;
+    height: 380px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0 18px 22px;
+    border-style: dashed;
+    border-color: var(--ink-soft);
+    border-radius: 125px 125px 3px 3px;
+  }
+  .ci-plate figcaption {
+    padding: 4px 8px;
+    background: var(--paper);
+    color: var(--ink-soft);
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+  }
+  .ci-thumbnails {
+    display: flex;
+    gap: 12px;
+  }
+  .ci-thumbnails > span {
+    width: 84px;
+    height: 84px;
+  }
+
+  /* ── Pie ─────────────────────────────────────────── */
+  .ci-footer__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 32px;
+    padding-top: 8px;
+    padding-bottom: 40px;
+  }
+}
+
+/* ── Hoja de personaje apoyada sobre el pergamino ─────────────── */
+@media screen {
+  .ci-sheet-on-parchment .sheet {
+    /* Rellena máscaras de rótulos y marcadores: con el tono del pergamino no se ven las líneas de atrás. */
+    --sheet-paper: var(--parchment);
+  }
+  .ci-sheet-on-parchment .sheet-page {
+    background: transparent;
+  }
+}

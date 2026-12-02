@@ -1,0 +1,12 @@
+{
+  "name": "@repo/api",
+  "private": true,
+  "scripts": {
+    "dev": "uv run uvicorn app:app --reload --port 8000",
+    "test": "uv run pytest",
+    "db:migrate": "uv run alembic upgrade head",
+    "db:revision": "uv run alembic revision --autogenerate -m",
+    "db:rehearse": "uv run python scripts/rehearse_migration.py",
+    "db:seed": "uv run python scripts/seed.py"
+  }
+}

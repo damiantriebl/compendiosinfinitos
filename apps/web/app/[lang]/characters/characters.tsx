@@ -1,0 +1,268 @@
+"use client";
+
+import { Dnd2024Sheet, type SheetValues } from "@repo/character-sheet";
+import type { Locale } from "@repo/i18n";
+import { Character } from "@repo/rules";
+import { Button } from "@repo/ui/components/button";
+import { Label } from "@repo/ui/components/label";
+import { NativeSelect, NativeSelectOption } from "@repo/ui/components/native-select";
+import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@repo/ui/components/sheet";
+import { Textarea } from "@repo/ui/components/textarea";
+import { Sparkles } from "lucide-react";
+import { useId, useRef, useState, useTransition, type SubmitEvent } from "react";
+import { WavyRule } from "../_compendium/decorations";
+import type { Dictionary } from "../dictionaries";
+import { AGES, DISPOSITIONS, filledValues, MAX_TONES, SETTINGS, TONES, type Tone } from "./contract";
+import { handwriting } from "./fonts";
+import { saveCharacter } from "./actions";
+import { generateCharacter } from "./generate";
+
+/**
+ * Selects del drawer: `name` es la clave del JSON y del diccionario (rótulo y opciones).
+ * Solo cosas que no están en la ficha: especie, oficio, nombre o nivel se escriben directo en la hoja.
+ */
+const PARAMETERS = [
+  { name: "setting", options: SETTINGS },
+  { name: "disposition", options: DISPOSITIONS },
+  { name: "age", options: AGES },
+] as const;
+
+interface CharactersProps {
+  initialOpen?: boolean;
+  locale: Locale;
+  /** Textos de la página y del drawer, ya en el idioma de la ruta. */
+  dict: Dictionary["characters"];
+}
+
+export function Characters({ initialOpen = false, locale, dict }: CharactersProps) {
+  const [open, setOpen] = useState(initialOpen);
+  const [values, setValues] = useState<SheetValues>({});
+  // Cambiar la key remonta la hoja con los valores nuevos como estado inicial.
+  const [version, setVersion] = useState(0);
+  const [summary, setSummary] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [generating, startTransition] = useTransition();
+  const [tones, setTones] = useState<Tone[]>([]);
+  // Lo que hay escrito en la hoja ahora mismo. Es un ref: leerlo solo hace falta al generar.
+  const sheetRef = useRef<SheetValues>({});
+  const formId = useId();
+  // Id en la base del personaje abierto: sin id, "Guardar" crea; con id, reemplaza.
+  const [savedId, setSavedId] = useState<string | null>(null);
+  const [saveStatus, setSaveStatus] = useState<string | null>(null);
+  const [saving, startSaving] = useTransition();
+
+  function load(next: SheetValues, text: string | null) {
+    sheetRef.current = next;
+    setValues(next);
+    setVersion((n) => n + 1);
+    setSummary(text);
+    // Una hoja nueva es otro personaje.
+    setSavedId(null);
+    setSaveStatus(null);
+  }
+
+  function save() {
+    setSaveStatus(null);
+    startSaving(async () => {
+      const result = await saveCharacter(filledValues(sheetRef.current), locale, savedId ?? undefined);
+      if (!result.ok) {
+        setSaveStatus(result.error);
+        return;
+      }
+      setSavedId(result.id);
+      setSaveStatus(dict.saved);
+    });
+  }
+
+  function toggleTone(tone: Tone) {
+    setTones((current) =>
+      current.includes(tone)
+        ? current.filter((t) => t !== tone)
+        : current.length < MAX_TONES
+          ? [...current, tone]
+          : current,
+    );
+  }
+
+  function submit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(event.currentTarget));
+    // Lo ya cargado viaja en el pedido y además se vuelve a poner encima del resultado: siempre gana.
+    const filled = filledValues(sheetRef.current);
+    setError(null);
+    startTransition(async () => {
+      const result = await generateCharacter(
+        {
+          ...data,
+          tones,
+          sheet: filled,
+          seed: Math.floor(Math.random() * 2 ** 31),
+        },
+        locale,
+      );
+      if (!result.ok) {
+        setError(result.error);
+        return;
+      }
+      try {
+        // El servidor manda el JSON compacto; acá se calcula todo lo demás (pericias, CA, PG, ataques…).
+        const character = Character.fromPayload(result.character.payload);
+        if (character.warnings.length && process.env.NODE_ENV !== "production") console.warn("[characters] warnings:", character.warnings);
+        load({ ...character.toSheetValues({ locale }), ...filled }, character.summary(locale));
+      } catch {
+        setError(dict.drawer.invalidSheet);
+        return;
+      }
+      setOpen(false);
+    });
+  }
+
+  return (
+    <>
+      <div className="ci-container flex flex-wrap items-end justify-between gap-x-8 gap-y-5 pt-12 pb-8">
+        <div className="flex max-w-[60ch] flex-col items-start gap-3">
+          <span className="eyebrow text-ink-soft">{dict.eyebrow}</span>
+          <h1 className="display ci-h2">{dict.title}</h1>
+          <p className="m-0 text-[19px] leading-snug text-pretty">{dict.lede}</p>
+          <p aria-live="polite" className="eyebrow m-0 min-h-[1lh] text-oxblood">
+            {summary}
+          </p>
+          <p role="status" className="m-0 min-h-[1lh] text-ink-soft">
+            {saveStatus}
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          {Object.keys(values).length > 0 && (
+            <Button variant="outline" onClick={() => load({}, null)}>
+              {dict.blankSheet}
+            </Button>
+          )}
+          <Button variant="outline" onClick={save} disabled={saving}>
+            {saving ? dict.saving : dict.save}
+          </Button>
+          <Button size="lg" onClick={() => setOpen(true)}>
+            <Sparkles aria-hidden="true" />
+            {dict.generateWithAi}
+          </Button>
+        </div>
+      </div>
+
+      {/* Pestaña fija en el borde derecho: el generador queda a mano aunque se baje por la hoja. */}
+      <Button
+        variant="default"
+        onClick={() => setOpen(true)}
+        className="fixed top-1/2 right-0 z-40 hidden -translate-y-1/2 rounded-l-2xl rounded-r-none px-3 py-6 [writing-mode:vertical-rl] md:inline-flex"
+      >
+        <Sparkles aria-hidden="true" className="rotate-90" />
+        {dict.generateWithAi}
+      </Button>
+
+      <main className="mx-auto max-w-[1100px] px-4 pb-6">
+        <Dnd2024Sheet
+          key={version}
+          initial={values}
+          locale={locale}
+          onValuesChange={(next) => {
+            sheetRef.current = next;
+          }}
+          style={{ display: "flex", flexDirection: "column", gap: 32 }}
+        />
+      </main>
+
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetContent side="right">
+          <SheetHeader>
+            <span className="eyebrow text-ink-soft">{dict.drawer.eyebrow}</span>
+            <SheetTitle>{dict.drawer.title}</SheetTitle>
+            <SheetDescription>{dict.drawer.description}</SheetDescription>
+          </SheetHeader>
+          <div className="px-6 pt-3">
+            <WavyRule />
+          </div>
+
+          <form id={formId} onSubmit={submit} className="flex flex-col gap-5 px-6 py-4">
+            {/* Trozo de papiro rasgado: la capa .surface-torn pone el papel y el borde roto, el texto va encima. */}
+            <aside className={`ci-papyrus ${handwriting.className}`}>
+              <span aria-hidden="true" className="surface-torn ci-papyrus__paper" />
+              <strong>{dict.drawer.keepTitle}</strong> {dict.drawer.keepBody}
+            </aside>
+
+            <div className="flex flex-col gap-2">
+              <Label htmlFor={`${formId}-description`}>{dict.drawer.descriptionLabel}</Label>
+              <Textarea
+                id={`${formId}-description`}
+                name="description"
+                maxLength={500}
+                rows={5}
+                className="min-h-40 px-5 py-4 text-[18px] leading-relaxed"
+                placeholder={dict.drawer.descriptionPlaceholder}
+              />
+            </div>
+
+            <WavyRule />
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {PARAMETERS.map((p) => (
+                <div key={p.name} className="flex flex-col gap-2">
+                  <Label htmlFor={`${formId}-${p.name}`}>{dict.drawer[p.name]}</Label>
+                  <NativeSelect id={`${formId}-${p.name}`} name={p.name} defaultValue="">
+                    <NativeSelectOption value="">{dict.drawer.letAiDecide}</NativeSelectOption>
+                    {p.options.map((id) => (
+                      <NativeSelectOption key={id} value={id}>
+                        {(dict.options[p.name] as Record<string, string>)[id]}
+                      </NativeSelectOption>
+                    ))}
+                  </NativeSelect>
+                </div>
+              ))}
+            </div>
+
+            <WavyRule />
+
+            <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
+              {/* Mismo estilo que <Label>, pero como leyenda del grupo de botones. */}
+              <legend className="mb-2 p-0 font-mono text-[12px] leading-none font-bold tracking-[0.16em] text-ink-medium uppercase">
+                {dict.drawer.tone}
+              </legend>
+              <p className="m-0 text-[15px] text-ink-soft">{dict.drawer.toneHint}</p>
+              {/* Estilos en globals.css (.ci-chip): los estados salen de aria-pressed y :disabled. */}
+              <div className="ci-chips">
+                {TONES.map((tone) => {
+                  const selected = tones.includes(tone);
+                  return (
+                    <button
+                      key={tone}
+                      type="button"
+                      aria-pressed={selected}
+                      disabled={!selected && tones.length >= MAX_TONES}
+                      onClick={() => toggleTone(tone)}
+                      className="ci-chip"
+                    >
+                      {dict.options.tone[tone]}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+
+            {error && (
+              <p role="alert" className="m-0 text-oxblood">
+                {error}
+              </p>
+            )}
+          </form>
+
+          {/* Sin el borde recto del pie: el filete ondulado queda montado sobre el borde de arriba. */}
+          <SheetFooter className="border-t-0">
+            <WavyRule className="absolute inset-x-0 top-0 -translate-y-1/2" />
+            <Button type="submit" form={formId} size="lg" disabled={generating}>
+              <Sparkles aria-hidden="true" />
+              {generating ? dict.drawer.generating : dict.drawer.submit}
+            </Button>
+            <p className="m-0 text-center text-[15px] text-ink-soft">{dict.drawer.trialNotice}</p>
+          </SheetFooter>
+        </SheetContent>
+      </Sheet>
+    </>
+  );
+}

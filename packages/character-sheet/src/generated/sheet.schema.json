@@ -1,0 +1,1663 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://repo.local/character-sheet/sheet.schema.json",
+  "$comment": "GENERADO por scripts/gen.mjs — no editar",
+  "title": "Personaje D&D 2024 (hoja de personaje)",
+  "type": "object",
+  "required": [
+    "version",
+    "values"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "values": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "title": "Nombre del personaje"
+        },
+        "background": {
+          "type": "string",
+          "title": "Trasfondo"
+        },
+        "class": {
+          "type": "string",
+          "title": "Clase"
+        },
+        "species": {
+          "type": "string",
+          "title": "Especie"
+        },
+        "subclass": {
+          "type": "string",
+          "title": "Subclase"
+        },
+        "level": {
+          "type": "string",
+          "title": "Nivel"
+        },
+        "xp": {
+          "type": "string",
+          "title": "PX"
+        },
+        "ac": {
+          "type": "string",
+          "title": "Clase de armadura"
+        },
+        "hp_current": {
+          "type": "string",
+          "title": "Actuales"
+        },
+        "hp_temp": {
+          "type": "string",
+          "title": "Temp"
+        },
+        "hp_max": {
+          "type": "string",
+          "title": "Puntos de golpe: Máx."
+        },
+        "hit_dice_spent": {
+          "type": "string",
+          "title": "Gastados"
+        },
+        "hit_dice_max": {
+          "type": "string",
+          "title": "Dados de golpe: Máx."
+        },
+        "death_success_1": {
+          "type": "boolean",
+          "title": "Éxito 1"
+        },
+        "death_success_2": {
+          "type": "boolean",
+          "title": "Éxito 2"
+        },
+        "death_success_3": {
+          "type": "boolean",
+          "title": "Éxito 3"
+        },
+        "death_failure_1": {
+          "type": "boolean",
+          "title": "Fallo 1"
+        },
+        "death_failure_2": {
+          "type": "boolean",
+          "title": "Fallo 2"
+        },
+        "death_failure_3": {
+          "type": "boolean",
+          "title": "Fallo 3"
+        },
+        "proficiency_bonus": {
+          "type": "string",
+          "title": "Bonificador por competencia"
+        },
+        "initiative": {
+          "type": "string",
+          "title": "Iniciativa"
+        },
+        "speed": {
+          "type": "string",
+          "title": "Velocidad"
+        },
+        "size": {
+          "type": "string",
+          "title": "Tamaño"
+        },
+        "passive_perception": {
+          "type": "string",
+          "title": "Percepción pasiva"
+        },
+        "str.mod": {
+          "type": "string",
+          "title": "Fuerza: Modificador"
+        },
+        "str.score": {
+          "type": "string",
+          "title": "Fuerza: Puntuación"
+        },
+        "str.save": {
+          "type": "string",
+          "title": "Fuerza: Tirada de salvación"
+        },
+        "str.save_prof": {
+          "type": "boolean",
+          "title": "Fuerza: Competencia en salvación"
+        },
+        "str.athletics": {
+          "type": "string",
+          "title": "Atletismo"
+        },
+        "str.athletics_prof": {
+          "type": "boolean",
+          "title": "Competencia en Atletismo"
+        },
+        "dex.mod": {
+          "type": "string",
+          "title": "Destreza: Modificador"
+        },
+        "dex.score": {
+          "type": "string",
+          "title": "Destreza: Puntuación"
+        },
+        "dex.save": {
+          "type": "string",
+          "title": "Destreza: Tirada de salvación"
+        },
+        "dex.save_prof": {
+          "type": "boolean",
+          "title": "Destreza: Competencia en salvación"
+        },
+        "dex.acrobatics": {
+          "type": "string",
+          "title": "Acrobacias"
+        },
+        "dex.acrobatics_prof": {
+          "type": "boolean",
+          "title": "Competencia en Acrobacias"
+        },
+        "dex.sleight_of_hand": {
+          "type": "string",
+          "title": "Juego de manos"
+        },
+        "dex.sleight_of_hand_prof": {
+          "type": "boolean",
+          "title": "Competencia en Juego de manos"
+        },
+        "dex.stealth": {
+          "type": "string",
+          "title": "Sigilo"
+        },
+        "dex.stealth_prof": {
+          "type": "boolean",
+          "title": "Competencia en Sigilo"
+        },
+        "con.mod": {
+          "type": "string",
+          "title": "Constitución: Modificador"
+        },
+        "con.score": {
+          "type": "string",
+          "title": "Constitución: Puntuación"
+        },
+        "con.save": {
+          "type": "string",
+          "title": "Constitución: Tirada de salvación"
+        },
+        "con.save_prof": {
+          "type": "boolean",
+          "title": "Constitución: Competencia en salvación"
+        },
+        "int.mod": {
+          "type": "string",
+          "title": "Inteligencia: Modificador"
+        },
+        "int.score": {
+          "type": "string",
+          "title": "Inteligencia: Puntuación"
+        },
+        "int.save": {
+          "type": "string",
+          "title": "Inteligencia: Tirada de salvación"
+        },
+        "int.save_prof": {
+          "type": "boolean",
+          "title": "Inteligencia: Competencia en salvación"
+        },
+        "int.arcana": {
+          "type": "string",
+          "title": "Conocimiento arcano"
+        },
+        "int.arcana_prof": {
+          "type": "boolean",
+          "title": "Competencia en Conocimiento arcano"
+        },
+        "int.history": {
+          "type": "string",
+          "title": "Historia"
+        },
+        "int.history_prof": {
+          "type": "boolean",
+          "title": "Competencia en Historia"
+        },
+        "int.investigation": {
+          "type": "string",
+          "title": "Investigación"
+        },
+        "int.investigation_prof": {
+          "type": "boolean",
+          "title": "Competencia en Investigación"
+        },
+        "int.nature": {
+          "type": "string",
+          "title": "Naturaleza"
+        },
+        "int.nature_prof": {
+          "type": "boolean",
+          "title": "Competencia en Naturaleza"
+        },
+        "int.religion": {
+          "type": "string",
+          "title": "Religión"
+        },
+        "int.religion_prof": {
+          "type": "boolean",
+          "title": "Competencia en Religión"
+        },
+        "wis.mod": {
+          "type": "string",
+          "title": "Sabiduría: Modificador"
+        },
+        "wis.score": {
+          "type": "string",
+          "title": "Sabiduría: Puntuación"
+        },
+        "wis.save": {
+          "type": "string",
+          "title": "Sabiduría: Tirada de salvación"
+        },
+        "wis.save_prof": {
+          "type": "boolean",
+          "title": "Sabiduría: Competencia en salvación"
+        },
+        "wis.medicine": {
+          "type": "string",
+          "title": "Medicina"
+        },
+        "wis.medicine_prof": {
+          "type": "boolean",
+          "title": "Competencia en Medicina"
+        },
+        "wis.perception": {
+          "type": "string",
+          "title": "Percepción"
+        },
+        "wis.perception_prof": {
+          "type": "boolean",
+          "title": "Competencia en Percepción"
+        },
+        "wis.insight": {
+          "type": "string",
+          "title": "Perspicacia"
+        },
+        "wis.insight_prof": {
+          "type": "boolean",
+          "title": "Competencia en Perspicacia"
+        },
+        "wis.survival": {
+          "type": "string",
+          "title": "Supervivencia"
+        },
+        "wis.survival_prof": {
+          "type": "boolean",
+          "title": "Competencia en Supervivencia"
+        },
+        "wis.animal_handling": {
+          "type": "string",
+          "title": "Trato con animales"
+        },
+        "wis.animal_handling_prof": {
+          "type": "boolean",
+          "title": "Competencia en Trato con animales"
+        },
+        "cha.mod": {
+          "type": "string",
+          "title": "Carisma: Modificador"
+        },
+        "cha.score": {
+          "type": "string",
+          "title": "Carisma: Puntuación"
+        },
+        "cha.save": {
+          "type": "string",
+          "title": "Carisma: Tirada de salvación"
+        },
+        "cha.save_prof": {
+          "type": "boolean",
+          "title": "Carisma: Competencia en salvación"
+        },
+        "cha.deception": {
+          "type": "string",
+          "title": "Engaño"
+        },
+        "cha.deception_prof": {
+          "type": "boolean",
+          "title": "Competencia en Engaño"
+        },
+        "cha.performance": {
+          "type": "string",
+          "title": "Interpretación"
+        },
+        "cha.performance_prof": {
+          "type": "boolean",
+          "title": "Competencia en Interpretación"
+        },
+        "cha.intimidation": {
+          "type": "string",
+          "title": "Intimidación"
+        },
+        "cha.intimidation_prof": {
+          "type": "boolean",
+          "title": "Competencia en Intimidación"
+        },
+        "cha.persuasion": {
+          "type": "string",
+          "title": "Persuasión"
+        },
+        "cha.persuasion_prof": {
+          "type": "boolean",
+          "title": "Competencia en Persuasión"
+        },
+        "heroic_inspiration": {
+          "type": "boolean",
+          "title": "Inspiración heroica"
+        },
+        "weapons_and_cantrips.1.name": {
+          "type": "string",
+          "title": "Armas, fila 1, Nombre"
+        },
+        "weapons_and_cantrips.1.attack_bonus_dc": {
+          "type": "string",
+          "title": "Armas, fila 1, Bonif. atq./CD"
+        },
+        "weapons_and_cantrips.1.damage_type": {
+          "type": "string",
+          "title": "Armas, fila 1, Daño y tipo"
+        },
+        "weapons_and_cantrips.1.notes": {
+          "type": "string",
+          "title": "Armas, fila 1, Notas"
+        },
+        "weapons_and_cantrips.2.name": {
+          "type": "string",
+          "title": "Armas, fila 2, Nombre"
+        },
+        "weapons_and_cantrips.2.attack_bonus_dc": {
+          "type": "string",
+          "title": "Armas, fila 2, Bonif. atq./CD"
+        },
+        "weapons_and_cantrips.2.damage_type": {
+          "type": "string",
+          "title": "Armas, fila 2, Daño y tipo"
+        },
+        "weapons_and_cantrips.2.notes": {
+          "type": "string",
+          "title": "Armas, fila 2, Notas"
+        },
+        "weapons_and_cantrips.3.name": {
+          "type": "string",
+          "title": "Armas, fila 3, Nombre"
+        },
+        "weapons_and_cantrips.3.attack_bonus_dc": {
+          "type": "string",
+          "title": "Armas, fila 3, Bonif. atq./CD"
+        },
+        "weapons_and_cantrips.3.damage_type": {
+          "type": "string",
+          "title": "Armas, fila 3, Daño y tipo"
+        },
+        "weapons_and_cantrips.3.notes": {
+          "type": "string",
+          "title": "Armas, fila 3, Notas"
+        },
+        "weapons_and_cantrips.4.name": {
+          "type": "string",
+          "title": "Armas, fila 4, Nombre"
+        },
+        "weapons_and_cantrips.4.attack_bonus_dc": {
+          "type": "string",
+          "title": "Armas, fila 4, Bonif. atq./CD"
+        },
+        "weapons_and_cantrips.4.damage_type": {
+          "type": "string",
+          "title": "Armas, fila 4, Daño y tipo"
+        },
+        "weapons_and_cantrips.4.notes": {
+          "type": "string",
+          "title": "Armas, fila 4, Notas"
+        },
+        "weapons_and_cantrips.5.name": {
+          "type": "string",
+          "title": "Armas, fila 5, Nombre"
+        },
+        "weapons_and_cantrips.5.attack_bonus_dc": {
+          "type": "string",
+          "title": "Armas, fila 5, Bonif. atq./CD"
+        },
+        "weapons_and_cantrips.5.damage_type": {
+          "type": "string",
+          "title": "Armas, fila 5, Daño y tipo"
+        },
+        "weapons_and_cantrips.5.notes": {
+          "type": "string",
+          "title": "Armas, fila 5, Notas"
+        },
+        "weapons_and_cantrips.6.name": {
+          "type": "string",
+          "title": "Armas, fila 6, Nombre"
+        },
+        "weapons_and_cantrips.6.attack_bonus_dc": {
+          "type": "string",
+          "title": "Armas, fila 6, Bonif. atq./CD"
+        },
+        "weapons_and_cantrips.6.damage_type": {
+          "type": "string",
+          "title": "Armas, fila 6, Daño y tipo"
+        },
+        "weapons_and_cantrips.6.notes": {
+          "type": "string",
+          "title": "Armas, fila 6, Notas"
+        },
+        "class_features_col1": {
+          "type": "string",
+          "title": "Columna izquierda"
+        },
+        "class_features_col2": {
+          "type": "string",
+          "title": "Columna derecha"
+        },
+        "species_traits": {
+          "type": "string",
+          "title": "Atributos de especie"
+        },
+        "feats": {
+          "type": "string",
+          "title": "Dotes"
+        },
+        "armor_light": {
+          "type": "boolean",
+          "title": "Armaduras: Ligeras"
+        },
+        "armor_medium": {
+          "type": "boolean",
+          "title": "Armaduras: Medias"
+        },
+        "armor_heavy": {
+          "type": "boolean",
+          "title": "Armaduras: Pesadas"
+        },
+        "shields": {
+          "type": "boolean",
+          "title": "Armaduras: Escudos"
+        },
+        "weapons": {
+          "type": "string",
+          "title": "Armas"
+        },
+        "tools": {
+          "type": "string",
+          "title": "Herramientas"
+        },
+        "spellcasting_ability": {
+          "type": "string",
+          "title": "Aptitud mágica (atributo)"
+        },
+        "spellcasting_mod": {
+          "type": "string",
+          "title": "Modificador por aptitud mágica"
+        },
+        "spell_save_dc": {
+          "type": "string",
+          "title": "CD de salvación de conjuros"
+        },
+        "spell_attack_bonus": {
+          "type": "string",
+          "title": "Bonificador de ataque de conjuros"
+        },
+        "slots_1.total": {
+          "type": "string",
+          "title": "Nivel 1 total"
+        },
+        "slots_1.expended_1": {
+          "type": "boolean",
+          "title": "Nivel 1 gastado 1"
+        },
+        "slots_1.expended_2": {
+          "type": "boolean",
+          "title": "Nivel 1 gastado 2"
+        },
+        "slots_1.expended_3": {
+          "type": "boolean",
+          "title": "Nivel 1 gastado 3"
+        },
+        "slots_1.expended_4": {
+          "type": "boolean",
+          "title": "Nivel 1 gastado 4"
+        },
+        "slots_2.total": {
+          "type": "string",
+          "title": "Nivel 2 total"
+        },
+        "slots_2.expended_1": {
+          "type": "boolean",
+          "title": "Nivel 2 gastado 1"
+        },
+        "slots_2.expended_2": {
+          "type": "boolean",
+          "title": "Nivel 2 gastado 2"
+        },
+        "slots_2.expended_3": {
+          "type": "boolean",
+          "title": "Nivel 2 gastado 3"
+        },
+        "slots_3.total": {
+          "type": "string",
+          "title": "Nivel 3 total"
+        },
+        "slots_3.expended_1": {
+          "type": "boolean",
+          "title": "Nivel 3 gastado 1"
+        },
+        "slots_3.expended_2": {
+          "type": "boolean",
+          "title": "Nivel 3 gastado 2"
+        },
+        "slots_3.expended_3": {
+          "type": "boolean",
+          "title": "Nivel 3 gastado 3"
+        },
+        "slots_4.total": {
+          "type": "string",
+          "title": "Nivel 4 total"
+        },
+        "slots_4.expended_1": {
+          "type": "boolean",
+          "title": "Nivel 4 gastado 1"
+        },
+        "slots_4.expended_2": {
+          "type": "boolean",
+          "title": "Nivel 4 gastado 2"
+        },
+        "slots_4.expended_3": {
+          "type": "boolean",
+          "title": "Nivel 4 gastado 3"
+        },
+        "slots_5.total": {
+          "type": "string",
+          "title": "Nivel 5 total"
+        },
+        "slots_5.expended_1": {
+          "type": "boolean",
+          "title": "Nivel 5 gastado 1"
+        },
+        "slots_5.expended_2": {
+          "type": "boolean",
+          "title": "Nivel 5 gastado 2"
+        },
+        "slots_5.expended_3": {
+          "type": "boolean",
+          "title": "Nivel 5 gastado 3"
+        },
+        "slots_6.total": {
+          "type": "string",
+          "title": "Nivel 6 total"
+        },
+        "slots_6.expended_1": {
+          "type": "boolean",
+          "title": "Nivel 6 gastado 1"
+        },
+        "slots_6.expended_2": {
+          "type": "boolean",
+          "title": "Nivel 6 gastado 2"
+        },
+        "slots_7.total": {
+          "type": "string",
+          "title": "Nivel 7 total"
+        },
+        "slots_7.expended_1": {
+          "type": "boolean",
+          "title": "Nivel 7 gastado 1"
+        },
+        "slots_7.expended_2": {
+          "type": "boolean",
+          "title": "Nivel 7 gastado 2"
+        },
+        "slots_8.total": {
+          "type": "string",
+          "title": "Nivel 8 total"
+        },
+        "slots_8.expended_1": {
+          "type": "boolean",
+          "title": "Nivel 8 gastado 1"
+        },
+        "slots_9.total": {
+          "type": "string",
+          "title": "Nivel 9 total"
+        },
+        "slots_9.expended_1": {
+          "type": "boolean",
+          "title": "Nivel 9 gastado 1"
+        },
+        "cantrips_and_spells.1.level": {
+          "type": "string",
+          "title": "Conjuros, fila 1, Nivel"
+        },
+        "cantrips_and_spells.1.name": {
+          "type": "string",
+          "title": "Conjuros, fila 1, Nombre"
+        },
+        "cantrips_and_spells.1.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 1, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.1.range": {
+          "type": "string",
+          "title": "Conjuros, fila 1, Alcance"
+        },
+        "cantrips_and_spells.1.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 1, Concentración (C)"
+        },
+        "cantrips_and_spells.1.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 1, Ritual (R)"
+        },
+        "cantrips_and_spells.1.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 1, Material necesario (M)"
+        },
+        "cantrips_and_spells.1.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 1, Notas"
+        },
+        "cantrips_and_spells.2.level": {
+          "type": "string",
+          "title": "Conjuros, fila 2, Nivel"
+        },
+        "cantrips_and_spells.2.name": {
+          "type": "string",
+          "title": "Conjuros, fila 2, Nombre"
+        },
+        "cantrips_and_spells.2.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 2, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.2.range": {
+          "type": "string",
+          "title": "Conjuros, fila 2, Alcance"
+        },
+        "cantrips_and_spells.2.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 2, Concentración (C)"
+        },
+        "cantrips_and_spells.2.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 2, Ritual (R)"
+        },
+        "cantrips_and_spells.2.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 2, Material necesario (M)"
+        },
+        "cantrips_and_spells.2.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 2, Notas"
+        },
+        "cantrips_and_spells.3.level": {
+          "type": "string",
+          "title": "Conjuros, fila 3, Nivel"
+        },
+        "cantrips_and_spells.3.name": {
+          "type": "string",
+          "title": "Conjuros, fila 3, Nombre"
+        },
+        "cantrips_and_spells.3.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 3, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.3.range": {
+          "type": "string",
+          "title": "Conjuros, fila 3, Alcance"
+        },
+        "cantrips_and_spells.3.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 3, Concentración (C)"
+        },
+        "cantrips_and_spells.3.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 3, Ritual (R)"
+        },
+        "cantrips_and_spells.3.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 3, Material necesario (M)"
+        },
+        "cantrips_and_spells.3.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 3, Notas"
+        },
+        "cantrips_and_spells.4.level": {
+          "type": "string",
+          "title": "Conjuros, fila 4, Nivel"
+        },
+        "cantrips_and_spells.4.name": {
+          "type": "string",
+          "title": "Conjuros, fila 4, Nombre"
+        },
+        "cantrips_and_spells.4.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 4, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.4.range": {
+          "type": "string",
+          "title": "Conjuros, fila 4, Alcance"
+        },
+        "cantrips_and_spells.4.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 4, Concentración (C)"
+        },
+        "cantrips_and_spells.4.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 4, Ritual (R)"
+        },
+        "cantrips_and_spells.4.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 4, Material necesario (M)"
+        },
+        "cantrips_and_spells.4.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 4, Notas"
+        },
+        "cantrips_and_spells.5.level": {
+          "type": "string",
+          "title": "Conjuros, fila 5, Nivel"
+        },
+        "cantrips_and_spells.5.name": {
+          "type": "string",
+          "title": "Conjuros, fila 5, Nombre"
+        },
+        "cantrips_and_spells.5.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 5, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.5.range": {
+          "type": "string",
+          "title": "Conjuros, fila 5, Alcance"
+        },
+        "cantrips_and_spells.5.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 5, Concentración (C)"
+        },
+        "cantrips_and_spells.5.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 5, Ritual (R)"
+        },
+        "cantrips_and_spells.5.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 5, Material necesario (M)"
+        },
+        "cantrips_and_spells.5.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 5, Notas"
+        },
+        "cantrips_and_spells.6.level": {
+          "type": "string",
+          "title": "Conjuros, fila 6, Nivel"
+        },
+        "cantrips_and_spells.6.name": {
+          "type": "string",
+          "title": "Conjuros, fila 6, Nombre"
+        },
+        "cantrips_and_spells.6.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 6, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.6.range": {
+          "type": "string",
+          "title": "Conjuros, fila 6, Alcance"
+        },
+        "cantrips_and_spells.6.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 6, Concentración (C)"
+        },
+        "cantrips_and_spells.6.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 6, Ritual (R)"
+        },
+        "cantrips_and_spells.6.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 6, Material necesario (M)"
+        },
+        "cantrips_and_spells.6.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 6, Notas"
+        },
+        "cantrips_and_spells.7.level": {
+          "type": "string",
+          "title": "Conjuros, fila 7, Nivel"
+        },
+        "cantrips_and_spells.7.name": {
+          "type": "string",
+          "title": "Conjuros, fila 7, Nombre"
+        },
+        "cantrips_and_spells.7.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 7, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.7.range": {
+          "type": "string",
+          "title": "Conjuros, fila 7, Alcance"
+        },
+        "cantrips_and_spells.7.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 7, Concentración (C)"
+        },
+        "cantrips_and_spells.7.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 7, Ritual (R)"
+        },
+        "cantrips_and_spells.7.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 7, Material necesario (M)"
+        },
+        "cantrips_and_spells.7.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 7, Notas"
+        },
+        "cantrips_and_spells.8.level": {
+          "type": "string",
+          "title": "Conjuros, fila 8, Nivel"
+        },
+        "cantrips_and_spells.8.name": {
+          "type": "string",
+          "title": "Conjuros, fila 8, Nombre"
+        },
+        "cantrips_and_spells.8.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 8, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.8.range": {
+          "type": "string",
+          "title": "Conjuros, fila 8, Alcance"
+        },
+        "cantrips_and_spells.8.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 8, Concentración (C)"
+        },
+        "cantrips_and_spells.8.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 8, Ritual (R)"
+        },
+        "cantrips_and_spells.8.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 8, Material necesario (M)"
+        },
+        "cantrips_and_spells.8.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 8, Notas"
+        },
+        "cantrips_and_spells.9.level": {
+          "type": "string",
+          "title": "Conjuros, fila 9, Nivel"
+        },
+        "cantrips_and_spells.9.name": {
+          "type": "string",
+          "title": "Conjuros, fila 9, Nombre"
+        },
+        "cantrips_and_spells.9.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 9, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.9.range": {
+          "type": "string",
+          "title": "Conjuros, fila 9, Alcance"
+        },
+        "cantrips_and_spells.9.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 9, Concentración (C)"
+        },
+        "cantrips_and_spells.9.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 9, Ritual (R)"
+        },
+        "cantrips_and_spells.9.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 9, Material necesario (M)"
+        },
+        "cantrips_and_spells.9.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 9, Notas"
+        },
+        "cantrips_and_spells.10.level": {
+          "type": "string",
+          "title": "Conjuros, fila 10, Nivel"
+        },
+        "cantrips_and_spells.10.name": {
+          "type": "string",
+          "title": "Conjuros, fila 10, Nombre"
+        },
+        "cantrips_and_spells.10.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 10, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.10.range": {
+          "type": "string",
+          "title": "Conjuros, fila 10, Alcance"
+        },
+        "cantrips_and_spells.10.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 10, Concentración (C)"
+        },
+        "cantrips_and_spells.10.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 10, Ritual (R)"
+        },
+        "cantrips_and_spells.10.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 10, Material necesario (M)"
+        },
+        "cantrips_and_spells.10.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 10, Notas"
+        },
+        "cantrips_and_spells.11.level": {
+          "type": "string",
+          "title": "Conjuros, fila 11, Nivel"
+        },
+        "cantrips_and_spells.11.name": {
+          "type": "string",
+          "title": "Conjuros, fila 11, Nombre"
+        },
+        "cantrips_and_spells.11.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 11, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.11.range": {
+          "type": "string",
+          "title": "Conjuros, fila 11, Alcance"
+        },
+        "cantrips_and_spells.11.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 11, Concentración (C)"
+        },
+        "cantrips_and_spells.11.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 11, Ritual (R)"
+        },
+        "cantrips_and_spells.11.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 11, Material necesario (M)"
+        },
+        "cantrips_and_spells.11.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 11, Notas"
+        },
+        "cantrips_and_spells.12.level": {
+          "type": "string",
+          "title": "Conjuros, fila 12, Nivel"
+        },
+        "cantrips_and_spells.12.name": {
+          "type": "string",
+          "title": "Conjuros, fila 12, Nombre"
+        },
+        "cantrips_and_spells.12.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 12, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.12.range": {
+          "type": "string",
+          "title": "Conjuros, fila 12, Alcance"
+        },
+        "cantrips_and_spells.12.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 12, Concentración (C)"
+        },
+        "cantrips_and_spells.12.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 12, Ritual (R)"
+        },
+        "cantrips_and_spells.12.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 12, Material necesario (M)"
+        },
+        "cantrips_and_spells.12.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 12, Notas"
+        },
+        "cantrips_and_spells.13.level": {
+          "type": "string",
+          "title": "Conjuros, fila 13, Nivel"
+        },
+        "cantrips_and_spells.13.name": {
+          "type": "string",
+          "title": "Conjuros, fila 13, Nombre"
+        },
+        "cantrips_and_spells.13.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 13, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.13.range": {
+          "type": "string",
+          "title": "Conjuros, fila 13, Alcance"
+        },
+        "cantrips_and_spells.13.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 13, Concentración (C)"
+        },
+        "cantrips_and_spells.13.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 13, Ritual (R)"
+        },
+        "cantrips_and_spells.13.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 13, Material necesario (M)"
+        },
+        "cantrips_and_spells.13.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 13, Notas"
+        },
+        "cantrips_and_spells.14.level": {
+          "type": "string",
+          "title": "Conjuros, fila 14, Nivel"
+        },
+        "cantrips_and_spells.14.name": {
+          "type": "string",
+          "title": "Conjuros, fila 14, Nombre"
+        },
+        "cantrips_and_spells.14.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 14, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.14.range": {
+          "type": "string",
+          "title": "Conjuros, fila 14, Alcance"
+        },
+        "cantrips_and_spells.14.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 14, Concentración (C)"
+        },
+        "cantrips_and_spells.14.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 14, Ritual (R)"
+        },
+        "cantrips_and_spells.14.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 14, Material necesario (M)"
+        },
+        "cantrips_and_spells.14.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 14, Notas"
+        },
+        "cantrips_and_spells.15.level": {
+          "type": "string",
+          "title": "Conjuros, fila 15, Nivel"
+        },
+        "cantrips_and_spells.15.name": {
+          "type": "string",
+          "title": "Conjuros, fila 15, Nombre"
+        },
+        "cantrips_and_spells.15.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 15, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.15.range": {
+          "type": "string",
+          "title": "Conjuros, fila 15, Alcance"
+        },
+        "cantrips_and_spells.15.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 15, Concentración (C)"
+        },
+        "cantrips_and_spells.15.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 15, Ritual (R)"
+        },
+        "cantrips_and_spells.15.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 15, Material necesario (M)"
+        },
+        "cantrips_and_spells.15.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 15, Notas"
+        },
+        "cantrips_and_spells.16.level": {
+          "type": "string",
+          "title": "Conjuros, fila 16, Nivel"
+        },
+        "cantrips_and_spells.16.name": {
+          "type": "string",
+          "title": "Conjuros, fila 16, Nombre"
+        },
+        "cantrips_and_spells.16.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 16, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.16.range": {
+          "type": "string",
+          "title": "Conjuros, fila 16, Alcance"
+        },
+        "cantrips_and_spells.16.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 16, Concentración (C)"
+        },
+        "cantrips_and_spells.16.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 16, Ritual (R)"
+        },
+        "cantrips_and_spells.16.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 16, Material necesario (M)"
+        },
+        "cantrips_and_spells.16.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 16, Notas"
+        },
+        "cantrips_and_spells.17.level": {
+          "type": "string",
+          "title": "Conjuros, fila 17, Nivel"
+        },
+        "cantrips_and_spells.17.name": {
+          "type": "string",
+          "title": "Conjuros, fila 17, Nombre"
+        },
+        "cantrips_and_spells.17.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 17, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.17.range": {
+          "type": "string",
+          "title": "Conjuros, fila 17, Alcance"
+        },
+        "cantrips_and_spells.17.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 17, Concentración (C)"
+        },
+        "cantrips_and_spells.17.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 17, Ritual (R)"
+        },
+        "cantrips_and_spells.17.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 17, Material necesario (M)"
+        },
+        "cantrips_and_spells.17.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 17, Notas"
+        },
+        "cantrips_and_spells.18.level": {
+          "type": "string",
+          "title": "Conjuros, fila 18, Nivel"
+        },
+        "cantrips_and_spells.18.name": {
+          "type": "string",
+          "title": "Conjuros, fila 18, Nombre"
+        },
+        "cantrips_and_spells.18.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 18, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.18.range": {
+          "type": "string",
+          "title": "Conjuros, fila 18, Alcance"
+        },
+        "cantrips_and_spells.18.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 18, Concentración (C)"
+        },
+        "cantrips_and_spells.18.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 18, Ritual (R)"
+        },
+        "cantrips_and_spells.18.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 18, Material necesario (M)"
+        },
+        "cantrips_and_spells.18.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 18, Notas"
+        },
+        "cantrips_and_spells.19.level": {
+          "type": "string",
+          "title": "Conjuros, fila 19, Nivel"
+        },
+        "cantrips_and_spells.19.name": {
+          "type": "string",
+          "title": "Conjuros, fila 19, Nombre"
+        },
+        "cantrips_and_spells.19.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 19, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.19.range": {
+          "type": "string",
+          "title": "Conjuros, fila 19, Alcance"
+        },
+        "cantrips_and_spells.19.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 19, Concentración (C)"
+        },
+        "cantrips_and_spells.19.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 19, Ritual (R)"
+        },
+        "cantrips_and_spells.19.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 19, Material necesario (M)"
+        },
+        "cantrips_and_spells.19.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 19, Notas"
+        },
+        "cantrips_and_spells.20.level": {
+          "type": "string",
+          "title": "Conjuros, fila 20, Nivel"
+        },
+        "cantrips_and_spells.20.name": {
+          "type": "string",
+          "title": "Conjuros, fila 20, Nombre"
+        },
+        "cantrips_and_spells.20.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 20, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.20.range": {
+          "type": "string",
+          "title": "Conjuros, fila 20, Alcance"
+        },
+        "cantrips_and_spells.20.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 20, Concentración (C)"
+        },
+        "cantrips_and_spells.20.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 20, Ritual (R)"
+        },
+        "cantrips_and_spells.20.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 20, Material necesario (M)"
+        },
+        "cantrips_and_spells.20.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 20, Notas"
+        },
+        "cantrips_and_spells.21.level": {
+          "type": "string",
+          "title": "Conjuros, fila 21, Nivel"
+        },
+        "cantrips_and_spells.21.name": {
+          "type": "string",
+          "title": "Conjuros, fila 21, Nombre"
+        },
+        "cantrips_and_spells.21.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 21, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.21.range": {
+          "type": "string",
+          "title": "Conjuros, fila 21, Alcance"
+        },
+        "cantrips_and_spells.21.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 21, Concentración (C)"
+        },
+        "cantrips_and_spells.21.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 21, Ritual (R)"
+        },
+        "cantrips_and_spells.21.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 21, Material necesario (M)"
+        },
+        "cantrips_and_spells.21.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 21, Notas"
+        },
+        "cantrips_and_spells.22.level": {
+          "type": "string",
+          "title": "Conjuros, fila 22, Nivel"
+        },
+        "cantrips_and_spells.22.name": {
+          "type": "string",
+          "title": "Conjuros, fila 22, Nombre"
+        },
+        "cantrips_and_spells.22.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 22, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.22.range": {
+          "type": "string",
+          "title": "Conjuros, fila 22, Alcance"
+        },
+        "cantrips_and_spells.22.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 22, Concentración (C)"
+        },
+        "cantrips_and_spells.22.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 22, Ritual (R)"
+        },
+        "cantrips_and_spells.22.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 22, Material necesario (M)"
+        },
+        "cantrips_and_spells.22.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 22, Notas"
+        },
+        "cantrips_and_spells.23.level": {
+          "type": "string",
+          "title": "Conjuros, fila 23, Nivel"
+        },
+        "cantrips_and_spells.23.name": {
+          "type": "string",
+          "title": "Conjuros, fila 23, Nombre"
+        },
+        "cantrips_and_spells.23.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 23, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.23.range": {
+          "type": "string",
+          "title": "Conjuros, fila 23, Alcance"
+        },
+        "cantrips_and_spells.23.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 23, Concentración (C)"
+        },
+        "cantrips_and_spells.23.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 23, Ritual (R)"
+        },
+        "cantrips_and_spells.23.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 23, Material necesario (M)"
+        },
+        "cantrips_and_spells.23.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 23, Notas"
+        },
+        "cantrips_and_spells.24.level": {
+          "type": "string",
+          "title": "Conjuros, fila 24, Nivel"
+        },
+        "cantrips_and_spells.24.name": {
+          "type": "string",
+          "title": "Conjuros, fila 24, Nombre"
+        },
+        "cantrips_and_spells.24.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 24, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.24.range": {
+          "type": "string",
+          "title": "Conjuros, fila 24, Alcance"
+        },
+        "cantrips_and_spells.24.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 24, Concentración (C)"
+        },
+        "cantrips_and_spells.24.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 24, Ritual (R)"
+        },
+        "cantrips_and_spells.24.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 24, Material necesario (M)"
+        },
+        "cantrips_and_spells.24.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 24, Notas"
+        },
+        "cantrips_and_spells.25.level": {
+          "type": "string",
+          "title": "Conjuros, fila 25, Nivel"
+        },
+        "cantrips_and_spells.25.name": {
+          "type": "string",
+          "title": "Conjuros, fila 25, Nombre"
+        },
+        "cantrips_and_spells.25.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 25, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.25.range": {
+          "type": "string",
+          "title": "Conjuros, fila 25, Alcance"
+        },
+        "cantrips_and_spells.25.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 25, Concentración (C)"
+        },
+        "cantrips_and_spells.25.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 25, Ritual (R)"
+        },
+        "cantrips_and_spells.25.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 25, Material necesario (M)"
+        },
+        "cantrips_and_spells.25.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 25, Notas"
+        },
+        "cantrips_and_spells.26.level": {
+          "type": "string",
+          "title": "Conjuros, fila 26, Nivel"
+        },
+        "cantrips_and_spells.26.name": {
+          "type": "string",
+          "title": "Conjuros, fila 26, Nombre"
+        },
+        "cantrips_and_spells.26.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 26, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.26.range": {
+          "type": "string",
+          "title": "Conjuros, fila 26, Alcance"
+        },
+        "cantrips_and_spells.26.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 26, Concentración (C)"
+        },
+        "cantrips_and_spells.26.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 26, Ritual (R)"
+        },
+        "cantrips_and_spells.26.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 26, Material necesario (M)"
+        },
+        "cantrips_and_spells.26.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 26, Notas"
+        },
+        "cantrips_and_spells.27.level": {
+          "type": "string",
+          "title": "Conjuros, fila 27, Nivel"
+        },
+        "cantrips_and_spells.27.name": {
+          "type": "string",
+          "title": "Conjuros, fila 27, Nombre"
+        },
+        "cantrips_and_spells.27.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 27, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.27.range": {
+          "type": "string",
+          "title": "Conjuros, fila 27, Alcance"
+        },
+        "cantrips_and_spells.27.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 27, Concentración (C)"
+        },
+        "cantrips_and_spells.27.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 27, Ritual (R)"
+        },
+        "cantrips_and_spells.27.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 27, Material necesario (M)"
+        },
+        "cantrips_and_spells.27.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 27, Notas"
+        },
+        "cantrips_and_spells.28.level": {
+          "type": "string",
+          "title": "Conjuros, fila 28, Nivel"
+        },
+        "cantrips_and_spells.28.name": {
+          "type": "string",
+          "title": "Conjuros, fila 28, Nombre"
+        },
+        "cantrips_and_spells.28.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 28, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.28.range": {
+          "type": "string",
+          "title": "Conjuros, fila 28, Alcance"
+        },
+        "cantrips_and_spells.28.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 28, Concentración (C)"
+        },
+        "cantrips_and_spells.28.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 28, Ritual (R)"
+        },
+        "cantrips_and_spells.28.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 28, Material necesario (M)"
+        },
+        "cantrips_and_spells.28.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 28, Notas"
+        },
+        "cantrips_and_spells.29.level": {
+          "type": "string",
+          "title": "Conjuros, fila 29, Nivel"
+        },
+        "cantrips_and_spells.29.name": {
+          "type": "string",
+          "title": "Conjuros, fila 29, Nombre"
+        },
+        "cantrips_and_spells.29.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 29, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.29.range": {
+          "type": "string",
+          "title": "Conjuros, fila 29, Alcance"
+        },
+        "cantrips_and_spells.29.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 29, Concentración (C)"
+        },
+        "cantrips_and_spells.29.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 29, Ritual (R)"
+        },
+        "cantrips_and_spells.29.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 29, Material necesario (M)"
+        },
+        "cantrips_and_spells.29.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 29, Notas"
+        },
+        "cantrips_and_spells.30.level": {
+          "type": "string",
+          "title": "Conjuros, fila 30, Nivel"
+        },
+        "cantrips_and_spells.30.name": {
+          "type": "string",
+          "title": "Conjuros, fila 30, Nombre"
+        },
+        "cantrips_and_spells.30.casting_time": {
+          "type": "string",
+          "title": "Conjuros, fila 30, Tiempo de lanzamiento"
+        },
+        "cantrips_and_spells.30.range": {
+          "type": "string",
+          "title": "Conjuros, fila 30, Alcance"
+        },
+        "cantrips_and_spells.30.concentration": {
+          "type": "boolean",
+          "title": "Conjuros, fila 30, Concentración (C)"
+        },
+        "cantrips_and_spells.30.ritual": {
+          "type": "boolean",
+          "title": "Conjuros, fila 30, Ritual (R)"
+        },
+        "cantrips_and_spells.30.material": {
+          "type": "boolean",
+          "title": "Conjuros, fila 30, Material necesario (M)"
+        },
+        "cantrips_and_spells.30.notes": {
+          "type": "string",
+          "title": "Conjuros, fila 30, Notas"
+        },
+        "appearance": {
+          "type": "string",
+          "title": "Aspecto"
+        },
+        "backstory_personality": {
+          "type": "string",
+          "title": "Historia y personalidad"
+        },
+        "alignment": {
+          "type": "string",
+          "title": "Alineamiento"
+        },
+        "languages": {
+          "type": "string",
+          "title": "Idiomas"
+        },
+        "equipment": {
+          "type": "string",
+          "title": "Equipo"
+        },
+        "attunement_1_active": {
+          "type": "boolean",
+          "title": "Sintonización 1"
+        },
+        "attunement_1": {
+          "type": "string",
+          "title": "Objeto sintonizado 1"
+        },
+        "attunement_2_active": {
+          "type": "boolean",
+          "title": "Sintonización 2"
+        },
+        "attunement_2": {
+          "type": "string",
+          "title": "Objeto sintonizado 2"
+        },
+        "attunement_3_active": {
+          "type": "boolean",
+          "title": "Sintonización 3"
+        },
+        "attunement_3": {
+          "type": "string",
+          "title": "Objeto sintonizado 3"
+        },
+        "cp": {
+          "type": "string",
+          "title": "PC (cobre)"
+        },
+        "sp": {
+          "type": "string",
+          "title": "PP (plata)"
+        },
+        "ep": {
+          "type": "string",
+          "title": "PE (electro)"
+        },
+        "gp": {
+          "type": "string",
+          "title": "PO (oro)"
+        },
+        "pp": {
+          "type": "string",
+          "title": "PPT (platino)"
+        }
+      }
+    }
+  }
+}

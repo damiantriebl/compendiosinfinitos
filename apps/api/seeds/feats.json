@@ -1,0 +1,146 @@
+[
+  {
+    "id": 1,
+    "category": "origin",
+    "names": {
+      "es": "Alerta",
+      "en": "Alert",
+      "pt": "Alerta"
+    },
+    "descriptions": {
+      "es": "Sumás tu bonificador por competencia a la iniciativa. Justo después de tirar iniciativa podés intercambiarla con un aliado voluntario.",
+      "en": "You add your Proficiency Bonus to Initiative rolls. Immediately after you roll Initiative, you can swap your Initiative with one willing ally.",
+      "pt": "Você soma seu bônus de proficiência à iniciativa. Logo após rolar iniciativa, pode trocá-la com um aliado voluntário."
+    },
+    "prerequisite": null,
+    "source": "srd-5.2"
+  },
+  {
+    "id": 2,
+    "category": "origin",
+    "names": {
+      "es": "Iniciado en la magia",
+      "en": "Magic Initiate",
+      "pt": "Iniciado em Magia"
+    },
+    "descriptions": {
+      "es": "Elegís la lista de clérigo, druida o mago: aprendés dos trucos y un conjuro de nivel 1 de esa lista, que podés lanzar una vez por descanso largo sin gastar espacio.",
+      "en": "Choose the Cleric, Druid or Wizard spell list: you learn two cantrips and one level 1 spell from it, which you can cast once per Long Rest without a spell slot.",
+      "pt": "Escolha a lista de clérigo, druida ou mago: você aprende dois truques e uma magia de nível 1 dela, que pode conjurar uma vez por descanso longo sem gastar espaço."
+    },
+    "prerequisite": null,
+    "source": "srd-5.2"
+  },
+  {
+    "id": 3,
+    "category": "origin",
+    "names": {
+      "es": "Atacante salvaje",
+      "en": "Savage Attacker",
+      "pt": "Atacante Selvagem"
+    },
+    "descriptions": {
+      "es": "Una vez por turno, al impactar con un arma, podés tirar los dados de daño dos veces y usar el resultado que prefieras.",
+      "en": "Once per turn when you hit a target with a weapon, you can roll the weapon's damage dice twice and use either roll.",
+      "pt": "Uma vez por turno, ao acertar com uma arma, você pode rolar os dados de dano duas vezes e usar o resultado que preferir."
+    },
+    "prerequisite": null,
+    "source": "srd-5.2"
+  },
+  {
+    "id": 4,
+    "category": "origin",
+    "names": {
+      "es": "Habilidoso",
+      "en": "Skilled",
+      "pt": "Habilidoso"
+    },
+    "descriptions": {
+      "es": "Ganás competencia en tres habilidades o herramientas a tu elección. Se puede tomar más de una vez.",
+      "en": "You gain proficiency in any combination of three skills or tools of your choice. You can take this feat more than once.",
+      "pt": "Você ganha proficiência em três perícias ou ferramentas à sua escolha. Pode ser escolhido mais de uma vez."
+    },
+    "prerequisite": null,
+    "source": "srd-5.2"
+  },
+  {
+    "id": 5,
+    "category": "general",
+    "names": {
+      "es": "Mejora de característica",
+      "en": "Ability Score Improvement",
+      "pt": "Aumento no Valor de Atributo"
+    },
+    "descriptions": {
+      "es": "Sumás 2 a una característica o 1 a dos características, sin pasar de 20. Se puede tomar más de una vez.",
+      "en": "Increase one ability score by 2, or two ability scores by 1, to a maximum of 20. You can take this feat more than once.",
+      "pt": "Aumente um atributo em 2, ou dois atributos em 1, até no máximo 20. Pode ser escolhido mais de uma vez."
+    },
+    "prerequisite": {
+      "es": "Nivel 4 o más",
+      "en": "Level 4+",
+      "pt": "Nível 4+"
+    },
+    "source": "srd-5.2"
+  },
+  {
+    "id": 6,
+    "category": "general",
+    "names": {
+      "es": "Agarrador",
+      "en": "Grappler",
+      "pt": "Agarrador"
+    },
+    "descriptions": {
+      "es": "+1 a Fuerza o Destreza. Al impactar con un ataque sin armas podés hacer daño y agarrar a la vez; tenés ventaja contra quien tengas agarrado y lo movés sin penalización si es de tu tamaño o menor.",
+      "en": "Increase Strength or Dexterity by 1. When you hit with an Unarmed Strike you can both deal damage and grapple; you have Advantage on attacks against a creature you're grappling, and moving it costs no extra movement if it's your size or smaller.",
+      "pt": "+1 em Força ou Destreza. Ao acertar um ataque desarmado você pode causar dano e agarrar ao mesmo tempo; tem vantagem contra quem estiver agarrando e o move sem custo extra se for do seu tamanho ou menor."
+    },
+    "prerequisite": {
+      "es": "Nivel 4 o más; Fuerza o Destreza 13+",
+      "en": "Level 4+; Strength or Dexterity 13+",
+      "pt": "Nível 4+; Força ou Destreza 13+"
+    },
+    "source": "srd-5.2"
+  },
+  {
+    "id": 7,
+    "category": "fighting_style",
+    "names": {
+      "es": "Arquería",
+      "en": "Archery",
+      "pt": "Arquearia"
+    },
+    "descriptions": {
+      "es": "+2 a las tiradas de ataque con armas a distancia.",
+      "en": "You gain a +2 bonus to attack rolls you make with Ranged weapons.",
+      "pt": "Você recebe +2 nas jogadas de ataque com armas à distância."
+    },
+    "prerequisite": {
+      "es": "Rasgo Estilo de combate",
+      "en": "Fighting Style feature",
+      "pt": "Característica Estilo de Luta"
+    },
+    "source": "srd-5.2"
+  },
+  {
+    "id": 8,
+    "category": "fighting_style",
+    "names": {
+      "es": "Defensa",
+      "en": "Defense",
+      "pt": "Defesa"
+    },
+    "descriptions": {
+      "es": "Mientras llevás armadura ligera, intermedia o pesada, +1 a la CA.",
+      "en": "While you're wearing Light, Medium, or Heavy armor, you gain a +1 bonus to Armor Class.",
+      "pt": "Enquanto usa armadura leve, média ou pesada, você recebe +1 na CA."
+    },
+    "prerequisite": {
+      "es": "Rasgo Estilo de combate",
+      "en": "Fighting Style feature",
+      "pt": "Característica Estilo de Luta"
+    },
+    "source": "srd-5.2"
+  }
+]

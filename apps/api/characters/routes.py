@@ -1,0 +1,83 @@
+"""CRUD de personajes en `/personajes`. Las rutas son públicas y van en español; las claves JSON, en inglés.
+
+Los endpoints son síncronos: FastAPI los corre en su threadpool, así la sesión de SQLModel no bloquea el loop.
+"""
+
+import uuid
+from typing import Annotated
+
+from fastapi import APIRouter, HTTPException, Query, status
+from sqlmodel import col, select
+
+from db import SessionDep
+
+from .models import Character, CharacterCreate, CharacterRead, CharacterSummary, utc_now
+from .summary import summarize
+
+router = APIRouter(prefix="/personajes", tags=["characters"])
+
+
+def _like_pattern(text: str) -> str:
+    """`ILIKE` por substring: escapa los comodines para que `%` o `_` del usuario se busquen literales."""
+    escaped = text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    return f"%{escaped}%"
+
+
+def _get_or_404(session: SessionDep, character_id: uuid.UUID) -> Character:
+    character = session.get(Character, character_id)
+    if character is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Personaje no encontrado.")
+    return character
+
+
+@router.post("", status_code=status.HTTP_201_CREATED, response_model=CharacterRead)
+def create_character(body: CharacterCreate, session: SessionDep) -> Character:
+    character = Character(**summarize(body.payload), locale=body.locale, payload=body.payload)
+    session.add(character)
+    session.commit()
+    session.refresh(character)
+    return character
+
+
+@router.get("", response_model=list[CharacterSummary])
+def list_characters(
+    session: SessionDep,
+    name: Annotated[str | None, Query(max_length=100, description="Parte del nombre, sin distinguir mayúsculas.")] = None,
+    cls: Annotated[str | None, Query(max_length=40, description="Id de clase en inglés: `wizard`.")] = None,
+    species: Annotated[str | None, Query(max_length=80, description="Id de especie en inglés o texto homebrew.")] = None,
+    limit: Annotated[int, Query(ge=1, le=100)] = 20,
+    offset: Annotated[int, Query(ge=0)] = 0,
+) -> list[Character]:
+    query = select(Character)
+    if name:
+        query = query.where(col(Character.name).ilike(_like_pattern(name), escape="\\"))
+    if cls:
+        # `class_ids @> ARRAY['wizard']`: también encuentra multiclases.
+        query = query.where(col(Character.class_ids).contains([cls]))
+    if species:
+        query = query.where(Character.species == species)
+    query = query.order_by(col(Character.created_at).desc(), col(Character.id)).offset(offset).limit(limit)
+    return list(session.exec(query).all())
+
+
+@router.get("/{character_id}", response_model=CharacterRead)
+def read_character(character_id: uuid.UUID, session: SessionDep) -> Character:
+    return _get_or_404(session, character_id)
+
+
+@router.put("/{character_id}", response_model=CharacterRead)
+def replace_character(character_id: uuid.UUID, body: CharacterCreate, session: SessionDep) -> Character:
+    character = _get_or_404(session, character_id)
+    # Reemplazo completo: las columnas derivadas se recalculan del payload nuevo.
+    character.sqlmodel_update({**summarize(body.payload), "locale": body.locale, "payload": body.payload})
+    character.updated_at = utc_now()
+    session.add(character)
+    session.commit()
+    session.refresh(character)
+    return character
+
+
+@router.delete("/{character_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_character(character_id: uuid.UUID, session: SessionDep) -> None:
+    session.delete(_get_or_404(session, character_id))
+    session.commit()

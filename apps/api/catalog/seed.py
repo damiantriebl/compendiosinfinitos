@@ -1,0 +1,42 @@
+"""Carga del catálogo desde `seeds/spells.json` y `seeds/feats.json`.
+
+Es un upsert por id: correrlo dos veces deja las mismas filas. Las clases de cada conjuro se reemplazan enteras,
+así sacar una clase del archivo también la saca de la base.
+"""
+
+import json
+from pathlib import Path
+from typing import Any
+
+from sqlalchemy.dialects.postgresql import insert
+from sqlmodel import Session, col, delete
+
+from .models import Feat, Spell, SpellClass
+
+SEEDS_DIR = Path(__file__).resolve().parent.parent / "seeds"
+
+
+def _load(name: str) -> list[dict[str, Any]]:
+    return json.loads((SEEDS_DIR / name).read_text(encoding="utf8"))
+
+
+def _upsert(session: Session, model: type, rows: list[dict[str, Any]]) -> None:
+    if not rows:
+        return
+    statement = insert(model).values(rows)
+    updates = {c.name: statement.excluded[c.name] for c in model.__table__.columns if c.name != "id"}
+    session.execute(statement.on_conflict_do_update(index_elements=["id"], set_=updates))
+
+
+def seed_catalog(session: Session) -> dict[str, int]:
+    """Carga conjuros y dotes. No hace `commit`: lo decide quien llama."""
+    spells = _load("spells.json")
+    _upsert(session, Spell, [{k: v for k, v in s.items() if k != "classes"} for s in spells])
+    ids = [s["id"] for s in spells]
+    session.execute(delete(SpellClass).where(col(SpellClass.spell_id).in_(ids)))
+    links = [{"spell_id": s["id"], "class_id": c} for s in spells for c in s["classes"]]
+    if links:
+        session.execute(insert(SpellClass).values(links))
+    feats = _load("feats.json")
+    _upsert(session, Feat, feats)
+    return {"spells": len(spells), "spell_classes": len(links), "feats": len(feats)}
