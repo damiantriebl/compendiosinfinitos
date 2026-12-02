@@ -89,3 +89,34 @@ def test_delete_then_read_is_404(client, valid_payload):
     assert client.delete(f"/personajes/{created['id']}").status_code == 204
     assert client.get(f"/personajes/{created['id']}").status_code == 404
     assert client.delete(f"/personajes/{created['id']}").status_code == 404
+
+
+def test_other_users_characters_are_invisible(client, valid_payload, login_as):
+    created = _create(client, valid_payload)
+    login_as()  # otro usuario
+    # 404 y no 403: no se puede averiguar qué ids existen.
+    assert client.get(f"/personajes/{created['id']}").status_code == 404
+    assert client.put(f"/personajes/{created['id']}", json={"payload": valid_payload, "locale": "es"}).status_code == 404
+    assert client.delete(f"/personajes/{created['id']}").status_code == 404
+    assert client.get("/personajes").json() == []
+
+
+def test_owner_still_sees_it_after_another_user_tried(client, valid_payload, login_as, current_user):
+    owner = current_user["user"]
+    created = _create(client, valid_payload)
+    login_as()
+    client.delete(f"/personajes/{created['id']}")
+    login_as(owner.id)
+    assert client.get(f"/personajes/{created['id']}").status_code == 200
+
+
+def test_requests_without_session_are_401(client, valid_payload):
+    from app import app
+    from auth import get_current_user, get_token_verifier
+
+    # Sin el usuario fijo del fixture: la dependencia real, con un verificador que no hace falta (no hay token).
+    app.dependency_overrides.pop(get_current_user)
+    app.dependency_overrides[get_token_verifier] = lambda: None
+    assert client.get("/personajes").status_code == 401
+    assert client.post("/personajes", json={"payload": valid_payload, "locale": "es"}).status_code == 401
+    assert client.get(f"/personajes/{uuid.uuid4()}").status_code == 401

@@ -33,6 +33,8 @@ class Character(SQLModel, table=True):
     __tablename__ = "characters"
 
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    # Quién lo guardó (`accounts.user_id`, el `sub` de Neon Auth). Null solo en filas de antes de las cuentas.
+    owner_id: uuid.UUID | None = Field(default=None, foreign_key="accounts.user_id", ondelete="CASCADE", index=True)
     name: str
     # Id en inglés (`dwarf`) o texto libre si es homebrew.
     species: str

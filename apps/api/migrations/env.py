@@ -11,7 +11,8 @@ from alembic import context
 from sqlalchemy import Connection, create_engine, pool
 from sqlmodel import SQLModel
 
-import catalog.models  # noqa: F401  Registran las tablas en SQLModel.metadata.
+import accounts.models  # noqa: F401  Registran las tablas en SQLModel.metadata.
+import catalog.models  # noqa: F401
 import characters.models  # noqa: F401
 
 config = context.config
