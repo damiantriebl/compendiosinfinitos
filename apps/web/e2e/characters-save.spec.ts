@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const API_URL = process.env.API_URL ?? "http://127.0.0.1:8000";
 
-// Guarda de verdad en la base que use la API (dev). Sin API levantada, se saltea.
+// Guarda de verdad en la base que use la API (dev), con la sesión de auth.setup.ts. Sin API levantada, se saltea.
 test.beforeEach(async ({ request }) => {
   const up = await request.get(`${API_URL}/health`, { timeout: 5_000 }).then((r) => r.ok(), () => false);
   test.skip(!up, `La API no responde en ${API_URL}`);
@@ -26,7 +26,11 @@ test("generate → save creates the character, saving again replaces it", async 
   await expect(page.getByRole("button", { name: "Guardar" })).toBeEnabled({ timeout: 20_000 });
   await expect(page.getByRole("status")).toHaveText("Guardado en el compendio.");
 
-  const res = await page.request.get(`${API_URL}/personajes?name=${encodeURIComponent(name)}`);
+  // La API pide el JWT de la sesión: se pide al proxy de Neon Auth con las cookies del navegador.
+  const { token } = (await (await page.request.get("/api/auth/token")).json()) as { token: string };
+  const res = await page.request.get(`${API_URL}/personajes?name=${encodeURIComponent(name)}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
   const found = (await res.json()) as { name: string }[];
   expect(found.map((c) => c.name)).toEqual([`${name} bis`]);
 });

@@ -29,11 +29,13 @@ una regla actualiza solo los personajes guardados.
 - Hoja de personaje completa, calculada con el motor de reglas de `@repo/rules`.
 - Guardar, listar, editar y borrar personajes contra Postgres (`/personajes` en la API).
 - Catálogo de conjuros y dotes de la SRD 5.2 (`/conjuros`, `/dotes`).
+- Cuentas con Neon Auth (email y contraseña): cada usuario ve solo sus personajes y tiene un cupo diario de
+  planillas generadas (3 en free, 50 en pro). Ver [docs/specs/auth-and-limits.md](docs/specs/auth-and-limits.md).
 
 ### Qué falta
 
 - Generación con IA real: hoy la web usa un mock (`apps/web/app/[lang]/characters/mock.ts`).
-- Cuentas y autenticación: la API no tiene dueño por personaje todavía.
+- Cobros del plan Pro (Mercado Pago y un procesador internacional): hoy `pro` se asigna a mano.
 - Los tomos de Forja, Herbolario y Bestiario.
 - Tests e2e en CI, y previews con su propia base (ver [docs/deployment.md](docs/deployment.md)).
 

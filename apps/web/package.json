@@ -12,6 +12,7 @@
     "e2e": "playwright test"
   },
   "dependencies": {
+    "@neon/auth": "^0.8.2",
     "@repo/character-sheet": "workspace:*",
     "@repo/i18n": "workspace:*",
     "@repo/rules": "workspace:*",

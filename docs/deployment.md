@@ -37,8 +37,20 @@ GitHub (Settings → Secrets and variables → Actions):
 
 Vercel:
 
-- `compendios-api`: `DATABASE_URL` y `DATABASE_URL_UNPOOLED` (production → Neon `main`, preview → Neon `dev`).
+- `compendios-api`: `DATABASE_URL` y `DATABASE_URL_UNPOOLED` (production → Neon `main`, preview → Neon `dev`), y
+  `NEON_AUTH_BASE_URL`, la URL de Neon Auth **del mismo branch que su base** (production → `main`, preview → `dev`).
 - `compendios-web`: `API_URL` (production y preview → API de producción).
+- `compendios-web`: `NEON_AUTH_BASE_URL` → Neon Auth de **`main`**, en production y en preview.
+  - Tiene que ser el mismo Auth que valida la API a la que llama. Como las previews llaman a la API de producción,
+    con el Auth de `dev` todo daría 401.
+  - Cambia el día que las previews tengan su propia API (ver pendientes).
+- `compendios-web`: `NEON_AUTH_COOKIE_SECRET`, uno distinto por ambiente (`openssl rand -base64 32`), marcado como
+  sensitive.
+
+Neon Auth (consola → Auth → Domains) solo acepta pedidos de dominios confiables. Hay que agregar el dominio de
+producción de la web y el patrón de las previews de Vercel en el Auth de `main`; si no, ingresar falla con
+`Invalid origin`. `localhost` ya viene permitido. Detalle de auth y cupos en
+[specs/auth-and-limits.md](specs/auth-and-limits.md).
 
 ## Pendientes conocidos
 

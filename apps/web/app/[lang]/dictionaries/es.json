@@ -7,7 +7,8 @@
     "tomesNav": "Los tomos",
     "createCharacter": "Crear personaje",
     "signIn": "Ingresar",
-    "language": "Idioma"
+    "language": "Idioma",
+    "account": "Mi cuenta"
   },
   "footer": {
     "backToTop": "Volver arriba"
@@ -77,8 +78,17 @@
   },
   "signIn": {
     "title": "Ingresar",
-    "description": "Las cuentas del compendio, en preparación.",
-    "text": "Las cuentas todavía están en preparación. Pronto vas a poder ingresar para guardar tus personajes y tus tomos.",
+    "description": "Ingresá a tu cuenta del compendio para guardar y generar personajes.",
+    "text": "Con tu cuenta guardás tus personajes y generás planillas con IA: 3 por día en el plan gratuito.",
+    "email": "Email",
+    "password": "Contraseña",
+    "passwordHint": "Al menos 8 caracteres.",
+    "name": "Nombre (solo para crear la cuenta)",
+    "submit": "Ingresar",
+    "signUp": "Crear cuenta",
+    "pending": "Un momento…",
+    "signedInAs": "Sesión iniciada como",
+    "signOut": "Cerrar sesión",
     "back": "Volver al compendio"
   },
   "characters": {
