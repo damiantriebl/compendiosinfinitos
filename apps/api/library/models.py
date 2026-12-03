@@ -7,6 +7,7 @@ from typing import Any
 
 from sqlmodel import SQLModel
 
+from catalog.lookup import CatalogOut
 from characters.models import Locale
 
 
@@ -31,10 +32,12 @@ class LibraryItem(SQLModel):
 
 
 class SharedItem(SQLModel):
-    """Lo que ve quien abre un link compartido: el contenido completo, sin `id` ni dueño."""
+    """Lo que ve quien abre un link compartido: el contenido completo, sin `id` ni dueño. `catalog` trae los
+    conjuros y dotes de la base que referencia el payload, para mostrar sus nombres."""
 
     kind: Kind
     title: str
     locale: Locale
     payload: dict[str, Any]
+    catalog: CatalogOut
     updated_at: datetime

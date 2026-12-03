@@ -70,3 +70,51 @@ def test_character_rejects_text_uids_and_zero(client, valid_payload, spells):
     payload = {**valid_payload, "cls": "wizard", "spells": spells}
     response = client.post("/personajes", json={"payload": payload, "locale": "es"})
     assert response.status_code == 422
+
+
+# ── El `catalog` que acompaña al personaje ─────────────────
+
+
+def _wizard(client, valid_payload, spells, feats, locale="es"):
+    payload = {**valid_payload, "cls": "wizard", "spells": spells, "feats": feats}
+    response = client.post("/personajes", json={"payload": payload, "locale": locale})
+    assert response.status_code == 201, response.text
+    return response.json()
+
+
+def test_character_read_brings_catalog_in_its_locale(client, seeded, valid_payload):
+    homebrew = {"name": "Chispa casera", "lvl": 0}
+    created = _wizard(client, valid_payload, [1, 21, 9999, homebrew], [1])
+    catalog = client.get(f"/personajes/{created['id']}").json()["catalog"]
+    # Las claves salen como texto en JSON; un id que no está en la base y el homebrew quedan afuera.
+    assert set(catalog["spells"]) == {"1", "21"}
+    assert catalog["spells"]["21"] == {
+        "name": "Bola de fuego", "lvl": 3, "time": "1 acción", "range": "45 m",
+        "conc": False, "ritual": False, "mat": True,
+    }
+    assert catalog["spells"]["1"]["lvl"] == 0
+    assert catalog["feats"]["1"]["name"] == "Alerta"
+    assert catalog["feats"]["1"]["desc"]
+
+
+def test_character_read_catalog_follows_requested_locale(client, seeded, valid_payload):
+    created = _wizard(client, valid_payload, [21], [])
+    body = client.get(f"/personajes/{created['id']}", params={"locale": "en"}).json()
+    assert body["catalog"] == {"spells": {"21": body["catalog"]["spells"]["21"]}, "feats": {}}
+    assert body["catalog"]["spells"]["21"]["name"] == "Fireball"
+    assert body["catalog"]["spells"]["21"]["range"] == "150 feet"
+
+
+def test_character_without_ids_has_empty_catalog(client, valid_payload):
+    created = client.post("/personajes", json={"payload": valid_payload, "locale": "es"}).json()
+    assert client.get(f"/personajes/{created['id']}").json()["catalog"] == {"spells": {}, "feats": {}}
+
+
+def test_shared_link_brings_catalog(client, seeded, valid_payload):
+    created = _wizard(client, valid_payload, [1], [1], locale="pt")
+    token = client.post(f"/personajes/{created['id']}/compartir").json()["share_token"]
+    # Por defecto, en el idioma del personaje; con `locale`, en el que pida quien abre el link.
+    assert client.get(f"/compartidos/{token}").json()["catalog"]["spells"]["1"]["name"] == "Raio de Fogo"
+    shared = client.get(f"/compartidos/{token}", params={"locale": "en"}).json()
+    assert shared["catalog"]["spells"]["1"]["name"] == "Fire Bolt"
+    assert shared["catalog"]["feats"]["1"]["name"] == "Alert"
