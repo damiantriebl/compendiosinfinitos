@@ -10,6 +10,7 @@ import {
   Band,
   Box,
   Caption,
+  ComboField,
   Grid,
   Heading,
   Marker,
@@ -19,6 +20,7 @@ import {
   TextField,
 } from "@repo/character-sheet";
 
+import { classNames } from "@repo/rules";
 import type { Metadata } from "next";
 import { fill } from "../../_compendium/fill";
 import { getDictionary, getLocale, pageMetadata, type Dictionary } from "../../dictionaries";
@@ -324,7 +326,7 @@ export default async function PrimitivesPage() {
             <div style={{ position: "absolute", inset: 0 }}>
               <TextField field={c("name", text.characterName, [26, 18, 218, 12])} size={9} />
               <TextField field={c("background", text.background, [26, 44, 110, 12])} />
-              <TextField field={c("class", text.class, [142, 44, 102, 12])} />
+              <ComboField field={c("class", text.class, [142, 44, 102, 12])} options={classNames(locale)} multi levelKey="level" />
               <TextField field={c("species", text.species, [26, 70, 110, 12])} />
               <TextField field={c("subclass", text.subclass, [142, 70, 102, 12])} />
 

@@ -2,15 +2,15 @@ import { DEFAULT_LOCALE, type Locale, type Localized } from "@repo/i18n";
 import { Creature, type CreatureBase, type CreaturePayload } from "./creature";
 import { formatDistance } from "./format";
 import { SENSES } from "./monster";
-import { asInt, asList, asObject, asText, findId, readAlignment, readDice, withSign } from "./normalize";
+import { asInt, asList, asObject, asText, findId, readAbility, readAlignment, readDice, withSign } from "./normalize";
 import {
   idByName, readFeatRefs, readSpellRefs, readTraits, traitFromLine, traitsAsText, idsOf,
   type Catalog, type FeatInfo, type FeatRef, type SpellInfo, type SpellRef, type TraitPayload,
 } from "./refs";
 import {
-  ABILITIES, ABILITY_INFO, ALIGNMENTS, ARMOR, CLASSES, DAMAGE_TYPES, GENERIC_SPECIES, SIZES, SKILLS, SKILL_LIST,
-  SPECIES, WEAPONS, WEAPON_CATEGORIES, WEAPON_PROPERTIES, sameInAllLocales,
-  type Ability, type Alignment, type ArmorId, type ArmorType, type ClassData, type ClassId, type DamageType,
+  ABILITIES, ABILITY_INFO, ALIGNMENTS, ARMOR, BACKGROUNDS, CLASSES, DAMAGE_TYPES, GENERIC_CLASS, GENERIC_SPECIES, HIT_DICE,
+  SIZES, SKILLS, SKILL_LIST, SPECIES, SUBCLASSES, WEAPONS, WEAPON_CATEGORIES, WEAPON_PROPERTIES, sameInAllLocales,
+  type Ability, type Alignment, type ArmorId, type ArmorType, type ClassData, type ClassId, type DamageType, type HitDie,
   type SpeciesData, type WeaponCategory, type WeaponData, type WeaponId, type WeaponProperty,
 } from "./tables";
 
@@ -28,8 +28,22 @@ export type Coin = (typeof COINS)[number];
 /** Arma fuera de tabla (improvisada, homebrew). */
 export interface CustomWeaponPayload { name: string; dice: string; dmg: DamageType; props?: WeaponProperty[] }
 
-/** Una clase dentro de una multiclase. */
-export interface ClassEntry { id: string; lvl: number; sub?: string }
+/**
+ * Una clase dentro de una lista (multiclase, o una sola clase homebrew con sus datos).
+ * `hd`, `saves` y `cast` solo valen para una clase homebrew: dado de golpe, salvaciones (hasta 2) y atributo de
+ * lanzamiento. Sin ellos, una homebrew usa d8 y no tiene salvaciones.
+ */
+export interface ClassEntry { id: string; lvl: number; sub?: string; hd?: number; saves?: string[]; cast?: string }
+
+/** Datos propios de una clase homebrew. */
+export interface HomebrewClass { hitDie: HitDie; saves: Ability[]; spellcasting?: Ability }
+
+/**
+ * Clave de la hoja con los datos de las clases homebrew, en JSON y por nombre:
+ * `{ "Artificiero": { "hd": 8, "saves": ["INT", "CON"], "cast": "INT" } }`. Clase, nivel y subclase siguen
+ * saliendo de los campos visibles; esto solo agrega lo que la hoja no tiene dónde mostrar.
+ */
+export const SHEET_CLASS_DATA_KEY = "extra.class_data";
 
 export interface CharacterPayload extends CreaturePayload {
   name: string;
@@ -37,7 +51,8 @@ export interface CharacterPayload extends CreaturePayload {
   species: string;
   bg?: string;
   /**
-   * Clase 2024 o "civilian" (con `lvl` y `sub` en la raíz), o multiclase: `[{ id, lvl, sub? }, …]`.
+   * Clase 2024, "civilian" o una homebrew por su nombre (con `lvl` y `sub` en la raíz), o multiclase:
+   * `[{ id, lvl, sub? }, …]`.
    * En multiclase el orden importa (la primera es la clase inicial) y se ignoran `lvl` y `sub` de la raíz.
    */
   cls: string | ClassEntry[];
@@ -62,8 +77,11 @@ export interface CharacterPayload extends CreaturePayload {
   coins?: Partial<Record<Coin, number>>;
 }
 
-/** Clase con su nivel, ya normalizada. */
-export interface ClassLevel { id: ClassId; level: number; subclass?: string }
+/**
+ * Clase con su nivel, ya normalizada. `id` es de `CLASSES`, o el nombre tal cual si es homebrew (y entonces puede
+ * traer `homebrew`). `subclass` es de `SUBCLASSES`, o el texto tal cual.
+ */
+export interface ClassLevel { id: string; level: number; subclass?: string; homebrew?: HomebrewClass }
 
 /**
  * `id` solo en las de tabla; las propias sin datos son solo un nombre (sin ataque calculado).
@@ -96,6 +114,73 @@ const SPELL_ROWS = 30;
 const MAX_LEVEL = 20;
 /** En la hoja, subclase vacía de una clase dentro de una multiclase. */
 const NO_SUBCLASS = "—";
+/** Largo máximo del nombre de una clase homebrew. */
+const MAX_CLASS_NAME = 40;
+
+/**
+ * Clase de la tabla por id o nombre (en cualquier idioma); si no está, el texto tal cual (homebrew). Avisa de la
+ * homebrew solo si no trae datos propios (`withData`): entonces queda con los genéricos.
+ */
+function classIdOf(raw: unknown, field: string, warnings: string[], withData = false): string | undefined {
+  const id = findId(CLASSES, raw);
+  if (id) return id;
+  const homebrew = asText(raw, MAX_CLASS_NAME);
+  if (homebrew && !withData) warnings.push(`${field}: «${homebrew}» no está en la tabla; se usa como homebrew (d8, sin salvaciones).`);
+  return homebrew;
+}
+
+/** Datos de una clase: los de la tabla, o los genéricos con su nombre (y sus datos propios, si los tiene) si es homebrew. */
+export function classDataOf(id: string, homebrew?: HomebrewClass): ClassData {
+  const table = CLASSES[id as ClassId];
+  if (table) return table;
+  const own = homebrew && { hitDie: homebrew.hitDie, saves: homebrew.saves, spellcasting: homebrew.spellcasting };
+  return { ...GENERIC_CLASS, name: sameInAllLocales(id), ...own };
+}
+
+/** Subclase de la tabla por id o nombre (en cualquier idioma); si no está, el texto tal cual (homebrew). */
+function subclassIdOf(raw: unknown, locale?: Locale): string | undefined {
+  return findId(SUBCLASSES, raw, locale) ?? asText(raw, 40);
+}
+
+/**
+ * Lee `hd`, `saves` y `cast` de una entrada de `cls`. Solo valen en una clase homebrew: en una de tabla se ignoran,
+ * con aviso. Sin ninguno de los tres, devuelve `undefined` (homebrew genérica: d8, sin salvaciones).
+ */
+function readHomebrew(e: Partial<Record<keyof ClassEntry, unknown>>, id: string, field: string, warnings: string[]): HomebrewClass | undefined {
+  if (e.hd == null && e.saves == null && e.cast == null) return undefined;
+  if (id in CLASSES) {
+    warnings.push(`${field}: ${id} es de la tabla; se ignoran hd, saves y cast.`);
+    return undefined;
+  }
+  const hd = Number(e.hd);
+  const hitDie = (HIT_DICE as readonly number[]).includes(hd) ? (hd as HitDie) : 8;
+  if (e.hd != null && hitDie !== hd) warnings.push(`${field}.hd: «${String(e.hd)}» no es d6, d8, d10 ni d12; queda d8.`);
+  const saves = [...new Set(asList(e.saves).flatMap((a) => readAbility(a) ?? []))];
+  if (saves.length > 2) warnings.push(`${field}.saves: más de 2; quedan las 2 primeras.`);
+  const spellcasting = readAbility(e.cast);
+  if (e.cast != null && !spellcasting) warnings.push(`${field}.cast: «${String(e.cast)}» no es un atributo; se ignora.`);
+  return { hitDie, saves: saves.slice(0, 2), ...(spellcasting ? { spellcasting } : {}) };
+}
+
+/** Lee el JSON de `SHEET_CLASS_DATA_KEY`. Si no es un objeto válido, no hay datos. */
+function readSheetClassData(raw: string | undefined): Record<string, Partial<Record<keyof ClassEntry, unknown>>> {
+  if (!raw) return {};
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? (parsed as Record<string, Partial<Record<keyof ClassEntry, unknown>>>) : {};
+  } catch {
+    return {};
+  }
+}
+
+/** Una clase en la forma de `ClassEntry` (para el JSON y para la hoja). */
+function classEntry(c: ClassLevel): ClassEntry {
+  return {
+    id: c.id, lvl: c.level,
+    ...(c.subclass ? { sub: c.subclass } : {}),
+    ...(c.homebrew ? { hd: c.homebrew.hitDie, saves: [...c.homebrew.saves], ...(c.homebrew.spellcasting ? { cast: c.homebrew.spellcasting } : {}) } : {}),
+  };
+}
 
 export class Character extends Creature {
   readonly name: string;
@@ -195,7 +280,7 @@ export class Character extends Creature {
         ...base,
         name,
         species,
-        background: asText(o.bg, 40),
+        background: findId(BACKGROUNDS, o.bg) ?? asText(o.bg, 40),
         classes,
         weapons,
         armor,
@@ -217,16 +302,17 @@ export class Character extends Creature {
 
   /**
    * `cls` simple (string + `lvl`/`sub` de la raíz) o multiclase (array de `{ id, lvl, sub? }` o de strings).
-   * Descarta clases desconocidas, suma niveles de ids repetidos y acota el total a 1–20, siempre con aviso.
+   * Una clase fuera de tabla se conserva por su nombre (homebrew). Descarta las vacías o que no son texto, suma
+   * niveles de ids repetidos y acota el total a 1–20, siempre con aviso.
    */
   private static readClasses(o: Record<string, unknown>, warnings: string[]): ClassLevel[] {
-    const rootSub = asText(o.sub, 40);
-    const single = (id: ClassId): ClassLevel[] =>
+    const rootSub = subclassIdOf(o.sub);
+    const single = (id: string): ClassLevel[] =>
       [{ id, level: asInt(o.lvl, 1, MAX_LEVEL, 1, "lvl", warnings), subclass: rootSub }];
 
     if (!Array.isArray(o.cls)) {
-      const id = findId(CLASSES, o.cls);
-      if (!id && o.cls != null) warnings.push(`cls: «${String(o.cls)}» no está en la tabla; se usa Civil.`);
+      const id = classIdOf(o.cls, "cls", warnings);
+      if (!id && o.cls != null) warnings.push(`cls: «${String(o.cls)}» no es una clase válida; se usa Civil.`);
       return single(id ?? "civilian");
     }
 
@@ -235,27 +321,31 @@ export class Character extends Creature {
       let rawId: unknown = item;
       let level = 1;
       let subclass: string | undefined;
+      let entry: Partial<Record<keyof ClassEntry, unknown>> = {};
       if (typeof item === "string") {
         warnings.push(`cls[${i}]: «${item}» sin nivel; queda en 1.`);
       } else if (item && typeof item === "object") {
-        const e = item as Partial<Record<keyof ClassEntry, unknown>>;
-        rawId = e.id;
-        level = asInt(e.lvl, 1, MAX_LEVEL, 1, `cls[${i}].lvl`, warnings);
-        subclass = asText(e.sub, 40);
+        entry = item as Partial<Record<keyof ClassEntry, unknown>>;
+        rawId = entry.id;
+        level = asInt(entry.lvl, 1, MAX_LEVEL, 1, `cls[${i}].lvl`, warnings);
+        subclass = subclassIdOf(entry.sub);
       }
-      const id = findId(CLASSES, rawId);
+      const withData = entry.hd != null || entry.saves != null || entry.cast != null;
+      const id = classIdOf(rawId, `cls[${i}]`, warnings, withData);
       if (!id) {
-        warnings.push(`cls[${i}]: «${String(rawId)}» no está en la tabla; se descarta.`);
+        warnings.push(`cls[${i}]: «${String(rawId)}» no es una clase válida; se descarta.`);
         return;
       }
+      const homebrew = readHomebrew(entry, id, `cls[${i}]`, warnings);
       const previous = out.find((c) => c.id === id);
       if (previous) {
         warnings.push(`cls[${i}]: ${id} repetida; se suman los niveles.`);
         previous.level += level;
         previous.subclass ??= subclass;
+        previous.homebrew ??= homebrew;
         return;
       }
-      out.push({ id, level, subclass });
+      out.push({ id, level, subclass, ...(homebrew ? { homebrew } : {}) });
     });
 
     if (!out.length) {
@@ -333,12 +423,24 @@ export class Character extends Creature {
       const m = /^(.*?)\s+(\d+)$/.exec(part);
       return m ? { name: m[1]!, lvl: Number(m[2]) } : { name: part, lvl: undefined };
     });
-    const subclasses = splitSlash(s("subclass")).map((p) => (p === NO_SUBCLASS ? undefined : p));
-    // Lo que no está en la tabla viaja tal cual: `fromPayload` lo descarta o lo conserva, con aviso.
+    const subclasses = splitSlash(s("subclass")).map((p) => (p === NO_SUBCLASS ? undefined : subclassIdOf(p, locale)));
+    // Lo que no está en la tabla viaja tal cual: `fromPayload` lo conserva como clase homebrew, con los datos
+    // propios que haya en `SHEET_CLASS_DATA_KEY` (dado de golpe, salvaciones, lanzamiento).
+    const classData = readSheetClassData(s(SHEET_CLASS_DATA_KEY));
     const classId = (name: string) => findId(CLASSES, name, locale) ?? name;
-    const classFields = parsed.length > 1
-      ? { cls: parsed.map((p, i) => ({ id: classId(p.name), lvl: p.lvl ?? 1, ...(subclasses[i] ? { sub: subclasses[i] } : {}) })) }
-      : { cls: parsed[0] && classId(parsed[0].name), lvl: parsed[0]?.lvl ?? level, sub: s("subclass") };
+    const entries: ClassEntry[] = parsed.map((p, i) => {
+      const id = classId(p.name);
+      const own = id in CLASSES ? undefined : classData[p.name];
+      return {
+        id, lvl: p.lvl ?? (parsed.length > 1 ? 1 : level),
+        ...(subclasses[i] ? { sub: subclasses[i] } : {}),
+        ...(own ? { hd: own.hd as number, saves: own.saves as string[], cast: own.cast as string } : {}),
+      };
+    });
+    // Con una sola clase sin datos propios, la forma simple; si no, la lista (que lleva hd, saves y cast).
+    const classFields = entries.length > 1 || entries.some((e) => e.hd != null || e.saves != null || e.cast != null)
+      ? { cls: entries }
+      : { cls: entries[0]?.id, lvl: entries[0]?.lvl ?? level, sub: s("subclass") && subclassIdOf(s("subclass"), locale) };
 
     const weapons = Array.from({ length: WEAPON_ROWS }, (_, i) => s(`weapons_and_cantrips.${i + 1}.name`))
       .filter((n): n is string => Boolean(n))
@@ -347,7 +449,7 @@ export class Character extends Creature {
     const split = (k: string) => asList(s(k));
     const featId = idByName(catalog.feats);
     return Character.fromPayload({
-      name: s("name"), species: (species && findId(SPECIES, species, locale)) ?? species, bg: s("background"), ...classFields,
+      name: s("name"), species: (species && findId(SPECIES, species, locale)) ?? species, bg: (s("background") && findId(BACKGROUNDS, s("background"), locale)) ?? s("background"), ...classFields,
       abilities, prof, expertise, saves, weapons, tools: split("tools"), langs: split("languages"),
       gear: split("equipment"), traits: lines("class_features_col1").map(traitFromLine),
       feats: lines("feats").map(traitFromLine).map((f): FeatRef => featId(f.name) ?? f), spells,
@@ -361,14 +463,14 @@ export class Character extends Creature {
 
   // ── Reglas (todo lo calculado) ─────────────────────────────
 
-  /** Id de la clase inicial. */
-  get classId(): ClassId {
+  /** Id de la clase inicial: de `CLASSES`, o el nombre tal cual si es homebrew. */
+  get classId(): string {
     return this.classes[0]!.id;
   }
 
   /** Datos de la clase inicial. */
   get classData(): ClassData {
-    return CLASSES[this.classId] ?? CLASSES.civilian;
+    return classDataOf(this.classId, this.classes[0]!.homebrew);
   }
 
   /** Nivel total (suma de todas las clases). */
@@ -401,7 +503,7 @@ export class Character extends Creature {
     if (this.overrides.hp !== undefined) return this.overrides.hp;
     const con = this.mod("CON");
     return this.classes.reduce((total, c, i) => {
-      const { hitDie } = CLASSES[c.id];
+      const { hitDie } = classDataOf(c.id, c.homebrew);
       const first = i === 0 ? Math.max(1, hitDie + con) : 0;
       const rest = (i === 0 ? c.level - 1 : c.level) * Math.max(1, hitDie / 2 + 1 + con);
       return total + first + rest;
@@ -412,7 +514,7 @@ export class Character extends Creature {
   get hitDice(): string {
     const byDie = new Map<number, number>();
     for (const c of this.classes) {
-      const die = CLASSES[c.id].hitDie;
+      const die = classDataOf(c.id, c.homebrew).hitDie;
       byDie.set(die, (byDie.get(die) ?? 0) + c.level);
     }
     return [...byDie].sort(([a], [b]) => b - a).map(([die, n]) => `${n}d${die}`).join(" + ");
@@ -420,7 +522,7 @@ export class Character extends Creature {
 
   /** Entrenamiento con armas y armaduras: la clase inicial completa + lo que aporta cada clase agregada. */
   get training(): { armor: ReadonlySet<ArmorType>; shields: boolean; weapons: ReadonlySet<WeaponCategory> } {
-    const [first, ...rest] = this.classes.map((c) => CLASSES[c.id] as ClassData);
+    const [first, ...rest] = this.classes.map((c) => classDataOf(c.id, c.homebrew));
     const armor = new Set<ArmorType>(first!.armor);
     const weapons = new Set<WeaponCategory>(first!.weapons);
     let shields = first!.shields;
@@ -438,7 +540,7 @@ export class Character extends Creature {
     const shield = this.shield ? 2 : 0;
     if (!this.armor) {
       // No se acumula: vale la de la primera clase (en orden) que la tenga.
-      const extra = this.classes.map((c) => (CLASSES[c.id] as ClassData).unarmoredDefense).find(Boolean);
+      const extra = this.classes.map((c) => classDataOf(c.id, c.homebrew).unarmoredDefense).find(Boolean);
       // El Monje pierde la defensa sin armadura si usa escudo.
       if (extra && !(extra === "WIS" && this.shield)) return 10 + dex + this.mod(extra) + shield;
       return 10 + dex + shield;
@@ -470,7 +572,7 @@ export class Character extends Creature {
 
   /** La de la primera clase lanzadora, en orden (la hoja tiene un solo campo). */
   get spellcastingAbility(): Ability | undefined {
-    return this.classes.map((c) => (CLASSES[c.id] as ClassData).spellcasting).find(Boolean);
+    return this.classes.map((c) => classDataOf(c.id, c.homebrew).spellcasting).find(Boolean);
   }
 
   get spellSaveDc(): number | undefined {
@@ -504,28 +606,27 @@ export class Character extends Creature {
   /** "Guerrero" con una sola clase; "Guerrero 3 / Mago 2" en multiclase ("Fighter 3 / Wizard 2" en inglés). */
   classLabel(locale: Locale = DEFAULT_LOCALE): string {
     if (!this.isMulticlass) return this.classData.name[locale];
-    return this.classes.map((c) => `${CLASSES[c.id].name[locale]} ${c.level}`).join(" / ");
+    return this.classes.map((c) => `${classDataOf(c.id, c.homebrew).name[locale]} ${c.level}`).join(" / ");
   }
 
   /** Subclases unidas con " / ". En multiclase, las clases sin subclase llevan "—" para conservar el orden. */
-  get subclassLabel(): string | undefined {
+  subclassLabel(locale: Locale = DEFAULT_LOCALE): string | undefined {
     if (!this.classes.some((c) => c.subclass)) return undefined;
-    if (!this.isMulticlass) return this.classes[0]!.subclass;
-    return this.classes.map((c) => c.subclass ?? NO_SUBCLASS).join(" / ");
+    const name = (sub: string) => SUBCLASSES[sub as keyof typeof SUBCLASSES]?.name[locale] ?? sub;
+    if (!this.isMulticlass) return name(this.classes[0]!.subclass!);
+    return this.classes.map((c) => (c.subclass ? name(c.subclass) : NO_SUBCLASS)).join(" / ");
   }
 
   // ── Salida ─────────────────────────────────────────────
 
   /** JSON compacto, sin nada calculado. Es lo que viaja por la API y lo que usa `JSON.stringify`. */
   toJSON(): CharacterPayload {
-    const payload: CharacterPayload = this.isMulticlass
-      ? {
-        name: this.name, species: this.species,
-        cls: this.classes.map((c) => ({ id: c.id, lvl: c.level, ...(c.subclass ? { sub: c.subclass } : {}) })),
-        ...this.basePayload(),
-      }
+    // Una homebrew con datos propios solo cabe en la forma de lista (aunque sea una sola clase).
+    const asList = this.isMulticlass || this.classes.some((c) => c.homebrew);
+    const payload: CharacterPayload = asList
+      ? { name: this.name, species: this.species, cls: this.classes.map(classEntry), ...this.basePayload() }
       : { name: this.name, species: this.species, cls: this.classId, lvl: this.level, ...this.basePayload() };
-    if (!this.isMulticlass && this.classes[0]!.subclass) payload.sub = this.classes[0]!.subclass;
+    if (!asList && this.classes[0]!.subclass) payload.sub = this.classes[0]!.subclass;
     if (this.background) payload.bg = this.background;
     if (this.weapons.length) {
       payload.weapons = this.weapons.map((w) => {
@@ -573,9 +674,17 @@ export class Character extends Creature {
     const training = this.training;
 
     put("name", this.name);
-    put("background", this.background);
+    put("background", this.background && (BACKGROUNDS[this.background as keyof typeof BACKGROUNDS]?.name[locale] ?? this.background));
     put("class", this.classLabel(locale));
-    put("subclass", this.subclassLabel);
+    put("subclass", this.subclassLabel(locale));
+    const homebrew = this.classes.filter((c) => c.homebrew);
+    if (homebrew.length) {
+      const data = Object.fromEntries(homebrew.map((c) => {
+        const { hd, saves, cast } = classEntry(c);
+        return [c.id, { hd, saves, ...(cast ? { cast } : {}) }];
+      }));
+      put(SHEET_CLASS_DATA_KEY, JSON.stringify(data));
+    }
     put("species", species.name[locale]);
     put("level", this.level);
     put("ac", this.ac);

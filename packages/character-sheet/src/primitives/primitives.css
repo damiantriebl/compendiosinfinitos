@@ -1,5 +1,6 @@
 /*
- * Estilos de los controles HTML de la hoja (TextField, TextArea, Marker).
+ * Estilos de los controles HTML de la hoja (TextField, NumberField, SelectField, ComboField, panel de clases,
+ * TextArea, Marker).
  * Las primitivas SVG no dependen de este archivo (llevan sus colores en `style`).
  * Usa los tokens de `styles.css`: --sheet-paper, --sheet-ink, --sheet-line, --sheet-line-soft, --sheet-focus, --sheet-pt.
  */
@@ -81,6 +82,334 @@
 .sheet-area__text:focus {
   background: color-mix(in srgb, var(--sheet-focus) 22%, transparent);
   box-shadow: none;
+}
+
+/* ---------------------------------------------------------- ComboField */
+
+/* `relative` ancla la lista; si se posiciona con `position()`, el `absolute` inline también sirve. */
+.sheet-combo {
+  position: relative;
+  box-sizing: border-box;
+  --sheet-combo-button: max(10px, calc(7 * var(--sheet-pt)));
+}
+
+.sheet-combo--open {
+  z-index: 5;
+}
+
+.sheet-combo__input {
+  width: 100%;
+  height: 100%;
+}
+
+/* Espacio para los botones a la derecha (uno, o dos con «+»). */
+.sheet-combo:has(.sheet-combo__buttons) .sheet-combo__input {
+  padding-right: calc(var(--sheet-combo-button) + 2 * var(--sheet-pt));
+}
+.sheet-combo[data-multi]:has(.sheet-combo__buttons) .sheet-combo__input {
+  padding-right: calc(2 * var(--sheet-combo-button) + 3 * var(--sheet-pt));
+}
+
+.sheet-combo__buttons {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: calc(1 * var(--sheet-pt));
+  padding-right: calc(0.5 * var(--sheet-pt));
+  opacity: 0.45;
+  transition: opacity 120ms;
+}
+.sheet-combo:hover .sheet-combo__buttons,
+.sheet-combo:focus-within .sheet-combo__buttons {
+  opacity: 1;
+}
+
+.sheet-combo__button {
+  position: relative;
+  flex: none;
+  width: var(--sheet-combo-button);
+  height: var(--sheet-combo-button);
+  padding: 0;
+  cursor: pointer;
+}
+.sheet-combo__button:hover:not(:disabled),
+.sheet-combo__button:focus-visible {
+  background: color-mix(in srgb, var(--sheet-focus) 60%, transparent);
+}
+.sheet-combo__button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+.sheet-combo__button::before {
+  content: "";
+  position: absolute;
+  inset: 22%;
+  background: var(--sheet-ink);
+}
+
+/* Chevron hacia abajo (hacia arriba con la lista abierta). */
+.sheet-combo__toggle::before {
+  inset: 34% 22%;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.sheet-combo--open .sheet-combo__toggle::before {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+/* «+» dentro de un círculo. */
+.sheet-combo__add {
+  border: max(1px, calc(0.6 * var(--sheet-pt))) solid var(--sheet-ink);
+  border-radius: 50%;
+}
+.sheet-combo__add::before {
+  inset: 18%;
+  background:
+    linear-gradient(var(--sheet-ink), var(--sheet-ink)) center / 100% max(1px, calc(0.7 * var(--sheet-pt))) no-repeat,
+    linear-gradient(var(--sheet-ink), var(--sheet-ink)) center / max(1px, calc(0.7 * var(--sheet-pt))) 100% no-repeat;
+}
+
+.sheet-combo__list {
+  position: absolute;
+  top: calc(100% + 1 * var(--sheet-pt));
+  left: 0;
+  box-sizing: border-box;
+  min-width: 100%;
+  max-height: calc(110 * var(--sheet-pt));
+  margin: 0;
+  padding: calc(1.5 * var(--sheet-pt)) 0;
+  overflow-y: auto;
+  list-style: none;
+  background: var(--sheet-paper);
+  border: max(1px, calc(0.8 * var(--sheet-pt))) solid var(--sheet-ink);
+  box-shadow: 0 calc(2 * var(--sheet-pt)) calc(6 * var(--sheet-pt)) rgb(0 0 0 / 0.18);
+  font-size: max(11px, calc(7.5 * var(--sheet-pt)));
+  font-weight: 500;
+}
+.sheet-combo__list[hidden] {
+  display: none;
+}
+
+.sheet-combo__option {
+  padding: calc(1.6 * var(--sheet-pt)) calc(4 * var(--sheet-pt));
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sheet-combo__option[aria-selected="true"] {
+  background: color-mix(in srgb, var(--sheet-focus) 70%, transparent);
+}
+
+/* --------------------------------------------------------- SelectField */
+
+/* El texto visible es el valor («M»); el `<select>` nativo va encima, invisible, y abre la lista completa. */
+.sheet-select {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sheet-select__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.sheet-select__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  /* 16 px evita el zoom automático de iOS al enfocar. */
+  font-size: 16px;
+}
+.sheet-select__input:disabled {
+  cursor: default;
+}
+.sheet-select:hover:not(:focus-within) {
+  background: color-mix(in srgb, var(--sheet-focus) 18%, transparent);
+}
+.sheet-select:focus-within {
+  background: color-mix(in srgb, var(--sheet-focus) 45%, transparent);
+}
+.sheet-select:has(.sheet-select__input:disabled) {
+  background: transparent;
+}
+
+/* ------------------------------------------------- Clase (panel de clases) */
+
+/* El campo Clase abre el panel: cursor de botón y un chevron discreto a la derecha. */
+.sheet-class-field {
+  cursor: pointer;
+  padding-right: calc(8 * var(--sheet-pt));
+  background-image: linear-gradient(45deg, transparent 50%, var(--sheet-ink) 50%),
+    linear-gradient(135deg, var(--sheet-ink) 50%, transparent 50%);
+  background-position: calc(100% - 4.5 * var(--sheet-pt)) 55%, calc(100% - 2.5 * var(--sheet-pt)) 55%;
+  background-size: calc(2 * var(--sheet-pt)) calc(2 * var(--sheet-pt));
+  background-repeat: no-repeat;
+}
+.sheet-class-field[aria-expanded="true"],
+.sheet-class-field:focus {
+  background-color: color-mix(in srgb, var(--sheet-focus) 45%, transparent);
+}
+
+.sheet-class-popover {
+  position: absolute;
+  z-index: 30;
+  width: max(300px, calc(270 * var(--sheet-pt)));
+}
+
+.sheet-class-dialog {
+  box-sizing: border-box;
+  display: grid;
+  gap: calc(3 * var(--sheet-pt));
+  padding: calc(5 * var(--sheet-pt)) calc(6 * var(--sheet-pt));
+  background: var(--sheet-paper);
+  border: max(1px, calc(0.8 * var(--sheet-pt))) solid var(--sheet-ink);
+  box-shadow: 0 calc(3 * var(--sheet-pt)) calc(10 * var(--sheet-pt)) rgb(0 0 0 / 0.2);
+  font-size: max(12px, calc(8 * var(--sheet-pt)));
+  font-weight: 500;
+}
+
+.sheet-class-dialog__title {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.85em;
+}
+
+/* Clase | Nivel | Subclase | Quitar */
+.sheet-class-dialog__head,
+.sheet-class-dialog__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) 3.2em minmax(0, 1.4fr) 1.6em;
+  gap: calc(3 * var(--sheet-pt));
+  align-items: end;
+}
+.sheet-class-dialog__head {
+  font-size: 0.75em;
+  font-weight: 600;
+  color: var(--sheet-line);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sheet-class-dialog__rows {
+  display: grid;
+  gap: calc(4 * var(--sheet-pt));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Los controles del panel no tienen bbox: alto propio. */
+.sheet-class-dialog .sheet-field,
+.sheet-class-dialog .sheet-combo {
+  width: 100%;
+  min-height: 1.9em;
+}
+.sheet-class-dialog .sheet-combo__list {
+  z-index: 2;
+}
+
+.sheet-class-dialog__remove,
+.sheet-class-dialog__button {
+  font: inherit;
+  color: var(--sheet-ink);
+  background: transparent;
+  border: max(1px, calc(0.6 * var(--sheet-pt))) solid var(--sheet-line);
+  cursor: pointer;
+}
+.sheet-class-dialog__remove {
+  height: 1.6em;
+  padding: 0;
+  line-height: 1;
+}
+.sheet-class-dialog__remove:disabled,
+.sheet-class-dialog__button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+.sheet-class-dialog__remove:hover:not(:disabled),
+.sheet-class-dialog__button:hover:not(:disabled),
+.sheet-class-dialog__remove:focus-visible,
+.sheet-class-dialog__button:focus-visible {
+  background: color-mix(in srgb, var(--sheet-focus) 70%, transparent);
+  outline: none;
+}
+
+/* Datos de una clase propia: debajo de su fila, a todo el ancho. */
+.sheet-class-dialog__homebrew {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(3 * var(--sheet-pt)) calc(6 * var(--sheet-pt));
+  margin: 0;
+  padding: calc(3 * var(--sheet-pt)) calc(4 * var(--sheet-pt));
+  border: max(1px, calc(0.6 * var(--sheet-pt))) dashed var(--sheet-line);
+}
+.sheet-class-dialog__homebrew legend {
+  padding: 0 calc(2 * var(--sheet-pt));
+  font-size: 0.8em;
+  font-weight: 600;
+}
+.sheet-class-dialog__labeled {
+  display: grid;
+  gap: calc(1 * var(--sheet-pt));
+  font-size: 0.8em;
+}
+.sheet-class-dialog__saves {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(2 * var(--sheet-pt)) calc(5 * var(--sheet-pt));
+  font-size: 0.8em;
+}
+.sheet-class-dialog__saves > span {
+  flex-basis: 100%;
+}
+.sheet-class-dialog__check {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(1.5 * var(--sheet-pt));
+  cursor: pointer;
+}
+
+.sheet-class-dialog__errors {
+  margin: 0;
+  padding: calc(2 * var(--sheet-pt)) calc(4 * var(--sheet-pt));
+  list-style: none;
+  font-size: 0.8em;
+  color: #8a1c1c;
+  background: #fbeaea;
+}
+
+.sheet-class-dialog__actions {
+  display: flex;
+  align-items: center;
+  gap: calc(3 * var(--sheet-pt));
+}
+.sheet-class-dialog__spacer {
+  flex: 1;
+}
+.sheet-class-dialog__button {
+  padding: calc(1.5 * var(--sheet-pt)) calc(5 * var(--sheet-pt));
+}
+.sheet-class-dialog__button--primary {
+  color: var(--sheet-paper);
+  background: var(--sheet-ink);
+  border-color: var(--sheet-ink);
+}
+.sheet-class-dialog__button--primary:hover:not(:disabled),
+.sheet-class-dialog__button--primary:focus-visible {
+  color: var(--sheet-ink);
 }
 
 /* ----------------------------------------------------------- TextArea */
@@ -221,8 +550,14 @@
   .sheet-area__text {
     overflow: hidden;
   }
-  .sheet-area__overflow {
+  .sheet-area__overflow,
+  .sheet-combo__buttons,
+  .sheet-combo__list,
+  .sheet-class-popover {
     display: none;
+  }
+  .sheet-class-field {
+    background-image: none !important;
   }
   .sheet-marker__drawing {
     box-shadow: none !important;

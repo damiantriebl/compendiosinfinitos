@@ -7,8 +7,8 @@ import { OVERRIDE_KEYS, PAYLOAD_VERSION } from "./creature";
 import { COINS } from "./character";
 import { SENSES, SPEEDS } from "./monster";
 import {
-  ABILITIES, ALIGNMENTS, ARMOR, CHALLENGE_RATINGS, CLASSES, CREATURE_TYPES, DAMAGE_TYPES, SIZES, SKILL_LIST, SPECIES,
-  WEAPONS, WEAPON_PROPERTIES,
+  ABILITIES, ALIGNMENTS, ARMOR, BACKGROUNDS, CHALLENGE_RATINGS, CLASSES, CREATURE_TYPES, DAMAGE_TYPES, HIT_DICE, SIZES,
+  SKILL_LIST, SPECIES, SUBCLASSES, WEAPONS, WEAPON_PROPERTIES,
 } from "./tables";
 
 type Schema = Record<string, unknown>;
@@ -39,7 +39,9 @@ const base = (): Record<string, Schema> => ({
 });
 
 export function characterPayloadSchema(): Schema {
-  const classId = oneOfEnum(keys(CLASSES));
+  const classId = { anyOf: [oneOfEnum(keys(CLASSES)), str("Clase homebrew: texto libre.")] };
+  const subclass = (description: string) => ({ anyOf: [oneOfEnum(keys(SUBCLASSES)), str("Subclase homebrew: texto libre.")], description });
+  const homebrew = "Solo para una clase homebrew; en una de la tabla se ignora.";
   return {
     $schema: "https://json-schema.org/draft/2020-12/schema",
     $id: "https://repo.local/rules/character.schema.json",
@@ -49,12 +51,17 @@ export function characterPayloadSchema(): Schema {
       ...base(),
       name: str(),
       species: { anyOf: [oneOfEnum(keys(SPECIES)), str("Especie homebrew: texto libre.")] },
-      bg: str("Trasfondo."),
+      bg: { anyOf: [oneOfEnum(keys(BACKGROUNDS)), str("Trasfondo homebrew: texto libre.")], description: "Trasfondo." },
       cls: {
         description: "Una clase (con `lvl` y `sub` en la raíz) o multiclase: la primera es la clase inicial.",
-        anyOf: [classId, list(obj({ id: classId, lvl: int(1, 20), sub: str() }, ["id", "lvl"]))],
+        anyOf: [classId, list(obj({
+          id: classId, lvl: int(1, 20), sub: subclass("Subclase de esta clase."),
+          hd: { type: "integer", enum: [...HIT_DICE], description: `Dado de golpe. ${homebrew}` },
+          saves: { ...list(ability(), `Salvaciones de la clase (hasta 2). ${homebrew}`), maxItems: 2 },
+          cast: ability(`Atributo de lanzamiento de conjuros. ${homebrew}`),
+        }, ["id", "lvl"]))],
       },
-      sub: str("Subclase, solo con una clase."),
+      sub: subclass("Subclase, solo con una clase."),
       lvl: int(1, 20, "Nivel, solo con una clase."),
       weapons: list({
         anyOf: [

@@ -1,7 +1,7 @@
 /** Utilidades solo para tests de primitivas. */
 import type { ReactNode } from "react";
 import { SheetProvider, useSheet } from "../state";
-import type { Field, SheetValues } from "../types";
+import type { Field, FieldOptions, SheetValues } from "../types";
 
 export const testField = (partial: Partial<Field> = {}): Field => ({
   key: "test",
@@ -21,9 +21,19 @@ function StateSpy() {
   return <pre data-testid="state">{JSON.stringify(values)}</pre>;
 }
 
-export function WithSheet({ children, initial, readOnly }: { children: ReactNode; initial?: SheetValues; readOnly?: boolean }) {
+export function WithSheet({
+  children,
+  initial,
+  readOnly,
+  options,
+}: {
+  children: ReactNode;
+  initial?: SheetValues;
+  readOnly?: boolean;
+  options?: FieldOptions;
+}) {
   return (
-    <SheetProvider initial={initial} readOnly={readOnly}>
+    <SheetProvider initial={initial} readOnly={readOnly} options={options}>
       {children}
       <StateSpy />
     </SheetProvider>

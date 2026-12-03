@@ -2,7 +2,7 @@
 
 import { DEFAULT_LOCALE, type Locale } from "@repo/i18n";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import type { FieldValue, SheetValues } from "./types";
+import type { FieldOption, FieldOptions, FieldValue, SheetValues } from "./types";
 
 interface SheetContextValue {
   values: SheetValues;
@@ -17,12 +17,19 @@ const SheetLocaleContext = createContext<Locale>(DEFAULT_LOCALE);
 /** Hoja de solo lectura (p. ej. un link compartido): `useField` ignora los cambios y los textos no se editan. */
 const SheetReadOnlyContext = createContext(false);
 
+/** Opciones sugeridas por campo. Las pone quien monta la hoja (la hoja no conoce las tablas de reglas). */
+const EMPTY_OPTIONS: FieldOptions = {};
+const SheetOptionsContext = createContext<FieldOptions>(EMPTY_OPTIONS);
+const NO_OPTIONS: readonly string[] = [];
+const NO_CHOICES: readonly FieldOption[] = [];
+
 /** Estado mínimo de la hoja. T8 suma derivados y overrides manuales sobre esto. */
 export function SheetProvider({
   initial = {},
   locale = DEFAULT_LOCALE,
   onValuesChange,
   readOnly = false,
+  options = EMPTY_OPTIONS,
   children,
 }: {
   initial?: SheetValues;
@@ -32,6 +39,8 @@ export function SheetProvider({
   onValuesChange?: (values: SheetValues) => void;
   /** Solo lectura: se puede leer y copiar, pero ningún campo cambia. */
   readOnly?: boolean;
+  /** Opciones sugeridas por campo (p. ej. `{ class: ["Bárbaro", …] }`): los combobox las muestran. */
+  options?: FieldOptions;
   children: ReactNode;
 }) {
   const [values, setValues] = useState<SheetValues>(initial);
@@ -53,7 +62,9 @@ export function SheetProvider({
   return (
     <SheetLocaleContext.Provider value={locale}>
       <SheetReadOnlyContext.Provider value={readOnly}>
-        <SheetContext.Provider value={ctx}>{children}</SheetContext.Provider>
+        <SheetOptionsContext.Provider value={options}>
+          <SheetContext.Provider value={ctx}>{children}</SheetContext.Provider>
+        </SheetOptionsContext.Provider>
       </SheetReadOnlyContext.Provider>
     </SheetLocaleContext.Provider>
   );
@@ -67,6 +78,26 @@ export function useSheetLocale(): Locale {
 /** Si la hoja es de solo lectura (`false` fuera de un SheetProvider). */
 export function useSheetReadOnly(): boolean {
   return useContext(SheetReadOnlyContext);
+}
+
+/** Todas las opciones que pasó quien monta la hoja (p. ej. para armar listas que dependen de otro campo). */
+export function useSheetOptions(): FieldOptions {
+  return useContext(SheetOptionsContext);
+}
+
+/** Valores sugeridos para un campo (lista vacía si no hay). */
+export function useFieldOptions(key: string): readonly string[] {
+  const options = useContext(SheetOptionsContext)[key];
+  return useMemo(() => (options ? options.map((o) => (typeof o === "string" ? o : o.value)) : NO_OPTIONS), [options]);
+}
+
+/** Opciones de un campo con su valor y su texto (lista vacía si no hay). */
+export function useFieldChoices(key: string): readonly FieldOption[] {
+  const options = useContext(SheetOptionsContext)[key];
+  return useMemo(
+    () => (options ? options.map((o) => (typeof o === "string" ? { value: o, label: o } : o)) : NO_CHOICES),
+    [options],
+  );
 }
 
 /** Lee y escribe un campo. Fuera de un SheetProvider funciona sin estado (útil en demos). */

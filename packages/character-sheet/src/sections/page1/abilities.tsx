@@ -18,6 +18,7 @@ import { accessibleName } from "../../localization";
 import { useSheetLocale } from "../../state";
 import { AbilityCircle, Box, Caption, Heading } from "../../primitives/decoration";
 import { TextField } from "../../primitives/text-field";
+import { typedControl } from "../typed-control";
 import { Marker } from "../../primitives/marker";
 import {
   beveledPath,
@@ -324,11 +325,15 @@ export function renderAbilities(field: Field, locale: Locale = DEFAULT_LOCALE): 
     const isSave = field.key.endsWith(".save_prof");
     return <Marker field={field} ariaLabel={aria} shape="circle" triState={!isSave} />;
   }
+  // Todo es número: puntuación 1–30; modificador, salvación y habilidades con signo («+3»).
   if (field.key === "proficiency_bonus" || field.key.endsWith(".mod")) {
-    return <TextField field={field} ariaLabel={aria} number />;
+    return typedControl(field, aria, locale) ?? <TextField field={field} ariaLabel={aria} number />;
   }
   if (field.key.endsWith(".score")) {
-    return <TextField field={field} ariaLabel={aria} number size={9} />;
+    return typedControl(field, aria, locale, { size: 9 }) ?? <TextField field={field} ariaLabel={aria} number size={9} />;
   }
-  return <TextField field={field} ariaLabel={aria} line align="center" size={7} />;
+  return (
+    typedControl(field, aria, locale, { line: true, align: "center", size: 7 })
+    ?? <TextField field={field} ariaLabel={aria} line align="center" size={7} />
+  );
 }

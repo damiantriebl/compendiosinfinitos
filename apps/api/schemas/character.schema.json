@@ -183,28 +183,50 @@
       ]
     },
     "bg": {
-      "type": "string",
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "acolyte",
+            "criminal",
+            "sage",
+            "soldier"
+          ]
+        },
+        {
+          "type": "string",
+          "description": "Trasfondo homebrew: texto libre."
+        }
+      ],
       "description": "Trasfondo."
     },
     "cls": {
       "description": "Una clase (con `lvl` y `sub` en la raíz) o multiclase: la primera es la clase inicial.",
       "anyOf": [
         {
-          "type": "string",
-          "enum": [
-            "barbarian",
-            "bard",
-            "warlock",
-            "cleric",
-            "druid",
-            "ranger",
-            "fighter",
-            "sorcerer",
-            "wizard",
-            "monk",
-            "paladin",
-            "rogue",
-            "civilian"
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "barbarian",
+                "bard",
+                "warlock",
+                "cleric",
+                "druid",
+                "ranger",
+                "fighter",
+                "sorcerer",
+                "wizard",
+                "monk",
+                "paladin",
+                "rogue",
+                "civilian"
+              ]
+            },
+            {
+              "type": "string",
+              "description": "Clase homebrew: texto libre."
+            }
           ]
         },
         {
@@ -213,21 +235,29 @@
             "type": "object",
             "properties": {
               "id": {
-                "type": "string",
-                "enum": [
-                  "barbarian",
-                  "bard",
-                  "warlock",
-                  "cleric",
-                  "druid",
-                  "ranger",
-                  "fighter",
-                  "sorcerer",
-                  "wizard",
-                  "monk",
-                  "paladin",
-                  "rogue",
-                  "civilian"
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "barbarian",
+                      "bard",
+                      "warlock",
+                      "cleric",
+                      "druid",
+                      "ranger",
+                      "fighter",
+                      "sorcerer",
+                      "wizard",
+                      "monk",
+                      "paladin",
+                      "rogue",
+                      "civilian"
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "description": "Clase homebrew: texto libre."
+                  }
                 ]
               },
               "lvl": {
@@ -236,7 +266,68 @@
                 "maximum": 20
               },
               "sub": {
-                "type": "string"
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "berserker",
+                      "lore",
+                      "fiend",
+                      "life",
+                      "land",
+                      "hunter",
+                      "champion",
+                      "draconic",
+                      "evoker",
+                      "open_hand",
+                      "devotion",
+                      "thief"
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "description": "Subclase homebrew: texto libre."
+                  }
+                ],
+                "description": "Subclase de esta clase."
+              },
+              "hd": {
+                "type": "integer",
+                "enum": [
+                  6,
+                  8,
+                  10,
+                  12
+                ],
+                "description": "Dado de golpe. Solo para una clase homebrew; en una de la tabla se ignora."
+              },
+              "saves": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "STR",
+                    "DEX",
+                    "CON",
+                    "INT",
+                    "WIS",
+                    "CHA"
+                  ]
+                },
+                "description": "Salvaciones de la clase (hasta 2). Solo para una clase homebrew; en una de la tabla se ignora.",
+                "maxItems": 2
+              },
+              "cast": {
+                "type": "string",
+                "enum": [
+                  "STR",
+                  "DEX",
+                  "CON",
+                  "INT",
+                  "WIS",
+                  "CHA"
+                ],
+                "description": "Atributo de lanzamiento de conjuros. Solo para una clase homebrew; en una de la tabla se ignora."
               }
             },
             "required": [
@@ -249,7 +340,29 @@
       ]
     },
     "sub": {
-      "type": "string",
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "berserker",
+            "lore",
+            "fiend",
+            "life",
+            "land",
+            "hunter",
+            "champion",
+            "draconic",
+            "evoker",
+            "open_hand",
+            "devotion",
+            "thief"
+          ]
+        },
+        {
+          "type": "string",
+          "description": "Subclase homebrew: texto libre."
+        }
+      ],
       "description": "Subclase, solo con una clase."
     },
     "lvl": {

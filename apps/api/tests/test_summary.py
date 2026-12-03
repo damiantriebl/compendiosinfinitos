@@ -47,3 +47,10 @@ def test_empty_class_list_falls_back_to_civilian(valid_payload):
 def test_homebrew_species_is_kept_as_text(valid_payload):
     valid_payload["species"] = "Hombre polilla"
     assert summarize(valid_payload)["species"] == "Hombre polilla"
+
+
+def test_homebrew_class_keeps_its_name(valid_payload):
+    valid_payload["cls"] = [{"id": "fighter", "lvl": 3}, {"id": "Artificiero", "lvl": 2}]
+    summary = summarize(valid_payload)
+    assert summary["class_ids"] == ["fighter", "Artificiero"]
+    assert summary["level"] == 5

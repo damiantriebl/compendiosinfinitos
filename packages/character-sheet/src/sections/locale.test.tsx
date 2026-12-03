@@ -184,7 +184,7 @@ describe("Dnd2024Sheet locale", () => {
     expect(screen.getByRole("textbox", { name: "Weapons, row 3, Damage & Type" })).toBeTruthy();
     expect(screen.getByRole("checkbox", { name: "Athletics Proficiency" })).toBeTruthy();
     expect(screen.getByRole("checkbox", { name: "Shield" })).toBeTruthy();
-    expect(screen.getByRole("textbox", { name: "Strength: Modifier" })).toBeTruthy();
+    expect(screen.getByRole("spinbutton", { name: "Strength: Modifier" })).toBeTruthy();
     expect(screen.getAllByText("not proficient").length).toBeGreaterThan(0);
   });
 
@@ -196,8 +196,8 @@ describe("Dnd2024Sheet locale", () => {
 
   test("Portuguese", () => {
     render(<Dnd2024Sheet locale="pt" />);
-    expect(screen.getByRole("textbox", { name: "Deslocamento" })).toBeTruthy();
+    expect(screen.getByRole("spinbutton", { name: "Deslocamento" })).toBeTruthy();
     expect(screen.getByRole("checkbox", { name: "Escudo" })).toBeTruthy();
-    expect(screen.getByRole("textbox", { name: "PL (platina)" })).toBeTruthy();
+    expect(screen.getByRole("spinbutton", { name: "PL (platina)" })).toBeTruthy();
   });
 });

@@ -68,7 +68,12 @@ test("the description can ask for an adventurer: the class comes from it", async
 
 test("a class already written on the sheet is kept and gets a level", async ({ page }) => {
   await page.goto("/es/personajes");
-  await page.locator('[name="class"]').fill("Guerrero");
+  // La clase no se escribe a mano: se elige en el panel de clases.
+  await page.locator('[name="class"]').click();
+  const classes = page.getByRole("dialog", { name: "Clases del personaje" });
+  await classes.getByRole("combobox", { name: "Clase" }).fill("Guerrero");
+  await classes.getByRole("button", { name: "Listo" }).click();
+  await expect(classes).toBeHidden();
   await page.getByRole("button", { name: "Generar con IA" }).first().click();
   const drawer = page.getByRole("dialog", { name: "Nuevo personaje" });
   await drawer.getByRole("button", { name: "Generar personaje" }).click();

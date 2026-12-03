@@ -28,3 +28,12 @@ export interface Field {
 /** Valores de la hoja: texto o casilla, por clave. */
 export type FieldValue = string | boolean;
 export type SheetValues = Record<string, FieldValue>;
+
+/** Opción con un valor (lo que queda escrito en la hoja) distinto de lo que se lee en la lista: `M` / «Mediano». */
+export interface FieldOption { value: string; label: string }
+
+/**
+ * Opciones por campo. En los combobox (clase, especie…) son sugerencias: se elige o se escribe otra cosa. En los
+ * selectores cerrados (tamaño, alineamiento, atributo de lanzamiento) son lo único que se puede elegir.
+ */
+export type FieldOptions = Partial<Record<string, readonly (string | FieldOption)[]>>;

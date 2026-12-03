@@ -11,7 +11,7 @@ Los componentes de `@repo/character-sheet` se organizan en tres capas:
 |---|---|---|
 | `src/page/` | El esqueleto: la hoja completa, cada página y la capa que ubica los 410 controles. | estado, campos generados |
 | `src/sections/` | El diseño propio de cada zona de la hoja: decoración SVG y control de cada campo. | primitivas, campos generados |
-| `src/primitives/` | Piezas reutilizables: decoración SVG (cajas, títulos, escudos…) y controles HTML (`TextField`, `TextArea`, `Marker`). | estado, medidas |
+| `src/primitives/` | Piezas reutilizables: decoración SVG (cajas, títulos, escudos…) y controles HTML (`TextField`, `NumberField`, `SelectField`, `ComboField`, `TextArea`, `Marker`). | estado, medidas |
 
 La visión general está en [la página del paquete](./character-sheet.md); el estado y los idiomas, en
 [Estado, tipos e idiomas](./character-sheet-state.md).
@@ -87,12 +87,12 @@ para usos parciales como las páginas de desarrollo.
 
 ### `CharacterSheet.tsx`
 
-`CharacterSheet({ initial?, locale?, decoration?, render?, style?, onValuesChange? })` (`"use client"`) es la hoja
+`CharacterSheet({ initial?, locale?, decoration?, render?, style?, onValuesChange?, readOnly?, options? })` (`"use client"`) es la hoja
 completa sin diseño propio:
 
 ```text
 div.sheet (style)
-└─ SheetProvider (initial, locale, onValuesChange)
+└─ SheetProvider (initial, locale, onValuesChange, readOnly, options)
    ├─ Page 1 (decoration[1]) → ControlLayer page=1 (render)
    └─ Page 2 (decoration[2]) → ControlLayer page=2 (render)
 ```
@@ -116,9 +116,22 @@ se resuelven con `translate()` de `@repo/i18n`.
 
 ### `Dnd2024Sheet.tsx`
 
-`Dnd2024Sheet({ initial?, locale?, style?, onValuesChange? })`: la hoja con el diseño completo. Llama a
+`Dnd2024Sheet({ initial?, locale?, style?, onValuesChange?, readOnly?, options? })`: la hoja con el diseño completo. Llama a
 `CharacterSheet` con `decoration={{ 1: <Page1Decoration />, 2: <Page2Decoration /> }}` y un `render` que delega en
 `renderPage1` o `renderPage2` según `field.page`. Es lo que usa `/personajes`.
+
+`options` (`FieldOptions`: por clave de campo, textos u opciones `{ value, label }`) llega a los controles con
+`useFieldOptions(key)` (valores), `useFieldChoices(key)` (valor y texto) o `useSheetOptions()` (todo).
+La hoja no importa `@repo/rules` (sería un ciclo: `rules` usa la hoja en sus tests), así que la web pasa
+`sheetOptions(locale)`: `class`, `subclass`, `subclass@<clase>`, `species`, `background` (listas con texto libre) y
+`size`, `alignment`, `spellcasting_ability` (cerradas).
+
+**Qué acepta cada campo:** `src/sections/field-formats.ts` (`fieldFormat(key)`) es la única tabla de formatos; las
+secciones la usan con `typedControl(field, aria, locale, opciones)`. Números (`NumberField`): nivel 1–20, PX, CA,
+PG, puntuaciones 1–30, monedas, espacios de conjuro (tope = casillas de su fila), CD; con signo («+3»):
+modificadores, salvaciones, pericias, iniciativa, ataque de conjuro, bonificador de competencia; distancia: velocidad;
+nivel de conjuro 0–9 (0 = marca de truco). Listas cerradas (`SelectField`): tamaño, alineamiento, atributo de
+lanzamiento. Con texto libre (`ComboField`): especie, trasfondo, subclase. Dados de golpe: solo cifras, «d» y «+».
 
 ### `page1/index.tsx` y `page2/index.tsx`
 
@@ -157,7 +170,11 @@ Controles (`renderHeader`):
 | Campo | Control |
 |---|---|
 | casillas (muerte) | `Marker` rombo |
-| `identity` salvo `level` y `xp` | `TextField` (8,5 pt; `name` 9,5 pt) |
+| `class` | `ClassField` 8,5 pt (`class-editor.tsx`): no se escribe; abre el panel de clases |
+| `level` | `LevelField` (`NumberField` 1–20; solo lectura en multiclase) |
+| `subclass` | `SubclassField` (`ComboField` con las subclases de la clase; solo lectura en multiclase) |
+| `species`, `background` | `ComboField` 8,5 pt con la lista de la SRD |
+| `name` | `TextField` 9,5 pt |
 | resto (`level`, `xp`, `ac`, puntos y dados de golpe) | `TextField number` (9 pt por defecto; `level` 12, `xp` 7,5, `ac` 17, `hp_current` 18) |
 | `ac` | además, `ShieldMarker` |
 
@@ -283,6 +300,51 @@ Un `<div class="sheet-area">` posicionado con un `<textarea>` adentro (sin redim
 esquina inferior derecha (`sheet-area__overflow`) con `title` y un texto oculto, y conecta el aviso al textarea con
 `aria-describedby`. Los textos del aviso están en `OVERFLOW_TEXTS` (exportado, `Localized`); `OVERFLOW_TEXT` es la
 versión en español.
+
+#### `NumberField` (`number-field.tsx`) y `number-format.ts`
+
+`<input type="text" role="spinbutton">` con un `format`: `int` (min/max), `signed` (siempre con signo), `distance`
+(«9 m» de a 1,5; «30 ft» de a 5) o `cantrip` (0–9, el 0 con la marca de truco). Al escribir, un cambio que no encaja
+se ignora (no entran letras). ↑/↓ un paso, Shift o RePág/AvPág diez, Ctrl+Inicio/Fin mínimo/máximo. Al salir se
+acota y se normaliza («3» → «+3», «99» → «20»). `aria-valuemin/max/now`. No es `type="number"`: no admitiría «+3» y
+sus flechas nativas se saldrían del recuadro. Las funciones puras (`isPartial`, `parse`, `format`, `normalize`,
+`stepped`) están en `number-format.ts`.
+
+#### `SelectField` (`select-field.tsx`)
+
+`<select>` nativo invisible sobre un texto con el valor: en la hoja se ve «M», en la lista «Mediano (M)». Opción
+vacía para borrar; un valor que no está en la lista (hoja vieja) se conserva como opción. Deshabilitado en solo
+lectura.
+
+#### Panel de clases (`sections/page1/class-editor.tsx`)
+
+Clic, Enter, Espacio o ↓ en Clase abren un `role="dialog"` con una fila por clase: clase (`ComboField`), nivel
+(`NumberField`) y subclase (filtrada por la clase). «Agregar clase» suma una fila (multiclase); si un nombre no está
+en la lista es una **clase propia** y aparecen dado de golpe, salvaciones (hasta 2) y atributo de lanzamiento. No
+deja aplicar con una fila vacía, un nivel fuera de 1–20, más de 20 en total o más de 2 salvaciones. «Listo» escribe
+`class` («Guerrero» o «Guerrero 3 / Mago 2»), `level` (la suma), `subclass` («Campeón» o «— / Evocador») y
+`extra.class_data`; Esc, «Cancelar» o un clic afuera cierran sin cambios. El panel tiene su propio `SheetProvider`
+(claves `rows.<id>.*`) y sus controles no llevan `data-pdf-id`. `readClassRows` y `classRowsToValues` convierten
+entre la hoja y las filas.
+
+#### `ComboField` (`combo-field.tsx`)
+
+Campo de texto con desplegable (patrón combobox de ARIA): se elige de la lista o se escribe cualquier otra cosa.
+Las opciones son la prop `options` o, si no está, las del `SheetProvider` para `field.key`. **Sin opciones o en
+solo lectura** es un `<input>` común, sin botones ni lista.
+
+| Prop | Por defecto | Efecto |
+|---|---|---|
+| `field`, `ariaLabel`, `line`, `positioned`, `className`, `style` | como `TextField` | `className` y `style` van al contenedor `.sheet-combo`. |
+| `size` | 8 | Cuerpo de letra en pt. |
+| `multi` | `false` | Valor en tramos «Guerrero 3 / Mago 1»: la lista filtra y reemplaza solo el último tramo y aparece el botón «+». |
+| `levelKey` | — | Campo con el nivel que recibe el primer tramo al agregar otro. |
+| `toggleLabel`, `addLabel` | «Ver opciones», «Agregar» | Nombres accesibles del chevron y del «+». |
+
+- **Lista**: se abre con el chevron o con ↓/↑ (todas las opciones) o al escribir (filtra sin mayúsculas ni tildes). Enter elige la activa, Escape cierra, al perder el foco se cierra. Los clics en la lista y en los botones no le sacan el foco al input.
+- **«+»**: `appendSegment(valor, nivel)` le pone nivel a los tramos que no lo tienen (el primero, el de `levelKey`; los demás, 1) y agrega « / ». Elegir después deja el tramo nuevo en nivel 1 (`replaceLastSegment`).
+- Exporta también `lastSegment`, `lastSegmentName`, `replaceLastSegment` y `appendSegment`.
+- En impresión se ocultan los botones y la lista.
 
 #### `Marker` (`marker.tsx`)
 

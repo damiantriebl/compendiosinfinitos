@@ -14,7 +14,12 @@ Aun así, **no se le puede mandar entero al modelo**. Esta página explica por q
 
 :::note Diseño, todavía no implementado
 `agents/schemas.py` no existe todavía. Los números de esta página están medidos sobre el `character.schema.json`
-actual (con `spells` y `feats` ya como enteros).
+con `spells` y `feats` ya como enteros, antes de que `cls` aceptara clases homebrew (eso suma dos `anyOf`).
+:::
+
+:::caution Clases homebrew
+`cls` acepta texto libre para las clases que escribe el usuario en la hoja. La proyección para el modelo tiene que
+dejar **solo el `enum`** de ids de clase: el generador elige siempre clases de la tabla (o `civilian`).
 :::
 
 ## Cómo funciona la salida estructurada de Claude

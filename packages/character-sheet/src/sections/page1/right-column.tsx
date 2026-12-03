@@ -17,6 +17,7 @@ import { accessibleName } from "../../localization";
 import { useSheetLocale } from "../../state";
 import { TextArea } from "../../primitives/text-area";
 import { TextField } from "../../primitives/text-field";
+import { typedControl } from "../typed-control";
 import { Box, Caption, captionWidth, Heading } from "../../primitives/decoration";
 import { Grid } from "../../primitives/grid";
 import { decorative, diamondPath, lineFill, r2, softStroke } from "../../primitives/svg-common";
@@ -191,7 +192,10 @@ const SECTION_SET: ReadonlySet<string> = new Set(RIGHT_COLUMN_SECTIONS);
 export function renderRightColumn(field: Field, locale: Locale = DEFAULT_LOCALE): ReactNode | undefined {
   if (!SECTION_SET.has(field.section)) return undefined;
   const aria = accessibleName(field, locale);
-  if (field.section === "quick_stats") return <TextField field={field} ariaLabel={aria} number size={12} />;
+  // Iniciativa con signo, velocidad con unidad, tamaño de una lista, percepción pasiva entera.
+  if (field.section === "quick_stats") {
+    return typedControl(field, aria, locale, { size: 12 }) ?? <TextField field={field} ariaLabel={aria} number size={12} />;
+  }
   if (field.section === "weapons_and_cantrips") {
     const centered = field.key.endsWith(".attack_bonus_dc");
     return <TextField field={field} ariaLabel={aria} line size={7} align={centered ? "center" : "left"} />;

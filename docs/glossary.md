@@ -38,6 +38,10 @@ Las **rutas públicas** no cambian (son contenido): `/personajes` (antes `/civil
 | clase de armadura (CA) | armor class (`ac`) | |
 | puntos de golpe (PG) | hit points (`hp`) | |
 | dados de golpe (DG) | hit dice (`hd`) | |
+| dado de golpe (de una clase) | hit die (`hitDie`; `hd` en una entrada de `cls`) | d6, d8, d10 o d12: `HIT_DICE` |
+| subclase | subclass (`sub`) | `SUBCLASSES`: las 12 de la SRD 5.2; fuera de tabla, texto (homebrew) |
+| trasfondo | background (`bg`) | `BACKGROUNDS`: los 4 de la SRD 5.2; fuera de tabla, texto (homebrew) |
+| clase propia / homebrew | homebrew class (`HomebrewClass`) | fuera de tabla: viaja por su nombre; con `hd`, `saves`, `cast` en `cls` |
 | iniciativa | initiative | |
 | percepción pasiva | passive perception | |
 | velocidad | speed | |
@@ -235,6 +239,32 @@ Entre paréntesis, la abreviatura que se escribe en la hoja.
 | `rogue` | Pícaro | Rogue | Ladino |
 | `civilian` | Civil | Civilian | Civil |
 
+#### Subclases (SRD 5.2)
+
+| id | clase | es | en | pt |
+|---|---|---|---|---|
+| `berserker` | `barbarian` | Senda del Berserker | Path of the Berserker | Caminho do Berserker |
+| `lore` | `bard` | Colegio del Conocimiento | College of Lore | Colégio do Conhecimento |
+| `fiend` | `warlock` | Patrón Infernal | Fiend Patron | Patrono Ínfero |
+| `life` | `cleric` | Dominio de la Vida | Life Domain | Domínio da Vida |
+| `land` | `druid` | Círculo de la Tierra | Circle of the Land | Círculo da Terra |
+| `hunter` | `ranger` | Cazador | Hunter | Caçador |
+| `champion` | `fighter` | Campeón | Champion | Campeão |
+| `draconic` | `sorcerer` | Hechicería Dracónica | Draconic Sorcery | Feitiçaria Dracônica |
+| `evoker` | `wizard` | Evocador | Evoker | Evocador |
+| `open_hand` | `monk` | Guerrero de la Mano Abierta | Warrior of the Open Hand | Guerreiro da Mão Aberta |
+| `devotion` | `paladin` | Juramento de Devoción | Oath of Devotion | Juramento de Devoção |
+| `thief` | `rogue` | Ladrón | Thief | Ladrão |
+
+#### Trasfondos (SRD 5.2)
+
+| id | es | en | pt |
+|---|---|---|---|
+| `acolyte` | Acólito | Acolyte | Acólito |
+| `criminal` | Criminal | Criminal | Criminoso |
+| `sage` | Sabio | Sage | Sábio |
+| `soldier` | Soldado | Soldier | Soldado |
+
 #### Especies
 
 | id | es | en | pt |
@@ -353,6 +383,10 @@ Las claves son datos: se renombran en `source/dnd-2024-sheet.map.json` y se rege
 | `sintonizacion_N` | `attunement_N` | `equipo` | `equipment` |
 | `sintonizacion_N_activa` | `attunement_N_active` | `pc pp pe po ppt` | `cp sp ep gp pp` |
 
+**Claves propias de la app (sin campo en el PDF):** `extra.shield` (escudo) · `extra.expertise.<clave>` (maestría
+de una pericia) · `extra.class_data` (JSON con los datos de las clases propias, por nombre:
+`{ "Artificiero": { "hd": 8, "saves": ["INT", "CON"], "cast": "INT" } }`; `SHEET_CLASS_DATA_KEY` en `@repo/rules`).
+
 **Tablas:** `armas_y_trucos.N.*` → `weapons_and_cantrips.N.*` y `trucos_y_conjuros.N.*` → `cantrips_and_spells.N.*`.
 Celdas: `nombre` → `name` · `bonif_atq_cd` → `attack_bonus_dc` · `dano_tipo` → `damage_type` · `notas` → `notes` ·
 `nivel` → `level` · `tiempo_lanzamiento` → `casting_time` · `alcance` → `range` · `concentracion` → `concentration` ·
@@ -436,8 +470,10 @@ que se suman a las de la clase) · `over` `{ ac, hp, init, pp, speed }` (valores
 el dato mínimo en línea: conjuro `{ name, lvl, time?, range?, conc?, ritual?, mat?, notes? }`, dote `{ name, desc? }`.
 La app trae de la base los `spellUids` / `featUids` y se los pasa a `toSheetValues(catalog)`.
 
-**Character:** `name` · `species` · `bg` · `cls` (id de clase, con `sub` y `lvl` en la raíz; o multiclase
-`[{ id, lvl, sub? }, …]`, la primera es la clase inicial) · `sub` · `lvl` · `weapons` (id de tabla o arma propia
+**Character:** `name` · `species` · `bg` (id de `BACKGROUNDS` o texto) · `cls` (id de clase o nombre de una
+homebrew, con `sub` y `lvl` en la raíz; o lista `[{ id, lvl, sub?, hd?, saves?, cast? }, …]`, la primera es la clase
+inicial; `hd`/`saves`/`cast` solo en una homebrew, que con ellos viaja siempre en forma de lista) · `sub` (id de
+`SUBCLASSES` o texto) · `lvl` · `weapons` (id de tabla o arma propia
 `{ name, dice, dmg, props? }`) · `armor` · `shield` · `tools` · `langs` · `gear` · `traits` `[{ name, desc? }]` ·
 `feats` · `spells` · `look` · `story` · `align` · `coins` `{ cp, sp, ep, gp, pp }`.
 

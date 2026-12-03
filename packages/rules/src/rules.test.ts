@@ -1,11 +1,12 @@
 import { FIELDS } from "@repo/character-sheet/fields";
 import { describe, expect, it } from "vitest";
-import { Character, type CharacterPayload } from "./character";
+import { Character, SHEET_CLASS_DATA_KEY, type CharacterPayload } from "./character";
 import { Creature } from "./creature";
 import { Dice, mulberry32 } from "./dice";
 import { Monster, type MonsterPayload } from "./monster";
 import { PayloadError, readSize } from "./normalize";
-import { CLASSES } from "./tables";
+import { SUBCLASS_OPTIONS_PREFIX, sheetOptions } from "./sheet-options";
+import { BACKGROUNDS, CLASSES, SRD_CLASS_IDS, SUBCLASSES, classNames } from "./tables";
 
 const DAGNA: CharacterPayload = {
   name: "Dagna Picoroca",
@@ -143,13 +144,25 @@ describe("Character: tolerant normalization", () => {
     expect(es.warnings).toEqual([]);
   });
 
-  it("class or species outside the table: civilian / generic values, with warning", () => {
+  it("class or species outside the table: kept as homebrew with generic values, with warning", () => {
     const c = character({ cls: "Nigromante", species: "Kenku" });
-    expect(c.classId).toBe("civilian");
+    expect(c.classId).toBe("Nigromante");
+    expect(c.classData.name).toEqual({ es: "Nigromante", en: "Nigromante", pt: "Nigromante" });
+    expect(c.classData.hitDie).toBe(8);
+    expect(c.saveProficiencies.size).toBe(0);
+    expect(c.classLabel("en")).toBe("Nigromante");
     expect(c.species).toBe("Kenku");
     expect(c.speciesData.speed).toBe(9);
     expect(c.speciesData.name.es).toBe("Kenku");
     expect(c.warnings).toHaveLength(2);
+  });
+
+  it("a class that is empty or not text falls back to civilian, with warning", () => {
+    for (const cls of ["  ", 42]) {
+      const c = character({ cls: cls as string });
+      expect(c.classId).toBe("civilian");
+      expect(c.warnings.some((w) => w.startsWith("cls:"))).toBe(true);
+    }
   });
 
   it("weapons outside the table and custom weapons", () => {
@@ -223,7 +236,7 @@ describe("Character: multiclass", () => {
     const c = character({ cls: "fighter", lvl: 4, sub: "champion" });
     expect(c.classes).toEqual([{ id: "fighter", level: 4, subclass: "champion" }]);
     expect(c.toJSON()).toMatchObject({ cls: "fighter", lvl: 4, sub: "champion" });
-    expect(c.toSheetValues()).toMatchObject({ class: "Guerrero", level: "4", subclass: "champion", hit_dice_max: "4d10" });
+    expect(c.toSheetValues()).toMatchObject({ class: "Guerrero", level: "4", subclass: "Campeón", hit_dice_max: "4d10" });
   });
 
   it("fighter 3 / wizard 2: total level, starting-class saves, grouped hit dice, full fighter training", () => {
@@ -239,7 +252,7 @@ describe("Character: multiclass", () => {
     expect(c.toSheetValues()).toMatchObject({
       class: "Guerrero 3 / Mago 2",
       level: "5",
-      subclass: "champion / evoker",
+      subclass: "Campeón / Evocador",
       hit_dice_max: "3d10 + 2d6",
       armor_light: true,
       armor_medium: true,
@@ -272,13 +285,15 @@ describe("Character: multiclass", () => {
       cls: [{ id: "Guerrero", lvl: 12 }, { id: "Nigromante", lvl: 3 }, { id: "fighter", lvl: 2 }, { id: "rogue", lvl: 9 }],
       lvl: undefined,
     });
-    expect(messy.classes.map((c) => [c.id, c.level])).toEqual([["fighter", 14], ["rogue", 6]]);
+    // «Nigromante» es homebrew: se conserva; el exceso de nivel se recorta desde la última clase.
+    expect(messy.classes.map((c) => [c.id, c.level])).toEqual([["fighter", 14], ["Nigromante", 3], ["rogue", 3]]);
     expect(messy.level).toBe(20);
-    expect(messy.warnings.some((w) => w.includes("Nigromante"))).toBe(true);
+    expect(messy.warnings.some((w) => w.includes("Nigromante") && w.includes("homebrew"))).toBe(true);
     expect(messy.warnings.some((w) => w.includes("repetida"))).toBe(true);
     expect(messy.warnings.some((w) => w.includes("fuera de rango"))).toBe(true);
 
-    expect(character({ cls: [{ id: "Nigromante", lvl: 3 }] }).classId).toBe("civilian");
+    expect(character({ cls: [{ id: "Nigromante", lvl: 3 }] }).classId).toBe("Nigromante");
+    expect(character({ cls: [{ id: "", lvl: 3 }] }).classId).toBe("civilian");
     expect(character({ cls: [{ id: "fighter", lvl: 3 }], lvl: 7 }).warnings.some((w) => w.startsWith("lvl:"))).toBe(true);
   });
 
@@ -292,8 +307,104 @@ describe("Character: multiclass", () => {
     const c = character({ ...FIGHTER_WIZARD, expertise: ["ATH"] });
     expect(Character.fromSheetValues(c.toSheetValues()).toJSON()).toEqual(c.toJSON());
     const partial = character({ cls: [{ id: "fighter", lvl: 3 }, { id: "wizard", lvl: 2, sub: "evoker" }] });
-    expect(partial.toSheetValues().subclass).toBe("— / evoker");
+    expect(partial.toSheetValues().subclass).toBe("— / Evocador");
     expect(Character.fromSheetValues(partial.toSheetValues()).toJSON()).toEqual(partial.toJSON());
+  });
+});
+
+describe("Character: homebrew classes", () => {
+  it("round trip through the sheet keeps a homebrew class", () => {
+    const sheet = { ...character().toSheetValues(), class: "Artificiero", level: "3" };
+    const c = Character.fromSheetValues(sheet);
+    expect(c.toJSON()).toMatchObject({ cls: "Artificiero", lvl: 3 });
+    expect(c.toSheetValues()).toMatchObject({ class: "Artificiero", level: "3", hit_dice_max: "3d8" });
+  });
+
+  it("multiclass with a homebrew class: table classes become ids, the homebrew one keeps its name", () => {
+    const c = Character.fromSheetValues({ name: "Ana", class: "Guerrero 3 / Artificiero 2" });
+    expect(c.classes.map((x) => [x.id, x.level])).toEqual([["fighter", 3], ["Artificiero", 2]]);
+    expect(c.hitDice).toBe("3d10 + 2d8");
+    expect(c.classLabel("en")).toBe("Fighter 3 / Artificiero 2");
+  });
+
+  it("classNames: SRD classes in the locale's alphabetical order, Civilian last", () => {
+    const es = classNames("es");
+    expect(es).toHaveLength(13);
+    expect(es.at(-1)).toBe("Civil");
+    expect(es.slice(0, -1)).toEqual([...es.slice(0, -1)].sort((a, b) => a.localeCompare(b, "es")));
+    expect(classNames("en")).toContain("Wizard");
+    expect(SRD_CLASS_IDS).not.toContain("civilian");
+  });
+
+  it("a homebrew class can carry its own hit die, saves and spellcasting ability", () => {
+    const c = character({ cls: [{ id: "Artificiero", lvl: 3, hd: 10, saves: ["inteligencia", "CON"], cast: "INT" }], lvl: undefined });
+    expect(c.warnings).toEqual([]);
+    expect(c.classes[0]!.homebrew).toEqual({ hitDie: 10, saves: ["INT", "CON"], spellcasting: "INT" });
+    expect(c.hitDice).toBe("3d10");
+    expect([...c.saveProficiencies]).toEqual(["INT", "CON"]);
+    expect(c.spellcastingAbility).toBe("INT");
+    // Con datos propios viaja en forma de lista, aunque sea una sola clase.
+    expect(c.toJSON()).toMatchObject({ cls: [{ id: "Artificiero", lvl: 3, hd: 10, saves: ["INT", "CON"], cast: "INT" }] });
+    expect(c.toJSON().lvl).toBeUndefined();
+    expect(Character.fromPayload(c.toJSON()).toJSON()).toEqual(c.toJSON());
+  });
+
+  it("homebrew data: invalid values are corrected with warnings, and ignored on a table class", () => {
+    const bad = character({ cls: [{ id: "Artificiero", lvl: 1, hd: 7, saves: ["STR", "DEX", "CON"], cast: "suerte" }], lvl: undefined });
+    expect(bad.classes[0]!.homebrew).toEqual({ hitDie: 8, saves: ["STR", "DEX"] });
+    expect(bad.warnings).toHaveLength(3);
+    const table = character({ cls: [{ id: "fighter", lvl: 1, hd: 6 }], lvl: undefined });
+    expect(table.classes[0]!.homebrew).toBeUndefined();
+    expect(table.hitDice).toBe("1d10");
+    expect(table.warnings.some((w) => w.includes("se ignoran"))).toBe(true);
+  });
+
+  it("homebrew data survives the sheet round trip (extra.class_data), in single class and multiclass", () => {
+    const single = character({ cls: [{ id: "Artificiero", lvl: 4, hd: 6, saves: ["WIS"], cast: "WIS" }], lvl: undefined });
+    const sheet = single.toSheetValues();
+    expect(sheet[SHEET_CLASS_DATA_KEY]).toBe(JSON.stringify({ Artificiero: { hd: 6, saves: ["WIS"], cast: "WIS" } }));
+    expect(sheet).toMatchObject({ class: "Artificiero", level: "4", hit_dice_max: "4d6" });
+    expect(Character.fromSheetValues(sheet).toJSON()).toEqual(single.toJSON());
+
+    const multi = character({ cls: [{ id: "fighter", lvl: 2 }, { id: "Artificiero", lvl: 3, hd: 12, saves: [] }], lvl: undefined });
+    expect(Character.fromSheetValues(multi.toSheetValues()).toJSON()).toEqual(multi.toJSON());
+    // Sin la clave (o con JSON roto) la homebrew sigue, con los valores genéricos.
+    const broken = { ...multi.toSheetValues(), [SHEET_CLASS_DATA_KEY]: "{no" };
+    expect(Character.fromSheetValues(broken).hitDice).toBe("2d10 + 3d8");
+  });
+});
+
+describe("Character: SRD subclasses and backgrounds", () => {
+  it("subclass and background travel as ids and show in the sheet's language", () => {
+    for (const [locale, sub, bg] of [["es", "Campeón", "Soldado"], ["en", "Champion", "Soldier"], ["pt", "Campeão", "Soldado"]] as const) {
+      const c = Character.fromSheetValues({ name: "Ana", class: "fighter", subclass: sub, background: bg, level: "3" }, locale);
+      expect(c.toJSON()).toMatchObject({ cls: "fighter", sub: "champion", bg: "soldier" });
+      expect(c.toSheetValues({ locale })).toMatchObject({ subclass: sub, background: bg });
+    }
+  });
+
+  it("homebrew subclass and background keep their text", () => {
+    const c = character({ cls: "fighter", sub: "Maestro de runas", bg: "Artesano" });
+    expect(c.toJSON()).toMatchObject({ sub: "Maestro de runas", bg: "Artesano" });
+    expect(c.toSheetValues()).toMatchObject({ subclass: "Maestro de runas", background: "Artesano" });
+  });
+
+  it("tables: 12 SRD subclasses, one per adventurer class, and 4 backgrounds", () => {
+    expect(Object.keys(SUBCLASSES)).toHaveLength(12);
+    expect(new Set(Object.values(SUBCLASSES).map((s) => s.classId))).toEqual(new Set(SRD_CLASS_IDS));
+    expect(Object.keys(BACKGROUNDS)).toEqual(["acolyte", "criminal", "sage", "soldier"]);
+  });
+
+  it("sheetOptions: lists for the sheet, with subclasses grouped by class", () => {
+    const es = sheetOptions("es");
+    expect(es.class).toEqual(classNames("es"));
+    expect(es.subclass).toHaveLength(12);
+    expect(es[`${SUBCLASS_OPTIONS_PREFIX}Guerrero`]).toEqual(["Campeón"]);
+    expect(es.background).toEqual(["Acólito", "Criminal", "Sabio", "Soldado"]);
+    expect(es.species).toContain("Enano");
+    expect(es.size).toContainEqual({ value: "M", label: "Mediano" });
+    expect(es.spellcasting_ability).toContainEqual({ value: "SAB", label: "Sabiduría" });
+    expect(sheetOptions("en")[`${SUBCLASS_OPTIONS_PREFIX}Wizard`]).toEqual(["Evoker"]);
   });
 });
 
