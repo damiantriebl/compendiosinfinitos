@@ -38,7 +38,10 @@ test("controls have name, data-pdf-id and the right shape", () => {
   ).toBeNull();
   expect(container.querySelector('[name="str.mod"]')?.className).toContain("sheet-field--number");
   expect(container.querySelector('[name="proficiency_bonus"]')?.className).toContain("sheet-field--number");
-  expect(container.querySelector('[name="str.athletics"]')?.className).not.toContain("sheet-field--number");
+  // Las habilidades también son números (con signo), pero sobre la línea de escritura.
+  const athletics = container.querySelector('[name="str.athletics"]');
+  expect(athletics?.getAttribute("role")).toBe("spinbutton");
+  expect(athletics?.className).toContain("sheet-field--line");
 });
 
 test("the decoration has the 8 cards and the skill names in Spanish", () => {

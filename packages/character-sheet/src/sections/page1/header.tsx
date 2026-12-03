@@ -17,6 +17,8 @@ import { position } from "../../measurements";
 import { accessibleName } from "../../localization";
 import { ArmorClassShield, Band, Box, Caption, Heading, Medallion } from "../../primitives/decoration";
 import { TextField } from "../../primitives/text-field";
+import { typedControl } from "../typed-control";
+import { ClassField, LevelField, SubclassField } from "./class-editor";
 import { Marker } from "../../primitives/marker";
 import {
   decorative,
@@ -244,10 +246,15 @@ export function renderHeader(field: Field, locale: Locale = DEFAULT_LOCALE): Rea
     return <Marker field={field} ariaLabel={aria} shape="diamond" />;
   }
   const size = SIZE[field.key];
-  if (field.section === "identity" && field.key !== "level" && field.key !== "xp") {
-    return <TextField field={field} ariaLabel={aria} size={size ?? 8.5} />;
-  }
-  const control = <TextField field={field} ariaLabel={aria} number size={size ?? 9} />;
+  // Clase: panel con una fila por clase (multiclase y clases propias). Nivel y subclase dependen de ella.
+  if (field.key === "class") return <ClassField field={field} ariaLabel={aria} size={8.5} />;
+  if (field.key === "level") return <LevelField field={field} ariaLabel={aria} size={size} />;
+  if (field.key === "subclass") return <SubclassField field={field} ariaLabel={aria} size={8.5} />;
+  const identity = field.section === "identity" && field.key !== "xp";
+  // Especie y trasfondo: lista SRD con texto libre. Números (PX, CA, PG, dados): solo lo que encaja.
+  const typed = typedControl(field, aria, locale, { size: size ?? (identity ? 8.5 : 9) });
+  if (identity) return typed ?? <TextField field={field} ariaLabel={aria} size={size ?? 8.5} />;
+  const control = typed ?? <TextField field={field} ariaLabel={aria} number size={size ?? 9} />;
   if (field.key === "ac") {
     return (
       <>

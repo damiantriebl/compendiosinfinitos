@@ -3,7 +3,7 @@
 import type { Locale } from "@repo/i18n";
 import type { CSSProperties } from "react";
 import { CharacterSheet } from "../page/CharacterSheet";
-import type { Field, SheetValues } from "../types";
+import type { Field, FieldOptions, SheetValues } from "../types";
 import { Page1Decoration, renderPage1 } from "./page1";
 import { Page2Decoration, renderPage2 } from "./page2";
 
@@ -20,6 +20,7 @@ export function Dnd2024Sheet({
   style,
   onValuesChange,
   readOnly,
+  options,
 }: {
   initial?: SheetValues;
   locale?: Locale;
@@ -28,12 +29,15 @@ export function Dnd2024Sheet({
   onValuesChange?: (values: SheetValues) => void;
   /** Solo lectura: se ve y se copia, pero no se edita (p. ej. un link compartido). */
   readOnly?: boolean;
+  /** Opciones sugeridas por campo: `{ class: classNames(locale) }` convierte la clase en un desplegable. */
+  options?: FieldOptions;
 }) {
   return (
     <CharacterSheet
       initial={initial}
       onValuesChange={onValuesChange}
       readOnly={readOnly}
+      options={options}
       locale={locale}
       style={style}
       decoration={{ 1: <Page1Decoration />, 2: <Page2Decoration /> }}

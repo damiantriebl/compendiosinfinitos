@@ -18,7 +18,11 @@ export interface TextFieldProps {
   /** Cuerpo de letra en pt. Por defecto 8; con `number`, proporcional al alto del bbox (máx. 18). */
   size?: number;
   placeholder?: string;
+  /** Caracteres válidos: si el texto nuevo no encaja, el cambio se ignora (p. ej. dados «3d10 + 2d6»). */
+  accept?: RegExp;
   readOnly?: boolean;
+  /** Ayuda al pasar el mouse. */
+  title?: string;
   /** Si es false no aplica `position(field.bbox)` (lo ubica el contenedor). Por defecto true. */
   positioned?: boolean;
   className?: string;
@@ -34,7 +38,9 @@ export function TextField({
   align,
   size,
   placeholder,
+  accept,
   readOnly = false,
+  title,
   positioned = true,
   className,
   style,
@@ -50,8 +56,11 @@ export function TextField({
       data-pdf-id={field.pdfId}
       aria-label={ariaLabel ?? field.label}
       value={asText(value)}
-      onChange={(e) => setValue(e.target.value)}
+      onChange={(e) => {
+        if (!accept || accept.test(e.target.value)) setValue(e.target.value);
+      }}
       placeholder={placeholder}
+      title={title}
       readOnly={readOnly || sheetReadOnly}
       autoComplete="off"
       spellCheck={!number}

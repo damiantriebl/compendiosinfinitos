@@ -12,6 +12,7 @@ import { FIELDS_BY_KEY, type FieldKey } from "../../generated/fields.gen";
 import { accessibleName } from "../../localization";
 import { useSheetLocale } from "../../state";
 import { TextField } from "../../primitives/text-field";
+import { typedControl } from "../typed-control";
 import { Box, Caption, fitSize, Heading } from "../../primitives/decoration";
 import { Marker } from "../../primitives/marker";
 import { decorative, diamondPath, lineFill, lineStroke, r2, softStroke } from "../../primitives/svg-common";
@@ -232,14 +233,17 @@ export function renderSpells(field: Field, locale: Locale = DEFAULT_LOCALE): Rea
   if (!SECTION_SET.has(field.section)) return undefined;
   const aria = accessibleName(field, locale);
   if (field.type === "checkbox") return <Marker field={field} ariaLabel={aria} shape="diamond" />;
+  // Atributo de lanzamiento: lista cerrada. Modificador y ataque con signo, CD y espacios enteros, nivel 0–9 (T).
   if (field.section === "spellcasting") {
-    return field.key === "spellcasting_ability" ? (
-      <TextField field={field} ariaLabel={aria} size={8.5} />
-    ) : (
-      <TextField field={field} ariaLabel={aria} number size={12} />
-    );
+    return field.key === "spellcasting_ability"
+      ? typedControl(field, aria, locale, { size: 8.5 }) ?? <TextField field={field} ariaLabel={aria} size={8.5} />
+      : typedControl(field, aria, locale, { size: 12 }) ?? <TextField field={field} ariaLabel={aria} number size={12} />;
   }
-  if (field.section === "spell_slots") return <TextField field={field} ariaLabel={aria} number size={7.5} />;
-  if (field.key.endsWith(".level")) return <TextField field={field} ariaLabel={aria} line number size={7} />;
+  if (field.section === "spell_slots") {
+    return typedControl(field, aria, locale, { size: 7.5 }) ?? <TextField field={field} ariaLabel={aria} number size={7.5} />;
+  }
+  if (field.key.endsWith(".level")) {
+    return typedControl(field, aria, locale, { line: true, size: 7 }) ?? <TextField field={field} ariaLabel={aria} line number size={7} />;
+  }
   return <TextField field={field} ariaLabel={aria} line size={6.5} />;
 }

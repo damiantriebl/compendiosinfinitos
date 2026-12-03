@@ -3,7 +3,7 @@
 import type { Locale } from "@repo/i18n";
 import type { CSSProperties, ReactNode } from "react";
 import { SheetProvider } from "../state";
-import type { SheetValues } from "../types";
+import type { FieldOptions, SheetValues } from "../types";
 import { ControlLayer, type RenderField } from "./ControlLayer";
 import { Page } from "./Page";
 
@@ -16,6 +16,7 @@ export function CharacterSheet({
   style,
   onValuesChange,
   readOnly,
+  options,
 }: {
   initial?: SheetValues;
   /** Avisa cada vez que cambian los valores de la hoja. */
@@ -29,10 +30,12 @@ export function CharacterSheet({
   style?: CSSProperties;
   /** Solo lectura: para mostrar una hoja que no es de quien la mira. */
   readOnly?: boolean;
+  /** Opciones sugeridas por campo (p. ej. las clases), para los combobox. */
+  options?: FieldOptions;
 }) {
   return (
     <div className="sheet" style={style}>
-      <SheetProvider initial={initial} locale={locale} onValuesChange={onValuesChange} readOnly={readOnly}>
+      <SheetProvider initial={initial} locale={locale} onValuesChange={onValuesChange} readOnly={readOnly} options={options}>
         <Page number={1} locale={locale} decoration={decoration?.[1]}>
           <ControlLayer page={1} render={render} />
         </Page>

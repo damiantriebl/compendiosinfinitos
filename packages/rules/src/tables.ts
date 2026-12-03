@@ -1,4 +1,4 @@
-import type { Localized } from "@repo/i18n";
+import type { Locale, Localized } from "@repo/i18n";
 
 /** Texto en los tres idiomas: español, inglés (SRD 5.2) y portugués (terminología oficial de Brasil). */
 const t = (es: string, en: string, pt: string): Localized => ({ es, en, pt });
@@ -203,6 +203,51 @@ export const CLASSES = {
   civilian: { name: t("Civil", "Civilian", "Civil"), hitDie: 8, saves: [], weapons: ["simple"], armor: [], shields: false, priority: ["CON", "WIS", "CHA", "DEX", "STR", "INT"], multiclass: {} },
 } as const satisfies Record<string, ClassData>;
 export type ClassId = keyof typeof CLASSES;
+
+/** Todas las clases de la tabla, Civil incluida. */
+export const CLASS_IDS = Object.keys(CLASSES) as ClassId[];
+/** Las 12 clases de aventurero de la SRD 2024 (sin Civil). */
+export const SRD_CLASS_IDS = CLASS_IDS.filter((id): id is Exclude<ClassId, "civilian"> => id !== "civilian");
+
+/** Clase homebrew (fuera de tabla): como Civil, d8 y sin salvaciones. El nombre lo pone el texto escrito. */
+export const GENERIC_CLASS: Omit<ClassData, "name"> = (({ name: _, ...rest }) => rest)(CLASSES.civilian);
+
+/** Nombres de las clases para elegir en la hoja: las de la SRD en orden alfabético del idioma y Civil al final. */
+export function classNames(locale: Locale): string[] {
+  const srd = SRD_CLASS_IDS.map((id) => CLASSES[id].name[locale]).sort((a, b) => a.localeCompare(b, locale));
+  return [...srd, CLASSES.civilian.name[locale]];
+}
+
+/** Dados de golpe que puede tener una clase (también una homebrew). */
+export const HIT_DICE = [6, 8, 10, 12] as const;
+export type HitDie = (typeof HIT_DICE)[number];
+
+/** Subclases de la SRD 5.2: una por clase. Una subclase fuera de tabla (homebrew) viaja como texto. */
+export interface SubclassData { name: Localized; classId: Exclude<ClassId, "civilian"> }
+export const SUBCLASSES = {
+  berserker: { name: t("Senda del Berserker", "Path of the Berserker", "Caminho do Berserker"), classId: "barbarian" },
+  lore: { name: t("Colegio del Conocimiento", "College of Lore", "Colégio do Conhecimento"), classId: "bard" },
+  fiend: { name: t("Patrón Infernal", "Fiend Patron", "Patrono Ínfero"), classId: "warlock" },
+  life: { name: t("Dominio de la Vida", "Life Domain", "Domínio da Vida"), classId: "cleric" },
+  land: { name: t("Círculo de la Tierra", "Circle of the Land", "Círculo da Terra"), classId: "druid" },
+  hunter: { name: t("Cazador", "Hunter", "Caçador"), classId: "ranger" },
+  champion: { name: t("Campeón", "Champion", "Campeão"), classId: "fighter" },
+  draconic: { name: t("Hechicería Dracónica", "Draconic Sorcery", "Feitiçaria Dracônica"), classId: "sorcerer" },
+  evoker: { name: t("Evocador", "Evoker", "Evocador"), classId: "wizard" },
+  open_hand: { name: t("Guerrero de la Mano Abierta", "Warrior of the Open Hand", "Guerreiro da Mão Aberta"), classId: "monk" },
+  devotion: { name: t("Juramento de Devoción", "Oath of Devotion", "Juramento de Devoção"), classId: "paladin" },
+  thief: { name: t("Ladrón", "Thief", "Ladrão"), classId: "rogue" },
+} as const satisfies Record<string, SubclassData>;
+export type SubclassId = keyof typeof SUBCLASSES;
+
+/** Trasfondos de la SRD 5.2. Uno fuera de tabla (homebrew) viaja como texto. */
+export const BACKGROUNDS = {
+  acolyte: { name: t("Acólito", "Acolyte", "Acólito") },
+  criminal: { name: t("Criminal", "Criminal", "Criminoso") },
+  sage: { name: t("Sabio", "Sage", "Sábio") },
+  soldier: { name: t("Soldado", "Soldier", "Soldado") },
+} as const satisfies Record<string, { name: Localized }>;
+export type BackgroundId = keyof typeof BACKGROUNDS;
 
 /** `darkvision` en metros. `traits`: los rasgos de especie, por idioma. */
 export interface SpeciesData { name: Localized; size: Size; speed: number; darkvision?: number; traits: Localized }

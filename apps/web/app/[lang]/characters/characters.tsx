@@ -2,7 +2,7 @@
 
 import { Dnd2024Sheet, type SheetValues } from "@repo/character-sheet";
 import { href, type Locale } from "@repo/i18n";
-import { Character, type Catalog } from "@repo/rules";
+import { Character, sheetOptions, type Catalog } from "@repo/rules";
 import { Button } from "@repo/ui/components/button";
 import { Label } from "@repo/ui/components/label";
 import { NativeSelect, NativeSelectOption } from "@repo/ui/components/native-select";
@@ -10,7 +10,7 @@ import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetT
 import { Textarea } from "@repo/ui/components/textarea";
 import { Sparkles } from "lucide-react";
 import Link from "next/link";
-import { useId, useRef, useState, useTransition, type SubmitEvent } from "react";
+import { useId, useMemo, useRef, useState, useTransition, type SubmitEvent } from "react";
 import { WavyRule } from "../_compendium/decorations";
 import type { Dictionary } from "../dictionaries";
 import { AGES, DISPOSITIONS, filledValues, MAX_TONES, SETTINGS, TONES, type Tone } from "./contract";
@@ -56,6 +56,9 @@ export function Characters({ initialOpen = false, locale, dict, saved }: Charact
   const [savedId, setSavedId] = useState<string | null>(saved?.id ?? null);
   // Con qué catálogo se calculó la hoja abierta. Una hoja nueva (en blanco o generada) todavía no tiene.
   const [catalog, setCatalog] = useState<Catalog | undefined>(saved?.catalog);
+  // Listas de la SRD para la hoja: clases, subclases, especies, trasfondos (se puede escribir otra: homebrew),
+  // y tamaño, alineamiento y atributo de lanzamiento (cerradas).
+  const options = useMemo(() => sheetOptions(locale), [locale]);
   const [saveStatus, setSaveStatus] = useState<string | null>(null);
   const [justSaved, setJustSaved] = useState(false);
   const [saving, startSaving] = useTransition();
@@ -182,6 +185,7 @@ export function Characters({ initialOpen = false, locale, dict, saved }: Charact
           key={version}
           initial={values}
           locale={locale}
+          options={options}
           onValuesChange={(next) => {
             sheetRef.current = next;
           }}

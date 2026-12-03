@@ -13,6 +13,7 @@ import { accessibleName } from "../../localization";
 import { useSheetLocale } from "../../state";
 import { TextArea } from "../../primitives/text-area";
 import { TextField } from "../../primitives/text-field";
+import { typedControl } from "../typed-control";
 import { Box, Caption, Heading } from "../../primitives/decoration";
 import { Marker } from "../../primitives/marker";
 import { Grid } from "../../primitives/grid";
@@ -166,6 +167,9 @@ export function renderRightColumn2(field: Field, locale: Locale = DEFAULT_LOCALE
   const aria = accessibleName(field, locale);
   if (field.type === "checkbox") return <Marker field={field} ariaLabel={aria} shape="diamond" />;
   if (field.multiline) return <TextArea field={field} ariaLabel={aria} size={7} />;
-  if (field.section === "coins") return <TextField field={field} ariaLabel={aria} number size={8} />;
-  return <TextField field={field} ariaLabel={aria} line size={7.5} />;
+  // Monedas: enteros. Alineamiento: lista cerrada.
+  if (field.section === "coins") {
+    return typedControl(field, aria, locale, { size: 8 }) ?? <TextField field={field} ariaLabel={aria} number size={8} />;
+  }
+  return typedControl(field, aria, locale, { line: true, size: 7.5, align: "left" }) ?? <TextField field={field} ariaLabel={aria} line size={7.5} />;
 }

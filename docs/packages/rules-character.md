@@ -38,7 +38,7 @@ Además de los campos comunes de `CreaturePayload` (`v`, `abilities`, `prof`, `e
 | `name` | `string` | sí | Nombre. Se recorta a 80 caracteres; si falta: `"Sin nombre"` con aviso |
 | `species` | `string` | sí | Id de `SPECIES` o nombre en cualquier idioma. Fuera de tabla se conserva el texto (40 caracteres) y se usan valores genéricos, con aviso |
 | `bg` | `string` | no | Trasfondo, texto libre (40 caracteres) |
-| `cls` | `string` o `ClassEntry[]` | sí | Clase 2024 o `"civilian"` (con `lvl` y `sub` en la raíz), o multiclase |
+| `cls` | `string` o `ClassEntry[]` | sí | Clase 2024, `"civilian"` o una homebrew por su nombre (con `lvl` y `sub` en la raíz), o multiclase. Fuera de tabla se conserva el texto (40 caracteres) y se usan los datos de `GENERIC_CLASS`, con aviso |
 | `sub` | `string` | no | Subclase, solo con una clase (40 caracteres) |
 | `lvl` | `number` | no | Nivel 1–20, solo con una clase. Por defecto 1 |
 | `weapons` | `(string \| CustomWeaponPayload)[]` | no | Ids de `WEAPONS` (o nombres en cualquier idioma), armas propias, o texto suelto |
@@ -126,7 +126,8 @@ Valores por defecto cuando algo falla:
 |---|---|---|
 | Falta `name` | `"Sin nombre"` | `name: falta el nombre.` |
 | Especie fuera de tabla | Se conserva el texto; tamaño M, 9 m, sin rasgos (`GENERIC_SPECIES`) | `species: «…» no está en la tabla; se usan tamaño M y 9 m.` |
-| Clase (string) fuera de tabla | `civilian` | `cls: «…» no está en la tabla; se usa Civil.` |
+| Clase fuera de tabla | Se conserva el nombre (homebrew): d8, sin salvaciones, armas sencillas (`GENERIC_CLASS`) | `cls: «…» no está en la tabla; se usa como homebrew (d8, sin salvaciones).` |
+| Clase vacía o que no es texto | `civilian` | `cls: «…» no es una clase válida; se usa Civil.` |
 | `armor` fuera de tabla | Sin armadura | `armor: «…» no está en la tabla; se ignora.` |
 | Arma propia incompleta | Se descarta | `weapons: arma propia incompleta (name, dice, dmg); se descarta.` |
 | Número fuera de rango | Se acota al límite | `campo: n fuera de rango; queda en x.` |
@@ -141,14 +142,30 @@ Valores por defecto cuando algo falla:
 
 Reglas de la multiclase:
 
-1. Las clases desconocidas se descartan con aviso. Si no queda ninguna, se usa `civilian`.
+1. Una clase fuera de tabla se conserva como homebrew, con aviso. Las vacías o que no son texto se descartan con
+   aviso; si no queda ninguna, se usa `civilian`.
 2. Una clase repetida suma sus niveles (aviso `repetida; se suman los niveles`) y conserva la primera subclase.
 3. Si viene `lvl` en la raíz y no coincide con la suma, se ignora con aviso. Un `sub` en la raíz que no coincide con
    ninguna subclase de la lista también se ignora con aviso.
 4. Si el total pasa de 20, se recorta **desde la última clase**, sin bajar ninguna por debajo de nivel 1.
 
 Ejemplo (test "tolerant list"): `[{ Guerrero 12 }, { Nigromante 3 }, { fighter 2 }, { rogue 9 }]` queda en
-`fighter 14, rogue 6` (nivel 20), con avisos por Nigromante, por la clase repetida y por el rango.
+`fighter 14, Nigromante 3, rogue 3` (nivel 20), con avisos por Nigromante (homebrew), por la clase repetida y por el
+rango.
+
+Las clases homebrew usan `classDataOf(id)`: los datos de `CLASSES[id]` o, si no está, `GENERIC_CLASS` con el nombre
+igual en los tres idiomas. `CLASS_IDS` y `SRD_CLASS_IDS` (sin Civil) son el enum de clases; `classNames(locale)` da
+los nombres de la SRD en orden alfabético del idioma y Civil al final, para el desplegable de la hoja.
+
+Una homebrew puede traer sus datos en una entrada de lista: `{ id: "Artificiero", lvl: 3, hd: 10, saves: ["INT",
+"CON"], cast: "INT" }` (`HomebrewClass` en `ClassLevel.homebrew`; `classDataOf(id, homebrew)` los combina con
+`GENERIC_CLASS`). Un `hd` que no es 6/8/10/12 queda en 8, más de 2 salvaciones se recortan y un `cast` que no es un
+atributo se ignora, con aviso; en una clase de tabla se ignoran. Con datos propios, `toJSON` saca `cls` en forma de
+lista aunque sea una sola clase. En la hoja viajan en `extra.class_data` (`SHEET_CLASS_DATA_KEY`), por nombre.
+
+Subclase y trasfondo se guardan como id de `SUBCLASSES` (las 12 de la SRD 5.2) y `BACKGROUNDS` (Acólito, Criminal,
+Sabio, Soldado) si se reconocen en cualquier idioma; si no, como texto (homebrew). La hoja los muestra en su idioma.
+`sheetOptions(locale)` arma las listas que la web le pasa a la hoja.
 
 :::note Réplica en Python
 `apps/api/characters/summary.py` replica estas reglas para derivar `class_ids` y `level` sin calcular la hoja.
