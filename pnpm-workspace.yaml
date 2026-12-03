@@ -1,3 +1,7 @@
 packages:
   - "apps/*"
   - "packages/*"
+# Scripts de instalación de dependencias: pnpm 11 pide decidir cada uno.
+allowBuilds:
+  # Solo imprime un aviso de donaciones (llega por Docusaurus, apps/docs).
+  core-js: false

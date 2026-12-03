@@ -1,0 +1,370 @@
+---
+title: "Hoja de personaje: páginas, secciones y primitivas"
+sidebar_label: "Hoja: componentes"
+sidebar_position: 12
+description: Componentes de @repo/character-sheet, desde la página y la capa de controles hasta cada sección y cada primitiva SVG o HTML.
+---
+
+Los componentes de `@repo/character-sheet` se organizan en tres capas:
+
+| Carpeta | Qué hay | Depende de |
+|---|---|---|
+| `src/page/` | El esqueleto: la hoja completa, cada página y la capa que ubica los 410 controles. | estado, campos generados |
+| `src/sections/` | El diseño propio de cada zona de la hoja: decoración SVG y control de cada campo. | primitivas, campos generados |
+| `src/primitives/` | Piezas reutilizables: decoración SVG (cajas, títulos, escudos…) y controles HTML (`TextField`, `TextArea`, `Marker`). | estado, medidas |
+
+La visión general está en [la página del paquete](./character-sheet.md); el estado y los idiomas, en
+[Estado, tipos e idiomas](./character-sheet-state.md).
+
+## Sistema de coordenadas: `measurements.ts` y `styles.css`
+
+Toda la hoja usa **puntos del PDF** (pt), con origen arriba a la izquierda, igual que el mapa. Hay dos formas de
+llevarlos a pantalla:
+
+- **Decoración SVG**: cada página tiene un `<svg viewBox="0 0 603.12 774">` a página completa, así que dentro del SVG un número es directamente un pt.
+- **Controles HTML**: se ubican con `position: absolute` usando la unidad CSS `--sheet-pt`.
+
+`src/measurements.ts` exporta:
+
+| Export | Qué es |
+|---|---|
+| `PAGE_WIDTH` | `603.12` (ancho de la página en pt). |
+| `PAGE_HEIGHT` | `774`. |
+| `pt(n)` | `"calc(n * var(--sheet-pt))"`: una longitud CSS que escala con el ancho de la página. |
+| `position(bbox)` | Estilo `{ position: "absolute", left, top, width, height }` para un bbox `[x, y, w, h]` en pt. |
+
+`src/styles.css` (exportado como `@repo/character-sheet/styles.css`):
+
+- Importa `primitives/primitives.css`.
+- `.sheet` define los tokens de color: `--sheet-paper` (`#fbfaf7`), `--sheet-ink` (`#1a1a1a`), `--sheet-line` (`#8c8c8c`), `--sheet-line-soft` (`#c9c9c9`), `--sheet-grid` (`#d9d9d9`) y `--sheet-focus` (`#fff1b8`), y la fuente: `var(--sheet-font, "Montserrat"), Arial, sans-serif`. La fuente **la carga la app** (en `apps/web`, `next/font` en la variable `--sheet-font`).
+- `.sheet-page` es `position: relative`, ancho 100 %, `aspect-ratio: 603.12 / 774`, `container-type: inline-size` y define `--sheet-pt: calc(100cqw / 603.12)`: 1 pt es una fracción del ancho real del contenedor, así la hoja escala sin JavaScript.
+- `@media print`: fondo blanco y salto de página después de cada `.sheet-page`.
+
+:::note Constante repetida
+`603.12` aparece en `measurements.ts` y dos veces en `styles.css` (el CSS no puede importar la constante). Si
+cambiara el tamaño de página, hay que tocar los tres lugares.
+:::
+
+## `src/page/`: el esqueleto
+
+### `Page.tsx`
+
+`Page({ number, locale?, decoration?, children? })` dibuja una página (no es `"use client"`: sirve en server
+components).
+
+- Un `<section class="sheet-page" data-page={number}>` con `aria-label` "Hoja de personaje, página N" (o "Character sheet, page N" / "Ficha de personagem, página N" según `locale`; por defecto `es`). Al tener nombre accesible, cada página es una región (`role="region"`).
+- Capa 1: `<svg class="sheet-decoration">` absoluto a página completa, `aria-hidden`, `focusable="false"` y `pointer-events: none`, con `viewBox` en pt. Adentro va `decoration`.
+- Capa 2: `<div class="sheet-control-layer">` absoluto encima, con `children` (normalmente un `ControlLayer`).
+
+### `ControlLayer.tsx`
+
+`ControlLayer({ page, render? })` recorre `FIELDS` filtrados por página y, por cada campo, llama a
+`render(field, locale)`:
+
+- si devuelve algo distinto de `undefined`, usa eso (envuelto en un `Fragment` con `key` = clave del campo);
+- si devuelve `undefined`, usa `GenericControl`.
+
+Como compara con `undefined`, un `render` que devuelve `null` **oculta** el campo. `render` recibe el idioma como
+argumento porque no es un componente y no puede leer el contexto. Exporta el tipo
+`RenderField = (field: Field, locale: Locale) => ReactNode | undefined`.
+
+`GenericControl({ field })` es el control de respaldo, conectado al estado con `useField` y con `name`,
+`data-pdf-id` y `aria-label` (nombre accesible en el idioma de la hoja):
+
+| Campo | Control | Tamaño de letra |
+|---|---|---|
+| `checkbox` | `<input type="checkbox" class="sheet-control sheet-checkbox" data-shape>` | — |
+| texto `multiline` | `<textarea class="sheet-control sheet-text sheet-text--area">` | 7 pt, interlineado 10 pt |
+| texto | `<input type="text" class="sheet-control sheet-text">` | 70 % del alto del bbox, entre 6 y 14 pt |
+
+Los estilos del control genérico (`GENERIC_CSS`) se inyectan con `<style href="sheet-generic-controls"
+precedence="default">`: React 19 lo sube al `<head>` y lo deduplica por `href`, así se inserta una sola vez aunque
+haya dos `ControlLayer`. La base va dentro de `:where(.sheet-control)` (especificidad 0) porque ese `<style>` se
+inyecta después de `primitives.css` y, con `.sheet-control` a secas, pisaba los estilos de las primitivas.
+
+Con `Dnd2024Sheet` ningún campo cae en el control genérico (lo verifican los tests de secciones); el genérico queda
+para usos parciales como las páginas de desarrollo.
+
+### `CharacterSheet.tsx`
+
+`CharacterSheet({ initial?, locale?, decoration?, render?, style?, onValuesChange? })` (`"use client"`) es la hoja
+completa sin diseño propio:
+
+```text
+div.sheet (style)
+└─ SheetProvider (initial, locale, onValuesChange)
+   ├─ Page 1 (decoration[1]) → ControlLayer page=1 (render)
+   └─ Page 2 (decoration[2]) → ControlLayer page=2 (render)
+```
+
+`decoration` es `{ 1?: ReactNode; 2?: ReactNode }`. Las páginas de desarrollo de `apps/web` la usan con la
+decoración y el `render` de una sola sección.
+
+## `src/sections/`: el diseño de cada zona
+
+Cada módulo de sección exporta, por convención:
+
+- `XxxDecoration`: un fragmento SVG en pt para el `<svg>` de la página (sin `SheetDefs`, que pone el índice de la página). Lee el idioma con `useSheetLocale()`.
+- `renderXxx(field, locale)`: el control propio de cada campo de sus secciones, o `undefined` si el campo es de otra sección.
+- `XXX_SECTIONS`: la lista de secciones del mapa que resuelve.
+
+Todos son `"use client"`: las decoraciones leen el idioma del contexto y las funciones `render` tienen que poder
+pasarse como referencia de cliente. La geometría sale de dos fuentes: **marcos medidos** sobre `ov-1.png` (página
+1) o sobre los bbox (página 2), y **piezas derivadas** de los bbox del mapa (`FIELDS_BY_KEY`), así la decoración
+envuelve a los campos sin moverlos. Los textos de la decoración se declaran como `Localized` junto a la geometría y
+se resuelven con `translate()` de `@repo/i18n`.
+
+### `Dnd2024Sheet.tsx`
+
+`Dnd2024Sheet({ initial?, locale?, style?, onValuesChange? })`: la hoja con el diseño completo. Llama a
+`CharacterSheet` con `decoration={{ 1: <Page1Decoration />, 2: <Page2Decoration /> }}` y un `render` que delega en
+`renderPage1` o `renderPage2` según `field.page`. Es lo que usa `/personajes`.
+
+### `page1/index.tsx` y `page2/index.tsx`
+
+- `Page1Decoration`: `SheetDefs` + `HeaderDecoration` + `AbilitiesDecoration` + `RightColumnDecoration` + `TrainingDecoration`.
+- `renderPage1(field, locale)`: `renderHeader ?? renderAbilities ?? renderRightColumn ?? renderTraining`.
+- `Page2Decoration`: `SheetDefs` + `SpellsDecoration` + `RightColumn2Decoration`.
+- `renderPage2(field, locale)`: `renderSpells ?? renderRightColumn2`.
+
+Solo `page1/index.tsx` se reexporta desde `src/index.ts`; `page2` y los módulos de cada sección no son API pública.
+
+### Qué dibuja cada sección
+
+| Módulo | Secciones del mapa | Zona de la hoja | Campos |
+|---|---|---|---|
+| `page1/header.tsx` | `identity`, `defense`, `hit_points`, `hit_dice`, `death_saves` | Cabecera a todo el ancho (y ≈ 10–85 pt) y banda divisoria | 19 |
+| `page1/abilities.tsx` | `proficiency_bonus`, `ability_str` … `ability_cha`, `heroic_inspiration` | Columnas izquierda y media | 62 |
+| `page1/right-column.tsx` | `quick_stats`, `weapons_and_cantrips`, `class_features`, `species_traits`, `feats` | Columna derecha (x ≈ 221,5–591,5 pt) | 32 |
+| `page1/training.tsx` | `equipment_training` | Pie de las columnas izquierda y media | 6 |
+| `page2/spells.tsx` | `spellcasting`, `spell_slots`, `cantrips_and_spells` | Columna principal (≈ 2/3) | 275 |
+| `page2/right-column.tsx` | `appearance`, `backstory_personality`, `languages`, `equipment`, `coins` | Columna derecha (x = 405,5, ancho 186) | 16 |
+
+#### `page1/header.tsx`
+
+Exports: `HEADER_SECTIONS`, `SHIELD_KEY` (`"extra.shield"`), `HeaderDecoration`, `renderHeader`.
+
+Decoración (constantes de geometría `TOP = 10`, `BOTTOM = 85`, `IDENTITY`, `MEDALLION`, `SHIELD`, `VITALS`):
+
+- **Identidad**: `Box` doble con remate de esquina propio (`CornerFinial`, arco cóncavo con rombo) y cinco líneas de escritura (nombre a todo el ancho; trasfondo/clase y especie/subclase en dos columnas), con el rótulo **debajo** de cada línea (`Caption` a 6,3 pt de la línea, con `maxWidth` para achicar traducciones largas).
+- **Nivel / PX**: `Medallion` ovalado con divisor a 0,605 del alto, caja para el nivel y línea para los PX.
+- **Clase de armadura**: `ArmorClassShield`, rótulo en dos renglones ("Clase de / Armadura"), caja del valor y el rombo "Escudo" dibujado.
+- **Puntos de golpe · Dados de golpe · T.S. contra muerte**: una `Box` doble con dos divisiones verticales (x = 487 y 537), un `Heading` por bloque, líneas y rótulos (Actuales, Temp, Máx., Gastados, Éxitos, Fallos) y una cadena que une los rombos de éxitos y fallos.
+- **Banda divisoria**: `Band` a todo el ancho con cartela central de 150 pt (ocupa el lugar del logo del original sin reproducirlo).
+
+Controles (`renderHeader`):
+
+| Campo | Control |
+|---|---|
+| casillas (muerte) | `Marker` rombo |
+| `identity` salvo `level` y `xp` | `TextField` (8,5 pt; `name` 9,5 pt) |
+| resto (`level`, `xp`, `ac`, puntos y dados de golpe) | `TextField number` (9 pt por defecto; `level` 12, `xp` 7,5, `ac` 17, `hp_current` 18) |
+| `ac` | además, `ShieldMarker` |
+
+`ShieldMarker` es una casilla real **sin** `data-pdf-id` (el PDF no tiene campo para el escudo, ver la `note` de
+`defense` en el mapa), guardada en `extra.shield`. Usa las clases de `Marker` pero es un `<span>`, no un `<label>`, así
+que no tiene el área de clic ampliada de `Marker`.
+
+#### `page1/abilities.tsx`
+
+Exports: `ABILITY_SECTIONS`, `AbilitiesDecoration`, `renderAbilities`.
+
+`CARDS` define las seis tarjetas: atributo, título `Localized`, marco medido sobre `ov-1.png` y lista de skills con su
+nombre en minúscula por idioma (con `\n` para partir en dos líneas, y `size` más chico donde no entra, como "Trato
+con animales"). Fuerza, Destreza y Constitución van en la columna izquierda (x = 11,5), Inteligencia, Sabiduría y
+Carisma en la media (x = 118).
+
+Decoración:
+
+- `ProficiencyBonusCard`: caja con título en dos renglones, husos a los lados y doble marco biselado alrededor del valor.
+- `AbilityCard`: `Box` doble con `Heading` sin filete, `AbilityCircle` centrado en el bbox de `<ability>.mod` con la caja de `<ability>.score` (bbox + 1,5 pt de margen), rótulo "Puntuación", divisores y un `RowCaption` por fila (salvación y cada skill). `RowCaption` ubica el rótulo a la derecha del valor, en la vertical media entre el círculo de competencia y el valor (en el mapa no siempre comparten centro), y lo achica hasta el borde de la tarjeta.
+- `InspirationCard`: caja con engaste en rombo alrededor de la casilla y husos hacia los lados.
+
+Controles (`renderAbilities`):
+
+| Campo | Control |
+|---|---|
+| `heroic_inspiration` | `Marker` rombo |
+| `*.save_prof` | `Marker` círculo (dos estados) |
+| `<ability>.<skill>_prof` | `Marker` círculo **triestado** (sin competencia → proficiency → expertise) |
+| `proficiency_bonus`, `*.mod` | `TextField number` |
+| `*.score` | `TextField number` 9 pt |
+| salvación y skills | `TextField line`, centrado, 7 pt |
+
+#### `page1/right-column.tsx`
+
+Exports: `RIGHT_COLUMN_SECTIONS`, `RightColumnDecoration`, `renderRightColumn`.
+
+Decoración:
+
+- Cuatro `StatBox` (Iniciativa, Velocidad, Tamaño, Percepción pasiva), cajas de 84 × 44,5 pt centradas en su campo; el título se achica con `fittingSize` para entrar.
+- `WeaponsTable`: caja con título y los cuatro encabezados de columna ubicados sobre el bbox de la celda de la fila 1 (con `maxWidth` hasta la columna siguiente), más un filete con rombos. En portugués el encabezado "Bônus de Ataque/CD" se abrevia a "Bônus Atq./CD" porque no entra.
+- `AreaBox` para Rasgos de clase (dos áreas, una por columna), Atributos de especie y Dotes, cada área con retícula fina (`Grid pattern="lines"`) y contorno.
+
+Controles (`renderRightColumn`): `quick_stats` → `TextField number` 12 pt; celdas de armas → `TextField line` 7 pt
+(centrado en `attack_bonus_dc`); rasgos, especie y dotes → `TextArea` 7 pt.
+
+#### `page1/training.tsx`
+
+Exports: `TRAINING_SECTIONS`, `TrainingDecoration`, `renderTraining`.
+
+Caja `FRAME = [11.5, 617.5, 198, 146]` con título "Entrenamiento y competencias con equipo", rótulo "Armaduras" y el
+nombre de cada armadura junto a su rombo (Ligeras, Medias, Pesadas, Escudos), "Armas" con área de puntos y
+"Herramientas" con contorno. `inside()` recorta las áreas al interior del marco porque algunos bbox del mapa pisan el
+borde. Controles: casillas → `Marker` rombo; `weapons` (multilínea) → `TextArea` 7 pt; `tools` → `TextField` 7,5 pt.
+
+#### `page2/spells.tsx`
+
+Exports: `SPELL_SECTIONS`, `SpellsDecoration`, `renderSpells`.
+
+- `MagicBlock` (`MAGIC_FRAME = [11.5, 10, 388, 121]`, divisor vertical en x = 160): a la izquierda, la aptitud mágica (línea + rótulo) y las tres cajas (modificador, CD de salvación, bonificador de ataque) con rótulos en dos renglones (`MultilineCaption`); a la derecha, "Espacios de conjuro" con encabezados Niv./Total/Gastados para cada columna de niveles (1, 4 y 7), el número de cada nivel y la línea bajo cada total.
+- `SpellsTable` (`TABLE_FRAME = [11.5, 139, 388, 626]`): título y los ocho encabezados de columna (abreviados donde la columna mide ~30 pt, como "Tiempo / de lanz."; C, R y M centrados).
+
+Controles (`renderSpells`): casillas → `Marker` rombo; `spellcasting_ability` → `TextField` 8,5 pt; las otras tres
+cajas → `TextField number` 12 pt; `spell_slots` → `TextField number` 7,5 pt; nivel del conjuro → `TextField line
+number` 7 pt; el resto de las celdas → `TextField line` 6,5 pt (las notas de conjuros son de una línea, ver la regla de
+multilínea en [Generación](./character-sheet-generation.md)).
+
+#### `page2/right-column.tsx`
+
+Exports: `RIGHT_COLUMN_2_SECTIONS`, `RightColumn2Decoration`, `renderRightColumn2`.
+
+Cinco cajas apiladas (`FRAMES`: aspecto, historia y personalidad, idiomas, equipo, monedas) con `Frame` (`Box` doble
++ `Heading`) y áreas de puntos (`DotsArea`). Historia lleva el rótulo "Alineamiento" bajo su línea; Equipo, un
+divisor y el rótulo "Sintonización"; Monedas, una caja por moneda con la abreviatura arriba (PC, PP, PE, PO, PPT en
+español; CP, SP, EP, GP, PP en inglés; PC, PP, PE, PO, PL en portugués) y el nombre del metal abajo. Controles:
+casillas de sintonización → `Marker` rombo; áreas multilínea → `TextArea` 7 pt; monedas → `TextField number` 8 pt;
+el resto (alineamiento, sintonización) → `TextField line` 7,5 pt.
+
+## `src/primitives/`: piezas reutilizables
+
+`primitives/index.ts` reexporta todo `decoration`, `grid`, `text-field`, `text-area` y `marker`, más `beveledPath`,
+`diamondPath` y `spindlePath` de `svg-common` y el tipo `Align` de `controls-common`.
+
+### Controles HTML
+
+Los tres controles comparten estas reglas:
+
+- **Posición**: por defecto aplican `position(field.bbox)`: `left`, `top`, `width` y `height` en `calc(n * var(--sheet-pt))`. Con `positioned={false}` no se posicionan (los ubica un contenedor).
+- **Atributos**: `name = field.key`, `data-pdf-id = field.pdfId`, `aria-label = ariaLabel ?? field.label`. Las secciones siempre pasan `ariaLabel` con el nombre accesible traducido.
+- **Estado**: leen y escriben con `useField(field.key)`.
+- **Letra**: `fontSize(n)` = `max(11px, calc(n * var(--sheet-pt)))`, nunca por debajo de 11 px para que se lea en pantalla.
+
+#### `TextField` (`text-field.tsx`)
+
+`<input type="text">` transparente sobre el bbox.
+
+| Prop | Tipo | Por defecto | Efecto |
+|---|---|---|---|
+| `field` | `Field` | — | Campo a mostrar. |
+| `ariaLabel` | `string` | `field.label` | Nombre accesible. |
+| `line` | `boolean` | `false` | Borde inferior (línea de escritura, clase `sheet-field--line`). |
+| `number` | `boolean` | `false` | Variante numérica: centrada, cifras tabulares, peso 600 (`sheet-field--number`), sin corrector ortográfico. |
+| `align` | `"left"`, `"center"` o `"right"` | izquierda (centro con `number`) | Alineación. |
+| `size` | `number` (pt) | 8; con `number`, 62 % del alto del bbox entre 8 y 18 | Cuerpo de letra. |
+| `placeholder`, `readOnly`, `className`, `style` | | | Pasan al input (`style` se aplica al final). |
+| `positioned` | `boolean` | `true` | Ver arriba. |
+
+Lleva `autoComplete="off"` y `spellCheck={!number}`.
+
+#### `TextArea` (`text-area.tsx`)
+
+Un `<div class="sheet-area">` posicionado con un `<textarea>` adentro (sin redimensionar).
+
+| Prop | Por defecto | Efecto |
+|---|---|---|
+| `field`, `ariaLabel`, `placeholder`, `readOnly`, `positioned`, `className`, `style` | como `TextField` | `className` y `style` van al contenedor. |
+| `line` | `false` | Renglones: una línea fina cada interlineado (`sheet-area__text--ruled`). |
+| `align` | `"left"` | |
+| `size` | 7 pt | |
+
+**Marca de desborde**: un efecto mide `scrollHeight > clientHeight + 1` al cambiar el texto y, con un
+`ResizeObserver`, cuando cambia el tamaño de la caja (la página escala). Si desborda, muestra un triángulo en la
+esquina inferior derecha (`sheet-area__overflow`) con `title` y un texto oculto, y conecta el aviso al textarea con
+`aria-describedby`. Los textos del aviso están en `OVERFLOW_TEXTS` (exportado, `Localized`); `OVERFLOW_TEXT` es la
+versión en español.
+
+#### `Marker` (`marker.tsx`)
+
+Casilla real (`<input type="checkbox">`) dibujada como círculo o rombo del tamaño del bbox, dentro de un
+`<label class="sheet-marker">` (así un clic en el área ampliada también alterna la casilla).
+
+| Prop | Por defecto | Efecto |
+|---|---|---|
+| `field`, `ariaLabel`, `positioned`, `className`, `style` | como `TextField` | `className` y `style` van al `<label>`. |
+| `shape` | `field.shape`, o `"circle"` | Forma del dibujo (`data-shape`). |
+| `triState` | `false` | Ciclo de tres estados para skills. |
+
+- **Dos estados**: el clic alterna `field.key` entre `true` y `false`.
+- **Tres estados** (`triState`): cicla 0 → 1 → 2 → 0 (sin competencia, proficiency, expertise). La casilla del PDF (`field.key`) queda en `true` para 1 y 2; el 2 se guarda además en `skillKey(field.key)` = `extra.expertise.<clave>` (dato de la app, no del PDF) y se dibuja con un anillo extra. El estado se anuncia con un texto oculto (`TRI_STATE_LABELS`, por idioma) conectado por `aria-describedby`, y se refleja en `data-state`.
+- **Teclado**: la barra espaciadora se maneja a mano (se cancela el comportamiento por defecto en `keydown` y `keyup`, y se ignoran las repeticiones) para que funcione igual en todos los entornos y no dispare un segundo cambio.
+- Exporta también `skillKey(key)`.
+
+#### `controls-common.ts`
+
+Utilidades internas de los tres controles: tipo `Align`, `alignCss`, `fontSize(n)`, `positionStyle(field,
+positioned)`, `asText(value)` (string o `""`) y `joinClasses(...)`. Desde el índice solo se exporta el tipo `Align`.
+
+### Decoración SVG
+
+Todas las piezas se dibujan dentro del `<svg>` de la página, con coordenadas en pt; son `aria-hidden` y no tienen
+estado (no son `"use client"`, sirven en server components). Los colores van en `style` (no en atributos) porque los
+atributos de presentación de SVG no aceptan `var()`. Los ornamentos son propios: rombos, husos y filetes.
+
+#### `svg-common.ts`
+
+| Export | Qué hace |
+|---|---|
+| `r2(n)` | Redondea a 2 decimales para que los `d` queden legibles e iguales en servidor y cliente. |
+| `lineStroke(width = 1.2)` | Trazo principal (`--sheet-line`). |
+| `softStroke(width = 0.6)` | Trazo secundario (`--sheet-line-soft`). |
+| `paperFill`, `lineFill`, `inkFill` | Rellenos con `--sheet-paper`, `--sheet-line` y `--sheet-ink`. |
+| `beveledPath(x, y, w, h, b)` | Rectángulo con las cuatro esquinas biseladas; el chaflán nunca supera la mitad del lado menor. |
+| `diamondPath(cx, cy, w, h = w)` | Rombo centrado. |
+| `spindlePath(x1, x2, cy, thickness)` | Huso: rombo muy alargado que se afina hacia las puntas. |
+| `decorative` | `{ "aria-hidden": true }`. |
+
+`beveledPath`, `diamondPath` y `spindlePath` se reexportan desde el índice; el resto es interno (lo importan las
+secciones por ruta).
+
+#### `decoration.tsx`
+
+| Componente | Props (por defecto) | Dibuja |
+|---|---|---|
+| `Box` | `x, y, w, h`, `bevel` (5), `double` (false), `inset` (2,5), `strokeWidth` (1,2), `opaque` (false) | Caja biselada; con `double`, un segundo marco fino hacia adentro; con `opaque`, relleno de papel. |
+| `Heading` | `x, y, w, text`, `size` (7,5), `baseline` (1,55 × size), `rule` (true), `finial` (true) | Rótulo de sección centrado arriba de una caja, en mayúsculas con tracking 0,12em; `\n` parte en líneas. Remate en rombo sobre el borde, rombitos a los lados del texto (si entran) y filete en huso debajo. Si el texto no entra se achica el cuerpo sin mover línea base ni filete. |
+| `AbilityCircle` | `cx, cy`, `r` (16), `box` (a la derecha; `null` la omite) | Círculo doble del modificador y caja chica de la puntuación unida por una platina. |
+| `ArmorClassShield` | `x, y, w, h`, `double` (true) | Escudo con hombros biselados, borde superior curvo y punta abajo. |
+| `Medallion` | `x, y, w, h`, `divider` (opcional, 0–1) | Óvalo con doble anillo y cuerda divisoria rematada por un rombo. |
+| `Band` | `x, y, w`, `h` (14), `cartouche` (110; 0 la omite) | Banda divisoria con doble filete, remates en rombo y cartela central propia. |
+| `Caption` | `x, y, text`, `size` (5,5), `weight` (500), `anchor` ("start"), `uppercase` (true), `maxWidth` | Rótulo de campo. En mayúsculas con tracking 0,08em o, con `uppercase={false}`, en minúscula sin tracking. Con `maxWidth` se achica para entrar. |
+
+Funciones de medida (exportadas):
+
+- `captionWidth(text, size)`: ancho aproximado en pt de un rótulo en mayúsculas con tracking (Montserrat Bold), con coeficientes por letra.
+- `textWidth(text, size, uppercase = true)`: ancho aproximado tal como lo dibujan `Caption` y `Heading` (mayúsculas o minúsculas).
+- `fitSize(text, size, maxWidth, uppercase = true)`: el cuerpo que hace entrar el texto (cada línea) en `maxWidth` sin pasar de `size`.
+
+`Heading` y `Caption` escriben el ancho disponible en `data-max-width`; el test de idiomas lo usa para comprobar que
+ninguna traducción se sale de su lugar. Como las medidas son estimaciones (no se mide el texto real), conviene
+revisar a ojo cualquier texto nuevo.
+
+#### `grid.tsx`
+
+- `SheetDefs({ step = 6 })`: los `<pattern>` de puntos (`DOTS_ID = "sheet-grid-dots"`) y de rejilla fina (`GRID_ID = "sheet-grid-lines"`). Va una vez dentro de cada `<svg>` de página; si dos páginas repiten los ids, los patterns son idénticos y no hay conflicto visual.
+- `Grid({ x, y, w, h, pattern = "dots" })`: rellena un área con la retícula. Usa un `translate` para que el pattern arranque en la esquina del área.
+- `GRID_STEP = 6` (pt).
+
+### `primitives.css`
+
+Estilos de los controles HTML (las piezas SVG no dependen de este archivo). Usa los tokens de `styles.css`.
+
+| Selector | Para qué |
+|---|---|
+| `.sheet-visually-hidden` | Texto solo para lectores de pantalla (estado triestado, aviso de desborde). |
+| `.sheet-control` | Base común: sin margen ni borde, fondo transparente, color de tinta. |
+| `.sheet-field`, `--line`, `--number` | `TextField`: línea de escritura de `max(1px, 0.8pt)`, variante numérica con cifras tabulares. |
+| `:hover` / `:focus` de campos | Tinte tenue de `--sheet-focus`; en campos de una línea, un degradado que se desvanece en las puntas; en áreas, tinte plano. Sin contorno. |
+| `.sheet-area`, `__text`, `__text--ruled`, `__overflow` | `TextArea`: textarea al 100 %, renglones con `linear-gradient` cada 1,35em, triángulo de desborde. |
+| `.sheet-marker`, `__input`, `__drawing` | `Marker`: el input ocupa exactamente el bbox (lo mide el e2e) y es invisible; `::before` amplía el área de clic a 16 px como mínimo sin mover el dibujo; el rombo es un cuadrado girado 45° con `inset: 14.645%` (lado = 1/√2 del bbox); tildado rellena con tinta; `data-state="2"` agrega un anillo exterior. |
+| `@media print` | Sin tintes ni sombras, placeholders transparentes, sin marca de desborde. |

@@ -1,0 +1,53 @@
+/*
+ * Paleta del compendio (tinta, sangre de buey y pergamino), la misma de `packages/ui/src/styles/globals.css`.
+ */
+:root {
+  --ifm-color-primary: #8f3324;
+  --ifm-color-primary-dark: #812e20;
+  --ifm-color-primary-darker: #7a2b1f;
+  --ifm-color-primary-darkest: #5e1f15;
+  --ifm-color-primary-light: #9d3828;
+  --ifm-color-primary-lighter: #a43a2a;
+  --ifm-color-primary-lightest: #b8452f;
+  --ifm-background-color: #f7f1e1;
+  --ifm-background-surface-color: #efe8d5;
+  --ifm-font-color-base: #2b2118;
+  --ifm-heading-color: #2b2118;
+  --ifm-font-family-base: "EB Garamond", Georgia, "Times New Roman", serif;
+  --ifm-heading-font-family: "Bodoni Moda", Didot, "Bodoni MT", "Times New Roman", serif;
+  --ifm-font-family-monospace: "Courier Prime", "Courier New", monospace;
+  --ifm-font-size-base: 108%;
+  --ifm-code-font-size: 88%;
+  --ifm-table-stripe-background: rgba(143, 51, 36, 0.04);
+  --docusaurus-highlighted-code-line-bg: rgba(143, 51, 36, 0.1);
+}
+
+[data-theme="dark"] {
+  --ifm-color-primary: #e0907f;
+  --ifm-color-primary-dark: #da7a66;
+  --ifm-color-primary-darker: #d66f59;
+  --ifm-color-primary-darkest: #c94f35;
+  --ifm-color-primary-light: #e6a698;
+  --ifm-color-primary-lighter: #e9b1a5;
+  --ifm-color-primary-lightest: #f2d0c8;
+  --ifm-background-color: #1d1812;
+  --ifm-background-surface-color: #2b2118;
+  --ifm-font-color-base: #efe8d5;
+  --ifm-heading-color: #f7f1e1;
+  --docusaurus-highlighted-code-line-bg: rgba(224, 144, 127, 0.15);
+}
+
+/* Los diagramas largos de secuencia se desplazan en vez de achicarse hasta ser ilegibles. */
+.docusaurus-mermaid-container {
+  overflow-x: auto;
+  margin-bottom: var(--ifm-leading);
+}
+
+.docusaurus-mermaid-container svg {
+  max-width: none !important;
+}
+
+table {
+  display: table;
+  width: 100%;
+}

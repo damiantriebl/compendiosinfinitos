@@ -26,6 +26,8 @@ coverage
 out/
 build
 dist
+# Caché que genera Docusaurus (apps/docs) en dev y build
+.docusaurus
 
 
 # Lockfiles de otros gestores: el repo usa pnpm
