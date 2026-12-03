@@ -185,6 +185,7 @@ def test_quota_dependency_returns_429_when_exhausted(session, monkeypatch):
     assert detail["limit"] == 2
     assert detail["plan"] == "free"
     assert int(response.headers["Retry-After"]) > 0
+    assert response.headers["RateLimit-Limit"] == "2"
     assert response.headers["RateLimit-Remaining"] == "0"
 
 

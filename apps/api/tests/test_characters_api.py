@@ -120,3 +120,7 @@ def test_requests_without_session_are_401(client, valid_payload):
     assert client.get("/personajes").status_code == 401
     assert client.post("/personajes", json={"payload": valid_payload, "locale": "es"}).status_code == 401
     assert client.get(f"/personajes/{uuid.uuid4()}").status_code == 401
+    assert client.put(f"/personajes/{uuid.uuid4()}", json={"payload": valid_payload, "locale": "es"}).status_code == 401
+    assert client.delete(f"/personajes/{uuid.uuid4()}").status_code == 401
+    assert client.post(f"/personajes/{uuid.uuid4()}/compartir").status_code == 401
+    assert client.delete(f"/personajes/{uuid.uuid4()}/compartir").status_code == 401
