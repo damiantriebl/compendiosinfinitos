@@ -24,6 +24,8 @@ export const SEGMENTS = {
   herbarium: { es: "herbolario", en: "herbarium", pt: "herbario" },
   arcana: { es: "arcana", en: "arcana", pt: "arcana" },
   bestiary: { es: "bestiario", en: "bestiary", pt: "bestiario" },
+  library: { es: "biblioteca", en: "library", pt: "biblioteca" },
+  shared: { es: "compartido", en: "shared", pt: "compartilhado" },
 } as const satisfies Record<string, Localized>;
 export type CanonicalSegment = keyof typeof SEGMENTS;
 

@@ -1,14 +1,15 @@
 "use client";
 
 import { Dnd2024Sheet, type SheetValues } from "@repo/character-sheet";
-import type { Locale } from "@repo/i18n";
-import { Character } from "@repo/rules";
+import { href, type Locale } from "@repo/i18n";
+import { Character, type Catalog } from "@repo/rules";
 import { Button } from "@repo/ui/components/button";
 import { Label } from "@repo/ui/components/label";
 import { NativeSelect, NativeSelectOption } from "@repo/ui/components/native-select";
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@repo/ui/components/sheet";
 import { Textarea } from "@repo/ui/components/textarea";
 import { Sparkles } from "lucide-react";
+import Link from "next/link";
 import { useId, useRef, useState, useTransition, type SubmitEvent } from "react";
 import { WavyRule } from "../_compendium/decorations";
 import type { Dictionary } from "../dictionaries";
@@ -32,23 +33,31 @@ interface CharactersProps {
   locale: Locale;
   /** Textos de la página y del drawer, ya en el idioma de la ruta. */
   dict: Dictionary["characters"];
+  /**
+   * Personaje guardado que se abre (`/personajes/{id}`): su hoja ya calculada, su resumen, su id en la base y el
+   * catálogo de sus conjuros y dotes (para que guardar conserve los ids).
+   */
+  saved?: { id: string; values: SheetValues; summary: string; catalog: Catalog };
 }
 
-export function Characters({ initialOpen = false, locale, dict }: CharactersProps) {
+export function Characters({ initialOpen = false, locale, dict, saved }: CharactersProps) {
   const [open, setOpen] = useState(initialOpen);
-  const [values, setValues] = useState<SheetValues>({});
+  const [values, setValues] = useState<SheetValues>(saved?.values ?? {});
   // Cambiar la key remonta la hoja con los valores nuevos como estado inicial.
   const [version, setVersion] = useState(0);
-  const [summary, setSummary] = useState<string | null>(null);
+  const [summary, setSummary] = useState<string | null>(saved?.summary ?? null);
   const [error, setError] = useState<string | null>(null);
   const [generating, startTransition] = useTransition();
   const [tones, setTones] = useState<Tone[]>([]);
   // Lo que hay escrito en la hoja ahora mismo. Es un ref: leerlo solo hace falta al generar.
-  const sheetRef = useRef<SheetValues>({});
+  const sheetRef = useRef<SheetValues>(saved?.values ?? {});
   const formId = useId();
   // Id en la base del personaje abierto: sin id, "Guardar" crea; con id, reemplaza.
-  const [savedId, setSavedId] = useState<string | null>(null);
+  const [savedId, setSavedId] = useState<string | null>(saved?.id ?? null);
+  // Con qué catálogo se calculó la hoja abierta. Una hoja nueva (en blanco o generada) todavía no tiene.
+  const [catalog, setCatalog] = useState<Catalog | undefined>(saved?.catalog);
   const [saveStatus, setSaveStatus] = useState<string | null>(null);
+  const [justSaved, setJustSaved] = useState(false);
   const [saving, startSaving] = useTransition();
 
   function load(next: SheetValues, text: string | null) {
@@ -58,19 +67,23 @@ export function Characters({ initialOpen = false, locale, dict }: CharactersProp
     setSummary(text);
     // Una hoja nueva es otro personaje.
     setSavedId(null);
+    setCatalog(undefined);
     setSaveStatus(null);
+    setJustSaved(false);
   }
 
   function save() {
     setSaveStatus(null);
+    setJustSaved(false);
     startSaving(async () => {
-      const result = await saveCharacter(filledValues(sheetRef.current), locale, savedId ?? undefined);
+      const result = await saveCharacter(filledValues(sheetRef.current), locale, savedId ?? undefined, catalog);
       if (!result.ok) {
         setSaveStatus(result.error);
         return;
       }
       setSavedId(result.id);
       setSaveStatus(dict.saved);
+      setJustSaved(true);
     });
   }
 
@@ -127,9 +140,16 @@ export function Characters({ initialOpen = false, locale, dict }: CharactersProp
           <p aria-live="polite" className="eyebrow m-0 min-h-[1lh] text-oxblood">
             {summary}
           </p>
-          <p role="status" className="m-0 min-h-[1lh] text-ink-soft">
-            {saveStatus}
-          </p>
+          <div className="flex min-h-[1lh] flex-wrap items-baseline gap-x-2">
+            <p role="status" className="m-0 text-ink-soft">
+              {saveStatus}
+            </p>
+            {justSaved && (
+              <Link href={href(locale, "/library")} className="text-oxblood">
+                {dict.viewInLibrary}
+              </Link>
+            )}
+          </div>
         </div>
         <div className="flex flex-wrap gap-3">
           {Object.keys(values).length > 0 && (

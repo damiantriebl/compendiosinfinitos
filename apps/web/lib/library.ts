@@ -1,0 +1,91 @@
+/**
+ * La biblioteca contra FastAPI (`/biblioteca`, `/compartidos/{token}`, `/personajes/{id}`): tipos de las respuestas y
+ * lecturas para Server Components (como `api.ts`, solo se usa en el servidor). Las escrituras están en `app/[lang]/library/actions.ts`.
+ */
+import type { Locale } from "@repo/i18n";
+import type { Catalog } from "@repo/rules";
+import { cache } from "react";
+import { apiFetch, type ApiFetchOptions } from "./api";
+
+/** Tipos de creación. Coincide con `Kind` de `apps/api/library/models.py`. */
+export type LibraryKind = "character";
+
+export interface CharacterDetails {
+  species: string;
+  class_ids: string[];
+  level: number;
+}
+
+export interface LibraryItem {
+  kind: LibraryKind;
+  id: string;
+  title: string;
+  details: CharacterDetails;
+  locale: Locale;
+  shared: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+/**
+ * Los conjuros y dotes de la base que referencia el payload, ya en el idioma pedido: lo que espera
+ * `toSheetValues({ catalog })` para mostrar nombres en vez de ids. Viene de `catalog/lookup.py`; en JSON las claves
+ * son texto (`"21"`), que indexa igual que el número.
+ */
+export type ApiCatalog = Required<Catalog>;
+
+export interface SharedItem {
+  kind: LibraryKind;
+  title: string;
+  locale: Locale;
+  payload: unknown;
+  catalog: ApiCatalog;
+  updated_at: string;
+}
+
+export interface SavedCharacter {
+  id: string;
+  name: string;
+  locale: Locale;
+  payload: unknown;
+  catalog: ApiCatalog;
+  share_token: string | null;
+}
+
+/** Ruta de la API de cada tipo (para abrir, compartir y borrar) y su página en la web (ruta canónica). */
+export const KIND_ROUTES: Record<LibraryKind, { api: string; page: string }> = {
+  character: { api: "/personajes", page: "/characters" },
+};
+
+/** Resultado de una lectura: los datos, o por qué no hay (sin sesión, no existe, la API no responde). */
+export type Read<T> = { ok: true; data: T } | { ok: false; reason: "signed-out" | "not-found" | "unavailable" };
+
+async function read<T>(path: string, options?: ApiFetchOptions): Promise<Read<T>> {
+  let res: Response;
+  try {
+    res = await apiFetch(path, {}, options);
+  } catch {
+    // `ApiUnreachable`: la API o Neon Auth no respondieron (o falta `API_URL`).
+    return { ok: false, reason: "unavailable" };
+  }
+  if (res.status === 401) return { ok: false, reason: "signed-out" };
+  // 422: un id o token mal formado es lo mismo que uno que no existe.
+  if (res.status === 404 || res.status === 422) return { ok: false, reason: "not-found" };
+  if (!res.ok) return { ok: false, reason: "unavailable" };
+  return { ok: true, data: (await res.json()) as T };
+}
+
+export const listLibrary = (limit: number) => read<LibraryItem[]>(`/biblioteca?limit=${limit}`);
+
+/**
+ * `cache`: la metadata y la página piden lo mismo en un solo render (por eso piden con los mismos argumentos).
+ * `locale` es el idioma de la página: el `catalog` viene con los nombres en ese idioma. La ruta es pública: va sin
+ * sesión.
+ */
+export const getSharedItem = cache((token: string, locale: Locale) =>
+  read<SharedItem>(`/compartidos/${encodeURIComponent(token)}?locale=${locale}`, { anonymous: true }),
+);
+
+export const getSavedCharacter = cache((id: string, locale: Locale) =>
+  read<SavedCharacter>(`/personajes/${encodeURIComponent(id)}?locale=${locale}`),
+);

@@ -1,0 +1,124 @@
+import { GENERATE_PARAM, HTML_LANG, href, type Locale } from "@repo/i18n";
+import { CLASSES, SPECIES } from "@repo/rules";
+import { buttonVariants } from "@repo/ui/components/button";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@repo/ui/components/card";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { KIND_ROUTES, listLibrary, type CharacterDetails, type LibraryItem, type LibraryKind } from "../../../lib/library";
+import { TOMES, type TomeId } from "../_compendium/tomes";
+import { getDictionary, getLocale, pageMetadata, type Dictionary } from "../dictionaries";
+import { ItemActions } from "./item-actions";
+
+/** De a cuántas se muestran. "Ver más" suma otra tanda (`?n=`), hasta el máximo de la API (100). */
+const PAGE_SIZE = 24;
+const MAX_SHOWN = 96;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { library } = await getDictionary();
+  // Es privada: cada usuario ve la suya.
+  return { ...(await pageMetadata("/library", { title: library.title, description: library.description })), robots: { index: false } };
+}
+
+/** "Enana · Guerrera, nivel 3" o "Elfo · Mago / Pícaro, nivel 7", con los nombres en el idioma de la página. */
+function describeCharacter({ species, class_ids, level }: CharacterDetails, locale: Locale, dict: Dictionary["library"]) {
+  const speciesName = SPECIES[species as keyof typeof SPECIES]?.name[locale] ?? species;
+  const classNames = class_ids.map((c) => CLASSES[c as keyof typeof CLASSES]?.name[locale] ?? c).join(" / ");
+  return `${speciesName} · ${classNames}, ${dict.level.replace("{n}", String(level))}`;
+}
+
+/** El tomo de cada tipo: de ahí sale el ícono de la tarjeta. */
+const KIND_TOME: Record<LibraryKind, TomeId> = { character: "characters" };
+const kindIcon = (kind: LibraryKind) => TOMES.find((t) => t.id === KIND_TOME[kind])?.icon;
+
+function ItemCard({ item, locale, dict }: { item: LibraryItem; locale: Locale; dict: Dictionary["library"] }) {
+  const openHref = href(locale, `${KIND_ROUTES[item.kind].page}/${item.id}`);
+  const updated = new Intl.DateTimeFormat(HTML_LANG[locale], { dateStyle: "medium" }).format(new Date(item.updated_at));
+  return (
+    <li className="list-none">
+      <Card className="h-full px-6 pt-7 pb-5">
+        <CardHeader className="flex-1">
+          <div className="flex w-full items-center justify-between gap-3">
+            <span className="flex items-center gap-2.5">
+              <span className="block size-9 text-ink">{kindIcon(item.kind)}</span>
+              <span className="eyebrow text-ink-soft">{dict.kinds[item.kind]}</span>
+            </span>
+            {item.shared && <span className="eyebrow text-oxblood">{dict.shared}</span>}
+          </div>
+          <CardTitle className="text-[28px]">
+            <Link href={openHref} className="text-ink no-underline hover:text-oxblood">
+              {item.title}
+            </Link>
+          </CardTitle>
+          <CardDescription>{describeCharacter(item.details, locale, dict)}</CardDescription>
+          <p className="mono-caps m-0 text-ink-soft">{dict.updated.replace("{date}", updated)}</p>
+        </CardHeader>
+        <CardFooter className="pt-4">
+          <ItemActions kind={item.kind} id={item.id} title={item.title} shared={item.shared} openHref={openHref} locale={locale} dict={dict} />
+        </CardFooter>
+      </Card>
+    </li>
+  );
+}
+
+/** Todo lo que guardó el usuario. Privada: sin sesión, manda a ingresar. */
+export default async function LibraryPage({ searchParams }: PageProps<"/[lang]/library">) {
+  const [search, locale, { library: dict }] = await Promise.all([searchParams, getLocale(), getDictionary()]);
+  const requested = Number(Array.isArray(search.n) ? search.n[0] : search.n);
+  const shown = Math.min(MAX_SHOWN, Math.max(PAGE_SIZE, Number.isFinite(requested) ? Math.floor(requested) : PAGE_SIZE));
+  // Una de más para saber si hay otra tanda.
+  const result = await listLibrary(shown + 1);
+  if (!result.ok && result.reason === "signed-out") redirect(href(locale, "/sign-in"));
+
+  const items = result.ok ? result.data.slice(0, shown) : [];
+  const hasMore = result.ok && result.data.length > shown && shown < MAX_SHOWN;
+  const createHref = `${href(locale, "/characters")}?${GENERATE_PARAM[locale]}`;
+
+  return (
+    <main className="ci-container pt-12">
+      <div className="flex max-w-[60ch] flex-col items-start gap-3 pb-8">
+        <span className="eyebrow text-ink-soft">{dict.eyebrow}</span>
+        <h1 className="display ci-h2">{dict.title}</h1>
+        <p className="m-0 text-[19px] leading-snug text-pretty">{dict.lede}</p>
+      </div>
+
+      {!result.ok ? (
+        <Card surface="wash">
+          <CardContent className="px-[clamp(20px,4.5vw,56px)] py-10">
+            <p role="alert" className="m-0 text-[19px]">
+              {dict.apiDown}
+            </p>
+            <Link href={href(locale, "/library")} className={buttonVariants({ variant: "outline" })}>
+              {dict.retry}
+            </Link>
+          </CardContent>
+        </Card>
+      ) : items.length === 0 ? (
+        <Card surface="wash">
+          <CardContent className="px-[clamp(20px,4.5vw,56px)] py-12">
+            <h2 className="display m-0 text-[32px]">{dict.emptyTitle}</h2>
+            <p className="m-0 max-w-[52ch] text-[19px]">{dict.emptyText}</p>
+            <Link href={createHref} className={buttonVariants({ size: "lg" })}>
+              {dict.create}
+            </Link>
+          </CardContent>
+        </Card>
+      ) : (
+        <>
+          <ul className="m-0 grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-7 p-0">
+            {items.map((item) => (
+              <ItemCard key={`${item.kind}:${item.id}`} item={item} locale={locale} dict={dict} />
+            ))}
+          </ul>
+          {hasMore && (
+            <div className="mt-9 flex justify-center">
+              <Link href={`${href(locale, "/library")}?n=${shown + PAGE_SIZE}`} scroll={false} className={buttonVariants({ variant: "outline" })}>
+                {dict.more}
+              </Link>
+            </div>
+          )}
+        </>
+      )}
+    </main>
+  );
+}

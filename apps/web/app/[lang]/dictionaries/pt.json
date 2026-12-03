@@ -8,10 +8,13 @@
     "createCharacter": "Criar personagem",
     "signIn": "Entrar",
     "language": "Idioma",
-    "account": "Minha conta"
+    "account": "Minha conta",
+    "library": "Biblioteca"
   },
   "footer": {
-    "backToTop": "Voltar ao topo"
+    "backToTop": "Voltar ao topo",
+    "srd": "Inclui material da SRD 5.2 da Wizards of the Coast LLC, sob a licença",
+    "notAffiliated": "Sem afiliação com a Wizards of the Coast; Dungeons & Dragons é marca registrada dela."
   },
   "tomes": {
     "openTome": "Abrir tomo",
@@ -100,6 +103,7 @@
     "save": "Salvar",
     "saving": "Salvando…",
     "saved": "Salvo no compêndio.",
+    "viewInLibrary": "Ver na sua biblioteca",
     "generateWithAi": "Gerar com IA",
     "drawer": {
       "eyebrow": "Gerador",
@@ -157,6 +161,42 @@
         "warm": "Acolhedor"
       }
     }
+  },
+  "library": {
+    "title": "Biblioteca",
+    "description": "Tudo o que você salvou no compêndio, pronto para abrir, editar ou compartilhar.",
+    "eyebrow": "Sua coleção",
+    "lede": "O que você salvou no compêndio: abra para continuar editando ou compartilhe um link com a sua mesa.",
+    "emptyTitle": "Você ainda não salvou nada",
+    "emptyText": "Crie um personagem e aperte «Salvar»: ele vai aparecer aqui.",
+    "create": "Criar personagem",
+    "kinds": {
+      "character": "Personagem"
+    },
+    "level": "nível {n}",
+    "updated": "Editado em {date}",
+    "shared": "Compartilhado",
+    "open": "Abrir",
+    "share": "Compartilhar",
+    "unshare": "Parar de compartilhar",
+    "copy": "Copiar link",
+    "copied": "Link copiado.",
+    "shareHint": "Quem tiver este link vê a ficha, mas não pode editá-la.",
+    "shareLink": "Link para compartilhar",
+    "delete": "Excluir",
+    "confirmDelete": "Excluir «{name}»? Não dá para desfazer.",
+    "confirm": "Sim, excluir",
+    "cancel": "Cancelar",
+    "working": "Um momento…",
+    "more": "Ver mais",
+    "apiDown": "O compêndio está acordando. Tente de novo em alguns segundos.",
+    "retry": "Tentar de novo"
+  },
+  "shared": {
+    "eyebrow": "Ficha compartilhada",
+    "description": "Uma ficha de personagem compartilhada do Compendios Infinitos.",
+    "readOnly": "Somente leitura: esta ficha é de outra pessoa.",
+    "cta": "Crie seu próprio personagem"
   },
   "sheetDev": {
     "primitivesTitle": "Primitivas da ficha",

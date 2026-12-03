@@ -1,0 +1,66 @@
+import { Dnd2024Sheet } from "@repo/character-sheet";
+import { GENERATE_PARAM, href } from "@repo/i18n";
+import { Character } from "@repo/rules";
+import { buttonVariants } from "@repo/ui/components/button";
+import { Card, CardContent } from "@repo/ui/components/card";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getSharedItem } from "../../../../lib/library";
+import { getDictionary, getLocale } from "../../dictionaries";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/shared/[token]">): Promise<Metadata> {
+  const [{ token }, locale, { shared }] = await Promise.all([params, getLocale(), getDictionary()]);
+  const result = await getSharedItem(token, locale);
+  // Link no listado: que no aparezca en buscadores.
+  return { title: result.ok ? result.data.title : undefined, description: shared.description, robots: { index: false, follow: false } };
+}
+
+/**
+ * Lo que ve quien recibe un link compartido: la hoja en solo lectura, sin cuenta. Si el dueño dejó de compartir o lo
+ * borró, 404.
+ */
+export default async function SharedPage({ params }: PageProps<"/[lang]/shared/[token]">) {
+  const [{ token }, locale, dict] = await Promise.all([params, getLocale(), getDictionary()]);
+  const result = await getSharedItem(token, locale);
+  if (!result.ok) {
+    if (result.reason === "unavailable") {
+      return (
+        <main className="ci-container pt-14">
+          <Card surface="wash">
+            <CardContent className="px-[clamp(20px,4.5vw,56px)] py-10">
+              <p role="alert" className="m-0 text-[19px]">
+                {dict.library.apiDown}
+              </p>
+              <Link href={href(locale, `/shared/${token}`)} className={buttonVariants({ variant: "outline" })}>
+                {dict.library.retry}
+              </Link>
+            </CardContent>
+          </Card>
+        </main>
+      );
+    }
+    // Sin sesión también se puede ver: "signed-out" no debería pasar, se trata como inexistente.
+    notFound();
+  }
+
+  const character = Character.fromPayload(result.data.payload);
+  return (
+    <>
+      <div className="ci-container flex flex-wrap items-end justify-between gap-x-8 gap-y-5 pt-12 pb-8">
+        <div className="flex max-w-[60ch] flex-col items-start gap-3">
+          <span className="eyebrow text-ink-soft">{dict.shared.eyebrow}</span>
+          <h1 className="display ci-h2">{result.data.title}</h1>
+          <p className="eyebrow m-0 text-oxblood">{character.summary(locale)}</p>
+          <p className="m-0 text-ink-soft">{dict.shared.readOnly}</p>
+        </div>
+        <Link href={`${href(locale, "/characters")}?${GENERATE_PARAM[locale]}`} className={buttonVariants({ size: "lg" })}>
+          {dict.shared.cta}
+        </Link>
+      </div>
+      <main className="mx-auto max-w-[1100px] px-4 pb-6">
+        <Dnd2024Sheet initial={character.toSheetValues({ catalog: result.data.catalog, locale })} locale={locale} readOnly style={{ display: "flex", flexDirection: "column", gap: 32 }} />
+      </main>
+    </>
+  );
+}
