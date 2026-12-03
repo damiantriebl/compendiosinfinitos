@@ -1,0 +1,66 @@
+"""Dependencias de FastAPI para exigir un usuario autenticado.
+
+Uso en una ruta:
+
+    @router.get("/algo")
+    def algo(user: CurrentUser): ...
+
+La web llama a la API solo desde el servidor (Server Actions) y manda `Authorization: Bearer <jwt de Neon Auth>`.
+"""
+
+from functools import lru_cache
+from typing import Annotated
+
+from fastapi import Depends, HTTPException, status
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+
+from .tokens import AuthUnavailable, AuthUser, InvalidToken, TokenVerifier
+
+_bearer = HTTPBearer(auto_error=False, description="JWT de sesión de Neon Auth.")
+
+
+@lru_cache
+def _verifier_for(base_url: str) -> TokenVerifier:
+    # Uno por proceso: así el JWKS cacheado sobrevive entre pedidos dentro de la misma instancia.
+    return TokenVerifier(base_url)
+
+
+def get_token_verifier() -> TokenVerifier:
+    """El verificador configurado. Es una dependencia propia para que los tests la reemplacen."""
+    # Import tardío: `settings` exige DATABASE_URL, y los tests de auth corren sin base.
+    from settings import settings
+
+    if not settings.neon_auth_base_url:
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, detail="La autenticación no está configurada.")
+    return _verifier_for(settings.neon_auth_base_url)
+
+
+def get_current_user(
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(_bearer)],
+    verifier: Annotated[TokenVerifier, Depends(get_token_verifier)],
+) -> AuthUser:
+    """401 sin token o con un token inválido; 403 si la cuenta está suspendida; 503 si no hay JWKS."""
+    if credentials is None:
+        raise HTTPException(
+            status.HTTP_401_UNAUTHORIZED,
+            detail="Hace falta iniciar sesión.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    try:
+        user = verifier.verify(credentials.credentials)
+    except InvalidToken:
+        raise HTTPException(
+            status.HTTP_401_UNAUTHORIZED,
+            detail="La sesión no es válida o venció.",
+            headers={"WWW-Authenticate": 'Bearer error="invalid_token"'},
+        ) from None
+    except AuthUnavailable:
+        raise HTTPException(
+            status.HTTP_503_SERVICE_UNAVAILABLE, detail="No se pudo verificar la sesión. Probá de nuevo."
+        ) from None
+    if user.banned:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, detail="La cuenta está suspendida.")
+    return user
+
+
+CurrentUser = Annotated[AuthUser, Depends(get_current_user)]

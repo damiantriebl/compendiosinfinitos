@@ -7,7 +7,8 @@
     "tomesNav": "Os tomos",
     "createCharacter": "Criar personagem",
     "signIn": "Entrar",
-    "language": "Idioma"
+    "language": "Idioma",
+    "account": "Minha conta"
   },
   "footer": {
     "backToTop": "Voltar ao topo"
@@ -77,8 +78,17 @@
   },
   "signIn": {
     "title": "Entrar",
-    "description": "As contas do compêndio, em preparação.",
-    "text": "As contas ainda estão em preparação. Em breve você vai poder entrar para guardar seus personagens e seus tomos.",
+    "description": "Entre na sua conta do compêndio para salvar e gerar personagens.",
+    "text": "Com sua conta você salva seus personagens e gera fichas com IA: 3 por dia no plano gratuito.",
+    "email": "Email",
+    "password": "Senha",
+    "passwordHint": "Pelo menos 8 caracteres.",
+    "name": "Nome (só para criar a conta)",
+    "submit": "Entrar",
+    "signUp": "Criar conta",
+    "pending": "Um momento…",
+    "signedInAs": "Sessão iniciada como",
+    "signOut": "Sair",
     "back": "Voltar ao compêndio"
   },
   "characters": {

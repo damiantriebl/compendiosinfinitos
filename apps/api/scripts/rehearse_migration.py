@@ -68,9 +68,28 @@ class Neon:
     def create_branch(self, parent_id: str, name: str) -> tuple[str, str]:
         body = {"branch": {"parent_id": parent_id, "name": name}, "endpoints": [{"type": "read_write"}]}
         data = self.client.post("/branches", json=body).raise_for_status().json()
-        self.wait(data.get("operations", []))
-        # El primer connection URI es la conexión directa (sin pooler), la que necesita Alembic.
-        return data["branch"]["id"], data["connection_uris"][0]["connection_uri"]
+        branch_id = data["branch"]["id"]
+        try:
+            self.wait(data.get("operations", []))
+            # Algunas respuestas traen la URI directa (sin pooler, la que necesita Alembic) y otras no.
+            uris = data.get("connection_uris")
+            url = uris[0]["connection_uri"] if uris else self.connection_uri(branch_id)
+        except BaseException:
+            # Si no se pudo preparar, el branch no puede quedar huérfano.
+            self.delete_branch(branch_id)
+            raise
+        return branch_id, url
+
+    def connection_uri(self, branch_id: str) -> str:
+        """URI directa (sin pooler) del branch, con la base y el rol dueño heredados del padre."""
+        database = self.client.get(f"/branches/{branch_id}/databases").raise_for_status().json()["databases"][0]
+        params = {
+            "branch_id": branch_id,
+            "database_name": database["name"],
+            "role_name": database["owner_name"],
+            "pooled": "false",
+        }
+        return self.client.get("/connection_uri", params=params).raise_for_status().json()["uri"]
 
     def delete_branch(self, branch_id: str) -> None:
         self.client.delete(f"/branches/{branch_id}").raise_for_status()

@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { getDictionary, getLocale } from "../dictionaries";
+import { AccountLink } from "./account-link";
 import { Waves } from "./decorations";
 import { HeaderBar } from "./header-bar";
 import { LanguageSwitcher } from "./language-switcher";
@@ -41,9 +42,7 @@ export async function Header() {
             <Link href={`${href(locale, "/characters")}?${GENERATE_PARAM[locale]}`} className={buttonVariants()}>
               {dict.header.createCharacter}
             </Link>
-            <Link href={href(locale, "/sign-in")} className={buttonVariants({ variant: "outline" })}>
-              {dict.header.signIn}
-            </Link>
+            <AccountLink href={href(locale, "/sign-in")} signInLabel={dict.header.signIn} accountLabel={dict.header.account} />
           </div>
         </HeaderBar>
       </div>

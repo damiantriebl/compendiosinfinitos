@@ -24,6 +24,14 @@ class Settings(BaseSettings):
     # Directa: Alembic necesita una sesión estable, sin pasar por PgBouncer.
     database_url_unpooled: str | None = None
 
+    # URL de Neon Auth del mismo branch que la base (`https://ep-….neonauth…/neondb/auth`). Sin ella, las rutas
+    # que piden usuario responden 503.
+    neon_auth_base_url: str | None = None
+
+    # Planillas generadas con el LLM por usuario y por día (00:00 UTC). Se cambian sin migrar.
+    free_daily_generations: int = 3
+    pro_daily_generations: int = 50
+
     @field_validator("database_url", "database_url_unpooled")
     @classmethod
     def _use_psycopg(cls, value: str | None) -> str | None:

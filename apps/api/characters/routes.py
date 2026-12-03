@@ -1,17 +1,23 @@
-"""CRUD de personajes en `/personajes`. Las rutas son públicas y van en español; las claves JSON, en inglés.
+"""CRUD de personajes en `/personajes`. Las rutas van en español; las claves JSON, en inglés.
+
+Todas piden sesión (`CurrentUser`) y cada usuario ve y edita solo los suyos. Un personaje ajeno responde 404, no
+403: así no se puede averiguar qué ids existen.
 
 Los endpoints son síncronos: FastAPI los corre en su threadpool, así la sesión de SQLModel no bloquea el loop.
 """
 
+import secrets
 import uuid
 from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Query, status
 from sqlmodel import col, select
 
+from accounts.quota import ensure_account
+from auth import CurrentUser
 from db import SessionDep
 
-from .models import Character, CharacterCreate, CharacterRead, CharacterSummary, utc_now
+from .models import Character, CharacterCreate, CharacterRead, CharacterSummary, ShareLink, utc_now
 from .summary import summarize
 
 router = APIRouter(prefix="/personajes", tags=["characters"])
@@ -23,16 +29,18 @@ def _like_pattern(text: str) -> str:
     return f"%{escaped}%"
 
 
-def _get_or_404(session: SessionDep, character_id: uuid.UUID) -> Character:
+def _get_or_404(session: SessionDep, character_id: uuid.UUID, user: CurrentUser) -> Character:
     character = session.get(Character, character_id)
-    if character is None:
+    if character is None or character.owner_id != user.id:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Personaje no encontrado.")
     return character
 
 
 @router.post("", status_code=status.HTTP_201_CREATED, response_model=CharacterRead)
-def create_character(body: CharacterCreate, session: SessionDep) -> Character:
-    character = Character(**summarize(body.payload), locale=body.locale, payload=body.payload)
+def create_character(body: CharacterCreate, user: CurrentUser, session: SessionDep) -> Character:
+    # La cuenta tiene que existir antes por la FK de `owner_id`.
+    ensure_account(session, user.id, utc_now())
+    character = Character(**summarize(body.payload), owner_id=user.id, locale=body.locale, payload=body.payload)
     session.add(character)
     session.commit()
     session.refresh(character)
@@ -41,6 +49,7 @@ def create_character(body: CharacterCreate, session: SessionDep) -> Character:
 
 @router.get("", response_model=list[CharacterSummary])
 def list_characters(
+    user: CurrentUser,
     session: SessionDep,
     name: Annotated[str | None, Query(max_length=100, description="Parte del nombre, sin distinguir mayúsculas.")] = None,
     cls: Annotated[str | None, Query(max_length=40, description="Id de clase en inglés: `wizard`.")] = None,
@@ -48,7 +57,7 @@ def list_characters(
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
     offset: Annotated[int, Query(ge=0)] = 0,
 ) -> list[Character]:
-    query = select(Character)
+    query = select(Character).where(Character.owner_id == user.id)
     if name:
         query = query.where(col(Character.name).ilike(_like_pattern(name), escape="\\"))
     if cls:
@@ -61,13 +70,15 @@ def list_characters(
 
 
 @router.get("/{character_id}", response_model=CharacterRead)
-def read_character(character_id: uuid.UUID, session: SessionDep) -> Character:
-    return _get_or_404(session, character_id)
+def read_character(character_id: uuid.UUID, user: CurrentUser, session: SessionDep) -> Character:
+    return _get_or_404(session, character_id, user)
 
 
 @router.put("/{character_id}", response_model=CharacterRead)
-def replace_character(character_id: uuid.UUID, body: CharacterCreate, session: SessionDep) -> Character:
-    character = _get_or_404(session, character_id)
+def replace_character(
+    character_id: uuid.UUID, body: CharacterCreate, user: CurrentUser, session: SessionDep
+) -> Character:
+    character = _get_or_404(session, character_id, user)
     # Reemplazo completo: las columnas derivadas se recalculan del payload nuevo.
     character.sqlmodel_update({**summarize(body.payload), "locale": body.locale, "payload": body.payload})
     character.updated_at = utc_now()
@@ -78,6 +89,30 @@ def replace_character(character_id: uuid.UUID, body: CharacterCreate, session: S
 
 
 @router.delete("/{character_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_character(character_id: uuid.UUID, session: SessionDep) -> None:
-    session.delete(_get_or_404(session, character_id))
+def delete_character(character_id: uuid.UUID, user: CurrentUser, session: SessionDep) -> None:
+    session.delete(_get_or_404(session, character_id, user))
     session.commit()
+
+
+@router.post("/{character_id}/compartir", response_model=ShareLink)
+def share_character(character_id: uuid.UUID, user: CurrentUser, session: SessionDep) -> ShareLink:
+    """Activa el link para compartir. Si ya estaba compartido devuelve el mismo token: el link que se mandó sigue
+    andando."""
+    character = _get_or_404(session, character_id, user)
+    if character.share_token is None:
+        # 16 bytes → 22 caracteres URL-safe: imposible de adivinar, cabe en `String(32)`.
+        character.share_token = secrets.token_urlsafe(16)
+        session.add(character)
+        session.commit()
+        session.refresh(character)
+    return ShareLink(share_token=character.share_token)
+
+
+@router.delete("/{character_id}/compartir", status_code=status.HTTP_204_NO_CONTENT)
+def unshare_character(character_id: uuid.UUID, user: CurrentUser, session: SessionDep) -> None:
+    """Deja de compartir: el link deja de funcionar. No toca `updated_at`, porque el personaje no cambió."""
+    character = _get_or_404(session, character_id, user)
+    if character.share_token is not None:
+        character.share_token = None
+        session.add(character)
+        session.commit()

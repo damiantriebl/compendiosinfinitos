@@ -1,0 +1,105 @@
+# Cuentas, autenticación y cupo diario de planillas
+
+Generar personajes con el modelo gasta tokens, así que hace falta una cuenta para generar. Cada cuenta tiene un cupo
+diario según su plan. También hace falta una cuenta para guardar personajes, y cada usuario ve solo los suyos.
+
+## Flujo
+
+```text
+Navegador ── cookie de sesión (__Secure-neon-auth.session_token) ──▶ Next.js (Server Action)
+                                                                        │ GET <NEON_AUTH_BASE_URL>/token → JWT
+                                                                        ▼
+                                                   fetch(API_URL, Authorization: Bearer <jwt>)
+                                                                        ▼
+FastAPI  get_current_user  →  verifica el JWT con el JWKS de Neon Auth
+         ensure_account    →  crea la fila de `accounts` la primera vez (plan free)
+         require_generation_quota → descuenta 1 del cupo del día, o 429
+```
+
+- **Proveedor:** [Neon Auth](https://neon.com/docs/auth/overview) (Managed Better Auth). Cada branch de Neon tiene su
+  propia instancia y sus propios usuarios, que viven en el esquema `neon_auth`. Lo administra Neon y Alembic no lo toca.
+- **Ingreso:** email y contraseña, en `/[lang]/sign-in` (`/es/ingresar`…). Google se puede sumar sin tocar la API,
+  porque el JWT es el mismo.
+- **La web llama a la API solo desde el servidor.** Ni el JWT ni la URL de la API llegan al navegador.
+
+### Los dos tokens de Better Auth
+
+| Token | Qué es | Quién lo usa |
+| --- | --- | --- |
+| Cookie `session_token` | Opaco (32 caracteres) | Solo el servidor de Neon Auth |
+| JWT de `GET /token` | EdDSA (Ed25519), vence a los 15 minutos | FastAPI, verificándolo con el JWKS |
+
+`session.token` de `getSession()` es el **opaco**: mandarlo como Bearer da 401. `getApiToken()`
+(`apps/web/lib/auth/server.ts`) pide el JWT en cada llamada.
+
+## Verificación en FastAPI (`apps/api/auth/`)
+
+- `TokenVerifier.verify(token)` usa `PyJWKClient` sobre `<NEON_AUTH_BASE_URL>/.well-known/jwks.json`. Las claves
+  quedan cacheadas y se vuelven a pedir cuando aparece un `kid` nuevo.
+- Algoritmo `EdDSA` y nada más. `iss` y `aud` tienen que ser el **origin** de la URL de Auth
+  (`https://ep-….neon.tech`), no la URL completa.
+- Claims obligatorios: `exp`, `iat`, `sub`, `iss` y `aud`. `sub` es el id del usuario (UUID).
+- Uso en una ruta: `def ruta(user: CurrentUser): ...`.
+
+| Situación | Respuesta |
+| --- | --- |
+| Sin `Authorization` | 401, con `WWW-Authenticate: Bearer` |
+| Token inválido, vencido, de otro emisor o con otro algoritmo | 401, con `WWW-Authenticate: Bearer error="invalid_token"` |
+| Cuenta suspendida (claim `banned`) | 403 |
+| No se pudo bajar el JWKS, o falta `NEON_AUTH_BASE_URL` | 503 |
+
+## Cuentas y planes (`apps/api/accounts/`)
+
+- **`accounts`:** `user_id` (PK, el `sub`), `plan` (`free` o `pro`) y `plan_expires_at`. No tiene FK a
+  `neon_auth`.
+- **Plan efectivo:** `pro` solo si `plan_expires_at` es null o está en el futuro. Si un pago no se renueva, la cuenta
+  vuelve sola a free. Por ahora `pro` se asigna a mano; los cobros llevan su propia spec.
+- **`GET /cuenta`:** devuelve `{ plan, daily_limit, used_today, remaining_today, resets_at, … }`.
+
+## Cupo diario (`generation_usage`)
+
+| Plan | Planillas por día | Variable |
+| --- | --- | --- |
+| free | 3 | `FREE_DAILY_GENERATIONS` |
+| pro | 50 | `PRO_DAILY_GENERATIONS` |
+
+- **El día es UTC:** el cupo se renueva a las 00:00 UTC.
+- **Contador atómico:** una sola sentencia `INSERT … ON CONFLICT … DO UPDATE … WHERE count < :limit RETURNING count`,
+  con commit **antes** de llamar al modelo. Si no devuelve fila, se llegó al límite. Con pedidos simultáneos nunca se
+  pasa del límite: hay un test con 10 hilos.
+- **429:** responde `detail = { code: "daily_limit_reached", message, plan, limit, resets_at }`, con los headers
+  `Retry-After`, `RateLimit-Limit` y `RateLimit-Remaining: 0`.
+- **Devolución:** si la generación falla del lado nuestro o del modelo, `quota.refund(session)` devuelve la planilla.
+- **Cómo engancharlo:** `require_generation_quota` (`GenerationQuotaDep`) se cuelga de `POST /personajes/generar`
+  cuando ese endpoint exista. El docstring de `accounts/deps.py` tiene el ejemplo.
+
+## Personajes con dueño
+
+- `characters.owner_id` apunta a `accounts.user_id`, con `ON DELETE CASCADE`.
+- Las cinco rutas de `/personajes` piden sesión y filtran por dueño. Un personaje ajeno responde 404 y no 403, para
+  no revelar qué ids existen.
+
+## Web (`apps/web`)
+
+- `lib/auth/server.ts` envuelve el SDK y exporta solo funciones con tipos chicos: `authRoute`, `signInWithEmail`,
+  `signUpWithEmail`, `signOutSession`, `getSessionUser` y `getApiToken`.
+  - **Por qué no se exporta la instancia:** así el resto de la app no depende de la forma del SDK, y cambiar de
+    proveedor toca solo `lib/auth`.
+  - La instancia se crea la primera vez que se usa, no al importar: `next build` corre en CI sin las variables de
+    Auth.
+- `lib/api.ts` tiene `apiFetch(path, init)`, que agrega el Bearer, el timeout y `no-store`.
+- `characters/api-errors.ts` traduce el 401 ("Iniciá sesión…"), el 429 (cupo y en cuántas horas se renueva) y los 5xx.
+- `generate.ts` pide sesión aunque todavía use el mock, para que la experiencia ya sea la definitiva.
+- El header muestra "Ingresar" o "Mi cuenta" con `useSignedIn()`, que lee la sesión en el navegador. Así las páginas
+  siguen siendo estáticas.
+
+## Variables
+
+Detalle por ambiente en [deployment.md](../deployment.md#secretos-y-variables).
+
+| Dónde | Variable | Para qué |
+| --- | --- | --- |
+| API | `NEON_AUTH_BASE_URL` | Origen del JWKS y valor esperado de `iss` y `aud` |
+| API | `FREE_DAILY_GENERATIONS` y `PRO_DAILY_GENERATIONS` | Cupos (opcionales) |
+| Web | `NEON_AUTH_BASE_URL` | Servidor de Auth (tiene que ser el mismo que valida la API a la que llama) |
+| Web | `NEON_AUTH_COOKIE_SECRET` | Firma la cookie de caché de sesión (32 caracteres o más, uno por ambiente) |

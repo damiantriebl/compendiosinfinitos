@@ -1,0 +1,56 @@
+"""Cuentas y uso diario.
+
+Los usuarios viven en Neon Auth (esquema `neon_auth`, que maneja Neon). Acá solo guardamos lo nuestro: el plan y
+cuántas planillas generó cada uno por día. `accounts.user_id` es el `sub` del JWT y no tiene FK a `neon_auth`:
+ese esquema no es nuestro y Alembic no lo administra.
+"""
+
+import uuid
+from datetime import date, datetime
+from enum import StrEnum
+
+from sqlalchemy import String
+from sqlmodel import Field, SQLModel
+
+from characters.models import utc_now
+
+
+class Plan(StrEnum):
+    free = "free"
+    pro = "pro"
+
+
+class Account(SQLModel, table=True):
+    __tablename__ = "accounts"
+
+    user_id: uuid.UUID = Field(primary_key=True)
+    # Texto y no ENUM de Postgres: sumar un plan no debería pedir una migración.
+    plan: Plan = Field(default=Plan.free, sa_type=String(10))
+    # Hasta cuándo vale `pro`. Lo actualizan los webhooks de pago; null = sin vencimiento (asignado a mano).
+    plan_expires_at: datetime | None = None
+    created_at: datetime = Field(default_factory=utc_now)
+    updated_at: datetime = Field(default_factory=utc_now)
+
+
+class GenerationUsage(SQLModel, table=True):
+    """Una fila por usuario y día UTC. `count` sube con un `INSERT … ON CONFLICT` atómico (ver `quota.py`)."""
+
+    __tablename__ = "generation_usage"
+
+    user_id: uuid.UUID = Field(primary_key=True, foreign_key="accounts.user_id", ondelete="CASCADE")
+    day: date = Field(primary_key=True)
+    count: int = 0
+    updated_at: datetime = Field(default_factory=utc_now)
+
+
+class AccountRead(SQLModel):
+    """`GET /cuenta`: el plan y el cupo de hoy, para que la web muestre "te quedan 2 de 3"."""
+
+    user_id: uuid.UUID
+    email: str | None
+    plan: Plan
+    plan_expires_at: datetime | None
+    daily_limit: int
+    used_today: int
+    remaining_today: int
+    resets_at: datetime

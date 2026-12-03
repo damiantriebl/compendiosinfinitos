@@ -1,0 +1,12 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      // El contenido vive en la carpeta docs/ de la raíz, fuera de este paquete: sin esto, editar una página no
+      // invalidaría la caché del build.
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/docs/**"],
+      "outputs": ["build/**"]
+    }
+  }
+}

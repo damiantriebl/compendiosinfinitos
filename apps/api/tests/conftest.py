@@ -1,7 +1,8 @@
 """Fixtures. Los tests con base usan la branch `test` de Neon (`TEST_DATABASE_URL`) y deshacen todo al terminar."""
 
 import os
-from collections.abc import Iterator
+import uuid
+from collections.abc import Callable, Iterator
 from pathlib import Path
 
 import pytest
@@ -20,6 +21,11 @@ def _test_database_url() -> str | None:
     if not url:
         return None
     return "postgresql+psycopg://" + url.split("://", 1)[1]
+
+
+# `settings` exige DATABASE_URL al importarse, y casi todo el código lo importa. En CI no hay base: una URL de
+# relleno alcanza para importar (SQLAlchemy no se conecta hasta el primer pedido) y los tests con base se saltean.
+os.environ.setdefault("DATABASE_URL", _test_database_url() or "postgresql+psycopg://ci@localhost/ci")
 
 
 @pytest.fixture
@@ -62,13 +68,34 @@ def session(engine: Engine) -> Iterator[Session]:
 
 
 @pytest.fixture
-def client(session: Session) -> Iterator[TestClient]:
-    # `app` importa `db`, que necesita DATABASE_URL; en CI alcanza con la de test (la sesión se reemplaza igual).
-    os.environ.setdefault("DATABASE_URL", _test_database_url() or "")
+def current_user() -> dict:
+    """Quién hace los pedidos del `client`. Un test puede cambiarlo con `login_as`."""
+    from auth import AuthUser
+
+    return {"user": AuthUser(id=uuid.uuid4(), email="tester@example.com", email_verified=True)}
+
+
+@pytest.fixture
+def login_as(current_user: dict) -> Callable[[uuid.UUID | None], object]:
+    """`login_as()` pasa a un usuario nuevo; `login_as(user_id)`, a uno conocido. Devuelve el `AuthUser`."""
+    from auth import AuthUser
+
+    def switch(user_id: uuid.UUID | None = None):
+        current_user["user"] = AuthUser(id=user_id or uuid.uuid4(), email="otro@example.com")
+        return current_user["user"]
+
+    return switch
+
+
+@pytest.fixture
+def client(session: Session, current_user: dict) -> Iterator[TestClient]:
+    """Cliente con sesión iniciada: la verificación del JWT se prueba aparte, en `test_auth.py`."""
     from app import app
+    from auth import get_current_user
     from db import get_session
 
     app.dependency_overrides[get_session] = lambda: session
+    app.dependency_overrides[get_current_user] = lambda: current_user["user"]
     with TestClient(app) as test_client:
         yield test_client
     app.dependency_overrides.clear()
