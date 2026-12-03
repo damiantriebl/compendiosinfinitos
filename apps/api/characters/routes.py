@@ -6,6 +6,7 @@ Todas piden sesión (`CurrentUser`) y cada usuario ve y edita solo los suyos. Un
 Los endpoints son síncronos: FastAPI los corre en su threadpool, así la sesión de SQLModel no bloquea el loop.
 """
 
+import secrets
 import uuid
 from typing import Annotated
 
@@ -16,7 +17,7 @@ from accounts.quota import ensure_account
 from auth import CurrentUser
 from db import SessionDep
 
-from .models import Character, CharacterCreate, CharacterRead, CharacterSummary, utc_now
+from .models import Character, CharacterCreate, CharacterRead, CharacterSummary, ShareLink, utc_now
 from .summary import summarize
 
 router = APIRouter(prefix="/personajes", tags=["characters"])
@@ -91,3 +92,27 @@ def replace_character(
 def delete_character(character_id: uuid.UUID, user: CurrentUser, session: SessionDep) -> None:
     session.delete(_get_or_404(session, character_id, user))
     session.commit()
+
+
+@router.post("/{character_id}/compartir", response_model=ShareLink)
+def share_character(character_id: uuid.UUID, user: CurrentUser, session: SessionDep) -> ShareLink:
+    """Activa el link para compartir. Si ya estaba compartido devuelve el mismo token: el link que se mandó sigue
+    andando."""
+    character = _get_or_404(session, character_id, user)
+    if character.share_token is None:
+        # 16 bytes → 22 caracteres URL-safe: imposible de adivinar, cabe en `String(32)`.
+        character.share_token = secrets.token_urlsafe(16)
+        session.add(character)
+        session.commit()
+        session.refresh(character)
+    return ShareLink(share_token=character.share_token)
+
+
+@router.delete("/{character_id}/compartir", status_code=status.HTTP_204_NO_CONTENT)
+def unshare_character(character_id: uuid.UUID, user: CurrentUser, session: SessionDep) -> None:
+    """Deja de compartir: el link deja de funcionar. No toca `updated_at`, porque el personaje no cambió."""
+    character = _get_or_404(session, character_id, user)
+    if character.share_token is not None:
+        character.share_token = None
+        session.add(character)
+        session.commit()

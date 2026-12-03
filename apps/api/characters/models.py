@@ -45,8 +45,15 @@ class Character(SQLModel, table=True):
     # Texto y no ENUM de Postgres: sumar un idioma no debería pedir una migración. Lo valida la API.
     locale: Locale = Field(sa_type=String(5))
     payload: dict[str, Any] = Field(sa_type=JSONB)
+    # Token del link para compartir (`/compartidos/{token}`). Null si no está compartido. Revocar lo vuelve null y
+    # volver a compartir crea otro, así un link viejo no revive.
+    share_token: str | None = Field(default=None, sa_type=String(32), unique=True, index=True)
     created_at: datetime = Field(default_factory=utc_now, index=True)
     updated_at: datetime = Field(default_factory=utc_now)
+
+    @property
+    def shared(self) -> bool:
+        return self.share_token is not None
 
 
 class CharacterCreate(SQLModel):
@@ -74,6 +81,8 @@ class CharacterSummary(SQLModel):
     class_ids: list[str]
     level: int
     locale: Locale
+    # Si tiene un link para compartir activo. El token solo viaja en `CharacterRead` (que ve solo el dueño).
+    shared: bool
     created_at: datetime
     updated_at: datetime
 
@@ -82,3 +91,10 @@ class CharacterRead(CharacterSummary):
     """Un personaje completo. `payload` se expande en la web con `Character.fromPayload` de `@repo/rules`."""
 
     payload: dict[str, Any]
+    share_token: str | None
+
+
+class ShareLink(SQLModel):
+    """Respuesta de `POST /personajes/{id}/compartir`. La web arma la URL pública con el token."""
+
+    share_token: str
