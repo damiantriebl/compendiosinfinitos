@@ -400,6 +400,31 @@ describe("Payload v1: refs, overrides and traits", () => {
     expect(Object.keys(v).filter((k) => !keys.has(k))).toEqual([]);
   });
 
+  it("saving from the sheet keeps catalog ids; without the catalog they come back as homebrew", () => {
+    // Golden de la spec spells-and-feats: un mago con conjuros y una dote por id, más uno propio.
+    const homebrew = { name: "Chispa de fragua", lvl: 1, time: "1 acción", conc: true };
+    const c = character({ cls: "wizard", spells: [1, 21, homebrew], feats: [1] });
+    const catalog = {
+      spells: {
+        1: { name: "Descarga de fuego", lvl: 0, time: "1 acción", range: "36 m" },
+        21: { name: "Bola de fuego", lvl: 3, time: "1 acción", range: "45 m", mat: true },
+      },
+      feats: { 1: { name: "Alerta", desc: "+competencia a la iniciativa." } },
+    };
+    const sheet = c.toSheetValues({ catalog });
+    const saved = Character.fromSheetValues(sheet, "es", catalog).toJSON();
+    expect(saved.spells).toEqual([1, 21, homebrew]);
+    expect(saved.feats).toEqual([1]);
+
+    // Un nombre escrito con otras mayúsculas o espacios sigue siendo el de la base.
+    const edited = { ...sheet, "cantrips_and_spells.2.name": "  bola DE  fuego " };
+    expect(Character.fromSheetValues(edited, "es", catalog).toJSON().spells).toEqual([1, 21, homebrew]);
+
+    const withoutCatalog = Character.fromSheetValues(sheet, "es").toJSON();
+    expect(withoutCatalog.spells?.[1]).toMatchObject({ name: "Bola de fuego", lvl: 3 });
+    expect(withoutCatalog.feats).toEqual([{ name: "Alerta", desc: "+competencia a la iniciativa." }]);
+  });
+
   it("a specified value wins over the computed one", () => {
     const c = character({ over: { ac: 17, hp: 30, init: 5, pp: 14, speed: 12 } });
     expect([c.ac, c.hpMax, c.initiative, c.passivePerception, c.speed]).toEqual([17, 30, 5, 14, 12]);
