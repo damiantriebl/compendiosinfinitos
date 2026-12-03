@@ -19,17 +19,21 @@ export function Dnd2024Sheet({
   locale,
   style,
   onValuesChange,
+  readOnly,
 }: {
   initial?: SheetValues;
   locale?: Locale;
   style?: CSSProperties;
   /** Avisa cada vez que cambian los valores (p. ej. para mandar lo cargado al generador). */
   onValuesChange?: (values: SheetValues) => void;
+  /** Solo lectura: se ve y se copia, pero no se edita (p. ej. un link compartido). */
+  readOnly?: boolean;
 }) {
   return (
     <CharacterSheet
       initial={initial}
       onValuesChange={onValuesChange}
+      readOnly={readOnly}
       locale={locale}
       style={style}
       decoration={{ 1: <Page1Decoration />, 2: <Page2Decoration /> }}
