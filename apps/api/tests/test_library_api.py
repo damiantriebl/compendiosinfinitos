@@ -1,6 +1,9 @@
 """Rutas `/biblioteca`, `/personajes/{id}/compartir` y `/compartidos/{token}` contra la branch `test` de Neon."""
 
 import uuid
+from datetime import UTC, datetime
+
+from characters.models import Character
 
 
 def _create(client, payload, name=None):
@@ -99,3 +102,20 @@ def test_deleting_a_shared_character_kills_the_link(client, valid_payload):
     token = _share(client, created["id"])
     client.delete(f"/personajes/{created['id']}")
     assert client.get(f"/compartidos/{token}").status_code == 404
+
+
+def test_library_pages_are_stable_when_updated_at_ties(client, session, valid_payload):
+    """Con `updated_at` iguales, el desempate por `id` de la base y el de la mezcla tienen que coincidir: si no, una
+    página repite o saltea creaciones."""
+    ids = [_create(client, valid_payload, f"Gemelo {i}")["id"] for i in range(5)]
+    same = datetime(2026, 1, 1, tzinfo=UTC)
+    for character_id in ids:
+        character = session.get(Character, uuid.UUID(character_id))
+        character.updated_at = same
+        session.add(character)
+    session.flush()
+
+    pages = [client.get("/biblioteca", params={"limit": 2, "offset": offset}).json() for offset in (0, 2, 4)]
+    seen = [item["id"] for page in pages for item in page]
+    assert sorted(seen) == sorted(ids)
+    assert seen == sorted(ids, reverse=True)

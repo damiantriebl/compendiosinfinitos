@@ -120,5 +120,22 @@ export function readTraits(raw: unknown, field: string, warnings: string[]): Tra
 export const traitsAsText = (traits: readonly TraitPayload[]) =>
   traits.map((t) => (t.desc ? `${t.name}: ${t.desc}` : t.name)).join("\n");
 
+/** Nombre comparable: sin mayúsculas ni espacios de más. "  Bola  de Fuego " y "bola de fuego" son el mismo. */
+const nameKey = (name: string) => name.normalize("NFC").trim().replace(/\s+/g, " ").toLocaleLowerCase();
+
+/**
+ * Al revés del catálogo: de un nombre (tal como lo muestra la hoja) a su id. Así, guardar desde la hoja conserva
+ * los ids en vez de convertir cada conjuro de la base en homebrew. Un nombre que no está devuelve `undefined`.
+ */
+export function idByName(entries: Readonly<Record<number, { name: string }>> | undefined): (name: string) => number | undefined {
+  const byName = new Map<string, number>();
+  for (const [id, entry] of Object.entries(entries ?? {})) {
+    const n = Number(id);
+    // Si dos ids comparten nombre, gana el primero: igual se conserva un id válido.
+    if (Number.isInteger(n) && n >= 1 && !byName.has(nameKey(entry.name))) byName.set(nameKey(entry.name), n);
+  }
+  return (name) => byName.get(nameKey(name));
+}
+
 /** Los ids de una lista de referencias: lo que hay que pedirle a la base. */
 export const idsOf = (refs: readonly (number | object)[]) => refs.filter((r): r is number => typeof r === "number");

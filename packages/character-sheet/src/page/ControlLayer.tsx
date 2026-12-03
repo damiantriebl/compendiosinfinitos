@@ -2,7 +2,7 @@
 
 import type { Locale } from "@repo/i18n";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
-import { useField, useSheetLocale } from "../state";
+import { useField, useSheetLocale, useSheetReadOnly } from "../state";
 import { FIELDS } from "../generated/fields.gen";
 import { accessibleName } from "../localization";
 import { position, pt } from "../measurements";
@@ -44,6 +44,7 @@ const fontPt = (height: number) => Math.min(Math.max(height * 0.7, 6), 14);
 export function GenericControl({ field }: { field: Field }) {
   const [value, setValue] = useField(field.key);
   const locale = useSheetLocale();
+  const readOnly = useSheetReadOnly();
   const common = {
     name: field.key,
     "data-pdf-id": field.pdfId,
@@ -72,6 +73,7 @@ export function GenericControl({ field }: { field: Field }) {
         className="sheet-control sheet-text sheet-text--area"
         style={{ ...position(field.bbox), fontSize: pt(7), lineHeight: pt(10) }}
         value={text}
+        readOnly={readOnly}
         onChange={(e) => setValue(e.target.value)}
       />
     );
@@ -84,6 +86,7 @@ export function GenericControl({ field }: { field: Field }) {
       className="sheet-control sheet-text"
       style={style}
       value={text}
+      readOnly={readOnly}
       onChange={(e) => setValue(e.target.value)}
     />
   );

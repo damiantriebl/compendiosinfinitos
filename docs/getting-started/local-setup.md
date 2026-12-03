@@ -192,7 +192,10 @@ es caché.
 
 `uvicorn --reload` recarga cuando cambia un archivo, pero un proceso huérfano de una sesión anterior puede seguir
 ocupando el puerto 8000 con el código de antes (por ejemplo, si cerraste la terminal sin cortar el server). Señales:
-una ruta nueva no aparece en `/docs`, o un cambio no tiene efecto.
+una ruta nueva no aparece en `/docs`, o un cambio no tiene efecto. También puede pasar que `pnpm dev` ni arranque la
+API y falle con `[WinError 10013] Intento de acceso a un socket no permitido por sus permisos de acceso`: en Windows,
+uvicorn toma el puerto en modo exclusivo y el segundo intento recibe 10013 en vez del "address in use" esperable. No
+es un problema de permisos ni de firewall: es el mismo huérfano.
 
 - `pnpm dev:all` lo resuelve solo: mata los procesos del proyecto que ocupan el 3000 y el 8000.
 - A mano, en PowerShell: `Get-NetTCPConnection -LocalPort 8000 -State Listen` te da el `OwningProcess`, y

@@ -21,9 +21,9 @@ function StateSpy() {
   return <pre data-testid="state">{JSON.stringify(values)}</pre>;
 }
 
-export function WithSheet({ children, initial }: { children: ReactNode; initial?: SheetValues }) {
+export function WithSheet({ children, initial, readOnly }: { children: ReactNode; initial?: SheetValues; readOnly?: boolean }) {
   return (
-    <SheetProvider initial={initial}>
+    <SheetProvider initial={initial} readOnly={readOnly}>
       {children}
       <StateSpy />
     </SheetProvider>

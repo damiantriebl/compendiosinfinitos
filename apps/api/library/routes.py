@@ -9,6 +9,7 @@ from typing import Annotated
 from fastapi import APIRouter, HTTPException, Path, Query, status
 
 from auth import CurrentUser
+from characters.models import Locale
 from db import SessionDep
 
 from .models import Kind, LibraryItem, SharedItem
@@ -37,9 +38,13 @@ def list_library(
 
 
 @router.get("/compartidos/{token}", response_model=SharedItem)
-def read_shared(token: Annotated[str, Path(min_length=8, max_length=32)], session: SessionDep) -> SharedItem:
+def read_shared(
+    token: Annotated[str, Path(min_length=8, max_length=32)],
+    session: SessionDep,
+    locale: Annotated[Locale | None, Query(description="Idioma del `catalog`; por defecto, el de la creación.")] = None,
+) -> SharedItem:
     for source in SOURCES:
-        item = source.shared(session, token)
+        item = source.shared(session, token, locale)
         if item is not None:
             return item
     raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="El link no existe o se dejó de compartir.")

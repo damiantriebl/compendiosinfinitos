@@ -25,6 +25,22 @@ test("TextField has name, data-pdf-id, aria-label and writes to the state", () =
   expect(readState().name).toBe("Ilsa");
 });
 
+test("a read-only sheet marks text as readonly and ignores changes, checkboxes included", () => {
+  const name = testField({ key: "name", label: "Nombre" });
+  const box = testField({ key: "inspiration", label: "Inspiración", type: "checkbox" });
+  render(
+    <WithSheet initial={{ name: "Ilsa" }} readOnly>
+      <TextField field={name} />
+      <Marker field={box} />
+    </WithSheet>,
+  );
+  const input = screen.getByRole("textbox", { name: "Nombre" });
+  expect(input.hasAttribute("readonly")).toBe(true);
+  fireEvent.change(input, { target: { value: "Otra" } });
+  fireEvent.click(screen.getByRole("checkbox", { name: "Inspiración" }));
+  expect(readState()).toEqual({ name: "Ilsa" });
+});
+
 test("TextField accepts its own aria-label and a centered number variant", () => {
   render(<TextField field={testField({ key: "str.mod" })} ariaLabel="Modificador de Fuerza" number />);
   const input = screen.getByRole("textbox", { name: "Modificador de Fuerza" });

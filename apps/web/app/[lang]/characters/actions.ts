@@ -1,7 +1,7 @@
 "use server";
 
 import { isLocale, translate, type Locale, type Localized } from "@repo/i18n";
-import { Character } from "@repo/rules";
+import { Character, type Catalog } from "@repo/rules";
 import { ApiUnreachable, apiFetch } from "../../../lib/api";
 import { API_DOWN, apiErrorMessage } from "./api-errors";
 
@@ -20,12 +20,21 @@ const SAVE_FAILED: Localized = {
  * pasa a `POST /personajes/hoja` (spec characters-web-api). La URL de la API nunca llega al navegador.
  *
  * Pide sesión: `apiFetch` manda el JWT de Neon Auth y la API guarda el personaje a nombre de ese usuario.
+ *
+ * `catalog` es el que vino con el personaje: los conjuros y dotes cuyo nombre está ahí se guardan como id. Llega
+ * desde el navegador, así que a lo sumo el dueño se asigna otro conjuro de la base a su propio personaje; el esquema
+ * de la API igual valida el payload.
  */
-export async function saveCharacter(sheet: Parameters<typeof Character.fromSheetValues>[0], locale: Locale, id?: string): Promise<SaveResult> {
+export async function saveCharacter(
+  sheet: Parameters<typeof Character.fromSheetValues>[0],
+  locale: Locale,
+  id?: string,
+  catalog?: Catalog,
+): Promise<SaveResult> {
   const lang = isLocale(locale) ? locale : "es";
   let payload: unknown;
   try {
-    payload = Character.fromSheetValues(sheet, lang).toJSON();
+    payload = Character.fromSheetValues(sheet, lang, catalog).toJSON();
   } catch {
     return { ok: false, error: translate(SAVE_FAILED, lang) };
   }

@@ -181,10 +181,12 @@ def test_http_unreachable_jwks_is_503(http, keys, private_key):
     assert response.status_code == 503
 
 
-def test_http_unconfigured_auth_is_503(monkeypatch):
+@pytest.mark.parametrize("base_url", [None, "ep-sin-esquema.neon.tech/auth"])
+def test_http_unconfigured_auth_is_503(monkeypatch, base_url):
+    """Sin `NEON_AUTH_BASE_URL`, o con una URL que no es absoluta: error de configuración, 503 y no 500."""
     from settings import settings
 
-    monkeypatch.setattr(settings, "neon_auth_base_url", None)
+    monkeypatch.setattr(settings, "neon_auth_base_url", base_url)
     app = FastAPI()
 
     @app.get("/yo")

@@ -15,12 +15,20 @@ from sqlmodel import col, select
 
 from accounts.quota import ensure_account
 from auth import CurrentUser
+from catalog.lookup import CatalogOut, catalog_for
 from db import SessionDep
 
-from .models import Character, CharacterCreate, CharacterRead, CharacterSummary, ShareLink, utc_now
+from .models import Character, CharacterCreate, CharacterRead, CharacterSummary, Locale, ShareLink, utc_now
 from .summary import summarize
 
 router = APIRouter(prefix="/personajes", tags=["characters"])
+
+
+class CharacterDetail(CharacterRead):
+    """`GET /personajes/{id}`: el personaje y el `catalog` con los conjuros y dotes que referencia por id, para que
+    la hoja muestre sus nombres. Vive acá y no en `models.py` porque `catalog` ya importa de `characters.models`."""
+
+    catalog: CatalogOut
 
 
 def _like_pattern(text: str) -> str:
@@ -69,9 +77,16 @@ def list_characters(
     return list(session.exec(query).all())
 
 
-@router.get("/{character_id}", response_model=CharacterRead)
-def read_character(character_id: uuid.UUID, user: CurrentUser, session: SessionDep) -> Character:
-    return _get_or_404(session, character_id, user)
+@router.get("/{character_id}", response_model=CharacterDetail)
+def read_character(
+    character_id: uuid.UUID,
+    user: CurrentUser,
+    session: SessionDep,
+    locale: Annotated[Locale | None, Query(description="Idioma del `catalog`; por defecto, el del personaje.")] = None,
+) -> CharacterDetail:
+    character = _get_or_404(session, character_id, user)
+    catalog = catalog_for(session, character.payload, locale or character.locale)
+    return CharacterDetail.model_validate(character, update={"catalog": catalog})
 
 
 @router.put("/{character_id}", response_model=CharacterRead)

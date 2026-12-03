@@ -2,7 +2,7 @@
 
 import type { Localized } from "@repo/i18n";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
-import { useField, useSheetLocale } from "../state";
+import { useField, useSheetLocale, useSheetReadOnly } from "../state";
 import type { Field } from "../types";
 import { alignCss, asText, fontSize, joinClasses, positionStyle, type Align } from "./controls-common";
 
@@ -49,6 +49,7 @@ export function TextArea({
   style,
 }: TextAreaProps) {
   const [value, setValue] = useField(field.key);
+  const sheetReadOnly = useSheetReadOnly();
   const ref = useRef<HTMLTextAreaElement>(null);
   const [overflows, setOverflows] = useState(false);
   const noticeId = useId();
@@ -81,7 +82,7 @@ export function TextArea({
         value={text}
         onChange={(e) => setValue(e.target.value)}
         placeholder={placeholder}
-        readOnly={readOnly}
+        readOnly={readOnly || sheetReadOnly}
         className={joinClasses("sheet-control", "sheet-area__text", line && "sheet-area__text--ruled")}
         style={{ fontSize: fontSize(size), textAlign: alignCss[align] }}
       />

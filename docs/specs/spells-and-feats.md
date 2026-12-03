@@ -1,7 +1,8 @@
 # Spec: conjuros y dotes en la base (ids enteros)
 
-**Estado:** en curso (tablas, endpoints, seed y esquema hechos; falta mostrar nombres en la hoja de la web) · **Fecha:** 2026-11-30 · **Relacionada:** [characters-web-api](characters-web-api.md),
-[rules-engine-python](rules-engine-python.md)
+**Estado:** hecha, salvo la integración con el generador (ver [Pendiente](#pendiente)) · **Fecha:** 2026-11-30 ·
+**Actualizada:** 2026-12-03 · **Relacionada:** [characters-web-api](characters-web-api.md),
+[rules-engine-python](rules-engine-python.md), [auth-and-limits](auth-and-limits.md)
 
 ## Contexto
 
@@ -118,10 +119,21 @@ feats: list({ anyOf: [{ type: "integer", minimum: 1, description: "Id de la base
 ## Criterios de aceptación
 
 - [ ] Las tablas `spells`, `spell_classes` y `feats` existen en `dev` por migración, y `compare_database_schema`
-      `dev` contra `main` muestra solo eso.
-- [ ] `GET /conjuros?clase=druid&nivel_max=1` devuelve los del seed, ordenados y en el idioma pedido.
-- [ ] `POST /personajes` acepta `spells: [3, 18]` y la hoja calculada muestra sus nombres.
-- [ ] Correr el seed dos veces deja la misma cantidad de filas.
+      `dev` contra `main` muestra solo eso. *(La migración está; la comparación se hace antes de mergear a `main`.)*
+- [x] `GET /conjuros?clase=druid&nivel_max=1` devuelve los del seed, ordenados y en el idioma pedido.
+- [x] `POST /personajes` acepta `spells: [3, 18]` y la hoja calculada muestra sus nombres.
+- [x] Correr el seed dos veces deja la misma cantidad de filas.
+
+## Cómo llegan los nombres a la hoja
+
+- `GET /personajes/{id}` y `GET /compartidos/{token}` devuelven, junto al payload, un `catalog` con los conjuros y
+  dotes que el payload referencia por id, ya en un idioma (`?locale=`; por defecto, el del personaje). Lo arma
+  `catalog_for` en `apps/api/catalog/lookup.py` con una consulta por tabla.
+- La web lo pasa a `Character.toSheetValues({ catalog })`. Un id que no está en la base queda afuera del `catalog` y
+  la hoja lo muestra tal cual.
+- Al guardar, `Character.fromSheetValues(values, locale, catalog)` usa `idByName` (`packages/rules/src/refs.ts`) para
+  volver del nombre al id: un conjuro de la base sigue siendo un id y no se convierte en homebrew. El nombre se compara
+  sin mayúsculas ni espacios de más.
 
 ## Fuera de alcance
 
@@ -130,9 +142,16 @@ feats: list({ anyOf: [{ type: "integer", minimum: 1, description: "Id de la base
 - Búsqueda por descripción y embeddings.
 - Equipo y objetos mágicos en la base.
 
-## Preguntas abiertas
+## Preguntas cerradas
 
-- ¿Los ids viejos en texto (`"sp_fire_bolt"`) se siguen aceptando en el esquema, o se cortan ya que no hay datos
-  guardados? Propuesta: cortar y aceptar solo enteros u homebrew.
-- ¿Las descripciones de la SRD se guardan completas o resumidas? Afecta tokens si algún día se pasan al modelo.
-  Propuesta: completas en la base; al modelo nunca se le pasan, solo `id:nombre(nivel)`.
+- **Ids viejos en texto (`"sp_fire_bolt"`):** se cortaron. El esquema acepta solo enteros (`minimum: 1`) u homebrew
+  en línea; `"3"` y `0` se rechazan (`test_character_rejects_text_uids_and_zero`).
+- **Descripciones de la SRD:** completas en la base. Al modelo nunca se le pasan; solo `id:nombre(nivel)`.
+
+## Pendiente
+
+- **Integración con el generador:** `SpellCatalog.spells_for(class_id, max_level)` contra la base y el nivel máximo
+  por clase desde el motor en Python. Depende de `POST /personajes/generar`, que todavía no existe; se hace en la spec
+  de ese endpoint.
+- **Fixture golden de paridad:** un mago con conjuros por id y su `catalog`. Depende de
+  [rules-engine-python](rules-engine-python.md).

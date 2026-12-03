@@ -10,7 +10,8 @@ from dataclasses import dataclass
 
 from sqlmodel import Session, col, select
 
-from characters.models import Character
+from catalog.lookup import catalog_for
+from characters.models import Character, Locale
 
 from .models import Kind, LibraryItem, SharedItem
 
@@ -20,8 +21,8 @@ class Source:
     kind: Kind
     # Las `limit` creaciones más recientes del usuario (por `updated_at`), sin saltear ninguna.
     latest: Callable[[Session, uuid.UUID, int], list[LibraryItem]]
-    # La creación con ese token de compartir, o None.
-    shared: Callable[[Session, str], SharedItem | None]
+    # La creación con ese token de compartir (con el `catalog` en ese idioma, o en el suyo si es None), o None.
+    shared: Callable[[Session, str, Locale | None], SharedItem | None]
 
 
 def _character_item(character: Character) -> LibraryItem:
@@ -41,13 +42,15 @@ def _latest_characters(session: Session, owner_id: uuid.UUID, limit: int) -> lis
     query = (
         select(Character)
         .where(Character.owner_id == owner_id)
-        .order_by(col(Character.updated_at).desc(), col(Character.id))
+        # El desempate tiene que ser el mismo que el de la mezcla en `routes.list_library` (`id` descendente): si no,
+        # con `updated_at` iguales en el borde de la ventana, una página repite o saltea creaciones.
+        .order_by(col(Character.updated_at).desc(), col(Character.id).desc())
         .limit(limit)
     )
     return [_character_item(c) for c in session.exec(query).all()]
 
 
-def _shared_character(session: Session, token: str) -> SharedItem | None:
+def _shared_character(session: Session, token: str, locale: Locale | None) -> SharedItem | None:
     character = session.exec(select(Character).where(Character.share_token == token)).first()
     if character is None:
         return None
@@ -56,6 +59,7 @@ def _shared_character(session: Session, token: str) -> SharedItem | None:
         title=character.name,
         locale=character.locale,
         payload=character.payload,
+        catalog=catalog_for(session, character.payload, locale or character.locale),
         updated_at=character.updated_at,
     )
 

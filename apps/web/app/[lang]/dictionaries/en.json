@@ -8,10 +8,13 @@
     "createCharacter": "Create a character",
     "signIn": "Sign in",
     "language": "Language",
-    "account": "My account"
+    "account": "My account",
+    "library": "Library"
   },
   "footer": {
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "srd": "Includes material from the SRD 5.2 by Wizards of the Coast LLC, licensed under",
+    "notAffiliated": "Not affiliated with Wizards of the Coast; Dungeons & Dragons is their trademark."
   },
   "tomes": {
     "openTome": "Open tome",
@@ -100,6 +103,7 @@
     "save": "Save",
     "saving": "Saving…",
     "saved": "Saved to the compendium.",
+    "viewInLibrary": "View in your library",
     "generateWithAi": "Generate with AI",
     "drawer": {
       "eyebrow": "Generator",
@@ -157,6 +161,42 @@
         "warm": "Warm"
       }
     }
+  },
+  "library": {
+    "title": "Library",
+    "description": "Everything you saved in the compendium, ready to open, edit or share.",
+    "eyebrow": "Your collection",
+    "lede": "What you saved in the compendium: open it to keep editing, or share a link with your table.",
+    "emptyTitle": "Nothing saved yet",
+    "emptyText": "Create a character and press “Save”: it will show up here.",
+    "create": "Create character",
+    "kinds": {
+      "character": "Character"
+    },
+    "level": "level {n}",
+    "updated": "Edited {date}",
+    "shared": "Shared",
+    "open": "Open",
+    "share": "Share",
+    "unshare": "Stop sharing",
+    "copy": "Copy link",
+    "copied": "Link copied.",
+    "shareHint": "Anyone with this link can see the sheet, but can't edit it.",
+    "shareLink": "Share link",
+    "delete": "Delete",
+    "confirmDelete": "Delete “{name}”? This can't be undone.",
+    "confirm": "Yes, delete",
+    "cancel": "Cancel",
+    "working": "One moment…",
+    "more": "Show more",
+    "apiDown": "The compendium is waking up. Try again in a few seconds.",
+    "retry": "Try again"
+  },
+  "shared": {
+    "eyebrow": "Shared sheet",
+    "description": "A character sheet shared from Compendios Infinitos.",
+    "readOnly": "Read only: this sheet belongs to someone else.",
+    "cta": "Create your own character"
   },
   "sheetDev": {
     "primitivesTitle": "Sheet primitives",

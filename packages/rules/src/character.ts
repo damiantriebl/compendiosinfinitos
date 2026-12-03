@@ -4,7 +4,7 @@ import { formatDistance } from "./format";
 import { SENSES } from "./monster";
 import { asInt, asList, asObject, asText, findId, readAlignment, readDice, withSign } from "./normalize";
 import {
-  readFeatRefs, readSpellRefs, readTraits, traitFromLine, traitsAsText, idsOf,
+  idByName, readFeatRefs, readSpellRefs, readTraits, traitFromLine, traitsAsText, idsOf,
   type Catalog, type FeatInfo, type FeatRef, type SpellInfo, type SpellRef, type TraitPayload,
 } from "./refs";
 import {
@@ -290,8 +290,10 @@ export class Character extends Creature {
    * La clase se lee como "Guerrero 3 / Mago 2"; sin números, es una sola clase con el nivel del campo `level`.
    * `locale` es el idioma en que está escrita la hoja: clases, especie, armas y alineamiento se buscan primero
    * en ese idioma (y después en los otros dos) y viajan como ids.
+   * `catalog` es el mismo que se usó en `toSheetValues`: un conjuro o una dote cuyo nombre esté ahí vuelve a ser
+   * su id (y sus otras columnas salen de la base); lo demás viaja en línea, como homebrew.
    */
-  static fromSheetValues(v: SheetValuesRecord, locale: Locale = DEFAULT_LOCALE): Character {
+  static fromSheetValues(v: SheetValuesRecord, locale: Locale = DEFAULT_LOCALE, catalog: Catalog = {}): Character {
     const s = (k: string) => (typeof v[k] === "string" ? (v[k] as string) : undefined);
     const abilities = Object.fromEntries(ABILITIES.map((a) => [a, Number(s(`${a.toLowerCase()}.score`) ?? 10)]));
     const level = Number(s("level") ?? 1) || 1;
@@ -308,11 +310,17 @@ export class Character extends Creature {
     // Las salvaciones tildadas viajan todas: las de la clase se descartan solas al comparar en `toJSON`.
     const saves = ABILITIES.filter((a) => v[`${a.toLowerCase()}.save_prof`] === true);
     const lines = (k: string) => (s(k) ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
-    const spells: SpellInfo[] = [];
+    const spellId = idByName(catalog.spells);
+    const spells: SpellRef[] = [];
     for (let i = 1; i <= SPELL_ROWS; i++) {
       const row = `cantrips_and_spells.${i}`;
       const spellName = s(`${row}.name`);
       if (!spellName) continue;
+      const id = spellId(spellName);
+      if (id !== undefined) {
+        spells.push(id);
+        continue;
+      }
       spells.push({
         name: spellName, lvl: Number(s(`${row}.level`) ?? 0) || 0,
         time: s(`${row}.casting_time`), range: s(`${row}.range`), notes: s(`${row}.notes`),
@@ -337,17 +345,18 @@ export class Character extends Creature {
       .map((n) => findId(WEAPONS, n, locale) ?? n);
     const species = s("species");
     const split = (k: string) => asList(s(k));
+    const featId = idByName(catalog.feats);
     return Character.fromPayload({
       name: s("name"), species: (species && findId(SPECIES, species, locale)) ?? species, bg: s("background"), ...classFields,
       abilities, prof, expertise, saves, weapons, tools: split("tools"), langs: split("languages"),
       gear: split("equipment"), traits: lines("class_features_col1").map(traitFromLine),
-      feats: lines("feats").map(traitFromLine), spells,
+      feats: lines("feats").map(traitFromLine).map((f): FeatRef => featId(f.name) ?? f), spells,
       look: s("appearance"), story: s("backstory_personality"),
       align: readAlignment(s("alignment"), locale),
       coins: Object.fromEntries(COINS.map((c) => [c, Number(s(c) ?? 0)])),
     } satisfies Partial<Record<keyof CharacterPayload, unknown>>);
-    // Nota: armadura y escudo no se reconstruyen (la hoja no los guarda por nombre), y los conjuros y
-    // dotes vuelven como datos en línea, sin su id.
+    // Nota: armadura y escudo no se reconstruyen (la hoja no los guarda por nombre). Conjuros y dotes vuelven
+    // como id solo si están en `catalog`; sin él, vuelven como datos en línea.
   }
 
   // ── Reglas (todo lo calculado) ─────────────────────────────

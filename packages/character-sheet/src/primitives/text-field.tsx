@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { useField } from "../state";
+import { useField, useSheetReadOnly } from "../state";
 import type { Field } from "../types";
 import { alignCss, asText, fontSize, joinClasses, positionStyle, type Align } from "./controls-common";
 
@@ -40,6 +40,7 @@ export function TextField({
   style,
 }: TextFieldProps) {
   const [value, setValue] = useField(field.key);
+  const sheetReadOnly = useSheetReadOnly();
   const height = field.bbox[3];
   const bodySize = size ?? (number ? Math.min(18, Math.max(8, height * 0.62)) : 8);
   return (
@@ -51,7 +52,7 @@ export function TextField({
       value={asText(value)}
       onChange={(e) => setValue(e.target.value)}
       placeholder={placeholder}
-      readOnly={readOnly}
+      readOnly={readOnly || sheetReadOnly}
       autoComplete="off"
       spellCheck={!number}
       className={joinClasses(

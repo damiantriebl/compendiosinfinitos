@@ -103,3 +103,13 @@ Detalle por ambiente en [deployment.md](../deployment.md#secretos-y-variables).
 | API | `FREE_DAILY_GENERATIONS` y `PRO_DAILY_GENERATIONS` | Cupos (opcionales) |
 | Web | `NEON_AUTH_BASE_URL` | Servidor de Auth (tiene que ser el mismo que valida la API a la que llama) |
 | Web | `NEON_AUTH_COOKIE_SECRET` | Firma la cookie de caché de sesión (32 caracteres o más, uno por ambiente) |
+
+## Pendiente
+
+Actualizado el 2026-12-03.
+
+- **Cupo en la generación:** colgar `GenerationQuotaDep` de `POST /personajes/generar` y llamar a `quota.refund`
+  cuando la generación falle. El endpoint todavía no existe; hasta entonces `generate.ts` usa el mock (ya con sesión).
+  Es lo mismo que cierra la integración con el generador de [spells-and-feats](spells-and-feats.md#pendiente).
+- **Ingreso con Google:** opcional; no toca la API.
+- **Cobros para `pro`:** van en su propia spec. Hoy `pro` se asigna a mano.

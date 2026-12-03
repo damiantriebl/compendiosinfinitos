@@ -15,6 +15,7 @@ export function CharacterSheet({
   render,
   style,
   onValuesChange,
+  readOnly,
 }: {
   initial?: SheetValues;
   /** Avisa cada vez que cambian los valores de la hoja. */
@@ -26,10 +27,12 @@ export function CharacterSheet({
   render?: RenderField;
   /** Estilo del contenedor `.sheet` (p. ej. la separación entre páginas). */
   style?: CSSProperties;
+  /** Solo lectura: para mostrar una hoja que no es de quien la mira. */
+  readOnly?: boolean;
 }) {
   return (
     <div className="sheet" style={style}>
-      <SheetProvider initial={initial} locale={locale} onValuesChange={onValuesChange}>
+      <SheetProvider initial={initial} locale={locale} onValuesChange={onValuesChange} readOnly={readOnly}>
         <Page number={1} locale={locale} decoration={decoration?.[1]}>
           <ControlLayer page={1} render={render} />
         </Page>

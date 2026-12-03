@@ -9,6 +9,7 @@ import { AccountLink } from "./account-link";
 import { Waves } from "./decorations";
 import { HeaderBar } from "./header-bar";
 import { LanguageSwitcher } from "./language-switcher";
+import { LibraryLink } from "./library-link";
 import { TOMES, type Tome } from "./tomes";
 
 async function Brand({ size }: { size: "large" | "small" }) {
@@ -42,6 +43,7 @@ export async function Header() {
             <Link href={`${href(locale, "/characters")}?${GENERATE_PARAM[locale]}`} className={buttonVariants()}>
               {dict.header.createCharacter}
             </Link>
+            <LibraryLink href={href(locale, "/library")} label={dict.header.library} />
             <AccountLink href={href(locale, "/sign-in")} signInLabel={dict.header.signIn} accountLabel={dict.header.account} />
           </div>
         </HeaderBar>
@@ -61,6 +63,14 @@ export async function Footer() {
           {dict.footer.backToTop}
         </a>
       </div>
+      {/* Atribución que exige la licencia de la SRD (CC-BY-4.0): conjuros, dotes y reglas salen de ahí. */}
+      <p className="ci-container m-0 pb-10 text-[14px] text-ink-soft">
+        {dict.footer.srd}{" "}
+        <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank" className="text-ink-soft underline hover:text-oxblood">
+          CC-BY-4.0
+        </a>
+        . {dict.footer.notAffiliated}
+      </p>
     </footer>
   );
 }

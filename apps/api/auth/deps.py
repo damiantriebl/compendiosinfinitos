@@ -30,9 +30,14 @@ def get_token_verifier() -> TokenVerifier:
     # Import tardío: `settings` exige DATABASE_URL, y los tests de auth corren sin base.
     from settings import settings
 
+    not_configured = HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, detail="La autenticación no está configurada.")
     if not settings.neon_auth_base_url:
-        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, detail="La autenticación no está configurada.")
-    return _verifier_for(settings.neon_auth_base_url)
+        raise not_configured
+    try:
+        return _verifier_for(settings.neon_auth_base_url)
+    except ValueError:
+        # `NEON_AUTH_BASE_URL` no es una URL absoluta: es un error de configuración nuestro, no un 500 del pedido.
+        raise not_configured from None
 
 
 def get_current_user(
