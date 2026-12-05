@@ -2,6 +2,7 @@
 
 import type { Locale } from "@repo/i18n";
 import type { CSSProperties } from "react";
+import type { CatalogPicker } from "../catalog";
 import { CharacterSheet } from "../page/CharacterSheet";
 import type { Field, FieldOptions, SheetValues } from "../types";
 import { Page1Decoration, renderPage1 } from "./page1";
@@ -21,6 +22,7 @@ export function Dnd2024Sheet({
   onValuesChange,
   readOnly,
   options,
+  catalogPicker,
 }: {
   initial?: SheetValues;
   locale?: Locale;
@@ -31,6 +33,11 @@ export function Dnd2024Sheet({
   readOnly?: boolean;
   /** Opciones sugeridas por campo: `{ class: classNames(locale) }` convierte la clase en un desplegable. */
   options?: FieldOptions;
+  /**
+   * Buscador de conjuros y dotes (`catalog.ts`): el nombre del conjuro busca y aparece «Agregar dote». Son
+   * funciones, así que solo se pasa desde un client component.
+   */
+  catalogPicker?: CatalogPicker;
 }) {
   return (
     <CharacterSheet
@@ -38,6 +45,7 @@ export function Dnd2024Sheet({
       onValuesChange={onValuesChange}
       readOnly={readOnly}
       options={options}
+      catalogPicker={catalogPicker}
       locale={locale}
       style={style}
       decoration={{ 1: <Page1Decoration />, 2: <Page2Decoration /> }}

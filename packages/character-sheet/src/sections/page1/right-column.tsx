@@ -18,6 +18,7 @@ import { useSheetLocale } from "../../state";
 import { TextArea } from "../../primitives/text-area";
 import { TextField } from "../../primitives/text-field";
 import { typedControl } from "../typed-control";
+import { FeatsField } from "../catalog-fields";
 import { Box, Caption, captionWidth, Heading } from "../../primitives/decoration";
 import { Grid } from "../../primitives/grid";
 import { decorative, diamondPath, lineFill, r2, softStroke } from "../../primitives/svg-common";
@@ -200,5 +201,7 @@ export function renderRightColumn(field: Field, locale: Locale = DEFAULT_LOCALE)
     const centered = field.key.endsWith(".attack_bonus_dc");
     return <TextField field={field} ariaLabel={aria} line size={7} align={centered ? "center" : "left"} />;
   }
+  // Las dotes suman el botón «Agregar dote» si quien monta la hoja pasó un `catalogPicker`.
+  if (field.key === "feats") return <FeatsField field={field} ariaLabel={aria} size={7} />;
   return <TextArea field={field} ariaLabel={aria} size={7} />;
 }
