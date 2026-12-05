@@ -17,11 +17,14 @@
 ## Decisiones
 
 1. **Ids enteros fijos**, escritos en el archivo de datos, nunca autoincrementales ni reusados. Un payload guardado
-   apunta siempre al mismo conjuro en `dev`, `test` y `main`.
+   apunta siempre al mismo conjuro en `dev`, `test` y `main`. Vale **solo para la SRD**: las tarjetas de los usuarios
+   toman sus ids de una secuencia desde 1.000.000 ([user-cards](user-cards.md)).
 2. **Tabla relacional.** "Conjuros de esta clase hasta este nivel" es un join con índice; no hace falta un grafo.
    Embeddings solo si más adelante se busca por descripción.
 3. **Textos por idioma en JSONB** (`{ es, en, pt }`), como el resto del proyecto.
-4. **El homebrew sigue en línea** en el payload (`{ name, lvl, … }`), no en la tabla.
+4. **El homebrew sigue en línea** en el payload (`{ name, lvl, … }`), no en la tabla. Desde
+   [user-cards](user-cards.md) también hay **tarjetas** del usuario en la tabla; el homebrew en línea queda para lo que
+   se escribe a mano en la hoja y para la copia que deja una tarjeta borrada.
 5. **Fuente:** SRD 5.2, licencia CC-BY-4.0, con la atribución en la UI y en `docs/`.
 
 ## Modelo de datos
@@ -128,17 +131,19 @@ feats: list({ anyOf: [{ type: "integer", minimum: 1, description: "Id de la base
 
 - `GET /personajes/{id}` y `GET /compartidos/{token}` devuelven, junto al payload, un `catalog` con los conjuros y
   dotes que el payload referencia por id, ya en un idioma (`?locale=`; por defecto, el del personaje). Lo arma
-  `catalog_for` en `apps/api/catalog/lookup.py` con una consulta por tabla.
+  `catalog_for` en `apps/api/catalog/lookup.py` con una consulta por tabla. Resuelve solo la SRD y las tarjetas del
+  dueño del personaje ([user-cards](user-cards.md)): un id de una tarjeta ajena queda afuera.
 - La web lo pasa a `Character.toSheetValues({ catalog })`. Un id que no está en la base queda afuera del `catalog` y
   la hoja lo muestra tal cual.
 - Al guardar, `Character.fromSheetValues(values, locale, catalog)` usa `idByName` (`packages/rules/src/refs.ts`) para
   volver del nombre al id: un conjuro de la base sigue siendo un id y no se convierte en homebrew. El nombre se compara
-  sin mayúsculas ni espacios de más.
+  sin mayúsculas ni espacios de más. Antes de `idByName` mira las claves ocultas `extra.spell_refs` y
+  `extra.feat_refs`, que recuerdan a qué id apunta cada fila ([user-cards](user-cards.md#hoja)).
 
 ## Fuera de alcance
 
 - La importación completa de la SRD.
-- Homebrew en la tabla (creado por usuarios).
+- Homebrew en la tabla (creado por usuarios): lo resolvió [user-cards](user-cards.md).
 - Búsqueda por descripción y embeddings.
 - Equipo y objetos mágicos en la base.
 
@@ -152,6 +157,7 @@ feats: list({ anyOf: [{ type: "integer", minimum: 1, description: "Id de la base
 
 - **Integración con el generador:** `SpellCatalog.spells_for(class_id, max_level)` contra la base y el nivel máximo
   por clase desde el motor en Python. Depende de `POST /personajes/generar`, que todavía no existe; se hace en la spec
-  de ese endpoint.
+  de ese endpoint. Tiene que filtrar **`owner_id IS NULL`**: con las tarjetas en la misma tabla, sin ese filtro el
+  modelo podría elegir tarjetas de usuarios.
 - **Fixture golden de paridad:** un mago con conjuros por id y su `catalog`. Depende de
   [rules-engine-python](rules-engine-python.md).

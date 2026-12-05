@@ -16,7 +16,7 @@ Todas las páginas viven bajo `app/[lang]/`. Comparten el layout raíz (`app/[la
 | `sign-in/page.tsx` | `/es/ingresar` | `/en/sign-in` | `/pt/entrar` | Dinámico (lee la sesión) | Ingresar / mi cuenta |
 | `forge/page.tsx` | `/es/forja` | `/en/forge` | `/pt/forja` | Estático | Tomo en preparación |
 | `herbarium/page.tsx` | `/es/herbolario` | `/en/herbarium` | `/pt/herbario` | Estático | Tomo en preparación |
-| `arcana/page.tsx` | `/es/arcana` | `/en/arcana` | `/pt/arcana` | Estático | Tomo en preparación |
+| `arcana/page.tsx` | `/es/arcana` | `/en/arcana` | `/pt/arcana` | Dinámico (lee la sesión y `searchParams`) | Tomo: mis tarjetas de conjuros y dotes |
 | `bestiary/page.tsx` | `/es/bestiario` | `/en/bestiary` | `/pt/bestiario` | Estático | Tomo en preparación |
 | `sheet/page.tsx` | `/es/hoja` | `/en/sheet` | `/pt/ficha` | Redirección | Lleva a Personajes |
 | `sheet/primitives/page.tsx` | `/es/hoja/primitivas` | `/en/sheet/primitives` | `/pt/ficha/primitivas` | Estático | Desarrollo: muestrario |
@@ -66,9 +66,34 @@ Es **dinámica**: `getSessionUser` llama a `connection()` antes de leer la cooki
 
 El botón "Mi cuenta" de la cabecera lleva a esta misma página.
 
-## Tomos en preparación: `forge`, `herbarium`, `arcana`, `bestiary`
+## Arcana: `app/[lang]/arcana/`
 
-Los cuatro `page.tsx` son idénticos salvo el id:
+Las tarjetas de conjuros y dotes que escribe el usuario ([spec](../specs/user-cards.md)). Arriba, `TomeHero` con el
+ícono, el nombre y una bajada propia (`dict.cards.lede`). Abajo, según la sesión:
+
+- **Sin sesión:** una tarjeta que invita a ingresar (`dict.cards.signInTitle`, `signInText`) con link a `/sign-in`.
+- **La API no responde:** `dict.library.apiDown` con un botón para reintentar.
+- **Con sesión:** `ArcanaShelf` (`shelf.tsx`, Client Component): una sección por tipo con «+ Nuevo conjuro» o
+  «+ Nueva dote» y la lista de tarjetas (`listLibrary(100, "spell")` y `listLibrary(100, "feat")`). Cada tarjeta
+  tiene «Editar» y «Eliminar», con la confirmación en el lugar, como en la biblioteca.
+
+`?editar=spell-1000003` (`EDIT_PARAM` de `@repo/i18n`: `editar` o `edit`, que se acepta en cualquier idioma) abre esa
+tarjeta en el modal, si es propia. Lo usa la biblioteca para abrir una tarjeta; al cerrar, la URL vuelve a
+`/arcana`.
+
+| Archivo | Qué tiene |
+| --- | --- |
+| `page.tsx` | Server Component: sesión, listas y `?editar=` |
+| `shelf.tsx` | `ArcanaShelf`: la grilla, abrir, editar y borrar (`deleteItem` de `library/actions.ts`). Después de guardar, `router.refresh()` |
+| `card-editor.tsx` | `CardDialog`: el modal con la tarjeta, sobre el `Dialog` de `@repo/ui`. Lo usan Arcana y la hoja de `/personajes` (el «+ Crear» del buscador). Sin sesión muestra la invitación a ingresar |
+| `actions.ts` | Server Actions: `searchCatalog`, `readCard`, `readCatalogEntry` y `saveCard`, con `apiFetch`. Los errores 401, 404, 409 y 422 se traducen a mensajes por idioma |
+
+Los tipos de la tarjeta, los topes de cada campo (los mismos que la API) y `cardParam`/`parseCardParam` están en
+`apps/web/lib/cards.ts`.
+
+## Tomos en preparación: `forge`, `herbarium`, `bestiary`
+
+Los tres `page.tsx` son idénticos salvo el id:
 
 ```tsx
 import { TomePage, tomeMetadata } from "../_compendium/tome-page";
@@ -80,7 +105,7 @@ export default function Page() {
 }
 ```
 
-`TomePage` muestra el ícono y el nombre del tomo, la descripción, una tarjeta "En preparación" con lo que va a tener (`dict.tome.comingSoonText` + `contents` del tomo con la primera letra en minúscula, según el idioma) y un link "Volver a los tomos" a `/{lang}#tomes`. Son estáticas.
+`TomePage` muestra `TomeHero` (el ícono, el nombre del tomo y la descripción), una tarjeta "En preparación" con lo que va a tener (`dict.tome.comingSoonText` + `contents` del tomo con la primera letra en minúscula, según el idioma) y un link "Volver a los tomos" a `/{lang}#tomes`. Son estáticas.
 
 Se usan carpetas fijas en vez de un `[tome]` dinámico por un problema de precarga con las rutas traducidas: ver [Layout y componentes](./layout-components.md).
 

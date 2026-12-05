@@ -6,10 +6,10 @@ description: Qué hace el servicio FastAPI de apps/api, cómo arranca, cómo se 
 ---
 
 `apps/api` es el servicio en Python del monorepo: un FastAPI con SQLModel sobre Postgres (Neon) que guarda los
-personajes de cada usuario, sirve el catálogo de conjuros y dotes de la SRD 5.2, verifica las sesiones de Neon Auth
-y lleva el cupo diario de planillas generadas con el LLM. Se despliega en Vercel como función serverless
-(`vercel.json`, `framework: fastapi`) y lo llama solo el servidor de `apps/web` (Server Actions), nunca el
-navegador.
+personajes de cada usuario, sirve el catálogo de conjuros y dotes de la SRD 5.2 junto con las tarjetas que escribe
+cada usuario, verifica las sesiones de Neon Auth y lleva el cupo diario de planillas generadas con el LLM. Se
+despliega en Vercel como función serverless (`vercel.json`, `framework: fastapi`) y lo llama solo el servidor de
+`apps/web` (Server Actions), nunca el navegador.
 
 :::note Qué todavía no existe
 El generador con LLM (`POST /personajes/generar`) **no está implementado**. Lo que sí está es todo lo que lo rodea:

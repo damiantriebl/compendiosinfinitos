@@ -90,7 +90,7 @@ flowchart LR
   character --> sheet["toSheetValues({ catalog, locale })"]
   catalog["Catalog (conjuros y dotes de la base)"] --> sheet
   sheet --> ui["@repo/character-sheet (hoja editable)"]
-  ui -->|edición| back["Character.fromSheetValues(values, locale)"]
+  ui -->|edición| back["Character.fromSheetValues(values, locale, catalog)"]
   back --> json["toJSON()"]
   json --> api["API: valida con character.schema.json y guarda"]
   api --> payload
@@ -108,13 +108,14 @@ El camino de ida:
 El camino de vuelta:
 
 1. La persona edita la hoja; la web junta los valores (`SheetValuesRecord`).
-2. `Character.fromSheetValues(values, locale)` reconstruye un payload desde las claves de la hoja (busca clases,
-   especie, armas y alineamiento en el idioma de la hoja) y lo pasa por `fromPayload`.
+2. `Character.fromSheetValues(values, locale, catalog)` reconstruye un payload desde las claves de la hoja (busca
+   clases, especie, armas y alineamiento en el idioma de la hoja; conjuros y dotes, en el `catalog`) y lo pasa por
+   `fromPayload`.
 3. `toJSON()` devuelve el payload compacto, sin nada calculado. `JSON.stringify(character)` lo usa.
 
 :::warning Lo que se pierde en el camino de vuelta
-La hoja no guarda armadura ni escudo por nombre, ni los valores fijados (`over`), ni los ids de conjuros y dotes.
-`fromSheetValues` no los reconstruye: los conjuros y dotes vuelven como datos en línea. Ver
+La hoja no guarda armadura ni escudo por nombre, ni los valores fijados (`over`). Los conjuros y dotes vuelven como
+id solo si están en el `catalog` que se le pasa; si no, vuelven como datos en línea. Ver
 [Personajes](./rules-character.md#fromsheetvalues).
 :::
 
@@ -123,7 +124,7 @@ La hoja no guarda armadura ni escudo por nombre, ni los valores fijados (`over`)
 | Consumidor | Qué usa | Para qué |
 |---|---|---|
 | `apps/web/app/[lang]/characters/characters.tsx` | `Character.fromPayload`, `toSheetValues({ locale })`, `summary(locale)`, `warnings` | Expande el payload que devuelve la API a la hoja; en desarrollo loguea los avisos |
-| `apps/web/app/[lang]/characters/actions.ts` | `Character.fromSheetValues(sheet, lang).toJSON()` | Server Action `saveCharacter`: convierte la hoja editada en el payload que se guarda |
+| `apps/web/app/[lang]/characters/actions.ts` | `Character.fromSheetValues(sheet, lang, catalog).toJSON()` | Server Action `saveCharacter`: convierte la hoja editada en el payload que se guarda |
 | `apps/web/app/[lang]/characters/contract.ts` | tipo `CharacterPayload` | Contrato entre la web y el generador |
 | `apps/web/app/[lang]/characters/mock.ts` | `Dice`, `mulberry32`, `CLASSES`, `findId`, `traitFromLine` y tipos (`Ability`, `Alignment`, `ArmorId`, `CharacterPayload`, `ClassId`, `Skill`, `WeaponId`) | Generador de mentira: tira atributos, los reparte por la prioridad de la clase y arma un payload |
 | `apps/web/next.config.js` | — | `transpilePackages` incluye `@repo/rules`: el paquete se publica como código fuente TypeScript |

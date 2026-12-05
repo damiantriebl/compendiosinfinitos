@@ -87,12 +87,12 @@ para usos parciales como las páginas de desarrollo.
 
 ### `CharacterSheet.tsx`
 
-`CharacterSheet({ initial?, locale?, decoration?, render?, style?, onValuesChange?, readOnly?, options? })` (`"use client"`) es la hoja
+`CharacterSheet({ initial?, locale?, decoration?, render?, style?, onValuesChange?, readOnly?, options?, catalogPicker? })` (`"use client"`) es la hoja
 completa sin diseño propio:
 
 ```text
 div.sheet (style)
-└─ SheetProvider (initial, locale, onValuesChange, readOnly, options)
+└─ SheetProvider (initial, locale, onValuesChange, readOnly, options, catalogPicker)
    ├─ Page 1 (decoration[1]) → ControlLayer page=1 (render)
    └─ Page 2 (decoration[2]) → ControlLayer page=2 (render)
 ```
@@ -116,7 +116,7 @@ se resuelven con `translate()` de `@repo/i18n`.
 
 ### `Dnd2024Sheet.tsx`
 
-`Dnd2024Sheet({ initial?, locale?, style?, onValuesChange?, readOnly?, options? })`: la hoja con el diseño completo. Llama a
+`Dnd2024Sheet({ initial?, locale?, style?, onValuesChange?, readOnly?, options?, catalogPicker? })`: la hoja con el diseño completo. Llama a
 `CharacterSheet` con `decoration={{ 1: <Page1Decoration />, 2: <Page2Decoration /> }}` y un `render` que delega en
 `renderPage1` o `renderPage2` según `field.page`. Es lo que usa `/personajes`.
 
@@ -125,6 +125,11 @@ se resuelven con `translate()` de `@repo/i18n`.
 La hoja no importa `@repo/rules` (sería un ciclo: `rules` usa la hoja en sus tests), así que la web pasa
 `sheetOptions(locale)`: `class`, `subclass`, `subclass@<clase>`, `species`, `background` (listas con texto libre) y
 `size`, `alignment`, `spellcasting_ability` (cerradas).
+
+`catalogPicker` (`CatalogPicker` de `src/catalog.ts`) es el buscador de conjuros y dotes: `search`, `pick` y
+`create`. La hoja no conoce la red; la web lo arma con Server Actions. Los controles lo leen con `useCatalogPicker()`.
+Sin picker, el nombre del conjuro y las dotes son texto, como antes. Ver
+[Buscador de conjuros y dotes](#buscador-de-conjuros-y-dotes-sectionscatalog-fieldstsx).
 
 **Qué acepta cada campo:** `src/sections/field-formats.ts` (`fieldFormat(key)`) es la única tabla de formatos; las
 secciones la usan con `typedControl(field, aria, locale, opciones)`. Números (`NumberField`): nivel 1–20, PX, CA,
@@ -219,7 +224,8 @@ Decoración:
 - `AreaBox` para Rasgos de clase (dos áreas, una por columna), Atributos de especie y Dotes, cada área con retícula fina (`Grid pattern="lines"`) y contorno.
 
 Controles (`renderRightColumn`): `quick_stats` → `TextField number` 12 pt; celdas de armas → `TextField line` 7 pt
-(centrado en `attack_bonus_dc`); rasgos, especie y dotes → `TextArea` 7 pt.
+(centrado en `attack_bonus_dc`); rasgos y especie → `TextArea` 7 pt; dotes → `FeatsField` (el `TextArea` de 7 pt más
+el botón «+» del buscador, si hay picker).
 
 #### `page1/training.tsx`
 
@@ -239,8 +245,9 @@ Exports: `SPELL_SECTIONS`, `SpellsDecoration`, `renderSpells`.
 
 Controles (`renderSpells`): casillas → `Marker` rombo; `spellcasting_ability` → `TextField` 8,5 pt; las otras tres
 cajas → `TextField number` 12 pt; `spell_slots` → `TextField number` 7,5 pt; nivel del conjuro → `TextField line
-number` 7 pt; el resto de las celdas → `TextField line` 6,5 pt (las notas de conjuros son de una línea, ver la regla de
-multilínea en [Generación](./character-sheet-generation.md)).
+number` 7 pt; nombre del conjuro → `SpellNameField` (un buscador si hay picker; si no, `TextField line` 6,5 pt); el
+resto de las celdas → `TextField line` 6,5 pt (las notas de conjuros son de una línea, ver la regla de multilínea en
+[Generación](./character-sheet-generation.md)).
 
 #### `page2/right-column.tsx`
 
@@ -326,6 +333,27 @@ deja aplicar con una fila vacía, un nivel fuera de 1–20, más de 20 en total 
 `extra.class_data`; Esc, «Cancelar» o un clic afuera cierran sin cambios. El panel tiene su propio `SheetProvider`
 (claves `rows.<id>.*`) y sus controles no llevan `data-pdf-id`. `readClassRows` y `classRowsToValues` convierten
 entre la hoja y las filas.
+
+#### Buscador de conjuros y dotes (`sections/catalog-fields.tsx`)
+
+Solo con `catalogPicker` y fuera de solo lectura; si no, los campos son los de siempre. Spec:
+[tarjetas del usuario](../specs/user-cards.md).
+
+- **`SpellNameField`** (`cantrips_and_spells.N.name`): combobox de ARIA. Escribir busca (`picker.search`, con 200 ms
+  de espera); la lista muestra primero mis tarjetas («Mi tarjeta») y después la SRD («Nivel 3 · SRD»), y al final
+  «+ Crear conjuro «x»». Elegir llama a `pick` y llena la fila (nombre, nivel, tiempo, alcance, C/R/M y notas con la
+  duración); lo que el conjuro no tiene se limpia. Crear llama a `create`, que abre el modal de la web. En los dos
+  casos se guarda el id en `extra.spell_refs` (`{ "<fila>": id }`). Escribir a mano sin elegir sigue siendo homebrew.
+- **`FeatsField`** (`feats`): el `TextArea` de siempre más un botón «+» («Agregar dote») en la esquina de arriba a la
+  derecha de la caja. Abre un panel (`role="dialog"`) con su propio buscador; elegir o crear agrega la línea
+  `Nombre: descripción` y la entrada en `extra.feat_refs` (`{ "<nombre>": id }`), y cierra el panel.
+- **Teclado:** ↓/↑ mueven (y abren la lista si está cerrada), Enter elige, Escape cierra la lista; en el panel de
+  dotes, un segundo Escape o un clic afuera cierran el panel.
+- **Hacia arriba:** `.sheet-page` corta lo que se sale (`overflow: hidden`). Las filas de conjuro de la parte de abajo
+  abren la lista hacia arriba (`data-up`, según `LIST_HEIGHT`), y el panel de dotes se ancla con `right`/`bottom`
+  porque la caja está en la esquina de abajo a la derecha de la página 1.
+- Una búsqueda que falla igual ofrece «+ Crear»; las respuestas que llegan tarde se descartan con un contador.
+- Los textos son `Localized` del módulo (`TEXT`); los estilos, el bloque «Catálogo» de `primitives.css`.
 
 #### `ComboField` (`combo-field.tsx`)
 
@@ -429,4 +457,5 @@ Estilos de los controles HTML (las piezas SVG no dependen de este archivo). Usa 
 | `:hover` / `:focus` de campos | Tinte tenue de `--sheet-focus`; en campos de una línea, un degradado que se desvanece en las puntas; en áreas, tinte plano. Sin contorno. |
 | `.sheet-area`, `__text`, `__text--ruled`, `__overflow` | `TextArea`: textarea al 100 %, renglones con `linear-gradient` cada 1,35em, triángulo de desborde. |
 | `.sheet-marker`, `__input`, `__drawing` | `Marker`: el input ocupa exactamente el bbox (lo mide el e2e) y es invisible; `::before` amplía el área de clic a 16 px como mínimo sin mover el dibujo; el rombo es un cuadrado girado 45° con `inset: 14.645%` (lado = 1/√2 del bbox); tildado rellena con tinta; `data-state="2"` agrega un anillo exterior. |
-| `@media print` | Sin tintes ni sombras, placeholders transparentes, sin marca de desborde. |
+| `.sheet-catalog__detail`, `__create`, `__add`, `.sheet-catalog-popover`, `.sheet-catalog-dialog` | Buscador de conjuros y dotes: el detalle de cada resultado («Nivel 3 · SRD»), la opción «+ Crear» con un separador, el botón «+» de dotes y su panel (z-index 30; adentro la lista no flota). `.sheet-catalog[data-up]` abre la lista hacia arriba. |
+| `@media print` | Sin tintes ni sombras, placeholders transparentes, sin marca de desborde, sin el «+» de dotes ni su panel. |

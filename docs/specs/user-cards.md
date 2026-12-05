@@ -1,6 +1,6 @@
 # Spec: tarjetas de conjuros y dotes del usuario
 
-**Estado:** en curso · **Fecha:** 2026-12-04 · **Relacionada:** [spells-and-feats](spells-and-feats.md),
+**Estado:** implementada; la migración falta aplicarla en `dev` y `main` · **Fecha:** 2026-12-04 · **Relacionada:** [spells-and-feats](spells-and-feats.md),
 [characters-web-api](characters-web-api.md), [auth-and-limits](auth-and-limits.md)
 
 ## Contexto
@@ -114,7 +114,8 @@ false`.
   red: el picker se lo da la web, igual que hoy le da las `options`.
   - El nombre del conjuro (`cantrips_and_spells.N.name`) pasa a ser un buscador. Muestra primero mis tarjetas, después
     la SRD, y al final "+ Crear conjuro «x»". Se puede seguir escribiendo a mano: eso sigue siendo homebrew en línea.
-  - Las dotes conservan el textarea, con un botón "+ Dote" que abre el mismo buscador y agrega la línea.
+  - Las dotes conservan el textarea, con un botón "+" ("Agregar dote") en la esquina de la caja que abre el mismo
+    buscador en un panel y agrega la línea.
   - Sin picker (hoja de desarrollo, compartida o de solo lectura), todo queda como hoy.
 - **La web** (`apps/web`):
   - arma el picker con acciones del servidor;
@@ -154,6 +155,46 @@ false`.
   - crear una tarjeta desde la hoja;
   - editarla en Arcana;
   - borrarla y ver que el personaje conserva la copia.
+
+## Cómo quedó
+
+Lo que el diseño de arriba no dice, o donde la implementación se apartó de él.
+
+- **Base.** La migración `231f32cdfade` (`user cards`) hace todo lo de [Modelo de datos](#modelo-de-datos) y además
+  crea la extensión `unaccent` para la búsqueda. Su `downgrade()` borra las tarjetas (sin `owner_id` no hay dónde
+  guardarlas). Las tarjetas guardan `source = "homebrew"`.
+- **API** (`apps/api/catalog/routes.py`):
+  - una tarjeta ajena da 404, igual que un id que no existe. `PUT` y `DELETE` sobre la SRD también dan 404: la SRD no
+    se edita por la API;
+  - el tope de 500 tarjetas por tipo responde 409;
+  - la copia en línea que deja `DELETE` está en el idioma de la tarjeta y no toca `updated_at` del personaje;
+  - `get_optional_user` llama a `get_token_verifier()` directo: en los tests se reemplaza `get_optional_user` entero.
+  - Referencia: [endpoints](../api/endpoints.md#get-conjuros).
+- **Hoja** (`packages/character-sheet/src/sections/catalog-fields.tsx`):
+  - `SpellNameField` y `FeatsField`. Los textos (incluido "+ Crear conjuro «x»") son `Localized` del paquete;
+  - la página (`.sheet-page`) corta lo que se sale con `overflow: hidden`. Por eso las filas de conjuro de la parte de
+    abajo abren la lista hacia arriba (`data-up`), y el panel de dotes, que está en la esquina de abajo a la derecha,
+    abre hacia arriba alineado al borde derecho de la caja;
+  - una búsqueda que falla igual ofrece "+ Crear"; las respuestas viejas se descartan con un contador.
+- **Web** (`apps/web`):
+  - `lib/cards.ts`: tipos de la tarjeta, los mismos topes que la API (`CARD_LIMITS`), `spellInfo`/`featInfo` (el
+    reflejo de `lookup.spell_info`) y `cardParam`/`parseCardParam` para `?editar=`;
+  - `app/[lang]/arcana/actions.ts`: `searchCatalog`, `readCard`, `readCatalogEntry` y `saveCard` (crear y editar en
+    una sola acción). Borrar reusa `deleteItem` de la biblioteca;
+  - `arcana/card-editor.tsx` (`CardDialog`) es el modal de la tarjeta, que usan Arcana y la hoja; sin sesión muestra la
+    invitación a ingresar. `arcana/shelf.tsx` (`ArcanaShelf`) es la grilla de Arcana;
+  - el parámetro `?editar=` está traducido (`EDIT_PARAM` de `@repo/i18n`: `editar`, `edit`), y `readEditParam` lo
+    acepta en cualquier idioma.
+- **Atribución.** La marca "SRD" de los resultados no es un link: una opción de un `listbox` no puede tener otro
+  control adentro. La atribución CC-BY-4.0 sigue en el pie del compendio (`_compendium/frame.tsx`).
+- **Tests de punta a punta:** `apps/web/e2e/cards.spec.ts`. Usan la API y la base de verdad; sin API levantada se
+  saltean.
+
+## Pendiente
+
+- Aplicar la migración `231f32cdfade` en `dev` y después en `main`, y comparar los esquemas.
+- `spells_for` (generador) filtra `owner_id IS NULL`, cuando exista
+  ([spells-and-feats](spells-and-feats.md#pendiente)).
 
 ## Fuera de alcance
 
