@@ -4,13 +4,17 @@ El payload guarda solo ids (`spells: [3, 18]`); para mostrar la hoja hacen falta
 consulta por tabla, el `Catalog` que espera `Character.toSheetValues({ catalog })` de `@repo/rules`
 (`packages/rules/src/refs.ts`), ya en un idioma. Los homebrew en línea no se tocan: ya traen su información.
 
+Resuelve la SRD y **solo las tarjetas del dueño del personaje**: un payload armado a mano con ids ajenos no deja ver
+tarjetas privadas, y un personaje compartido muestra las de su dueño (`docs/specs/user-cards.md`).
+
 Los textos que faltan salen como `""` y no como `null`: la hoja ignora el texto vacío, pero un `null` lo escribiría.
 """
 
+import uuid
 from collections.abc import Iterable
 from typing import Any
 
-from sqlmodel import Session, SQLModel, col, select
+from sqlmodel import Session, SQLModel, col, or_, select
 
 from characters.models import Locale
 
@@ -27,6 +31,8 @@ class SpellInfoOut(SQLModel):
     conc: bool
     ritual: bool
     mat: bool
+    # La duración, que la hoja muestra en la columna de notas. Vacía si no está cargada (la SRD del seed).
+    notes: str
 
 
 class FeatInfoOut(SQLModel):
@@ -51,7 +57,7 @@ def _ids(refs: Any) -> list[int]:
     return list(dict.fromkeys(r for r in refs if isinstance(r, int) and not isinstance(r, bool) and r >= 1))
 
 
-def _spell_info(spell: Spell, locale: Locale) -> SpellInfoOut:
+def spell_info(spell: Spell, locale: Locale) -> SpellInfoOut:
     return SpellInfoOut(
         name=localized(spell.names, locale) or str(spell.id),
         lvl=spell.level,
@@ -60,25 +66,33 @@ def _spell_info(spell: Spell, locale: Locale) -> SpellInfoOut:
         conc=spell.concentration,
         ritual=spell.ritual,
         mat=spell.material,
+        notes=localized(spell.duration, locale) or "",
     )
 
 
-def _feat_info(feat: Feat, locale: Locale) -> FeatInfoOut:
+def feat_info(feat: Feat, locale: Locale) -> FeatInfoOut:
     return FeatInfoOut(name=localized(feat.names, locale) or str(feat.id), desc=localized(feat.descriptions, locale) or "")
 
 
-def _rows[T: SQLModel](session: Session, model: type[T], ids: Iterable[int]) -> list[T]:
+def visible_to(model: type[Spell] | type[Feat], owner_id: uuid.UUID | None) -> Any:
+    """La SRD, más las tarjetas de `owner_id` si hay uno."""
+    srd = col(model.owner_id).is_(None)
+    return srd if owner_id is None else or_(srd, col(model.owner_id) == owner_id)
+
+
+def _rows[T: (Spell, Feat)](session: Session, model: type[T], ids: Iterable[int], owner_id: uuid.UUID | None) -> list[T]:
     ids = list(ids)
     if not ids:
         return []
-    return list(session.exec(select(model).where(col(model.id).in_(ids))).all())  # type: ignore[attr-defined]
+    return list(session.exec(select(model).where(col(model.id).in_(ids), visible_to(model, owner_id))).all())
 
 
-def catalog_for(session: Session, payload: dict[str, Any], locale: Locale) -> CatalogOut:
-    """El catálogo de los ids del payload. Un id que no está en la base queda afuera: la hoja lo muestra tal cual."""
-    spells = _rows(session, Spell, _ids(payload.get("spells")))
-    feats = _rows(session, Feat, _ids(payload.get("feats")))
+def catalog_for(session: Session, payload: dict[str, Any], locale: Locale, owner_id: uuid.UUID | None) -> CatalogOut:
+    """El catálogo de los ids del payload, visto por `owner_id` (el dueño del personaje). Un id que no está en la base
+    o es de otro usuario queda afuera: la hoja lo muestra tal cual."""
+    spells = _rows(session, Spell, _ids(payload.get("spells")), owner_id)
+    feats = _rows(session, Feat, _ids(payload.get("feats")), owner_id)
     return CatalogOut(
-        spells={s.id: _spell_info(s, locale) for s in spells},
-        feats={f.id: _feat_info(f, locale) for f in feats},
+        spells={s.id: spell_info(s, locale) for s in spells if s.id is not None},
+        feats={f.id: feat_info(f, locale) for f in feats if f.id is not None},
     )

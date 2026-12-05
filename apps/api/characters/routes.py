@@ -16,7 +16,7 @@ from sqlmodel import col, select
 from accounts.quota import ensure_account
 from auth import CurrentUser
 from catalog.lookup import CatalogOut, catalog_for
-from db import SessionDep
+from db import SessionDep, like_pattern
 
 from .models import Character, CharacterCreate, CharacterRead, CharacterSummary, Locale, ShareLink, utc_now
 from .summary import summarize
@@ -29,12 +29,6 @@ class CharacterDetail(CharacterRead):
     la hoja muestre sus nombres. Vive acá y no en `models.py` porque `catalog` ya importa de `characters.models`."""
 
     catalog: CatalogOut
-
-
-def _like_pattern(text: str) -> str:
-    """`ILIKE` por substring: escapa los comodines para que `%` o `_` del usuario se busquen literales."""
-    escaped = text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
-    return f"%{escaped}%"
 
 
 def _get_or_404(session: SessionDep, character_id: uuid.UUID, user: CurrentUser) -> Character:
@@ -67,7 +61,7 @@ def list_characters(
 ) -> list[Character]:
     query = select(Character).where(Character.owner_id == user.id)
     if name:
-        query = query.where(col(Character.name).ilike(_like_pattern(name), escape="\\"))
+        query = query.where(col(Character.name).ilike(like_pattern(name), escape="\\"))
     if cls:
         # `class_ids @> ARRAY['wizard']`: también encuentra multiclases.
         query = query.where(col(Character.class_ids).contains([cls]))
@@ -85,7 +79,7 @@ def read_character(
     locale: Annotated[Locale | None, Query(description="Idioma del `catalog`; por defecto, el del personaje.")] = None,
 ) -> CharacterDetail:
     character = _get_or_404(session, character_id, user)
-    catalog = catalog_for(session, character.payload, locale or character.locale)
+    catalog = catalog_for(session, character.payload, locale or character.locale, character.owner_id)
     return CharacterDetail.model_validate(character, update={"catalog": catalog})
 
 

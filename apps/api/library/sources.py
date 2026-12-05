@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from sqlmodel import Session, col, select
 
 from catalog.lookup import catalog_for
+from catalog.models import Feat, Spell, localized
 from characters.models import Character, Locale
 
 from .models import Kind, LibraryItem, SharedItem
@@ -59,11 +60,56 @@ def _shared_character(session: Session, token: str, locale: Locale | None) -> Sh
         title=character.name,
         locale=character.locale,
         payload=character.payload,
-        catalog=catalog_for(session, character.payload, locale or character.locale),
+        catalog=catalog_for(session, character.payload, locale or character.locale, character.owner_id),
         updated_at=character.updated_at,
     )
 
 
+def _card_item(kind: Kind, card: Spell | Feat, details: dict) -> LibraryItem:
+    locale = Locale(card.locale or Locale.en)
+    assert card.id is not None and card.created_at is not None and card.updated_at is not None  # Siempre, en tarjetas.
+    return LibraryItem(
+        kind=kind,
+        id=card.id,
+        title=localized(card.names, locale) or str(card.id),
+        details=details,
+        locale=locale,
+        # Una tarjeta suelta no se comparte por link (todavía); se ve dentro de un personaje compartido.
+        shared=False,
+        created_at=card.created_at,
+        updated_at=card.updated_at,
+    )
+
+
+def _latest_cards[T: (Spell, Feat)](session: Session, model: type[T], owner_id: uuid.UUID, limit: int) -> list[T]:
+    # Mismo desempate que la mezcla de `routes.list_library` (id descendente, comparado como texto): los ids de las
+    # tarjetas tienen todos 7 dígitos, así que el orden de texto y el numérico coinciden.
+    query = (
+        select(model)
+        .where(model.owner_id == owner_id)
+        .order_by(col(model.updated_at).desc(), col(model.id).desc())
+        .limit(limit)
+    )
+    return list(session.exec(query).all())
+
+
+def _latest_spells(session: Session, owner_id: uuid.UUID, limit: int) -> list[LibraryItem]:
+    return [
+        _card_item(Kind.spell, s, {"level": s.level, "school": s.school})
+        for s in _latest_cards(session, Spell, owner_id, limit)
+    ]
+
+
+def _latest_feats(session: Session, owner_id: uuid.UUID, limit: int) -> list[LibraryItem]:
+    return [_card_item(Kind.feat, f, {"category": f.category}) for f in _latest_cards(session, Feat, owner_id, limit)]
+
+
+def _not_shared(session: Session, token: str, locale: Locale | None) -> SharedItem | None:
+    return None
+
+
 SOURCES: tuple[Source, ...] = (
     Source(kind=Kind.character, latest=_latest_characters, shared=_shared_character),
+    Source(kind=Kind.spell, latest=_latest_spells, shared=_not_shared),
+    Source(kind=Kind.feat, latest=_latest_feats, shared=_not_shared),
 )

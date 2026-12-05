@@ -69,3 +69,20 @@ def get_current_user(
 
 
 CurrentUser = Annotated[AuthUser, Depends(get_current_user)]
+
+
+def get_optional_user(
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(_bearer)],
+) -> AuthUser | None:
+    """`None` sin token; con token, lo mismo que `get_current_user` (401, 403 o 503 si no se puede verificar).
+
+    El verificador se pide recién si hay token: sin `NEON_AUTH_BASE_URL` (los tests, o un deploy sin auth),
+    `get_token_verifier` da 503, y una ruta pública como `GET /conjuros` tiene que seguir andando para quien no
+    inició sesión.
+    """
+    if credentials is None:
+        return None
+    return get_current_user(credentials, get_token_verifier())
+
+
+OptionalUser = Annotated[AuthUser | None, Depends(get_optional_user)]
