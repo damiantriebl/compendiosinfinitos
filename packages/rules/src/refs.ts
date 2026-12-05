@@ -123,6 +123,29 @@ export const traitsAsText = (traits: readonly TraitPayload[]) =>
 /** Nombre comparable: sin mayúsculas ni espacios de más. "  Bola  de Fuego " y "bola de fuego" son el mismo. */
 const nameKey = (name: string) => name.normalize("NFC").trim().replace(/\s+/g, " ").toLocaleLowerCase();
 
+/** Si dos nombres son el mismo para la hoja (sin mayúsculas ni espacios de más). `undefined` no coincide con nada. */
+export const sameName = (a: string | undefined, b: string) => a !== undefined && nameKey(a) === nameKey(b);
+
+/**
+ * Lee un JSON de referencias de la hoja (`{ "<fila o nombre>": id }`). Lo que no es un id válido se descarta, y un
+ * JSON roto es como no tener referencias.
+ */
+export function readSheetRefs(raw: string | undefined): Record<string, number> {
+  if (!raw) return {};
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    return Object.fromEntries(
+      Object.entries(parsed).flatMap(([k, v]) => {
+        const id = asId(v);
+        return id === undefined ? [] : [[k, id]];
+      }),
+    );
+  } catch {
+    return {};
+  }
+}
+
 /**
  * Al revés del catálogo: de un nombre (tal como lo muestra la hoja) a su id. Así, guardar desde la hoja conserva
  * los ids en vez de convertir cada conjuro de la base en homebrew. Un nombre que no está devuelve `undefined`.

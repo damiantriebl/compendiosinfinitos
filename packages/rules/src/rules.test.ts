@@ -1,6 +1,6 @@
 import { FIELDS } from "@repo/character-sheet/fields";
 import { describe, expect, it } from "vitest";
-import { Character, SHEET_CLASS_DATA_KEY, type CharacterPayload } from "./character";
+import { Character, SHEET_CLASS_DATA_KEY, SHEET_FEAT_REFS_KEY, SHEET_SPELL_REFS_KEY, type CharacterPayload } from "./character";
 import { Creature } from "./creature";
 import { Dice, mulberry32 } from "./dice";
 import { Monster, type MonsterPayload } from "./monster";
@@ -507,8 +507,40 @@ describe("Payload v1: refs, overrides and traits", () => {
       "cantrips_and_spells.2.name": "999",
       feats: "Alerta: +competencia a la iniciativa.",
     });
+    // Fuera de los campos de la hoja solo van las claves ocultas `extra.*`: a qué id apunta cada fila.
+    expect(v[SHEET_SPELL_REFS_KEY]).toBe(JSON.stringify({ 1: 10, 2: 999 }));
+    expect(v[SHEET_FEAT_REFS_KEY]).toBe(JSON.stringify({ Alerta: 1 }));
     const keys = new Set<string>(FIELDS.map((f) => f.key));
-    expect(Object.keys(v).filter((k) => !keys.has(k))).toEqual([]);
+    expect(Object.keys(v).filter((k) => !keys.has(k) && !k.startsWith("extra."))).toEqual([]);
+  });
+
+  it("a card with the same name as an SRD spell or feat keeps its own id", () => {
+    // Docs: specs/user-cards.md. La fila recuerda a qué id apunta; sin eso, `idByName` elegiría la de la SRD.
+    const catalog = {
+      spells: { 21: { name: "Bola de fuego", lvl: 3 }, 1000001: { name: "Bola de fuego", lvl: 4, notes: "1 minuto" } },
+      feats: { 1: { name: "Alerta", desc: "SRD." }, 1000002: { name: "Alerta", desc: "Mía." } },
+    };
+    const c = character({ cls: "wizard", spells: [21, 1000001], feats: [1000002] });
+    const sheet = c.toSheetValues({ catalog });
+    expect(sheet["cantrips_and_spells.2.notes"]).toBe("1 minuto");
+    const saved = Character.fromSheetValues(sheet, "es", catalog).toJSON();
+    expect(saved.spells).toEqual([21, 1000001]);
+    expect(saved.feats).toEqual([1000002]);
+  });
+
+  it("renaming a row that pointed to a card turns it into homebrew", () => {
+    const catalog = { spells: { 1000001: { name: "Bola helada", lvl: 3 } }, feats: { 1000002: { name: "Cazador", desc: "Mía." } } };
+    const sheet = character({ cls: "wizard", spells: [1000001], feats: [1000002] }).toSheetValues({ catalog });
+    const renamed = { ...sheet, "cantrips_and_spells.1.name": "Bola casera", feats: "Cazadora: Otra." };
+    const saved = Character.fromSheetValues(renamed, "es", catalog).toJSON();
+    expect(saved.spells).toEqual([{ name: "Bola casera", lvl: 3 }]);
+    expect(saved.feats).toEqual([{ name: "Cazadora", desc: "Otra." }]);
+  });
+
+  it("broken refs JSON is ignored", () => {
+    const catalog = { spells: { 21: { name: "Bola de fuego", lvl: 3 } } };
+    const sheet = { ...character({ cls: "wizard", spells: [21] }).toSheetValues({ catalog }), [SHEET_SPELL_REFS_KEY]: "{no" };
+    expect(Character.fromSheetValues(sheet, "es", catalog).toJSON().spells).toEqual([21]);
   });
 
   it("saving from the sheet keeps catalog ids; without the catalog they come back as homebrew", () => {
