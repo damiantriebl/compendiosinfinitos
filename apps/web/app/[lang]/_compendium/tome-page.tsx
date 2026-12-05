@@ -7,7 +7,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary, getLocale, pageMetadata } from "../dictionaries";
 import { Waves } from "./decorations";
-import { TOMES_WITH_GENERIC_PAGE, type Tome } from "./tomes";
+import { TOMES, TOMES_WITH_GENERIC_PAGE, type Tome } from "./tomes";
 
 /*
  * Página "en preparación" de los tomos que todavía no tienen contenido propio. Cada tomo tiene su carpeta
@@ -30,6 +30,28 @@ export function tomeMetadata(id: Tome["id"]) {
   };
 }
 
+/** Encabezado de un tomo sobre las olas: ícono, nombre y bajada (por defecto, la descripción del tomo). */
+export async function TomeHero({ id, lede }: { id: Tome["id"]; lede?: string }) {
+  const tome = TOMES.find((t) => t.id === id);
+  if (!tome) notFound();
+  const dict = await getDictionary();
+  const text = dict.tomes[tome.id];
+  return (
+    <section className="relative z-1 mt-6">
+      <Waves style={{ bottom: 0, height: 160 }} />
+      <div className="ci-container flex flex-col items-start gap-4.5 pt-14 pb-27.5">
+        <span className="eyebrow text-ink-soft">{dict.tome.eyebrow}</span>
+        <div className="flex flex-wrap items-center gap-5">
+          <span className="block size-18">{tome.icon}</span>
+          <h1 className="display ci-hero__title uppercase">{text.name}</h1>
+        </div>
+        <Separator className="max-w-140" />
+        <p className="ci-hero__lede">{lede ?? text.description}</p>
+      </div>
+    </section>
+  );
+}
+
 export async function TomePage({ id }: { id: Tome["id"] }) {
   const tome = findTome(id);
   const [locale, dict] = await Promise.all([getLocale(), getDictionary()]);
@@ -37,18 +59,7 @@ export async function TomePage({ id }: { id: Tome["id"] }) {
 
   return (
     <main>
-      <section className="relative z-1 mt-6">
-        <Waves style={{ bottom: 0, height: 160 }} />
-        <div className="ci-container flex flex-col items-start gap-4.5 pt-14 pb-27.5">
-          <span className="eyebrow text-ink-soft">{dict.tome.eyebrow}</span>
-          <div className="flex flex-wrap items-center gap-5">
-            <span className="block size-18">{tome.icon}</span>
-            <h1 className="display ci-hero__title uppercase">{text.name}</h1>
-          </div>
-          <Separator className="max-w-140" />
-          <p className="ci-hero__lede">{text.description}</p>
-        </div>
-      </section>
+      <TomeHero id={tome.id} />
 
       <section className="ci-container">
         <Card surface="wash" className="mt-9">

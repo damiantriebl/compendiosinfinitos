@@ -69,6 +69,8 @@ export const TOMES: Tome[] = [
   {
     id: "arcana",
     tilt: "-0.4deg",
+    // Tarjetas de conjuros y dotes del usuario (`docs/specs/user-cards.md`).
+    hasOwnPage: true,
     icon: (
       <svg aria-hidden="true" {...stroke}>
         <path d="M22 6C23.5 18 28 22.5 40 24C28 25.5 23.5 30 22 42C20.5 30 16 25.5 4 24C16 22.5 20.5 18 22 6Z" />

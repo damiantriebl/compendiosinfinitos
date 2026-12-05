@@ -1,8 +1,8 @@
 "use client";
 
-import { Dnd2024Sheet, type SheetValues } from "@repo/character-sheet";
+import { Dnd2024Sheet, type CatalogInfo, type CatalogKind, type CatalogPicker, type SheetValues } from "@repo/character-sheet";
 import { href, type Locale } from "@repo/i18n";
-import { Character, sheetOptions, type Catalog } from "@repo/rules";
+import { Character, sheetOptions, type Catalog, type FeatInfo, type SpellInfo } from "@repo/rules";
 import { Button } from "@repo/ui/components/button";
 import { Label } from "@repo/ui/components/label";
 import { NativeSelect, NativeSelectOption } from "@repo/ui/components/native-select";
@@ -12,6 +12,8 @@ import { Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useId, useMemo, useRef, useState, useTransition, type SubmitEvent } from "react";
 import { WavyRule } from "../_compendium/decorations";
+import { readCatalogEntry, searchCatalog } from "../arcana/actions";
+import { CardDialog, type CardRequest, type SavedCard } from "../arcana/card-editor";
 import type { Dictionary } from "../dictionaries";
 import { AGES, DISPOSITIONS, filledValues, MAX_TONES, SETTINGS, TONES, type Tone } from "./contract";
 import { handwriting } from "./fonts";
@@ -33,6 +35,10 @@ interface CharactersProps {
   locale: Locale;
   /** Textos de la página y del drawer, ya en el idioma de la ruta. */
   dict: Dictionary["characters"];
+  /** Textos de las tarjetas de conjuros y dotes (el modal que abre «+ Crear» desde la hoja). */
+  cardsDict: Dictionary["cards"];
+  /** Hay sesión: «+ Crear» abre la tarjeta. Sin sesión, invita a ingresar (la búsqueda igual anda, con la SRD). */
+  signedIn: boolean;
   /**
    * Personaje guardado que se abre (`/personajes/{id}`): su hoja ya calculada, su resumen, su id en la base y el
    * catálogo de sus conjuros y dotes (para que guardar conserve los ids).
@@ -40,7 +46,7 @@ interface CharactersProps {
   saved?: { id: string; values: SheetValues; summary: string; catalog: Catalog };
 }
 
-export function Characters({ initialOpen = false, locale, dict, saved }: CharactersProps) {
+export function Characters({ initialOpen = false, locale, dict, cardsDict, signedIn, saved }: CharactersProps) {
   const [open, setOpen] = useState(initialOpen);
   const [values, setValues] = useState<SheetValues>(saved?.values ?? {});
   // Cambiar la key remonta la hoja con los valores nuevos como estado inicial.
@@ -54,8 +60,45 @@ export function Characters({ initialOpen = false, locale, dict, saved }: Charact
   const formId = useId();
   // Id en la base del personaje abierto: sin id, "Guardar" crea; con id, reemplaza.
   const [savedId, setSavedId] = useState<string | null>(saved?.id ?? null);
-  // Con qué catálogo se calculó la hoja abierta. Una hoja nueva (en blanco o generada) todavía no tiene.
-  const [catalog, setCatalog] = useState<Catalog | undefined>(saved?.catalog);
+  // Conjuros y dotes de la base que la hoja conoce: los del personaje guardado y los que se eligen en el buscador.
+  // Solo crece (también con una hoja nueva): al guardar, las filas que apuntan a uno de estos van como id; si se
+  // vaciara, una fila ya elegida pasaría a copia en línea. Las entradas de más no hacen daño.
+  const [catalog, setCatalog] = useState<Catalog>(saved?.catalog ?? {});
+  // El modal de «+ Crear» del buscador: la promesa que espera `create` se resuelve al guardar o al cerrar.
+  const [cardAsk, setCardAsk] = useState<{ request: CardRequest; resolve: (r: { id: number; info: CatalogInfo } | null) => void } | null>(
+    null,
+  );
+  const picker = useMemo<CatalogPicker>(() => {
+    const remember = (kind: CatalogKind, id: number, info: CatalogInfo) =>
+      setCatalog((c) =>
+        kind === "spell"
+          ? { ...c, spells: { ...c.spells, [id]: info as SpellInfo } }
+          : { ...c, feats: { ...c.feats, [id]: info as FeatInfo } },
+      );
+    return {
+      search: (kind, query) => searchCatalog(kind, query, locale),
+      pick: async (kind, id) => {
+        const info = await readCatalogEntry(kind, id, locale);
+        if (info) remember(kind, id, info);
+        return info;
+      },
+      create: (kind, name) =>
+        new Promise((resolve) =>
+          setCardAsk({
+            request: { kind, name },
+            resolve: (result) => {
+              if (result) remember(kind, result.id, result.info);
+              resolve(result);
+            },
+          }),
+        ),
+    };
+  }, [locale]);
+
+  function finishCard(saved: SavedCard | null) {
+    cardAsk?.resolve(saved && { id: saved.id, info: saved.info });
+    setCardAsk(null);
+  }
   // Listas de la SRD para la hoja: clases, subclases, especies, trasfondos (se puede escribir otra: homebrew),
   // y tamaño, alineamiento y atributo de lanzamiento (cerradas).
   const options = useMemo(() => sheetOptions(locale), [locale]);
@@ -68,9 +111,8 @@ export function Characters({ initialOpen = false, locale, dict, saved }: Charact
     setValues(next);
     setVersion((n) => n + 1);
     setSummary(text);
-    // Una hoja nueva es otro personaje.
+    // Una hoja nueva es otro personaje (el catálogo se queda: ver arriba).
     setSavedId(null);
-    setCatalog(undefined);
     setSaveStatus(null);
     setJustSaved(false);
   }
@@ -186,12 +228,22 @@ export function Characters({ initialOpen = false, locale, dict, saved }: Charact
           initial={values}
           locale={locale}
           options={options}
+          catalogPicker={picker}
           onValuesChange={(next) => {
             sheetRef.current = next;
           }}
           style={{ display: "flex", flexDirection: "column", gap: 32 }}
         />
       </main>
+
+      <CardDialog
+        request={cardAsk?.request ?? null}
+        locale={locale}
+        dict={cardsDict}
+        signedIn={signedIn}
+        onSaved={finishCard}
+        onClose={() => finishCard(null)}
+      />
 
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="right">
