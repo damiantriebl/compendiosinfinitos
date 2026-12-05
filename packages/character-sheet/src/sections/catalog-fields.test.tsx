@@ -119,6 +119,19 @@ describe("spell name with a catalog picker", () => {
     await waitFor(() => expect(picker.pick).toHaveBeenCalledWith("spell", 21));
   });
 
+  it("rows near the bottom of the page open the list upward (the page clips what overflows)", async () => {
+    const last = FIELDS_BY_KEY["cantrips_and_spells.30.name"]!;
+    render(
+      <WithSheet catalogPicker={fakePicker()}>
+        {renderSpells(NAME, "es")}
+        {renderSpells(last, "es")}
+      </WithSheet>,
+    );
+    const [top, bottom] = screen.getAllByRole("listbox", { hidden: true });
+    expect(top!.closest(".sheet-catalog")?.hasAttribute("data-up")).toBe(false);
+    expect(bottom!.closest(".sheet-catalog")?.hasAttribute("data-up")).toBe(true);
+  });
+
   it("a failed search still offers to create", async () => {
     renderSpellName(fakePicker({ search: vi.fn(async () => Promise.reject(new Error("red"))) }));
     fireEvent.change(spellInput(), { target: { value: "algo" } });
@@ -155,6 +168,16 @@ describe("feats with a catalog picker", () => {
     fireEvent.click(await screen.findByRole("option", { name: "+ Crear dote «Cazador»" }));
     await waitFor(() => expect(readState().feats).toBe("Cazador"));
     expect(readState()[FEAT_REFS_KEY]).toBe(JSON.stringify({ Cazador: 1000006 }));
+  });
+
+  it("the panel opens upward from the right edge of the feats box (it sits at the bottom corner of the page)", () => {
+    renderFeats(fakePicker());
+    fireEvent.click(screen.getByRole("button", { name: "Agregar dote" }));
+    const popover = screen.getByRole("dialog", { name: "Agregar dote" }).parentElement!;
+    expect(popover.style.bottom).not.toBe("");
+    expect(popover.style.right).not.toBe("");
+    expect(popover.style.top).toBe("");
+    expect(popover.style.left).toBe("");
   });
 
   it("no add button without a picker or when read-only", () => {

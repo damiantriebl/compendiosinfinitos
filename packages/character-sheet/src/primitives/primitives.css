@@ -592,10 +592,24 @@
   font-size: 0.85em;
 }
 
-/* El buscador del panel no tiene bbox: alto propio. */
+/* El buscador del panel no tiene bbox: alto propio (no el 100% del combo, que acá también contiene la lista). */
 .sheet-catalog-dialog .sheet-combo {
   width: 100%;
+}
+.sheet-catalog-dialog .sheet-combo__input {
+  height: auto;
   min-height: 1.9em;
+}
+/* En las últimas filas la lista abre hacia arriba: la página corta lo que se sale por abajo. */
+.sheet-catalog[data-up] .sheet-combo__list {
+  top: auto;
+  bottom: calc(100% + 1 * var(--sheet-pt));
+}
+/* En el panel de dotes la lista va dentro del panel, que abre hacia arriba y crece con los resultados. */
+.sheet-catalog-dialog .sheet-combo__list {
+  position: static;
+  margin-top: calc(2 * var(--sheet-pt));
+  box-shadow: none;
 }
 .sheet-catalog-dialog .sheet-combo__input {
   font-size: inherit;

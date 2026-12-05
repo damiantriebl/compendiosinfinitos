@@ -23,7 +23,7 @@ import {
   type CatalogKind,
   type CatalogPicker,
 } from "../catalog";
-import { pt } from "../measurements";
+import { PAGE_HEIGHT, PAGE_WIDTH, pt } from "../measurements";
 import { asText, fontSize, joinClasses, positionStyle } from "../primitives/controls-common";
 import { TextArea } from "../primitives/text-area";
 import { TextField } from "../primitives/text-field";
@@ -38,7 +38,7 @@ const TEXT = {
   createFeat: { es: "+ Crear dote «{name}»", en: "+ Create feat “{name}”", pt: "+ Criar talento «{name}»" },
   addFeat: { es: "Agregar dote", en: "Add feat", pt: "Adicionar talento" },
   searchFeat: { es: "Buscar dote", en: "Search feats", pt: "Buscar talento" },
-  mine: { es: "Mi tarjeta", en: "My card", pt: "Meu cartão" },
+  mine: { es: "Mi tarjeta", en: "My card", pt: "Minha carta" },
   cantrip: { es: "Truco", en: "Cantrip", pt: "Truque" },
   level: { es: "Nivel {n}", en: "Level {n}", pt: "Nível {n}" },
 } as const satisfies Record<string, Localized>;
@@ -229,6 +229,9 @@ function CatalogList({
 
 const SPELL_ROW = /^cantrips_and_spells\.(\d+)\.name$/;
 
+/** Alto máximo de la lista, en pt (el `max-height` de `.sheet-combo__list`), más el margen hasta el input. */
+const LIST_HEIGHT = 112;
+
 /**
  * Nombre de un conjuro (`cantrips_and_spells.N.name`). Con picker y hoja editable, escribir busca; elegir llena la
  * fila entera (nivel, tiempo, alcance, C/R/M y duración en notas) y recuerda el id. Si no, es un `TextField`.
@@ -259,6 +262,9 @@ function SpellSearch({
   const latest = useLatest(values);
   const text = asText(values[field.key]);
   const label = ariaLabel ?? field.label;
+  // La página corta lo que se sale (`overflow: hidden`): en las últimas filas la lista abre hacia arriba.
+  const [, y, , h] = field.bbox;
+  const up = y + h + LIST_HEIGHT > PAGE_HEIGHT;
 
   const combo = useCatalogCombobox("spell", picker, (id, info) => {
     for (const [key, value] of Object.entries(spellRowValues(row, asSpellInfo(info), locale))) setValue(key, value);
@@ -268,6 +274,7 @@ function SpellSearch({
   return (
     <div
       className={joinClasses("sheet-combo", "sheet-catalog", combo.expanded && "sheet-combo--open")}
+      data-up={up || undefined}
       style={positionStyle(field, true)}
     >
       <input
@@ -340,7 +347,9 @@ function AddFeat({ field, picker }: { field: Field; picker: CatalogPicker }) {
         onClick={() => setOpen((o) => !o)}
       />
       {open && (
-        <div className="sheet-catalog-popover" style={{ left: pt(x), top: pt(y + ADD_BUTTON + 3), width: pt(w) }}>
+        // La caja de dotes está en la esquina de abajo a la derecha y la página corta lo que se sale: el panel abre
+        // hacia arriba, alineado al borde derecho de la caja.
+        <div className="sheet-catalog-popover" style={{ right: pt(PAGE_WIDTH - x - w), bottom: pt(PAGE_HEIGHT - y + 1), width: pt(w) }}>
           <FeatDialog field={field} picker={picker} label={label} anchor={button.current} onClose={close} />
         </div>
       )}
