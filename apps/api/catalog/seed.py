@@ -24,7 +24,8 @@ def _upsert(session: Session, model: type, rows: list[dict[str, Any]]) -> None:
     if not rows:
         return
     statement = insert(model).values(rows)
-    updates = {c.name: statement.excluded[c.name] for c in model.__table__.columns if c.name != "id"}
+    # Solo las columnas del archivo: lo que el seed no trae (dueño, fechas, campos de tarjeta) no se pisa.
+    updates = {name: statement.excluded[name] for name in rows[0] if name != "id"}
     session.execute(statement.on_conflict_do_update(index_elements=["id"], set_=updates))
 
 

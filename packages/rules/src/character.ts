@@ -4,7 +4,7 @@ import { formatDistance } from "./format";
 import { SENSES } from "./monster";
 import { asInt, asList, asObject, asText, findId, readAbility, readAlignment, readDice, withSign } from "./normalize";
 import {
-  idByName, readFeatRefs, readSpellRefs, readTraits, traitFromLine, traitsAsText, idsOf,
+  idByName, readFeatRefs, readSheetRefs, readSpellRefs, readTraits, sameName, traitFromLine, traitsAsText, idsOf,
   type Catalog, type FeatInfo, type FeatRef, type SpellInfo, type SpellRef, type TraitPayload,
 } from "./refs";
 import {
@@ -44,6 +44,15 @@ export interface HomebrewClass { hitDie: HitDie; saves: Ability[]; spellcasting?
  * saliendo de los campos visibles; esto solo agrega lo que la hoja no tiene dónde mostrar.
  */
 export const SHEET_CLASS_DATA_KEY = "extra.class_data";
+
+/**
+ * Claves de la hoja con a qué id de la base apunta cada conjuro y cada dote, en JSON: `{ "<fila>": id }` para los
+ * conjuros y `{ "<nombre>": id }` para las dotes. Así una tarjeta del usuario que se llama igual que una de la SRD no
+ * se confunde con ella al guardar (`docs/specs/user-cards.md`). Si se cambia el nombre de la fila, la referencia deja
+ * de valer y la fila vuelve a homebrew.
+ */
+export const SHEET_SPELL_REFS_KEY = "extra.spell_refs";
+export const SHEET_FEAT_REFS_KEY = "extra.feat_refs";
 
 export interface CharacterPayload extends CreaturePayload {
   name: string;
@@ -400,13 +409,16 @@ export class Character extends Creature {
     // Las salvaciones tildadas viajan todas: las de la clase se descartan solas al comparar en `toJSON`.
     const saves = ABILITIES.filter((a) => v[`${a.toLowerCase()}.save_prof`] === true);
     const lines = (k: string) => (s(k) ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
+    // Primero, a qué id apunta la fila (si el nombre sigue siendo ese); si no, el nombre en el catálogo.
     const spellId = idByName(catalog.spells);
+    const spellRefs = readSheetRefs(s(SHEET_SPELL_REFS_KEY));
     const spells: SpellRef[] = [];
     for (let i = 1; i <= SPELL_ROWS; i++) {
       const row = `cantrips_and_spells.${i}`;
       const spellName = s(`${row}.name`);
       if (!spellName) continue;
-      const id = spellId(spellName);
+      const ref = spellRefs[String(i)];
+      const id = (ref !== undefined && sameName(catalog.spells?.[ref]?.name, spellName) ? ref : undefined) ?? spellId(spellName);
       if (id !== undefined) {
         spells.push(id);
         continue;
@@ -447,7 +459,12 @@ export class Character extends Creature {
       .map((n) => findId(WEAPONS, n, locale) ?? n);
     const species = s("species");
     const split = (k: string) => asList(s(k));
-    const featId = idByName(catalog.feats);
+    const featByName = idByName(catalog.feats);
+    const featRefs = readSheetRefs(s(SHEET_FEAT_REFS_KEY));
+    const featId = (name: string) => {
+      const ref = featRefs[name];
+      return (ref !== undefined && sameName(catalog.feats?.[ref]?.name, name) ? ref : undefined) ?? featByName(name);
+    };
     return Character.fromPayload({
       name: s("name"), species: (species && findId(SPECIES, species, locale)) ?? species, bg: (s("background") && findId(BACKGROUNDS, s("background"), locale)) ?? s("background"), ...classFields,
       abilities, prof, expertise, saves, weapons, tools: split("tools"), langs: split("languages"),
@@ -723,8 +740,12 @@ export class Character extends Creature {
     put("class_features_col1", traitsAsText(this.traits));
     const feats = this.feats.map((f): FeatInfo => (typeof f === "number" ? (catalog.feats?.[f] ?? { name: String(f) }) : f));
     put("feats", traitsAsText(feats));
+    const featRefs = Object.fromEntries(this.feats.flatMap((f, i) => (typeof f === "number" ? [[feats[i]!.name, f]] : [])));
+    if (Object.keys(featRefs).length) put(SHEET_FEAT_REFS_KEY, JSON.stringify(featRefs));
+    const spellRefs: Record<string, number> = {};
     this.spells.slice(0, SPELL_ROWS).forEach((ref, i) => {
       const row = `cantrips_and_spells.${i + 1}`;
+      if (typeof ref === "number") spellRefs[i + 1] = ref;
       const spell: Partial<SpellInfo> & { name: string } = typeof ref === "number" ? (catalog.spells?.[ref] ?? { name: String(ref) }) : ref;
       put(`${row}.name`, spell.name);
       put(`${row}.level`, spell.lvl === undefined ? undefined : spell.lvl === 0 ? CANTRIP_MARK[locale] : spell.lvl);
@@ -735,6 +756,7 @@ export class Character extends Creature {
       put(`${row}.material`, spell.mat === true);
       put(`${row}.notes`, spell.notes);
     });
+    if (Object.keys(spellRefs).length) put(SHEET_SPELL_REFS_KEY, JSON.stringify(spellRefs));
     const darkvision = species.darkvision
       ? `${SENSES.darkvision[locale]} (${formatDistance(species.darkvision, locale)}).\n`
       : "";

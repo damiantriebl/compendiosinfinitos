@@ -15,9 +15,9 @@ claves públicas de esa instancia y obtiene un `AuthUser`. No hay usuarios propi
 
 | Archivo | Exporta | Lo usan |
 | --- | --- | --- |
-| `auth/__init__.py` | Reexporta `AuthUnavailable`, `AuthUser`, `CurrentUser`, `InvalidToken`, `TokenVerifier`, `get_current_user`, `get_token_verifier` | `accounts/routes.py`, `accounts/deps.py`, `characters/routes.py`, `tests/*` |
+| `auth/__init__.py` | Reexporta `AuthUnavailable`, `AuthUser`, `CurrentUser`, `OptionalUser`, `InvalidToken`, `TokenVerifier`, `get_current_user`, `get_optional_user`, `get_token_verifier` | `accounts/routes.py`, `accounts/deps.py`, `characters/routes.py`, `catalog/routes.py`, `tests/*` |
 | `auth/tokens.py` | `TokenVerifier`, `AuthUser`, `InvalidToken`, `AuthUnavailable`, `auth_origin`, `jwks_url`, `CLOCK_LEEWAY_SECONDS`, protocolos `KeySource` y `SigningKey` | `auth/deps.py`, `tests/test_auth.py` |
-| `auth/deps.py` | `get_token_verifier`, `get_current_user`, `CurrentUser` | Rutas y tests |
+| `auth/deps.py` | `get_token_verifier`, `get_current_user`, `CurrentUser`, `get_optional_user`, `OptionalUser` | Rutas y tests |
 
 `auth/tokens.py` **no importa `settings`** a propósito: así `tests/test_auth.py` corre sin base de datos (en CI no
 hay `DATABASE_URL` real). `auth/deps.py` importa `settings` dentro de `get_token_verifier`, no al principio.
@@ -144,6 +144,8 @@ sequenceDiagram
 | `get_token_verifier()` | Dependencia que devuelve el verificador configurado. 503 si falta `NEON_AUTH_BASE_URL`. Es una dependencia aparte para que los tests la reemplacen con `app.dependency_overrides` |
 | `get_current_user(credentials, verifier)` | Convierte las excepciones en respuestas HTTP (tabla abajo) |
 | `CurrentUser` | `Annotated[AuthUser, Depends(get_current_user)]` |
+| `get_optional_user(credentials)` | Sin header devuelve `None` **sin pedir el verificador**; con header, llama a `get_current_user(credentials, get_token_verifier())` y responde lo mismo (401, 403, 503) |
+| `OptionalUser` | `Annotated[AuthUser \| None, Depends(get_optional_user)]`. Lo usan las lecturas de `/conjuros` y `/dotes`: públicas, pero con sesión suman las tarjetas propias |
 
 ### Respuestas
 
@@ -199,7 +201,10 @@ función que devuelve el usuario del fixture `current_user`.
 - **Mismo Neon Auth que la base.** `NEON_AUTH_BASE_URL` tiene que ser el Auth del mismo branch: cada branch de Neon
   tiene sus propios usuarios. Ver [deployment](../deployment.md).
 - **503 antes que 401.** Como `get_token_verifier` se resuelve antes de mirar el header, con la variable sin
-  configurar hasta un pedido sin token recibe 503.
+  configurar hasta un pedido sin token recibe 503. `OptionalUser` no tiene este problema: sin token no pide el
+  verificador, así `GET /conjuros` sigue andando sin auth configurada.
+- **`get_optional_user` llama a `get_token_verifier()` directo**, no por `Depends`: reemplazar `get_token_verifier` en
+  `dependency_overrides` no lo alcanza. Los tests reemplazan `get_optional_user` entero (`tests/conftest.py`).
 - **El verificador se crea una vez.** Si se cambia `NEON_AUTH_BASE_URL` en caliente (por ejemplo con `monkeypatch`),
   `_verifier_for` crea otro porque la clave del `lru_cache` es la URL.
 - **No hay revocación.** Un token emitido sigue valiendo hasta su `exp` (15 min + 30 s de margen) aunque se cierre la

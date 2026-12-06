@@ -91,11 +91,13 @@ def login_as(current_user: dict) -> Callable[[uuid.UUID | None], object]:
 def client(session: Session, current_user: dict) -> Iterator[TestClient]:
     """Cliente con sesión iniciada: la verificación del JWT se prueba aparte, en `test_auth.py`."""
     from app import app
-    from auth import get_current_user
+    from auth import get_current_user, get_optional_user
     from db import get_session
 
     app.dependency_overrides[get_session] = lambda: session
     app.dependency_overrides[get_current_user] = lambda: current_user["user"]
+    # Las rutas con sesión opcional (`/conjuros`, `/dotes`) ven al mismo usuario.
+    app.dependency_overrides[get_optional_user] = lambda: current_user["user"]
     with TestClient(app) as test_client:
         yield test_client
     app.dependency_overrides.clear()

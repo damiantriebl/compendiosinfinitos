@@ -8,7 +8,7 @@ import { cache } from "react";
 import { apiFetch, type ApiFetchOptions } from "./api";
 
 /** Tipos de creación. Coincide con `Kind` de `apps/api/library/models.py`. */
-export type LibraryKind = "character";
+export type LibraryKind = "character" | "spell" | "feat";
 
 export interface CharacterDetails {
   species: string;
@@ -16,16 +16,30 @@ export interface CharacterDetails {
   level: number;
 }
 
-export interface LibraryItem {
-  kind: LibraryKind;
-  id: string;
+/** Tarjetas de conjuro y de dote (`docs/specs/user-cards.md`): ids enteros, desde 1.000.000. */
+export interface SpellDetails {
+  level: number;
+  school: string;
+}
+
+export interface FeatDetails {
+  category: string;
+}
+
+interface LibraryItemBase {
   title: string;
-  details: CharacterDetails;
   locale: Locale;
   shared: boolean;
   created_at: string;
   updated_at: string;
 }
+
+export type LibraryItem = LibraryItemBase &
+  (
+    | { kind: "character"; id: string; details: CharacterDetails }
+    | { kind: "spell"; id: number; details: SpellDetails }
+    | { kind: "feat"; id: number; details: FeatDetails }
+  );
 
 /**
  * Los conjuros y dotes de la base que referencia el payload, ya en el idioma pedido: lo que espera
@@ -55,6 +69,9 @@ export interface SavedCharacter {
 /** Ruta de la API de cada tipo (para abrir, compartir y borrar) y su página en la web (ruta canónica). */
 export const KIND_ROUTES: Record<LibraryKind, { api: string; page: string }> = {
   character: { api: "/personajes", page: "/characters" },
+  // Las tarjetas se abren en Arcana con `?editar=spell-<id>` (`cardParam` de `lib/cards.ts`).
+  spell: { api: "/conjuros", page: "/arcana" },
+  feat: { api: "/dotes", page: "/arcana" },
 };
 
 /** Resultado de una lectura: los datos, o por qué no hay (sin sesión, no existe, la API no responde). */
@@ -75,7 +92,9 @@ async function read<T>(path: string, options?: ApiFetchOptions): Promise<Read<T>
   return { ok: true, data: (await res.json()) as T };
 }
 
-export const listLibrary = (limit: number) => read<LibraryItem[]>(`/biblioteca?limit=${limit}`);
+/** Lo último que guardó el usuario; con `kind`, solo de ese tipo. */
+export const listLibrary = (limit: number, kind?: LibraryKind) =>
+  read<LibraryItem[]>(`/biblioteca?limit=${limit}${kind ? `&kind=${kind}` : ""}`);
 
 /**
  * `cache`: la metadata y la página piden lo mismo en un solo render (por eso piden con los mismos argumentos).

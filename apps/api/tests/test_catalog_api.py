@@ -90,7 +90,7 @@ def test_character_read_brings_catalog_in_its_locale(client, seeded, valid_paylo
     assert set(catalog["spells"]) == {"1", "21"}
     assert catalog["spells"]["21"] == {
         "name": "Bola de fuego", "lvl": 3, "time": "1 acción", "range": "45 m",
-        "conc": False, "ritual": False, "mat": True,
+        "conc": False, "ritual": False, "mat": True, "notes": "",
     }
     assert catalog["spells"]["1"]["lvl"] == 0
     assert catalog["feats"]["1"]["name"] == "Alerta"

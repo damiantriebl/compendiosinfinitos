@@ -535,6 +535,86 @@
   outline-offset: max(3px, calc(2 * var(--sheet-pt)));
 }
 
+/* ------------------------------------------ Catálogo (conjuros y dotes) */
+
+/* Cada resultado: el nombre y, más chico, nivel o categoría y de dónde sale (SRD o una tarjeta propia). */
+.sheet-catalog__detail {
+  margin-left: calc(2 * var(--sheet-pt));
+  font-size: 0.82em;
+  font-weight: 400;
+  color: var(--sheet-line);
+}
+/* «+ Crear …» va siempre al final, separado de los resultados. */
+.sheet-catalog__create {
+  font-style: italic;
+}
+.sheet-catalog__create:not(:first-child) {
+  margin-top: calc(1 * var(--sheet-pt));
+  border-top: max(1px, calc(0.5 * var(--sheet-pt))) solid var(--sheet-line-soft);
+}
+
+/* «Agregar dote»: el «+» de los combobox, en la esquina de la caja de dotes. */
+.sheet-catalog__add {
+  z-index: 2;
+  background: var(--sheet-paper);
+  opacity: 0.55;
+  transition: opacity 120ms;
+}
+.sheet-catalog__add:hover,
+.sheet-catalog__add:focus-visible,
+.sheet-catalog__add[aria-expanded="true"] {
+  opacity: 1;
+}
+
+.sheet-catalog-popover {
+  position: absolute;
+  z-index: 30;
+  min-width: 240px;
+}
+
+.sheet-catalog-dialog {
+  box-sizing: border-box;
+  display: grid;
+  gap: calc(3 * var(--sheet-pt));
+  padding: calc(5 * var(--sheet-pt)) calc(6 * var(--sheet-pt));
+  background: var(--sheet-paper);
+  border: max(1px, calc(0.8 * var(--sheet-pt))) solid var(--sheet-ink);
+  box-shadow: 0 calc(3 * var(--sheet-pt)) calc(10 * var(--sheet-pt)) rgb(0 0 0 / 0.2);
+  font-size: max(12px, calc(8 * var(--sheet-pt)));
+  font-weight: 500;
+}
+
+.sheet-catalog-dialog__title {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.85em;
+}
+
+/* El buscador del panel no tiene bbox: alto propio (no el 100% del combo, que acá también contiene la lista). */
+.sheet-catalog-dialog .sheet-combo {
+  width: 100%;
+}
+.sheet-catalog-dialog .sheet-combo__input {
+  height: auto;
+  min-height: 1.9em;
+}
+/* En las últimas filas la lista abre hacia arriba: la página corta lo que se sale por abajo. */
+.sheet-catalog[data-up] .sheet-combo__list {
+  top: auto;
+  bottom: calc(100% + 1 * var(--sheet-pt));
+}
+/* En el panel de dotes la lista va dentro del panel, que abre hacia arriba y crece con los resultados. */
+.sheet-catalog-dialog .sheet-combo__list {
+  position: static;
+  margin-top: calc(2 * var(--sheet-pt));
+  box-shadow: none;
+}
+.sheet-catalog-dialog .sheet-combo__input {
+  font-size: inherit;
+}
+
 /* ----------------------------------------------------------- Impresión */
 
 @media print {
@@ -553,7 +633,9 @@
   .sheet-area__overflow,
   .sheet-combo__buttons,
   .sheet-combo__list,
-  .sheet-class-popover {
+  .sheet-class-popover,
+  .sheet-catalog__add,
+  .sheet-catalog-popover {
     display: none;
   }
   .sheet-class-field {

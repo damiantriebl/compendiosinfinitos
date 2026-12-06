@@ -2,6 +2,7 @@
 
 import { DEFAULT_LOCALE, type Locale } from "@repo/i18n";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import type { CatalogPicker } from "./catalog";
 import type { FieldOption, FieldOptions, FieldValue, SheetValues } from "./types";
 
 interface SheetContextValue {
@@ -23,6 +24,9 @@ const SheetOptionsContext = createContext<FieldOptions>(EMPTY_OPTIONS);
 const NO_OPTIONS: readonly string[] = [];
 const NO_CHOICES: readonly FieldOption[] = [];
 
+/** Buscador de conjuros y dotes. Lo pone quien monta la hoja; sin él, esos campos son texto (`catalog.ts`). */
+const CatalogPickerContext = createContext<CatalogPicker | undefined>(undefined);
+
 /** Estado mínimo de la hoja. T8 suma derivados y overrides manuales sobre esto. */
 export function SheetProvider({
   initial = {},
@@ -30,6 +34,7 @@ export function SheetProvider({
   onValuesChange,
   readOnly = false,
   options = EMPTY_OPTIONS,
+  catalogPicker,
   children,
 }: {
   initial?: SheetValues;
@@ -41,6 +46,8 @@ export function SheetProvider({
   readOnly?: boolean;
   /** Opciones sugeridas por campo (p. ej. `{ class: ["Bárbaro", …] }`): los combobox las muestran. */
   options?: FieldOptions;
+  /** Buscador de conjuros y dotes: el nombre del conjuro pasa a buscar y aparece «Agregar dote». */
+  catalogPicker?: CatalogPicker;
   children: ReactNode;
 }) {
   const [values, setValues] = useState<SheetValues>(initial);
@@ -63,7 +70,9 @@ export function SheetProvider({
     <SheetLocaleContext.Provider value={locale}>
       <SheetReadOnlyContext.Provider value={readOnly}>
         <SheetOptionsContext.Provider value={options}>
-          <SheetContext.Provider value={ctx}>{children}</SheetContext.Provider>
+          <CatalogPickerContext.Provider value={catalogPicker}>
+            <SheetContext.Provider value={ctx}>{children}</SheetContext.Provider>
+          </CatalogPickerContext.Provider>
         </SheetOptionsContext.Provider>
       </SheetReadOnlyContext.Provider>
     </SheetLocaleContext.Provider>
@@ -83,6 +92,11 @@ export function useSheetReadOnly(): boolean {
 /** Todas las opciones que pasó quien monta la hoja (p. ej. para armar listas que dependen de otro campo). */
 export function useSheetOptions(): FieldOptions {
   return useContext(SheetOptionsContext);
+}
+
+/** El buscador de conjuros y dotes, si quien monta la hoja pasó uno. */
+export function useCatalogPicker(): CatalogPicker | undefined {
+  return useContext(CatalogPickerContext);
 }
 
 /** Valores sugeridos para un campo (lista vacía si no hay). */

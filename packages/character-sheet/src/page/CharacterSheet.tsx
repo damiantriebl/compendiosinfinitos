@@ -2,6 +2,7 @@
 
 import type { Locale } from "@repo/i18n";
 import type { CSSProperties, ReactNode } from "react";
+import type { CatalogPicker } from "../catalog";
 import { SheetProvider } from "../state";
 import type { FieldOptions, SheetValues } from "../types";
 import { ControlLayer, type RenderField } from "./ControlLayer";
@@ -17,6 +18,7 @@ export function CharacterSheet({
   onValuesChange,
   readOnly,
   options,
+  catalogPicker,
 }: {
   initial?: SheetValues;
   /** Avisa cada vez que cambian los valores de la hoja. */
@@ -32,10 +34,19 @@ export function CharacterSheet({
   readOnly?: boolean;
   /** Opciones sugeridas por campo (p. ej. las clases), para los combobox. */
   options?: FieldOptions;
+  /** Buscador de conjuros y dotes; sin él, esos campos son texto. */
+  catalogPicker?: CatalogPicker;
 }) {
   return (
     <div className="sheet" style={style}>
-      <SheetProvider initial={initial} locale={locale} onValuesChange={onValuesChange} readOnly={readOnly} options={options}>
+      <SheetProvider
+        initial={initial}
+        locale={locale}
+        onValuesChange={onValuesChange}
+        readOnly={readOnly}
+        options={options}
+        catalogPicker={catalogPicker}
+      >
         <Page number={1} locale={locale} decoration={decoration?.[1]}>
           <ControlLayer page={1} render={render} />
         </Page>

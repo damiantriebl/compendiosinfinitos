@@ -14,6 +14,8 @@ interface ItemActionsProps {
   id: string;
   title: string;
   shared: boolean;
+  /** Se puede compartir por link (los personajes; las tarjetas sueltas, todavía no). */
+  shareable?: boolean;
   /** Página para abrir la creación, ya con el idioma: `/es/personajes/{id}`. */
   openHref: string;
   locale: Locale;
@@ -24,7 +26,7 @@ interface ItemActionsProps {
  * Abrir, compartir, dejar de compartir y eliminar. Después de cada acción la Server Action llama a `refresh()` y la
  * lista se vuelve a leer en el servidor: el estado de "Compartido" sale de la base, no de acá.
  */
-export function ItemActions({ kind, id, title, shared, openHref, locale, dict }: ItemActionsProps) {
+export function ItemActions({ kind, id, title, shared, shareable = true, openHref, locale, dict }: ItemActionsProps) {
   const [pending, startTransition] = useTransition();
   const [confirming, setConfirming] = useState(false);
   const [link, setLink] = useState<string | null>(null);
@@ -92,10 +94,12 @@ export function ItemActions({ kind, id, title, shared, openHref, locale, dict }:
         <Link href={openHref} className={buttonVariants({ size: "sm" })}>
           {dict.open}
         </Link>
-        <Button variant="outline" size="sm" disabled={pending} onClick={share}>
-          {shared ? dict.copy : dict.share}
-        </Button>
-        {shared && (
+        {shareable && (
+          <Button variant="outline" size="sm" disabled={pending} onClick={share}>
+            {shared ? dict.copy : dict.share}
+          </Button>
+        )}
+        {shareable && shared && (
           <Button variant="ghost" size="sm" disabled={pending} onClick={() => run(() => unshareItem(kind, id, locale), () => setLink(null))}>
             {dict.unshare}
           </Button>

@@ -1,89 +1,337 @@
 """Rutas del catálogo: `/conjuros` y `/dotes`. Rutas y parámetros en español; claves JSON en inglés.
 
+- **Lectura** con sesión opcional: sin sesión se ve la SRD; con sesión, la SRD y las tarjetas propias (`mine`). Una
+  tarjeta ajena responde 404, igual que un id que no existe.
+- **Escritura** (tarjetas, `docs/specs/user-cards.md`): pide sesión y solo toca las tarjetas propias. La SRD no se
+  edita por la API.
+
 El orden de `/conjuros` por `(level, id)` es parte del contrato: el generador arma con esa lista el `enum` de
 candidatos, y si el orden cambiara entre pedidos, la gramática no se podría cachear.
 """
 
-from typing import Annotated
+import uuid
+from typing import Annotated, Any
 
 from fastapi import APIRouter, HTTPException, Query, status
-from sqlmodel import col, select
+from sqlmodel import Session, col, delete, func, select
 
-from characters.models import Locale
-from db import SessionDep
+from accounts.quota import ensure_account
+from auth import AuthUser, CurrentUser, OptionalUser
+from characters.models import Character, Locale, utc_now
+from db import SessionDep, like_pattern
 
-from .models import Feat, FeatRead, FeatSummary, Spell, SpellClass, SpellRead, SpellSummary, localized
+from .lookup import feat_info, spell_info, visible_to
+from .models import (
+    CARD_SOURCE,
+    Feat,
+    FeatCardIn,
+    FeatRead,
+    FeatSummary,
+    Spell,
+    SpellCardIn,
+    SpellClass,
+    SpellRead,
+    SpellSummary,
+    localized,
+)
 
 spells_router = APIRouter(prefix="/conjuros", tags=["catalog"])
 feats_router = APIRouter(prefix="/dotes", tags=["catalog"])
 
+# Tope de tarjetas por tipo y por usuario.
+MAX_CARDS_PER_KIND = 500
+
 LocaleQuery = Annotated[Locale, Query(description="Idioma de los textos; si falta la traducción, sale en inglés.")]
+SearchQuery = Annotated[
+    str | None, Query(min_length=1, max_length=80, description="Parte del nombre, sin distinguir mayúsculas ni acentos.")
+]
+LimitQuery = Annotated[int | None, Query(ge=1, le=200, description="Cuántos resultados como máximo.")]
+
+SPELL_NOT_FOUND = "Conjuro no encontrado."
+FEAT_NOT_FOUND = "Dote no encontrada."
 
 
-def _spell_summary(spell: Spell, locale: Locale) -> SpellSummary:
-    return SpellSummary(id=spell.id, level=spell.level, name=localized(spell.names, locale) or "", school=spell.school)
+# ── Ayudas comunes ──────────────────────────────────────────
+
+
+def _mine(row: Spell | Feat, user: AuthUser | None) -> bool:
+    return user is not None and row.owner_id == user.id
+
+
+def _owner_of(user: AuthUser | None) -> uuid.UUID | None:
+    return user.id if user else None
+
+
+def _name_matches(model: type[Spell] | type[Feat], locale: Locale, text: str) -> Any:
+    """El nombre en el idioma pedido (o en el de la tarjeta, o en inglés) contiene `text`, sin mayúsculas ni acentos.
+
+    Una tarjeta tiene una sola clave de idioma: sin el `coalesce` con `locale` de la fila, mi tarjeta en español no
+    aparecería buscando desde `/en`.
+    """
+    names = col(model.names)
+    name = func.coalesce(names.op("->>")(locale.value), names.op("->>")(col(model.locale)), names.op("->>")("en"))
+    return func.unaccent(name).ilike(func.unaccent(like_pattern(text)), escape="\\")
+
+
+def _visible_or_404[T: (Spell, Feat)](session: Session, model: type[T], row_id: int, user: AuthUser | None, detail: str) -> T:
+    row = session.get(model, row_id)
+    if row is None or (row.owner_id is not None and not _mine(row, user)):
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=detail)
+    return row
+
+
+def _own_card_or_404[T: (Spell, Feat)](session: Session, model: type[T], row_id: int, user: AuthUser, detail: str) -> T:
+    """Una tarjeta propia. La SRD y las tarjetas ajenas dan 404: no se editan ni se borran."""
+    row = session.get(model, row_id)
+    if row is None or not _mine(row, user):
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=detail)
+    return row
+
+
+def _check_card_limit(session: Session, model: type[Spell] | type[Feat], owner_id: uuid.UUID) -> None:
+    count = session.exec(select(func.count()).select_from(model).where(model.owner_id == owner_id)).one()
+    if count >= MAX_CARDS_PER_KIND:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=f"Llegaste al máximo de {MAX_CARDS_PER_KIND} tarjetas de este tipo. Borrá alguna para crear otra.",
+        )
+
+
+def _texts(locale: Locale, text: str | None) -> dict[str, str] | None:
+    """Un texto de tarjeta: una sola clave, la del idioma en que se escribió. Vacío es `None`."""
+    return {locale.value: text} if text else None
+
+
+def _inline_copy_in_characters(session: Session, owner_id: uuid.UUID, field: str, card_id: int, copy: dict) -> None:
+    """Antes de borrar una tarjeta: en los personajes del dueño, su id pasa a la copia en línea (homebrew). Así no
+    queda un id suelto. No toca `updated_at`: la hoja se ve igual."""
+    query = select(Character).where(Character.owner_id == owner_id, col(Character.payload)[field].contains([card_id]))
+    for character in session.exec(query).all():
+        refs = character.payload.get(field) or []
+        swapped = [copy if (r == card_id and not isinstance(r, bool)) else r for r in refs]
+        # Un dict nuevo: SQLAlchemy no ve los cambios adentro de un JSONB.
+        character.payload = {**character.payload, field: swapped}
+        session.add(character)
+
+
+# ── Conjuros ────────────────────────────────────────────────
+
+
+def _spell_summary(spell: Spell, locale: Locale, user: AuthUser | None) -> SpellSummary:
+    return SpellSummary(
+        id=spell.id, level=spell.level, name=localized(spell.names, locale) or "", school=spell.school, mine=_mine(spell, user)
+    )
+
+
+def _spell_read(session: Session, spell: Spell, locale: Locale, user: AuthUser | None) -> SpellRead:
+    classes = session.exec(
+        select(SpellClass.class_id).where(SpellClass.spell_id == spell.id).order_by(col(SpellClass.class_id))
+    ).all()
+    return SpellRead(
+        **_spell_summary(spell, locale, user).model_dump(),
+        description=localized(spell.descriptions, locale) or "",
+        casting_time=localized(spell.casting_time, locale) or "",
+        range=localized(spell.range, locale) or "",
+        duration=localized(spell.duration, locale),
+        verbal=spell.verbal,
+        somatic=spell.somatic,
+        concentration=spell.concentration,
+        ritual=spell.ritual,
+        material=spell.material,
+        material_text=localized(spell.material_text, locale),
+        higher_levels=localized(spell.higher_levels, locale),
+        classes=list(classes),
+        source=spell.source,
+        locale=spell.locale,
+    )
+
+
+def _spell_columns(body: SpellCardIn) -> dict[str, Any]:
+    loc = body.locale
+    return {
+        "level": body.level,
+        "school": body.school.value,
+        "names": _texts(loc, body.name),
+        "descriptions": _texts(loc, body.description),
+        "casting_time": _texts(loc, body.casting_time),
+        "range": _texts(loc, body.range),
+        "duration": _texts(loc, body.duration),
+        "material_text": _texts(loc, body.material_text) if body.material else None,
+        "higher_levels": _texts(loc, body.higher_levels),
+        "verbal": body.verbal,
+        "somatic": body.somatic,
+        "material": body.material,
+        "concentration": body.concentration,
+        "ritual": body.ritual,
+        "locale": loc.value,
+    }
+
+
+def _set_spell_classes(session: Session, spell_id: int, classes: list) -> None:
+    session.exec(delete(SpellClass).where(col(SpellClass.spell_id) == spell_id))
+    for class_id in classes:
+        session.add(SpellClass(spell_id=spell_id, class_id=class_id.value))
+
+
+def _spell_inline(spell: Spell) -> dict[str, Any]:
+    """La tarjeta como homebrew en línea (`SpellInfo` de `refs.ts`), en su idioma. Solo lo que tiene valor."""
+    info = spell_info(spell, Locale(spell.locale or Locale.en))
+    inline: dict[str, Any] = {"name": info.name, "lvl": info.lvl}
+    for key in ("time", "range"):
+        if getattr(info, key):
+            inline[key] = getattr(info, key)
+    for key in ("conc", "ritual", "mat"):
+        if getattr(info, key):
+            inline[key] = True
+    if info.notes:
+        inline["notes"] = info.notes
+    return inline
 
 
 @spells_router.get("", response_model=list[SpellSummary])
 def list_spells(
     session: SessionDep,
+    user: OptionalUser,
+    q: SearchQuery = None,
     clase: Annotated[str | None, Query(max_length=20, description="Id de clase en inglés: `druid`.")] = None,
     nivel_max: Annotated[int | None, Query(ge=0, le=9, description="Nivel máximo de conjuro; 0 = solo trucos.")] = None,
+    limite: LimitQuery = None,
     locale: LocaleQuery = Locale.es,
 ) -> list[SpellSummary]:
-    query = select(Spell)
+    query = select(Spell).where(visible_to(Spell, _owner_of(user)))
+    if q:
+        query = query.where(_name_matches(Spell, locale, q))
     if clase:
         query = query.join(SpellClass, col(SpellClass.spell_id) == col(Spell.id)).where(SpellClass.class_id == clase)
     if nivel_max is not None:
         query = query.where(col(Spell.level) <= nivel_max)
-    query = query.order_by(col(Spell.level), col(Spell.id))
-    return [_spell_summary(spell, locale) for spell in session.exec(query).all()]
+    query = query.order_by(col(Spell.level), col(Spell.id)).limit(limite)
+    return [_spell_summary(spell, locale, user) for spell in session.exec(query).all()]
 
 
 @spells_router.get("/{spell_id}", response_model=SpellRead)
-def read_spell(spell_id: int, session: SessionDep, locale: LocaleQuery = Locale.es) -> SpellRead:
-    spell = session.get(Spell, spell_id)
-    if spell is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Conjuro no encontrado.")
-    classes = session.exec(
-        select(SpellClass.class_id).where(SpellClass.spell_id == spell_id).order_by(col(SpellClass.class_id))
-    ).all()
-    return SpellRead(
-        **_spell_summary(spell, locale).model_dump(),
-        description=localized(spell.descriptions, locale) or "",
-        casting_time=localized(spell.casting_time, locale) or "",
-        range=localized(spell.range, locale) or "",
-        concentration=spell.concentration,
-        ritual=spell.ritual,
-        material=spell.material,
-        classes=list(classes),
-        source=spell.source,
+def read_spell(spell_id: int, session: SessionDep, user: OptionalUser, locale: LocaleQuery = Locale.es) -> SpellRead:
+    return _spell_read(session, _visible_or_404(session, Spell, spell_id, user, SPELL_NOT_FOUND), locale, user)
+
+
+@spells_router.post("", status_code=status.HTTP_201_CREATED, response_model=SpellRead)
+def create_spell(body: SpellCardIn, user: CurrentUser, session: SessionDep) -> SpellRead:
+    now = utc_now()
+    # La cuenta tiene que existir antes por la FK de `owner_id`.
+    ensure_account(session, user.id, now)
+    _check_card_limit(session, Spell, user.id)
+    spell = Spell(**_spell_columns(body), owner_id=user.id, source=CARD_SOURCE, created_at=now, updated_at=now)
+    session.add(spell)
+    session.flush()
+    _set_spell_classes(session, spell.id, body.classes)
+    session.commit()
+    session.refresh(spell)
+    return _spell_read(session, spell, body.locale, user)
+
+
+@spells_router.put("/{spell_id}", response_model=SpellRead)
+def replace_spell(spell_id: int, body: SpellCardIn, user: CurrentUser, session: SessionDep) -> SpellRead:
+    spell = _own_card_or_404(session, Spell, spell_id, user, SPELL_NOT_FOUND)
+    spell.sqlmodel_update({**_spell_columns(body), "updated_at": utc_now()})
+    session.add(spell)
+    _set_spell_classes(session, spell_id, body.classes)
+    session.commit()
+    session.refresh(spell)
+    return _spell_read(session, spell, body.locale, user)
+
+
+@spells_router.delete("/{spell_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_spell(spell_id: int, user: CurrentUser, session: SessionDep) -> None:
+    spell = _own_card_or_404(session, Spell, spell_id, user, SPELL_NOT_FOUND)
+    _inline_copy_in_characters(session, user.id, "spells", spell_id, _spell_inline(spell))
+    session.delete(spell)
+    session.commit()
+
+
+# ── Dotes ───────────────────────────────────────────────────
+
+
+def _feat_summary(feat: Feat, locale: Locale, user: AuthUser | None) -> FeatSummary:
+    return FeatSummary(id=feat.id, category=feat.category, name=localized(feat.names, locale) or "", mine=_mine(feat, user))
+
+
+def _feat_read(feat: Feat, locale: Locale, user: AuthUser | None) -> FeatRead:
+    return FeatRead(
+        **_feat_summary(feat, locale, user).model_dump(),
+        description=localized(feat.descriptions, locale) or "",
+        prerequisite=localized(feat.prerequisite, locale),
+        repeatable=feat.repeatable,
+        source=feat.source,
+        locale=feat.locale,
     )
+
+
+def _feat_columns(body: FeatCardIn) -> dict[str, Any]:
+    loc = body.locale
+    return {
+        "category": body.category.value,
+        "names": _texts(loc, body.name),
+        "descriptions": _texts(loc, body.description),
+        "prerequisite": _texts(loc, body.prerequisite),
+        "repeatable": body.repeatable,
+        "locale": loc.value,
+    }
+
+
+def _feat_inline(feat: Feat) -> dict[str, Any]:
+    """La tarjeta como homebrew en línea (`FeatInfo` de `refs.ts`), en su idioma."""
+    info = feat_info(feat, Locale(feat.locale or Locale.en))
+    return {"name": info.name, "desc": info.desc} if info.desc else {"name": info.name}
 
 
 @feats_router.get("", response_model=list[FeatSummary])
 def list_feats(
     session: SessionDep,
+    user: OptionalUser,
+    q: SearchQuery = None,
     categoria: Annotated[str | None, Query(max_length=20, description="`origin`, `general`, `fighting_style` o `epic_boon`.")] = None,
+    limite: LimitQuery = None,
     locale: LocaleQuery = Locale.es,
 ) -> list[FeatSummary]:
-    query = select(Feat)
+    query = select(Feat).where(visible_to(Feat, _owner_of(user)))
+    if q:
+        query = query.where(_name_matches(Feat, locale, q))
     if categoria:
         query = query.where(Feat.category == categoria)
-    query = query.order_by(col(Feat.id))
-    return [FeatSummary(id=f.id, category=f.category, name=localized(f.names, locale) or "") for f in session.exec(query).all()]
+    query = query.order_by(col(Feat.id)).limit(limite)
+    return [_feat_summary(f, locale, user) for f in session.exec(query).all()]
 
 
 @feats_router.get("/{feat_id}", response_model=FeatRead)
-def read_feat(feat_id: int, session: SessionDep, locale: LocaleQuery = Locale.es) -> FeatRead:
-    feat = session.get(Feat, feat_id)
-    if feat is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Dote no encontrada.")
-    return FeatRead(
-        id=feat.id,
-        category=feat.category,
-        name=localized(feat.names, locale) or "",
-        description=localized(feat.descriptions, locale) or "",
-        prerequisite=localized(feat.prerequisite, locale),
-        source=feat.source,
-    )
+def read_feat(feat_id: int, session: SessionDep, user: OptionalUser, locale: LocaleQuery = Locale.es) -> FeatRead:
+    return _feat_read(_visible_or_404(session, Feat, feat_id, user, FEAT_NOT_FOUND), locale, user)
+
+
+@feats_router.post("", status_code=status.HTTP_201_CREATED, response_model=FeatRead)
+def create_feat(body: FeatCardIn, user: CurrentUser, session: SessionDep) -> FeatRead:
+    now = utc_now()
+    ensure_account(session, user.id, now)
+    _check_card_limit(session, Feat, user.id)
+    feat = Feat(**_feat_columns(body), owner_id=user.id, source=CARD_SOURCE, created_at=now, updated_at=now)
+    session.add(feat)
+    session.commit()
+    session.refresh(feat)
+    return _feat_read(feat, body.locale, user)
+
+
+@feats_router.put("/{feat_id}", response_model=FeatRead)
+def replace_feat(feat_id: int, body: FeatCardIn, user: CurrentUser, session: SessionDep) -> FeatRead:
+    feat = _own_card_or_404(session, Feat, feat_id, user, FEAT_NOT_FOUND)
+    feat.sqlmodel_update({**_feat_columns(body), "updated_at": utc_now()})
+    session.add(feat)
+    session.commit()
+    session.refresh(feat)
+    return _feat_read(feat, body.locale, user)
+
+
+@feats_router.delete("/{feat_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_feat(feat_id: int, user: CurrentUser, session: SessionDep) -> None:
+    feat = _own_card_or_404(session, Feat, feat_id, user, FEAT_NOT_FOUND)
+    _inline_copy_in_characters(session, user.id, "feats", feat_id, _feat_inline(feat))
+    session.delete(feat)
+    session.commit()

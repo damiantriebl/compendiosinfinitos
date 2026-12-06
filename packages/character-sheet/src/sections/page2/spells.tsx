@@ -13,6 +13,7 @@ import { accessibleName } from "../../localization";
 import { useSheetLocale } from "../../state";
 import { TextField } from "../../primitives/text-field";
 import { typedControl } from "../typed-control";
+import { SpellNameField } from "../catalog-fields";
 import { Box, Caption, fitSize, Heading } from "../../primitives/decoration";
 import { Marker } from "../../primitives/marker";
 import { decorative, diamondPath, lineFill, lineStroke, r2, softStroke } from "../../primitives/svg-common";
@@ -245,5 +246,7 @@ export function renderSpells(field: Field, locale: Locale = DEFAULT_LOCALE): Rea
   if (field.key.endsWith(".level")) {
     return typedControl(field, aria, locale, { line: true, size: 7 }) ?? <TextField field={field} ariaLabel={aria} line number size={7} />;
   }
+  // El nombre busca en el catálogo si quien monta la hoja pasó un `catalogPicker`.
+  if (field.key.endsWith(".name")) return <SpellNameField field={field} ariaLabel={aria} size={6.5} />;
   return <TextField field={field} ariaLabel={aria} line size={6.5} />;
 }

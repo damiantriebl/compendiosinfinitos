@@ -1,10 +1,11 @@
-import { GENERATE_PARAM, HTML_LANG, href, type Locale } from "@repo/i18n";
+import { EDIT_PARAM, GENERATE_PARAM, HTML_LANG, href, type Locale } from "@repo/i18n";
 import { CLASSES, SPECIES } from "@repo/rules";
 import { buttonVariants } from "@repo/ui/components/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@repo/ui/components/card";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { cardParam } from "../../../lib/cards";
 import { KIND_ROUTES, listLibrary, type CharacterDetails, type LibraryItem, type LibraryKind } from "../../../lib/library";
 import { TOMES, type TomeId } from "../_compendium/tomes";
 import { getDictionary, getLocale, pageMetadata, type Dictionary } from "../dictionaries";
@@ -27,12 +28,31 @@ function describeCharacter({ species, class_ids, level }: CharacterDetails, loca
   return `${speciesName} · ${classNames}, ${dict.level.replace("{n}", String(level))}`;
 }
 
+/** Una línea bajo el título: especie y clases, nivel y escuela de un conjuro, o categoría de una dote. */
+function describeItem(item: LibraryItem, locale: Locale, dict: Dictionary) {
+  const cards = dict.cards;
+  if (item.kind === "character") return describeCharacter(item.details, locale, dict.library);
+  if (item.kind === "spell") {
+    const { level, school } = item.details;
+    const levelText = level === 0 ? cards.cantrip : cards.levelN.replace("{n}", String(level));
+    return `${levelText} · ${cards.schools[school as keyof typeof cards.schools] ?? school}`;
+  }
+  return cards.categories[item.details.category as keyof typeof cards.categories] ?? item.details.category;
+}
+
+/** Dónde se abre: el personaje en su hoja; una tarjeta, en Arcana con su modal abierto. */
+function itemHref(item: LibraryItem, locale: Locale) {
+  if (item.kind === "character") return href(locale, `${KIND_ROUTES.character.page}/${item.id}`);
+  return `${href(locale, KIND_ROUTES[item.kind].page)}?${EDIT_PARAM[locale]}=${cardParam(item.kind, item.id)}`;
+}
+
 /** El tomo de cada tipo: de ahí sale el ícono de la tarjeta. */
-const KIND_TOME: Record<LibraryKind, TomeId> = { character: "characters" };
+const KIND_TOME: Record<LibraryKind, TomeId> = { character: "characters", spell: "arcana", feat: "arcana" };
 const kindIcon = (kind: LibraryKind) => TOMES.find((t) => t.id === KIND_TOME[kind])?.icon;
 
-function ItemCard({ item, locale, dict }: { item: LibraryItem; locale: Locale; dict: Dictionary["library"] }) {
-  const openHref = href(locale, `${KIND_ROUTES[item.kind].page}/${item.id}`);
+function ItemCard({ item, locale, dict: fullDict }: { item: LibraryItem; locale: Locale; dict: Dictionary }) {
+  const dict = fullDict.library;
+  const openHref = itemHref(item, locale);
   const updated = new Intl.DateTimeFormat(HTML_LANG[locale], { dateStyle: "medium" }).format(new Date(item.updated_at));
   return (
     <li className="list-none">
@@ -50,11 +70,21 @@ function ItemCard({ item, locale, dict }: { item: LibraryItem; locale: Locale; d
               {item.title}
             </Link>
           </CardTitle>
-          <CardDescription>{describeCharacter(item.details, locale, dict)}</CardDescription>
+          <CardDescription>{describeItem(item, locale, fullDict)}</CardDescription>
           <p className="mono-caps m-0 text-ink-soft">{dict.updated.replace("{date}", updated)}</p>
         </CardHeader>
         <CardFooter className="pt-4">
-          <ItemActions kind={item.kind} id={item.id} title={item.title} shared={item.shared} openHref={openHref} locale={locale} dict={dict} />
+          <ItemActions
+            kind={item.kind}
+            id={String(item.id)}
+            title={item.title}
+            shared={item.shared}
+            // Una tarjeta suelta no se comparte por link (todavía).
+            shareable={item.kind === "character"}
+            openHref={openHref}
+            locale={locale}
+            dict={dict}
+          />
         </CardFooter>
       </Card>
     </li>
@@ -63,7 +93,8 @@ function ItemCard({ item, locale, dict }: { item: LibraryItem; locale: Locale; d
 
 /** Todo lo que guardó el usuario. Privada: sin sesión, manda a ingresar. */
 export default async function LibraryPage({ searchParams }: PageProps<"/[lang]/library">) {
-  const [search, locale, { library: dict }] = await Promise.all([searchParams, getLocale(), getDictionary()]);
+  const [search, locale, fullDict] = await Promise.all([searchParams, getLocale(), getDictionary()]);
+  const dict = fullDict.library;
   const requested = Number(Array.isArray(search.n) ? search.n[0] : search.n);
   const shown = Math.min(MAX_SHOWN, Math.max(PAGE_SIZE, Number.isFinite(requested) ? Math.floor(requested) : PAGE_SIZE));
   // Una de más para saber si hay otra tanda.
@@ -107,7 +138,7 @@ export default async function LibraryPage({ searchParams }: PageProps<"/[lang]/l
         <>
           <ul className="m-0 grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-7 p-0">
             {items.map((item) => (
-              <ItemCard key={`${item.kind}:${item.id}`} item={item} locale={locale} dict={dict} />
+              <ItemCard key={`${item.kind}:${item.id}`} item={item} locale={locale} dict={fullDict} />
             ))}
           </ul>
           {hasMore && (

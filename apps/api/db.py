@@ -19,3 +19,10 @@ def get_session() -> Iterator[Session]:
 
 
 SessionDep = Annotated[Session, Depends(get_session)]
+
+
+def like_pattern(text: str) -> str:
+    """`ILIKE` por substring: escapa los comodines para que `%` o `_` del usuario se busquen literales. Usar con
+    `escape="\\"`."""
+    escaped = text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    return f"%{escaped}%"

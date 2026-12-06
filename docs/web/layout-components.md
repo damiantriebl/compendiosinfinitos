@@ -18,7 +18,7 @@ Los componentes base (botones, tarjetas, separador, menú desplegable, drawer, i
 | `language-switcher.tsx` | Client Component | `LanguageSwitcher` | `Header` |
 | `account-link.tsx` | Client Component | `AccountLink` | `Header` |
 | `decorations.tsx` | Componentes sin estado (sirven en servidor y cliente) | `Texture`, `WavyRule`, `Waves` | `layout.tsx`, `page.tsx`, `frame.tsx`, `tome-page.tsx`, `characters.tsx` |
-| `tome-page.tsx` | Server Component | `TomePage`, `tomeMetadata` | `forge`, `herbarium`, `arcana`, `bestiary` |
+| `tome-page.tsx` | Server Component | `TomePage`, `TomeHero`, `tomeMetadata` | `forge`, `herbarium`, `bestiary` (`TomePage`) y `arcana` (`TomeHero`) |
 | `tomes.tsx` | Datos | `TomeId`, `Tome`, `TOMES`, `TOMES_WITH_GENERIC_PAGE` | `frame.tsx`, `page.tsx`, `tome-page.tsx` |
 | `fill.ts` | Función pura | `fill` | `sheet/primitives/page.tsx` |
 
@@ -97,7 +97,8 @@ La página "en preparación" de los tomos que todavía no tienen contenido propi
 | Export | Qué hace |
 | --- | --- |
 | `tomeMetadata(id)` | Devuelve una función `generateMetadata` que arma `pageMetadata("/" + id, { title, description })` con los textos del tomo |
-| `TomePage({ id })` | Server Component: encabezado con ícono, nombre y descripción, tarjeta "En preparación" y link de vuelta a `/{lang}#tomes` |
+| `TomeHero({ id, lede? })` | Server Component: el encabezado del tomo, con ícono, nombre y descripción (o `lede`, si viene). Lo usan `TomePage` y Arcana |
+| `TomePage({ id })` | Server Component: `TomeHero`, tarjeta "En preparación" y link de vuelta a `/{lang}#tomes` |
 | `findTome(id)` (local) | Busca el tomo en `TOMES_WITH_GENERIC_PAGE`; si no está (por ejemplo `characters`), `notFound()` |
 
 :::note Por qué no hay `[tome]`
@@ -110,8 +111,8 @@ Cada tomo tiene su carpeta estática que reexporta esto con su id. No se usa un 
 | --- | --- |
 | `TomeId` | `"characters"`, `"forge"`, `"herbarium"`, `"arcana"` o `"bestiary"`. Es el segmento canónico de la ruta y la clave en `dict.tomes` |
 | `Tome` | `{ id, tilt, icon, featured?, hasOwnPage? }`. `tilt` es el leve giro de la tarjeta (`"-0.5deg"`…), `icon` un SVG de trazo, `featured` marca el tomo principal y `hasOwnPage` el que tiene página propia |
-| `TOMES` | Los cinco tomos en orden. Solo `characters` tiene `featured` y `hasOwnPage` |
-| `TOMES_WITH_GENERIC_PAGE` | `TOMES` sin los que tienen página propia: los cuatro que usan `TomePage` |
+| `TOMES` | Los cinco tomos en orden. Solo `characters` tiene `featured`; `characters` y `arcana` tienen `hasOwnPage` |
+| `TOMES_WITH_GENERIC_PAGE` | `TOMES` sin los que tienen página propia: los tres que usan `TomePage` |
 
 Los textos (nombre, descripción, contenido) no están acá sino en `dict.tomes[id]`. Algunos comentarios del archivo todavía hablan de una página genérica `/[tome]`, que ya no existe: hoy son carpetas estáticas.
 

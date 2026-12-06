@@ -47,6 +47,19 @@ export const GENERATE_PARAM: Localized = { es: "generar", en: "generate", pt: "g
 export const hasGenerateParam = (search: Record<string, unknown>) =>
   LOCALES.some((l) => search[GENERATE_PARAM[l]] !== undefined);
 
+/** Parámetro de consulta que abre una tarjeta en Arcana: `?editar=spell-1000003`. */
+export const EDIT_PARAM: Localized = { es: "editar", en: "edit", pt: "editar" };
+
+/** Valor del parámetro de edición en cualquier idioma (el primero si se repite), o `undefined` si falta o está vacío. */
+export function readEditParam(search: Record<string, unknown>): string | undefined {
+  for (const l of LOCALES) {
+    const raw = search[EDIT_PARAM[l]];
+    const value = Array.isArray(raw) ? raw[0] : raw;
+    if (typeof value === "string" && value) return value;
+  }
+  return undefined;
+}
+
 const TO_CANONICAL: Record<Locale, Map<string, string>> = Object.fromEntries(
   LOCALES.map((l) => [l, new Map(Object.entries(SEGMENTS).map(([canonical, t]) => [t[l], canonical]))]),
 ) as Record<Locale, Map<string, string>>;

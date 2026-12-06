@@ -175,7 +175,7 @@ Si cambia `readClasses`, hay que cambiar también `summarize()` y sus tests (`ap
 ### `fromSheetValues`
 
 ```ts
-static fromSheetValues(v: SheetValuesRecord, locale: Locale = DEFAULT_LOCALE): Character
+static fromSheetValues(v: SheetValuesRecord, locale: Locale = DEFAULT_LOCALE, catalog: Catalog = {}): Character
 ```
 
 Reconstruye el personaje desde las claves de la hoja (después de que la persona la editó) para mandarlo compacto.
@@ -195,8 +195,8 @@ Cómo lee cada cosa:
 | Armas | `weapons_and_cantrips.1.name` … `.6.name` | `findId(WEAPONS, …, locale)`; si no está, el texto (arma sin ataque) |
 | Herramientas, idiomas, equipo | `tools`, `languages`, `equipment` | `asList` (separadas por coma, punto y coma o salto de línea) |
 | Rasgos | `class_features_col1` | Una línea por rasgo, `"Nombre: descripción"` (`traitFromLine`) |
-| Dotes | `feats` | Igual que los rasgos: vuelven como dotes en línea |
-| Conjuros | `cantrips_and_spells.1` … `.30` (`name`, `level`, `casting_time`, `range`, `notes`, `concentration`, `ritual`, `material`) | Vuelven como conjuros en línea |
+| Dotes | `feats`, `extra.feat_refs` | Una línea por dote, como los rasgos. Una línea vuelve como id si `extra.feat_refs` la apunta a un id cuyo nombre en el `catalog` es el mismo, o si su nombre está en el `catalog` (`idByName`); si no, como dote en línea |
+| Conjuros | `cantrips_and_spells.1` … `.30` (`name`, `level`, `casting_time`, `range`, `notes`, `concentration`, `ritual`, `material`), `extra.spell_refs` | Igual que las dotes, fila por fila: primero la referencia de la fila, después `idByName`, y si no, conjuro en línea |
 | Aspecto, historia | `appearance`, `backstory_personality` | Texto |
 | Alineamiento | `alignment` | `readAlignment(…, locale)` |
 | Monedas | `cp`, `sp`, `ep`, `gp`, `pp` | Número |
@@ -205,7 +205,14 @@ Lo que no se reconstruye:
 
 - **Armadura y escudo**: la hoja no los guarda por nombre.
 - **Valores fijados (`over`)**: no se leen `ac`, `hp_max`, `initiative`, etc.
-- **Ids de conjuros y dotes**: vuelven como datos en línea, sin su id.
+- **Ids de conjuros y dotes que no están en el `catalog`**: vuelven como datos en línea. Por eso la web pasa el
+  `catalog` que acumuló (el del personaje más lo que se eligió o se creó en el buscador).
+
+Las claves ocultas `extra.spell_refs` (`SHEET_SPELL_REFS_KEY`, `{ "<fila>": id }`) y `extra.feat_refs`
+(`SHEET_FEAT_REFS_KEY`, `{ "<nombre>": id }`) las escribe `toSheetValues` y las completa el buscador de la hoja.
+Sirven para que una tarjeta del usuario que se llama igual que un conjuro de la SRD conserve su id. Si la persona
+renombra la fila, la referencia deja de valer y la fila se guarda en línea (ver
+[tarjetas del usuario](../specs/user-cards.md#hoja)).
 
 ```ts
 const c = Character.fromSheetValues(
@@ -217,7 +224,7 @@ c.classes.map((x) => [x.id, x.level]); // [["fighter", 3], ["wizard", 2]]
 ```
 
 La web lo usa en la Server Action `saveCharacter` (`apps/web/app/[lang]/characters/actions.ts`):
-`Character.fromSheetValues(sheet, lang).toJSON()`.
+`Character.fromSheetValues(sheet, lang, catalog).toJSON()`.
 
 ## Cálculos
 

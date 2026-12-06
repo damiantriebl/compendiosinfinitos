@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { translate } from "./locales";
 import { negotiateLocale } from "./negotiate";
-import { alternates, canonicalizePath, hasGenerateParam, href, localizePath, parsePath } from "./routes";
+import { alternates, canonicalizePath, hasGenerateParam, href, localizePath, parsePath, readEditParam } from "./routes";
 
 describe("routes", () => {
   it("localizes canonical paths segment by segment", () => {
@@ -52,6 +52,13 @@ describe("routes", () => {
     expect(hasGenerateParam({ generar: "" })).toBe(true);
     expect(hasGenerateParam({ gerar: "" })).toBe(true);
     expect(hasGenerateParam({ otro: "" })).toBe(false);
+  });
+
+  it("reads the edit param in any locale, ignoring repeats and empty values", () => {
+    expect(readEditParam({ editar: "spell-1000003" })).toBe("spell-1000003");
+    expect(readEditParam({ edit: ["feat-1000001", "feat-2"] })).toBe("feat-1000001");
+    expect(readEditParam({ editar: "" })).toBeUndefined();
+    expect(readEditParam({ otro: "spell-1" })).toBeUndefined();
   });
 });
 

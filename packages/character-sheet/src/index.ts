@@ -1,6 +1,7 @@
 export * from "./types";
 export * from "./measurements";
 export * from "./state";
+export * from "./catalog";
 export * from "./localization";
 export * from "./generated/fields.gen";
 export * from "./page/Page";

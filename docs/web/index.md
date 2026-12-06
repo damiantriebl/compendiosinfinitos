@@ -52,7 +52,8 @@ apps/web/
 │       ├── characters/           # tomo principal: hoja + generador + guardar
 │       ├── sign-in/              # ingresar / crear cuenta / cerrar sesión
 │       ├── sheet/                # /hoja redirige; primitivas y páginas dev de la hoja
-│       ├── forge/ herbarium/ arcana/ bestiary/   # tomos "en preparación"
+│       ├── arcana/               # tomo: tarjetas de conjuros y dotes del usuario
+│       ├── forge/ herbarium/ bestiary/   # tomos "en preparación"
 ├── e2e/                          # tests de Playwright
 └── public/                       # logo y restos del template
 ```
@@ -60,7 +61,7 @@ apps/web/
 ## Reglas de la casa
 
 :::warning La web llama a la API solo desde el servidor
-Ningún componente del navegador hace `fetch` a FastAPI. Todo pasa por Server Actions (`characters/generate.ts`, `characters/actions.ts`) que usan `apiFetch` de `lib/api.ts`. Así la URL de la API (`API_URL`, sin prefijo `NEXT_PUBLIC_`) y el JWT de la sesión no viajan en el bundle del cliente. Ver [Autenticación](./auth.md).
+Ningún componente del navegador hace `fetch` a FastAPI. Todo pasa por Server Actions (`characters/generate.ts`, `characters/actions.ts`, `arcana/actions.ts`) que usan `apiFetch` de `lib/api.ts`. Así la URL de la API (`API_URL`, sin prefijo `NEXT_PUBLIC_`) y el JWT de la sesión no viajan en el bundle del cliente. Ver [Autenticación](./auth.md).
 :::
 
 - **El idioma no se pasa por props en el servidor.** Cualquier Server Component lo lee con `getLocale()` (que usa `lang()` de `next/root-params`). Los Client Components reciben el idioma y su parte del diccionario como props. Las Server Actions reciben el idioma como argumento, porque `next/root-params` no funciona dentro de ellas.
@@ -72,8 +73,8 @@ Ningún componente del navegador hace `fetch` a FastAPI. Todo pasa por Server Ac
 | Tipo | Cómo se reconoce | Archivos | Qué puede hacer |
 | --- | --- | --- | --- |
 | Server Component | Sin directiva (es lo que se asume) | `layout.tsx`, todas las `page.tsx`, `_compendium/frame.tsx`, `_compendium/tome-page.tsx`, `_compendium/decorations.tsx`, `_compendium/tomes.tsx` | Leer el idioma (`getLocale`), cargar diccionarios, leer cookies (solo `sign-in/page.tsx` vía `getSessionUser`) |
-| Client Component | `"use client"` arriba de todo | `characters/characters.tsx`, `sign-in/sign-in-form.tsx`, `_compendium/account-link.tsx`, `_compendium/header-bar.tsx`, `_compendium/language-switcher.tsx`, `sheet/dev/header/header-dev.tsx`, `lib/auth/client.ts` | Estado, efectos, eventos. Reciben idioma y textos por props |
-| Server Action | `"use server"` arriba del archivo | `characters/generate.ts`, `characters/actions.ts`, `sign-in/actions.ts` | Corren en el servidor cuando el cliente las llama. Acá viven las llamadas a Neon Auth y a FastAPI |
+| Client Component | `"use client"` arriba de todo | `characters/characters.tsx`, `sign-in/sign-in-form.tsx`, `_compendium/account-link.tsx`, `_compendium/header-bar.tsx`, `_compendium/language-switcher.tsx`, `sheet/dev/header/header-dev.tsx`, `arcana/shelf.tsx`, `arcana/card-editor.tsx`, `lib/auth/client.ts` | Estado, efectos, eventos. Reciben idioma y textos por props |
+| Server Action | `"use server"` arriba del archivo | `characters/generate.ts`, `characters/actions.ts`, `arcana/actions.ts`, `sign-in/actions.ts` | Corren en el servidor cuando el cliente las llama. Acá viven las llamadas a Neon Auth y a FastAPI |
 | Route Handler | `route.ts` | `app/api/auth/[...path]/route.ts` | Reenvía `/api/auth/*` a Neon Auth |
 | Proxy | `proxy.ts` en la raíz de la app | `proxy.ts` | Corre antes de cada pedido que no sea `_next`, `api` ni archivo con extensión |
 
@@ -175,6 +176,7 @@ Todos los archivos que `git ls-files apps/web` lista (69).
 | `apps/web/playwright.config.ts` | [Tests end-to-end](./testing.md) |
 | `apps/web/proxy.ts` | [Rutas e idiomas](./routing-and-i18n.md) |
 | `apps/web/lib/api.ts` | [Autenticación](./auth.md) |
+| `apps/web/lib/cards.ts` | [Páginas y rutas](./pages.md#arcana-applangarcana) |
 | `apps/web/lib/auth/client.ts` | [Autenticación](./auth.md) |
 | `apps/web/lib/auth/server.ts` | [Autenticación](./auth.md) |
 | `apps/web/app/api/auth/[...path]/route.ts` | [Autenticación](./auth.md) |
@@ -194,7 +196,10 @@ Todos los archivos que `git ls-files apps/web` lista (69).
 | `apps/web/app/[lang]/_compendium/language-switcher.tsx` | [Layout y componentes](./layout-components.md) |
 | `apps/web/app/[lang]/_compendium/tome-page.tsx` | [Layout y componentes](./layout-components.md) |
 | `apps/web/app/[lang]/_compendium/tomes.tsx` | [Layout y componentes](./layout-components.md) |
-| `apps/web/app/[lang]/arcana/page.tsx` | [Páginas y rutas](./pages.md) |
+| `apps/web/app/[lang]/arcana/actions.ts` | [Páginas y rutas](./pages.md#arcana-applangarcana) |
+| `apps/web/app/[lang]/arcana/card-editor.tsx` | [Páginas y rutas](./pages.md#arcana-applangarcana) |
+| `apps/web/app/[lang]/arcana/page.tsx` | [Páginas y rutas](./pages.md#arcana-applangarcana) |
+| `apps/web/app/[lang]/arcana/shelf.tsx` | [Páginas y rutas](./pages.md#arcana-applangarcana) |
 | `apps/web/app/[lang]/bestiary/page.tsx` | [Páginas y rutas](./pages.md) |
 | `apps/web/app/[lang]/forge/page.tsx` | [Páginas y rutas](./pages.md) |
 | `apps/web/app/[lang]/herbarium/page.tsx` | [Páginas y rutas](./pages.md) |
@@ -218,6 +223,7 @@ Todos los archivos que `git ls-files apps/web` lista (69).
 | `apps/web/app/[lang]/sign-in/sign-in-form.tsx` | [Autenticación](./auth.md) |
 | `apps/web/e2e/auth.setup.ts` | [Tests end-to-end](./testing.md) |
 | `apps/web/e2e/auth.spec.ts` | [Tests end-to-end](./testing.md) |
+| `apps/web/e2e/cards.spec.ts` | [Tarjetas del usuario](../specs/user-cards.md) |
 | `apps/web/e2e/character-sheet.spec.ts` | [Tests end-to-end](./testing.md) |
 | `apps/web/e2e/characters-save.spec.ts` | [Tests end-to-end](./testing.md) |
 | `apps/web/e2e/characters.spec.ts` | [Tests end-to-end](./testing.md) |

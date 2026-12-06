@@ -52,5 +52,6 @@ export default async function SavedCharacterPage({ params }: PageProps<"/[lang]/
   const character = Character.fromPayload(payload);
   // El catálogo viaja también al cliente: al guardar, los nombres de la hoja vuelven a ser ids.
   const saved = { id: result.data.id, values: character.toSheetValues({ catalog, locale }), summary: character.summary(locale), catalog };
-  return <Characters locale={locale} dict={dict.characters} saved={saved} />;
+  // Leer el personaje ya pidió sesión.
+  return <Characters locale={locale} dict={dict.characters} cardsDict={dict.cards} signedIn saved={saved} />;
 }
