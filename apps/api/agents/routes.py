@@ -50,7 +50,8 @@ async def generate_character_route(body: CharacterRequest, user: CurrentUser, se
         # Los dos pasos comparten el mismo tope: la web corta a los 90 s.
         async with asyncio.timeout(GENERATION_TIMEOUT_SECONDS - (time.monotonic() - started)):
             enriched = await add_choices(payload, body, session)
-        catalog = await run_in_threadpool(catalog_for, session, enriched, Locale(body.locale))
+        # Visto por quien genera, como `GET /personajes/{id}` lo ve su dueño: la SRD y sus tarjetas, nunca ajenas.
+        catalog = await run_in_threadpool(catalog_for, session, enriched, Locale(body.locale), user.id)
         # Recién acá: sin catálogo la hoja mostraría los ids pelados.
         payload = enriched
     except Exception:

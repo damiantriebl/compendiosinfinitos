@@ -73,7 +73,11 @@ def class_levels(payload: dict) -> list[tuple[str, int, str | None]]:
 
 
 def load_candidates(session: Session, class_ids: list[str]) -> tuple[dict[str, list[Spell]], list[Feat]]:
-    """Conjuros de la lista de cada clase lanzadora y todas las dotes, en orden estable."""
+    """Conjuros de la lista de cada clase lanzadora y todas las dotes de la SRD, en orden estable.
+
+    Solo la SRD (`owner_id IS NULL`): las tarjetas de usuarios viven en las mismas tablas y el modelo nunca las elige
+    (`docs/specs/user-cards.md`).
+    """
     spells = {}
     for class_id in class_ids:
         if class_id not in CASTER_TYPE:
@@ -81,11 +85,12 @@ def load_candidates(session: Session, class_ids: list[str]) -> tuple[dict[str, l
         query = (
             select(Spell)
             .join(SpellClass, col(SpellClass.spell_id) == col(Spell.id))
-            .where(SpellClass.class_id == class_id)
+            .where(SpellClass.class_id == class_id, col(Spell.owner_id).is_(None))
             .order_by(col(Spell.level), col(Spell.id))
         )
         spells[class_id] = list(session.exec(query).all())
-    return spells, list(session.exec(select(Feat).order_by(col(Feat.id))).all())
+    feats = select(Feat).where(col(Feat.owner_id).is_(None)).order_by(col(Feat.id))
+    return spells, list(session.exec(feats).all())
 
 
 def _meets_prerequisite(feat_id: int, abilities: dict) -> bool:

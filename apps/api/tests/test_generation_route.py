@@ -9,6 +9,7 @@ from pydantic import SecretStr
 import agents.routes
 from accounts.quota import usage_day, used_on
 from agents.character import CharacterGenerationError
+from agents.choices import load_candidates
 from catalog.seed import seed_catalog
 from characters.models import utc_now
 from settings import settings
@@ -101,6 +102,27 @@ def test_chosen_ids_come_with_their_names(client, session, monkeypatch, valid_pa
     assert body["payload"]["spells"] == [1]
     assert body["catalog"]["spells"]["1"]["name"]
     assert body["catalog"]["feats"]["1"]["name"] == "Alerta"
+
+
+def test_candidates_leave_out_user_cards(client, session):
+    """El modelo nunca elige tarjetas de usuarios (`docs/specs/user-cards.md`), aunque sean de la lista de la clase."""
+    seed_catalog(session)
+    spell_card = client.post(
+        "/conjuros",
+        json={
+            "name": "Bola helada", "level": 1, "school": "evocation", "casting_time": "1 acción", "range": "45 m",
+            "duration": "Instantánea", "description": "Escarcha.", "classes": ["wizard"], "locale": "es",
+        },
+    )
+    feat_card = client.post(
+        "/dotes", json={"name": "Cazador de dragones", "category": "general", "description": "x", "locale": "es"}
+    )
+    assert spell_card.status_code == feat_card.status_code == 201
+    spells, feats = load_candidates(session, ["wizard"])
+    assert spells["wizard"], "el seed tiene conjuros de mago"
+    assert spell_card.json()["id"] not in {spell.id for spell in spells["wizard"]}
+    assert feat_card.json()["id"] not in {feat.id for feat in feats}
+    assert all(row.owner_id is None for row in [*spells["wizard"], *feats])
 
 
 def test_failed_choices_keep_the_character(client, session, current_user, monkeypatch, valid_payload, caplog):
