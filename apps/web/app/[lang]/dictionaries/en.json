@@ -62,7 +62,11 @@
     "plate": "Creature illustration",
     "lamplighter": {
       "name": "Lamplighter",
-      "tags": ["Lesser spirit", "Roads and crossroads", "Active at dusk"],
+      "tags": [
+        "Lesser spirit",
+        "Roads and crossroads",
+        "Active at dusk"
+      ],
       "description": "She lights the lanterns at crossroads no one remembers anymore. Whoever follows her light always arrives, though not always where they meant to go.",
       "note": "She won't attack if greeted by her trade. She'll take oil, a wick or a story in exchange for pointing the way; she lies once to every traveler, and never says when."
     },
@@ -296,8 +300,18 @@
       "classFeaturesColumn": "Class features, column {n}",
       "training": "Equipment training & proficiencies",
       "armor": "Armor",
-      "armorTypes": ["Light", "Medium", "Heavy", "Shields"],
-      "armorTraining": ["Light armor", "Medium armor", "Heavy armor", "Shields"],
+      "armorTypes": [
+        "Light",
+        "Medium",
+        "Heavy",
+        "Shields"
+      ],
+      "armorTraining": [
+        "Light armor",
+        "Medium armor",
+        "Heavy armor",
+        "Shields"
+      ],
       "weapons": "Weapons",
       "tools": "Tools",
       "speciesTraits": "Species traits",

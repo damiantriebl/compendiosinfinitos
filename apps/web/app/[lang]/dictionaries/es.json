@@ -62,7 +62,11 @@
     "plate": "Ilustración de la criatura",
     "lamplighter": {
       "name": "Farolera",
-      "tags": ["Espíritu menor", "Caminos y cruces", "Activa al anochecer"],
+      "tags": [
+        "Espíritu menor",
+        "Caminos y cruces",
+        "Activa al anochecer"
+      ],
       "description": "Enciende los faroles de los cruces que ya nadie recuerda. Quien sigue su luz siempre llega, aunque no adonde quería.",
       "note": "No ataca si se la saluda por su oficio. Acepta aceite, mecha o una historia a cambio de señalar el camino; miente una vez por viajero, y nunca avisa cuál."
     },
@@ -296,8 +300,18 @@
       "classFeaturesColumn": "Rasgos de clase, columna {n}",
       "training": "Entrenamiento y competencias",
       "armor": "Armaduras",
-      "armorTypes": ["Ligeras", "Medias", "Pesadas", "Escudos"],
-      "armorTraining": ["Armadura ligera", "Armadura media", "Armadura pesada", "Escudos"],
+      "armorTypes": [
+        "Ligeras",
+        "Medias",
+        "Pesadas",
+        "Escudos"
+      ],
+      "armorTraining": [
+        "Armadura ligera",
+        "Armadura media",
+        "Armadura pesada",
+        "Escudos"
+      ],
       "weapons": "Armas",
       "tools": "Herramientas",
       "speciesTraits": "Rasgos de especie",

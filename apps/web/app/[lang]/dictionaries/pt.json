@@ -62,7 +62,11 @@
     "plate": "Ilustração da criatura",
     "lamplighter": {
       "name": "Faroleira",
-      "tags": ["Espírito menor", "Caminhos e encruzilhadas", "Ativa ao anoitecer"],
+      "tags": [
+        "Espírito menor",
+        "Caminhos e encruzilhadas",
+        "Ativa ao anoitecer"
+      ],
       "description": "Acende os lampiões das encruzilhadas de que ninguém mais se lembra. Quem segue a sua luz sempre chega, ainda que não aonde queria.",
       "note": "Não ataca se for cumprimentada pelo seu ofício. Aceita óleo, pavio ou uma história em troca de apontar o caminho; mente uma vez para cada viajante, e nunca avisa quando."
     },
@@ -296,8 +300,18 @@
       "classFeaturesColumn": "Características de classe, coluna {n}",
       "training": "Treinamento e proficiências",
       "armor": "Armaduras",
-      "armorTypes": ["Leves", "Médias", "Pesadas", "Escudos"],
-      "armorTraining": ["Armadura leve", "Armadura média", "Armadura pesada", "Escudos"],
+      "armorTypes": [
+        "Leves",
+        "Médias",
+        "Pesadas",
+        "Escudos"
+      ],
+      "armorTraining": [
+        "Armadura leve",
+        "Armadura média",
+        "Armadura pesada",
+        "Escudos"
+      ],
       "weapons": "Armas",
       "tools": "Ferramentas",
       "speciesTraits": "Traços de espécie",
