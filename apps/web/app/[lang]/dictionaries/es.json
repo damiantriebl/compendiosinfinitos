@@ -51,9 +51,9 @@
     "eyebrow": "Índice general",
     "titleTop": "Compendios",
     "titleBottom": "Infinitos",
-    "lede": "Personajes, forja, herbolario, arcana y bestiario para tu mesa de rol, en un solo compendio.",
-    "createCharacter": "Crear un personaje",
-    "openTomes": "Abrir los tomos",
+    "lede": "Creá tu personaje y consultá los tomos durante la partida.",
+    "createCharacter": "Crear personaje",
+    "openTomes": "Explorar los tomos",
     "tomesTitle": "Los tomos",
     "tomesEyebrow": "Cinco tomos, un compendio",
     "bestiaryTitle": "Del bestiario",
@@ -71,6 +71,27 @@
       "tag": "Bestia mayor · Salinas",
       "description": "Camina sobre la sal sin dejar huella. Las caravanas le dejan agua dulce en los mojones para que no las siga.",
       "note": "Ve por el temblor del suelo, no por los ojos. Quien se queda quieto es, para él, parte del paisaje."
+    },
+    "sample": {
+      "caption": "Hoja de personaje",
+      "portrait": "Retrato",
+      "name": "Elia del Fresno",
+      "subtitle": "Exploradora · Nivel 3",
+      "abilities": [
+        "FUE",
+        "DES",
+        "CON",
+        "INT",
+        "SAB",
+        "CAR"
+      ],
+      "traits": "Rasgos",
+      "gear": "Equipo",
+      "items": [
+        "Arco largo",
+        "Aljaba (20 flechas)",
+        "Capa de viaje"
+      ]
     }
   },
   "tome": {

@@ -146,6 +146,13 @@
     box-shadow: inset 0 0 22px rgba(133, 100, 48, 0.34);
     filter: url(#ci-deckle);
   }
+  /* Variante de banda a todo el ancho: marrón fuerte y roto solo abajo. Arriba y a los costados
+     la capa se sale de la pantalla, así el filtro solo se nota en el borde inferior. */
+  .surface-torn--bottom::before {
+    inset: -40px -40px 0 -40px;
+    background: var(--ink-soft);
+    box-shadow: inset 0 0 22px rgba(20, 12, 4, 0.45);
+  }
   /* Aguada con borde irregular (filtro ci-wash-edge). */
   .surface-wash {
     position: absolute;

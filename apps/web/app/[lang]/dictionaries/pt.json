@@ -51,9 +51,9 @@
     "eyebrow": "Índice geral",
     "titleTop": "Compendios",
     "titleBottom": "Infinitos",
-    "lede": "Personagens, forja, herbário, arcana e bestiário para a sua mesa de RPG, em um só compêndio.",
-    "createCharacter": "Criar um personagem",
-    "openTomes": "Abrir os tomos",
+    "lede": "Crie o seu personagem e consulte os tomos durante a partida.",
+    "createCharacter": "Criar personagem",
+    "openTomes": "Explorar os tomos",
     "tomesTitle": "Os tomos",
     "tomesEyebrow": "Cinco tomos, um compêndio",
     "bestiaryTitle": "Do bestiário",
@@ -71,6 +71,27 @@
       "tag": "Fera maior · Salinas",
       "description": "Caminha sobre o sal sem deixar rastro. As caravanas deixam água doce nos marcos de pedra para que ele não as siga.",
       "note": "Enxerga pelo tremor do chão, não pelos olhos. Para ele, quem fica parado é parte da paisagem."
+    },
+    "sample": {
+      "caption": "Ficha de personagem",
+      "portrait": "Retrato",
+      "name": "Elia do Freixo",
+      "subtitle": "Patrulheira · Nível 3",
+      "abilities": [
+        "FOR",
+        "DES",
+        "CON",
+        "INT",
+        "SAB",
+        "CAR"
+      ],
+      "traits": "Traços",
+      "gear": "Equipamento",
+      "items": [
+        "Arco longo",
+        "Aljava (20 flechas)",
+        "Capa de viagem"
+      ]
     }
   },
   "tome": {

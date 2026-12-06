@@ -51,9 +51,9 @@
     "eyebrow": "General index",
     "titleTop": "Compendios",
     "titleBottom": "Infinitos",
-    "lede": "Characters, forge, herbarium, arcana and bestiary for your tabletop game, all in one compendium.",
-    "createCharacter": "Create a character",
-    "openTomes": "Open the tomes",
+    "lede": "Create your character and look up the tomes during play.",
+    "createCharacter": "Create character",
+    "openTomes": "Explore the tomes",
     "tomesTitle": "The tomes",
     "tomesEyebrow": "Five tomes, one compendium",
     "bestiaryTitle": "From the bestiary",
@@ -71,6 +71,27 @@
       "tag": "Greater beast · Salt flats",
       "description": "It walks across the salt without leaving a trace. Caravans leave fresh water at the cairns so it won't follow them.",
       "note": "It sees through the trembling of the ground, not with its eyes. To it, whoever stands still is part of the landscape."
+    },
+    "sample": {
+      "caption": "Character sheet",
+      "portrait": "Portrait",
+      "name": "Elia of the Ash",
+      "subtitle": "Ranger · Level 3",
+      "abilities": [
+        "STR",
+        "DEX",
+        "CON",
+        "INT",
+        "WIS",
+        "CHA"
+      ],
+      "traits": "Traits",
+      "gear": "Equipment",
+      "items": [
+        "Longbow",
+        "Quiver (20 arrows)",
+        "Traveling cloak"
+      ]
     }
   },
   "tome": {
