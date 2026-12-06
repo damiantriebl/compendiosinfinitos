@@ -115,6 +115,7 @@ Actualizado el 2026-12-04.
   Sin `OPENAI_API_KEY` responde 503 sin cobrar.
 - ~~**El usuario no ve su cupo**~~ (hecho): el panel del generador muestra cuántas planillas quedan hoy y la página
   de cuenta (`/ingresar` con sesión) muestra plan, usadas y cuándo se renueva (`apps/web/lib/account.ts`).
-- **Conjuros y dotes en la generación:** pendiente, ver [spells-and-feats](spells-and-feats.md#pendiente).
+- ~~**Conjuros y dotes en la generación**~~ (hecho): el segundo paso elige por id de la SRD. Si falla, el personaje
+  sale sin conjuros ni dotes y la planilla se cobra ([etapa 2](../ai/stages.md#etapa-2-conjuros-y-dotes-por-id)).
 - **Ingreso con Google:** opcional; no toca la API.
 - **Cobros para `pro`:** van en su propia spec. Hoy `pro` se asigna a mano.

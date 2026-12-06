@@ -65,8 +65,9 @@ def test_character_accepts_integer_spell_ids(client, valid_payload):
     assert response.status_code == 201, response.text
 
 
-@pytest.mark.parametrize("spells", [["sp_fire_bolt"], [0]])
+@pytest.mark.parametrize("spells", [["sp_fire_bolt"], ["3"], [0]])
 def test_character_rejects_text_uids_and_zero(client, valid_payload, spells):
+    # `"3"` también: la API solo acepta enteros. El lector de `@repo/rules` es más tolerante y lo lee como 3.
     payload = {**valid_payload, "cls": "wizard", "spells": spells}
     response = client.post("/personajes", json={"payload": payload, "locale": "es"})
     assert response.status_code == 422
