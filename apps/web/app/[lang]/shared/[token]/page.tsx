@@ -58,7 +58,7 @@ export default async function SharedPage({ params }: PageProps<"/[lang]/shared/[
           {dict.shared.cta}
         </Link>
       </div>
-      <main className="mx-auto max-w-[1100px] px-4 pb-6">
+      <main className="mx-auto max-w-[1500px] px-4 pb-6">
         <Dnd2024Sheet initial={character.toSheetValues({ catalog: result.data.catalog, locale })} locale={locale} readOnly style={{ display: "flex", flexDirection: "column", gap: 32 }} />
       </main>
     </>

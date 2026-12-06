@@ -242,7 +242,7 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
         {dict.generateWithAi}
       </Button>
 
-      <main className="mx-auto max-w-[1100px] px-4 pb-6">
+      <main className="mx-auto max-w-[1500px] px-4 pb-6">
         <Dnd2024Sheet
           key={version}
           initial={values}
