@@ -26,8 +26,8 @@ foreach ($port in $ports) {
 # 2. Variables de entorno de web.
 $envFile = Join-Path $root 'apps/web/.env.local'
 if (-not (Test-Path $envFile)) {
-    Write-Host 'Creando apps/web/.env.local con API_URL por defecto...' -ForegroundColor Yellow
-    Set-Content -Path $envFile -Value 'API_URL=http://127.0.0.1:8000'
+    Write-Host 'Creando apps/web/.env.local desde .env.example: completar las variables de Neon Auth.' -ForegroundColor Yellow
+    Copy-Item -Path (Join-Path $root 'apps/web/.env.example') -Destination $envFile
 }
 
 # 3. Dependencias (solo si faltan).

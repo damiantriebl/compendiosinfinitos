@@ -90,6 +90,12 @@
     "submit": "Sign in",
     "signUp": "Create account",
     "pending": "One moment…",
+    "plan": "Plan",
+    "planNames": {
+      "free": "free",
+      "pro": "Pro"
+    },
+    "quota": "Sheets generated today: {used} of {limit}. {remaining} left; the limit resets in {hours} h.",
     "signedInAs": "Signed in as",
     "signOut": "Sign out",
     "back": "Back to the compendium"
@@ -121,7 +127,8 @@
       "toneHint": "Pick up to 3 tones to combine, or none and let the AI decide.",
       "submit": "Generate character",
       "generating": "Generating…",
-      "trialNotice": "Preview version: the generator doesn't use real AI yet.",
+      "trialNotice": "Each generated character uses one sheet from your daily limit.",
+      "quota": "{remaining} of {limit} sheets left today.",
       "invalidSheet": "The generated sheet isn't valid. Please try again."
     },
     "options": {

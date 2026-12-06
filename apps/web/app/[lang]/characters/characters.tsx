@@ -10,15 +10,16 @@ import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetT
 import { Textarea } from "@repo/ui/components/textarea";
 import { Sparkles } from "lucide-react";
 import Link from "next/link";
-import { useId, useMemo, useRef, useState, useTransition, type SubmitEvent } from "react";
+import { startTransition as startQuietTransition, useEffect, useId, useMemo, useRef, useState, useTransition, type SubmitEvent } from "react";
 import { WavyRule } from "../_compendium/decorations";
+import { fill } from "../_compendium/fill";
 import { readCatalogEntry, searchCatalog } from "../arcana/actions";
 import { CardDialog, type CardRequest, type SavedCard } from "../arcana/card-editor";
 import type { Dictionary } from "../dictionaries";
 import { AGES, DISPOSITIONS, filledValues, MAX_TONES, SETTINGS, TONES, type Tone } from "./contract";
 import { handwriting } from "./fonts";
 import { saveCharacter } from "./actions";
-import { generateCharacter } from "./generate";
+import { fetchQuota, generateCharacter, type Quota } from "./generate";
 
 /**
  * Selects del drawer: `name` es la clave del JSON y del diccionario (rótulo y opciones).
@@ -105,6 +106,16 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
   const [saveStatus, setSaveStatus] = useState<string | null>(null);
   const [justSaved, setJustSaved] = useState(false);
   const [saving, startSaving] = useTransition();
+  // Planillas que le quedan hoy (`GET /cuenta`). Se pide al abrir el panel y después de un error.
+  const [quota, setQuota] = useState<Quota>(null);
+
+  function refreshQuota() {
+    startQuietTransition(async () => setQuota(await fetchQuota()));
+  }
+
+  useEffect(() => {
+    if (open) refreshQuota();
+  }, [open]);
 
   function load(next: SheetValues, text: string | null) {
     sheetRef.current = next;
@@ -160,13 +171,22 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
       );
       if (!result.ok) {
         setError(result.error);
+        setQuota(await fetchQuota());
         return;
       }
       try {
         // El servidor manda el JSON compacto; acá se calcula todo lo demás (pericias, CA, PG, ataques…).
         const character = Character.fromPayload(result.character.payload);
         if (character.warnings.length && process.env.NODE_ENV !== "production") console.warn("[characters] warnings:", character.warnings);
-        load({ ...character.toSheetValues({ locale }), ...filled }, character.summary(locale));
+        // El catálogo solo crece: se suman los conjuros y dotes que eligió el generador. Lo que ya estaba en la hoja
+        // no se vuelve a generar y conserva su id.
+        const generated = result.character.catalog;
+        const grow = (c: Catalog): Catalog => ({
+          spells: { ...c.spells, ...generated?.spells },
+          feats: { ...c.feats, ...generated?.feats },
+        });
+        load({ ...character.toSheetValues({ catalog: grow(catalog), locale }), ...filled }, character.summary(locale));
+        setCatalog(grow);
       } catch {
         setError(dict.drawer.invalidSheet);
         return;
@@ -335,6 +355,11 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
               <Sparkles aria-hidden="true" />
               {generating ? dict.drawer.generating : dict.drawer.submit}
             </Button>
+            {quota && (
+              <p aria-live="polite" className="m-0 text-center text-[15px] text-ink-medium">
+                {fill(dict.drawer.quota, quota)}
+              </p>
+            )}
             <p className="m-0 text-center text-[15px] text-ink-soft">{dict.drawer.trialNotice}</p>
           </SheetFooter>
         </SheetContent>

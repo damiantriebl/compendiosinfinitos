@@ -6,7 +6,7 @@
  * muestra sale del diccionario de la página (`dict.characters.options`).
  */
 import type { Locale } from "@repo/i18n";
-import type { CharacterPayload } from "@repo/rules";
+import type { Catalog, CharacterPayload } from "@repo/rules";
 
 export const SPECIES_OPTIONS = ["human", "elf", "dwarf", "halfling", "gnome", "orc", "tiefling", "dragonborn"] as const;
 export const PROFESSIONS = [
@@ -81,6 +81,8 @@ export interface GeneratedCharacter {
    * `Character.fromPayload(payload).toSheetValues({ locale })`; el resumen, con `character.summary(locale)`.
    */
   payload: CharacterPayload;
+  /** Nombres de los conjuros y dotes que el payload trae por id. El mock no lo manda. */
+  catalog?: Catalog;
 }
 
 export type GenerationResult = { ok: true; character: GeneratedCharacter } | { ok: false; error: string };

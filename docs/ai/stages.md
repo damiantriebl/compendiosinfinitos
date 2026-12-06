@@ -9,10 +9,9 @@ Cada etapa sube un escalón solo cuando el anterior no alcanza (ver [la escalera
 Todas reusan la etapa 1: el generador de un personaje es la pieza que después se encadena, se paraleliza o se ofrece
 como tool.
 
-:::note Diseño, todavía no implementado
-Ninguna etapa está implementada. La etapa 2 ya tiene lo que necesitaba de la base: las tablas `spells`,
-`spell_classes` y `feats` con ids fijos, el seed (23 conjuros de nivel 0 a 3 y 8 dotes) y `GET /conjuros` ordenado
-por `(level, id)`.
+:::note Estado
+Las etapas 1 y 2 están implementadas; la 3 y la 4 son diseño. El catálogo todavía es chico: 23 conjuros de nivel 0 a 3
+y 8 dotes.
 :::
 
 ## Resumen
@@ -20,7 +19,7 @@ por `(level, id)`.
 | Etapa | Qué hace | Escalón | Llamadas al modelo | Cupo |
 | --- | --- | --- | --- | --- |
 | 1 | Un personaje | 1: llamada estructurada | 1 | 1 planilla |
-| 2 | Conjuros y dotes por id | 2: workflow de dos pasos | 1 o 2 (2 solo si lanza conjuros) | 1 planilla (es el mismo personaje) |
+| 2 | Conjuros y dotes por id | 2: workflow de dos pasos | 1 o 2 (2 solo si hay algo que elegir) | 1 planilla (es el mismo personaje) |
 | 3 | Un pueblo de N personajes coherentes | 2: orquestador-workers con `Send` | N + 1 | N planillas (propuesta) |
 | 4 | Asistente conversacional para quien dirige | 4: supervisor con subagentes | Variable, con tope por turno | Contador propio de mensajes, y planillas por cada ficha que genere (propuesta) |
 
@@ -36,150 +35,38 @@ los ataques, CD y PG los calcula el motor de reglas.
 **Problema.** Sin conjuros, los lanzadores (druidas, clérigos, magos, exploradores) salen incompletos. Y si el modelo
 escribe conjuros como texto, inventa nombres, gasta tokens repitiendo descripciones y la hoja no los puede resolver.
 
-**Solución.** Un segundo paso fijo, **solo para clases que lanzan conjuros**: el código arma la lista de candidatos
-desde la base y el modelo elige **ids** de un `enum`. Es un workflow de dos llamadas, no un agente: el código sabe de
-antemano qué pasos hay.
+**Solución (implementada).** Un segundo paso fijo: el código arma las listas elegibles desde la base y el modelo
+elige **ids** de un `enum`. Es un workflow, no un agente: el código sabe de antemano qué pasos hay.
 
 ```mermaid
 flowchart TD
-    P1["Paso 1: personaje<br/>(proyección sin spells ni feats)"] --> CL["cls y lvl del payload"]
-    CL --> Q{"¿Alguna clase lanza conjuros?"}
-    Q -->|"no"| DONE["Payload sin spells"]
-    Q -->|"sí"| CAND["Candidatos desde la base:<br/>spells JOIN spell_classes<br/>hasta el nivel máximo, orden (level, id)"]
-    CAND --> MSG["Mensaje compacto:<br/>4:Druidismo(0) 9:Curar heridas(1) 13:Enmarañar(1) ..."]
-    MSG --> P2["Paso 2: create_agent con effort low<br/>ProviderStrategy con enum de esos ids"]
-    P2 --> CHK{"¿Ids de la lista, sin repetir, dentro del tope?"}
-    CHK -->|"sí"| ADD["payload.spells = ids elegidos"]
-    CHK -->|"no"| ERR["502 y devolución del cupo"]
-    ADD --> VAL["validation_errors contra el esquema completo"]
+    P1["Paso 1: personaje<br/>(proyección sin spells ni feats)"] --> CL["clases y niveles del payload"]
+    CL --> SL["build_slots: candidatos por casillero<br/>(trucos, conjuros, dotes)"]
+    SL --> Q{"¿Queda algo por elegir?"}
+    Q -->|"no"| ADD["payload con lo ya decidido"]
+    Q -->|"sí"| P2["Paso 2: una llamada<br/>un array con enum por casillero"]
+    P2 -->|"ok"| ADD
+    P2 -->|"falla o se acaba el tiempo"| DONE["Personaje sin conjuros ni dotes<br/>(se cobra la planilla)"]
+    ADD --> CAT["catalog_for: respuesta { payload, catalog }"]
 ```
 
-### El catálogo contra la base
+| Archivo (`apps/api/agents`) | Qué hace |
+| --- | --- |
+| `progression.py` | Tablas de la SRD 5.2.1: trucos, conjuros preparados, nivel máximo y dotes por clase y nivel |
+| `choices.py` | Candidatos, casilleros, esquema, agente y `add_choices` |
+| `routes.py` | Llama al paso 2 con el tiempo que quede de los 80 s y arma `catalog` |
 
-La plantilla de la skill define el contrato (`SpellCatalog`) y un stub en memoria. Contra la base es un join con
-índice, el mismo de `GET /conjuros`:
+Reglas del paso:
 
-```python
-"""Catálogo de conjuros para el generador: los candidatos que el modelo puede elegir, por id."""
-
-from dataclasses import dataclass
-from typing import Protocol
-
-from sqlmodel import Session, col, select
-
-from catalog.models import Spell, SpellClass
-
-
-@dataclass(frozen=True)
-class CatalogSpell:
-    id: int
-    level: int  # 0 = truco
-    names: dict[str, str]
-
-    def name(self, locale: str) -> str:
-        return self.names.get(locale) or self.names["en"]
-
-
-class SpellCatalog(Protocol):
-    def spells_for(self, class_id: str, max_level: int) -> list[CatalogSpell]:
-        """Conjuros de la lista de `class_id` hasta `max_level`, ordenados por (nivel, id)."""
-        ...
-
-
-class DbSpellCatalog:
-    """Implementación sobre `spells` + `spell_classes` (índice `(class_id, spell_id)`)."""
-
-    def __init__(self, session: Session):
-        self._session = session
-
-    def spells_for(self, class_id: str, max_level: int) -> list[CatalogSpell]:
-        query = (
-            select(Spell)
-            .join(SpellClass, col(SpellClass.spell_id) == col(Spell.id))
-            .where(SpellClass.class_id == class_id, col(Spell.level) <= max_level)
-            # El orden es parte del contrato: mismo orden, mismo enum, gramática cacheada.
-            .order_by(col(Spell.level), col(Spell.id))
-        )
-        return [CatalogSpell(id=s.id, level=s.level, names=s.names) for s in self._session.exec(query).all()]
-```
-
-La sesión de SQLModel es síncrona: desde el endpoint `async`, la consulta de candidatos corre con
-`run_in_threadpool`.
-
-### El paso de elección
-
-```python
-from functools import lru_cache
-
-from langchain.agents import create_agent
-from langchain.agents.middleware import ModelCallLimitMiddleware, ModelRetryMiddleware
-from langchain.agents.structured_output import ProviderStrategy, StructuredOutputValidationError
-from langchain_core.exceptions import ModelRefusalError
-
-from .models import TRANSIENT_ERRORS, build_chat_model
-
-MAX_SPELLS = 12  # aproximación: la cantidad real de conjuros preparados sale de la tabla de la clase
-
-SPELLS_PROMPT = """\
-Elegís los conjuros que tiene preparados un personaje de D&D 2024. Devolvés solo ids de la lista de conjuros
-disponibles: los que mejor encajen con su clase, su nivel y su historia. Entre 2 y {max_spells}.
-"""
-
-
-def build_spells_agent(ids: tuple[int, ...], model=None):
-    return create_agent(
-        # Elegir de una lista es una tarea simple: effort bajo y respuesta corta.
-        model=model or build_chat_model(effort="low", max_tokens=2_000),
-        tools=[],
-        system_prompt=SPELLS_PROMPT.format(max_spells=MAX_SPELLS),
-        middleware=[
-            ModelRetryMiddleware(max_retries=2, retry_on=TRANSIENT_ERRORS, on_failure="error"),
-            ModelCallLimitMiddleware(run_limit=3, exit_behavior="error"),
-        ],
-        response_format=ProviderStrategy(spell_choice_schema(ids)),  # enum de enteros: ver "Esquema para el LLM"
-    )
-
-
-@lru_cache(maxsize=128)
-def cached_spells_agent(ids: tuple[int, ...]):
-    """Un agente por lista de candidatos: las listas se repiten (dependen de clase y nivel)."""
-    return build_spells_agent(ids)
-
-
-def build_spells_message(payload: dict, candidates: list[CatalogSpell], locale: str) -> str:
-    available = " ".join(f"{s.id}:{s.name(locale)}({s.level})" for s in candidates)
-    return "\n".join([
-        f"Personaje: {payload.get('name', '')} ({payload.get('cls')} {payload.get('lvl', '')})",
-        f"Historia: {payload.get('story', '')}",
-        f"Conjuros disponibles (id:nombre(nivel), 0 = truco): {available}",
-    ])
-
-
-def choice_errors(chosen: object, ids: tuple[int, ...]) -> list[str]:
-    """LangChain no valida esquemas dict: la elección se revisa acá."""
-    if not isinstance(chosen, list) or not all(isinstance(i, int) for i in chosen):
-        return ["spells: se esperaba una lista de ids enteros"]
-    errors = [f"spells: {i} no está en la lista de disponibles" for i in chosen if i not in ids]
-    if len(set(chosen)) != len(chosen):
-        errors.append("spells: hay ids repetidos")
-    if len(chosen) > MAX_SPELLS:
-        errors.append(f"spells: más de {MAX_SPELLS} conjuros")
-    return errors
-```
-
-En `generate_character`, después del paso 1 y **antes** de `validation_errors`: como `character.schema.json` ya
-acepta enteros en `spells`, los ids elegidos se validan junto con el resto del payload.
-
-### Detalles
-
-- **Nivel máximo de conjuro por clase:** la plantilla lo aproxima (`max_spell_level`: lanzadores completos,
-  medios y de pacto). Hay que reemplazarlo por la tabla del motor de reglas en Python
-  ([motor de reglas](../specs/rules-engine-python.md)), igual que la cantidad de conjuros preparados.
-- **Lo que trae la hoja:** si el usuario ya escribió conjuros, el código los busca en la base por nombre. Si existen,
-  quedan con su id; si no, quedan como homebrew en línea (`{ name, lvl, … }`). Al modelo no se le pide reescribirlos.
-- **Dotes:** el mismo patrón con `feats`. Las de origen salen del trasfondo (el código las conoce sin preguntar);
-  las generales y los estilos de combate dependen de clase y nivel, y se eligen de un `enum` igual que los conjuros.
-- **Multiclase:** los candidatos son la unión de las listas de cada clase lanzadora, sin repetir y en el mismo orden.
+- **Si hay tantas opciones como cupos (o menos), se toman todas** sin preguntar. Con el seed actual (23 conjuros) pasa
+  seguido.
+- **Cantidades:** se recortan a lo disponible; lo que el modelo devuelva de más, repetido o fuera de la lista se
+  descarta.
+- **Dotes:** la del trasfondo de la SRD es fija; un trasfondo libre y la especie humana suman una de origen elegida.
+  "Mejora de puntuación de característica" no se ofrece.
+- **`civilian`** no recibe conjuros ni dotes.
+- **Lo que trae la hoja:** si ya hay conjuros o dotes escritos, esa parte no se genera.
+- **Multiclase:** un casillero de conjuros por clase lanzadora.
 
 ### Por qué no una tool de búsqueda
 
@@ -197,8 +84,8 @@ lo resuelve el esquema. Afinar sirve para estilo o formato, no para ids válidos
 
 ### Cupo
 
-Es el mismo personaje: **una planilla**. Si el paso 2 falla, el personaje entero falla (502) y se devuelve el cupo.
-Alternativa a decidir: devolver el personaje sin conjuros y con un aviso, en vez de fallar.
+Es el mismo personaje: **una planilla**. Si el paso 2 falla, el personaje sale igual, sin conjuros ni dotes, y la
+planilla se cobra: no se pierde lo ya generado.
 
 ## Etapa 3: "generá un pueblo"
 

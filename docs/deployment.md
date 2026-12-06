@@ -39,6 +39,8 @@ Vercel:
 
 - `compendios-api`: `DATABASE_URL` y `DATABASE_URL_UNPOOLED` (production → Neon `main`, preview → Neon `dev`), y
   `NEON_AUTH_BASE_URL`, la URL de Neon Auth **del mismo branch que su base** (production → `main`, preview → `dev`).
+- `compendios-api`: `OPENAI_API_KEY`, marcada como sensitive. Sin ella, generar responde 503. Las previews de la web
+  llaman a la API de producción: generar desde una preview gasta tokens y cupo reales.
 - `compendios-web`: `API_URL` (production y preview → API de producción).
 - `compendios-web`: `NEON_AUTH_BASE_URL` → Neon Auth de **`main`**, en production y en preview.
   - Tiene que ser el mismo Auth que valida la API a la que llama. Como las previews llaman a la API de producción,

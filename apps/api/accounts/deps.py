@@ -1,6 +1,7 @@
 """Dependencia que cobra una generación del cupo diario antes de llamar al modelo.
 
-Para colgarla de `POST /personajes/generar` (o cualquier endpoint que gaste tokens):
+`POST /personajes/generar` la llama como función (`agents/routes.py`) para no cobrar un pedido con body inválido.
+Como dependencia sirve en rutas que gasten tokens sin body que validar:
 
     @router.post("/generar")
     def generate(body: CharacterRequest, quota: GenerationQuotaDep, session: SessionDep):

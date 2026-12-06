@@ -1,8 +1,9 @@
 """Configuración del servicio, leída del entorno o de `apps/api/.env` (ver `.env.example`)."""
 
 from pathlib import Path
+from typing import Literal
 
-from pydantic import field_validator
+from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 API_DIR = Path(__file__).resolve().parent
@@ -31,6 +32,19 @@ class Settings(BaseSettings):
     # Planillas generadas con el LLM por usuario y por día (00:00 UTC). Se cambian sin migrar.
     free_daily_generations: int = 3
     pro_daily_generations: int = 50
+
+    # Generación con el LLM. Sin clave, `POST /personajes/generar` responde 503.
+    openai_api_key: SecretStr | None = None
+    llm_model: str = "gpt-6-luna"
+    # No se apaga el razonamiento: con `none` aparece más seguido el mensaje extra (ver `agents/models.py`).
+    llm_effort: Literal["low", "medium", "high", "xhigh", "max"] = "low"
+    llm_max_tokens: int = 16_000
+
+    @field_validator("openai_api_key", mode="before")
+    @classmethod
+    def _blank_key_is_missing(cls, value: object) -> object:
+        # `OPENAI_API_KEY=` vacía (como en `.env.example`) es lo mismo que no tenerla.
+        return value or None
 
     @field_validator("database_url", "database_url_unpooled")
     @classmethod

@@ -101,15 +101,20 @@ Detalle por ambiente en [deployment.md](../deployment.md#secretos-y-variables).
 | --- | --- | --- |
 | API | `NEON_AUTH_BASE_URL` | Origen del JWKS y valor esperado de `iss` y `aud` |
 | API | `FREE_DAILY_GENERATIONS` y `PRO_DAILY_GENERATIONS` | Cupos (opcionales) |
+| API | `OPENAI_API_KEY` | Generación. Sin ella, `POST /personajes/generar` responde 503 sin cobrar |
 | Web | `NEON_AUTH_BASE_URL` | Servidor de Auth (tiene que ser el mismo que valida la API a la que llama) |
 | Web | `NEON_AUTH_COOKIE_SECRET` | Firma la cookie de caché de sesión (32 caracteres o más, uno por ambiente) |
 
 ## Pendiente
 
-Actualizado el 2026-12-03.
+Actualizado el 2026-12-04.
 
-- **Cupo en la generación:** colgar `GenerationQuotaDep` de `POST /personajes/generar` y llamar a `quota.refund`
-  cuando la generación falle. El endpoint todavía no existe; hasta entonces `generate.ts` usa el mock (ya con sesión).
-  Es lo mismo que cierra la integración con el generador de [spells-and-feats](spells-and-feats.md#pendiente).
+- ~~**Cupo en la generación**~~ (hecho): `POST /personajes/generar` (`apps/api/agents/routes.py`) cobra la planilla con
+  `require_generation_quota` **dentro** del endpoint, después de validar el body: como dependencia, FastAPI la
+  resolvería antes y un 422 gastaría cupo. Devuelve la planilla si la generación falla (502 o cualquier excepción).
+  Sin `OPENAI_API_KEY` responde 503 sin cobrar.
+- ~~**El usuario no ve su cupo**~~ (hecho): el panel del generador muestra cuántas planillas quedan hoy y la página
+  de cuenta (`/ingresar` con sesión) muestra plan, usadas y cuándo se renueva (`apps/web/lib/account.ts`).
+- **Conjuros y dotes en la generación:** pendiente, ver [spells-and-feats](spells-and-feats.md#pendiente).
 - **Ingreso con Google:** opcional; no toca la API.
 - **Cobros para `pro`:** van en su propia spec. Hoy `pro` se asigna a mano.

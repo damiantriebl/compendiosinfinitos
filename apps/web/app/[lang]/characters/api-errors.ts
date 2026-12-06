@@ -41,6 +41,11 @@ export async function apiErrorMessage(res: Response, fallback: Localized, lang: 
     const body = (await res.json().catch(() => null)) as { detail?: unknown } | null;
     if (isDailyLimit(body?.detail)) return dailyLimitMessage(body.detail, lang);
   }
+  if (res.status === 502) {
+    // El modelo falló (rechazo, JSON inválido): la API ya devolvió el cupo. Se muestra el mensaje de la acción.
+    const body = (await res.json().catch(() => null)) as { detail?: { code?: unknown } } | null;
+    if (body?.detail?.code === "generation_failed") return translate(fallback, lang);
+  }
   if (res.status >= 500) return translate(API_DOWN, lang);
   return translate(fallback, lang);
 }

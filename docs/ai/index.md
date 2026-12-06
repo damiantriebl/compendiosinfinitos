@@ -9,9 +9,10 @@ Esta sección explica **cómo se va a usar LangChain** en Compendios Infinitos p
 más adelante, pueblos enteros y un asistente para quien dirige). Describe el diseño acordado, el código propuesto y
 las trampas de Claude que hay que evitar.
 
-:::note Estado: diseño, todavía no implementado
-Hoy la web genera con un **mock** (`apps/web/app/[lang]/characters/mock.ts`) y el endpoint
-`POST /personajes/generar` **no existe**. `apps/api` todavía no depende de `langchain` ni de `langchain-anthropic`.
+:::note Estado: etapa 1 implementada con gpt-6-luna (2026-12-04)
+`POST /personajes/generar` existe (`apps/api/agents/`) con `langchain` y `langchain-openai`, y la web lo llama
+(`generate.ts`; el mock queda para `GENERATOR=mock`). El modelo es **gpt-6-luna de OpenAI**, no Claude: lo que esta
+sección dice de Claude es el diseño original, y las diferencias están en [el endpoint](generation-endpoint.md).
 Lo que sí existe y el generador va a usar: el cupo diario (`apps/api/accounts/`), la validación de payloads
 (`apps/api/payloads.py`), el esquema `apps/api/schemas/character.schema.json` y el catálogo de conjuros y dotes con
 ids enteros (`apps/api/catalog/`).
@@ -21,9 +22,9 @@ ids enteros (`apps/api/catalog/`).
 
 | Pieza | Hoy | Plan |
 | --- | --- | --- |
-| Server Action `generateCharacter` (`generate.ts`) | Pide sesión, espera 900 ms y llama a `generateCharacterMock` | Llama a `apiFetch("/personajes/generar")`; el código ya está escrito en su comentario |
-| `POST /personajes/generar` | No existe | FastAPI + `create_agent` de LangChain con Claude ([diseño](generation-endpoint.md)) |
-| Cupo diario | Existe (`GenerationQuotaDep`, 3 free / 50 pro) | Se cuelga del endpoint y se devuelve si el modelo falla |
+| Server Action `generateCharacter` (`generate.ts`) | Llama a `apiFetch("/personajes/generar")`; con `GENERATOR=mock`, al mock | Hecho |
+| `POST /personajes/generar` | FastAPI + `create_agent` de LangChain con gpt-6-luna (`apps/api/agents/`) | Hecho ([endpoint](generation-endpoint.md)) |
+| Cupo diario | Se cobra en el endpoint y se devuelve si el modelo falla; la web lo muestra | Hecho |
 | Esquema del payload | `character.schema.json`, generado desde `packages/rules/src/schema.ts` | El modelo recibe una proyección reducida ([esquema para el LLM](llm-schema.md)) |
 | Conjuros y dotes | Tablas `spells`, `spell_classes` y `feats` con ids fijos; `GET /conjuros` y `GET /dotes` | Segundo paso del generador: el modelo elige ids de una lista ([etapas](stages.md#etapa-2-conjuros-y-dotes-por-id)) |
 | Pueblos y asistente | Nada | [Etapas 3 y 4](stages.md) |

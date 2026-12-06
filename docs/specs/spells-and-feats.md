@@ -1,6 +1,6 @@
 # Spec: conjuros y dotes en la base (ids enteros)
 
-**Estado:** hecha, salvo la integración con el generador (ver [Pendiente](#pendiente)) · **Fecha:** 2026-11-30 ·
+**Estado:** hecha, incluida la integración con el generador (ver [Pendiente](#pendiente)) · **Fecha:** 2026-11-30 ·
 **Actualizada:** 2026-12-03 · **Relacionada:** [characters-web-api](characters-web-api.md),
 [rules-engine-python](rules-engine-python.md), [auth-and-limits](auth-and-limits.md)
 
@@ -155,9 +155,9 @@ feats: list({ anyOf: [{ type: "integer", minimum: 1, description: "Id de la base
 
 ## Pendiente
 
-- **Integración con el generador:** `SpellCatalog.spells_for(class_id, max_level)` contra la base y el nivel máximo
-  por clase desde el motor en Python. Depende de `POST /personajes/generar`, que todavía no existe; se hace en la spec
-  de ese endpoint. Tiene que filtrar **`owner_id IS NULL`**: con las tarjetas en la misma tabla, sin ese filtro el
-  modelo podría elegir tarjetas de usuarios.
+- **Importar la SRD completa:** el generador ya elige del catálogo ([etapa 2](../ai/stages.md#etapa-2-conjuros-y-dotes-por-id)),
+  pero con 23 conjuros los niveles altos salen incompletos.
+- **Generador y tarjetas:** `load_candidates` (`apps/api/agents/choices.py`) tiene que filtrar **`owner_id IS NULL`**:
+  con las tarjetas en la misma tabla, sin ese filtro el modelo podría elegir tarjetas de usuarios.
 - **Fixture golden de paridad:** un mago con conjuros por id y su `catalog`. Depende de
   [rules-engine-python](rules-engine-python.md).

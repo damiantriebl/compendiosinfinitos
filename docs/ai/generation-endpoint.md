@@ -5,11 +5,26 @@ sidebar_position: 2
 description: Diseño paso a paso del endpoint que genera un personaje con LangChain y Claude, con el código propuesto, el cupo, los errores y el diagrama de secuencia completo.
 ---
 
-:::note Diseño, todavía no implementado
-Nada de esta página existe todavía en `apps/api`. El código es la propuesta, basada en las plantillas probadas de la
-skill `langchain-agents` y adaptada al repo: reusa `payloads.validation_errors`, `settings`, `GenerationQuotaDep` y
-`quota.refund`.
+:::info Implementado (2026-12-04) con gpt-6-luna
+El endpoint existe: `apps/api/agents/` (`models.py`, `schemas.py`, `character.py`, `routes.py`) y la web lo llama desde
+`generate.ts`. Este diseño se escribió para Claude; el código real cambia en esto:
+
+- **Modelo:** `gpt-6-luna` de OpenAI con la Responses API (`ChatOpenAI`, `langchain-openai`), `reasoning.effort`
+  `low` por defecto. Variables: `OPENAI_API_KEY`, `LLM_MODEL`, `LLM_EFFORT`, `LLM_MAX_TOKENS` (no las de Anthropic de
+  la tabla de abajo). Sin fallbacks del servidor.
+- **Esquema:** `ProviderStrategy(..., strict=True)`. El modo estricto pide todas las propiedades en `required`: las
+  opcionales admiten `null` y el código las borra antes de validar (`agents/schemas.py`). No hay tope de 24 opcionales.
+- **Cupo:** `require_generation_quota` se llama dentro del endpoint, después de validar el body (resuelve la
+  advertencia del paso 9). Sin clave: 503 sin cobrar.
+- **Reintento:** si el JSON no parsea o no valida, un intento más; un rechazo no se reintenta. Corte total de 80 s.
+- **Mensaje extra:** los bloques con `phase: "commentary"` se descartan antes de parsear (`FinalAnswerChatOpenAI`).
+- **Tiradas:** siempre, con o sin semilla (decidida la cuestión abierta del paso 5). Se valida lo que mandó el modelo
+  antes de reemplazar las puntuaciones.
+- **Web:** `apiFetch(..., { timeoutMs: 90_000 })` y el 502 `generation_failed` con su propio mensaje. `GENERATOR=mock`
+  usa el mock (Playwright).
 :::
+
+El código de abajo es la propuesta original, basada en las plantillas de la skill `langchain-agents`.
 
 ## El contrato que no hay que romper
 
@@ -19,7 +34,7 @@ que cumplir exactamente lo mismo que hoy cumple el mock.
 | | Qué es |
 | --- | --- |
 | Entrada | `CharacterRequest`: todo opcional menos `locale`. `description` (500 caracteres como mucho), `species`, `profession`, `age`, `setting`, `disposition`, `tones` (3 como mucho), `sheet` (campos ya cargados en la hoja, clave → texto o casilla), `locale` (`es`, `en` o `pt`) y `seed` |
-| Salida (200) | `{ "payload": CharacterPayload }`, que es `GeneratedCharacter`. `generate.ts` lo envuelve en `{ ok: true, character }` |
+| Salida (200) | `{ "payload": CharacterPayload, "catalog": Catalog }`, que es `GeneratedCharacter`. `catalog` trae los nombres de los conjuros y dotes por id ([etapa 2](stages.md#etapa-2-conjuros-y-dotes-por-id)). `generate.ts` lo envuelve en `{ ok: true, character }` |
 | `CharacterPayload` | Solo lo que no se puede calcular: puntuaciones, pericias, clase y nivel, armas por id, narrativa. Nada de modificadores, CA ni PG |
 | Ids | En inglés (`dwarf`, `civilian`, `light_hammer`, `LN`); los garantizan los `enum` del esquema |
 
@@ -114,7 +129,7 @@ sequenceDiagram
 | `apps/api/tests/test_character.py`, `tests/test_generation_route.py` | Tests con modelo falso y la guarda del pedido ([tests y evals](testing-and-evals.md)) |
 | `apps/web/app/[lang]/characters/generate.ts` | Cambiar el mock por `apiFetch` |
 
-Para la etapa 2 se suman `agents/catalog.py` y `agents/spells.py` ([etapas](stages.md#etapa-2-conjuros-y-dotes-por-id)).
+La etapa 2 suma `agents/progression.py` y `agents/choices.py` ([etapas](stages.md#etapa-2-conjuros-y-dotes-por-id)).
 
 ### Dependencias
 
@@ -530,7 +545,7 @@ antes de mandarlo, así que en la práctica solo afecta a quien llame a la API d
 const request = normalizeRequest(data, lang);
 try {
   // Un modelo con razonamiento tarda más que los 15 s por defecto de apiFetch.
-  const res = await apiFetch("/personajes/generar", { method: "POST", body: JSON.stringify(request) }, 90_000);
+  const res = await apiFetch("/personajes/generar", { method: "POST", body: JSON.stringify(request) }, { timeoutMs: 90_000 });
   if (!res.ok) return { ok: false, error: await apiErrorMessage(res, GENERATION_FAILED, lang) };
   return { ok: true, character: await res.json() };
 } catch (error) {

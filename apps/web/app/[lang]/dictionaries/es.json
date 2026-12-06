@@ -90,6 +90,12 @@
     "submit": "Ingresar",
     "signUp": "Crear cuenta",
     "pending": "Un momento…",
+    "plan": "Plan",
+    "planNames": {
+      "free": "gratuito",
+      "pro": "Pro"
+    },
+    "quota": "Planillas generadas hoy: {used} de {limit}. Te quedan {remaining}; el cupo se renueva en {hours} h.",
     "signedInAs": "Sesión iniciada como",
     "signOut": "Cerrar sesión",
     "back": "Volver al compendio"
@@ -121,7 +127,8 @@
       "toneHint": "Elegí hasta 3 tonos para combinarlos, o ninguno y que lo decida la IA.",
       "submit": "Generar personaje",
       "generating": "Generando…",
-      "trialNotice": "Versión de prueba: por ahora el generador no usa IA real.",
+      "trialNotice": "Cada personaje generado usa una planilla de tu cupo diario.",
+      "quota": "Te quedan {remaining} de {limit} planillas hoy.",
       "invalidSheet": "La ficha generada no es válida. Probá de nuevo."
     },
     "options": {
