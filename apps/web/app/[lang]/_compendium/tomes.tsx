@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 /** Id canónico del tomo: es su segmento de ruta (carpeta o valor de `[tome]`) y su clave en el diccionario. */
-export type TomeId = "characters" | "forge" | "herbarium" | "arcana" | "bestiary";
+export type TomeId = "characters" | "forge" | "herbarium" | "arcana" | "feats" | "bestiary";
 
 /**
  * Lo fijo de cada tomo. El nombre, la descripción y el contenido están en el diccionario
@@ -69,13 +69,25 @@ export const TOMES: Tome[] = [
   {
     id: "arcana",
     tilt: "-0.4deg",
-    // Tarjetas de conjuros y dotes del usuario (`docs/specs/user-cards.md`).
+    // Tarjetas de conjuros del usuario (`docs/specs/user-cards.md`).
     hasOwnPage: true,
     icon: (
       <svg aria-hidden="true" {...stroke}>
         <path d="M22 6C23.5 18 28 22.5 40 24C28 25.5 23.5 30 22 42C20.5 30 16 25.5 4 24C16 22.5 20.5 18 22 6Z" />
         <circle cx="22" cy="24" r="2.5" />
         <path d="M40 5v8M36 9h8M41 37v6M38 40h6" />
+      </svg>
+    ),
+  },
+  {
+    id: "feats",
+    tilt: "0.6deg",
+    // Tarjetas de dotes del usuario (`docs/specs/user-cards.md`).
+    hasOwnPage: true,
+    icon: (
+      <svg aria-hidden="true" {...stroke}>
+        <path d="M24 4l5 10 11 1.5-8 7.5 2 11-10-5.5L14 34l2-11-8-7.5L19 14Z" />
+        <path d="M16 38l-4 6M32 38l4 6M24 40v4" />
       </svg>
     ),
   },

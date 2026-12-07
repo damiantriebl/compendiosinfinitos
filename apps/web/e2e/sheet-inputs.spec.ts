@@ -49,10 +49,12 @@ test("multiclass in the class panel: the level is the sum", async ({ page }) => 
   await page.goto("/es/personajes");
   await page.locator('[name="class"]').click();
   const classes = page.getByRole("dialog", { name: "Clases del personaje" });
-  await classes.getByRole("combobox", { name: "Clase" }).fill("Guerrero");
+  // `exact`: sin él, «Clase» también encuentra el combobox «Subclase» de la fila.
+  const classInputs = classes.getByRole("combobox", { name: "Clase", exact: true });
+  await classInputs.first().fill("Guerrero");
   await classes.getByRole("spinbutton", { name: "Nivel" }).fill("3");
   await classes.getByRole("button", { name: "Agregar clase" }).click();
-  await classes.getByRole("combobox", { name: "Clase" }).nth(1).fill("Mago");
+  await classInputs.nth(1).fill("Mago");
   await classes.getByRole("spinbutton", { name: "Nivel" }).nth(1).press("ArrowUp");
   await classes.getByRole("button", { name: "Listo" }).click();
 

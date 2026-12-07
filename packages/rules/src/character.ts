@@ -4,7 +4,7 @@ import { formatDistance } from "./format";
 import { SENSES } from "./monster";
 import { asInt, asList, asObject, asText, findId, readAbility, readAlignment, readDice, withSign } from "./normalize";
 import {
-  idByName, readFeatRefs, readSheetRefs, readSpellRefs, readTraits, sameName, traitFromLine, traitsAsText, idsOf,
+  idByName, readFeatRefs, readSheetRefs, readSpellRefs, readTraits, sameName, spellRowId, traitFromLine, traitsAsText, idsOf,
   type Catalog, type FeatInfo, type FeatRef, type SpellInfo, type SpellRef, type TraitPayload,
 } from "./refs";
 import {
@@ -445,8 +445,7 @@ export class Character extends Creature {
       const row = `cantrips_and_spells.${i}`;
       const spellName = s(`${row}.name`);
       if (!spellName) continue;
-      const ref = spellRefs[String(i)];
-      const id = (ref !== undefined && sameName(catalog.spells?.[ref]?.name, spellName) ? ref : undefined) ?? spellId(spellName);
+      const id = spellRowId(catalog.spells, spellRefs[String(i)], spellName, spellId);
       if (id !== undefined) {
         spells.push(id);
         continue;

@@ -87,6 +87,15 @@ describe("ClassField", () => {
     expect(readState()).toMatchObject({ class: "Guerrero", level: "3", subclass: "" });
   });
 
+  it("an empty sheet opens one row at level 1: choosing a class is enough for «Listo»", () => {
+    fireEvent.click(renderIdentity({}));
+    expect(levelInputs()[0]!.value).toBe("1");
+    fireEvent.change(classInputs()[0]!, { target: { value: "Guerrero" } });
+    expect((done() as HTMLButtonElement).disabled).toBe(false);
+    fireEvent.click(done());
+    expect(readState()).toMatchObject({ class: "Guerrero", level: "1" });
+  });
+
   it("the subclass list follows the class", () => {
     renderIdentity({ class: "Mago", level: "3" });
     const subclass = screen.getByRole("combobox", { name: /subclase/i });

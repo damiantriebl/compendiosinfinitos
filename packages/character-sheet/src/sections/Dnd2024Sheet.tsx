@@ -2,7 +2,7 @@
 
 import type { Locale } from "@repo/i18n";
 import type { CSSProperties } from "react";
-import type { CatalogPicker } from "../catalog";
+import type { CatalogPicker, CatalogViewer } from "../catalog";
 import { CharacterSheet } from "../page/CharacterSheet";
 import type { Field, FieldOptions, SheetValues } from "../types";
 import { Page1Decoration, renderPage1 } from "./page1";
@@ -25,6 +25,7 @@ export function Dnd2024Sheet({
   readOnly,
   options,
   catalogPicker,
+  catalogViewer,
 }: {
   initial?: SheetValues;
   /** Lo que manda el generador mientras escribe: cada objeto nuevo reemplaza la hoja (ver `SheetProvider`). */
@@ -42,6 +43,11 @@ export function Dnd2024Sheet({
    * funciones, así que solo se pasa desde un client component.
    */
   catalogPicker?: CatalogPicker;
+  /**
+   * Abre la tarjeta completa de un conjuro (`catalog.ts`): las filas que apuntan a uno muestran «Ver», también en
+   * solo lectura. Como el buscador, solo se pasa desde un client component.
+   */
+  catalogViewer?: CatalogViewer;
 }) {
   return (
     <CharacterSheet
@@ -51,6 +57,7 @@ export function Dnd2024Sheet({
       readOnly={readOnly}
       options={options}
       catalogPicker={catalogPicker}
+      catalogViewer={catalogViewer}
       locale={locale}
       style={style}
       decoration={{ 1: <Page1Decoration />, 2: <Page2Decoration />, 3: <Page3Decoration /> }}

@@ -54,6 +54,16 @@ export interface CatalogPicker {
   create(kind: CatalogKind, name: string): Promise<{ id: number; info: CatalogInfo } | null>;
 }
 
+/**
+ * Abre la tarjeta completa de un conjuro. Lo pasa quien monta la hoja, también en solo lectura (un link compartido):
+ * la hoja solo sabe el nombre de la fila y a qué id apunta, y quien la monta conoce el catálogo.
+ */
+export interface CatalogViewer {
+  /** El id del conjuro de la fila (con su nombre y su referencia), o `undefined` si es texto escrito a mano. */
+  spellId(name: string, ref: number | undefined): number | undefined;
+  open(kind: CatalogKind, id: number): void;
+}
+
 /** La información como conjuro: sin `lvl` (no debería pasar) es un truco. */
 export const asSpellInfo = (info: CatalogInfo): CatalogSpellInfo => ("lvl" in info ? info : { ...info, lvl: 0 });
 
@@ -70,18 +80,26 @@ export const orderHits = (hits: readonly CatalogHit[]): CatalogHit[] => [
   ...hits.filter((h) => !h.mine),
 ];
 
+/** El objeto de un JSON de referencias. Lo que no es un objeto (o un JSON roto) es como no tener ninguna. */
+function parseRefs(raw: unknown): Record<string, unknown> {
+  if (typeof raw !== "string" || !raw) return {};
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? (parsed as Record<string, unknown>) : {};
+  } catch {
+    return {};
+  }
+}
+
 /** El JSON de referencias con `key` apuntando a `id`. Un JSON roto empieza de cero. */
 export function withRef(raw: unknown, key: string, id: number): string {
-  let refs: Record<string, unknown> = {};
-  if (typeof raw === "string" && raw) {
-    try {
-      const parsed: unknown = JSON.parse(raw);
-      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) refs = parsed as Record<string, unknown>;
-    } catch {
-      // Se reemplaza.
-    }
-  }
-  return JSON.stringify({ ...refs, [key]: id });
+  return JSON.stringify({ ...parseRefs(raw), [key]: id });
+}
+
+/** A qué id apunta `key` en un JSON de referencias, o `undefined` si no apunta a un id válido. */
+export function readRef(raw: unknown, key: string): number | undefined {
+  const id = parseRefs(raw)[key];
+  return typeof id === "number" && Number.isSafeInteger(id) && id > 0 ? id : undefined;
 }
 
 /** Los valores de la fila `row` (1–30) para un conjuro. Lo que la tarjeta no trae se limpia. */

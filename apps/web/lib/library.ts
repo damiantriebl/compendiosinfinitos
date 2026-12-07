@@ -69,9 +69,9 @@ export interface SavedCharacter {
 /** Ruta de la API de cada tipo (para abrir, compartir y borrar) y su página en la web (ruta canónica). */
 export const KIND_ROUTES: Record<LibraryKind, { api: string; page: string }> = {
   character: { api: "/personajes", page: "/characters" },
-  // Las tarjetas se abren en Arcana con `?editar=spell-<id>` (`cardParam` de `lib/cards.ts`).
+  // Los conjuros se abren en Arcana y las dotes en su tomo, con `?editar=spell-<id>` (`cardParam` de `lib/cards.ts`).
   spell: { api: "/conjuros", page: "/arcana" },
-  feat: { api: "/dotes", page: "/arcana" },
+  feat: { api: "/dotes", page: "/feats" },
 };
 
 /** Resultado de una lectura: los datos, o por qué no hay (sin sesión, no existe, la API no responde). */

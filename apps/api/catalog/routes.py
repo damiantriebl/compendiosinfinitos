@@ -1,7 +1,11 @@
 """Rutas del catálogo: `/conjuros` y `/dotes`. Rutas y parámetros en español; claves JSON en inglés.
 
 - **Lectura** con sesión opcional: sin sesión se ve la SRD; con sesión, la SRD y las tarjetas propias (`mine`). Una
-  tarjeta ajena responde 404, igual que un id que no existe.
+  tarjeta ajena responde 404, igual que un id que no existe, salvo que su dueño la haya publicado (`published`).
+- **Origen** (`?origen=`): `todos` (SRD, propias y publicadas), `srd`, `comunidad` (publicadas, de cualquiera), `favoritos` (las que marqué con estrella) o
+  `mios`. Sin `origen`, la SRD más las propias, como siempre: lo usan el generador y la búsqueda de la hoja.
+- **Favoritos:** `PUT` y `DELETE /conjuros/{id}/favorito` (y `/dotes/…`). Cada resumen trae cuántas estrellas tiene
+  la tarjeta (`favorites`) y si quien pregunta le puso una (`favorite`).
 - **Escritura** (tarjetas, `docs/specs/user-cards.md`): pide sesión y solo toca las tarjetas propias. La SRD no se
   edita por la API.
 
@@ -10,10 +14,12 @@ candidatos, y si el orden cambiara entre pedidos, la gramática no se podría ca
 """
 
 import uuid
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, HTTPException, Query, status
-from sqlmodel import Session, col, delete, func, select
+from fastapi import APIRouter, HTTPException, Path, Query, status
+from sqlalchemy import false
+from sqlalchemy.dialects.postgresql import insert
+from sqlmodel import Session, col, delete, func, or_, select
 
 from accounts.quota import ensure_account
 from auth import AuthUser, CurrentUser, OptionalUser
@@ -25,11 +31,13 @@ from .models import (
     CARD_SOURCE,
     Feat,
     FeatCardIn,
+    FeatFavorite,
     FeatRead,
     FeatSummary,
     Spell,
     SpellCardIn,
     SpellClass,
+    SpellFavorite,
     SpellRead,
     SpellSummary,
     localized,
@@ -37,6 +45,8 @@ from .models import (
 
 spells_router = APIRouter(prefix="/conjuros", tags=["catalog"])
 feats_router = APIRouter(prefix="/dotes", tags=["catalog"])
+# Los conjuros de un personaje compartido: el token de `/compartidos/{token}` es la llave.
+shared_spells_router = APIRouter(prefix="/compartidos", tags=["catalog"])
 
 # Tope de tarjetas por tipo y por usuario.
 MAX_CARDS_PER_KIND = 500
@@ -46,6 +56,14 @@ SearchQuery = Annotated[
     str | None, Query(min_length=1, max_length=80, description="Parte del nombre, sin distinguir mayúsculas ni acentos.")
 ]
 LimitQuery = Annotated[int | None, Query(ge=1, le=200, description="Cuántos resultados como máximo.")]
+Origin = Literal["todos", "srd", "comunidad", "favoritos", "mios"]
+OriginQuery = Annotated[
+    Origin | None,
+    Query(
+        description="`todos` (SRD, propias y publicadas), `srd`, `comunidad` (publicadas), `favoritos` (con mi estrella) "
+        "o `mios`. Sin él: SRD y propias."
+    ),
+]
 
 SPELL_NOT_FOUND = "Conjuro no encontrado."
 FEAT_NOT_FOUND = "Dote no encontrada."
@@ -73,9 +91,87 @@ def _name_matches(model: type[Spell] | type[Feat], locale: Locale, text: str) ->
     return func.unaccent(name).ilike(func.unaccent(like_pattern(text)), escape="\\")
 
 
+def _readable(row: Spell | Feat, user: AuthUser | None) -> bool:
+    """La SRD, una tarjeta propia o una publicada."""
+    return row.owner_id is None or _mine(row, user) or row.published_at is not None
+
+
+def _readable_filter(model: type[Spell] | type[Feat], user: AuthUser | None) -> Any:
+    return or_(visible_to(model, _owner_of(user)), col(model.published_at).is_not(None))
+
+
+def _origin_filter(
+    model: type[Spell] | type[Feat], favorites: type[SpellFavorite] | type[FeatFavorite], origin: Origin | None, user: AuthUser | None
+) -> Any:
+    """El `WHERE` de cada origen. `favoritos` y `mios` sin sesión no traen nada."""
+    if origin is None:
+        return visible_to(model, _owner_of(user))
+    if origin == "todos":
+        return _readable_filter(model, user)
+    if origin == "srd":
+        return col(model.owner_id).is_(None)
+    if origin == "comunidad":
+        return col(model.published_at).is_not(None)
+    if user is None:
+        return false()
+    if origin == "mios":
+        return col(model.owner_id) == user.id
+    starred = select(favorites.card_id).where(favorites.user_id == user.id)
+    return col(model.id).in_(starred) & _readable_filter(model, user)
+
+
+def _favorite_stats(
+    session: Session, favorites: type[SpellFavorite] | type[FeatFavorite], ids: list[int], user: AuthUser | None
+) -> tuple[dict[int, int], set[int]]:
+    """Cuántas estrellas tiene cada tarjeta de `ids` y cuáles marcó `user`. Dos consultas para toda la lista."""
+    if not ids:
+        return {}, set()
+    counts = session.exec(
+        select(favorites.card_id, func.count()).where(col(favorites.card_id).in_(ids)).group_by(col(favorites.card_id))
+    ).all()
+    starred: set[int] = set()
+    if user is not None:
+        starred = set(
+            session.exec(select(favorites.card_id).where(favorites.user_id == user.id, col(favorites.card_id).in_(ids))).all()
+        )
+    return dict(counts), starred
+
+
+def _social(row: Spell | Feat, stats: tuple[dict[int, int], set[int]]) -> dict[str, Any]:
+    counts, starred = stats
+    return {"published": row.published_at is not None, "favorites": counts.get(row.id, 0), "favorite": row.id in starred}
+
+
+def _published_at(published: bool, current: Any = None) -> Any:
+    """Al publicar se guarda la fecha; si ya estaba publicada, se conserva. Despublicar la borra."""
+    return (current or utc_now()) if published else None
+
+
+def _set_favorite(
+    session: Session,
+    model: type[Spell] | type[Feat],
+    favorites: type[SpellFavorite] | type[FeatFavorite],
+    row_id: int,
+    user: AuthUser,
+    detail: str,
+    on: bool,
+) -> None:
+    row = session.get(model, row_id)
+    if row is None or not _readable(row, user):
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=detail)
+    if on:
+        now = utc_now()
+        ensure_account(session, user.id, now)
+        statement = insert(favorites).values(user_id=user.id, card_id=row_id, created_at=now)
+        session.execute(statement.on_conflict_do_nothing())
+    else:
+        session.exec(delete(favorites).where(col(favorites.user_id) == user.id, col(favorites.card_id) == row_id))
+    session.commit()
+
+
 def _visible_or_404[T: (Spell, Feat)](session: Session, model: type[T], row_id: int, user: AuthUser | None, detail: str) -> T:
     row = session.get(model, row_id)
-    if row is None or (row.owner_id is not None and not _mine(row, user)):
+    if row is None or not _readable(row, user):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=detail)
     return row
 
@@ -117,9 +213,16 @@ def _inline_copy_in_characters(session: Session, owner_id: uuid.UUID, field: str
 # ── Conjuros ────────────────────────────────────────────────
 
 
-def _spell_summary(spell: Spell, locale: Locale, user: AuthUser | None) -> SpellSummary:
+def _spell_summary(
+    spell: Spell, locale: Locale, user: AuthUser | None, stats: tuple[dict[int, int], set[int]]
+) -> SpellSummary:
     return SpellSummary(
-        id=spell.id, level=spell.level, name=localized(spell.names, locale) or "", school=spell.school, mine=_mine(spell, user)
+        id=spell.id,
+        level=spell.level,
+        name=localized(spell.names, locale) or "",
+        school=spell.school,
+        mine=_mine(spell, user),
+        **_social(spell, stats),
     )
 
 
@@ -127,8 +230,9 @@ def _spell_read(session: Session, spell: Spell, locale: Locale, user: AuthUser |
     classes = session.exec(
         select(SpellClass.class_id).where(SpellClass.spell_id == spell.id).order_by(col(SpellClass.class_id))
     ).all()
+    stats = _favorite_stats(session, SpellFavorite, [spell.id], user)
     return SpellRead(
-        **_spell_summary(spell, locale, user).model_dump(),
+        **_spell_summary(spell, locale, user, stats).model_dump(),
         description=localized(spell.descriptions, locale) or "",
         casting_time=localized(spell.casting_time, locale) or "",
         range=localized(spell.range, locale) or "",
@@ -195,10 +299,11 @@ def list_spells(
     q: SearchQuery = None,
     clase: Annotated[str | None, Query(max_length=20, description="Id de clase en inglés: `druid`.")] = None,
     nivel_max: Annotated[int | None, Query(ge=0, le=9, description="Nivel máximo de conjuro; 0 = solo trucos.")] = None,
+    origen: OriginQuery = None,
     limite: LimitQuery = None,
     locale: LocaleQuery = Locale.es,
 ) -> list[SpellSummary]:
-    query = select(Spell).where(visible_to(Spell, _owner_of(user)))
+    query = select(Spell).where(_origin_filter(Spell, SpellFavorite, origen, user))
     if q:
         query = query.where(_name_matches(Spell, locale, q))
     if clase:
@@ -206,12 +311,36 @@ def list_spells(
     if nivel_max is not None:
         query = query.where(col(Spell.level) <= nivel_max)
     query = query.order_by(col(Spell.level), col(Spell.id)).limit(limite)
-    return [_spell_summary(spell, locale, user) for spell in session.exec(query).all()]
+    spells = session.exec(query).all()
+    stats = _favorite_stats(session, SpellFavorite, [s.id for s in spells], user)
+    return [_spell_summary(spell, locale, user, stats) for spell in spells]
 
 
 @spells_router.get("/{spell_id}", response_model=SpellRead)
 def read_spell(spell_id: int, session: SessionDep, user: OptionalUser, locale: LocaleQuery = Locale.es) -> SpellRead:
     return _spell_read(session, _visible_or_404(session, Spell, spell_id, user, SPELL_NOT_FOUND), locale, user)
+
+
+@shared_spells_router.get("/{token}/conjuros/{spell_id}", response_model=SpellRead)
+def read_shared_spell(
+    token: Annotated[str, Path(min_length=8, max_length=32)],
+    spell_id: int,
+    session: SessionDep,
+    locale: LocaleQuery = Locale.es,
+) -> SpellRead:
+    """Un conjuro entero de un personaje compartido, para quien abre el link (sin sesión).
+
+    Solo los que el personaje usa por id, y solo de la SRD o del dueño: el token no abre otras tarjetas privadas, ni
+    las de otro usuario que se hayan puesto a mano en el payload. `mine` sale `false`.
+    """
+    character = session.exec(select(Character).where(Character.share_token == token)).first()
+    refs = (character.payload.get("spells") or []) if character else []
+    # `True == 1` en Python: un booleano en la lista no es un id.
+    used = any(r == spell_id and isinstance(r, int) and not isinstance(r, bool) for r in refs)
+    spell = session.get(Spell, spell_id) if used else None
+    if character is None or spell is None or spell.owner_id not in (None, character.owner_id):
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=SPELL_NOT_FOUND)
+    return _spell_read(session, spell, locale, None)
 
 
 @spells_router.post("", status_code=status.HTTP_201_CREATED, response_model=SpellRead)
@@ -220,7 +349,14 @@ def create_spell(body: SpellCardIn, user: CurrentUser, session: SessionDep) -> S
     # La cuenta tiene que existir antes por la FK de `owner_id`.
     ensure_account(session, user.id, now)
     _check_card_limit(session, Spell, user.id)
-    spell = Spell(**_spell_columns(body), owner_id=user.id, source=CARD_SOURCE, created_at=now, updated_at=now)
+    spell = Spell(
+        **_spell_columns(body),
+        owner_id=user.id,
+        source=CARD_SOURCE,
+        published_at=_published_at(body.published),
+        created_at=now,
+        updated_at=now,
+    )
     session.add(spell)
     session.flush()
     _set_spell_classes(session, spell.id, body.classes)
@@ -232,12 +368,25 @@ def create_spell(body: SpellCardIn, user: CurrentUser, session: SessionDep) -> S
 @spells_router.put("/{spell_id}", response_model=SpellRead)
 def replace_spell(spell_id: int, body: SpellCardIn, user: CurrentUser, session: SessionDep) -> SpellRead:
     spell = _own_card_or_404(session, Spell, spell_id, user, SPELL_NOT_FOUND)
-    spell.sqlmodel_update({**_spell_columns(body), "updated_at": utc_now()})
+    spell.sqlmodel_update(
+        {**_spell_columns(body), "published_at": _published_at(body.published, spell.published_at), "updated_at": utc_now()}
+    )
     session.add(spell)
     _set_spell_classes(session, spell_id, body.classes)
     session.commit()
     session.refresh(spell)
     return _spell_read(session, spell, body.locale, user)
+
+
+@spells_router.put("/{spell_id}/favorito", status_code=status.HTTP_204_NO_CONTENT)
+def star_spell(spell_id: int, user: CurrentUser, session: SessionDep) -> None:
+    """Marca el conjuro con estrella. Repetirlo no cambia nada."""
+    _set_favorite(session, Spell, SpellFavorite, spell_id, user, SPELL_NOT_FOUND, on=True)
+
+
+@spells_router.delete("/{spell_id}/favorito", status_code=status.HTTP_204_NO_CONTENT)
+def unstar_spell(spell_id: int, user: CurrentUser, session: SessionDep) -> None:
+    _set_favorite(session, Spell, SpellFavorite, spell_id, user, SPELL_NOT_FOUND, on=False)
 
 
 @spells_router.delete("/{spell_id}", status_code=status.HTTP_204_NO_CONTENT)
@@ -251,13 +400,16 @@ def delete_spell(spell_id: int, user: CurrentUser, session: SessionDep) -> None:
 # ── Dotes ───────────────────────────────────────────────────
 
 
-def _feat_summary(feat: Feat, locale: Locale, user: AuthUser | None) -> FeatSummary:
-    return FeatSummary(id=feat.id, category=feat.category, name=localized(feat.names, locale) or "", mine=_mine(feat, user))
+def _feat_summary(feat: Feat, locale: Locale, user: AuthUser | None, stats: tuple[dict[int, int], set[int]]) -> FeatSummary:
+    return FeatSummary(
+        id=feat.id, category=feat.category, name=localized(feat.names, locale) or "", mine=_mine(feat, user), **_social(feat, stats)
+    )
 
 
-def _feat_read(feat: Feat, locale: Locale, user: AuthUser | None) -> FeatRead:
+def _feat_read(session: Session, feat: Feat, locale: Locale, user: AuthUser | None) -> FeatRead:
+    stats = _favorite_stats(session, FeatFavorite, [feat.id], user)
     return FeatRead(
-        **_feat_summary(feat, locale, user).model_dump(),
+        **_feat_summary(feat, locale, user, stats).model_dump(),
         description=localized(feat.descriptions, locale) or "",
         prerequisite=localized(feat.prerequisite, locale),
         repeatable=feat.repeatable,
@@ -290,21 +442,24 @@ def list_feats(
     user: OptionalUser,
     q: SearchQuery = None,
     categoria: Annotated[str | None, Query(max_length=20, description="`origin`, `general`, `fighting_style` o `epic_boon`.")] = None,
+    origen: OriginQuery = None,
     limite: LimitQuery = None,
     locale: LocaleQuery = Locale.es,
 ) -> list[FeatSummary]:
-    query = select(Feat).where(visible_to(Feat, _owner_of(user)))
+    query = select(Feat).where(_origin_filter(Feat, FeatFavorite, origen, user))
     if q:
         query = query.where(_name_matches(Feat, locale, q))
     if categoria:
         query = query.where(Feat.category == categoria)
     query = query.order_by(col(Feat.id)).limit(limite)
-    return [_feat_summary(f, locale, user) for f in session.exec(query).all()]
+    feats = session.exec(query).all()
+    stats = _favorite_stats(session, FeatFavorite, [f.id for f in feats], user)
+    return [_feat_summary(f, locale, user, stats) for f in feats]
 
 
 @feats_router.get("/{feat_id}", response_model=FeatRead)
 def read_feat(feat_id: int, session: SessionDep, user: OptionalUser, locale: LocaleQuery = Locale.es) -> FeatRead:
-    return _feat_read(_visible_or_404(session, Feat, feat_id, user, FEAT_NOT_FOUND), locale, user)
+    return _feat_read(session, _visible_or_404(session, Feat, feat_id, user, FEAT_NOT_FOUND), locale, user)
 
 
 @feats_router.post("", status_code=status.HTTP_201_CREATED, response_model=FeatRead)
@@ -312,21 +467,41 @@ def create_feat(body: FeatCardIn, user: CurrentUser, session: SessionDep) -> Fea
     now = utc_now()
     ensure_account(session, user.id, now)
     _check_card_limit(session, Feat, user.id)
-    feat = Feat(**_feat_columns(body), owner_id=user.id, source=CARD_SOURCE, created_at=now, updated_at=now)
+    feat = Feat(
+        **_feat_columns(body),
+        owner_id=user.id,
+        source=CARD_SOURCE,
+        published_at=_published_at(body.published),
+        created_at=now,
+        updated_at=now,
+    )
     session.add(feat)
     session.commit()
     session.refresh(feat)
-    return _feat_read(feat, body.locale, user)
+    return _feat_read(session, feat, body.locale, user)
 
 
 @feats_router.put("/{feat_id}", response_model=FeatRead)
 def replace_feat(feat_id: int, body: FeatCardIn, user: CurrentUser, session: SessionDep) -> FeatRead:
     feat = _own_card_or_404(session, Feat, feat_id, user, FEAT_NOT_FOUND)
-    feat.sqlmodel_update({**_feat_columns(body), "updated_at": utc_now()})
+    feat.sqlmodel_update(
+        {**_feat_columns(body), "published_at": _published_at(body.published, feat.published_at), "updated_at": utc_now()}
+    )
     session.add(feat)
     session.commit()
     session.refresh(feat)
-    return _feat_read(feat, body.locale, user)
+    return _feat_read(session, feat, body.locale, user)
+
+
+@feats_router.put("/{feat_id}/favorito", status_code=status.HTTP_204_NO_CONTENT)
+def star_feat(feat_id: int, user: CurrentUser, session: SessionDep) -> None:
+    """Marca la dote con estrella. Repetirlo no cambia nada."""
+    _set_favorite(session, Feat, FeatFavorite, feat_id, user, FEAT_NOT_FOUND, on=True)
+
+
+@feats_router.delete("/{feat_id}/favorito", status_code=status.HTTP_204_NO_CONTENT)
+def unstar_feat(feat_id: int, user: CurrentUser, session: SessionDep) -> None:
+    _set_favorite(session, Feat, FeatFavorite, feat_id, user, FEAT_NOT_FOUND, on=False)
 
 
 @feats_router.delete("/{feat_id}", status_code=status.HTTP_204_NO_CONTENT)

@@ -2,7 +2,7 @@
 
 import type { Locale, Localized } from "@repo/i18n";
 import { useState, type CSSProperties, type ReactNode } from "react";
-import type { CatalogPicker } from "../catalog";
+import type { CatalogPicker, CatalogViewer } from "../catalog";
 import { FIELDS } from "../generated/fields.gen";
 import { SheetProvider, useSheet, useSheetLocale, useSheetReadOnly } from "../state";
 import type { FieldOptions, SheetValues } from "../types";
@@ -30,6 +30,7 @@ export function CharacterSheet({
   readOnly,
   options,
   catalogPicker,
+  catalogViewer,
 }: {
   initial?: SheetValues;
   /** Instantáneas que reemplazan el estado mientras la hoja está montada (ver `SheetProvider`). */
@@ -49,6 +50,8 @@ export function CharacterSheet({
   options?: FieldOptions;
   /** Buscador de conjuros y dotes; sin él, esos campos son texto. */
   catalogPicker?: CatalogPicker;
+  /** Abre la tarjeta completa de un conjuro; sin él, las filas no muestran «Ver». */
+  catalogViewer?: CatalogViewer;
 }) {
   return (
     <div className="sheet" style={style}>
@@ -60,6 +63,7 @@ export function CharacterSheet({
         readOnly={readOnly}
         options={options}
         catalogPicker={catalogPicker}
+        catalogViewer={catalogViewer}
       >
         <Page number={1} locale={locale} decoration={decoration?.[1]}>
           <ControlLayer page={1} render={render} />

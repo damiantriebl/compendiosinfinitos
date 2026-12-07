@@ -1,7 +1,7 @@
 # Spec: tarjetas de conjuros y dotes del usuario
 
 **Estado:** implementada; migración aplicada en `dev`, `main` y `test` · **Fecha:** 2026-12-04 ·
-**Actualizada:** 2026-12-06 · **Relacionada:** [spells-and-feats](spells-and-feats.md),
+**Actualizada:** 2026-12-07 · **Relacionada:** [spells-and-feats](spells-and-feats.md),
 [characters-web-api](characters-web-api.md), [auth-and-limits](auth-and-limits.md)
 
 ## Contexto
@@ -72,16 +72,32 @@ Cambios en `spells` (`apps/api/catalog/models.py`):
 Cambios en `feats`: los mismos `id`, `owner_id`, `locale`, CHECK y fechas, más `repeatable boolean not null default
 false`.
 
+## Comunidad y favoritos
+
+- **Publicar.** El editor tiene la casilla «Publicar para la comunidad» (`published` en el cuerpo de `POST`/`PUT`). La
+  API guarda `published_at` (vacío = privada); despublicar la borra. Una tarjeta publicada la puede leer cualquiera,
+  también sin sesión, pero solo su dueño la edita o la borra.
+- **Favoritos.** Cualquier conjuro o dote que se pueda leer (SRD, propio o publicado) se marca con estrella
+  (`spell_favorites`, `feat_favorites`: PK `(user_id, card_id)`, en cascada si se borra la tarjeta o la cuenta). Si el
+  dueño despublica, deja de verse también en los favoritos de los demás.
+- **Origen** en `GET /conjuros` y `GET /dotes`: `todos` (SRD, propias y publicadas), `srd`, `comunidad`, `favoritos` o
+  `mios`. Sin `origen`, como antes: SRD y propias. El generador y el buscador de la hoja no lo mandan, así que no ven
+  tarjetas de otros: un personaje solo resuelve la SRD y las tarjetas de su dueño.
+- Cada resumen trae `published`, `favorites` (cuántas estrellas) y `favorite` (si quien pregunta le puso una).
+
 ## Endpoints
 
 | Método y ruta | Auth | Para qué |
 | --- | --- | --- |
-| `GET /conjuros?q=&clase=&nivel_max=&limite=&locale=` | opcional | Buscador: la SRD y, con sesión, mis tarjetas. Cada resultado trae `mine` |
-| `GET /conjuros/{id}` | opcional | Detalle. Una tarjeta ajena da 404 |
+| `GET /conjuros?q=&clase=&nivel_max=&origen=&limite=&locale=` | opcional | Buscador: la SRD y, con sesión, mis tarjetas; con `origen`, ver [Comunidad y favoritos](#comunidad-y-favoritos). Cada resultado trae `mine`, `published`, `favorites` y `favorite` |
+| `GET /conjuros/{id}` | opcional | Detalle. Una tarjeta ajena da 404, salvo que esté publicada |
 | `POST /conjuros` | sí | Crear una tarjeta |
 | `PUT /conjuros/{id}` | sí, dueño | Reemplazarla |
 | `DELETE /conjuros/{id}` | sí, dueño | Borrarla, dejando la copia en línea en mis personajes |
-| `/dotes` (las mismas cinco) | igual | Con `categoria` en lugar de `clase` y `nivel_max` |
+| `PUT /conjuros/{id}/favorito` | sí | Marcarlo con estrella (repetirlo no cambia nada) |
+| `DELETE /conjuros/{id}/favorito` | sí | Sacarle la estrella |
+| `/dotes` (las mismas siete) | igual | Con `categoria` en lugar de `clase` y `nivel_max` |
+| `GET /compartidos/{token}/conjuros/{id}` | no | Un conjuro entero de un personaje compartido (ver [Ver una tarjeta](#ver-una-tarjeta)) |
 
 - **Auth opcional.** `OptionalUser` (`auth/deps.py`) devuelve `None` sin `Authorization`, **sin pedir el
   verificador**, porque `get_token_verifier` da 503 si falta `NEON_AUTH_BASE_URL`. Un token inválido sigue dando 401.
@@ -123,14 +139,18 @@ false`.
   - abre el modal de la tarjeta (`Dialog` de `packages/ui`, sobre `@base-ui/react`);
   - el `catalog` del personaje solo acumula: elegir o crear le suma la entrada, y generar con IA no lo vacía.
 
-## Arcana y biblioteca
+## Arcana, Dotes y biblioteca
 
-- **Arcana:**
-  - sin sesión, sigue siendo la presentación pública del tomo, con una invitación a ingresar;
-  - con sesión, muestra la grilla de mis tarjetas, con "Nuevo conjuro" y "Nueva dote";
-  - una tarjeta se abre con `?editar=spell-<id>` o `?editar=feat-<id>`. El link lleva el tipo porque un conjuro y una
-    dote pueden tener el mismo número.
-- **`/biblioteca`** lista las tarjetas junto a los personajes, con nivel y escuela (o categoría), y las abre en Arcana.
+- **Arcana** es el buscador de conjuros (`/conjuros` redirige ahí). Lista la SRD, lo publicado por la comunidad, mis
+  favoritos y mis tarjetas, con filtros de nombre, origen, clase y nivel. Sin sesión se ve la SRD y la comunidad;
+  «Nuevo conjuro» invita a ingresar. Cada conjuro se abre para leerlo; los propios se editan y se borran desde ahí.
+- **Dotes** (`/es/dotes`) es el mismo buscador, para dotes. Los filtros son nombre, fuente (los mismos orígenes) y
+  categoría, y la lista va por categoría.
+- En los dos:
+  - la lista es el mismo componente (`CardBrowser`), con la estrella y las acciones de lectura, edición y borrado;
+  - una tarjeta se abre con `?editar=spell-<id>` o `?editar=feat-<id>` (o `?ver=`). El link lleva el tipo porque un
+    conjuro y una dote pueden tener el mismo número; si es del otro tipo, redirige al tomo que le toca.
+- **`/biblioteca`** lista las tarjetas junto a los personajes, con nivel y escuela (o categoría), y abre cada una en su tomo: los conjuros en Arcana, las dotes en Dotes.
 
 ## Tests
 
@@ -179,17 +199,61 @@ Lo que el diseño de arriba no dice, o donde la implementación se apartó de é
   - una búsqueda que falla igual ofrece "+ Crear"; las respuestas viejas se descartan con un contador.
 - **Web** (`apps/web`):
   - `lib/cards.ts`: tipos de la tarjeta, los mismos topes que la API (`CARD_LIMITS`), `spellInfo`/`featInfo` (el
-    reflejo de `lookup.spell_info`) y `cardParam`/`parseCardParam` para `?editar=`;
+    reflejo de `lookup.spell_info` y `lookup.feat_info`) y `cardParam`/`parseCardParam` para `?editar=`;
   - `app/[lang]/arcana/actions.ts`: `searchCatalog`, `readCard`, `readCatalogEntry` y `saveCard` (crear y editar en
     una sola acción). Borrar reusa `deleteItem` de la biblioteca;
   - `arcana/card-editor.tsx` (`CardDialog`) es el modal de la tarjeta, que usan Arcana y la hoja; sin sesión muestra la
-    invitación a ingresar. `arcana/shelf.tsx` (`ArcanaShelf`) es la grilla de Arcana;
+    invitación a ingresar. `arcana/card-browser.tsx` (`CardBrowser`) es la lista de Arcana y de Dotes;
   - el parámetro `?editar=` está traducido (`EDIT_PARAM` de `@repo/i18n`: `editar`, `edit`), y `readEditParam` lo
     acepta en cualquier idioma.
+- **Una dote, una línea.** La hoja guarda las dotes como texto, una por línea («Nombre: descripción»). Si una
+  descripción trae párrafos (la SRD 5.2.1 en inglés, o una tarjeta escrita con saltos de línea), cada párrafo se
+  leería como otra dote al guardar. Por eso `feat_info` (API) y `featInfo` (web) pasan los saltos de línea a
+  espacios. La copia en línea que deja `DELETE` también. El modal de lectura sí muestra los párrafos.
 - **Atribución.** La marca "SRD" de los resultados no es un link: una opción de un `listbox` no puede tener otro
   control adentro. La atribución CC-BY-4.0 sigue en el pie del compendio (`_compendium/frame.tsx`).
-- **Tests de punta a punta:** `apps/web/e2e/cards.spec.ts`. Usan la API y la base de verdad; sin API levantada se
-  saltean.
+- **Tests de punta a punta:** `apps/web/e2e/cards.spec.ts`, `spells.spec.ts` (Arcana) y `feats.spec.ts` (Dotes).
+  Usan la API y la base de verdad; sin API levantada se saltean. La estrella espera a que la Server Action responda
+  (`e2e/stars.ts`): cambia antes de que la API la guarde, y navegar enseguida pedía «Mis favoritos» antes del
+  `PUT`.
+
+## Ver una tarjeta
+
+**Agregado:** 2026-12-07. Un conjuro se puede leer entero (descripción, componentes con su material, duración, a
+niveles superiores, clases) con un clic, en tres lugares:
+
+| Dónde | Cómo se abre | De dónde se lee |
+| --- | --- | --- |
+| La hoja (`/personajes`) | «Ver», un libro al final del nombre de la fila | `readCard` |
+| La hoja compartida | el mismo «Ver», en solo lectura | `GET /compartidos/{token}/conjuros/{id}` (`readSharedSpell`) |
+| Arcana | el título de la tarjeta; adentro, «Editar» pasa al editor | `readCard` |
+| Biblioteca | el título y «Abrir» llevan a Arcana con `?ver=spell-<id>` | igual que Arcana |
+
+- **Un solo modal**, `CardViewDialog` (`apps/web/app/[lang]/arcana/card-view.tsx`). Se ve como el editor (comparten
+  `Cell` de `card-parts.tsx`) y muestra también dotes, para que el título de cualquier tarjeta de Arcana se comporte
+  igual.
+- **La hoja no conoce la red:** recibe un `catalogViewer` (`CatalogViewer` de `@repo/character-sheet`), igual que el
+  `catalogPicker`.
+  - La fila muestra «Ver» si `spellId(nombre, referencia)` da un id. La web lo resuelve con `spellRowId` de
+    `@repo/rules`: la referencia de `extra.spell_refs` mientras el nombre siga siendo el de ese id, si no, el nombre en
+    el `catalog`. Es la misma regla que usa `fromSheetValues` al guardar.
+  - Escribir otro nombre encima saca el botón. Lo escrito a mano no lo tiene: no hay más detalle que la fila.
+- **En la hoja se lee nomás.** Editar una tarjeta desde la hoja (y refrescar la fila) queda afuera. En una tarjeta
+  propia, «Editar» solo está en Arcana.
+- **Las dotes de la hoja no tienen «Ver»:** ya están enteras como «Nombre: descripción».
+- **Lo que la SRD no trae** (`duration`, `verbal` y `somatic` en `null`) se ve como «—». Los componentes también,
+  si falta V o S: «M» solo diría que no lleva los otros.
+- **El endpoint compartido** (`catalog/routes.py`) da solo los conjuros que el personaje usa por id, y solo de la SRD
+  o del dueño, con `mine: false`. El token no abre otras tarjetas privadas. Se descartó mandar las tarjetas enteras en
+  `/compartidos/{token}`: con 30 conjuros de hasta 4000 caracteres, la respuesta crece aunque nadie abra ninguno.
+- **La hoja compartida** pasó a un Client Component (`shared/[token]/shared-sheet.tsx`). Su `layout.tsx` reexporta el
+  de `/hoja`: antes no cargaba `@repo/character-sheet/styles.css`.
+- **Tests:**
+  - `catalog-fields.test.tsx` (el botón y cuándo no aparece);
+  - `rules.test.ts` (`spellRowId`);
+  - `i18n.test.ts` (`readViewParam`);
+  - `test_user_cards_api.py` (el endpoint compartido y lo que no deja ver);
+  - `e2e/cards.spec.ts` (la hoja, Arcana con la biblioteca, y el link compartido sin sesión).
 
 ## Pendiente
 

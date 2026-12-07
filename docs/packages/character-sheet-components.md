@@ -87,12 +87,12 @@ para usos parciales como las páginas de desarrollo.
 
 ### `CharacterSheet.tsx`
 
-`CharacterSheet({ initial?, liveValues?, locale?, decoration?, render?, style?, onValuesChange?, readOnly?, options?, catalogPicker? })` (`"use client"`) es la hoja
+`CharacterSheet({ initial?, liveValues?, locale?, decoration?, render?, style?, onValuesChange?, readOnly?, options?, catalogPicker?, catalogViewer? })` (`"use client"`) es la hoja
 completa sin diseño propio:
 
 ```text
 div.sheet (style)
-└─ SheetProvider (initial, liveValues, locale, onValuesChange, readOnly, options, catalogPicker)
+└─ SheetProvider (initial, liveValues, locale, onValuesChange, readOnly, options, catalogPicker, catalogViewer)
    ├─ Page 1 (decoration[1]) → ControlLayer page=1 (render)
    ├─ Page 2 (decoration[2]) → ControlLayer page=2 (render)
    └─ ExtraPage → Page 3 (decoration[3]) → ControlLayer page=3 (render), o el botón para abrirla
@@ -126,7 +126,7 @@ se resuelven con `translate()` de `@repo/i18n`.
 
 ### `Dnd2024Sheet.tsx`
 
-`Dnd2024Sheet({ initial?, liveValues?, locale?, style?, onValuesChange?, readOnly?, options?, catalogPicker? })`: la hoja con el diseño completo. Llama a
+`Dnd2024Sheet({ initial?, liveValues?, locale?, style?, onValuesChange?, readOnly?, options?, catalogPicker?, catalogViewer? })`: la hoja con el diseño completo. Llama a
 `CharacterSheet` con `decoration={{ 1: <Page1Decoration />, 2: <Page2Decoration />, 3: <Page3Decoration /> }}` y un
 `render` que delega en `renderPage1`, `renderPage2` o `renderPage3` según `field.page`. Es lo que usa `/personajes`.
 
@@ -140,6 +140,11 @@ La hoja no importa `@repo/rules` (sería un ciclo: `rules` usa la hoja en sus te
 `create`. La hoja no conoce la red; la web lo arma con Server Actions. Los controles lo leen con `useCatalogPicker()`.
 Sin picker, el nombre del conjuro y las dotes son texto, como antes. Ver
 [Buscador de conjuros y dotes](#buscador-de-conjuros-y-dotes-sectionscatalog-fieldstsx).
+
+`catalogViewer` (`CatalogViewer` de `src/catalog.ts`) abre la tarjeta completa de un conjuro: `spellId(name, ref)`
+dice a qué id apunta una fila (o `undefined` si es texto a mano) y `open(kind, id)` la muestra. Quien monta la hoja
+conoce el catálogo: la web resuelve con `spellRowId` de `@repo/rules`, la misma regla que al guardar. Anda también en
+solo lectura (el link compartido). Los controles lo leen con `useCatalogViewer()`.
 
 **Qué acepta cada campo:** `src/sections/field-formats.ts` (`fieldFormat(key)`) es la única tabla de formatos; las
 secciones la usan con `typedControl(field, aria, locale, opciones)`. Números (`NumberField`): nivel 1–20, PX, CA,
@@ -382,7 +387,8 @@ entre la hoja y las filas.
 
 #### Buscador de conjuros y dotes (`sections/catalog-fields.tsx`)
 
-Solo con `catalogPicker` y fuera de solo lectura; si no, los campos son los de siempre. Spec:
+El buscador va solo con `catalogPicker` y fuera de solo lectura; si no, los campos son los de siempre. El botón «Ver»
+va con `catalogViewer`, también en solo lectura. Spec:
 [tarjetas del usuario](../specs/user-cards.md).
 
 - **`SpellNameField`** (`cantrips_and_spells.N.name`): combobox de ARIA. Escribir busca (`picker.search`, con 200 ms
@@ -399,6 +405,10 @@ Solo con `catalogPicker` y fuera de solo lectura; si no, los campos son los de s
   abren la lista hacia arriba (`data-up`, según `LIST_HEIGHT`), y el panel de dotes se ancla con `right`/`bottom`
   porque la caja está en la esquina de abajo a la derecha de la página 1.
 - Una búsqueda que falla igual ofrece «+ Crear»; las respuestas que llegan tarde se descartan con un contador.
+- **«Ver»** (con `catalogViewer`, también en solo lectura): si `viewer.spellId(nombre, readRef(extra.spell_refs, fila))`
+  da un id, la fila suma un botón con un libro abierto al final del nombre (`SpellViewButton`, 8 pt, clases
+  `sheet-combo__button sheet-catalog__view`), y el nombre deja lugar con `padding-right`. Abre la tarjeta con
+  `viewer.open("spell", id)`. Escribir otro nombre encima lo saca. No sale al imprimir.
 - Los textos son `Localized` del módulo (`TEXT`); los estilos, el bloque «Catálogo» de `primitives.css`.
 
 #### `ComboField` (`combo-field.tsx`)

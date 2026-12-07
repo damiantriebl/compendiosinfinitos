@@ -9,7 +9,8 @@
     "signIn": "Entrar",
     "language": "Idioma",
     "account": "Minha conta",
-    "library": "Biblioteca"
+    "library": "Biblioteca",
+    "spells": "Magias"
   },
   "footer": {
     "backToTop": "Voltar ao topo",
@@ -38,8 +39,13 @@
     },
     "arcana": {
       "name": "Arcana",
-      "description": "Magias, rituais e relíquias.",
-      "contents": "Magias, fórmulas, rituais e itens encantados."
+      "description": "Magias, rituais e truques.",
+      "contents": "Magias, truques e rituais, escritos como no livro."
+    },
+    "feats": {
+      "name": "Talentos",
+      "description": "Talentos de origem, gerais e épicos.",
+      "contents": "Talentos de origem e gerais, estilos de luta e dádivas épicas."
     },
     "bestiary": {
       "name": "Bestiário",
@@ -351,6 +357,70 @@
       "diamondExpertise": "Losango com especialização"
     }
   },
+  "spells": {
+    "title": "Magias",
+    "description": "Todas as magias do compêndio, por nível, com busca e filtros por classe e nível.",
+    "eyebrow": "O grimório",
+    "lede": "As magias da SRD, as que a comunidade publicou e as suas. Filtre por origem, classe ou nível; marque suas favoritas com a estrela.",
+    "search": "Buscar por nome",
+    "searchPlaceholder": "Bola de fogo…",
+    "classLabel": "Classe",
+    "anyClass": "Todas as classes",
+    "levelLabel": "Nível",
+    "anyLevel": "Todos os níveis",
+    "apply": "Filtrar",
+    "clear": "Limpar",
+    "count": "{n} magias",
+    "cantrips": "Truques",
+    "emptyTitle": "Nenhuma magia corresponde",
+    "emptyText": "Tente outro nome ou tire algum filtro.",
+    "mine": "Sua",
+    "apiDown": "O grimório não está respondendo agora. Tente de novo daqui a pouco.",
+    "retry": "Tentar de novo",
+    "originLabel": "Origem",
+    "origins": {
+      "todos": "Todas",
+      "srd": "SRD",
+      "comunidad": "Comunidade",
+      "favoritos": "Minhas favoritas",
+      "mios": "Minhas"
+    },
+    "community": "Comunidade",
+    "star": "Marcar «{name}» como favorita",
+    "unstar": "Tirar «{name}» das favoritas",
+    "starCount": "{n} favoritos",
+    "starFailed": "Não foi possível salvar a estrela. Tente de novo.",
+    "signInForOrigin": "Suas favoritas e suas magias ficam na sua conta: entre para vê-las."
+  },
+  "feats": {
+    "lede": "Os talentos da SRD, os que a comunidade publicou e os seus. Filtre por fonte ou categoria; marque seus favoritos com a estrela.",
+    "search": "Buscar por nome",
+    "searchPlaceholder": "Alerta…",
+    "categoryLabel": "Categoria",
+    "anyCategory": "Todas as categorias",
+    "apply": "Filtrar",
+    "clear": "Limpar",
+    "count": "{n} talentos",
+    "emptyTitle": "Nenhum talento corresponde",
+    "emptyText": "Tente outro nome ou tire algum filtro.",
+    "mine": "Seu",
+    "apiDown": "O tomo de talentos não está respondendo agora. Tente de novo daqui a pouco.",
+    "retry": "Tentar de novo",
+    "originLabel": "Fonte",
+    "origins": {
+      "todos": "Todos",
+      "srd": "SRD",
+      "comunidad": "Comunidade",
+      "favoritos": "Meus favoritos",
+      "mios": "Meus"
+    },
+    "community": "Comunidade",
+    "star": "Marcar «{name}» como favorito",
+    "unstar": "Tirar «{name}» dos favoritos",
+    "starCount": "{n} favoritos",
+    "starFailed": "Não foi possível salvar a estrela. Tente de novo.",
+    "signInForOrigin": "Seus favoritos e seus talentos ficam na sua conta: entre para vê-los."
+  },
   "cards": {
     "newSpell": "Nova magia",
     "newFeat": "Novo talento",
@@ -409,17 +479,13 @@
     "signInTitle": "Entre para criar cartas",
     "signInText": "Suas magias e talentos ficam salvos na sua conta: escreva uma vez e use em qualquer ficha.",
     "signIn": "Entrar",
-    "lede": "Suas magias e talentos, escritos como no livro. Busque pelo nome em qualquer ficha e a linha se preenche sozinha.",
-    "spells": "Magias",
-    "feats": "Talentos",
-    "emptySpells": "Você ainda não escreveu magias.",
-    "emptyFeats": "Você ainda não escreveu talentos.",
     "edit": "Editar",
     "delete": "Apagar",
-    "confirmDelete": "Apagar «{name}»? Os personagens que a usam ficam com uma cópia.",
     "confirm": "Sim, apagar",
     "working": "Um momento…",
-    "updated": "Editada em {date}",
-    "shown": "Mostrando as últimas {n}."
+    "mine": "Minha carta",
+    "publish": "Publicar para a comunidade",
+    "publishHint": "Qualquer pessoa vai poder lê-la e marcá-la como favorita. Só você pode editá-la.",
+    "community": "Comunidade"
   }
 }

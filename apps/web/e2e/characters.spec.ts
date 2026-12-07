@@ -2,7 +2,8 @@ import { expect, test, type Page } from "@playwright/test";
 
 test("the home page opens the character generator", async ({ page }) => {
   await page.goto("/es");
-  await page.getByRole("link", { name: "Crear un personaje" }).click();
+  // El botón del hero; la cabecera tiene otro «Crear personaje» que va al mismo lugar.
+  await page.getByRole("main").getByRole("link", { name: "Crear personaje" }).click();
   await expect(page).toHaveURL(/\/es\/personajes\?generar/);
   await expect(page.getByRole("dialog", { name: "Nuevo personaje" })).toBeVisible();
 });

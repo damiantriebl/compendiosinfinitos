@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { translate } from "./locales";
 import { negotiateLocale } from "./negotiate";
-import { alternates, canonicalizePath, hasGenerateParam, href, localizePath, parsePath, readEditParam } from "./routes";
+import { alternates, canonicalizePath, hasGenerateParam, href, localizePath, parsePath, readEditParam, readViewParam } from "./routes";
 
 describe("routes", () => {
   it("localizes canonical paths segment by segment", () => {
@@ -9,6 +9,11 @@ describe("routes", () => {
     expect(localizePath("/characters", "pt")).toBe("/personagens");
     expect(localizePath("/sheet/dev/abilities", "es")).toBe("/hoja/dev/atributos");
     expect(localizePath("/forge", "en")).toBe("/forge");
+    expect(localizePath("/spells", "es")).toBe("/conjuros");
+    expect(localizePath("/spells", "pt")).toBe("/magias");
+    expect(localizePath("/feats", "es")).toBe("/dotes");
+    expect(localizePath("/feats", "pt")).toBe("/talentos");
+    expect(canonicalizePath("/dotes", "es")).toBe("/feats");
     expect(localizePath("/", "pt")).toBe("/");
     expect(localizePath("/unknown/path", "es")).toBe("/unknown/path");
   });
@@ -19,7 +24,7 @@ describe("routes", () => {
     // "forja" es la forja en español y en portugués, pero no en inglés.
     expect(canonicalizePath("/forja", "pt")).toBe("/forge");
     expect(canonicalizePath("/forja", "en")).toBe("/forja");
-    for (const path of ["/characters", "/sign-in", "/sheet/primitives", "/sheet/dev/header", "/bestiary", "/"]) {
+    for (const path of ["/characters", "/sign-in", "/sheet/primitives", "/sheet/dev/header", "/bestiary", "/spells", "/"]) {
       for (const locale of ["es", "en", "pt"] as const) {
         expect(canonicalizePath(localizePath(path, locale), locale)).toBe(path);
       }
@@ -59,6 +64,13 @@ describe("routes", () => {
     expect(readEditParam({ edit: ["feat-1000001", "feat-2"] })).toBe("feat-1000001");
     expect(readEditParam({ editar: "" })).toBeUndefined();
     expect(readEditParam({ otro: "spell-1" })).toBeUndefined();
+  });
+
+  it("reads the view param in any locale, apart from the edit param", () => {
+    expect(readViewParam({ ver: "spell-21" })).toBe("spell-21");
+    expect(readViewParam({ view: ["feat-1", "feat-2"] })).toBe("feat-1");
+    expect(readViewParam({ editar: "spell-21" })).toBeUndefined();
+    expect(readEditParam({ ver: "spell-21" })).toBeUndefined();
   });
 });
 

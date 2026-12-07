@@ -9,25 +9,27 @@
  * o `extra.feat_refs`. Escribir a mano sigue funcionando: sin referencia, al guardar es homebrew en línea.
  */
 import { translate, type Locale, type Localized } from "@repo/i18n";
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import {
   FEAT_REFS_KEY,
   SPELL_REFS_KEY,
   appendFeatLine,
   asSpellInfo,
   orderHits,
+  readRef,
   spellRowValues,
   withRef,
   type CatalogHit,
   type CatalogInfo,
   type CatalogKind,
   type CatalogPicker,
+  type CatalogViewer,
 } from "../catalog";
 import { PAGE_HEIGHT, PAGE_WIDTH, pt } from "../measurements";
 import { asText, fontSize, joinClasses, positionStyle } from "../primitives/controls-common";
 import { TextArea } from "../primitives/text-area";
 import { TextField } from "../primitives/text-field";
-import { useCatalogPicker, useSheet, useSheetLocale, useSheetReadOnly } from "../state";
+import { useCatalogPicker, useCatalogViewer, useField, useSheet, useSheetLocale, useSheetReadOnly } from "../state";
 import type { Field } from "../types";
 
 /** Espera entre teclas antes de buscar. */
@@ -41,6 +43,7 @@ const TEXT = {
   mine: { es: "Mi tarjeta", en: "My card", pt: "Minha carta" },
   cantrip: { es: "Truco", en: "Cantrip", pt: "Truque" },
   level: { es: "Nivel {n}", en: "Level {n}", pt: "Nível {n}" },
+  viewSpell: { es: "Ver «{name}»", en: "View “{name}”", pt: "Ver «{name}»" },
 } as const satisfies Record<string, Localized>;
 
 const FEAT_CATEGORIES: Record<string, Localized> = {
@@ -232,16 +235,64 @@ const SPELL_ROW = /^cantrips_and_spells\.(\d+)\.name$/;
 /** Alto máximo de la lista, en pt (el `max-height` de `.sheet-combo__list`), más el margen hasta el input. */
 const LIST_HEIGHT = 112;
 
+/** Lado del botón «Ver», en pt de la hoja. */
+const VIEW_BUTTON = 8;
+
 /**
  * Nombre de un conjuro (`cantrips_and_spells.N.name`). Con picker y hoja editable, escribir busca; elegir llena la
  * fila entera (nivel, tiempo, alcance, C/R/M y duración en notas) y recuerda el id. Si no, es un `TextField`.
+ *
+ * Con un `catalogViewer`, la fila que apunta a un conjuro del catálogo suma «Ver» al final, también en solo lectura.
+ * El clic en el nombre sigue siendo para escribir.
  */
 export function SpellNameField({ field, ariaLabel, size = 6.5 }: { field: Field; ariaLabel?: string; size?: number }) {
   const picker = useCatalogPicker();
+  const viewer = useCatalogViewer();
   const readOnly = useSheetReadOnly();
+  const [name] = useField(field.key);
+  const [refs] = useField(SPELL_REFS_KEY);
   const row = Number(SPELL_ROW.exec(field.key)?.[1]);
-  if (!picker || readOnly || !row) return <TextField field={field} ariaLabel={ariaLabel} line size={size} />;
-  return <SpellSearch field={field} ariaLabel={ariaLabel} size={size} row={row} picker={picker} />;
+  const text = asText(name).trim();
+  const spellId = viewer && row && text ? viewer.spellId(text, readRef(refs, String(row))) : undefined;
+  // El nombre no pasa por debajo del botón.
+  const reserve: CSSProperties | undefined = spellId === undefined ? undefined : { paddingRight: pt(VIEW_BUTTON + 1.5) };
+  const input =
+    !picker || readOnly || !row ? (
+      <TextField field={field} ariaLabel={ariaLabel} line size={size} style={reserve} />
+    ) : (
+      <SpellSearch field={field} ariaLabel={ariaLabel} size={size} row={row} picker={picker} inputStyle={reserve} />
+    );
+  if (!viewer || spellId === undefined) return input;
+  return (
+    <>
+      {input}
+      <SpellViewButton field={field} name={text} spellId={spellId} viewer={viewer} />
+    </>
+  );
+}
+
+/** «Ver»: un librito al final del nombre, que abre la tarjeta completa. */
+function SpellViewButton({ field, name, spellId, viewer }: { field: Field; name: string; spellId: number; viewer: CatalogViewer }) {
+  const locale = useSheetLocale();
+  const label = translate(TEXT.viewSpell, locale).replace("{name}", name);
+  const [x, y, w, h] = field.bbox;
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      aria-haspopup="dialog"
+      className="sheet-control sheet-combo__button sheet-catalog__view"
+      style={{
+        position: "absolute",
+        left: pt(x + w - VIEW_BUTTON - 0.5),
+        top: pt(y + (h - VIEW_BUTTON) / 2),
+        width: pt(VIEW_BUTTON),
+        height: pt(VIEW_BUTTON),
+      }}
+      onClick={() => viewer.open("spell", spellId)}
+    />
+  );
 }
 
 function SpellSearch({
@@ -250,12 +301,15 @@ function SpellSearch({
   size,
   row,
   picker,
+  inputStyle,
 }: {
   field: Field;
   ariaLabel?: string;
   size: number;
   row: number;
   picker: CatalogPicker;
+  /** Estilo extra del input (el lugar del botón «Ver»). */
+  inputStyle?: CSSProperties;
 }) {
   const { values, setValue } = useSheet();
   const locale = useSheetLocale();
@@ -292,7 +346,7 @@ function SpellSearch({
         onBlur={combo.close}
         spellCheck
         className="sheet-control sheet-field sheet-field--line sheet-combo__input"
-        style={{ fontSize: fontSize(size) }}
+        style={{ fontSize: fontSize(size), ...inputStyle }}
       />
       <CatalogList combo={combo} kind="spell" label={label} />
     </div>

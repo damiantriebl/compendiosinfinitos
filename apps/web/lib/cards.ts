@@ -58,6 +58,8 @@ export interface SpellCardInput {
   description: string;
   higher_levels: string | null;
   classes: SpellcastingClass[];
+  /** Publicada para la comunidad. */
+  published: boolean;
 }
 
 export interface FeatCardInput {
@@ -66,6 +68,7 @@ export interface FeatCardInput {
   prerequisite: string | null;
   repeatable: boolean;
   description: string;
+  published: boolean;
 }
 
 /** `SpellRead` de la API. Los campos que la SRD todavía no trae vienen en `null`. */
@@ -89,6 +92,11 @@ export interface SpellCard {
   classes: string[];
   source: string;
   locale: Locale | null;
+  /** Publicada para la comunidad: cualquiera la lee y le pone estrella. */
+  published: boolean;
+  /** Cuántos usuarios la marcaron con estrella, y si el que pregunta es uno de ellos. */
+  favorites: number;
+  favorite: boolean;
 }
 
 /** `FeatRead` de la API. */
@@ -102,10 +110,22 @@ export interface FeatCard {
   repeatable: boolean;
   source: string;
   locale: Locale | null;
+  /** Publicada para la comunidad: cualquiera la lee y le pone estrella. */
+  published: boolean;
+  /** Cuántos usuarios la marcaron con estrella, y si el que pregunta es uno de ellos. */
+  favorites: number;
+  favorite: boolean;
 }
 
 /** `SpellSummary` y `FeatSummary` de la API: un resultado de la búsqueda. */
-export type CardSummary = { id: number; name: string; mine: boolean } & ({ level: number; school: string } | { category: string });
+export type CardSummary = { id: number; name: string; mine: boolean; published: boolean; favorites: number; favorite: boolean } & (
+  | { level: number; school: string }
+  | { category: string }
+);
+
+/** De dónde salen los conjuros de la lista (`?origen=` de la API): todo lo que se puede leer, o una parte. */
+export const CARD_ORIGINS = ["todos", "srd", "comunidad", "favoritos", "mios"] as const;
+export type CardOrigin = (typeof CARD_ORIGINS)[number];
 
 /** Un resultado de la API como lo muestra el buscador de la hoja. */
 export function toHit(summary: CardSummary): CatalogHit {
@@ -128,8 +148,14 @@ export function spellInfo(card: SpellCard): SpellInfo {
   };
 }
 
-/** Igual que `feat_info` de `apps/api/catalog/lookup.py`. */
-export const featInfo = (card: FeatCard): FeatInfo => ({ name: card.name, desc: card.description });
+/** Los saltos de línea pasan a un espacio. Igual que `one_line` de `apps/api/catalog/lookup.py`. */
+export const oneLine = (text: string) => text.replace(/\s*\n\s*/g, " ").trim();
+
+/**
+ * Igual que `feat_info` de `apps/api/catalog/lookup.py`. La hoja guarda una dote por línea («Nombre: descripción»): un
+ * párrafo la partiría en varias, así que la descripción va en una sola línea.
+ */
+export const featInfo = (card: FeatCard): FeatInfo => ({ name: card.name, desc: oneLine(card.description) });
 
 export const cardInfo = (kind: CardKind, card: SpellCard | FeatCard): CatalogInfo =>
   kind === "spell" ? spellInfo(card as SpellCard) : featInfo(card as FeatCard);

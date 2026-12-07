@@ -181,7 +181,9 @@ const rowKey = (id: number, part: string) => `rows.${id}.${part}`;
 /** Valores iniciales del panel. */
 function panelValues(rows: readonly ClassRow[]): SheetValues {
   const v: SheetValues = {};
-  rows.forEach((r, id) => {
+  // Sin clases, el panel abre con una fila vacía que arranca en nivel 1, como las que se agregan con «Agregar clase».
+  const initial: readonly ClassRow[] = rows.length ? rows : [{ name: "", level: 1, subclass: "" }];
+  initial.forEach((r, id) => {
     v[rowKey(id, "name")] = r.name;
     v[rowKey(id, "level")] = String(r.level);
     v[rowKey(id, "subclass")] = r.subclass;

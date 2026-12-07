@@ -9,7 +9,8 @@
     "signIn": "Sign in",
     "language": "Language",
     "account": "My account",
-    "library": "Library"
+    "library": "Library",
+    "spells": "Spells"
   },
   "footer": {
     "backToTop": "Back to top",
@@ -38,8 +39,13 @@
     },
     "arcana": {
       "name": "Arcana",
-      "description": "Spells, rituals and relics.",
-      "contents": "Spells, formulas, rituals and enchanted items."
+      "description": "Spells, rituals and cantrips.",
+      "contents": "Spells, cantrips and rituals, written like in the book."
+    },
+    "feats": {
+      "name": "Feats",
+      "description": "Origin, general and epic feats.",
+      "contents": "Origin and general feats, fighting styles and epic boons."
     },
     "bestiary": {
       "name": "Bestiary",
@@ -351,6 +357,70 @@
       "diamondExpertise": "Diamond with expertise"
     }
   },
+  "spells": {
+    "title": "Spells",
+    "description": "Every spell in the compendium, by level, with search and class and level filters.",
+    "eyebrow": "The grimoire",
+    "lede": "SRD spells, the ones the community published and yours. Filter them by source, class or level; star your favorites.",
+    "search": "Search by name",
+    "searchPlaceholder": "Fireball…",
+    "classLabel": "Class",
+    "anyClass": "All classes",
+    "levelLabel": "Level",
+    "anyLevel": "All levels",
+    "apply": "Filter",
+    "clear": "Clear",
+    "count": "{n} spells",
+    "cantrips": "Cantrips",
+    "emptyTitle": "No spell matches",
+    "emptyText": "Try another name or remove a filter.",
+    "mine": "Yours",
+    "apiDown": "The grimoire isn't answering right now. Try again in a while.",
+    "retry": "Try again",
+    "originLabel": "Source",
+    "origins": {
+      "todos": "All",
+      "srd": "SRD",
+      "comunidad": "Community",
+      "favoritos": "My favorites",
+      "mios": "Mine"
+    },
+    "community": "Community",
+    "star": "Add «{name}» to favorites",
+    "unstar": "Remove «{name}» from favorites",
+    "starCount": "{n} favorites",
+    "starFailed": "The star couldn’t be saved. Try again.",
+    "signInForOrigin": "Your favorites and your spells are saved to your account: sign in to see them."
+  },
+  "feats": {
+    "lede": "SRD feats, the ones the community published and yours. Filter them by source or category; star your favorites.",
+    "search": "Search by name",
+    "searchPlaceholder": "Alert…",
+    "categoryLabel": "Category",
+    "anyCategory": "All categories",
+    "apply": "Filter",
+    "clear": "Clear",
+    "count": "{n} feats",
+    "emptyTitle": "No feat matches",
+    "emptyText": "Try another name or remove a filter.",
+    "mine": "Yours",
+    "apiDown": "The feats tome isn't answering right now. Try again in a while.",
+    "retry": "Try again",
+    "originLabel": "Source",
+    "origins": {
+      "todos": "All",
+      "srd": "SRD",
+      "comunidad": "Community",
+      "favoritos": "My favorites",
+      "mios": "Mine"
+    },
+    "community": "Community",
+    "star": "Add «{name}» to favorites",
+    "unstar": "Remove «{name}» from favorites",
+    "starCount": "{n} favorites",
+    "starFailed": "The star couldn’t be saved. Try again.",
+    "signInForOrigin": "Your favorites and your feats are saved to your account: sign in to see them."
+  },
   "cards": {
     "newSpell": "New spell",
     "newFeat": "New feat",
@@ -409,17 +479,13 @@
     "signInTitle": "Sign in to create cards",
     "signInText": "Your spells and feats are saved to your account: write them once and use them on any sheet.",
     "signIn": "Sign in",
-    "lede": "Your spells and feats, written like in the book. Search them by name from any sheet and they fill the row for you.",
-    "spells": "Spells",
-    "feats": "Feats",
-    "emptySpells": "You haven't written any spells yet.",
-    "emptyFeats": "You haven't written any feats yet.",
     "edit": "Edit",
     "delete": "Delete",
-    "confirmDelete": "Delete “{name}”? Characters that use it keep a copy.",
     "confirm": "Yes, delete",
     "working": "One moment…",
-    "updated": "Edited {date}",
-    "shown": "Showing the latest {n}."
+    "mine": "My card",
+    "publish": "Publish to the community",
+    "publishHint": "Anyone will be able to read it and add it to their favorites. Only you can edit it.",
+    "community": "Community"
   }
 }

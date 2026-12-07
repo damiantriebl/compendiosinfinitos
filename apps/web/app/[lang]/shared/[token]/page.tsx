@@ -1,4 +1,3 @@
-import { Dnd2024Sheet } from "@repo/character-sheet";
 import { GENERATE_PARAM, href } from "@repo/i18n";
 import { Character } from "@repo/rules";
 import { buttonVariants } from "@repo/ui/components/button";
@@ -8,6 +7,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSharedItem } from "../../../../lib/library";
 import { getDictionary, getLocale } from "../../dictionaries";
+import { SharedSheet } from "./shared-sheet";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/shared/[token]">): Promise<Metadata> {
   const [{ token }, locale, { shared }] = await Promise.all([params, getLocale(), getDictionary()]);
@@ -59,7 +59,13 @@ export default async function SharedPage({ params }: PageProps<"/[lang]/shared/[
         </Link>
       </div>
       <main className="mx-auto max-w-[1500px] px-4 pb-6">
-        <Dnd2024Sheet initial={character.toSheetValues({ catalog: result.data.catalog, locale })} locale={locale} readOnly style={{ display: "flex", flexDirection: "column", gap: 32 }} />
+        <SharedSheet
+          token={token}
+          values={character.toSheetValues({ catalog: result.data.catalog, locale })}
+          catalog={result.data.catalog}
+          locale={locale}
+          dict={dict.cards}
+        />
       </main>
     </>
   );

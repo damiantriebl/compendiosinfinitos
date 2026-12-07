@@ -9,11 +9,12 @@
     },
     "descriptions": {
       "es": "Sumás tu bonificador por competencia a la iniciativa. Justo después de tirar iniciativa podés intercambiarla con un aliado voluntario.",
-      "en": "You add your Proficiency Bonus to Initiative rolls. Immediately after you roll Initiative, you can swap your Initiative with one willing ally.",
+      "en": "You gain the following benefits.\n\nInitiative Proficiency. When you roll Initiative, you can add your Proficiency Bonus to the roll.\n\nInitiative Swap. Immediately after you roll Initiative, you can swap your Initiative with the Initiative of one willing ally in the same combat. You can’t make this swap if you or the ally has the Incapacitated condition.",
       "pt": "Você soma seu bônus de proficiência à iniciativa. Logo após rolar iniciativa, pode trocá-la com um aliado voluntário."
     },
     "prerequisite": null,
-    "source": "srd-5.2"
+    "source": "srd-5.2",
+    "repeatable": false
   },
   {
     "id": 2,
@@ -25,11 +26,12 @@
     },
     "descriptions": {
       "es": "Elegís la lista de clérigo, druida o mago: aprendés dos trucos y un conjuro de nivel 1 de esa lista, que podés lanzar una vez por descanso largo sin gastar espacio.",
-      "en": "Choose the Cleric, Druid or Wizard spell list: you learn two cantrips and one level 1 spell from it, which you can cast once per Long Rest without a spell slot.",
+      "en": "You gain the following benefits.\n\nTwo Cantrips. You learn two cantrips of your choice from the Cleric, Druid, or Wizard spell list. Intelligence, Wisdom, or Charisma is your spellcasting ability for this feat’s spells (choose when you select this feat).\n\nLevel 1 Spell. Choose a level 1 spell from the same list you selected for this feat’s cantrips. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have.\n\nSpell Change. Whenever you gain a new level, you can replace one of the spells you chose for this feat with a different spell of the same level from the chosen spell list.\n\nRepeatable. You can take this feat more than once, but you must choose a different spell list each time.",
       "pt": "Escolha a lista de clérigo, druida ou mago: você aprende dois truques e uma magia de nível 1 dela, que pode conjurar uma vez por descanso longo sem gastar espaço."
     },
     "prerequisite": null,
-    "source": "srd-5.2"
+    "source": "srd-5.2",
+    "repeatable": true
   },
   {
     "id": 3,
@@ -41,11 +43,12 @@
     },
     "descriptions": {
       "es": "Una vez por turno, al impactar con un arma, podés tirar los dados de daño dos veces y usar el resultado que prefieras.",
-      "en": "Once per turn when you hit a target with a weapon, you can roll the weapon's damage dice twice and use either roll.",
+      "en": "You’ve trained to deal particularly damaging strikes. Once per turn when you hit a target with a weapon, you can roll the weapon’s damage dice twice and use either roll against the target.",
       "pt": "Uma vez por turno, ao acertar com uma arma, você pode rolar os dados de dano duas vezes e usar o resultado que preferir."
     },
     "prerequisite": null,
-    "source": "srd-5.2"
+    "source": "srd-5.2",
+    "repeatable": false
   },
   {
     "id": 4,
@@ -57,11 +60,12 @@
     },
     "descriptions": {
       "es": "Ganás competencia en tres habilidades o herramientas a tu elección. Se puede tomar más de una vez.",
-      "en": "You gain proficiency in any combination of three skills or tools of your choice. You can take this feat more than once.",
+      "en": "You gain proficiency in any combination of three skills or tools of your choice.\n\nRepeatable. You can take this feat more than once.",
       "pt": "Você ganha proficiência em três perícias ou ferramentas à sua escolha. Pode ser escolhido mais de uma vez."
     },
     "prerequisite": null,
-    "source": "srd-5.2"
+    "source": "srd-5.2",
+    "repeatable": true
   },
   {
     "id": 5,
@@ -73,7 +77,7 @@
     },
     "descriptions": {
       "es": "Sumás 2 a una característica o 1 a dos características, sin pasar de 20. Se puede tomar más de una vez.",
-      "en": "Increase one ability score by 2, or two ability scores by 1, to a maximum of 20. You can take this feat more than once.",
+      "en": "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can’t increase an ability score above 20.\n\nRepeatable. You can take this feat more than once.",
       "pt": "Aumente um atributo em 2, ou dois atributos em 1, até no máximo 20. Pode ser escolhido mais de uma vez."
     },
     "prerequisite": {
@@ -81,7 +85,8 @@
       "en": "Level 4+",
       "pt": "Nível 4+"
     },
-    "source": "srd-5.2"
+    "source": "srd-5.2",
+    "repeatable": true
   },
   {
     "id": 6,
@@ -93,15 +98,16 @@
     },
     "descriptions": {
       "es": "+1 a Fuerza o Destreza. Al impactar con un ataque sin armas podés hacer daño y agarrar a la vez; tenés ventaja contra quien tengas agarrado y lo movés sin penalización si es de tu tamaño o menor.",
-      "en": "Increase Strength or Dexterity by 1. When you hit with an Unarmed Strike you can both deal damage and grapple; you have Advantage on attacks against a creature you're grappling, and moving it costs no extra movement if it's your size or smaller.",
+      "en": "You gain the following benefits.\n\nAbility Score Increase. Increase your Strength or Dexterity score by 1, to a maximum of 20.\n\nPunch and Grab. When you hit a creature with an Unarmed Strike as part of the Attack action on your turn, you can use both the Damage and the Grapple option. You can use this benefit only once per turn.\n\nAttack Advantage. You have Advantage on attack rolls against a creature Grappled by you.\n\nFast Wrestler. You don’t have to spend extra movement to move a creature Grappled by you if the creature is your size or smaller.",
       "pt": "+1 em Força ou Destreza. Ao acertar um ataque desarmado você pode causar dano e agarrar ao mesmo tempo; tem vantagem contra quem estiver agarrando e o move sem custo extra se for do seu tamanho ou menor."
     },
     "prerequisite": {
       "es": "Nivel 4 o más; Fuerza o Destreza 13+",
-      "en": "Level 4+; Strength or Dexterity 13+",
+      "en": "Level 4+, Strength or Dexterity 13+",
       "pt": "Nível 4+; Força ou Destreza 13+"
     },
-    "source": "srd-5.2"
+    "source": "srd-5.2",
+    "repeatable": false
   },
   {
     "id": 7,
@@ -118,10 +124,11 @@
     },
     "prerequisite": {
       "es": "Rasgo Estilo de combate",
-      "en": "Fighting Style feature",
+      "en": "Fighting Style Feature",
       "pt": "Característica Estilo de Luta"
     },
-    "source": "srd-5.2"
+    "source": "srd-5.2",
+    "repeatable": false
   },
   {
     "id": 8,
@@ -133,14 +140,204 @@
     },
     "descriptions": {
       "es": "Mientras llevás armadura ligera, intermedia o pesada, +1 a la CA.",
-      "en": "While you're wearing Light, Medium, or Heavy armor, you gain a +1 bonus to Armor Class.",
+      "en": "While you’re wearing Light, Medium, or Heavy armor, you gain a +1 bonus to Armor Class.",
       "pt": "Enquanto usa armadura leve, média ou pesada, você recebe +1 na CA."
     },
     "prerequisite": {
       "es": "Rasgo Estilo de combate",
-      "en": "Fighting Style feature",
+      "en": "Fighting Style Feature",
       "pt": "Característica Estilo de Luta"
     },
+    "source": "srd-5.2",
+    "repeatable": false
+  },
+  {
+    "id": 9,
+    "category": "fighting_style",
+    "names": {
+      "es": "Combate con armas grandes",
+      "en": "Great Weapon Fighting",
+      "pt": "Combate com Armas Grandes"
+    },
+    "descriptions": {
+      "es": "Cuando tirás daño con un arma cuerpo a cuerpo que empuñás a dos manos (a dos manos o versátil), cualquier 1 o 2 en un dado de daño cuenta como 3.",
+      "en": "When you roll damage for an attack you make with a Melee weapon that you are holding with two hands, you can treat any 1 or 2 on a damage die as a 3. The weapon must have the Two-Handed or Versatile property to gain this benefit.",
+      "pt": "Ao rolar dano com uma arma corpo a corpo empunhada com as duas mãos (de duas mãos ou versátil), qualquer 1 ou 2 num dado de dano conta como 3."
+    },
+    "prerequisite": {
+      "es": "Rasgo Estilo de combate",
+      "en": "Fighting Style Feature",
+      "pt": "Característica Estilo de Luta"
+    },
+    "repeatable": false,
+    "source": "srd-5.2"
+  },
+  {
+    "id": 10,
+    "category": "fighting_style",
+    "names": {
+      "es": "Combate con dos armas",
+      "en": "Two-Weapon Fighting",
+      "pt": "Combate com Duas Armas"
+    },
+    "descriptions": {
+      "es": "Cuando hacés el ataque extra de un arma ligera, sumás tu modificador de característica al daño de ese ataque, si no lo estabas sumando.",
+      "en": "When you make an extra attack as a result of using a weapon that has the Light property, you can add your ability modifier to the damage of that attack if you aren’t already adding it to the damage.",
+      "pt": "Ao fazer o ataque extra de uma arma leve, você soma seu modificador de atributo ao dano desse ataque, se ainda não o somava."
+    },
+    "prerequisite": {
+      "es": "Rasgo Estilo de combate",
+      "en": "Fighting Style Feature",
+      "pt": "Característica Estilo de Luta"
+    },
+    "repeatable": false,
+    "source": "srd-5.2"
+  },
+  {
+    "id": 11,
+    "category": "epic_boon",
+    "names": {
+      "es": "Don de destreza en combate",
+      "en": "Boon of Combat Prowess",
+      "pt": "Dádiva da Proeza em Combate"
+    },
+    "descriptions": {
+      "es": "+1 a una característica a elección, hasta 30. Puntería sin par: cuando fallás una tirada de ataque, podés impactar igual. No podés volver a usarlo hasta el inicio de tu próximo turno.",
+      "en": "You gain the following benefits.\n\nAbility Score Increase. Increase one ability score of your choice by 1, to a maximum of 30.\n\nPeerless Aim. When you miss with an attack roll, you can hit instead. Once you use this benefit, you can’t use it again until the start of your next turn.",
+      "pt": "+1 em um atributo à escolha, até no máximo 30. Mira inigualável: quando você erra uma jogada de ataque, pode acertar em vez disso. Depois de usar, só de novo no início do seu próximo turno."
+    },
+    "prerequisite": {
+      "es": "Nivel 19 o más",
+      "en": "Level 19+",
+      "pt": "Nível 19+"
+    },
+    "repeatable": false,
+    "source": "srd-5.2"
+  },
+  {
+    "id": 12,
+    "category": "epic_boon",
+    "names": {
+      "es": "Don de viaje dimensional",
+      "en": "Boon of Dimensional Travel",
+      "pt": "Dádiva da Viagem Dimensional"
+    },
+    "descriptions": {
+      "es": "+1 a una característica a elección, hasta 30. Pasos parpadeantes: justo después de hacer la acción de Ataque o de Magia, podés teletransportarte hasta 30 pies a un espacio libre que veas.",
+      "en": "You gain the following benefits.\n\nAbility Score Increase. Increase one ability score of your choice by 1, to a maximum of 30.\n\nBlink Steps. Immediately after you take the Attack action or the Magic action, you can teleport up to 30 feet to an unoccupied space you can see.",
+      "pt": "+1 em um atributo à escolha, até no máximo 30. Passos cintilantes: logo após realizar a ação de Ataque ou de Magia, você pode se teletransportar até 9 metros para um espaço desocupado que veja."
+    },
+    "prerequisite": {
+      "es": "Nivel 19 o más",
+      "en": "Level 19+",
+      "pt": "Nível 19+"
+    },
+    "repeatable": false,
+    "source": "srd-5.2"
+  },
+  {
+    "id": 13,
+    "category": "epic_boon",
+    "names": {
+      "es": "Don del destino",
+      "en": "Boon of Fate",
+      "pt": "Dádiva do Destino"
+    },
+    "descriptions": {
+      "es": "+1 a una característica a elección, hasta 30. Mejorar el destino: cuando vos u otra criatura a 60 pies o menos tiene éxito o falla una prueba de d20, podés tirar 2d4 y sumar o restar el total a la tirada. Se recupera al tirar iniciativa o al terminar un descanso corto o largo.",
+      "en": "You gain the following benefits.\n\nAbility Score Increase. Increase one ability score of your choice by 1, to a maximum of 30.\n\nImprove Fate. When you or another creature within 60 feet of you succeeds on or fails a D20 Test, you can roll 2d4 and apply the total rolled as a bonus or penalty to the d20 roll. Once you use this benefit, you can’t use it again until you roll Initiative or finish a Short or Long Rest.",
+      "pt": "+1 em um atributo à escolha, até no máximo 30. Melhorar o destino: quando você ou outra criatura a até 18 metros obtém sucesso ou falha num Teste de d20, você pode rolar 2d4 e somar ou subtrair o total da rolagem. Recupera ao rolar iniciativa ou terminar um descanso curto ou longo."
+    },
+    "prerequisite": {
+      "es": "Nivel 19 o más",
+      "en": "Level 19+",
+      "pt": "Nível 19+"
+    },
+    "repeatable": false,
+    "source": "srd-5.2"
+  },
+  {
+    "id": 14,
+    "category": "epic_boon",
+    "names": {
+      "es": "Don de ofensiva irresistible",
+      "en": "Boon of Irresistible Offense",
+      "pt": "Dádiva da Ofensiva Irresistível"
+    },
+    "descriptions": {
+      "es": "+1 a Fuerza o Destreza, hasta 30. Superar defensas: el daño contundente, perforante y cortante que hacés ignora la resistencia. Golpe abrumador: cuando sacás un 20 en el d20 de una tirada de ataque, hacés daño extra igual a la característica que subió esta dote, del mismo tipo que el ataque.",
+      "en": "You gain the following benefits.\n\nAbility Score Increase. Increase your Strength or Dexterity score by 1, to a maximum of 30.\n\nOvercome Defenses. The Bludgeoning, Piercing, and Slashing damage you deal always ignores Resistance.\n\nOverwhelming Strike. When you roll a 20 on the d20 for an attack roll, you can deal extra damage to the target equal to the ability score increased by this feat. The extra damage’s type is the same as the attack’s type.",
+      "pt": "+1 em Força ou Destreza, até 30. Superar defesas: o dano de concussão, perfurante e cortante que você causa ignora resistência. Golpe avassalador: ao tirar 20 no d20 de uma jogada de ataque, você causa dano extra igual ao atributo aumentado por este talento, do mesmo tipo do ataque."
+    },
+    "prerequisite": {
+      "es": "Nivel 19 o más",
+      "en": "Level 19+",
+      "pt": "Nível 19+"
+    },
+    "repeatable": false,
+    "source": "srd-5.2"
+  },
+  {
+    "id": 15,
+    "category": "epic_boon",
+    "names": {
+      "es": "Don de recuperación de conjuros",
+      "en": "Boon of Spell Recall",
+      "pt": "Dádiva da Recuperação de Magia"
+    },
+    "descriptions": {
+      "es": "+1 a Inteligencia, Sabiduría o Carisma, hasta 30. Lanzamiento libre: cuando lanzás un conjuro con un espacio de nivel 1 a 4, tirá 1d4; si sale el nivel del espacio, no lo gastás.",
+      "en": "You gain the following benefits.\n\nAbility Score Increase. Increase your Intelligence, Wisdom, or Charisma score by 1, to a maximum of 30.\n\nFree Casting. Whenever you cast a spell with a level 1–4 spell slot, roll 1d4. If the number you roll is the same as the slot’s level, the slot isn’t expended.",
+      "pt": "+1 em Inteligência, Sabedoria ou Carisma, até 30. Conjuração livre: ao conjurar uma magia com um espaço de nível 1 a 4, role 1d4; se sair o nível do espaço, ele não é gasto."
+    },
+    "prerequisite": {
+      "es": "Nivel 19 o más; rasgo Lanzamiento de conjuros",
+      "en": "Level 19+, Spellcasting Feature",
+      "pt": "Nível 19+; característica Conjuração"
+    },
+    "repeatable": false,
+    "source": "srd-5.2"
+  },
+  {
+    "id": 16,
+    "category": "epic_boon",
+    "names": {
+      "es": "Don del espíritu nocturno",
+      "en": "Boon of the Night Spirit",
+      "pt": "Dádiva do Espírito Noturno"
+    },
+    "descriptions": {
+      "es": "+1 a una característica a elección, hasta 30. Fundirse con las sombras: en luz tenue u oscuridad, con una acción adicional te volvés invisible hasta justo después de hacer una acción, acción adicional o reacción. Forma sombría: en luz tenue u oscuridad tenés resistencia a todo el daño salvo psíquico y radiante.",
+      "en": "You gain the following benefits.\n\nAbility Score Increase. Increase one ability score of your choice by 1, to a maximum of 30.\n\nMerge with Shadows. While within Dim Light or Darkness, you can give yourself the Invisible condition as a Bonus Action. The condition ends on you immediately after you take an action, a Bonus Action, or a Reaction.\n\nShadowy Form. While within Dim Light or Darkness, you have Resistance to all damage except Psychic and Radiant.",
+      "pt": "+1 em um atributo à escolha, até no máximo 30. Fundir-se às sombras: na penumbra ou escuridão, com uma ação bônus você fica invisível até logo após realizar uma ação, ação bônus ou reação. Forma sombria: na penumbra ou escuridão, você tem resistência a todo dano exceto psíquico e radiante."
+    },
+    "prerequisite": {
+      "es": "Nivel 19 o más",
+      "en": "Level 19+",
+      "pt": "Nível 19+"
+    },
+    "repeatable": false,
+    "source": "srd-5.2"
+  },
+  {
+    "id": 17,
+    "category": "epic_boon",
+    "names": {
+      "es": "Don de visión verdadera",
+      "en": "Boon of Truesight",
+      "pt": "Dádiva da Visão Verdadeira"
+    },
+    "descriptions": {
+      "es": "+1 a una característica a elección, hasta 30. Visión verdadera: tenés visión verdadera con un alcance de 60 pies.",
+      "en": "You gain the following benefits.\n\nAbility Score Increase. Increase one ability score of your choice by 1, to a maximum of 30.\n\nTruesight. You have Truesight with a range of 60 feet.",
+      "pt": "+1 em um atributo à escolha, até no máximo 30. Visão verdadeira: você tem visão verdadeira com alcance de 18 metros."
+    },
+    "prerequisite": {
+      "es": "Nivel 19 o más",
+      "en": "Level 19+",
+      "pt": "Nível 19+"
+    },
+    "repeatable": false,
     "source": "srd-5.2"
   }
 ]
