@@ -49,17 +49,28 @@ def _only_table_ids(node: object) -> object:
 
 
 @cache
-def llm_schema(name: str, *, omit: tuple[str, ...] = (), require: tuple[str, ...] = ()) -> dict:
-    """El esquema `name` sin `omit`, con `require` obligatorios (sin `null`) y apto para el modo estricto."""
+def llm_schema(
+    name: str, *, omit: tuple[str, ...] = (), require: tuple[str, ...] = (), order: tuple[str, ...] = ()
+) -> dict:
+    """El esquema `name` sin `omit`, con `require` obligatorios (sin `null`) y apto para el modo estricto.
+
+    `order` pone esas propiedades primero (el resto sigue en su orden): en modo estricto el modelo escribe en el orden
+    del esquema, y eso decide qué aparece antes cuando se hace streaming.
+    """
     schema = copy.deepcopy(load_schema(name))
     for key in ("$schema", "$id"):
         schema.pop(key, None)
     properties: dict = schema["properties"]
     for field in omit:
         properties.pop(field, None)
-    if missing := [field for field in require if field not in properties]:
+    if missing := [field for field in (*require, *order) if field not in properties]:
         # Si `schema.ts` renombra un campo, que falle acá y no en producción.
         raise KeyError(f"El esquema '{name}' ya no tiene {missing}: revisar la proyección.")
+    if order:
+        properties = schema["properties"] = {
+            **{field: properties[field] for field in order},
+            **{field: child for field, child in properties.items() if field not in order},
+        }
     schema["required"] = [f for f in properties if f in set(schema.get("required", [])) | set(require)]
     if "cls" in properties:
         cls = properties["cls"]

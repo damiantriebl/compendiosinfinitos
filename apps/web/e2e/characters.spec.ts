@@ -38,6 +38,26 @@ test("generating a character fills the sheet and closes the drawer", async ({ pa
   await expect(page.locator('[name="name"]')).toHaveValue("");
 });
 
+test("the sheet fills in live while the character is being written", async ({ page }) => {
+  await page.goto("/es/personajes?generar");
+  const drawer = page.getByRole("dialog", { name: "Nuevo personaje" });
+  await drawer.getByRole("button", { name: "Generar personaje" }).click();
+
+  // El drawer se cierra enseguida y la hoja se llena mientras el generador sigue escribiendo.
+  await expect(drawer).toBeHidden();
+  const stage = page.getByRole("status").filter({ hasText: "Escribiendo el personaje…" });
+  await expect(stage).toBeVisible();
+  await expect(page.locator('[name="name"]')).not.toHaveValue("");
+  await expect(stage).toBeVisible();
+  // Mientras escribe, la hoja no se edita (lo que llega la pisaría).
+  await expect(page.locator('[name="name"]')).toHaveAttribute("readonly", "");
+
+  // Al terminar, el resumen reemplaza a la etapa y la hoja se puede editar.
+  await expect(stage).toBeHidden();
+  await expect(page.locator('[name="name"]')).not.toHaveAttribute("readonly");
+  await expect(page.locator('[name="backstory_personality"]')).not.toHaveValue("");
+});
+
 test("generating keeps what was already filled in on the sheet", async ({ page }) => {
   await page.goto("/es/personajes");
   await page.locator('[name="name"]').fill("Brunilda");

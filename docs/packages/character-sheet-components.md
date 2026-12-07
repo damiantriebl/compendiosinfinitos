@@ -87,18 +87,22 @@ para usos parciales como las páginas de desarrollo.
 
 ### `CharacterSheet.tsx`
 
-`CharacterSheet({ initial?, locale?, decoration?, render?, style?, onValuesChange?, readOnly?, options?, catalogPicker? })` (`"use client"`) es la hoja
+`CharacterSheet({ initial?, liveValues?, locale?, decoration?, render?, style?, onValuesChange?, readOnly?, options?, catalogPicker? })` (`"use client"`) es la hoja
 completa sin diseño propio:
 
 ```text
 div.sheet (style)
-└─ SheetProvider (initial, locale, onValuesChange, readOnly, options, catalogPicker)
+└─ SheetProvider (initial, liveValues, locale, onValuesChange, readOnly, options, catalogPicker)
    ├─ Page 1 (decoration[1]) → ControlLayer page=1 (render)
    └─ Page 2 (decoration[2]) → ControlLayer page=2 (render)
 ```
 
 `decoration` es `{ 1?: ReactNode; 2?: ReactNode }`. Las páginas de desarrollo de `apps/web` la usan con la
 decoración y el `render` de una sola sección.
+
+`liveValues` son valores que llegan desde afuera con la hoja montada (en `/personajes`, lo que el generador lleva
+escrito). Cada objeto nuevo reemplaza el estado entero: es una instantánea, no un parche, y el mismo objeto no se
+vuelve a aplicar. `SheetProvider` lo compara durante el render, sin efecto y sin remontar los campos.
 
 ## `src/sections/`: el diseño de cada zona
 
@@ -116,7 +120,7 @@ se resuelven con `translate()` de `@repo/i18n`.
 
 ### `Dnd2024Sheet.tsx`
 
-`Dnd2024Sheet({ initial?, locale?, style?, onValuesChange?, readOnly?, options?, catalogPicker? })`: la hoja con el diseño completo. Llama a
+`Dnd2024Sheet({ initial?, liveValues?, locale?, style?, onValuesChange?, readOnly?, options?, catalogPicker? })`: la hoja con el diseño completo. Llama a
 `CharacterSheet` con `decoration={{ 1: <Page1Decoration />, 2: <Page2Decoration /> }}` y un `render` que delega en
 `renderPage1` o `renderPage2` según `field.page`. Es lo que usa `/personajes`.
 

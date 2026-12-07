@@ -160,7 +160,7 @@ Sigue la guía de i18n de Next 16: diccionarios JSON cargados **solo en el servi
 | `getDictionary()` | `Promise<Dictionary>` | Carga el JSON del idioma actual | Layout, páginas, `frame.tsx`, `tome-page.tsx` |
 | `pageMetadata(canonical, { title?, description? })` | `Promise<Metadata>` | Título y descripción traducidos, `alternates.canonical` y `alternates.languages` (hreflang) | `generateMetadata` de cada página |
 
-`next/root-params` solo funciona en Server Components: no en Client Components, Server Actions ni Route Handlers. Por eso `generate.ts`, `actions.ts` y `sign-in/actions.ts` reciben el idioma como argumento o como campo oculto del formulario.
+`next/root-params` solo funciona en Server Components: no en Client Components, Server Actions ni Route Handlers. Por eso `actions.ts` y `sign-in/actions.ts` reciben el idioma como argumento o como campo oculto del formulario, y la ruta de generación (`app/api/characters/generate/route.ts`, que además vive fuera de `[lang]`) lo recibe como `locale` en el cuerpo JSON.
 
 ### `pageMetadata` y hreflang
 
@@ -182,7 +182,7 @@ Las URLs de `alternates` son relativas y el layout no define `metadataBase`. Nex
 
 ## Los diccionarios JSON
 
-Los tres archivos tienen 252 líneas y exactamente las mismas claves. El tipo `Dictionary` sale de `es.json`, y el mapa `dictionaries: Record<Locale, () => Promise<Dictionary>>` obliga a que `en.json` y `pt.json` lo cumplan: **si a uno le falta una clave, falla la compilación**. Una clave de más no falla (TypeScript no controla claves sobrantes en un JSON importado).
+Los tres archivos tienen 412 líneas y exactamente las mismas claves. El tipo `Dictionary` sale de `es.json`, y el mapa `dictionaries: Record<Locale, () => Promise<Dictionary>>` obliga a que `en.json` y `pt.json` lo cumplan: **si a uno le falta una clave, falla la compilación**. Una clave de más no falla (TypeScript no controla claves sobrantes en un JSON importado).
 
 | Sección | Contenido | Quién la lee |
 | --- | --- | --- |
@@ -193,7 +193,7 @@ Los tres archivos tienen 252 líneas y exactamente las mismas claves. El tipo `D
 | `home` | Textos de la portada, incluidas las dos criaturas de muestra (`lamplighter`, `ashwalker`) | `page.tsx` |
 | `tome` | Página "En preparación" | `tome-page.tsx` |
 | `signIn` | Formulario de ingreso | `sign-in/page.tsx` y `sign-in-form.tsx` |
-| `characters` | Página de personajes, drawer del generador (`drawer`) y rótulos de opciones (`options.setting`, `options.disposition`, `options.age`, `options.tone`) | `characters/page.tsx` y `characters.tsx` |
+| `characters` | Página de personajes, drawer del generador (`drawer`, con `drawer.stages`: lo que muestra el encabezado mientras genera) y rótulos de opciones (`options.setting`, `options.disposition`, `options.age`, `options.tone`) | `characters/page.tsx` y `characters.tsx` |
 | `sheetDev` | Títulos de las páginas de desarrollo, valores de ejemplo (`sample`) y rótulos del muestrario (`primitives`) | `sheet/primitives/page.tsx`, `sheet/dev/*` |
 
 Los textos con huecos usan `{clave}` (`"Éxito {n}"`) y se completan con `fill` de `_compendium/fill.ts`.
@@ -202,4 +202,4 @@ Los textos con huecos usan `{clave}` (`"Éxito {n}"`) y se completan con `fill` 
 Agregá la clave en `es.json` primero (eso cambia el tipo) y después en `en.json` y `pt.json`. `pnpm --filter web check-types` avisa si falta alguna. En portugués usá la terminología oficial de D&D en Brasil y en inglés la de la SRD 5.2; ver [Internacionalización](../i18n.md) y el [Glosario](../glossary.md).
 :::
 
-Los mensajes de error de las Server Actions no están en los JSON: viven como objetos `Localized` en `characters/api-errors.ts`, `characters/generate.ts`, `characters/actions.ts` y `sign-in/actions.ts`, y se traducen con `translate(texto, idioma)`.
+Los mensajes de error de las Server Actions y de la ruta de generación no están en los JSON: viven como objetos `Localized` en `characters/api-errors.ts` (entre ellos `GENERATION_FAILED`, que usan la ruta y `stream.ts` al leer el evento `error`), `characters/actions.ts` y `sign-in/actions.ts`, y se traducen con `translate(texto, idioma)`.

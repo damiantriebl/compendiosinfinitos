@@ -8,7 +8,7 @@ import { AuthUnreachable, getApiToken } from "./auth/server";
 export class ApiUnreachable extends Error {}
 
 export interface ApiFetchOptions {
-  /** Corte del pedido. Por defecto, 15 s. */
+  /** Corte del pedido, incluida la lectura del cuerpo (si es un stream, cuenta hasta el final). Por defecto, 15 s. */
   timeoutMs?: number;
   /**
    * Sin sesión, para rutas públicas (`/compartidos/{token}`): no se pide el JWT, así la página anda aunque Neon Auth
@@ -39,14 +39,12 @@ export async function apiFetch(path: string, init: RequestInit = {}, { timeoutMs
   if (token) headers.set("Authorization", `Bearer ${token}`);
   if (init.body && !headers.has("Content-Type")) headers.set("Content-Type", "application/json");
 
+  // Neon puede tardar en despertar: más que eso es que la API está caída. Si quien llama pasa su propia señal (p. ej.
+  // la del pedido del navegador, para cortar un stream cuando se va), corta la primera de las dos.
+  const timeout = AbortSignal.timeout(timeoutMs);
+  const signal = init.signal ? AbortSignal.any([init.signal, timeout]) : timeout;
   try {
-    return await fetch(`${apiUrl}${path}`, {
-      ...init,
-      headers,
-      cache: "no-store",
-      // Neon puede tardar en despertar: más que eso es que la API está caída.
-      signal: AbortSignal.timeout(timeoutMs),
-    });
+    return await fetch(`${apiUrl}${path}`, { ...init, headers, cache: "no-store", signal });
   } catch (error) {
     throw new ApiUnreachable(`La API no respondió en ${path}`, { cause: error });
   }

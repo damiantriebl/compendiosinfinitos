@@ -16,10 +16,21 @@ import { fill } from "../_compendium/fill";
 import { readCatalogEntry, searchCatalog } from "../arcana/actions";
 import { CardDialog, type CardRequest, type SavedCard } from "../arcana/card-editor";
 import type { Dictionary } from "../dictionaries";
-import { AGES, DISPOSITIONS, filledValues, MAX_TONES, SETTINGS, TONES, type Tone } from "./contract";
+import {
+  AGES,
+  DISPOSITIONS,
+  filledValues,
+  MAX_TONES,
+  SETTINGS,
+  TONES,
+  type GeneratedCharacter,
+  type GenerationStage,
+  type Tone,
+} from "./contract";
 import { handwriting } from "./fonts";
 import { saveCharacter } from "./actions";
-import { fetchQuota, generateCharacter, type Quota } from "./generate";
+import { fetchQuota, type Quota } from "./generate";
+import { streamCharacter } from "./stream";
 
 /**
  * Selects del drawer: `name` es la clave del JSON y del diccionario (rótulo y opciones).
@@ -54,7 +65,15 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
   const [version, setVersion] = useState(0);
   const [summary, setSummary] = useState<string | null>(saved?.summary ?? null);
   const [error, setError] = useState<string | null>(null);
-  const [generating, startTransition] = useTransition();
+  // En qué anda el generador; `null` si no está generando. Mientras genera, la hoja es de solo lectura.
+  const [stage, setStage] = useState<GenerationStage | null>(null);
+  const generating = stage !== null;
+  // Lo que el generador lleva escrito, ya calculado como hoja: reemplaza lo que se ve sin remontarla.
+  const [liveValues, setLiveValues] = useState<SheetValues>();
+  // Para cortar el stream si se desmonta la página (se va a otra ruta a mitad de camino).
+  const generationRef = useRef<AbortController | null>(null);
+  // La vista previa que espera el próximo cuadro: llegan más pedazos que cuadros, y solo vale el último.
+  const previewRef = useRef<{ frame: number; payload: unknown } | null>(null);
   const [tones, setTones] = useState<Tone[]>([]);
   // Lo que hay escrito en la hoja ahora mismo. Es un ref: leerlo solo hace falta al generar.
   const sheetRef = useRef<SheetValues>(saved?.values ?? {});
@@ -117,10 +136,22 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
     if (open) refreshQuota();
   }, [open]);
 
-  function load(next: SheetValues, text: string | null) {
+  useEffect(() => {
+    const generation = generationRef;
+    return () => generation.current?.abort();
+  }, []);
+
+  /** Remonta la hoja con `next`. La vista previa se descarta: si no, la hoja nueva arrancaría con ella. */
+  function remount(next: SheetValues) {
+    cancelPreview();
     sheetRef.current = next;
     setValues(next);
+    setLiveValues(undefined);
     setVersion((n) => n + 1);
+  }
+
+  function load(next: SheetValues, text: string | null) {
+    remount(next);
     setSummary(text);
     // Una hoja nueva es otro personaje (el catálogo se queda: ver arriba).
     setSavedId(null);
@@ -153,46 +184,92 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
     );
   }
 
+  function cancelPreview() {
+    if (previewRef.current) cancelAnimationFrame(previewRef.current.frame);
+    previewRef.current = null;
+  }
+
+  /** Muestra lo que el generador lleva escrito, como mucho una vez por cuadro. */
+  function showPreview(payload: unknown, filled: SheetValues) {
+    if (previewRef.current) {
+      previewRef.current.payload = payload;
+      return;
+    }
+    const preview = { frame: 0, payload };
+    preview.frame = requestAnimationFrame(() => {
+      previewRef.current = null;
+      try {
+        // `fromPayload` tolera lo que falta (avisa, no tira): lo que todavía no llegó sale con su valor por defecto.
+        const character = Character.fromPayload(preview.payload);
+        setLiveValues({ ...character.toSheetValues({ catalog, locale }), ...filled });
+      } catch {
+        // Una vista previa que no se puede leer se saltea: llega otra enseguida, o el personaje final.
+      }
+    });
+    previewRef.current = preview;
+  }
+
+  /** Carga el personaje terminado. `false` si su payload no se puede leer. */
+  function showCharacter(generated: GeneratedCharacter, filled: SheetValues): boolean {
+    try {
+      // El servidor manda el JSON compacto; acá se calcula todo lo demás (pericias, CA, PG, ataques…).
+      const character = Character.fromPayload(generated.payload);
+      if (character.warnings.length && process.env.NODE_ENV !== "production") console.warn("[characters] warnings:", character.warnings);
+      // El catálogo solo crece: se suman los conjuros y dotes que eligió el generador. Lo que ya estaba en la hoja
+      // no se vuelve a generar y conserva su id.
+      const grow = (c: Catalog): Catalog => ({
+        spells: { ...c.spells, ...generated.catalog?.spells },
+        feats: { ...c.feats, ...generated.catalog?.feats },
+      });
+      load({ ...character.toSheetValues({ catalog: grow(catalog), locale }), ...filled }, character.summary(locale));
+      setCatalog(grow);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  /**
+   * Lee el stream del generador: la hoja se llena mientras el modelo escribe. Si falla, la hoja vuelve a como estaba
+   * (`before`) y el drawer se reabre con el error.
+   */
+  async function generate(data: Record<string, unknown>, before: SheetValues, filled: SheetValues, signal: AbortSignal) {
+    let failure: string | null = null;
+    for await (const event of streamCharacter(data, locale, signal)) {
+      if (event.type === "stage") setStage(event.stage);
+      else if (event.type === "partial") showPreview(event.payload, filled);
+      else {
+        // Lo último que llega: una vista previa pendiente ya no vale.
+        cancelPreview();
+        if (event.type === "done") failure = showCharacter(event.character, filled) ? null : dict.drawer.invalidSheet;
+        else failure = event.error;
+      }
+    }
+    if (signal.aborted) return;
+    setStage(null);
+    if (failure) {
+      remount(before);
+      setError(failure);
+      setOpen(true);
+    }
+    refreshQuota();
+  }
+
   function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (generating) return;
     const data = Object.fromEntries(new FormData(event.currentTarget));
-    // Lo ya cargado viaja en el pedido y además se vuelve a poner encima del resultado: siempre gana.
-    const filled = filledValues(sheetRef.current);
+    const before = sheetRef.current;
+    // Lo ya cargado viaja en el pedido y además se vuelve a poner encima de cada vista previa y del resultado: siempre
+    // gana.
+    const filled = filledValues(before);
+    const controller = new AbortController();
+    generationRef.current = controller;
     setError(null);
-    startTransition(async () => {
-      const result = await generateCharacter(
-        {
-          ...data,
-          tones,
-          sheet: filled,
-          seed: Math.floor(Math.random() * 2 ** 31),
-        },
-        locale,
-      );
-      if (!result.ok) {
-        setError(result.error);
-        setQuota(await fetchQuota());
-        return;
-      }
-      try {
-        // El servidor manda el JSON compacto; acá se calcula todo lo demás (pericias, CA, PG, ataques…).
-        const character = Character.fromPayload(result.character.payload);
-        if (character.warnings.length && process.env.NODE_ENV !== "production") console.warn("[characters] warnings:", character.warnings);
-        // El catálogo solo crece: se suman los conjuros y dotes que eligió el generador. Lo que ya estaba en la hoja
-        // no se vuelve a generar y conserva su id.
-        const generated = result.character.catalog;
-        const grow = (c: Catalog): Catalog => ({
-          spells: { ...c.spells, ...generated?.spells },
-          feats: { ...c.feats, ...generated?.feats },
-        });
-        load({ ...character.toSheetValues({ catalog: grow(catalog), locale }), ...filled }, character.summary(locale));
-        setCatalog(grow);
-      } catch {
-        setError(dict.drawer.invalidSheet);
-        return;
-      }
-      setOpen(false);
-    });
+    setStage("thinking");
+    // El drawer se cierra enseguida: lo que importa ahora es ver la hoja llenarse.
+    setOpen(false);
+    void generate({ ...data, tones, sheet: filled, seed: Math.floor(Math.random() * 2 ** 31) }, before, filled, controller.signal);
   }
 
   return (
@@ -202,8 +279,9 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
           <span className="eyebrow text-ink-soft">{dict.eyebrow}</span>
           <h1 className="display ci-h2">{dict.title}</h1>
           <p className="m-0 text-[19px] leading-snug text-pretty">{dict.lede}</p>
-          <p aria-live="polite" className="eyebrow m-0 min-h-[1lh] text-oxblood">
-            {summary}
+          {/* Mientras genera, en qué anda; después, el resumen del personaje. */}
+          <p role="status" className="eyebrow m-0 min-h-[1lh] text-oxblood">
+            {stage ? dict.drawer.stages[stage] : summary}
           </p>
           <div className="flex min-h-[1lh] flex-wrap items-baseline gap-x-2">
             <p role="status" className="m-0 text-ink-soft">
@@ -218,14 +296,14 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
         </div>
         <div className="flex flex-wrap gap-3">
           {Object.keys(values).length > 0 && (
-            <Button variant="outline" onClick={() => load({}, null)}>
+            <Button variant="outline" onClick={() => load({}, null)} disabled={generating}>
               {dict.blankSheet}
             </Button>
           )}
-          <Button variant="outline" onClick={save} disabled={saving}>
+          <Button variant="outline" onClick={save} disabled={saving || generating}>
             {saving ? dict.saving : dict.save}
           </Button>
-          <Button size="lg" onClick={() => setOpen(true)}>
+          <Button size="lg" onClick={() => setOpen(true)} disabled={generating}>
             <Sparkles aria-hidden="true" />
             {dict.generateWithAi}
           </Button>
@@ -236,6 +314,7 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
       <Button
         variant="default"
         onClick={() => setOpen(true)}
+        disabled={generating}
         className="fixed top-1/2 right-0 z-40 hidden -translate-y-1/2 rounded-l-2xl rounded-r-none px-3 py-6 [writing-mode:vertical-rl] md:inline-flex"
       >
         <Sparkles aria-hidden="true" className="rotate-90" />
@@ -246,6 +325,9 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
         <Dnd2024Sheet
           key={version}
           initial={values}
+          liveValues={liveValues}
+          // Mientras genera no se edita: lo que llega del generador pisaría lo escrito.
+          readOnly={generating}
           locale={locale}
           options={options}
           catalogPicker={picker}

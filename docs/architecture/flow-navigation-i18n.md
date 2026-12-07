@@ -163,8 +163,9 @@ raíz: no hay `app/layout.tsx`.
   redirija a cada visitante a su idioma.
 
 :::note
-`next/root-params` no funciona en Server Actions. Por eso `generateCharacter` y `saveCharacter` reciben el `locale`
-como argumento, y `authenticate` lo lee de un `<input type="hidden" name="locale">`.
+`next/root-params` no funciona en Server Actions ni en Route Handlers. Por eso `saveCharacter` recibe el `locale` como
+argumento, `authenticate` lo lee de un `<input type="hidden" name="locale">` y la ruta de generación
+(`app/api/characters/generate/route.ts`, fuera de `[lang]`) lo recibe en el cuerpo JSON, `{ data, locale }`.
 :::
 
 ## 4. El header

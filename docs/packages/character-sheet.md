@@ -91,7 +91,7 @@ El detalle está en [Componentes](./character-sheet-components.md) y [Estado, ti
 
 | Lugar | Qué usa | Para qué |
 |---|---|---|
-| `apps/web/app/[lang]/characters/characters.tsx` | `Dnd2024Sheet`, `SheetValues` | La hoja de `/personajes`. Se remonta con `key={version}` cada vez que se carga un personaje (generado o guardado) para que `initial` vuelva a ser el estado inicial; `onValuesChange` copia los valores a un `ref` que se lee al generar o guardar; `style` separa las páginas (`flex` en columna, `gap: 32`). |
+| `apps/web/app/[lang]/characters/characters.tsx` | `Dnd2024Sheet`, `SheetValues` | La hoja de `/personajes`. Se remonta con `key={version}` cada vez que se carga un personaje (generado o guardado) para que `initial` vuelva a ser el estado inicial; mientras se genera, recibe las vistas previas por `liveValues` (sin remontar) y queda `readOnly`; `onValuesChange` copia los valores a un `ref` que se lee al generar o guardar; `style` separa las páginas (`flex` en columna, `gap: 32`). |
 | `apps/web/app/[lang]/sheet/layout.tsx` | `@repo/character-sheet/styles.css` | Importa los estilos de la hoja y carga Montserrat con `next/font` en la variable `--sheet-font`. Envuelve todo en `.ci-sheet-on-parchment`. |
 | `apps/web/app/[lang]/characters/layout.tsx` | (reexporta el layout de `sheet`) | La página de personajes usa la misma tipografía y estilos de hoja. |
 | `apps/web/app/[lang]/globals.css` | clases `.sheet` y `.sheet-page` | Bajo `.ci-sheet-on-parchment`, en pantalla, `--sheet-paper` pasa a `var(--parchment)` y el fondo de la página es transparente: la hoja se apoya sobre el pergamino del sitio. |

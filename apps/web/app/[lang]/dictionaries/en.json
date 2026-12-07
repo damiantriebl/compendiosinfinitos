@@ -152,6 +152,11 @@
       "toneHint": "Pick up to 3 tones to combine, or none and let the AI decide.",
       "submit": "Generate character",
       "generating": "Generating…",
+      "stages": {
+        "thinking": "Thinking…",
+        "writing": "Writing the character…",
+        "choosing": "Choosing spells and feats…"
+      },
       "trialNotice": "Each generated character uses one sheet from your daily limit.",
       "quota": "{remaining} of {limit} sheets left today.",
       "invalidSheet": "The generated sheet isn't valid. Please try again."

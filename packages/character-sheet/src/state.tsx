@@ -30,6 +30,7 @@ const CatalogPickerContext = createContext<CatalogPicker | undefined>(undefined)
 /** Estado mínimo de la hoja. T8 suma derivados y overrides manuales sobre esto. */
 export function SheetProvider({
   initial = {},
+  liveValues,
   locale = DEFAULT_LOCALE,
   onValuesChange,
   readOnly = false,
@@ -38,6 +39,11 @@ export function SheetProvider({
   children,
 }: {
   initial?: SheetValues;
+  /**
+   * Valores que llegan desde afuera mientras la hoja está montada (el generador, mientras escribe). Cada objeto nuevo
+   * reemplaza el estado entero: es una instantánea, no un parche. El mismo objeto no se vuelve a aplicar.
+   */
+  liveValues?: SheetValues;
   /** Idioma de labels, nombres accesibles y decoración. Por defecto `es`. */
   locale?: Locale;
   /** Avisa cada vez que cambian los valores (también al montar), para que el padre pueda leer la hoja. */
@@ -50,7 +56,14 @@ export function SheetProvider({
   catalogPicker?: CatalogPicker;
   children: ReactNode;
 }) {
-  const [values, setValues] = useState<SheetValues>(initial);
+  const [values, setValues] = useState<SheetValues>(liveValues ?? initial);
+  // Se compara con la última aplicada durante el render (sin efecto): remontar 300 campos por cada pedazo que llega
+  // del generador sería mucho más pesado.
+  const [appliedLive, setAppliedLive] = useState(liveValues);
+  if (liveValues !== appliedLive) {
+    setAppliedLive(liveValues);
+    if (liveValues) setValues(liveValues);
+  }
   // El callback va en un ref: si el padre pasa una función nueva en cada render, no se vuelve a disparar.
   const onValuesChangeRef = useRef(onValuesChange);
   useEffect(() => {

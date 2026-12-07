@@ -17,6 +17,7 @@ const renderSheet = (field: Field, locale: Locale) =>
  */
 export function Dnd2024Sheet({
   initial,
+  liveValues,
   locale,
   style,
   onValuesChange,
@@ -25,6 +26,8 @@ export function Dnd2024Sheet({
   catalogPicker,
 }: {
   initial?: SheetValues;
+  /** Lo que manda el generador mientras escribe: cada objeto nuevo reemplaza la hoja (ver `SheetProvider`). */
+  liveValues?: SheetValues;
   locale?: Locale;
   style?: CSSProperties;
   /** Avisa cada vez que cambian los valores (p. ej. para mandar lo cargado al generador). */
@@ -42,6 +45,7 @@ export function Dnd2024Sheet({
   return (
     <CharacterSheet
       initial={initial}
+      liveValues={liveValues}
       onValuesChange={onValuesChange}
       readOnly={readOnly}
       options={options}

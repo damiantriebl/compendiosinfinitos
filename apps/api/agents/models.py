@@ -4,10 +4,13 @@ Modelo de chat de los agentes (OpenAI, Responses API). El id, el esfuerzo y el t
 - Nada de `temperature`, `top_p` ni `seed`: gpt-6-luna no los documenta.
 - Bug reportado: en algunos pedidos con salida estructurada llega un mensaje extra con `phase: "commentary"`.
   LangChain concatena todos los bloques de texto antes de parsear el JSON, así que se saca acá, antes del parseo.
+  Se saca en los dos caminos: sin streaming (`_agenerate`) y con streaming (`_astream`).
 """
 
+from collections.abc import AsyncIterator
+
 from langchain_core.exceptions import ModelAPIError, ModelConnectionError, ModelRateLimitError, ModelTimeoutError
-from langchain_core.outputs import ChatResult
+from langchain_core.outputs import ChatGenerationChunk, ChatResult
 from langchain_openai import ChatOpenAI
 
 from settings import settings
@@ -33,6 +36,25 @@ class FinalAnswerChatOpenAI(ChatOpenAI):
 
     async def _agenerate(self, *args, **kwargs) -> ChatResult:
         return drop_commentary(await super()._agenerate(*args, **kwargs))
+
+    async def _astream(self, *args, **kwargs) -> AsyncIterator[ChatGenerationChunk]:
+        """Con streaming, LangChain llama a esto en vez de `_agenerate`. La fase llega solo en el primer bloque de
+        cada ítem, así que se anotan sus `index` y se sacan también los deltas que vienen después."""
+        commentary: set[int] = set()
+        async for chunk in super()._astream(*args, **kwargs):
+            content = chunk.message.content
+            if isinstance(content, list):
+                kept = []
+                for block in content:
+                    if isinstance(block, dict):
+                        if block.get("phase") == "commentary":
+                            commentary.add(block.get("index"))
+                            continue
+                        if "index" in block and block["index"] in commentary:
+                            continue
+                    kept.append(block)
+                chunk.message.content = kept
+            yield chunk
 
 
 def build_chat_model() -> ChatOpenAI:
