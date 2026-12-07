@@ -49,7 +49,9 @@ Además de los campos comunes de `CreaturePayload` (`v`, `abilities`, `prof`, `e
 | `feats` | `FeatRef[]` | no | Id entero de la base o `{ name, desc? }` |
 | `spells` | `SpellRef[]` | no | Id entero de la base o `{ name, lvl, time?, range?, conc?, ritual?, mat?, notes? }` |
 | `look` | `string` | no | Aspecto |
-| `story` | `string` | no | Historia y personalidad |
+| `story` | `string` | no | Historia y personalidad, en Markdown. Con historia larga, un resumen |
+| `chronicle` | `string` | no | La historia completa, en Markdown (página 3). Solo con historia larga; hasta 12.000 caracteres |
+| `items`, `potions`, `scrolls` | `string[]` | no | Objetos mágicos, pociones y pergaminos tirados en las tablas de tesoro (página 3, ver [equipo, historia y tesoro](../ai/loot-tables.md)) |
 | `align` | `Alignment` | no | Id (`"LN"`) o nombre en cualquier idioma |
 | `coins` | `Partial<Record<Coin, number>>` | no | Cada moneda se acota a 0–1.000.000 |
 
@@ -72,6 +74,8 @@ Todas `readonly`. Las listas se exponen como `readonly` y las clases normalizada
 | `feats` | `readonly FeatRef[]` | `feats` |
 | `spells` | `readonly SpellRef[]` | `spells` |
 | `appearance`, `backstory` | `string \| undefined` | `look`, `story` |
+| `chronicle` | `string \| undefined` | `chronicle` |
+| `magicItems`, `potions`, `scrolls` | `readonly string[]` | `items`, `potions`, `scrolls` |
 | `alignment` | `Alignment \| undefined` | `align` |
 | `coins` | `Readonly<Record<Coin, number>>` | `coins` (las cinco monedas, en 0 si faltan) |
 
@@ -198,6 +202,8 @@ Cómo lee cada cosa:
 | Dotes | `feats`, `extra.feat_refs` | Una línea por dote, como los rasgos. Una línea vuelve como id si `extra.feat_refs` la apunta a un id cuyo nombre en el `catalog` es el mismo, o si su nombre está en el `catalog` (`idByName`); si no, como dote en línea |
 | Conjuros | `cantrips_and_spells.1` … `.30` (`name`, `level`, `casting_time`, `range`, `notes`, `concentration`, `ritual`, `material`), `extra.spell_refs` | Igual que las dotes, fila por fila: primero la referencia de la fila, después `idByName`, y si no, conjuro en línea |
 | Aspecto, historia | `appearance`, `backstory_personality` | Texto |
+| Historia completa | `chronicle` | Texto |
+| Tesoro | `magic_items`, `potions`, `scrolls` | Un ítem por línea |
 | Alineamiento | `alignment` | `readAlignment(…, locale)` |
 | Monedas | `cp`, `sp`, `ep`, `gp`, `pp` | Número |
 
@@ -417,7 +423,7 @@ El payload compacto, sin nada calculado. Es lo que viaja por la API y lo que usa
 - Siempre: `v`, `name`, `species`, `abilities`.
 - Solo si tienen contenido: `bg`, `weapons` (id, nombre de texto o arma propia completa), `armor`, `shield` (solo
   `true`), `tools`, `langs`, `gear`, `traits`, `feats`, `spells`, `prof`, `expertise`, `over`, `look`, `story`,
-  `align` y `coins` (solo las monedas mayores que 0).
+  `chronicle`, `items`, `potions`, `scrolls`, `align` y `coins` (solo las monedas mayores que 0).
 - `saves`: solo las que **no** da la clase inicial. Si un payload trae `saves: ["WIS", "STR"]` para un Guerrero,
   `toJSON` devuelve `saves: ["WIS"]`.
 
@@ -456,6 +462,8 @@ Expande todo a las claves de la hoja de `@repo/character-sheet`. Los números se
 | `tools`, `languages`, `equipment` | Listas unidas con `", "` |
 | `spellcasting_ability`, `spellcasting_mod`, `spell_save_dc`, `spell_attack_bonus` | Solo si hay ability de lanzamiento |
 | `appearance`, `backstory_personality`, `alignment` | Texto (alineamiento en `locale`) |
+| `chronicle` | Texto (página 3) |
+| `magic_items`, `potions`, `scrolls` | Una línea por ítem (página 3) |
 | `cp`, `sp`, `ep`, `gp`, `pp` | Solo si son mayores que 0 |
 
 Hay un test que verifica que **todas** las claves que produce `toSheetValues` existen en `FIELDS` de

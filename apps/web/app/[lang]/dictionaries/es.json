@@ -154,6 +154,9 @@
       "setting": "Entorno",
       "disposition": "Actitud",
       "age": "Edad",
+      "equipment": "Equipo",
+      "backstory": "Historia",
+      "extendedHint": "Con más equipo se tiran objetos mágicos, pociones y pergaminos. «Full equipado» o una historia «Larga» suman una tercera hoja.",
       "tone": "Tono",
       "toneHint": "Elegí hasta 3 tonos para combinarlos, o ninguno y que lo decida la IA.",
       "submit": "Generar personaje",
@@ -188,6 +191,16 @@
         "young": "Joven",
         "adult": "Adulto",
         "elder": "Anciano"
+      },
+      "equipment": {
+        "basic": "Básico",
+        "intermediate": "Intermedio",
+        "full": "Full equipado"
+      },
+      "backstory": {
+        "short": "Corta",
+        "medium": "Mediana",
+        "long": "Larga"
       },
       "tone": {
         "everyday": "Cotidiano",

@@ -154,6 +154,9 @@
       "setting": "Setting",
       "disposition": "Attitude",
       "age": "Age",
+      "equipment": "Equipment",
+      "backstory": "Backstory",
+      "extendedHint": "More equipment rolls magic items, potions and scrolls. “Fully equipped” or a “Long” backstory add a third page.",
       "tone": "Tone",
       "toneHint": "Pick up to 3 tones to combine, or none and let the AI decide.",
       "submit": "Generate character",
@@ -188,6 +191,16 @@
         "young": "Young",
         "adult": "Adult",
         "elder": "Elder"
+      },
+      "equipment": {
+        "basic": "Basic",
+        "intermediate": "Intermediate",
+        "full": "Fully equipped"
+      },
+      "backstory": {
+        "short": "Short",
+        "medium": "Medium",
+        "long": "Long"
       },
       "tone": {
         "everyday": "Everyday",

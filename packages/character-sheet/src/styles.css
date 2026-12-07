@@ -28,3 +28,31 @@
     break-after: page;
   }
 }
+
+/* «Agregar hoja de historia y tesoro»: abre la página 3 en una hoja que no la tiene. */
+.sheet-add-page {
+  align-self: center;
+  padding: 0.6em 1.4em;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sheet-ink);
+  cursor: pointer;
+  background: var(--sheet-paper);
+  border: 1px dashed var(--sheet-line);
+}
+
+.sheet-add-page:hover,
+.sheet-add-page:focus-visible {
+  border-style: solid;
+  outline: none;
+  background: color-mix(in srgb, var(--sheet-focus) 40%, var(--sheet-paper));
+}
+
+@media print {
+  .sheet-add-page {
+    display: none;
+  }
+}

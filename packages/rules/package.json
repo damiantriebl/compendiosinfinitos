@@ -10,14 +10,14 @@
     "test": "vitest run",
     "check-types": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
-    "schema": "vitest run src/schema.test.ts -u"
+    "schema": "vitest run src/schema.test.ts src/loot.test.ts -u"
   },
   "devDependencies": {
     "@repo/character-sheet": "workspace:*",
     "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
-    "@types/node": "26.4.1",
-    "eslint": "10.9.1",
+    "@types/node": "26.6.11",
+    "eslint": "10.16.0",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
   },

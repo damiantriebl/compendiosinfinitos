@@ -18,6 +18,7 @@ Páginas de esta sección:
 | [Monstruos y criaturas](./rules-monsters.md) | `creature.ts` (base común) y `monster.ts` (bloque de estadísticas) |
 | [Tablas y utilidades](./rules-data.md) | `tables.ts`, `dice.ts`, `format.ts`, `normalize.ts`, `refs.ts` |
 | [JSON Schema](./rules-schema.md) | `schema.ts` y los archivos `apps/api/schemas/*.schema.json` |
+| [Equipo, historia y tesoro](../ai/loot-tables.md) | `loot.ts`: tablas de tesoro A–E, receta por nivel de equipo y `rollLoot` |
 | [Tests](./rules-testing.md) | Qué cubre cada test y cómo correrlos |
 | [`@repo/i18n`](./i18n.md) | Idiomas, textos localizados y rutas traducidas |
 
@@ -212,6 +213,8 @@ son accesos que la normalización garantiza.
 | `packages/rules/src/normalize.ts` | [Tablas y utilidades](./rules-data.md#normalizets) |
 | `packages/rules/src/refs.ts` | [Tablas y utilidades](./rules-data.md#refsts) |
 | `packages/rules/src/schema.ts` | [JSON Schema](./rules-schema.md) |
+| `packages/rules/src/loot.ts` | [Equipo, historia y tesoro](../ai/loot-tables.md) |
+| `packages/rules/src/loot.test.ts` | [Equipo, historia y tesoro](../ai/loot-tables.md#una-sola-fuente-para-las-tablas) (escribe `apps/api/schemas/loot-tables.json`) |
 | `packages/rules/src/rules.test.ts` | [Tests](./rules-testing.md#rulestestts) |
 | `packages/rules/src/i18n.test.ts` | [Tests](./rules-testing.md#i18ntestts) |
 | `packages/rules/src/schema.test.ts` | [Tests](./rules-testing.md#schematestts) y [JSON Schema](./rules-schema.md) |

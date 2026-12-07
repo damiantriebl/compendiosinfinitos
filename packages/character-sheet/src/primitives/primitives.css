@@ -452,6 +452,68 @@
   pointer-events: auto;
 }
 
+/* ------------------------------------------------------------ MarkdownArea */
+
+/* El textarea sigue ahí (foco, valor, export): solo deja de verse mientras se muestra la vista formateada. */
+.sheet-markdown__source--hidden {
+  opacity: 0;
+}
+
+.sheet-markdown__view {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  cursor: text;
+  pointer-events: auto;
+}
+
+.sheet-markdown__view--locked {
+  cursor: auto;
+}
+
+.sheet-markdown__view > :first-child {
+  margin-top: 0;
+}
+
+.sheet-markdown__view p,
+.sheet-markdown__view ul,
+.sheet-markdown__view ol,
+.sheet-markdown__view blockquote {
+  margin: 0 0 0.55em;
+}
+
+.sheet-markdown__view h1,
+.sheet-markdown__view h2,
+.sheet-markdown__view h3,
+.sheet-markdown__view h4 {
+  margin: 0.8em 0 0.3em;
+  font-size: 1.12em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sheet-markdown__view ul,
+.sheet-markdown__view ol {
+  padding-left: 1.3em;
+}
+
+.sheet-markdown__view strong {
+  font-weight: 700;
+}
+
+.sheet-markdown__view blockquote {
+  padding-left: 0.8em;
+  border-left: 1px solid var(--sheet-line-soft);
+  font-style: italic;
+}
+
+.sheet-markdown__view hr {
+  margin: 0.8em 0;
+  border: 0;
+  border-top: 1px solid var(--sheet-line-soft);
+}
+
 /* ------------------------------------------------------------ Marker */
 
 .sheet-marker {

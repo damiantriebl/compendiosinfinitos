@@ -6,11 +6,12 @@ import { SheetProvider } from "../state";
 import { Dnd2024Sheet } from "./Dnd2024Sheet";
 import { Page1Decoration } from "./page1";
 import { Page2Decoration } from "./page2";
+import { Page3Decoration } from "./page3";
 
 afterEach(cleanup);
 
 interface Measured {
-  page: 1 | 2;
+  page: 1 | 2 | 3;
   text: string;
   x: number;
   y: number;
@@ -28,6 +29,7 @@ function measure(locale: Locale): Measured[] {
   for (const [page, Decoration] of [
     [1, Page1Decoration],
     [2, Page2Decoration],
+    [3, Page3Decoration],
   ] as const) {
     const { container, unmount } = render(
       <SheetProvider locale={locale}>

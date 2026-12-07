@@ -81,7 +81,14 @@ export interface CharacterPayload extends CreaturePayload {
   /** Conjuros y trucos: id de la base, o los datos mínimos si es homebrew. */
   spells?: SpellRef[];
   look?: string;
+  /** Historia y personalidad (Markdown). Con historia larga es un resumen y la completa va en `chronicle`. */
   story?: string;
+  /** Historia completa (Markdown), en la hoja 3. */
+  chronicle?: string;
+  /** Tesoro tirado en las tablas (`loot.ts`), ya escrito en el idioma del pedido. Va en la hoja 3. */
+  items?: string[];
+  potions?: string[];
+  scrolls?: string[];
   align?: Alignment;
   coins?: Partial<Record<Coin, number>>;
 }
@@ -114,6 +121,10 @@ interface CharacterData extends CreatureBase {
   spells: SpellRef[];
   appearance?: string;
   backstory?: string;
+  chronicle?: string;
+  magicItems: string[];
+  potions: string[];
+  scrolls: string[];
   alignment?: Alignment;
   coins: Record<Coin, number>;
 }
@@ -125,6 +136,8 @@ const MAX_LEVEL = 20;
 const NO_SUBCLASS = "—";
 /** Largo máximo del nombre de una clase homebrew. */
 const MAX_CLASS_NAME = 40;
+/** Largo máximo de la historia completa de la hoja 3. */
+const MAX_CHRONICLE = 12_000;
 
 /**
  * Clase de la tabla por id o nombre (en cualquier idioma); si no está, el texto tal cual (homebrew). Avisa de la
@@ -211,6 +224,12 @@ export class Character extends Creature {
   readonly spells: readonly SpellRef[];
   readonly appearance?: string;
   readonly backstory?: string;
+  /** Historia completa (Markdown) de la hoja 3. */
+  readonly chronicle?: string;
+  /** Tesoro de la hoja 3: objetos mágicos, pociones y pergaminos. */
+  readonly magicItems: readonly string[];
+  readonly potions: readonly string[];
+  readonly scrolls: readonly string[];
   readonly alignment?: Alignment;
   readonly coins: Readonly<Record<Coin, number>>;
 
@@ -231,6 +250,10 @@ export class Character extends Creature {
     this.spells = d.spells;
     this.appearance = d.appearance;
     this.backstory = d.backstory;
+    this.chronicle = d.chronicle;
+    this.magicItems = d.magicItems;
+    this.potions = d.potions;
+    this.scrolls = d.scrolls;
     this.alignment = d.alignment;
     this.coins = d.coins;
   }
@@ -302,6 +325,11 @@ export class Character extends Creature {
         spells: readSpellRefs(o.spells, warnings),
         appearance: asText(o.look),
         backstory: asText(o.story),
+        // La historia larga pasa holgada los 2000 caracteres de un texto común.
+        chronicle: asText(o.chronicle, MAX_CHRONICLE),
+        magicItems: asList(o.items),
+        potions: asList(o.potions),
+        scrolls: asList(o.scrolls),
         alignment: readAlignment(o.align),
         coins,
       },
@@ -469,7 +497,8 @@ export class Character extends Creature {
       abilities, prof, expertise, saves, weapons, tools: split("tools"), langs: split("languages"),
       gear: split("equipment"), traits: lines("class_features_col1").map(traitFromLine),
       feats: lines("feats").map(traitFromLine).map((f): FeatRef => featId(f.name) ?? f), spells,
-      look: s("appearance"), story: s("backstory_personality"),
+      look: s("appearance"), story: s("backstory_personality"), chronicle: s("chronicle"),
+      items: lines("magic_items"), potions: lines("potions"), scrolls: lines("scrolls"),
       align: readAlignment(s("alignment"), locale),
       coins: Object.fromEntries(COINS.map((c) => [c, Number(s(c) ?? 0)])),
     } satisfies Partial<Record<keyof CharacterPayload, unknown>>);
@@ -668,6 +697,10 @@ export class Character extends Creature {
     else delete payload.saves;
     if (this.appearance) payload.look = this.appearance;
     if (this.backstory) payload.story = this.backstory;
+    if (this.chronicle) payload.chronicle = this.chronicle;
+    if (this.magicItems.length) payload.items = [...this.magicItems];
+    if (this.potions.length) payload.potions = [...this.potions];
+    if (this.scrolls.length) payload.scrolls = [...this.scrolls];
     if (this.alignment) payload.align = this.alignment;
     const coins = Object.fromEntries(COINS.filter((c) => this.coins[c] > 0).map((c) => [c, this.coins[c]]));
     if (Object.keys(coins).length) payload.coins = coins;
@@ -778,6 +811,11 @@ export class Character extends Creature {
 
     put("appearance", this.appearance);
     put("backstory_personality", this.backstory);
+    // Hoja 3: la historia completa y el tesoro, una línea por ítem.
+    put("chronicle", this.chronicle);
+    put("magic_items", this.magicItems.join("\n"));
+    put("potions", this.potions.join("\n"));
+    put("scrolls", this.scrolls.join("\n"));
     put("alignment", this.alignment && ALIGNMENTS[this.alignment].name[locale]);
     put("languages", this.languages.join(", "));
     put("equipment", this.equipment.join(", "));

@@ -6,5 +6,6 @@ export * from "./creature";
 export * from "./character";
 export * from "./monster";
 export * from "./schema";
+export * from "./loot";
 export * from "./format";
 export * from "./sheet-options";

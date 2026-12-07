@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 /** Campos esperados, leídos directo del mapa (la fuente de verdad), no del código generado. */
 interface MapField {
@@ -13,20 +13,24 @@ interface MapField {
 const map = JSON.parse(
   readFileSync(join(import.meta.dirname, "../../../packages/character-sheet/source/dnd-2024-sheet.map.json"), "utf8"),
 );
-const EXPECTED: MapField[] = [];
+const ALL: (MapField & { pdf: boolean })[] = [];
 for (const page of map.pages) {
   for (const s of page.sections) {
     if (s.kind === "table") {
       for (const row of s.rows) {
         for (const c of row.cells) {
-          EXPECTED.push({ key: `${s.key}.${row.row}.${c.key}`, pdf_id: c.pdf_id, bbox: c.bbox, page: page.page });
+          ALL.push({ key: `${s.key}.${row.row}.${c.key}`, pdf_id: c.pdf_id, bbox: c.bbox, page: page.page, pdf: page.pdf !== false });
         }
       }
     } else {
-      for (const f of s.fields) EXPECTED.push({ key: f.key, pdf_id: f.pdf_id, bbox: f.bbox, page: page.page });
+      for (const f of s.fields) ALL.push({ key: f.key, pdf_id: f.pdf_id, bbox: f.bbox, page: page.page, pdf: page.pdf !== false });
     }
   }
 }
+/** Las 2 páginas del PDF oficial: las que tiene siempre la hoja. */
+const EXPECTED = ALL.filter((f) => f.pdf);
+/** La página 3 (propia, `pdf: false`): solo aparece con contenido o con «Agregar hoja de historia y tesoro». */
+const EXTRA = ALL.filter((f) => !f.pdf);
 const WIDTH_PT = 603.12;
 const HEIGHT_PT = 774;
 
@@ -47,7 +51,8 @@ test("there are 410 controls with unique name and data-pdf-id matching the map",
   for (const e of EXPECTED) expect(actual.get(e.key), e.key).toBe(e.pdf_id);
 });
 
-test("each control sits on its bbox (±1 pt)", async ({ page }) => {
+/** Lo que está fuera de su bbox (±1 pt) o en otra página. Todas las páginas miden lo mismo. */
+async function misplaced(page: Page, expected: MapField[], pages: number): Promise<string[]> {
   const measures = await page.evaluate(() => {
     const pages = [...document.querySelectorAll<HTMLElement>(".sheet-page")].map((p) => {
       const r = p.getBoundingClientRect();
@@ -62,7 +67,7 @@ test("each control sits on its bbox (±1 pt)", async ({ page }) => {
     return { pages, controls };
   });
 
-  expect(measures.pages).toHaveLength(2);
+  expect(measures.pages).toHaveLength(pages);
   const scale = measures.pages[0]!.width / WIDTH_PT;
   for (const p of measures.pages) {
     expect(p.width / WIDTH_PT).toBeCloseTo(scale, 5);
@@ -71,7 +76,7 @@ test("each control sits on its bbox (±1 pt)", async ({ page }) => {
 
   const byName = new Map(measures.controls.map((c) => [c.name, c]));
   const errors: string[] = [];
-  for (const e of EXPECTED) {
+  for (const e of expected) {
     const c = byName.get(e.key);
     if (!c) {
       errors.push(`${e.key}: no está`);
@@ -84,7 +89,20 @@ test("each control sits on its bbox (±1 pt)", async ({ page }) => {
       if (Math.abs(v - e.bbox[i]!) > 1) errors.push(`${e.key}[${i}]: ${v.toFixed(2)} ≠ ${e.bbox[i]}`);
     });
   }
-  expect(errors).toEqual([]);
+  return errors;
+}
+
+test("each control sits on its bbox (±1 pt)", async ({ page }) => {
+  expect(await misplaced(page, EXPECTED, 2)).toEqual([]);
+});
+
+test("page 3 opens with its own 4 controls, each on its bbox", async ({ page }) => {
+  expect(EXTRA.map((f) => f.key)).toEqual(["chronicle", "magic_items", "potions", "scrolls"]);
+  await page.getByRole("button", { name: "Agregar hoja de historia y tesoro" }).click();
+  await expect(page.locator(".sheet-page")).toHaveCount(3);
+  await expect(page.locator(".sheet [data-pdf-id]")).toHaveCount(410 + EXTRA.length);
+  for (const e of EXTRA) await expect(page.locator(`[name="${e.key}"]`)).toHaveAttribute("data-pdf-id", e.pdf_id);
+  expect(await misplaced(page, EXTRA, 3)).toEqual([]);
 });
 
 test("no raster images inside the sheet", async ({ page }) => {

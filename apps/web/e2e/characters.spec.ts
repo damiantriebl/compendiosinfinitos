@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 test("the home page opens the character generator", async ({ page }) => {
   await page.goto("/es");
@@ -130,4 +130,54 @@ test("generating a character in English fills the sheet in English", async ({ pa
   await expect(drawer).toBeHidden();
   await expect(page.locator('[name="species"]').first()).not.toHaveValue("");
   await expect(page.locator('[name="backstory_personality"]')).toHaveValue(/port town/);
+});
+
+const page3 = (page: Page) => page.getByRole("region", { name: "Hoja de personaje, página 3" });
+
+test("by default the equipment is basic, the backstory medium and the sheet has two pages", async ({ page }) => {
+  await page.goto("/es/personajes?generar");
+  const drawer = page.getByRole("dialog", { name: "Nuevo personaje" });
+  await expect(drawer.getByLabel("Equipo", { exact: true })).toHaveValue("basic");
+  await expect(drawer.getByLabel("Historia", { exact: true })).toHaveValue("medium");
+  await drawer.getByRole("button", { name: "Generar personaje" }).click();
+
+  await expect(drawer).toBeHidden();
+  await expect(page.locator('[name="backstory_personality"]')).not.toHaveValue("");
+  await expect(page.getByRole("button", { name: "Agregar hoja de historia y tesoro" })).toBeVisible();
+  await expect(page3(page)).toHaveCount(0);
+});
+
+test("intermediate equipment adds the rolled treasure to the gear, without a third page", async ({ page }) => {
+  await page.goto("/es/personajes?generar");
+  const drawer = page.getByRole("dialog", { name: "Nuevo personaje" });
+  await drawer.getByLabel("Equipo", { exact: true }).selectOption({ label: "Intermedio" });
+  await drawer.getByRole("button", { name: "Generar personaje" }).click();
+
+  await expect(drawer).toBeHidden();
+  await expect(page.locator('[name="equipment"]')).toHaveValue(/Pergamino de conjuro/);
+  await expect(page.getByRole("status").filter({ hasText: "Escribiendo el personaje…" })).toBeHidden();
+  await expect(page3(page)).toHaveCount(0);
+});
+
+test("fully equipped with a long backstory adds page 3 with the whole story and the treasure", async ({ page }) => {
+  await page.goto("/es/personajes?generar");
+  const drawer = page.getByRole("dialog", { name: "Nuevo personaje" });
+  await drawer.getByLabel("Descripción").fill("Herrera tuerta de un pueblo minero.");
+  await drawer.getByLabel("Equipo", { exact: true }).selectOption({ label: "Full equipado" });
+  await drawer.getByLabel("Historia", { exact: true }).selectOption({ label: "Larga" });
+  await expect(drawer.getByText("suman una tercera hoja")).toBeVisible();
+  await drawer.getByRole("button", { name: "Generar personaje" }).click();
+
+  await expect(drawer).toBeHidden();
+  await expect(page3(page)).toBeVisible();
+  // La historia completa se ve en Markdown, y el texto crudo sigue en el campo (es lo que se guarda).
+  const chronicle = page.getByTestId("chronicle-markdown");
+  await expect(chronicle.locator("h3", { hasText: "Origen" })).toBeVisible();
+  await expect(chronicle.locator("strong").first()).not.toBeEmpty();
+  await expect(page.locator('[name="chronicle"]')).toHaveValue(/### Origen/);
+  await expect(page.locator('[name="magic_items"]')).not.toHaveValue("");
+  await expect(page.locator('[name="potions"]')).not.toHaveValue("");
+  await expect(page.locator('[name="scrolls"]')).toHaveValue(/Pergamino de conjuro/);
+  // El tesoro no se repite en el equipo de la página 2.
+  await expect(page.locator('[name="equipment"]')).not.toHaveValue(/Pergamino de conjuro/);
 });

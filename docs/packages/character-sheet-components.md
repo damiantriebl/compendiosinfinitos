@@ -9,9 +9,9 @@ Los componentes de `@repo/character-sheet` se organizan en tres capas:
 
 | Carpeta | Qué hay | Depende de |
 |---|---|---|
-| `src/page/` | El esqueleto: la hoja completa, cada página y la capa que ubica los 410 controles. | estado, campos generados |
+| `src/page/` | El esqueleto: la hoja completa, cada página y la capa que ubica los controles (410 del PDF y 4 de la página 3). | estado, campos generados |
 | `src/sections/` | El diseño propio de cada zona de la hoja: decoración SVG y control de cada campo. | primitivas, campos generados |
-| `src/primitives/` | Piezas reutilizables: decoración SVG (cajas, títulos, escudos…) y controles HTML (`TextField`, `NumberField`, `SelectField`, `ComboField`, `TextArea`, `Marker`). | estado, medidas |
+| `src/primitives/` | Piezas reutilizables: decoración SVG (cajas, títulos, escudos…) y controles HTML (`TextField`, `NumberField`, `SelectField`, `ComboField`, `TextArea`, `MarkdownArea`, `Marker`). | estado, medidas |
 
 La visión general está en [la página del paquete](./character-sheet.md); el estado y los idiomas, en
 [Estado, tipos e idiomas](./character-sheet-state.md).
@@ -94,10 +94,16 @@ completa sin diseño propio:
 div.sheet (style)
 └─ SheetProvider (initial, liveValues, locale, onValuesChange, readOnly, options, catalogPicker, catalogViewer)
    ├─ Page 1 (decoration[1]) → ControlLayer page=1 (render)
-   └─ Page 2 (decoration[2]) → ControlLayer page=2 (render)
+   ├─ Page 2 (decoration[2]) → ControlLayer page=2 (render)
+   └─ ExtraPage → Page 3 (decoration[3]) → ControlLayer page=3 (render), o el botón para abrirla
 ```
 
-`decoration` es `{ 1?: ReactNode; 2?: ReactNode }`. Las páginas de desarrollo de `apps/web` la usan con la
+`decoration` es `{ 1?: ReactNode; 2?: ReactNode; 3?: ReactNode }`.
+
+`ExtraPage` decide la página 3 (propia, no está en el PDF): se muestra si alguno de sus campos (`chronicle`,
+`magic_items`, `potions`, `scrolls`) tiene texto, y una vez visible no se esconde aunque se borre todo (se vuelve a
+decidir al remontar la hoja). Sin texto, en una hoja editable, deja el botón «Agregar hoja de historia y tesoro»
+(`.sheet-add-page`, oculto al imprimir) para abrirla a mano; en solo lectura no muestra nada. Las páginas de desarrollo de `apps/web` la usan con la
 decoración y el `render` de una sola sección.
 
 `liveValues` son valores que llegan desde afuera con la hoja montada (en `/personajes`, lo que el generador lleva
@@ -121,8 +127,8 @@ se resuelven con `translate()` de `@repo/i18n`.
 ### `Dnd2024Sheet.tsx`
 
 `Dnd2024Sheet({ initial?, liveValues?, locale?, style?, onValuesChange?, readOnly?, options?, catalogPicker?, catalogViewer? })`: la hoja con el diseño completo. Llama a
-`CharacterSheet` con `decoration={{ 1: <Page1Decoration />, 2: <Page2Decoration /> }}` y un `render` que delega en
-`renderPage1` o `renderPage2` según `field.page`. Es lo que usa `/personajes`.
+`CharacterSheet` con `decoration={{ 1: <Page1Decoration />, 2: <Page2Decoration />, 3: <Page3Decoration /> }}` y un
+`render` que delega en `renderPage1`, `renderPage2` o `renderPage3` según `field.page`. Es lo que usa `/personajes`.
 
 `options` (`FieldOptions`: por clave de campo, textos u opciones `{ value, label }`) llega a los controles con
 `useFieldOptions(key)` (valores), `useFieldChoices(key)` (valor y texto) o `useSheetOptions()` (todo).
@@ -154,7 +160,20 @@ lanzamiento. Con texto libre (`ComboField`): especie, trasfondo, subclase. Dados
 - `Page2Decoration`: `SheetDefs` + `SpellsDecoration` + `RightColumn2Decoration`.
 - `renderPage2(field, locale)`: `renderSpells ?? renderRightColumn2`.
 
-Solo `page1/index.tsx` se reexporta desde `src/index.ts`; `page2` y los módulos de cada sección no son API pública.
+Solo `page1/index.tsx` se reexporta desde `src/index.ts`; `page2`, `page3` y los módulos de cada sección no son API
+pública.
+
+### `page3/index.tsx`
+
+La página propia de los personajes extensos ([equipo, historia y tesoro](../ai/loot-tables.md)). Exports:
+`PAGE_3_KEYS`, `Page3Decoration` y `renderPage3(field, locale)`.
+
+Arriba, la historia completa (`chronicle`, a todo el ancho); abajo, tres columnas iguales: Objetos mágicos
+(`magic_items`), Pociones (`potions`) y Pergaminos (`scrolls`). Mismo lenguaje que la columna derecha de la página 2:
+cada caja es un `Frame` con `Box` doble biselado, `Heading` arriba y la grilla de puntos detrás del texto, y envuelve
+el bbox del mapa con un margen fijo (`PAD_X`, `PAD_TOP`, `PAD_BOTTOM`). Controles: `chronicle` → `MarkdownArea`
+8 pt (entran unas 600 palabras con cuatro títulos); el tesoro → `TextArea` 7,5 pt, un ítem por línea (lugar para unas
+11; con full equipado son 4 como mucho).
 
 ### Qué dibuja cada sección
 
@@ -166,6 +185,7 @@ Solo `page1/index.tsx` se reexporta desde `src/index.ts`; `page2` y los módulos
 | `page1/training.tsx` | `equipment_training` | Pie de las columnas izquierda y media | 6 |
 | `page2/spells.tsx` | `spellcasting`, `spell_slots`, `cantrips_and_spells` | Columna principal (≈ 2/3) | 275 |
 | `page2/right-column.tsx` | `appearance`, `backstory_personality`, `languages`, `equipment`, `coins` | Columna derecha (x = 405,5, ancho 186) | 16 |
+| `page3/index.tsx` | `chronicle`, `magic_items`, `potions`, `scrolls` | Página 3 propia: historia arriba, tesoro abajo en tres columnas | 4 |
 
 #### `page1/header.tsx`
 
@@ -266,7 +286,8 @@ Cinco cajas apiladas (`FRAMES`: aspecto, historia y personalidad, idiomas, equip
 + `Heading`) y áreas de puntos (`DotsArea`). Historia lleva el rótulo "Alineamiento" bajo su línea; Equipo, un
 divisor y el rótulo "Sintonización"; Monedas, una caja por moneda con la abreviatura arriba (PC, PP, PE, PO, PPT en
 español; CP, SP, EP, GP, PP en inglés; PC, PP, PE, PO, PL en portugués) y el nombre del metal abajo. Controles:
-casillas de sintonización → `Marker` rombo; áreas multilínea → `TextArea` 7 pt; monedas → `TextField number` 8 pt;
+casillas de sintonización → `Marker` rombo; historia y personalidad → `MarkdownArea` 7 pt; las otras áreas
+multilínea → `TextArea` 7 pt; monedas → `TextField number` 8 pt;
 el resto (alineamiento, sintonización) → `TextField line` 7,5 pt.
 
 ## `src/primitives/`: piezas reutilizables
@@ -316,6 +337,27 @@ Un `<div class="sheet-area">` posicionado con un `<textarea>` adentro (sin redim
 esquina inferior derecha (`sheet-area__overflow`) con `title` y un texto oculto, y conecta el aviso al textarea con
 `aria-describedby`. Los textos del aviso están en `OVERFLOW_TEXTS` (exportado, `Localized`); `OVERFLOW_TEXT` es la
 versión en español.
+
+#### `MarkdownArea` (`markdown-area.tsx`)
+
+Un `TextArea` que muestra el texto formateado cuando no se está editando. Lo usan `backstory_personality` (página 2)
+y `chronicle` (página 3), que el generador escribe en Markdown.
+
+| Prop | Por defecto | Efecto |
+|---|---|---|
+| `field`, `ariaLabel`, `readOnly`, `className`, `style` | como `TextArea` | |
+| `size` | 7 pt | |
+
+- **El `<textarea>` no se va nunca del DOM**, con su `name` y su `data-pdf-id`: guardar, el e2e y el volcado al PDF
+  lo siguen leyendo. Mientras se ve el formato queda transparente (`sheet-markdown__source--hidden`) debajo de la
+  vista.
+- **La vista** (`sheet-markdown__view`, `data-testid="<clave>-markdown"`, `aria-hidden`) se muestra si hay texto y la
+  hoja es de solo lectura o el campo no tiene foco. Un clic en la vista le da el foco al textarea, y se edita el texto
+  crudo; al salir, vuelve el formato.
+- **Marca de desborde**: la misma de `TextArea` (`OVERFLOW_TEXTS`, `sheet-area__overflow`, `aria-describedby`),
+  midiendo lo que se ve: la vista formateada o, mientras se edita, el textarea.
+- **Markdown acotado**: `react-markdown` con `allowedElements` (párrafos, negrita, cursiva, títulos 1 a 4, listas,
+  citas, separador y salto de línea), `unwrapDisallowed` y `skipHtml`. El HTML crudo no se dibuja ni como texto.
 
 #### `NumberField` (`number-field.tsx`) y `number-format.ts`
 
@@ -470,6 +512,7 @@ Estilos de los controles HTML (las piezas SVG no dependen de este archivo). Usa 
 | `.sheet-field`, `--line`, `--number` | `TextField`: línea de escritura de `max(1px, 0.8pt)`, variante numérica con cifras tabulares. |
 | `:hover` / `:focus` de campos | Tinte tenue de `--sheet-focus`; en campos de una línea, un degradado que se desvanece en las puntas; en áreas, tinte plano. Sin contorno. |
 | `.sheet-area`, `__text`, `__text--ruled`, `__overflow` | `TextArea`: textarea al 100 %, renglones con `linear-gradient` cada 1,35em, triángulo de desborde. |
+| `.sheet-markdown__source--hidden`, `.sheet-markdown__view`, `__view--locked` | `MarkdownArea`: el textarea transparente debajo y la vista formateada encima, con márgenes chicos entre párrafos y títulos en versalitas; `--locked` (solo lectura) sin cursor de texto. |
 | `.sheet-marker`, `__input`, `__drawing` | `Marker`: el input ocupa exactamente el bbox (lo mide el e2e) y es invisible; `::before` amplía el área de clic a 16 px como mínimo sin mover el dibujo; el rombo es un cuadrado girado 45° con `inset: 14.645%` (lado = 1/√2 del bbox); tildado rellena con tinta; `data-state="2"` agrega un anillo exterior. |
 | `.sheet-catalog__detail`, `__create`, `__add`, `.sheet-catalog-popover`, `.sheet-catalog-dialog` | Buscador de conjuros y dotes: el detalle de cada resultado («Nivel 3 · SRD»), la opción «+ Crear» con un separador, el botón «+» de dotes y su panel (z-index 30; adentro la lista no flota). `.sheet-catalog[data-up]` abre la lista hacia arriba. |
 | `@media print` | Sin tintes ni sombras, placeholders transparentes, sin marca de desborde, sin el «+» de dotes ni su panel. |

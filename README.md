@@ -34,6 +34,9 @@ The web frontend (Next.js) is part of the repo, but the main work is in [`apps/a
   - The result is then validated against the **full** schema with `jsonschema`.
 - **"The model chooses and narrates; the code rolls, computes and validates":**
   - Ability scores are rolled in code with a seeded RNG. The model only ranks which ability should get the highest roll.
+  - Treasure (magic items, potions, scrolls) is rolled in code from the same seed on d100 loot tables. The tables are
+    shared with the TypeScript side through a generated JSON file. Loot uses its own RNG stream, so adding treasure
+    never changes the ability scores.
   - Derived numbers (AC, HP, save DCs) are never generated. A rules engine computes them.
 - **Live streaming over SSE.**
   - A partial-JSON parser shows only _finished_ keys, plus free text while it grows. A half-written id (`"dw"` of
@@ -90,7 +93,7 @@ The web frontend (Next.js) is part of the repo, but the main work is in [`apps/a
   - CI creates a Neon branch for each pull request, migrates it and runs the tests there.
   - Production migrates on merge, so migrations are written expand/contract.
 - **Tests:**
-  - **196 pytest tests.** Each test runs inside a transaction that is rolled back, with routes' commits turned into
+  - **214 pytest tests.** Each test runs inside a transaction that is rolled back, with routes' commits turned into
     savepoints.
   - LLM calls are replaced by fakes, so the suite spends no tokens.
   - **Playwright** end-to-end tests run against a mock generator.
@@ -133,6 +136,9 @@ flowchart LR
    - `ModelRetryMiddleware` for temporary errors and `ModelCallLimitMiddleware` as a hard cap.
    - The output is checked against the full JSON Schema.
    - Then the seeded rolls replace the model's ability scores: its highest score gets the highest roll, and so on.
+   - The request sets an **equipment level** (`basic`, `intermediate`, `full`) and a **backstory length** (`short`,
+     `medium`, `long`). The model writes gear and story to match. As soon as the character's level is known, the code
+     rolls the treasure ([`loot.py`](apps/api/agents/loot.py)), so the live preview already shows the final items.
 3. **Step 2, spells and feats** ([`choices.py`](apps/api/agents/choices.py)). It runs only for adventurers;
    townsfolk have no spells.
    - **Candidate lists:** the code builds them from the database, using the class tables of the SRD
@@ -176,6 +182,7 @@ last one. The scores already come with the final rolls (same seed), so the numbe
 | JSON Schema → strict-mode projection              | [`apps/api/agents/schemas.py`](apps/api/agents/schemas.py)     |
 | Partial-JSON snapshots for streaming              | [`apps/api/agents/partial.py`](apps/api/agents/partial.py)     |
 | Constrained choice of spells and feats by id      | [`apps/api/agents/choices.py`](apps/api/agents/choices.py)     |
+| Seeded treasure rolls on loot tables              | [`apps/api/agents/loot.py`](apps/api/agents/loot.py)           |
 | Provider quirk workaround (`ChatOpenAI` subclass) | [`apps/api/agents/models.py`](apps/api/agents/models.py)       |
 | SSE endpoint, quota refunds, cancellation         | [`apps/api/agents/routes.py`](apps/api/agents/routes.py)       |
 | Atomic daily quota                                | [`apps/api/accounts/quota.py`](apps/api/accounts/quota.py)     |
@@ -315,7 +322,9 @@ To run one app only: `pnpm dev --filter web` or `pnpm --filter @repo/api dev`.
 
 1. **Create an account:** go to `/en/sign-in`, enter an email and a password, and choose **Create account**.
 2. **Generate a character:** open **Characters** (`/en/characters`) and choose **Generate with AI**.
-   - Describe the character, and optionally set the species, profession, age, setting, tone and so on.
+   - Describe the character, and optionally set the species, profession, age, setting, tone, equipment level and
+     backstory length.
+   - A long backstory or full equipment adds a third page to the sheet, with the full chronicle and the treasure.
    - Fields you already typed on the sheet are kept: the model builds the character around them.
    - The sheet fills in live. Spellcasters get spells and feats in a second pass.
 3. **Save, edit and share:** save the character to your **Library**, edit any field, or create a read-only share
