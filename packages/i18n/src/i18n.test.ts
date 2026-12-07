@@ -44,6 +44,8 @@ describe("routes", () => {
     expect(href("es", "/characters")).toBe("/es/personajes");
     expect(href("en")).toBe("/en");
     expect(alternates("/herbarium")).toEqual({ es: "/es/herbolario", en: "/en/herbarium", pt: "/pt/herbario" });
+    // El Herbolario es una pestaña de Arcana: la ruta hija se traduce segmento a segmento.
+    expect(alternates("/arcana/herbarium")).toEqual({ es: "/es/arcana/herbolario", en: "/en/arcana/herbarium", pt: "/pt/arcana/herbario" });
   });
 
   it("parses public paths", () => {

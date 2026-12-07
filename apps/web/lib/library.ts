@@ -8,7 +8,7 @@ import { cache } from "react";
 import { apiFetch, type ApiFetchOptions } from "./api";
 
 /** Tipos de creación. Coincide con `Kind` de `apps/api/library/models.py`. */
-export type LibraryKind = "character" | "spell" | "feat";
+export type LibraryKind = "character" | "spell" | "feat" | "herb";
 
 export interface CharacterDetails {
   species: string;
@@ -26,6 +26,11 @@ export interface FeatDetails {
   category: string;
 }
 
+/** Entradas del herbolario (`docs/specs/herbarium.md`). */
+export interface HerbDetails {
+  category: string;
+}
+
 interface LibraryItemBase {
   title: string;
   locale: Locale;
@@ -39,6 +44,7 @@ export type LibraryItem = LibraryItemBase &
     | { kind: "character"; id: string; details: CharacterDetails }
     | { kind: "spell"; id: number; details: SpellDetails }
     | { kind: "feat"; id: number; details: FeatDetails }
+    | { kind: "herb"; id: number; details: HerbDetails }
   );
 
 /**
@@ -72,6 +78,8 @@ export const KIND_ROUTES: Record<LibraryKind, { api: string; page: string }> = {
   // Los conjuros se abren en Arcana y las dotes en su tomo, con `?editar=spell-<id>` (`cardParam` de `lib/cards.ts`).
   spell: { api: "/conjuros", page: "/arcana" },
   feat: { api: "/dotes", page: "/feats" },
+  // El herbolario es una pestaña de Arcana.
+  herb: { api: "/herbolario", page: "/arcana/herbarium" },
 };
 
 /** Resultado de una lectura: los datos, o por qué no hay (sin sesión, no existe, la API no responde). */

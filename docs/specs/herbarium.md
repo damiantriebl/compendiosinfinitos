@@ -1,6 +1,6 @@
 # Spec: Herbolario dentro de Arcana, y en el equipo de la hoja
 
-**Estado:** diseño, sin implementar · **Fecha:** 2026-12-07 · **Relacionada:** [user-cards](user-cards.md),
+**Estado:** implementado · **Fecha:** 2026-12-07 · **Relacionada:** [user-cards](user-cards.md),
 [spells-and-feats](spells-and-feats.md)
 
 ## Contexto

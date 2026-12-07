@@ -6,20 +6,24 @@ import { ApiUnreachable, apiFetch } from "../../../lib/api";
 import {
   CARD_API,
   cardInfo,
+  isCardKind,
   toHit,
+  type AnyCard,
   type CardKind,
   type CardOrigin,
   type CardSummary,
   type FeatCard,
   type FeatCategory,
   type FeatCardInput,
+  type HerbCardInput,
+  type HerbCategory,
   type SpellCard,
   type SpellCardInput,
 } from "../../../lib/cards";
 import { API_DOWN, apiErrorMessage } from "../characters/api-errors";
 
 /**
- * Tarjetas de conjuros y dotes contra FastAPI (`docs/specs/user-cards.md`). Las usan el buscador de la hoja y Arcana.
+ * Tarjetas de conjuros, dotes y del herbolario contra FastAPI (`docs/specs/user-cards.md`). Las usan el buscador de la hoja y Arcana.
  * Borrar es `deleteItem` de `library/actions.ts` (las tarjetas también son de la biblioteca).
  */
 
@@ -53,11 +57,11 @@ const SAVE_FAILED: Localized = {
 };
 
 export type CardSaveResult =
-  | { ok: true; id: number; info: CatalogInfo; card: SpellCard | FeatCard }
+  | { ok: true; id: number; info: CatalogInfo; card: AnyCard }
   | { ok: false; error: string };
 
 const asLocale = (locale: string): Locale => (isLocale(locale) ? locale : "es");
-const isKind = (kind: unknown): kind is CardKind => kind === "spell" || kind === "feat";
+const isKind = isCardKind;
 const isId = (id: unknown): id is number => Number.isSafeInteger(id) && (id as number) > 0;
 
 /** GET que puede fallar sin más: `null` si la API no responde o no hay nada. */
@@ -89,9 +93,9 @@ export async function searchCatalog(kind: CardKind, query: string, locale: Local
 }
 
 /** La tarjeta completa, para editarla. `null` si no existe o es de otro usuario. */
-export async function readCard(kind: CardKind, id: number, locale: Locale): Promise<SpellCard | FeatCard | null> {
+export async function readCard(kind: CardKind, id: number, locale: Locale): Promise<AnyCard | null> {
   if (!isKind(kind) || !isId(id)) return null;
-  return readJson<SpellCard | FeatCard>(`${CARD_API[kind]}/${id}?locale=${asLocale(locale)}`);
+  return readJson<AnyCard>(`${CARD_API[kind]}/${id}?locale=${asLocale(locale)}`);
 }
 
 /** Los tokens de compartir: los mismos topes que `GET /compartidos/{token}` de la API. */
@@ -118,7 +122,7 @@ export async function readCatalogEntry(kind: CardKind, id: number, locale: Local
  */
 export async function saveCard(
   kind: CardKind,
-  input: SpellCardInput | FeatCardInput,
+  input: SpellCardInput | FeatCardInput | HerbCardInput,
   locale: Locale,
   id?: number,
 ): Promise<CardSaveResult> {
@@ -141,7 +145,7 @@ export async function saveCard(
     const message = known[res.status];
     return { ok: false, error: message ? translate(message, lang) : await apiErrorMessage(res, SAVE_FAILED, lang) };
   }
-  const card = (await res.json()) as SpellCard | FeatCard;
+  const card = (await res.json()) as AnyCard;
   return { ok: true, id: card.id, info: cardInfo(kind, card), card };
 }
 
@@ -206,6 +210,19 @@ export interface FeatListFilters {
 /** Las dotes del tomo de Dotes, con los mismos orígenes que `listSpells`, en el orden de la API (id). */
 export async function listFeats(filters: FeatListFilters, locale: Locale): Promise<CardSummary[] | null> {
   return listCards("feat", filters, { categoria: filters.category }, locale);
+}
+
+export interface HerbListFilters {
+  q?: string;
+  /** `poison`, `potion`, `ointment`, `herb`, `root` o `plasm`. */
+  category?: HerbCategory;
+  /** `todos` (SRD, propias y publicadas) si falta. */
+  origin?: CardOrigin;
+}
+
+/** Las entradas del Herbolario, con los mismos orígenes que `listSpells`, en el orden de la API (id). */
+export async function listHerbs(filters: HerbListFilters, locale: Locale): Promise<CardSummary[] | null> {
+  return listCards("herb", filters, { categoria: filters.category }, locale);
 }
 
 /**

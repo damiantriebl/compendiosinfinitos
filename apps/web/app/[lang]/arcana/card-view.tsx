@@ -5,7 +5,7 @@ import { CLASSES } from "@repo/rules";
 import { Button } from "@repo/ui/components/button";
 import { Dialog, DialogContent, DialogTitle } from "@repo/ui/components/dialog";
 import { useEffect, useRef, useState, useTransition, type ReactNode } from "react";
-import type { CardKind, FeatCard, SpellCard } from "../../../lib/cards";
+import type { AnyCard, CardKind, FeatCard, HerbCard, SpellCard } from "../../../lib/cards";
 import { WavyRule } from "../_compendium/decorations";
 import type { Dictionary } from "../dictionaries";
 import { Cell, machineLabel } from "./card-parts";
@@ -13,7 +13,7 @@ import { Cell, machineLabel } from "./card-parts";
 type CardsDict = Dictionary["cards"];
 
 /** Una tarjeta leída, con su tipo. */
-export type ViewedCard = { kind: "spell"; card: SpellCard } | { kind: "feat"; card: FeatCard };
+export type ViewedCard = { kind: "spell"; card: SpellCard } | { kind: "feat"; card: FeatCard } | { kind: "herb"; card: HerbCard };
 
 /**
  * Qué tarjeta mostrar. `name` (si se sabe) es el título mientras llega; `card`, la tarjeta ya leída (Arcana con
@@ -23,11 +23,11 @@ export interface CardTarget {
   kind: CardKind;
   id: number;
   name?: string;
-  card?: SpellCard | FeatCard;
+  card?: AnyCard;
 }
 
 /** Lee una tarjeta: `null` si no existe, no se puede ver o la API no responde. */
-export type CardLoader = (kind: CardKind, id: number) => Promise<SpellCard | FeatCard | null>;
+export type CardLoader = (kind: CardKind, id: number) => Promise<AnyCard | null>;
 
 interface CardViewDialogProps {
   /** `null` cierra el modal. */
@@ -43,7 +43,7 @@ interface CardViewDialogProps {
 }
 
 /**
- * La tarjeta completa de un conjuro o una dote, para leerla (`docs/specs/user-cards.md`, «Ver una tarjeta»). Se ve
+ * La tarjeta completa de un conjuro, una dote o una entrada del herbolario, para leerla (`docs/specs/user-cards.md`, «Ver una tarjeta»). Se ve
  * como el editor: el nombre como título, rótulos de máquina y las mismas casillas, pero con el texto en lugar de los
  * campos.
  */
@@ -67,7 +67,9 @@ export function CardViewDialog({ target, load, onEdit, onDelete, onClose, locale
     );
   } else if (loaded) {
     title = loaded.card.name;
-    body = loaded.kind === "spell" ? <SpellBody card={loaded.card} locale={locale} dict={dict} /> : <FeatBody card={loaded.card} dict={dict} />;
+    if (loaded.kind === "spell") body = <SpellBody card={loaded.card} locale={locale} dict={dict} />;
+    else if (loaded.kind === "feat") body = <FeatBody card={loaded.card} dict={dict} />;
+    else body = <HerbBody card={loaded.card} locale={locale} dict={dict} />;
   }
 
   return (
@@ -76,7 +78,7 @@ export function CardViewDialog({ target, load, onEdit, onDelete, onClose, locale
         {shown && (
           <article className="flex flex-col gap-5 px-[clamp(20px,4vw,36px)] pt-7 pb-6">
             <header className="flex flex-col gap-2 pr-10">
-              <p className="eyebrow m-0 text-[13px] text-oxblood">{loaded ? eyebrow(loaded, dict) : shown.kind === "spell" ? dict.spell : dict.feat}</p>
+              <p className="eyebrow m-0 text-[13px] text-oxblood">{loaded ? eyebrow(loaded, dict) : KIND_LABEL[shown.kind](dict)}</p>
               <DialogTitle className="text-[clamp(28px,5vw,40px)]">{title}</DialogTitle>
             </header>
             <WavyRule />
@@ -172,11 +174,24 @@ function useLoadedCard(target: CardTarget | null, load: CardLoader): ViewedCard 
   return result?.target === target ? result.viewed : undefined;
 }
 
-const withKind = (kind: CardKind, card: SpellCard | FeatCard): ViewedCard =>
-  kind === "spell" ? { kind, card: card as SpellCard } : { kind, card: card as FeatCard };
+function withKind(kind: CardKind, card: AnyCard): ViewedCard {
+  if (kind === "spell") return { kind, card: card as SpellCard };
+  return kind === "feat" ? { kind, card: card as FeatCard } : { kind, card: card as HerbCard };
+}
 
-/** «Nivel 3 · Evocación», «Truco · Ilusión» o «Dote · General». */
+/** El tipo, mientras la tarjeta llega. */
+const KIND_LABEL: Record<CardKind, (dict: CardsDict) => string> = { spell: (d) => d.spell, feat: (d) => d.feat, herb: (d) => d.herb };
+
+/** «Veneno ingerido» o «Poción»: la categoría, con el tipo si es un veneno. */
+export function herbKindText(card: Pick<HerbCard, "category" | "poison_type">, dict: CardsDict): string {
+  const type = card.poison_type && dict.poisonTypes[card.poison_type as keyof CardsDict["poisonTypes"]];
+  if (card.category === "poison" && type) return dict.poisonEyebrow.replace("{type}", type);
+  return dict.herbCategories[card.category as keyof CardsDict["herbCategories"]] ?? card.category;
+}
+
+/** «Nivel 3 · Evocación», «Truco · Ilusión», «Dote · General» o «Herbolario · Veneno ingerido». */
 function eyebrow(viewed: ViewedCard, dict: CardsDict): string {
+  if (viewed.kind === "herb") return `${dict.herb} · ${herbKindText(viewed.card, dict)}`;
   if (viewed.kind === "feat") {
     const category = dict.categories[viewed.card.category as keyof CardsDict["categories"]] ?? viewed.card.category;
     return `${dict.feat} · ${category}`;
@@ -276,6 +291,32 @@ function FeatBody({ card, dict }: { card: FeatCard; dict: CardsDict }) {
         </Cell>
       )}
       {card.repeatable && <Mark>{dict.repeatable}</Mark>}
+      <Section>{card.description}</Section>
+    </>
+  );
+}
+
+/** «150 po», con los miles como se escriben en cada idioma. */
+export const costText = (cost: number, locale: Locale, dict: CardsDict) => dict.costValue.replace("{n}", cost.toLocaleString(locale));
+
+function HerbBody({ card, locale, dict }: { card: HerbCard; locale: Locale; dict: CardsDict }) {
+  const rarity = card.rarity && (dict.rarities[card.rarity as keyof CardsDict["rarities"]] ?? card.rarity);
+  return (
+    <>
+      {(card.cost_gp !== null || rarity) && (
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {card.cost_gp !== null && (
+            <Cell label={dict.cost}>
+              <p className={cellText}>{costText(card.cost_gp, locale, dict)}</p>
+            </Cell>
+          )}
+          {rarity && (
+            <Cell label={dict.rarity}>
+              <p className={cellText}>{rarity}</p>
+            </Cell>
+          )}
+        </div>
+      )}
       <Section>{card.description}</Section>
     </>
   );

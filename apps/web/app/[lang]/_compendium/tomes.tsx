@@ -57,6 +57,8 @@ export const TOMES: Tome[] = [
   {
     id: "herbarium",
     tilt: "0.5deg",
+    // Es una pestaña de Arcana: su página redirige ahí (`docs/specs/herbarium.md`).
+    hasOwnPage: true,
     icon: (
       <svg aria-hidden="true" {...stroke}>
         <path d="M30 6h8M32 6v9l7 13a5 5 0 0 1-4.5 7.5H23.5A5 5 0 0 1 19 28l7-13V6" />

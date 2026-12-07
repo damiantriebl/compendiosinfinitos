@@ -25,14 +25,14 @@ export interface CardRow {
   favorite: boolean;
 }
 
-/** Un grupo de la lista, con su título: un nivel en Arcana, una categoría en Dotes. */
+/** Un grupo de la lista, con su título: un nivel en Conjuros, una categoría en Dotes y en Herbolario. */
 export interface CardSection {
   key: string;
   title: string;
   rows: CardRow[];
 }
 
-/** Los textos de la lista que cambian con el tipo: los cumplen `dict.spells` y `dict.feats`. */
+/** Los textos de la lista que cambian con el tipo: los cumplen `dict.spells`, `dict.feats` y `dict.herbarium`. */
 export type BrowserLabels = Pick<
   Dictionary["spells"],
   "count" | "emptyTitle" | "emptyText" | "mine" | "community" | "star" | "unstar" | "starCount" | "starFailed"
@@ -40,8 +40,8 @@ export type BrowserLabels = Pick<
 
 interface CardBrowserProps {
   kind: CardKind;
-  /** Ruta canónica del tomo (`/arcana` o `/feats`): al cerrar un modal abierto desde la URL se vuelve a ella. */
-  basePath: "/arcana" | "/feats";
+  /** Ruta canónica de la página: al cerrar un modal abierto desde la URL se vuelve a ella. */
+  basePath: "/arcana" | "/arcana/herbarium" | "/feats";
   /** Ya agrupadas y en orden; las vacías no se muestran. */
   sections: CardSection[];
   /** La tarjeta de `?ver=`, ya leída en el servidor. */
@@ -55,7 +55,7 @@ interface CardBrowserProps {
 }
 
 /**
- * La lista de un tomo de tarjetas (Arcana o Dotes), por secciones. Cada tarjeta se abre para leerla; las propias se
+ * La lista de un tomo de tarjetas (Conjuros, Herbolario o Dotes), por secciones. Cada tarjeta se abre para leerla; las propias se
  * editan y se borran desde ahí. La estrella marca favoritos (con sesión). Después de guardar, borrar o cambiar una
  * estrella se vuelve a leer la lista en el servidor, así los filtros («Mis favoritos») quedan al día.
  */
@@ -94,7 +94,8 @@ export function CardBrowser({ kind, basePath, sections, initialView, initialEdit
 
   function editViewed(viewed: ViewedCard) {
     setViewing(null);
-    setRequest(viewed.kind === "spell" ? { kind: "spell", card: viewed.card } : { kind: "feat", card: viewed.card });
+    // `ViewedCard` y `CardRequest` comparten la forma `{ kind, card }`.
+    setRequest(viewed);
   }
 
   async function remove(viewed: ViewedCard): Promise<string | null> {
@@ -128,7 +129,7 @@ export function CardBrowser({ kind, basePath, sections, initialView, initialEdit
         <p className="m-0 text-ink-soft" role="status">
           {status ?? labels.count.replace("{n}", String(total))}
         </p>
-        <Button onClick={() => setRequest({ kind })}>+ {kind === "spell" ? dict.newSpell : dict.newFeat}</Button>
+        <Button onClick={() => setRequest({ kind })}>+ {NEW_LABEL[kind](dict)}</Button>
       </div>
 
       {total === 0 ? (
@@ -189,6 +190,9 @@ export function CardBrowser({ kind, basePath, sections, initialView, initialEdit
     </>
   );
 }
+
+/** El botón de tarjeta nueva de cada tipo. */
+const NEW_LABEL: Record<CardKind, (dict: CardsDict) => string> = { spell: (d) => d.newSpell, feat: (d) => d.newFeat, herb: (d) => d.newHerb };
 
 /** La estrella con su cuenta. Sin sesión se ve la cuenta, pero no se puede marcar. */
 function StarButton({

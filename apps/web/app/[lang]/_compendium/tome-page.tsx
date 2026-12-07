@@ -5,6 +5,7 @@ import { Separator } from "@repo/ui/components/separator";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 import { getDictionary, getLocale, pageMetadata } from "../dictionaries";
 import { Waves } from "./decorations";
 import { TOMES, TOMES_WITH_GENERIC_PAGE, type Tome } from "./tomes";
@@ -30,24 +31,38 @@ export function tomeMetadata(id: Tome["id"]) {
   };
 }
 
-/** Encabezado de un tomo sobre las olas: ícono, nombre y bajada (por defecto, la descripción del tomo). */
-export async function TomeHero({ id, lede }: { id: Tome["id"]; lede?: string }) {
+/**
+ * Encabezado de un tomo sobre las olas: ícono, nombre y bajada (por defecto, la descripción del tomo). Con `aside`
+ * (el selector de secciones de Arcana), en pantallas anchas va a la derecha, centrado en vertical; en las angostas,
+ * debajo de la bajada.
+ */
+export async function TomeHero({ id, lede, aside }: { id: Tome["id"]; lede?: string; aside?: ReactNode }) {
   const tome = TOMES.find((t) => t.id === id);
   if (!tome) notFound();
   const dict = await getDictionary();
   const text = dict.tomes[tome.id];
+  const intro = (
+    <>
+      <span className="eyebrow text-ink-soft">{dict.tome.eyebrow}</span>
+      <div className="flex flex-wrap items-center gap-5">
+        <span className="block size-18">{tome.icon}</span>
+        <h1 className="display ci-hero__title uppercase">{text.name}</h1>
+      </div>
+      <Separator className="max-w-140" />
+      <p className="ci-hero__lede">{lede ?? text.description}</p>
+    </>
+  );
   return (
     <section className="relative z-1 mt-6">
       <Waves style={{ bottom: 0, height: 160 }} />
-      <div className="ci-container flex flex-col items-start gap-4.5 pt-14 pb-27.5">
-        <span className="eyebrow text-ink-soft">{dict.tome.eyebrow}</span>
-        <div className="flex flex-wrap items-center gap-5">
-          <span className="block size-18">{tome.icon}</span>
-          <h1 className="display ci-hero__title uppercase">{text.name}</h1>
+      {aside ? (
+        <div className="ci-container grid items-center gap-x-12 gap-y-8 pt-14 pb-27.5 lg:grid-cols-[minmax(0,1fr)_auto]">
+          <div className="flex min-w-0 flex-col items-start gap-4.5">{intro}</div>
+          {aside}
         </div>
-        <Separator className="max-w-140" />
-        <p className="ci-hero__lede">{lede ?? text.description}</p>
-      </div>
+      ) : (
+        <div className="ci-container flex flex-col items-start gap-4.5 pt-14 pb-27.5">{intro}</div>
+      )}
     </section>
   );
 }
