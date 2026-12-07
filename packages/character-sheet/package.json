@@ -34,6 +34,7 @@
     "vitest": "5.1.2"
   },
   "dependencies": {
-    "@repo/i18n": "workspace:*"
+    "@repo/i18n": "workspace:*",
+    "react-markdown": "10.1.0"
   }
 }

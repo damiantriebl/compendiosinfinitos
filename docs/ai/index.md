@@ -79,6 +79,7 @@ valida**.
 | Nombre, trasfondo, pericias, armas y armadura por id, rasgos, aspecto, historia, alineamiento, monedas | `v` (versión del payload) y todo lo calculable: modificadores, CA, PG, CD, bonificadores (los calcula `@repo/rules` o el motor en Python) |
 | Qué conjuros y dotes, **eligiendo ids de una lista** | La lista de candidatos (desde la base, por clase y nivel) y el `enum` del esquema |
 | El idioma del texto narrativo | Qué variante del system prompt se usa (por `locale`, vía `context_schema`) |
+| El equipo común y las monedas según el nivel de equipo, y una historia del largo pedido (`chronicle` solo si es larga) | El **tesoro**: objetos mágicos, pociones y pergaminos tirados en las tablas A–E con la semilla ([tablas de tesoro](loot-tables.md)) |
 | | La **validación** contra el esquema completo (`payloads.validation_errors`), el cupo y la devolución del cupo si algo falla |
 
 ## Diagrama general

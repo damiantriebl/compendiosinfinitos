@@ -148,6 +148,9 @@
       "setting": "Ambiente",
       "disposition": "Atitude",
       "age": "Idade",
+      "equipment": "Equipamento",
+      "backstory": "História",
+      "extendedHint": "Mais equipamento rola itens mágicos, poções e pergaminhos. «Totalmente equipado» ou uma história «Longa» somam uma terceira página.",
       "tone": "Tom",
       "toneHint": "Escolha até 3 tons para combinar, ou nenhum e deixe a IA decidir.",
       "submit": "Gerar personagem",
@@ -182,6 +185,16 @@
         "young": "Jovem",
         "adult": "Adulto",
         "elder": "Idoso"
+      },
+      "equipment": {
+        "basic": "Básico",
+        "intermediate": "Intermediário",
+        "full": "Totalmente equipado"
+      },
+      "backstory": {
+        "short": "Curta",
+        "medium": "Média",
+        "long": "Longa"
       },
       "tone": {
         "everyday": "Cotidiano",

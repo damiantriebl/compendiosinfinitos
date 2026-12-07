@@ -1656,6 +1656,22 @@
         "pp": {
           "type": "string",
           "title": "PPT (platino)"
+        },
+        "chronicle": {
+          "type": "string",
+          "title": "Historia completa"
+        },
+        "magic_items": {
+          "type": "string",
+          "title": "Objetos mágicos"
+        },
+        "potions": {
+          "type": "string",
+          "title": "Pociones"
+        },
+        "scrolls": {
+          "type": "string",
+          "title": "Pergaminos"
         }
       }
     }

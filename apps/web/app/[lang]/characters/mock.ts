@@ -10,19 +10,25 @@
  *
  * El texto libre (trasfondo, equipo, herramientas, idiomas, rasgos, aspecto, historia) se escribe en el idioma
  * de la petición, como lo va a hacer el modelo real. Los nombres de las personas son iguales en los tres.
+ *
+ * El nivel de equipo suma equipo común y monedas, y el tesoro sale de las mismas tablas que usa la API (`rollLoot`),
+ * con un generador aparte: cambiar el equipo o el largo de la historia no cambia quién es el personaje.
  */
 import { translate, type Locale, type Localized } from "@repo/i18n";
 import {
   CLASSES,
   Dice,
   findId,
+  lootRecipe,
   mulberry32,
+  rollLoot,
   traitFromLine,
   type Ability,
   type Alignment,
   type ArmorId,
   type CharacterPayload,
   type ClassId,
+  type EquipmentLevel,
   type Skill,
   type WeaponId,
 } from "@repo/rules";
@@ -36,6 +42,7 @@ import {
   type CharacterSpecies,
   type Disposition,
   type GeneratedCharacter,
+  isExtended,
   type Setting,
   type Profession,
   type Tone,
@@ -545,6 +552,27 @@ const DISPOSITION_LINE: Record<Disposition, Localized> = {
 
 const ALIGNMENT_OPTIONS: Alignment[] = ["LG", "NG", "LN", "N", "CG", "CN"];
 
+/** Lo que suma cada nivel de equipo al de partida. El modelo real lo elige según la clase. */
+const EXTRA_GEAR: Record<EquipmentLevel, Localized<string[]>> = {
+  basic: { es: [], en: [], pt: [] },
+  intermediate: {
+    es: ["Raciones (5 días)", "Antorchas (5)", "Kit de curandero"],
+    en: ["Rations (5 days)", "Torches (5)", "Healer's Kit"],
+    pt: ["Rações (5 dias)", "Tochas (5)", "Kit de Curandeiro"],
+  },
+  full: {
+    es: ["Raciones (10 días)", "Antorchas (10)", "Kit de curandero", "Cuerda de cáñamo (15 m)", "Tienda de campaña"],
+    en: ["Rations (10 days)", "Torches (10)", "Healer's Kit", "Hempen Rope (50 ft)", "Tent"],
+    pt: ["Rações (10 dias)", "Tochas (10)", "Kit de Curandeiro", "Corda de Cânhamo (15 m)", "Barraca"],
+  },
+};
+
+/** Títulos de la historia larga (hoja 3), en Markdown. */
+const CHRONICLE_HEADINGS = {
+  origins: { es: "Origen", en: "Origins", pt: "Origem" },
+  today: { es: "Hoy", en: "Today", pt: "Hoje" },
+} satisfies Record<string, Localized>;
+
 function hash(text: string) {
   let h = 2166136261;
   for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
@@ -610,8 +638,13 @@ function resolveLevel({ sheet }: CharacterRequest, cls: ClassId, dice: Dice): nu
 
 export function generateCharacterMock(request: CharacterRequest): GeneratedCharacter {
   const { locale } = request;
-  // El idioma no entra en la semilla: el mismo pedido da el mismo personaje en cualquier idioma.
-  const rng = mulberry32(hash(JSON.stringify({ ...request, seed: undefined, locale: undefined })) ^ (request.seed ?? 0));
+  const equipment = request.equipment ?? "basic";
+  const backstory = request.backstory ?? "medium";
+  // El idioma, el equipo y el largo no entran en la semilla: el mismo pedido da el mismo personaje con cualquiera.
+  const base =
+    hash(JSON.stringify({ ...request, seed: undefined, locale: undefined, equipment: undefined, backstory: undefined })) ^
+    (request.seed ?? 0);
+  const rng = mulberry32(base);
   const dice = new Dice(rng);
   const pick = <T,>(list: readonly T[]): T => list[Math.floor(rng() * list.length)]!;
   const t = (text: Localized) => translate(text, locale);
@@ -634,8 +667,15 @@ export function generateCharacterMock(request: CharacterRequest): GeneratedChara
   const professionWeapon = weaponIn(data.weapon, locale);
 
   // Paso 2, el "modelo": elecciones y narrativa. Ningún número calculado.
+  // Las elecciones al azar van en el mismo orden que antes de que existieran el equipo y el largo de la historia.
+  const name = pick(NAMES[species]);
+  const look = t(pick(APPEARANCE[age]));
+  const personality = tones.map((tone) => t(pick(PERSONALITY[tone]))).join(" ");
+  const place = [request.setting && t(SETTING_LINE[request.setting]), request.disposition && t(DISPOSITION_LINE[request.disposition])]
+    .filter(Boolean)
+    .join(" ");
   const payload: CharacterPayload = {
-    name: pick(NAMES[species]),
+    name,
     species,
     bg: t(data.background),
     cls,
@@ -649,19 +689,46 @@ export function generateCharacterMock(request: CharacterRequest): GeneratedChara
     langs: [t(COMMON), t(SPECIES_LANGUAGE[species])],
     gear: translate(data.gear, locale),
     traits: [{ name: t(TRADE_TRAIT), desc: t(data.label) }, traitFromLine(t(data.trait))],
-    look: t(pick(APPEARANCE[age])),
-    story: [
-      request.description,
-      tones.map((tone) => t(pick(PERSONALITY[tone]))).join(" "),
-      [request.setting && t(SETTING_LINE[request.setting]), request.disposition && t(DISPOSITION_LINE[request.disposition])]
-        .filter(Boolean)
-        .join(" "),
-    ]
-      .filter(Boolean)
-      .join("\n\n"),
+    look,
+    // Corta: el pedido y la personalidad. Larga: lo mismo como resumen, y la historia entera en la hoja 3.
+    story: [request.description, personality, backstory === "medium" && place].filter(Boolean).join("\n\n"),
     align: pick(ALIGNMENT_OPTIONS),
     coins: { cp: dice.d(20) + 5, sp: dice.d(10), gp: dice.d(4) - 1 },
   };
+  if (backstory === "long") {
+    const origins = [request.description, request.setting && t(SETTING_LINE[request.setting])].filter(Boolean).join(" ");
+    payload.chronicle = [
+      `### ${t(CHRONICLE_HEADINGS.origins)}`,
+      `**${name}**. ${origins || look}`,
+      `### ${t(CHRONICLE_HEADINGS.today)}`,
+      [personality, request.disposition && t(DISPOSITION_LINE[request.disposition])].filter(Boolean).join(" "),
+    ].join("\n\n");
+  }
+  return { payload: outfit(payload, { equipment, extended: isExtended(equipment, backstory), dice, rng: mulberry32((base ^ 0x9e3779b9) >>> 0), locale }) };
+}
 
-  return { payload };
+/**
+ * El equipo según el nivel elegido: equipo común y monedas de más, y el tesoro tirado en las tablas. Si la hoja es
+ * extensa, el tesoro va a sus campos (hoja 3); si no, al final del equipo.
+ */
+function outfit(
+  payload: CharacterPayload,
+  { equipment, extended, dice, rng, locale }: { equipment: EquipmentLevel; extended: boolean; dice: Dice; rng: () => number; locale: Locale },
+): CharacterPayload {
+  const level = payload.lvl ?? 1;
+  const gear = [...(payload.gear ?? []), ...translate(EXTRA_GEAR[equipment], locale)];
+  const coins = { ...payload.coins };
+  if (equipment === "intermediate") coins.gp = (coins.gp ?? 0) * 2 + 5;
+  // Full: decenas de po en nivel 1, cientos en el 5, miles desde el 11 (como pide el prompt de la API).
+  if (equipment === "full") coins.gp = 10 * level * level + dice.d(20);
+  const loot = rollLoot(lootRecipe(equipment, level), rng, locale);
+  if (!extended) return { ...payload, gear: [...gear, ...loot.item, ...loot.potion, ...loot.scroll], coins };
+  return {
+    ...payload,
+    gear,
+    coins,
+    ...(loot.item.length ? { items: loot.item } : {}),
+    ...(loot.potion.length ? { potions: loot.potion } : {}),
+    ...(loot.scroll.length ? { scrolls: loot.scroll } : {}),
+  };
 }

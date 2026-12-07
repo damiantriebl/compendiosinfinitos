@@ -5,7 +5,7 @@ sidebar_position: 11
 description: Cómo el mapa del PDF y las traducciones se convierten en fields.gen.ts, sheet.schema.json y fields.py con scripts/gen.mjs.
 ---
 
-Todo lo que la hoja sabe de sus 410 campos sale de un único archivo, `source/dnd-2024-sheet.map.json`. Un script
+Todo lo que la hoja sabe de sus 414 campos (los 410 del PDF y los 4 de la página 3, propia) sale de un único archivo, `source/dnd-2024-sheet.map.json`. Un script
 (`scripts/gen.mjs`) lo lee junto con las traducciones y con el PDF original, y escribe código para TypeScript y para
 Python. Esta página cubre las entradas (`source/`), los scripts (`scripts/`) y las salidas (`src/generated/` y
 `apps/api/character_sheet/`). La visión general está en [la página del paquete](./character-sheet.md).
@@ -25,8 +25,8 @@ Nivel superior:
 | `units` | `"pt, origen arriba-izquierda; bbox = [x, y, w, h]"`. |
 | `page_size` | `[603.12, 774.0]`. |
 | `source_notes` | Notas del relevamiento: el fondo de cada página del PDF es un JPEG de 2513 × 3225 px a 300 dpi; los rótulos son Montserrat; los nombres originales de los campos no tienen semántica (por eso se guarda `pdf_id`); el logo y las ilustraciones son de WotC y no se reproducen. |
-| `stats` | `fields_total: 410`, `fields_mapped: 410`, `unmapped: []`. El codegen falla si `fields_total` no coincide con los campos encontrados. |
-| `pages` | Lista de dos páginas (`page: 1` y `page: 2`), cada una con sus `sections`. |
+| `stats` | `fields_total: 414` (con la página 3), `fields_mapped: 410` (los del PDF), `unmapped: []`. El codegen falla si `fields_total` no coincide con los campos encontrados. |
+| `pages` | Lista de tres páginas, cada una con sus `sections`: las dos del PDF (`page: 1` y `page: 2`) y la 3, propia, con `pdf: false`. |
 
 Cada **sección** tiene:
 
@@ -55,12 +55,20 @@ Cada **campo** (o celda de tabla) tiene:
 | `shape` | casillas | `"diamond"` o `"circle"`. |
 | `role` | opcional | Rol visual extra: `"círculo grande"` en los `*.mod` y `"caja chica a la derecha del círculo"` en los `*.score`. |
 
-Las 27 secciones, en orden:
+Las 31 secciones, en orden:
 
 | Página | Secciones |
 |---|---|
 | 1 | `identity` (7), `defense` (1), `hit_points` (3), `hit_dice` (2), `death_saves` (6), `proficiency_bonus` (1), `quick_stats` (4), `ability_str` (6), `ability_dex` (10), `ability_con` (4), `ability_int` (14), `ability_wis` (14), `ability_cha` (12), `heroic_inspiration` (1), `weapons_and_cantrips` (tabla 6 × 4), `class_features` (2), `species_traits` (1), `feats` (1), `equipment_training` (6) |
 | 2 | `spellcasting` (4), `spell_slots` (31), `cantrips_and_spells` (tabla 30 × 8), `appearance` (1), `backstory_personality` (2), `languages` (1), `equipment` (7), `coins` (5) |
+| 3 | `chronicle` (1), `magic_items` (1), `potions` (1), `scrolls` (1) |
+
+:::note Una página que no está en el PDF
+La página 3 (historia completa y tesoro, ver [equipo, historia y tesoro](../ai/loot-tables.md)) es propia de la hoja
+web. En el mapa lleva `pdf: false`, y sus campos tienen `pdf_id` sintéticos (`textarea_p3_<clave>`): el prefijo
+`textarea_` y un alto mayor a 24 pt los hacen multilínea con la misma regla que los del PDF. `gen.mjs` marca cada
+campo con `inPdf` y deja afuera de `fields.py` los de páginas con `pdf: false`.
+:::
 
 Convenciones de claves que conviene conocer (los términos siguen el [glosario](../glossary.md)):
 
@@ -187,8 +195,8 @@ Código generado (3016 líneas). No se edita a mano. Exports:
 
 | Export | Tipo | Contenido |
 |---|---|---|
-| `FieldKey` | tipo | Unión de las 410 claves (`"name" \| "background" \| …`). |
-| `FIELDS` | `readonly (Field & { key: FieldKey })[]` | Los 410 campos en orden: `key`, `label` (español), `type`, `multiline`, `pdfId`, `bbox`, `page`, `section` y, si corresponde, `shape` y `role`. |
+| `FieldKey` | tipo | Unión de las 414 claves (`"name" \| "background" \| …`). |
+| `FIELDS` | `readonly (Field & { key: FieldKey })[]` | Los 414 campos en orden: `key`, `label` (español), `type`, `multiline`, `pdfId`, `bbox`, `page`, `section` y, si corresponde, `shape` y `role`. |
 | `FIELDS_BY_KEY` | `Record<FieldKey, Field>` | Índice por clave. Las secciones lo usan para sacar los bbox. |
 | `ACCESSIBLE_NAME` | `Record<FieldKey, string>` | Nombre accesible en español. |
 | `SectionInfo` | interfaz | `{ title, page, table?, columns?, rows? }`. |
@@ -216,7 +224,8 @@ Hoy nadie lo importa: el `package.json` no lo exporta y ningún archivo del mono
 ### `apps/api/character_sheet/fields.py` y `__init__.py`
 
 `FIELDS: dict[str, Field]` con, por clave, `pdf_id`, `type` (`"text"` o `"checkbox"`) y `on` (estado activado de la
-casilla, `None` en texto), pensado para volcar valores al PDF original con `pypdf` (`NameObject("/" + on)`).
+casilla, `None` en texto), pensado para volcar valores al PDF original con `pypdf` (`NameObject("/" + on)`). Solo
+trae los 410 campos del PDF: la página 3 queda afuera.
 `__init__.py` reexporta `FIELDS`. Hoy ningún módulo de `apps/api` los importa.
 
 ## Cómo y cuándo regenerar

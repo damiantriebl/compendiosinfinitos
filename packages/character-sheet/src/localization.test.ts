@@ -36,7 +36,7 @@ describe("translations of the map (source/i18n/*.json)", () => {
 });
 
 describe("generated texts per locale", () => {
-  test.each(LOCALES)("%s: 410 labels and 410 unique accessible names", (locale) => {
+  test.each(LOCALES)("%s: 414 labels and 414 unique accessible names", (locale) => {
     const labels = FIELD_LABELS[locale];
     const names = ACCESSIBLE_NAMES[locale];
     for (const f of FIELDS) {

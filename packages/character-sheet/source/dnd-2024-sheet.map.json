@@ -12,7 +12,7 @@
   "Logo D&D e ilustraciones son de WotC: no se reproducen en la reconstrucción."
  ],
  "stats": {
-  "fields_total": 410,
+  "fields_total": 414,
   "fields_mapped": 410,
   "unmapped": []
  },
@@ -5503,6 +5503,88 @@
         708.0,
         27.0,
         12.0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "pdf": false,
+   "sections": [
+    {
+     "key": "chronicle",
+     "title": "Historia completa",
+     "page": 3,
+     "fields": [
+      {
+       "key": "chronicle",
+       "label": "Historia completa",
+       "type": "text",
+       "pdf_id": "textarea_p3_chronicle",
+       "bbox": [
+        16.5,
+        32.0,
+        570.5,
+        568.0
+       ]
+      }
+     ]
+    },
+    {
+     "key": "magic_items",
+     "title": "Objetos mágicos",
+     "page": 3,
+     "fields": [
+      {
+       "key": "magic_items",
+       "label": "Objetos mágicos",
+       "type": "text",
+       "pdf_id": "textarea_p3_magic_items",
+       "bbox": [
+        16.5,
+        635.0,
+        178.8,
+        123.0
+       ]
+      }
+     ]
+    },
+    {
+     "key": "potions",
+     "title": "Pociones",
+     "page": 3,
+     "fields": [
+      {
+       "key": "potions",
+       "label": "Pociones",
+       "type": "text",
+       "pdf_id": "textarea_p3_potions",
+       "bbox": [
+        212.3,
+        635.0,
+        178.8,
+        123.0
+       ]
+      }
+     ]
+    },
+    {
+     "key": "scrolls",
+     "title": "Pergaminos",
+     "page": 3,
+     "fields": [
+      {
+       "key": "scrolls",
+       "label": "Pergaminos",
+       "type": "text",
+       "pdf_id": "textarea_p3_scrolls",
+       "bbox": [
+        408.1,
+        635.0,
+        178.8,
+        123.0
        ]
       }
      ]

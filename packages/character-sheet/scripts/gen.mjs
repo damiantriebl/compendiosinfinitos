@@ -22,6 +22,8 @@
  *     línea), aunque en el PDF sean textarea_. Un campo text_ nunca es multilínea.
  *   - ACCESSIBLE_NAME (único en toda la hoja): en tablas "<tabla corta>, fila N, <columna>";
  *     fuera de tablas el label del mapa, o "<título de sección>: <label>" si el label se repite.
+ *   - Páginas propias: una página con `"pdf": false` (la 3, historia completa y tesoro) no existe en el PDF
+ *     original. Sus `pdf_id` son sintéticos (`textarea_p3_…`) y sus campos no van a fields.py.
  *   - Idiomas: el mapa está en español. Las traducciones viven en `source/i18n/<idioma>.json`, por clave:
  *     `labels` (campos fuera de tablas), `cells` (celdas de tabla, iguales en todas las filas), `sections`
  *     (títulos), `columns` (encabezados de tabla), `tables` (nombre corto para el nombre accesible) y `row`
@@ -187,6 +189,9 @@ export function flatten(map) {
       page: extra.page,
       section: extra.section,
     };
+    // Las páginas propias (`"pdf": false`, la 3) no están en el PDF original: no se vuelcan a él.
+    // Solo para el codegen: no se escribe en fields.gen.ts.
+    field.inPdf = extra.inPdf;
     if (raw.shape) {
       if (!SHAPES.has(raw.shape)) throw new Error(`forma desconocida en ${raw.key}: ${raw.shape}`);
       field.shape = raw.shape;
@@ -198,7 +203,7 @@ export function flatten(map) {
   for (const page of map.pages) {
     for (const s of page.sections) {
       if (s.page !== page.page) throw new Error(`sección ${s.key} con página inconsistente`);
-      const base = { page: page.page, section: s.key };
+      const base = { page: page.page, section: s.key, inPdf: page.pdf !== false };
       const info = { title: s.title, page: page.page };
       if (s.kind === "table") {
         info.table = true;
@@ -285,7 +290,7 @@ ${names.join("\n")}
 
 export interface SectionInfo {
   title: string;
-  page: 1 | 2;
+  page: 1 | 2 | 3;
   table?: true;
   columns?: readonly string[];
   rows?: number;
@@ -414,7 +419,7 @@ export function generate(map, checkboxes, translations = readTranslations()) {
     [OUTPUTS.schema]: schemaText(fields),
   };
   if (checkboxes) {
-    output[OUTPUTS.py] = pyText(fields, checkboxes);
+    output[OUTPUTS.py] = pyText(fields.filter((f) => f.inPdf), checkboxes);
     output[OUTPUTS.pyInit] = pyInitText;
   }
   return output;

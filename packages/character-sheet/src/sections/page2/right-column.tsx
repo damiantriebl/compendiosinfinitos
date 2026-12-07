@@ -11,6 +11,7 @@ import type { ReactNode } from "react";
 import { FIELDS_BY_KEY, type FieldKey } from "../../generated/fields.gen";
 import { accessibleName } from "../../localization";
 import { useSheetLocale } from "../../state";
+import { MarkdownArea } from "../../primitives/markdown-area";
 import { TextArea } from "../../primitives/text-area";
 import { TextField } from "../../primitives/text-field";
 import { typedControl } from "../typed-control";
@@ -166,6 +167,8 @@ export function renderRightColumn2(field: Field, locale: Locale = DEFAULT_LOCALE
   if (!SECTION_SET.has(field.section)) return undefined;
   const aria = accessibleName(field, locale);
   if (field.type === "checkbox") return <Marker field={field} ariaLabel={aria} shape="diamond" />;
+  // La historia se escribe en Markdown: se ve formateada y se edita cruda.
+  if (field.key === "backstory_personality") return <MarkdownArea field={field} ariaLabel={aria} size={7} />;
   if (field.multiline) return <TextArea field={field} ariaLabel={aria} size={7} />;
   // Monedas: enteros. Alineamiento: lista cerrada.
   if (field.section === "coins") {

@@ -18,7 +18,7 @@ export type RenderField = (field: Field, locale: Locale) => ReactNode | undefine
  * Coloca todos los campos de una página en su bbox. Por defecto usa controles genéricos
  * (input / textarea / checkbox); `render` permite que una sección dibuje los suyos.
  */
-export function ControlLayer({ page, render }: { page: 1 | 2; render?: RenderField }) {
+export function ControlLayer({ page, render }: { page: 1 | 2 | 3; render?: RenderField }) {
   const locale = useSheetLocale();
   return (
     <>

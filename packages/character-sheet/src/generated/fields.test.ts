@@ -13,18 +13,18 @@ const read = (path: string) => readFileSync(join(ROOT, path), "utf8");
 const hasPypdf = pythonHasPypdf();
 
 describe("generated fields", () => {
-  test("there are 410, with unique keys, pdfIds and accessible names", () => {
-    expect(FIELDS).toHaveLength(410);
-    expect(new Set(FIELDS.map((f) => f.key)).size).toBe(410);
-    expect(new Set(FIELDS.map((f) => f.pdfId)).size).toBe(410);
-    expect(new Set(Object.values(ACCESSIBLE_NAME)).size).toBe(410);
-    expect(Object.keys(FIELDS_BY_KEY)).toHaveLength(410);
+  test("there are 414, with unique keys, pdfIds and accessible names", () => {
+    expect(FIELDS).toHaveLength(414);
+    expect(new Set(FIELDS.map((f) => f.key)).size).toBe(414);
+    expect(new Set(FIELDS.map((f) => f.pdfId)).size).toBe(414);
+    expect(new Set(Object.values(ACCESSIBLE_NAME)).size).toBe(414);
+    expect(Object.keys(FIELDS_BY_KEY)).toHaveLength(414);
   });
 
   test.each(LOCALES)("accessible names are unique in %s", (locale) => {
     const names = ACCESSIBLE_NAMES[locale];
-    expect(Object.keys(names)).toHaveLength(410);
-    expect(new Set(Object.values(names)).size).toBe(410);
+    expect(Object.keys(names)).toHaveLength(414);
+    expect(new Set(Object.values(names)).size).toBe(414);
   });
 
   test("table keys and shapes", () => {
@@ -40,6 +40,17 @@ describe("generated fields", () => {
     expect(FIELDS_BY_KEY["weapons_and_cantrips.1.notes"].multiline).toBe(false);
     expect(FIELDS_BY_KEY["cantrips_and_spells.1.notes"].multiline).toBe(false);
     expect(FIELDS_BY_KEY.name.multiline).toBe(false);
+    expect(FIELDS_BY_KEY.chronicle.multiline).toBe(true);
+    expect(FIELDS_BY_KEY.potions.multiline).toBe(true);
+  });
+
+  test("page 3 is our own: synthetic pdf ids, and it is not dumped into the original PDF", () => {
+    const page3 = FIELDS.filter((f) => f.page === 3);
+    expect(page3.map((f) => f.key)).toEqual(["chronicle", "magic_items", "potions", "scrolls"]);
+    for (const f of page3) expect(f.pdfId).toBe(`textarea_p3_${f.key}`);
+    const py = generate(readMap(), Object.fromEntries(FIELDS.filter((f) => f.page !== 3).map((f) => [f.pdfId, { ft: f.type === "checkbox" ? "/Btn" : "/Tx", on: f.type === "checkbox" ? "Yes" : null }])))[OUTPUTS.py]!;
+    expect(py).not.toContain("textarea_p3_");
+    expect(py).toContain('"equipment"');
   });
 
   test("regenerating yields exactly what is committed (ts and schema)", () => {

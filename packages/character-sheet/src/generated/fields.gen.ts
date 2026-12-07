@@ -3,7 +3,7 @@
 import type { Localized } from "@repo/i18n";
 import type { Field } from "../types";
 
-/** Clave de cada uno de los 410 campos de la hoja. */
+/** Clave de cada uno de los 414 campos de la hoja. */
 export type FieldKey =
   | "name"
   | "background"
@@ -414,9 +414,13 @@ export type FieldKey =
   | "sp"
   | "ep"
   | "gp"
-  | "pp";
+  | "pp"
+  | "chronicle"
+  | "magic_items"
+  | "potions"
+  | "scrolls";
 
-/** Los 410 campos, en orden de página / sección / fila / celda. */
+/** Los 414 campos, en orden de página / sección / fila / celda. */
 export const FIELDS: readonly (Field & { key: FieldKey })[] = [
   { key: "name", label: "Nombre del personaje", type: "text", multiline: false, pdfId: "text_1weyj", bbox: [27, 17, 222, 12], page: 1, section: "identity" },
   { key: "background", label: "Trasfondo", type: "text", multiline: false, pdfId: "text_3urha", bbox: [26, 39, 117, 12], page: 1, section: "identity" },
@@ -828,6 +832,10 @@ export const FIELDS: readonly (Field & { key: FieldKey })[] = [
   { key: "ep", label: "PE (electro)", type: "text", multiline: false, pdfId: "text_136upbh", bbox: [486, 708, 27, 12], page: 2, section: "coins" },
   { key: "gp", label: "PO (oro)", type: "text", multiline: false, pdfId: "text_137zvqn", bbox: [521, 708, 27, 12], page: 2, section: "coins" },
   { key: "pp", label: "PPT (platino)", type: "text", multiline: false, pdfId: "text_138inws", bbox: [556, 708, 27, 12], page: 2, section: "coins" },
+  { key: "chronicle", label: "Historia completa", type: "text", multiline: true, pdfId: "textarea_p3_chronicle", bbox: [16.5, 32, 570.5, 568], page: 3, section: "chronicle" },
+  { key: "magic_items", label: "Objetos mágicos", type: "text", multiline: true, pdfId: "textarea_p3_magic_items", bbox: [16.5, 635, 178.8, 123], page: 3, section: "magic_items" },
+  { key: "potions", label: "Pociones", type: "text", multiline: true, pdfId: "textarea_p3_potions", bbox: [212.3, 635, 178.8, 123], page: 3, section: "potions" },
+  { key: "scrolls", label: "Pergaminos", type: "text", multiline: true, pdfId: "textarea_p3_scrolls", bbox: [408.1, 635, 178.8, 123], page: 3, section: "scrolls" },
 ];
 
 export const FIELDS_BY_KEY: Readonly<Record<FieldKey, Field & { key: FieldKey }>> =
@@ -1245,11 +1253,15 @@ export const ACCESSIBLE_NAME: Readonly<Record<FieldKey, string>> = {
   "ep": "PE (electro)",
   "gp": "PO (oro)",
   "pp": "PPT (platino)",
+  "chronicle": "Historia completa",
+  "magic_items": "Objetos mágicos",
+  "potions": "Pociones",
+  "scrolls": "Pergaminos",
 };
 
 export interface SectionInfo {
   title: string;
-  page: 1 | 2;
+  page: 1 | 2 | 3;
   table?: true;
   columns?: readonly string[];
   rows?: number;
@@ -1284,6 +1296,10 @@ export const SECTIONS: Readonly<Record<string, SectionInfo>> = {
   "languages": {"title":"Idiomas","page":2},
   "equipment": {"title":"Equipo","page":2},
   "coins": {"title":"Monedas","page":2},
+  "chronicle": {"title":"Historia completa","page":3},
+  "magic_items": {"title":"Objetos mágicos","page":3},
+  "potions": {"title":"Pociones","page":3},
+  "scrolls": {"title":"Pergaminos","page":3},
 };
 
 /** Textos de una sección en un idioma: título y, en tablas, encabezados de columna. */
@@ -1706,6 +1722,10 @@ export const FIELD_LABELS: Localized<Readonly<Record<FieldKey, string>>> = {
     "ep": "EP (electrum)",
     "gp": "GP (gold)",
     "pp": "PP (platinum)",
+    "chronicle": "Full Backstory",
+    "magic_items": "Magic Items",
+    "potions": "Potions",
+    "scrolls": "Scrolls",
   },
   pt: {
     "name": "Nome do Personagem",
@@ -2118,6 +2138,10 @@ export const FIELD_LABELS: Localized<Readonly<Record<FieldKey, string>>> = {
     "ep": "PE (electro)",
     "gp": "PO (ouro)",
     "pp": "PL (platina)",
+    "chronicle": "História Completa",
+    "magic_items": "Itens Mágicos",
+    "potions": "Poções",
+    "scrolls": "Pergaminhos",
   },
 };
 
@@ -2535,6 +2559,10 @@ export const ACCESSIBLE_NAMES: Localized<Readonly<Record<FieldKey, string>>> = {
     "ep": "EP (electrum)",
     "gp": "GP (gold)",
     "pp": "PP (platinum)",
+    "chronicle": "Full Backstory",
+    "magic_items": "Magic Items",
+    "potions": "Potions",
+    "scrolls": "Scrolls",
   },
   pt: {
     "name": "Nome do Personagem",
@@ -2947,6 +2975,10 @@ export const ACCESSIBLE_NAMES: Localized<Readonly<Record<FieldKey, string>>> = {
     "ep": "PE (electro)",
     "gp": "PO (ouro)",
     "pp": "PL (platina)",
+    "chronicle": "História Completa",
+    "magic_items": "Itens Mágicos",
+    "potions": "Poções",
+    "scrolls": "Pergaminhos",
   },
 };
 
@@ -2983,6 +3015,10 @@ export const SECTION_TEXTS: Localized<Readonly<Record<string, SectionText>>> = {
     "languages": {"title":"Languages"},
     "equipment": {"title":"Equipment"},
     "coins": {"title":"Coins"},
+    "chronicle": {"title":"Full Backstory"},
+    "magic_items": {"title":"Magic Items"},
+    "potions": {"title":"Potions"},
+    "scrolls": {"title":"Scrolls"},
   },
   pt: {
     "identity": {"title":"Identidade"},
@@ -3012,5 +3048,9 @@ export const SECTION_TEXTS: Localized<Readonly<Record<string, SectionText>>> = {
     "languages": {"title":"Idiomas"},
     "equipment": {"title":"Equipamento"},
     "coins": {"title":"Moedas"},
+    "chronicle": {"title":"História Completa"},
+    "magic_items": {"title":"Itens Mágicos"},
+    "potions": {"title":"Poções"},
+    "scrolls": {"title":"Pergaminhos"},
   },
 };
