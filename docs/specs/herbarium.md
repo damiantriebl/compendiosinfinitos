@@ -319,7 +319,7 @@ gear: list({ anyOf: [obj({ herb: { type: "integer", minimum: 1 } }, ["herb"], "E
 2. En `/es/arcana/herbolario` aparecen las 40 entradas de la SRD en español, en las secciones Venenos, Pociones y
    Ungüentos, y se pueden filtrar por nombre, categoría y origen.
 3. Con sesión, se crea una hierba propia, se publica, otro usuario la ve en «Comunidad» y le pone una estrella.
-4. En la hoja, «Agregar del herbolario» agrega «Veneno de serpiente» al equipo. Al guardar y volver a abrir sigue ahí,
+4. En la hoja, «Agregar del herbolario» agrega «Ponzoña de serpiente» (nombre oficial de la SRD 5.1) al equipo. Al guardar y volver a abrir sigue ahí,
    y en el payload es `{ "herb": <id> }`.
 5. Si edito el nombre de mi tarjeta, el equipo de mis personajes muestra el nombre nuevo. Si la borro, queda el nombre
    como texto.
