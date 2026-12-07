@@ -2,7 +2,7 @@
 
 import { DEFAULT_LOCALE, type Locale } from "@repo/i18n";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import type { CatalogPicker } from "./catalog";
+import type { CatalogPicker, CatalogViewer } from "./catalog";
 import type { FieldOption, FieldOptions, FieldValue, SheetValues } from "./types";
 
 interface SheetContextValue {
@@ -27,6 +27,9 @@ const NO_CHOICES: readonly FieldOption[] = [];
 /** Buscador de conjuros y dotes. Lo pone quien monta la hoja; sin él, esos campos son texto (`catalog.ts`). */
 const CatalogPickerContext = createContext<CatalogPicker | undefined>(undefined);
 
+/** Abre la tarjeta de un conjuro. Lo pone quien monta la hoja; sin él, las filas no muestran «Ver». */
+const CatalogViewerContext = createContext<CatalogViewer | undefined>(undefined);
+
 /** Estado mínimo de la hoja. T8 suma derivados y overrides manuales sobre esto. */
 export function SheetProvider({
   initial = {},
@@ -36,6 +39,7 @@ export function SheetProvider({
   readOnly = false,
   options = EMPTY_OPTIONS,
   catalogPicker,
+  catalogViewer,
   children,
 }: {
   initial?: SheetValues;
@@ -54,6 +58,8 @@ export function SheetProvider({
   options?: FieldOptions;
   /** Buscador de conjuros y dotes: el nombre del conjuro pasa a buscar y aparece «Agregar dote». */
   catalogPicker?: CatalogPicker;
+  /** Abre la tarjeta completa de un conjuro: las filas que apuntan a uno muestran «Ver» (también en solo lectura). */
+  catalogViewer?: CatalogViewer;
   children: ReactNode;
 }) {
   const [values, setValues] = useState<SheetValues>(liveValues ?? initial);
@@ -84,7 +90,9 @@ export function SheetProvider({
       <SheetReadOnlyContext.Provider value={readOnly}>
         <SheetOptionsContext.Provider value={options}>
           <CatalogPickerContext.Provider value={catalogPicker}>
-            <SheetContext.Provider value={ctx}>{children}</SheetContext.Provider>
+            <CatalogViewerContext.Provider value={catalogViewer}>
+              <SheetContext.Provider value={ctx}>{children}</SheetContext.Provider>
+            </CatalogViewerContext.Provider>
           </CatalogPickerContext.Provider>
         </SheetOptionsContext.Provider>
       </SheetReadOnlyContext.Provider>
@@ -110,6 +118,11 @@ export function useSheetOptions(): FieldOptions {
 /** El buscador de conjuros y dotes, si quien monta la hoja pasó uno. */
 export function useCatalogPicker(): CatalogPicker | undefined {
   return useContext(CatalogPickerContext);
+}
+
+/** Quien abre la tarjeta de un conjuro, si quien monta la hoja pasó uno. */
+export function useCatalogViewer(): CatalogViewer | undefined {
+  return useContext(CatalogViewerContext);
 }
 
 /** Valores sugeridos para un campo (lista vacía si no hay). */

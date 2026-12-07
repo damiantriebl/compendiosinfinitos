@@ -24,11 +24,16 @@ ejemplos salen de los modelos de SQLModel y de los datos de `seeds/*.json`.
 | `POST` | `/conjuros` | Sí | 201 `SpellRead` | 401, 403, 409, 422, 503 | `catalog/routes.py` |
 | `PUT` | `/conjuros/{spell_id}` | Sí | 200 `SpellRead` | 401, 403, 404, 422, 503 | `catalog/routes.py` |
 | `DELETE` | `/conjuros/{spell_id}` | Sí | 204 sin cuerpo | 401, 403, 404, 422, 503 | `catalog/routes.py` |
+| `PUT` | `/conjuros/{spell_id}/favorito` | Sí | 204 sin cuerpo | 401, 403, 404, 422, 503 | `catalog/routes.py` |
+| `DELETE` | `/conjuros/{spell_id}/favorito` | Sí | 204 sin cuerpo | 401, 403, 404, 422, 503 | `catalog/routes.py` |
 | `GET` | `/dotes` | Opcional | 200 `FeatSummary[]` | 401, 403, 422, 503 | `catalog/routes.py` |
 | `GET` | `/dotes/{feat_id}` | Opcional | 200 `FeatRead` | 401, 403, 404, 422, 503 | `catalog/routes.py` |
 | `POST` | `/dotes` | Sí | 201 `FeatRead` | 401, 403, 409, 422, 503 | `catalog/routes.py` |
 | `PUT` | `/dotes/{feat_id}` | Sí | 200 `FeatRead` | 401, 403, 404, 422, 503 | `catalog/routes.py` |
 | `DELETE` | `/dotes/{feat_id}` | Sí | 204 sin cuerpo | 401, 403, 404, 422, 503 | `catalog/routes.py` |
+| `PUT` | `/dotes/{feat_id}/favorito` | Sí | 204 sin cuerpo | 401, 403, 404, 422, 503 | `catalog/routes.py` |
+| `DELETE` | `/dotes/{feat_id}/favorito` | Sí | 204 sin cuerpo | 401, 403, 404, 422, 503 | `catalog/routes.py` |
+| `GET` | `/compartidos/{token}/conjuros/{spell_id}` | No | 200 `SpellRead` | 404, 422 | `catalog/routes.py` |
 
 **Sesión opcional** (`OptionalUser`, `auth/deps.py`): sin header `Authorization` la ruta responde como pública y
 **no pide el verificador**, así que anda aunque falte `NEON_AUTH_BASE_URL`. Si el header viene, se verifica igual que
@@ -326,7 +331,8 @@ Borra el personaje.
 ## `GET /conjuros`
 
 Lista resumida de conjuros, ordenada por `(level, id)`. Sesión **opcional**: sin sesión sale solo la SRD; con sesión,
-la SRD y las tarjetas propias ([tarjetas del usuario](../specs/user-cards.md)). Nunca sale una tarjeta ajena.
+la SRD y las tarjetas propias ([tarjetas del usuario](../specs/user-cards.md)). Una tarjeta ajena solo sale si está
+publicada y se pide un `origen` que la incluya (`todos` o `comunidad`).
 
 :::warning El orden es contrato
 El generador va a armar con esta lista el `enum` de candidatos para el LLM. Si el orden cambiara entre pedidos, la
@@ -339,10 +345,13 @@ dentro de cada nivel quedan después de la SRD.
 | `q` | texto | `1..80` | Parte del nombre, sin distinguir mayúsculas ni acentos (`unaccent` + `ILIKE`). Busca en el nombre del `locale` pedido, y si falta, en el del idioma de la tarjeta o en inglés |
 | `clase` | texto | `max_length=20` | Id de clase en inglés (`druid`). Hace `JOIN spell_classes` |
 | `nivel_max` | entero | `0..9` | Nivel máximo; `0` = solo trucos |
+| `origen` | `todos \| srd \| comunidad \| favoritos \| mios` | — | `todos`: SRD, propias y publicadas. `comunidad`: publicadas (de cualquiera). `favoritos`: las que marqué con estrella. `mios`: las mías. Sin él, SRD y propias. Sin sesión, `favoritos` y `mios` dan `[]` |
 | `limite` | entero | `1..200` | Cuántos resultados como máximo. Sin él, todos |
 | `locale` | `es \| en \| pt` | por defecto `es` | Idioma de `name`; si falta la traducción, sale en inglés |
 
-`mine` es `true` solo en las tarjetas de quien pregunta. Ejemplo real con el seed y sin sesión:
+`mine` es `true` solo en las tarjetas de quien pregunta. Cada resumen trae además `published` (publicada para la
+comunidad), `favorites` (cuántas estrellas tiene) y `favorite` (si quien pregunta le puso una); el ejemplo los omite.
+Ejemplo real con el seed y sin sesión:
 `GET /conjuros?clase=druid&nivel_max=1&locale=es`
 
 ```json
@@ -401,6 +410,22 @@ la ve su dueño.
 - `source` es `"srd-5.2"` en la SRD y `"homebrew"` en una tarjeta.
 - **Errores:** 404 `"Conjuro no encontrado."` (no existe, o es una tarjeta ajena: no se distingue a propósito), 422
   (id no entero, `locale` inválido).
+
+## `GET /compartidos/{token}/conjuros/{spell_id}`
+
+Un conjuro completo de un personaje compartido, para quien abre el link (sin sesión). Es lo que abre el botón «Ver»
+de la hoja compartida (`docs/specs/user-cards.md`, «Ver una tarjeta»).
+
+- **Ruta:** `token`, el de `/compartidos/{token}` (8 a 32 caracteres); `spell_id` entero.
+- **Query:** `locale` (por defecto `es`).
+- **Respuesta 200:** `SpellRead`, igual que [`GET /conjuros/{spell_id}`](#get-conjurosspell_id), con `mine` siempre
+  `false` (quien mira no es el dueño).
+- **Qué deja ver:** solo los conjuros que el personaje usa **por id**, y solo si son de la SRD o del dueño del
+  personaje. Así el token no abre otras tarjetas privadas del dueño, ni las de otro usuario que se hayan puesto a mano
+  en el payload.
+- **Errores:** 404 `"Conjuro no encontrado."` si el token no existe (o se dejó de compartir), si el personaje no usa
+  ese id, o si es una tarjeta de otro usuario; no se distinguen a propósito. 422 si el token es muy corto o muy largo,
+  o el id no es entero.
 
 ## `POST /conjuros`
 
@@ -544,4 +569,5 @@ con `+00:00`. Quien las lea tiene que aceptar las dos formas (cualquier parser I
 | `GET /personajes?name=` | Test e2e `apps/web/e2e/characters-save.spec.ts` |
 | `GET`/`POST`/`PUT /conjuros` y `/dotes` | `apps/web/app/[lang]/arcana/actions.ts` (Server Actions del buscador de la hoja y de Arcana) |
 | `DELETE /conjuros/{id}`, `/dotes/{id}` | `deleteItem` de `apps/web/app/[lang]/library/actions.ts` (Arcana y la biblioteca) |
+| `GET /compartidos/{token}/conjuros/{id}` | `readSharedSpell` de `apps/web/app/[lang]/arcana/actions.ts` (el «Ver» de la hoja compartida) |
 | `GET /cuenta` | Ningún código de la web todavía; lo cubren los tests de la API |

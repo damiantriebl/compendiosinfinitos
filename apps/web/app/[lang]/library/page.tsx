@@ -1,4 +1,4 @@
-import { EDIT_PARAM, GENERATE_PARAM, HTML_LANG, href, type Locale } from "@repo/i18n";
+import { GENERATE_PARAM, HTML_LANG, VIEW_PARAM, href, type Locale } from "@repo/i18n";
 import { CLASSES, SPECIES } from "@repo/rules";
 import { buttonVariants } from "@repo/ui/components/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@repo/ui/components/card";
@@ -40,14 +40,14 @@ function describeItem(item: LibraryItem, locale: Locale, dict: Dictionary) {
   return cards.categories[item.details.category as keyof typeof cards.categories] ?? item.details.category;
 }
 
-/** Dónde se abre: el personaje en su hoja; una tarjeta, en Arcana con su modal abierto. */
+/** Dónde se abre: el personaje en su hoja; una tarjeta, en Arcana abierta para leerla (ahí está «Editar»). */
 function itemHref(item: LibraryItem, locale: Locale) {
   if (item.kind === "character") return href(locale, `${KIND_ROUTES.character.page}/${item.id}`);
-  return `${href(locale, KIND_ROUTES[item.kind].page)}?${EDIT_PARAM[locale]}=${cardParam(item.kind, item.id)}`;
+  return `${href(locale, KIND_ROUTES[item.kind].page)}?${VIEW_PARAM[locale]}=${cardParam(item.kind, item.id)}`;
 }
 
 /** El tomo de cada tipo: de ahí sale el ícono de la tarjeta. */
-const KIND_TOME: Record<LibraryKind, TomeId> = { character: "characters", spell: "arcana", feat: "arcana" };
+const KIND_TOME: Record<LibraryKind, TomeId> = { character: "characters", spell: "arcana", feat: "feats" };
 const kindIcon = (kind: LibraryKind) => TOMES.find((t) => t.id === KIND_TOME[kind])?.icon;
 
 function ItemCard({ item, locale, dict: fullDict }: { item: LibraryItem; locale: Locale; dict: Dictionary }) {

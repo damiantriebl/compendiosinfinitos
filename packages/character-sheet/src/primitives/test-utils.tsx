@@ -1,7 +1,7 @@
 /** Utilidades solo para tests de primitivas. */
 import type { ReactNode } from "react";
 import { SheetProvider, useSheet } from "../state";
-import type { CatalogPicker } from "../catalog";
+import type { CatalogPicker, CatalogViewer } from "../catalog";
 import type { Field, FieldOptions, SheetValues } from "../types";
 
 export const testField = (partial: Partial<Field> = {}): Field => ({
@@ -29,6 +29,7 @@ export function WithSheet({
   readOnly,
   options,
   catalogPicker,
+  catalogViewer,
 }: {
   children: ReactNode;
   initial?: SheetValues;
@@ -36,6 +37,7 @@ export function WithSheet({
   readOnly?: boolean;
   options?: FieldOptions;
   catalogPicker?: CatalogPicker;
+  catalogViewer?: CatalogViewer;
 }) {
   return (
     <SheetProvider
@@ -44,6 +46,7 @@ export function WithSheet({
       readOnly={readOnly}
       options={options}
       catalogPicker={catalogPicker}
+      catalogViewer={catalogViewer}
     >
       {children}
       <StateSpy />

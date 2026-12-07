@@ -8,7 +8,7 @@ import { Label } from "@repo/ui/components/label";
 import { NativeSelect, NativeSelectOption } from "@repo/ui/components/native-select";
 import { Textarea } from "@repo/ui/components/textarea";
 import Link from "next/link";
-import { useActionState, useId, useState, type ReactNode } from "react";
+import { useActionState, useId, useState } from "react";
 import {
   CARD_LIMITS,
   FEAT_CATEGORIES,
@@ -26,6 +26,7 @@ import {
 import { WavyRule } from "../_compendium/decorations";
 import type { Dictionary } from "../dictionaries";
 import { saveCard, type CardSaveResult } from "./actions";
+import { Cell } from "./card-parts";
 
 type CardsDict = Dictionary["cards"];
 export type SavedCard = Extract<CardSaveResult, { ok: true }>;
@@ -108,6 +109,7 @@ function spellDraft(name = "", card?: SpellCard): SpellDraft {
     description: card?.description ?? "",
     higher_levels: card?.higher_levels ?? "",
     classes: (card?.classes ?? []).filter(isCaster),
+    published: card?.published ?? false,
   };
 }
 
@@ -118,6 +120,7 @@ function featDraft(name = "", card?: FeatCard): FeatDraft {
     prerequisite: card?.prerequisite ?? "",
     repeatable: card?.repeatable ?? false,
     description: card?.description ?? "",
+    published: card?.published ?? false,
   };
 }
 
@@ -190,6 +193,15 @@ function CardForm({ request, locale, dict, onSaved, onCancel }: CardFormProps) {
         <FeatFields id={id} draft={feat} setDraft={setFeat} dict={dict} />
       )}
 
+      <div className="flex flex-col gap-1 border-t border-ink/15 pt-4">
+        <Diamond
+          label={dict.publish}
+          checked={request.kind === "spell" ? spell.published : feat.published}
+          onChange={(published) => (request.kind === "spell" ? setSpell({ ...spell, published }) : setFeat({ ...feat, published }))}
+        />
+        <p className="m-0 text-[14px] text-ink-soft">{dict.publishHint}</p>
+      </div>
+
       {error && (
         <p role="alert" className="m-0 text-oxblood">
           {error}
@@ -209,22 +221,6 @@ function CardForm({ request, locale, dict, onSaved, onCancel }: CardFormProps) {
 }
 
 /* ------------------------------------------------------------------ piezas */
-
-/** Una casilla de la grilla: rótulo de máquina arriba, el texto sobre la línea. */
-function Cell({ label, htmlFor, children }: { label: string; htmlFor?: string; children: ReactNode }) {
-  return (
-    <div className="flex min-w-0 flex-col gap-1.5 border border-sepia/60 bg-paper/60 px-3 pt-2.5 pb-2">
-      {htmlFor ? (
-        <Label htmlFor={htmlFor} className="text-[11px]">
-          {label}
-        </Label>
-      ) : (
-        <span className="font-mono text-[11px] leading-none font-bold tracking-[0.16em] text-ink-medium uppercase">{label}</span>
-      )}
-      {children}
-    </div>
-  );
-}
 
 const cellInput =
   "w-full min-w-0 border-0 bg-transparent p-0 font-serif text-[17px] text-ink outline-none placeholder:text-ink-soft/60 focus-visible:underline focus-visible:decoration-oxblood";

@@ -96,7 +96,7 @@ class Spell(SQLModel, table=True):
     concentration: bool = False
     ritual: bool = False
     material: bool = False
-    # Lo que sigue puede faltar en la SRD (el seed todavía no lo trae): `None` es "no cargado", no `false`.
+    # Lo que sigue puede faltar (la SRD 5.2.1 lo trae, pero una fila vieja quizá no): `None` es "no cargado", no `false`.
     duration: dict[str, Any] | None = Field(default=None, sa_type=JSONB)
     material_text: dict[str, Any] | None = Field(default=None, sa_type=JSONB)
     higher_levels: dict[str, Any] | None = Field(default=None, sa_type=JSONB)
@@ -105,6 +105,8 @@ class Spell(SQLModel, table=True):
     # Idioma en que se escribió la tarjeta. `None` en la SRD, que trae los tres.
     locale: str | None = Field(default=None, sa_type=String(5))
     source: str = Field(default="srd-5.2", sa_type=String(20))
+    # Publicada para la comunidad desde esta fecha; `None` es privada. La SRD no se publica: ya la ven todos.
+    published_at: datetime | None = Field(default=None, sa_type=DateTime(timezone=True))
     created_at: datetime | None = Field(default=None, sa_type=DateTime(timezone=True))
     updated_at: datetime | None = Field(default=None, sa_type=DateTime(timezone=True))
 
@@ -134,8 +136,39 @@ class Feat(SQLModel, table=True):
     repeatable: bool = False
     locale: str | None = Field(default=None, sa_type=String(5))
     source: str = Field(default="srd-5.2", sa_type=String(20))
+    # Publicada para la comunidad desde esta fecha; `None` es privada. La SRD no se publica: ya la ven todos.
+    published_at: datetime | None = Field(default=None, sa_type=DateTime(timezone=True))
     created_at: datetime | None = Field(default=None, sa_type=DateTime(timezone=True))
     updated_at: datetime | None = Field(default=None, sa_type=DateTime(timezone=True))
+
+
+def _favorite_user_column() -> Column:
+    return Column(Uuid, ForeignKey("accounts.user_id", ondelete="CASCADE"), primary_key=True)
+
+
+def _favorite_card_column(table: str) -> Column:
+    # Índice propio para contar los favoritos de una tarjeta; la PK empieza por el usuario.
+    return Column(Integer, ForeignKey(f"{table}.id", ondelete="CASCADE"), primary_key=True, index=True)
+
+
+class SpellFavorite(SQLModel, table=True):
+    """Los conjuros que un usuario marcó con estrella: de la SRD, propios o publicados por otros."""
+
+    __tablename__ = "spell_favorites"
+
+    user_id: uuid.UUID = Field(sa_column=_favorite_user_column())
+    card_id: int = Field(sa_column=_favorite_card_column("spells"))
+    created_at: datetime = Field(sa_type=DateTime(timezone=True))
+
+
+class FeatFavorite(SQLModel, table=True):
+    """Igual que `SpellFavorite`, para las dotes."""
+
+    __tablename__ = "feat_favorites"
+
+    user_id: uuid.UUID = Field(sa_column=_favorite_user_column())
+    card_id: int = Field(sa_column=_favorite_card_column("feats"))
+    created_at: datetime = Field(sa_type=DateTime(timezone=True))
 
 
 # ── Lo que sale por la API, ya en un idioma ─────────────────
@@ -148,6 +181,11 @@ class SpellSummary(SQLModel):
     school: str
     # Es una tarjeta de quien pregunta (y no de la SRD).
     mine: bool
+    # Publicada para la comunidad.
+    published: bool = False
+    # Cuántos usuarios la marcaron con estrella, y si quien pregunta es uno de ellos.
+    favorites: int = 0
+    favorite: bool = False
 
 
 class SpellRead(SpellSummary):
@@ -172,6 +210,11 @@ class FeatSummary(SQLModel):
     category: str
     name: str
     mine: bool
+    # Publicada para la comunidad.
+    published: bool = False
+    # Cuántos usuarios la marcaron con estrella, y si quien pregunta es uno de ellos.
+    favorites: int = 0
+    favorite: bool = False
 
 
 class FeatRead(FeatSummary):
@@ -214,6 +257,8 @@ class SpellCardIn(SQLModel):
     higher_levels: _optional_text(1000) = None
     classes: list[SpellcastingClass] = Field(default_factory=list, max_length=len(SpellcastingClass))
     locale: Locale
+    # Publicarla para la comunidad: cualquiera la puede leer y marcar con estrella.
+    published: bool = False
 
     @field_validator("classes")
     @classmethod
@@ -230,3 +275,5 @@ class FeatCardIn(SQLModel):
     repeatable: bool = False
     description: _text(2000)
     locale: Locale
+    # Publicarla para la comunidad: cualquiera la puede leer y marcar con estrella.
+    published: bool = False

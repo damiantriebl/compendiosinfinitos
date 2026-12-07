@@ -23,8 +23,10 @@ export const SEGMENTS = {
   forge: { es: "forja", en: "forge", pt: "forja" },
   herbarium: { es: "herbolario", en: "herbarium", pt: "herbario" },
   arcana: { es: "arcana", en: "arcana", pt: "arcana" },
+  feats: { es: "dotes", en: "feats", pt: "talentos" },
   bestiary: { es: "bestiario", en: "bestiary", pt: "bestiario" },
   library: { es: "biblioteca", en: "library", pt: "biblioteca" },
+  spells: { es: "conjuros", en: "spells", pt: "magias" },
   shared: { es: "compartido", en: "shared", pt: "compartilhado" },
 } as const satisfies Record<string, Localized>;
 export type CanonicalSegment = keyof typeof SEGMENTS;
@@ -50,15 +52,24 @@ export const hasGenerateParam = (search: Record<string, unknown>) =>
 /** Parámetro de consulta que abre una tarjeta en Arcana: `?editar=spell-1000003`. */
 export const EDIT_PARAM: Localized = { es: "editar", en: "edit", pt: "editar" };
 
-/** Valor del parámetro de edición en cualquier idioma (el primero si se repite), o `undefined` si falta o está vacío. */
-export function readEditParam(search: Record<string, unknown>): string | undefined {
+/** Parámetro de consulta que muestra una tarjeta en Arcana, solo para leerla: `?ver=spell-21`. */
+export const VIEW_PARAM: Localized = { es: "ver", en: "view", pt: "ver" };
+
+/** Valor de un parámetro en cualquier idioma (el primero si se repite), o `undefined` si falta o está vacío. */
+function readParam(param: Localized, search: Record<string, unknown>): string | undefined {
   for (const l of LOCALES) {
-    const raw = search[EDIT_PARAM[l]];
+    const raw = search[param[l]];
     const value = Array.isArray(raw) ? raw[0] : raw;
     if (typeof value === "string" && value) return value;
   }
   return undefined;
 }
+
+/** Valor del parámetro de edición en cualquier idioma (el primero si se repite), o `undefined` si falta o está vacío. */
+export const readEditParam = (search: Record<string, unknown>) => readParam(EDIT_PARAM, search);
+
+/** Valor del parámetro de vista (`?ver=`), igual que `readEditParam`. */
+export const readViewParam = (search: Record<string, unknown>) => readParam(VIEW_PARAM, search);
 
 const TO_CANONICAL: Record<Locale, Map<string, string>> = Object.fromEntries(
   LOCALES.map((l) => [l, new Map(Object.entries(SEGMENTS).map(([canonical, t]) => [t[l], canonical]))]),

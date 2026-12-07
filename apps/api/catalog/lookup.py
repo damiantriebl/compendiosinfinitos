@@ -10,6 +10,7 @@ tarjetas privadas, y un personaje compartido muestra las de su dueño (`docs/spe
 Los textos que faltan salen como `""` y no como `null`: la hoja ignora el texto vacío, pero un `null` lo escribiría.
 """
 
+import re
 import uuid
 from collections.abc import Iterable
 from typing import Any
@@ -70,8 +71,17 @@ def spell_info(spell: Spell, locale: Locale) -> SpellInfoOut:
     )
 
 
+def one_line(text: str) -> str:
+    """Los saltos de línea pasan a un espacio. Igual que `oneLine` de `apps/web/lib/cards.ts`."""
+    return re.sub(r"\s*\n\s*", " ", text).strip()
+
+
 def feat_info(feat: Feat, locale: Locale) -> FeatInfoOut:
-    return FeatInfoOut(name=localized(feat.names, locale) or str(feat.id), desc=localized(feat.descriptions, locale) or "")
+    # La hoja guarda una dote por línea («Nombre: descripción»): un párrafo de la SRD o de una tarjeta la partiría en
+    # varias, y al guardar cada pedazo sería una dote homebrew. El modal de lectura sí muestra los párrafos.
+    return FeatInfoOut(
+        name=localized(feat.names, locale) or str(feat.id), desc=one_line(localized(feat.descriptions, locale) or "")
+    )
 
 
 def visible_to(model: type[Spell] | type[Feat], owner_id: uuid.UUID | None) -> Any:

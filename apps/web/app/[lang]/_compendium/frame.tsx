@@ -54,6 +54,9 @@ export async function Header() {
             <Link href={`${href(locale, "/characters")}?${GENERATE_PARAM[locale]}`} className={buttonVariants()}>
               {dict.header.createCharacter}
             </Link>
+            <Link href={href(locale, "/arcana")} className={buttonVariants({ variant: "nav", size: "inline" })}>
+              {dict.header.spells}
+            </Link>
             <LibraryLink href={href(locale, "/library")} label={dict.header.library} />
             <AccountLink href={href(locale, "/sign-in")} signInLabel={dict.header.signIn} accountLabel={dict.header.account} />
           </div>

@@ -160,5 +160,19 @@ export function idByName(entries: Readonly<Record<number, { name: string }>> | u
   return (name) => byName.get(nameKey(name));
 }
 
+/**
+ * A qué conjuro del catálogo apunta una fila de la hoja: a su referencia (`extra.spell_refs`) mientras el nombre
+ * siga siendo el de ese id; si no, al id que tenga ese nombre. `undefined` si es texto escrito a mano. `byName` se
+ * puede pasar armado para no indexar el catálogo una vez por fila.
+ */
+export function spellRowId(
+  spells: Readonly<Record<number, { name: string }>> | undefined,
+  ref: number | undefined,
+  name: string,
+  byName: (name: string) => number | undefined = idByName(spells),
+): number | undefined {
+  return (ref !== undefined && sameName(spells?.[ref]?.name, name) ? ref : undefined) ?? byName(name);
+}
+
 /** Los ids de una lista de referencias: lo que hay que pedirle a la base. */
 export const idsOf = (refs: readonly (number | object)[]) => refs.filter((r): r is number => typeof r === "number");

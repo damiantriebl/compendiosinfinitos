@@ -1,8 +1,15 @@
 "use client";
 
-import { Dnd2024Sheet, type CatalogInfo, type CatalogKind, type CatalogPicker, type SheetValues } from "@repo/character-sheet";
+import {
+  Dnd2024Sheet,
+  type CatalogInfo,
+  type CatalogKind,
+  type CatalogPicker,
+  type CatalogViewer,
+  type SheetValues,
+} from "@repo/character-sheet";
 import { href, type Locale } from "@repo/i18n";
-import { Character, sheetOptions, type Catalog, type FeatInfo, type SpellInfo } from "@repo/rules";
+import { Character, idByName, sheetOptions, spellRowId, type Catalog, type FeatInfo, type SpellInfo } from "@repo/rules";
 import { Button } from "@repo/ui/components/button";
 import { Label } from "@repo/ui/components/label";
 import { NativeSelect, NativeSelectOption } from "@repo/ui/components/native-select";
@@ -13,8 +20,9 @@ import Link from "next/link";
 import { startTransition as startQuietTransition, useEffect, useId, useMemo, useRef, useState, useTransition, type SubmitEvent } from "react";
 import { WavyRule } from "../_compendium/decorations";
 import { fill } from "../_compendium/fill";
-import { readCatalogEntry, searchCatalog } from "../arcana/actions";
+import { readCard, readCatalogEntry, searchCatalog } from "../arcana/actions";
 import { CardDialog, type CardRequest, type SavedCard } from "../arcana/card-editor";
+import { CardViewDialog, type CardLoader, type CardTarget } from "../arcana/card-view";
 import type { Dictionary } from "../dictionaries";
 import {
   AGES,
@@ -114,6 +122,18 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
         ),
     };
   }, [locale]);
+
+  // La tarjeta que se está leyendo (el «Ver» de una fila de conjuros).
+  const [viewing, setViewing] = useState<CardTarget | null>(null);
+  // La fila apunta al mismo id con el que se guardaría: su referencia si el nombre sigue siendo ese, o el nombre.
+  const viewer = useMemo<CatalogViewer>(() => {
+    const byName = idByName(catalog.spells);
+    return {
+      spellId: (name, ref) => spellRowId(catalog.spells, ref, name, byName),
+      open: (kind, id) => setViewing({ kind, id, name: (kind === "spell" ? catalog.spells : catalog.feats)?.[id]?.name }),
+    };
+  }, [catalog]);
+  const loadCard: CardLoader = (kind, id) => readCard(kind, id, locale);
 
   function finishCard(saved: SavedCard | null) {
     cardAsk?.resolve(saved && { id: saved.id, info: saved.info });
@@ -331,6 +351,7 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
           locale={locale}
           options={options}
           catalogPicker={picker}
+          catalogViewer={viewer}
           onValuesChange={(next) => {
             sheetRef.current = next;
           }}
@@ -346,6 +367,7 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
         onSaved={finishCard}
         onClose={() => finishCard(null)}
       />
+      <CardViewDialog target={viewing} load={loadCard} onClose={() => setViewing(null)} locale={locale} dict={cardsDict} />
 
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="right">

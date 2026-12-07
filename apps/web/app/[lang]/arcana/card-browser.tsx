@@ -1,0 +1,230 @@
+"use client";
+
+import { href, type Locale } from "@repo/i18n";
+import { Button } from "@repo/ui/components/button";
+import { useRouter } from "next/navigation";
+import { useRef, useState, useTransition } from "react";
+import type { CardKind } from "../../../lib/cards";
+import type { Dictionary } from "../dictionaries";
+import { deleteItem } from "../library/actions";
+import { readCard, setFavorite } from "./actions";
+import { CardDialog, type CardRequest } from "./card-editor";
+import { CardViewDialog, type CardLoader, type CardTarget, type ViewedCard } from "./card-view";
+
+type CardsDict = Dictionary["cards"];
+
+/** Un conjuro o una dote de la lista: un resumen de la API (`SpellSummary`, `FeatSummary`). */
+export interface CardRow {
+  id: number;
+  name: string;
+  /** Lo que va a la derecha del nombre: la escuela de un conjuro. */
+  detail?: string;
+  mine: boolean;
+  published: boolean;
+  favorites: number;
+  favorite: boolean;
+}
+
+/** Un grupo de la lista, con su título: un nivel en Arcana, una categoría en Dotes. */
+export interface CardSection {
+  key: string;
+  title: string;
+  rows: CardRow[];
+}
+
+/** Los textos de la lista que cambian con el tipo: los cumplen `dict.spells` y `dict.feats`. */
+export type BrowserLabels = Pick<
+  Dictionary["spells"],
+  "count" | "emptyTitle" | "emptyText" | "mine" | "community" | "star" | "unstar" | "starCount" | "starFailed"
+>;
+
+interface CardBrowserProps {
+  kind: CardKind;
+  /** Ruta canónica del tomo (`/arcana` o `/feats`): al cerrar un modal abierto desde la URL se vuelve a ella. */
+  basePath: "/arcana" | "/feats";
+  /** Ya agrupadas y en orden; las vacías no se muestran. */
+  sections: CardSection[];
+  /** La tarjeta de `?ver=`, ya leída en el servidor. */
+  initialView: CardTarget | null;
+  /** La tarjeta propia de `?editar=`, ya leída en el servidor. */
+  initialEdit: CardRequest | null;
+  signedIn: boolean;
+  locale: Locale;
+  dict: CardsDict;
+  labels: BrowserLabels;
+}
+
+/**
+ * La lista de un tomo de tarjetas (Arcana o Dotes), por secciones. Cada tarjeta se abre para leerla; las propias se
+ * editan y se borran desde ahí. La estrella marca favoritos (con sesión). Después de guardar, borrar o cambiar una
+ * estrella se vuelve a leer la lista en el servidor, así los filtros («Mis favoritos») quedan al día.
+ */
+export function CardBrowser({ kind, basePath, sections, initialView, initialEdit, signedIn, locale, dict, labels }: CardBrowserProps) {
+  const router = useRouter();
+  const [viewing, setViewing] = useState<CardTarget | null>(initialView);
+  const [request, setRequest] = useState<CardRequest | null>(initialEdit);
+  const [status, setStatus] = useState<string | null>(null);
+  // Estrellas cambiadas acá y todavía no releídas del servidor: se ven al instante.
+  const [stars, setStars] = useState<Record<number, Pick<CardRow, "favorite" | "favorites">>>({});
+  const [, startStarring] = useTransition();
+  const fromUrl = useRef(initialView !== null || initialEdit !== null);
+  const loadCard: CardLoader = (k, id) => readCard(k, id, locale);
+  const shown = sections.filter((s) => s.rows.length > 0);
+  const total = shown.reduce((n, s) => n + s.rows.length, 0);
+
+  /** Vino de `?ver=` o `?editar=`: al cerrar se saca el parámetro, pero se conservan los filtros. */
+  function clearUrl() {
+    if (!fromUrl.current) return;
+    fromUrl.current = false;
+    const params = new URLSearchParams(window.location.search);
+    for (const key of ["ver", "view", "editar", "edit"]) params.delete(key);
+    const query = params.toString();
+    router.replace(`${href(locale, basePath)}${query ? `?${query}` : ""}`, { scroll: false });
+  }
+
+  function closeView() {
+    setViewing(null);
+    clearUrl();
+  }
+
+  function closeEditor() {
+    setRequest(null);
+    clearUrl();
+  }
+
+  function editViewed(viewed: ViewedCard) {
+    setViewing(null);
+    setRequest(viewed.kind === "spell" ? { kind: "spell", card: viewed.card } : { kind: "feat", card: viewed.card });
+  }
+
+  async function remove(viewed: ViewedCard): Promise<string | null> {
+    // La API reemplaza la tarjeta por una copia en los personajes que la usan.
+    const result = await deleteItem(viewed.kind, String(viewed.card.id), locale);
+    if (!result.ok) return result.error;
+    closeView();
+    router.refresh();
+    return null;
+  }
+
+  function toggleStar(row: CardRow) {
+    const current = stars[row.id] ?? row;
+    const next = { favorite: !current.favorite, favorites: current.favorites + (current.favorite ? -1 : 1) };
+    setStatus(null);
+    setStars((s) => ({ ...s, [row.id]: next }));
+    startStarring(async () => {
+      const ok = await setFavorite(kind, row.id, next.favorite);
+      if (!ok) {
+        setStars((s) => ({ ...s, [row.id]: current }));
+        setStatus(labels.starFailed);
+        return;
+      }
+      router.refresh();
+    });
+  }
+
+  return (
+    <>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <p className="m-0 text-ink-soft" role="status">
+          {status ?? labels.count.replace("{n}", String(total))}
+        </p>
+        <Button onClick={() => setRequest({ kind })}>+ {kind === "spell" ? dict.newSpell : dict.newFeat}</Button>
+      </div>
+
+      {total === 0 ? (
+        <div className="flex flex-col gap-2 py-6">
+          <h2 className="display m-0 text-[32px]">{labels.emptyTitle}</h2>
+          <p className="m-0 max-w-[52ch] text-[19px]">{labels.emptyText}</p>
+        </div>
+      ) : (
+        <div className="flex flex-col gap-10">
+          {shown.map((section) => (
+            <section key={section.key} aria-labelledby={`${kind}-section-${section.key}`}>
+              <h2 id={`${kind}-section-${section.key}`} className="display m-0 mb-3 text-[28px]">
+                {section.title}
+              </h2>
+              <ul className="m-0 grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-x-6 gap-y-1 p-0">
+                {section.rows.map((row) => (
+                  <li key={row.id} className="flex list-none items-baseline gap-1 border-b border-ink/15">
+                    <button
+                      type="button"
+                      aria-haspopup="dialog"
+                      onClick={() => setViewing({ kind, id: row.id, name: row.name })}
+                      className="flex min-w-0 flex-1 items-baseline gap-2 py-2 text-left hover:text-oxblood focus-visible:text-oxblood"
+                    >
+                      <span className="text-[19px]">{row.name}</span>
+                      {row.mine && <span className="eyebrow text-[11px] text-oxblood">{labels.mine}</span>}
+                      {!row.mine && row.published && <span className="eyebrow text-[11px] text-sepia">{labels.community}</span>}
+                      {row.detail && <span className="ml-auto shrink-0 text-[14px] text-ink-soft">{row.detail}</span>}
+                    </button>
+                    <StarButton row={row} star={stars[row.id] ?? row} signedIn={signedIn} onToggle={() => toggleStar(row)} labels={labels} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      )}
+
+      <CardDialog
+        request={request}
+        locale={locale}
+        dict={dict}
+        signedIn={signedIn}
+        onSaved={() => {
+          closeEditor();
+          router.refresh();
+        }}
+        onClose={closeEditor}
+      />
+      <CardViewDialog
+        target={viewing}
+        load={loadCard}
+        onEdit={editViewed}
+        onDelete={remove}
+        onClose={closeView}
+        locale={locale}
+        dict={dict}
+      />
+    </>
+  );
+}
+
+/** La estrella con su cuenta. Sin sesión se ve la cuenta, pero no se puede marcar. */
+function StarButton({
+  row,
+  star,
+  signedIn,
+  onToggle,
+  labels,
+}: {
+  row: CardRow;
+  star: Pick<CardRow, "favorite" | "favorites">;
+  signedIn: boolean;
+  onToggle: () => void;
+  labels: BrowserLabels;
+}) {
+  const count = star.favorites > 0 ? <span className="text-[13px] tabular-nums">{star.favorites}</span> : null;
+  if (!signedIn) {
+    return count ? (
+      <span className="flex shrink-0 items-center gap-1 px-2 text-ink-soft" aria-label={labels.starCount.replace("{n}", String(star.favorites))}>
+        <span aria-hidden="true">☆</span>
+        {count}
+      </span>
+    ) : null;
+  }
+  return (
+    <button
+      type="button"
+      aria-pressed={star.favorite}
+      aria-label={(star.favorite ? labels.unstar : labels.star).replace("{name}", row.name)}
+      onClick={onToggle}
+      className={`flex shrink-0 cursor-pointer items-center gap-1 px-2 py-2 text-[18px] leading-none hover:text-oxblood focus-visible:text-oxblood ${
+        star.favorite ? "text-oxblood" : "text-ink-soft"
+      }`}
+    >
+      <span aria-hidden="true">{star.favorite ? "★" : "☆"}</span>
+      {count}
+    </button>
+  );
+}

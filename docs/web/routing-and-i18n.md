@@ -36,6 +36,7 @@ Funciones de `@repo/i18n` que se usan acá: `parsePath`, `canonicalizePath`, `lo
 | `/forge` | `/es/forja` | `/en/forge` | `/pt/forja` |
 | `/herbarium` | `/es/herbolario` | `/en/herbarium` | `/pt/herbario` |
 | `/arcana` | `/es/arcana` | `/en/arcana` | `/pt/arcana` |
+| `/feats` | `/es/dotes` | `/en/feats` | `/pt/talentos` |
 | `/bestiary` | `/es/bestiario` | `/en/bestiary` | `/pt/bestiario` |
 
 El segmento `dev` no está en la tabla `SEGMENTS`, así que queda igual en los tres idiomas. Los segmentos viejos del tomo "Civiles" (`civiles`, `civis`, `civilians`) se leen como `characters` en cualquier idioma, para que los links viejos sigan andando.

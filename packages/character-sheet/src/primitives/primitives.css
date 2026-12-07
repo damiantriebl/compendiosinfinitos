@@ -566,6 +566,22 @@
   opacity: 1;
 }
 
+/* «Ver» al final del nombre de un conjuro: un libro abierto, tenue hasta que se apunta. */
+.sheet-catalog__view {
+  z-index: 2;
+  opacity: 0.55;
+  transition: opacity 120ms;
+}
+.sheet-catalog__view:hover,
+.sheet-catalog__view:focus-visible {
+  opacity: 1;
+}
+.sheet-catalog__view::before {
+  inset: 22% 8%;
+  /* Dos hojas que se abren desde el lomo, con el canto de abajo curvado hacia el centro. */
+  clip-path: polygon(0 8%, 44% 0, 50% 14%, 56% 0, 100% 8%, 100% 92%, 56% 86%, 50% 100%, 44% 86%, 0 92%);
+}
+
 .sheet-catalog-popover {
   position: absolute;
   z-index: 30;
@@ -635,6 +651,7 @@
   .sheet-combo__list,
   .sheet-class-popover,
   .sheet-catalog__add,
+  .sheet-catalog__view,
   .sheet-catalog-popover {
     display: none;
   }

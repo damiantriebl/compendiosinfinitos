@@ -16,7 +16,9 @@ Todas las páginas viven bajo `app/[lang]/`. Comparten el layout raíz (`app/[la
 | `sign-in/page.tsx` | `/es/ingresar` | `/en/sign-in` | `/pt/entrar` | Dinámico (lee la sesión) | Ingresar / mi cuenta |
 | `forge/page.tsx` | `/es/forja` | `/en/forge` | `/pt/forja` | Estático | Tomo en preparación |
 | `herbarium/page.tsx` | `/es/herbolario` | `/en/herbarium` | `/pt/herbario` | Estático | Tomo en preparación |
-| `arcana/page.tsx` | `/es/arcana` | `/en/arcana` | `/pt/arcana` | Dinámico (lee la sesión y `searchParams`) | Tomo: mis tarjetas de conjuros y dotes |
+| `arcana/page.tsx` | `/es/arcana` | `/en/arcana` | `/pt/arcana` | Dinámico (lee la sesión y `searchParams`) | Tomo: buscador de conjuros (SRD, comunidad, favoritos y propios) |
+| `feats/page.tsx` | `/es/dotes` | `/en/feats` | `/pt/talentos` | Dinámico (lee la sesión y `searchParams`) | Tomo: buscador de dotes (SRD, comunidad, favoritas y propias) |
+| `spells/page.tsx` | `/es/conjuros` | `/en/spells` | `/pt/magias` | Redirige a `/arcana` con los mismos parámetros | — |
 | `bestiary/page.tsx` | `/es/bestiario` | `/en/bestiary` | `/pt/bestiario` | Estático | Tomo en preparación |
 | `sheet/page.tsx` | `/es/hoja` | `/en/sheet` | `/pt/ficha` | Redirección | Lleva a Personajes |
 | `sheet/primitives/page.tsx` | `/es/hoja/primitivas` | `/en/sheet/primitives` | `/pt/ficha/primitivas` | Estático | Desarrollo: muestrario |
@@ -66,27 +68,56 @@ Es **dinámica**: `getSessionUser` llama a `connection()` antes de leer la cooki
 
 El botón "Mi cuenta" de la cabecera lleva a esta misma página.
 
+## Conjuros: `app/[lang]/spells/`
+
+Solo redirige a Arcana, con los mismos parámetros: los links viejos a `/conjuros?clase=wizard` siguen andando.
+
 ## Arcana: `app/[lang]/arcana/`
 
-Las tarjetas de conjuros y dotes que escribe el usuario ([spec](../specs/user-cards.md)). Arriba, `TomeHero` con el
-ícono, el nombre y una bajada propia (`dict.cards.lede`). Abajo, según la sesión:
+El buscador de conjuros ([spec](../specs/user-cards.md#comunidad-y-favoritos)). Arriba, `TomeHero` con
+`dict.spells.lede`; abajo, el formulario de filtros y la lista.
 
-- **Sin sesión:** una tarjeta que invita a ingresar (`dict.cards.signInTitle`, `signInText`) con link a `/sign-in`.
-- **La API no responde:** `dict.library.apiDown` con un botón para reintentar.
-- **Con sesión:** `ArcanaShelf` (`shelf.tsx`, Client Component): una sección por tipo con «+ Nuevo conjuro» o
-  «+ Nueva dote» y la lista de tarjetas (`listLibrary(100, "spell")` y `listLibrary(100, "feat")`). Cada tarjeta
-  tiene «Editar» y «Eliminar», con la confirmación en el lugar, como en la biblioteca.
+- Los filtros son un formulario GET: `?q=` (nombre), `?origen=` (`todos`, `srd`, `comunidad`, `favoritos`, `mios`;
+  por defecto `todos`), `?clase=` (id en inglés, como `wizard`) y `?nivel=` (0–9). La API solo filtra por nivel máximo
+  (`nivel_max`), así que `listSpells` (`arcana/actions.ts`) descarta los niveles menores.
+- `favoritos` y `mios` sin sesión muestran una invitación a ingresar en lugar de la lista.
+- `card-browser.tsx` (`CardBrowser`) es la lista del cliente. La página la arma por nivel, en el orden de la API, con la
+  escuela a la derecha. Cada fila abre el `CardViewDialog`, con «Editar» y «Eliminar» si es propia. La estrella
+  (`setFavorite`) cambia en el momento y después relee la lista (`router.refresh()`); sin sesión solo se ve la cuenta.
+  «+ Nuevo conjuro» abre el `CardDialog`, que sin sesión invita a ingresar.
+- `?ver=spell-21` abre un conjuro para leerlo; `?editar=spell-1000003`, uno propio en el editor. Al cerrar se sacan
+  de la URL y quedan los filtros. Un `?ver=feat-…` o `?editar=feat-…` (link viejo) redirige al tomo de Dotes.
+- El header tiene un link a esta página («Conjuros»), junto a «Biblioteca».
 
-`?editar=spell-1000003` (`EDIT_PARAM` de `@repo/i18n`: `editar` o `edit`, que se acepta en cualquier idioma) abre esa
-tarjeta en el modal, si es propia. Lo usa la biblioteca para abrir una tarjeta; al cerrar, la URL vuelve a
-`/arcana`.
+## Dotes: `app/[lang]/feats/`
+
+El buscador de dotes, igual que Arcana ([spec](../specs/user-cards.md#comunidad-y-favoritos)). Arriba, `TomeHero` con
+`dict.feats.lede`; abajo, el formulario de filtros y la lista.
+
+- Los filtros son un formulario GET: `?q=` (nombre), `?origen=` (los mismos valores que en Arcana) y `?categoria=`
+  (`origin`, `general`, `fighting_style` o `epic_boon`). `listFeats` (`arcana/actions.ts`) los pasa tal cual a la API.
+- El filtro de origen se rotula «Fuente» («Source», «Fonte»): «Origen» ya es una categoría de dote.
+- La lista es el mismo `CardBrowser`, con una sección por categoría en el orden de `FEAT_CATEGORIES`. La API ordena
+  por id: agrupar en la página deja las dotes propias (ids altos) en su categoría y no todas al final.
+- Lo demás es como en Arcana: `favoritos` y `mios` sin sesión invitan a ingresar, la estrella, leer, editar y borrar.
+
+### Lo que comparten Arcana y Dotes
+
+`?ver=spell-21` (`VIEW_PARAM` de `@repo/i18n`: `ver` o `view`) abre esa tarjeta para leerla, también si es de la SRD.
+La biblioteca lo usa para abrir una tarjeta. `?editar=spell-1000003` (`EDIT_PARAM`: `editar` o `edit`) la abre en el
+editor, si es propia. Los dos nombres se aceptan en cualquier idioma. Al cerrar se sacan de la URL y quedan los
+filtros. Si el parámetro es del otro tipo, la página redirige al tomo que le corresponde (`redirectMisplacedParam`): un
+link viejo `/arcana?editar=feat-3` termina en `/dotes?editar=feat-3`, y `/dotes?ver=spell-21` en Arcana.
 
 | Archivo | Qué tiene |
 | --- | --- |
-| `page.tsx` | Server Component: sesión, listas y `?editar=` |
-| `shelf.tsx` | `ArcanaShelf`: la grilla, abrir, editar y borrar (`deleteItem` de `library/actions.ts`). Después de guardar, `router.refresh()` |
+| `page.tsx` | Arcana: sesión, filtros, `listSpells`, las secciones por nivel, `?ver=` y `?editar=`. La de Dotes (`feats/page.tsx`) es igual, con `listFeats` y las secciones por categoría |
+| `browser-page.tsx` | Lo que comparten las dos páginas: `FilterForm` (nombre, origen y los filtros propios como `children`), `SignInNotice`, `ApiDownNotice`, `toRow`, `parseOrigin` y `redirectMisplacedParam` |
+| `card-browser.tsx` | `CardBrowser`: la lista de Arcana y de Dotes, por secciones, con estrella, leer, editar y borrar (`deleteItem` de `library/actions.ts`) |
 | `card-editor.tsx` | `CardDialog`: el modal con la tarjeta, sobre el `Dialog` de `@repo/ui`. Lo usan Arcana y la hoja de `/personajes` (el «+ Crear» del buscador). Sin sesión muestra la invitación a ingresar |
-| `actions.ts` | Server Actions: `searchCatalog`, `readCard`, `readCatalogEntry` y `saveCard`, con `apiFetch`. Los errores 401, 404, 409 y 422 se traducen a mensajes por idioma |
+| `card-view.tsx` | `CardViewDialog`: la tarjeta para leer, con el mismo aspecto que el editor. Recibe `load` para leerla (`readCard`, o `readSharedSpell` en un link compartido) y, en Arcana y Dotes, `onEdit` y `onDelete`. Lo usan Arcana, `/personajes` y la hoja compartida (el «Ver» de las filas de conjuros) |
+| `card-parts.tsx` | `Cell` y `machineLabel`: las piezas que comparten el editor y la vista |
+| `actions.ts` | Server Actions: `searchCatalog`, `readCard`, `readSharedSpell`, `readCatalogEntry`, `saveCard`, `listSpells`, `listFeats` y `setFavorite`, con `apiFetch`. Los errores 401, 404, 409 y 422 se traducen a mensajes por idioma |
 
 Los tipos de la tarjeta, los topes de cada campo (los mismos que la API) y `cardParam`/`parseCardParam` están en
 `apps/web/lib/cards.ts`.

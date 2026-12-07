@@ -10,8 +10,8 @@ Todas reusan la etapa 1: el generador de un personaje es la pieza que después s
 como tool.
 
 :::note Estado
-Las etapas 1 y 2 están implementadas; la 3 y la 4 son diseño. El catálogo todavía es chico: 23 conjuros de nivel 0 a 3
-y 8 dotes.
+Las etapas 1 y 2 están implementadas; la 3 y la 4 son diseño. El catálogo es la SRD 5.2.1 entera: 338 conjuros y
+17 dotes.
 :::
 
 ## Resumen

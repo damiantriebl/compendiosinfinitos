@@ -5,6 +5,7 @@ import { Creature } from "./creature";
 import { Dice, mulberry32 } from "./dice";
 import { Monster, type MonsterPayload } from "./monster";
 import { PayloadError, readSize } from "./normalize";
+import { spellRowId } from "./refs";
 import { SUBCLASS_OPTIONS_PREFIX, sheetOptions } from "./sheet-options";
 import { BACKGROUNDS, CLASSES, SRD_CLASS_IDS, SUBCLASSES, classNames } from "./tables";
 
@@ -535,6 +536,15 @@ describe("Payload v1: refs, overrides and traits", () => {
     const saved = Character.fromSheetValues(renamed, "es", catalog).toJSON();
     expect(saved.spells).toEqual([{ name: "Bola casera", lvl: 3 }]);
     expect(saved.feats).toEqual([{ name: "Cazadora", desc: "Otra." }]);
+  });
+
+  it("a row points to its ref while the name matches; otherwise to the name in the catalog", () => {
+    const spells = { 21: { name: "Bola de fuego", lvl: 3 }, 1000001: { name: "Bola de fuego", lvl: 4 }, 1000002: { name: "Bola helada", lvl: 3 } };
+    expect(spellRowId(spells, 1000001, "bola  de Fuego")).toBe(1000001);
+    expect(spellRowId(spells, 1000001, "Bola helada")).toBe(1000002);
+    expect(spellRowId(spells, undefined, "Bola de fuego")).toBe(21);
+    expect(spellRowId(spells, 1000001, "Bola casera")).toBeUndefined();
+    expect(spellRowId(undefined, 21, "Bola de fuego")).toBeUndefined();
   });
 
   it("broken refs JSON is ignored", () => {

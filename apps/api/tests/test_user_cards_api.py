@@ -102,14 +102,19 @@ def test_created_spell_takes_id_from_card_range_and_is_mine(client):
     }
 
 
-def test_srd_spell_detail_leaves_unknown_fields_empty(client, seeded):
+def test_srd_spell_detail_brings_the_full_srd_card(client, seeded):
     detail = client.get("/conjuros/21", params={"locale": "es"}).json()
     assert detail["mine"] is False
     assert detail["locale"] is None
-    # El seed no trae duración ni componentes: `null` es "no cargado", no `false`.
-    assert detail["duration"] is None
-    assert detail["verbal"] is None
-    assert detail["somatic"] is None
+    # El seed trae la tarjeta entera de la SRD 5.2.1, con los textos traducidos al español.
+    assert detail["duration"] == "Instantáneo"
+    assert detail["verbal"] is True
+    assert detail["somatic"] is True
+    assert detail["material_text"] == "una bolita de guano de murciélago y azufre"
+    assert "8d6 de daño de fuego" in detail["description"]
+    # Lo que no tiene traducción cae al inglés: el portugués todavía no tiene los materiales.
+    pt = client.get("/conjuros/21", params={"locale": "pt"}).json()
+    assert pt["material_text"] == "a ball of bat guano and sulfur"
 
 
 def test_srd_range_and_card_range_cannot_mix(session, client):
@@ -132,7 +137,10 @@ def test_search_finds_srd_and_my_cards_ignoring_case_and_accents(client, seeded)
     body = client.get("/conjuros", params={"q": "BOLA", "locale": "es"}).json()
     by_name = {s["name"]: s for s in body}
     assert by_name["Bola de fuego"]["mine"] is False
-    assert by_name["Bola helada"] == {"id": mine["id"], "level": 3, "name": "Bola helada", "school": "evocation", "mine": True}
+    assert by_name["Bola helada"] == {
+        "id": mine["id"], "level": 3, "name": "Bola helada", "school": "evocation", "mine": True,
+        "published": False, "favorites": 0, "favorite": False,
+    }
     assert [(s["level"], s["id"]) for s in body] == sorted((s["level"], s["id"]) for s in body)
     assert {s["name"] for s in client.get("/conjuros", params={"q": "orientacion", "locale": "es"}).json()} == {"Orientación"}
 
@@ -156,7 +164,7 @@ def test_anonymous_search_sees_only_srd_without_asking_for_the_verifier(client, 
     _anonymous(verifier_fails=True)
     response = client.get("/conjuros", params={"q": "bola", "locale": "es"})
     assert response.status_code == 200, response.text
-    assert {s["name"] for s in response.json()} == {"Bola de fuego"}
+    assert {s["name"] for s in response.json()} == {"Bola de fuego", "Bola de fuego de explosión retardada"}
 
 
 # ── Aislamiento entre usuarios ──────────────────────────────
@@ -193,6 +201,46 @@ def test_shared_character_shows_its_owner_cards(client, seeded, valid_payload):
     _anonymous()
     shared = client.get(f"/compartidos/{token}").json()
     assert shared["catalog"]["spells"][str(card["id"])]["name"] == "Bola helada"
+
+
+def _share(client, payload: dict) -> str:
+    created = client.post("/personajes", json={"payload": payload, "locale": "es"}).json()
+    return client.post(f"/personajes/{created['id']}/compartir").json()["share_token"]
+
+
+def test_shared_character_opens_its_spells_in_full(client, seeded, valid_payload):
+    card = _create(client, "/conjuros", _spell())
+    token = _share(client, {**valid_payload, "cls": "wizard", "spells": [21, card["id"]]})
+    _anonymous()
+    own = client.get(f"/compartidos/{token}/conjuros/{card['id']}")
+    assert own.status_code == 200, own.text
+    # La tarjeta entera, aunque quien mira no sea el dueño (y por eso no es "mía").
+    assert own.json() == {
+        **own.json(),
+        "name": "Bola helada",
+        "description": "Una esfera de escarcha estalla en un punto que elijas.",
+        "higher_levels": "El daño aumenta 1d6 por cada nivel de espacio por encima del 3.",
+        "material_text": "una bola de nieve",
+        "classes": ["sorcerer", "wizard"],
+        "mine": False,
+    }
+    srd = client.get(f"/compartidos/{token}/conjuros/21", params={"locale": "en"}).json()
+    assert srd["id"] == 21
+    assert srd["description"]
+
+
+def test_shared_spell_opens_only_what_the_character_uses(client, seeded, valid_payload, login_as):
+    foreign = _create(client, "/conjuros", _spell(name="Secreta"))
+    login_as()
+    unused = _create(client, "/conjuros", _spell(name="Guardada"))
+    # Un payload armado a mano con el id de una tarjeta ajena: el link no la deja ver.
+    token = _share(client, {**valid_payload, "cls": "wizard", "spells": [21, foreign["id"]]})
+    _anonymous()
+    assert client.get(f"/compartidos/{token}/conjuros/{foreign['id']}").status_code == 404
+    assert client.get(f"/compartidos/{token}/conjuros/{unused['id']}").status_code == 404
+    # De la SRD también, solo los del personaje.
+    assert client.get(f"/compartidos/{token}/conjuros/1").status_code == 404
+    assert client.get("/compartidos/no-existe-este-token/conjuros/21").status_code == 404
 
 
 # ── Escritura ───────────────────────────────────────────────
@@ -279,6 +327,18 @@ def test_feat_card_round_trip_and_search(client, seeded):
     assert found == {"Cazador de dragones": True}
     srd = client.get("/dotes", params={"q": "alert", "locale": "en"}).json()
     assert [(f["name"], f["mine"]) for f in srd] == [("Alert", False)]
+
+
+def test_character_catalog_puts_each_feat_on_one_line(client, seeded, valid_payload):
+    # La hoja guarda una dote por línea: un párrafo la partiría en varias. El detalle conserva los párrafos.
+    card = _create(client, "/dotes", _feat(description="Primer beneficio.\n\nSegundo beneficio.\n"))
+    created = client.post("/personajes", json={"payload": {**valid_payload, "feats": [1, card["id"]]}, "locale": "en"}).json()
+    feats = client.get(f"/personajes/{created['id']}").json()["catalog"]["feats"]
+    assert feats[str(card["id"])]["desc"] == "Primer beneficio. Segundo beneficio."
+    assert feats["1"]["name"] == "Alert"
+    assert "\n" not in feats["1"]["desc"]
+    detail = client.get("/dotes/1", params={"locale": "en"}).json()
+    assert "\n\nInitiative Swap." in detail["description"]
 
 
 def test_create_feat_validates_category(client):

@@ -74,7 +74,7 @@ Ningún componente del navegador hace `fetch` a FastAPI. Todo pasa por Server Ac
 | Tipo | Cómo se reconoce | Archivos | Qué puede hacer |
 | --- | --- | --- | --- |
 | Server Component | Sin directiva (es lo que se asume) | `layout.tsx`, todas las `page.tsx`, `_compendium/frame.tsx`, `_compendium/tome-page.tsx`, `_compendium/decorations.tsx`, `_compendium/tomes.tsx` | Leer el idioma (`getLocale`), cargar diccionarios, leer cookies (solo `sign-in/page.tsx` vía `getSessionUser`) |
-| Client Component | `"use client"` arriba de todo | `characters/characters.tsx`, `sign-in/sign-in-form.tsx`, `_compendium/account-link.tsx`, `_compendium/header-bar.tsx`, `_compendium/language-switcher.tsx`, `sheet/dev/header/header-dev.tsx`, `arcana/shelf.tsx`, `arcana/card-editor.tsx`, `lib/auth/client.ts` | Estado, efectos, eventos. Reciben idioma y textos por props |
+| Client Component | `"use client"` arriba de todo | `characters/characters.tsx`, `sign-in/sign-in-form.tsx`, `_compendium/account-link.tsx`, `_compendium/header-bar.tsx`, `_compendium/language-switcher.tsx`, `sheet/dev/header/header-dev.tsx`, `arcana/card-browser.tsx`, `arcana/card-editor.tsx`, `lib/auth/client.ts` | Estado, efectos, eventos. Reciben idioma y textos por props |
 | Server Action | `"use server"` arriba del archivo | `characters/generate.ts` (solo `fetchQuota`), `characters/actions.ts`, `arcana/actions.ts`, `sign-in/actions.ts` | Corren en el servidor cuando el cliente las llama. Acá viven las llamadas a Neon Auth y a FastAPI |
 | Route Handler | `route.ts` | `app/api/auth/[...path]/route.ts`, `app/api/characters/generate/route.ts` | Reenvía `/api/auth/*` a Neon Auth. `POST /api/characters/generate` genera un personaje y reenvía el stream SSE de FastAPI: una Server Action devuelve un solo valor al final, y la hoja se llena mientras el modelo escribe. Como no trae la defensa contra CSRF de las acciones, pide cuerpo JSON y `Origin` del mismo host |
 | Proxy | `proxy.ts` en la raíz de la app | `proxy.ts` | Corre antes de cada pedido que no sea `_next`, `api` ni archivo con extensión |
@@ -186,7 +186,7 @@ Todos los archivos que `git ls-files apps/web` lista (69).
 | `apps/web/playwright.config.ts` | [Tests end-to-end](./testing.md) |
 | `apps/web/proxy.ts` | [Rutas e idiomas](./routing-and-i18n.md) |
 | `apps/web/lib/api.ts` | [Autenticación](./auth.md) |
-| `apps/web/lib/cards.ts` | [Páginas y rutas](./pages.md#arcana-applangarcana) |
+| `apps/web/lib/cards.ts` | [Páginas y rutas](./pages.md#dotes-applangfeats) |
 | `apps/web/lib/auth/client.ts` | [Autenticación](./auth.md) |
 | `apps/web/lib/auth/server.ts` | [Autenticación](./auth.md) |
 | `apps/web/app/api/auth/[...path]/route.ts` | [Autenticación](./auth.md) |
@@ -207,10 +207,12 @@ Todos los archivos que `git ls-files apps/web` lista (69).
 | `apps/web/app/[lang]/_compendium/language-switcher.tsx` | [Layout y componentes](./layout-components.md) |
 | `apps/web/app/[lang]/_compendium/tome-page.tsx` | [Layout y componentes](./layout-components.md) |
 | `apps/web/app/[lang]/_compendium/tomes.tsx` | [Layout y componentes](./layout-components.md) |
-| `apps/web/app/[lang]/arcana/actions.ts` | [Páginas y rutas](./pages.md#arcana-applangarcana) |
-| `apps/web/app/[lang]/arcana/card-editor.tsx` | [Páginas y rutas](./pages.md#arcana-applangarcana) |
+| `apps/web/app/[lang]/arcana/actions.ts` | [Páginas y rutas](./pages.md#dotes-applangfeats) |
+| `apps/web/app/[lang]/arcana/card-editor.tsx` | [Páginas y rutas](./pages.md#dotes-applangfeats) |
 | `apps/web/app/[lang]/arcana/page.tsx` | [Páginas y rutas](./pages.md#arcana-applangarcana) |
-| `apps/web/app/[lang]/arcana/shelf.tsx` | [Páginas y rutas](./pages.md#arcana-applangarcana) |
+| `apps/web/app/[lang]/arcana/card-browser.tsx` | [Páginas y rutas](./pages.md#arcana-applangarcana) |
+| `apps/web/app/[lang]/arcana/browser-page.tsx` | [Páginas y rutas](./pages.md#lo-que-comparten-arcana-y-dotes) |
+| `apps/web/app/[lang]/feats/page.tsx` | [Páginas y rutas](./pages.md#dotes-applangfeats) |
 | `apps/web/app/[lang]/bestiary/page.tsx` | [Páginas y rutas](./pages.md) |
 | `apps/web/app/[lang]/forge/page.tsx` | [Páginas y rutas](./pages.md) |
 | `apps/web/app/[lang]/herbarium/page.tsx` | [Páginas y rutas](./pages.md) |

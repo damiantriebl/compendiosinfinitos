@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { FEAT_REFS_KEY, SPELL_REFS_KEY, type CatalogHit, type CatalogPicker } from "../catalog";
+import { FEAT_REFS_KEY, SPELL_REFS_KEY, type CatalogHit, type CatalogPicker, type CatalogViewer } from "../catalog";
 import { FIELDS_BY_KEY } from "../generated/fields.gen";
 import { accessibleName } from "../localization";
 import { WithSheet } from "../primitives/test-utils";
@@ -136,6 +136,66 @@ describe("spell name with a catalog picker", () => {
     renderSpellName(fakePicker({ search: vi.fn(async () => Promise.reject(new Error("red"))) }));
     fireEvent.change(spellInput(), { target: { value: "algo" } });
     expect((await screen.findAllByRole("option")).map((o) => o.textContent)).toEqual(["+ Crear conjuro «algo»"]);
+  });
+});
+
+describe("view button on a spell row", () => {
+  /** Como el de la web: la referencia vale mientras el nombre sea el de ese id; si no, busca el nombre. */
+  const CATALOG: Record<number, string> = { 21: "Bola de fuego", 1000001: "Bola helada" };
+  function fakeViewer(): CatalogViewer {
+    return {
+      spellId: vi.fn((name: string, ref: number | undefined) => {
+        if (ref !== undefined && CATALOG[ref] === name) return ref;
+        const hit = Object.entries(CATALOG).find(([, n]) => n === name);
+        return hit && Number(hit[0]);
+      }),
+      open: vi.fn(),
+    };
+  }
+  const chosen = { "cantrips_and_spells.1.name": "Bola helada", [SPELL_REFS_KEY]: JSON.stringify({ 1: 1000001 }) };
+
+  function renderRow(viewer?: CatalogViewer, { initial = chosen, readOnly = false, picker = fakePicker() }: { initial?: SheetValues; readOnly?: boolean; picker?: CatalogPicker } = {}) {
+    render(
+      <WithSheet initial={initial} readOnly={readOnly} catalogPicker={picker} catalogViewer={viewer}>
+        {renderSpells(NAME, "es")}
+      </WithSheet>,
+    );
+  }
+
+  it("a row that points to a spell has a button that opens it", () => {
+    const viewer = fakeViewer();
+    renderRow(viewer);
+    fireEvent.click(screen.getByRole("button", { name: "Ver «Bola helada»" }));
+    expect(viewer.spellId).toHaveBeenCalledWith("Bola helada", 1000001);
+    expect(viewer.open).toHaveBeenCalledWith("spell", 1000001);
+  });
+
+  it("typing another name over the row hides the button", () => {
+    renderRow(fakeViewer());
+    fireEvent.change(spellInput(), { target: { value: "Bola casera" } });
+    expect(screen.queryByRole("button", { name: /^Ver/ })).toBeNull();
+  });
+
+  it("no button without a viewer, or on an empty row", () => {
+    renderRow(undefined);
+    expect(screen.queryByRole("button", { name: /^Ver/ })).toBeNull();
+    cleanup();
+    const viewer = fakeViewer();
+    renderRow(viewer, { initial: {} });
+    expect(screen.queryByRole("button", { name: /^Ver/ })).toBeNull();
+    expect(viewer.spellId).not.toHaveBeenCalled();
+  });
+
+  it("read-only sheets (a shared link) keep the button", () => {
+    const viewer = fakeViewer();
+    renderRow(viewer, { readOnly: true, picker: undefined });
+    fireEvent.click(screen.getByRole("button", { name: "Ver «Bola helada»" }));
+    expect(viewer.open).toHaveBeenCalledWith("spell", 1000001);
+  });
+
+  it("the name leaves room for the button", () => {
+    renderRow(fakeViewer(), { readOnly: true, picker: undefined });
+    expect(screen.getByRole("textbox", { name: accessibleName(NAME, "es") }).style.paddingRight).not.toBe("");
   });
 });
 

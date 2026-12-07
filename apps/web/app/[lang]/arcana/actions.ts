@@ -8,8 +8,10 @@ import {
   cardInfo,
   toHit,
   type CardKind,
+  type CardOrigin,
   type CardSummary,
   type FeatCard,
+  type FeatCategory,
   type FeatCardInput,
   type SpellCard,
   type SpellCardInput,
@@ -92,6 +94,18 @@ export async function readCard(kind: CardKind, id: number, locale: Locale): Prom
   return readJson<SpellCard | FeatCard>(`${CARD_API[kind]}/${id}?locale=${asLocale(locale)}`);
 }
 
+/** Los tokens de compartir: los mismos topes que `GET /compartidos/{token}` de la API. */
+const SHARE_TOKEN = /^[\w-]{8,32}$/;
+
+/**
+ * Un conjuro entero de un personaje compartido, para quien abre el link (sin sesión). La API solo da los que el
+ * personaje usa, de la SRD o de su dueño. `null` si no está o la API no responde.
+ */
+export async function readSharedSpell(token: string, id: number, locale: Locale): Promise<SpellCard | null> {
+  if (typeof token !== "string" || !SHARE_TOKEN.test(token) || !isId(id)) return null;
+  return readJson<SpellCard>(`/compartidos/${token}/conjuros/${id}?locale=${asLocale(locale)}`);
+}
+
 /** Lo que va a la hoja para un resultado elegido. */
 export async function readCatalogEntry(kind: CardKind, id: number, locale: Locale): Promise<CatalogInfo | null> {
   const card = await readCard(kind, id, locale);
@@ -129,4 +143,82 @@ export async function saveCard(
   }
   const card = (await res.json()) as SpellCard | FeatCard;
   return { ok: true, id: card.id, info: cardInfo(kind, card), card };
+}
+
+export interface SpellListFilters {
+  q?: string;
+  /** Id de clase en inglés (`wizard`). */
+  classId?: string;
+  /** Nivel exacto, 0–9. La API solo filtra por máximo: el mínimo se aplica acá. */
+  level?: number;
+  /** `todos` (SRD, propias y publicadas) si falta. */
+  origin?: CardOrigin;
+}
+
+/**
+ * Una lista de tarjetas filtrada por origen (`todos` si falta) y por nombre, más los filtros propios del tipo
+ * (`extra`). Sin `limite`: la API devuelve todo (la SRD son 338 conjuros y 17 dotes, más hasta 500 tarjetas propias).
+ * `null` si la API no responde.
+ */
+async function listCards(
+  kind: CardKind,
+  common: { q?: string; origin?: CardOrigin },
+  extra: Record<string, string | undefined>,
+  locale: Locale,
+): Promise<CardSummary[] | null> {
+  const params = new URLSearchParams({ locale: asLocale(locale), origen: common.origin ?? "todos" });
+  const q = common.q?.trim().slice(0, 80);
+  if (q) params.set("q", q);
+  for (const [key, value] of Object.entries(extra)) if (value !== undefined) params.set(key, value);
+  let res: Response;
+  try {
+    res = await apiFetch(`${CARD_API[kind]}?${params}`);
+  } catch (error) {
+    if (error instanceof ApiUnreachable) return null;
+    throw error;
+  }
+  return res.ok ? ((await res.json()) as CardSummary[]) : null;
+}
+
+/**
+ * Los conjuros de Arcana, filtrados por origen: la SRD, los publicados por la comunidad, mis favoritos o los míos, en el
+ * orden de la API (nivel, id). `null` si la API no responde.
+ */
+export async function listSpells(filters: SpellListFilters, locale: Locale): Promise<CardSummary[] | null> {
+  const { level } = filters;
+  const spells = await listCards(
+    "spell",
+    filters,
+    { clase: filters.classId, nivel_max: level === undefined ? undefined : String(level) },
+    locale,
+  );
+  return spells && level !== undefined ? spells.filter((s) => "level" in s && s.level === level) : spells;
+}
+
+export interface FeatListFilters {
+  q?: string;
+  /** `origin`, `general`, `fighting_style` o `epic_boon`. */
+  category?: FeatCategory;
+  /** `todos` (SRD, propias y publicadas) si falta. */
+  origin?: CardOrigin;
+}
+
+/** Las dotes del tomo de Dotes, con los mismos orígenes que `listSpells`, en el orden de la API (id). */
+export async function listFeats(filters: FeatListFilters, locale: Locale): Promise<CardSummary[] | null> {
+  return listCards("feat", filters, { categoria: filters.category }, locale);
+}
+
+/**
+ * Pone o saca la estrella de una tarjeta (`PUT`/`DELETE …/favorito`). `false` si no se pudo: sin sesión, la tarjeta ya
+ * no se puede ver o la API no responde.
+ */
+export async function setFavorite(kind: CardKind, id: number, on: boolean): Promise<boolean> {
+  if (!isKind(kind) || !isId(id) || typeof on !== "boolean") return false;
+  try {
+    const res = await apiFetch(`${CARD_API[kind]}/${id}/favorito`, { method: on ? "PUT" : "DELETE" });
+    return res.ok;
+  } catch (error) {
+    if (error instanceof ApiUnreachable) return false;
+    throw error;
+  }
 }

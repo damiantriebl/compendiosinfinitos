@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Bodoni_Moda, Courier_Prime, EB_Garamond } from "next/font/google";
 import { ParchmentFilters } from "@repo/ui/components/parchment-filters";
 import { Texture } from "./_compendium/decorations";
+import { ForeignServiceWorkerCleanup } from "./_compendium/foreign-service-worker";
 import { Footer, Header } from "./_compendium/frame";
 import { getDictionary, getLocale } from "./dictionaries";
 import "./globals.css";
@@ -41,6 +42,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
     <html lang={HTML_LANG[locale]} className={`${bodoni.variable} ${garamond.variable} ${courier.variable}`}>
       <body>
+        <ForeignServiceWorkerCleanup />
         <div className="ci-frame">
           <ParchmentFilters />
           <Texture layer="stains" />

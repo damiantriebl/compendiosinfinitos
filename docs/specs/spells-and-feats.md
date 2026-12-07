@@ -117,18 +117,23 @@ Detalle en [etapa 2](../ai/stages.md#etapa-2-conjuros-y-dotes-por-id).
 
 ## Seed (datos de ejemplo en `dev`)
 
-- `apps/api/seeds/spells.json`: 23 conjuros de la SRD 5.2 con ids fijos (7 trucos, 10 de nivel 1, 3 de nivel 2 y 3 de
-  nivel 3), que cubren:
-  - las clases del seed de personajes (druida, mago, explorador, clérigo) y las otras cuatro lanzadoras;
-  - dos rituales y ocho de concentración.
-- `apps/api/seeds/feats.json`: 8 dotes:
+- `apps/api/seeds/spells.json`: los 338 conjuros de la SRD 5.2.1, sacados del PDF oficial (CC-BY-4.0) con
+  `apps/api/scripts/srd/` (ver su README).
+  - Cada conjuro trae stats completos, texto, «a niveles superiores» y clases.
+  - Los ids 1–23 son los del seed original y no cambian. Los demás siguen en orden alfabético inglés.
+  - En español, todo traducido: el texto, «a niveles superiores» y los materiales salen de
+    `scripts/srd/spell_texts_es.json`. En portugués están los nombres, el tiempo de lanzamiento, el alcance y la
+    duración. El texto sigue en inglés, salvo los resúmenes de los 23 originales.
+- `apps/api/seeds/feats.json`: las 17 dotes de la SRD 5.2.1:
   - 4 de origen: Alert, Magic Initiate, Savage Attacker, Skilled;
   - 2 generales: Ability Score Improvement, Grappler;
-  - 2 de estilo de combate: Archery, Defense.
+  - 4 de estilo de combate: Archery, Defense, Great Weapon Fighting, Two-Weapon Fighting;
+  - 7 dones épicos (Boon of …).
+  - El texto en inglés (descripción, un párrafo por beneficio, y requisito) sale del PDF con
+    `scripts/srd/build_feat_seed.py`. En es/pt son resúmenes del proyecto.
 - `pnpm --filter @repo/api db:seed` carga conjuros y dotes. Es un upsert por id (idempotente), solo contra `dev`, y no
   toca las tarjetas de los usuarios. El seed de personajes de [characters-web-api](characters-web-api.md) todavía no
   existe.
-- La importación completa de la SRD (cerca de 340 conjuros) es otra tarea, con su propio script.
 
 ## Tests
 
@@ -174,8 +179,9 @@ Detalle en [etapa 2](../ai/stages.md#etapa-2-conjuros-y-dotes-por-id).
 - **Ids viejos en texto (`"sp_fire_bolt"`):** se cortaron. El esquema acepta solo enteros (`minimum: 1`) u homebrew
   en línea; `"3"` y `0` se rechazan (`test_character_rejects_text_uids_and_zero`). El lector de `@repo/rules` es más
   tolerante: lee `"3"` como 3.
-- **Descripciones de la SRD:** en el seed son resúmenes, de unos 200 caracteres; el texto completo llega con la
-  importación de la SRD. Al modelo nunca se le pasan; solo `id:nombre(nivel)`.
+- **Descripciones de la SRD:** el texto completo de la SRD 5.2.1, en inglés y en español (traducción del proyecto,
+  con voseo y los términos de `docs/glossary.md`). En portugués solo los 23 conjuros originales tienen un resumen de
+  unos 200 caracteres. Al modelo nunca se le pasan; solo `id:nombre(nivel)`.
 
 ## Pendiente
 

@@ -18,6 +18,7 @@ Los componentes base (botones, tarjetas, separador, menú desplegable, drawer, i
 | `language-switcher.tsx` | Client Component | `LanguageSwitcher` | `Header` |
 | `account-link.tsx` | Client Component | `AccountLink` | `Header` |
 | `decorations.tsx` | Componentes sin estado (sirven en servidor y cliente) | `Texture`, `WavyRule`, `Waves` | `layout.tsx`, `page.tsx`, `frame.tsx`, `tome-page.tsx`, `characters.tsx` |
+| `foreign-service-worker.tsx` | Client Component | `ForeignServiceWorkerCleanup` | `layout.tsx`. Compendios no usa service workers: si aparece uno en el origen (de otra app que corrió en `localhost:3000`), lo desregistra, borra Cache Storage y recarga una vez. Sin esto, un service worker ajeno con cache-first sobre `/_next/static` servía CSS de otra versión |
 | `tome-page.tsx` | Server Component | `TomePage`, `TomeHero`, `tomeMetadata` | `forge`, `herbarium`, `bestiary` (`TomePage`) y `arcana` (`TomeHero`) |
 | `tomes.tsx` | Datos | `TomeId`, `Tome`, `TOMES`, `TOMES_WITH_GENERIC_PAGE` | `frame.tsx`, `page.tsx`, `tome-page.tsx` |
 | `fill.ts` | Función pura | `fill` | `sheet/primitives/page.tsx` |
@@ -109,7 +110,7 @@ Cada tomo tiene su carpeta estática que reexporta esto con su id. No se usa un 
 
 | Export | Qué es |
 | --- | --- |
-| `TomeId` | `"characters"`, `"forge"`, `"herbarium"`, `"arcana"` o `"bestiary"`. Es el segmento canónico de la ruta y la clave en `dict.tomes` |
+| `TomeId` | `"characters"`, `"forge"`, `"herbarium"`, `"arcana"`, `"feats"` o `"bestiary"`. Es el segmento canónico de la ruta y la clave en `dict.tomes` |
 | `Tome` | `{ id, tilt, icon, featured?, hasOwnPage? }`. `tilt` es el leve giro de la tarjeta (`"-0.5deg"`…), `icon` un SVG de trazo, `featured` marca el tomo principal y `hasOwnPage` el que tiene página propia |
 | `TOMES` | Los cinco tomos en orden. Solo `characters` tiene `featured`; `characters` y `arcana` tienen `hasOwnPage` |
 | `TOMES_WITH_GENERIC_PAGE` | `TOMES` sin los que tienen página propia: los tres que usan `TomePage` |
