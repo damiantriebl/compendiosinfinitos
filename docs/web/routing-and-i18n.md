@@ -182,7 +182,7 @@ Las URLs de `alternates` son relativas y el layout no define `metadataBase`. Nex
 
 ## Los diccionarios JSON
 
-Los tres archivos tienen 412 líneas y exactamente las mismas claves. El tipo `Dictionary` sale de `es.json`, y el mapa `dictionaries: Record<Locale, () => Promise<Dictionary>>` obliga a que `en.json` y `pt.json` lo cumplan: **si a uno le falta una clave, falla la compilación**. Una clave de más no falla (TypeScript no controla claves sobrantes en un JSON importado).
+Los tres archivos tienen 425 líneas y exactamente las mismas claves. El tipo `Dictionary` sale de `es.json`, y el mapa `dictionaries: Record<Locale, () => Promise<Dictionary>>` obliga a que `en.json` y `pt.json` lo cumplan: **si a uno le falta una clave, falla la compilación**. Una clave de más no falla (TypeScript no controla claves sobrantes en un JSON importado).
 
 | Sección | Contenido | Quién la lee |
 | --- | --- | --- |
@@ -193,7 +193,7 @@ Los tres archivos tienen 412 líneas y exactamente las mismas claves. El tipo `D
 | `home` | Textos de la portada, incluidas las dos criaturas de muestra (`lamplighter`, `ashwalker`) | `page.tsx` |
 | `tome` | Página "En preparación" | `tome-page.tsx` |
 | `signIn` | Formulario de ingreso | `sign-in/page.tsx` y `sign-in-form.tsx` |
-| `characters` | Página de personajes, drawer del generador (`drawer`, con `drawer.stages`: lo que muestra el encabezado mientras genera) y rótulos de opciones (`options.setting`, `options.disposition`, `options.age`, `options.tone`) | `characters/page.tsx` y `characters.tsx` |
+| `characters` | Página de personajes, drawer del generador (`drawer`, con `drawer.stages`: lo que muestra el encabezado mientras genera; `drawer.equipment`, `drawer.backstory` y `drawer.extendedHint`: los selects de equipo y largo de la historia y su aviso de la tercera hoja) y rótulos de opciones (`options.setting`, `options.disposition`, `options.age`, `options.equipment`, `options.backstory`, `options.tone`) | `characters/page.tsx` y `characters.tsx` |
 | `sheetDev` | Títulos de las páginas de desarrollo, valores de ejemplo (`sample`) y rótulos del muestrario (`primitives`) | `sheet/primitives/page.tsx`, `sheet/dev/*` |
 
 Los textos con huecos usan `{clave}` (`"Éxito {n}"`) y se completan con `fill` de `_compendium/fill.ts`.

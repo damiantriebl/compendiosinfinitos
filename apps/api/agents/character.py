@@ -21,6 +21,7 @@ from pydantic import BaseModel, Field
 
 from payloads import validation_errors
 
+from .loot import BackstoryLength, EquipmentLevel, is_extended, place_loot, roll_loot
 from .models import TRANSIENT_ERRORS, build_chat_model
 from .partial import PartialJson
 from .schemas import drop_nulls, llm_schema
@@ -34,15 +35,15 @@ MAX_ATTEMPTS = 2
 # Por debajo del corte de la web (90 s): así el que corta es la API, y devuelve el cupo.
 GENERATION_TIMEOUT_SECONDS = 80
 
-# Lo que el modelo no completa: `v` lo pone el código, `over` es para valores fijados a mano, y conjuros y dotes los
-# elige el segundo paso (`choices.py`), de una lista de ids.
-LLM_OMIT = ("v", "over", "feats", "spells")
+# Lo que el modelo no completa: `v` lo pone el código, `over` es para valores fijados a mano, conjuros y dotes los
+# elige el segundo paso (`choices.py`), de una lista de ids, y el tesoro lo tira el código (`loot.py`).
+LLM_OMIT = ("v", "over", "feats", "spells", "items", "potions", "scrolls")
 LLM_REQUIRE = ("bg", "prof", "weapons", "tools", "langs", "gear", "traits", "look", "story", "align", "coins")
 # Lo que el modelo escribe primero (el resto sigue el orden del esquema): quién es y su clase antes que las
 # puntuaciones. Con streaming, la hoja se llena de arriba a abajo y las tiradas se aplican apenas hay clase.
 LLM_ORDER = ("name", "species", "cls", "sub", "lvl", "bg", "abilities")
 # Texto que se muestra mientras se escribe. Lo demás (ids, números, listas) aparece cuando está completo.
-LIVE_TEXT = ("name", "look", "story")
+LIVE_TEXT = ("name", "look", "story", "chronicle")
 
 # Espejo de las listas de `apps/web/app/[lang]/characters/contract.ts`: si cambian allá, cambian acá.
 Locale = Literal["es", "en", "pt"]
@@ -70,6 +71,8 @@ class CharacterRequest(BaseModel):
     setting: Setting | None = None
     disposition: Disposition | None = None
     tones: list[Tone] | None = Field(default=None, max_length=3)
+    equipment: EquipmentLevel = "basic"
+    backstory: BackstoryLength = "medium"
     sheet: dict[Annotated[str, Field(max_length=100)], SheetValue] | None = Field(default=None, max_length=300)
     locale: Locale
     seed: float | None = None
@@ -96,10 +99,28 @@ compacta del esquema: elecciones y narrativa, nunca valores que se calculan (mod
   sin clase de aventurero (un herrero, un posadero), "civilian".
 - Nivel: el de la ficha; si no hay, 1 para "civilian" y de 1 a 5 para aventureros.
 - Puntuaciones entre 3 y 18, más altas en lo que pide la clase o el oficio (los ancianos, sabiduría alta).
-- Aventureros: el equipo de partida de su clase (arma, armadura y escudo si corresponde) además del de su oficio.
+- Equipo (gear y coins) según "Nivel de equipo":
+  - basic: el equipo de partida de su clase y su trasfondo (arma, armadura y escudo si corresponde), más el de su
+    oficio, y las monedas de partida.
+  - intermediate: la mejor armadura que su clase pueda usar y armas de buena calidad, más consumibles (raciones,
+    antorchas, munición, kit de curandero) y el doble de monedas.
+  - full: la mejor armadura y las mejores armas comunes para su clase, equipo de aventura completo y oro según el
+    nivel: decenas de po en nivel 1, cientos en nivel 5, miles desde nivel 11.
+  - Los civiles llevan lo de su oficio, mejor y más abundante cuanto más alto el nivel de equipo.
+  - Las monedas van solo en coins: nunca como ítem de gear (nada de "bolsa con 500 po").
+  - Nunca escribas objetos mágicos, pociones ni pergaminos: el sistema los tira en sus tablas y los agrega. La
+    historia puede aludir a ellos sin nombrarlos.
+- Historia según "Largo de la historia". Los largos son los de la hoja impresa: lo que sobra no se ve.
+  - short: story de 30 a 45 palabras; chronicle en null.
+  - medium: story de 60 a 80 palabras, nunca más de 80; chronicle en null.
+  - long: story es un resumen de 50 a 70 palabras, y chronicle, la historia completa, de 350 a 450 palabras (nunca
+    más de 500), dividida en cuatro partes con títulos ### (por ejemplo: origen, lo que lo cambió, el presente, lo
+    que busca).
+- story y chronicle van en Markdown: párrafos separados por una línea en blanco, **negrita** para nombres de
+  personas y lugares, *cursiva* para el énfasis. Sin HTML, tablas, imágenes ni enlaces.
 - Usá los ids del esquema (en inglés) para especie, clase, pericias, armas, armadura y alineamiento.
 - Las listas que no apliquen van vacías; los campos que no apliquen van en null.
-- Escribí en {language} todo el texto narrativo: bg homebrew, look, story, traits, tools, langs y gear.
+- Escribí en {language} todo el texto narrativo: bg homebrew, look, story, chronicle, traits, tools, langs y gear.
 """
 
 
@@ -124,7 +145,12 @@ def build_request_message(request: CharacterRequest) -> str:
     if request.sheet:
         # La hoja puede ser enorme (300 campos): se recorta para acotar el costo de cada pedido.
         lines.append(f"Ficha ya cargada: {json.dumps(request.sheet, ensure_ascii=False)[:8000]}")
-    return "\n".join(lines) or "Generá un personaje al azar."
+    if not lines:
+        lines.append("Generá un personaje al azar.")
+    # Siempre van: tienen valor por defecto y deciden el equipo y el largo de la historia.
+    lines.append(f"Nivel de equipo: {request.equipment}")
+    lines.append(f"Largo de la historia: {request.backstory}")
+    return "\n".join(lines)
 
 
 def roll_scores(seed: float | None, class_id: str) -> list[int]:
@@ -149,26 +175,58 @@ def first_class(payload: dict) -> str:
     return str(cls or "civilian")
 
 
-def build_payload(structured: dict, seed: float | None) -> dict:
-    """Del JSON del modelo al payload final: sin `null`, con versión y tiradas, validado contra el esquema completo."""
+def known_level(answer: dict) -> int | None:
+    """El nivel total, o `None` si el modelo todavía no lo escribió. En multiclase, la suma de las clases.
+
+    `answer` es lo que escribió el modelo, con sus `null`: `"lvl": null` ya cuenta como escrito (nivel 1).
+    """
+    cls = answer.get("cls")
+    if isinstance(cls, list):
+        return sum(int(entry.get("lvl") or 1) if isinstance(entry, dict) else 1 for entry in cls) or 1
+    if "lvl" not in answer:
+        return None
+    return int(answer["lvl"] or 1)
+
+
+def apply_request(payload: dict, answer: dict, seed: float, request: CharacterRequest | None) -> dict:
+    """Lo que el pedido agrega al payload: el tesoro, apenas se conoce el nivel, y la historia completa solo si se
+    pidió larga (así la hoja 3 no aparece si no hace falta)."""
+    if request is None:
+        return payload
+    if request.backstory != "long":
+        payload.pop("chronicle", None)
+    if (level := known_level(answer)) is None:
+        return payload
+    loot = roll_loot(seed, request.equipment, level, request.locale)
+    return place_loot(payload, loot, extended=is_extended(request.equipment, request.backstory))
+
+
+def build_payload(structured: dict, seed: float | None, request: CharacterRequest | None = None) -> dict:
+    """Del JSON del modelo al payload final: sin `null`, con versión y tiradas, validado contra el esquema completo.
+
+    Con `request`, suma el tesoro tirado (ver `apply_request`). Sin semilla no hay tesoro: no sería reproducible.
+    """
     payload = {"v": PAYLOAD_VERSION, **drop_nulls(structured)}
     # Primero se valida lo que mandó el modelo: las tiradas taparían puntuaciones fuera de rango o ausentes.
     if errors := validation_errors("character", payload):
         raise CharacterGenerationError("; ".join(errors[:5]))
     payload["abilities"] = assign_rolls(roll_scores(seed, first_class(payload)), payload["abilities"])
-    return payload
+    if seed is None:
+        return payload
+    return apply_request(payload, structured, seed, request)
 
 
-def preview_payload(snapshot: dict, seed: float) -> dict:
+def preview_payload(snapshot: dict, seed: float, request: CharacterRequest | None = None) -> dict:
     """Lo que el modelo lleva escrito (`PartialJson`), con la forma del payload final pero sin validar.
 
-    Las puntuaciones salen con las tiradas apenas se conoce la clase: son las mismas que va a tener el final, así que
-    los números no cambian al terminar. La web lo pasa por `Character.fromPayload`, que tolera lo que falte.
+    Las puntuaciones salen con las tiradas apenas se conoce la clase, y el tesoro apenas se conoce el nivel: son los
+    mismos que va a tener el final, así que nada cambia al terminar. La web lo pasa por `Character.fromPayload`, que
+    tolera lo que falte.
     """
     payload = {"v": PAYLOAD_VERSION, **drop_nulls(snapshot)}
     if isinstance(payload.get("abilities"), dict) and "cls" in payload:
         payload["abilities"] = assign_rolls(roll_scores(seed, first_class(payload)), payload["abilities"])
-    return payload
+    return apply_request(payload, snapshot, seed, request)
 
 
 def character_llm_schema() -> dict:
@@ -257,7 +315,7 @@ async def generate_character(request: CharacterRequest, *, agent=None, on_event:
             if (snapshot := partial.feed(text)) is None:
                 continue
             try:
-                preview = preview_payload(snapshot, seed)
+                preview = preview_payload(snapshot, seed, request)
             except Exception:
                 # La vista previa es solo para mostrar: el payload que vale se valida al final.
                 logger.debug("Vista previa descartada: %s", snapshot, exc_info=True)
@@ -271,7 +329,7 @@ async def generate_character(request: CharacterRequest, *, agent=None, on_event:
                 structured = (await stream_once()).get("structured_response")
                 if structured is None:
                     raise CharacterGenerationError("El agente terminó sin devolver un personaje.")
-                return build_payload(structured, seed)
+                return build_payload(structured, seed, request)
             except ModelRefusalError as error:
                 # Reintentar un rechazo es pagar otro "no".
                 raise CharacterGenerationError("El modelo rechazó el pedido.") from error

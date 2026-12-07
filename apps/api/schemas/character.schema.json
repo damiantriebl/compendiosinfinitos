@@ -604,7 +604,32 @@
     },
     "story": {
       "type": "string",
-      "description": "Historia y personalidad."
+      "description": "Historia y personalidad, en Markdown. Con historia larga, un resumen."
+    },
+    "chronicle": {
+      "type": "string",
+      "description": "Historia completa, en Markdown (hoja 3). Solo con historia larga."
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Objetos mágicos tirados en las tablas de tesoro (hoja 3)."
+    },
+    "potions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Pociones tiradas en las tablas de tesoro (hoja 3)."
+    },
+    "scrolls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Pergaminos tirados en las tablas de tesoro (hoja 3)."
     },
     "align": {
       "type": "string",

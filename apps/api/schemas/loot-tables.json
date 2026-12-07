@@ -1,0 +1,1677 @@
+{
+  "description": "Tablas de tesoro generadas desde packages/rules/src/loot.ts. No editar a mano.",
+  "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "escalateFrom": 91,
+  "tables": {
+    "item": {
+      "A": [
+        {
+          "from": 1,
+          "to": 6,
+          "name": {
+            "es": "Bolsa de contención",
+            "en": "Bag of Holding",
+            "pt": "Bolsa Gulosa"
+          }
+        },
+        {
+          "from": 7,
+          "to": 12,
+          "name": {
+            "es": "Cuerda de escalada",
+            "en": "Rope of Climbing",
+            "pt": "Corda de Escalada"
+          }
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "name": {
+            "es": "Gafas de visión nocturna",
+            "en": "Goggles of Night",
+            "pt": "Óculos da Noite"
+          }
+        },
+        {
+          "from": 19,
+          "to": 24,
+          "name": {
+            "es": "Vara inamovible",
+            "en": "Immovable Rod",
+            "pt": "Bastão Imóvel"
+          }
+        },
+        {
+          "from": 25,
+          "to": 30,
+          "name": {
+            "es": "Sombrero de disfraz",
+            "en": "Hat of Disguise",
+            "pt": "Chapéu do Disfarce"
+          }
+        },
+        {
+          "from": 31,
+          "to": 36,
+          "name": {
+            "es": "Jarra de agua inagotable",
+            "en": "Decanter of Endless Water",
+            "pt": "Garrafa de Água Infinita"
+          }
+        },
+        {
+          "from": 37,
+          "to": 42,
+          "name": {
+            "es": "Yelmo de comprender idiomas",
+            "en": "Helm of Comprehending Languages",
+            "pt": "Elmo de Compreender Idiomas"
+          }
+        },
+        {
+          "from": 43,
+          "to": 48,
+          "name": {
+            "es": "Linterna de revelación",
+            "en": "Lantern of Revealing",
+            "pt": "Lanterna da Revelação"
+          }
+        },
+        {
+          "from": 49,
+          "to": 54,
+          "name": {
+            "es": "Varita de detectar magia",
+            "en": "Wand of Magic Detection",
+            "pt": "Varinha de Detecção de Magia"
+          }
+        },
+        {
+          "from": 55,
+          "to": 60,
+          "name": {
+            "es": "Botas élficas",
+            "en": "Boots of Elvenkind",
+            "pt": "Botas Élficas"
+          }
+        },
+        {
+          "from": 61,
+          "to": 66,
+          "name": {
+            "es": "Capa élfica",
+            "en": "Cloak of Elvenkind",
+            "pt": "Manto Élfico"
+          }
+        },
+        {
+          "from": 67,
+          "to": 72,
+          "name": {
+            "es": "Guantes de nadar y trepar",
+            "en": "Gloves of Swimming and Climbing",
+            "pt": "Luvas de Natação e Escalada"
+          }
+        },
+        {
+          "from": 73,
+          "to": 78,
+          "name": {
+            "es": "Túnica de objetos útiles",
+            "en": "Robe of Useful Items",
+            "pt": "Manto de Itens Úteis"
+          }
+        },
+        {
+          "from": 79,
+          "to": 84,
+          "name": {
+            "es": "Zapatillas de trepar como una araña",
+            "en": "Slippers of Spider Climbing",
+            "pt": "Sapatilhas de Escalada Aranha"
+          }
+        },
+        {
+          "from": 85,
+          "to": 90,
+          "name": {
+            "es": "Lentes de visión minuciosa",
+            "en": "Eyes of Minute Seeing",
+            "pt": "Olhos de Visão Minuciosa"
+          }
+        }
+      ],
+      "B": [
+        {
+          "from": 1,
+          "to": 6,
+          "name": {
+            "es": "Arma +1 (a elección)",
+            "en": "+1 Weapon (your choice)",
+            "pt": "Arma +1 (à escolha)"
+          }
+        },
+        {
+          "from": 7,
+          "to": 12,
+          "name": {
+            "es": "Escudo +1",
+            "en": "+1 Shield",
+            "pt": "Escudo +1"
+          }
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "name": {
+            "es": "Munición +1 (10)",
+            "en": "+1 Ammunition (10)",
+            "pt": "Munição +1 (10)"
+          }
+        },
+        {
+          "from": 19,
+          "to": 24,
+          "name": {
+            "es": "Capa de protección",
+            "en": "Cloak of Protection",
+            "pt": "Manto de Proteção"
+          }
+        },
+        {
+          "from": 25,
+          "to": 30,
+          "name": {
+            "es": "Brazales de arquería",
+            "en": "Bracers of Archery",
+            "pt": "Braçadeiras de Arquearia"
+          }
+        },
+        {
+          "from": 31,
+          "to": 36,
+          "name": {
+            "es": "Guanteletes de fuerza de ogro",
+            "en": "Gauntlets of Ogre Power",
+            "pt": "Manoplas do Poder do Ogro"
+          }
+        },
+        {
+          "from": 37,
+          "to": 42,
+          "name": {
+            "es": "Diadema de intelecto",
+            "en": "Headband of Intellect",
+            "pt": "Tiara do Intelecto"
+          }
+        },
+        {
+          "from": 43,
+          "to": 48,
+          "name": {
+            "es": "Varita de proyectiles mágicos",
+            "en": "Wand of Magic Missiles",
+            "pt": "Varinha de Mísseis Mágicos"
+          }
+        },
+        {
+          "from": 49,
+          "to": 54,
+          "name": {
+            "es": "Varita del mago de guerra +1",
+            "en": "Wand of the War Mage +1",
+            "pt": "Varinha do Mago de Guerra +1"
+          }
+        },
+        {
+          "from": 55,
+          "to": 60,
+          "name": {
+            "es": "Perla de poder",
+            "en": "Pearl of Power",
+            "pt": "Pérola do Poder"
+          }
+        },
+        {
+          "from": 61,
+          "to": 66,
+          "name": {
+            "es": "Periapto de cerrar heridas",
+            "en": "Periapt of Wound Closure",
+            "pt": "Periapto de Fechar Ferimentos"
+          }
+        },
+        {
+          "from": 67,
+          "to": 72,
+          "name": {
+            "es": "Piedra de la buena suerte",
+            "en": "Stone of Good Luck",
+            "pt": "Pedra da Sorte"
+          }
+        },
+        {
+          "from": 73,
+          "to": 78,
+          "name": {
+            "es": "Botas aladas",
+            "en": "Winged Boots",
+            "pt": "Botas Aladas"
+          }
+        },
+        {
+          "from": 79,
+          "to": 84,
+          "name": {
+            "es": "Armadura de mithral (a elección)",
+            "en": "Mithral Armor (your choice)",
+            "pt": "Armadura de Mithral (à escolha)"
+          }
+        },
+        {
+          "from": 85,
+          "to": 90,
+          "name": {
+            "es": "Jabalina relámpago",
+            "en": "Javelin of Lightning",
+            "pt": "Azagaia do Relâmpago"
+          }
+        }
+      ],
+      "C": [
+        {
+          "from": 1,
+          "to": 6,
+          "name": {
+            "es": "Arma +2 (a elección)",
+            "en": "+2 Weapon (your choice)",
+            "pt": "Arma +2 (à escolha)"
+          }
+        },
+        {
+          "from": 7,
+          "to": 12,
+          "name": {
+            "es": "Armadura +1 (a elección)",
+            "en": "+1 Armor (your choice)",
+            "pt": "Armadura +1 (à escolha)"
+          }
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "name": {
+            "es": "Anillo de protección",
+            "en": "Ring of Protection",
+            "pt": "Anel de Proteção"
+          }
+        },
+        {
+          "from": 19,
+          "to": 24,
+          "name": {
+            "es": "Capa de desplazamiento",
+            "en": "Cloak of Displacement",
+            "pt": "Manto do Deslocamento"
+          }
+        },
+        {
+          "from": 25,
+          "to": 30,
+          "name": {
+            "es": "Lengua de fuego (a elección)",
+            "en": "Flame Tongue (your choice)",
+            "pt": "Língua Flamejante (à escolha)"
+          }
+        },
+        {
+          "from": 31,
+          "to": 36,
+          "name": {
+            "es": "Botas de velocidad",
+            "en": "Boots of Speed",
+            "pt": "Botas da Velocidade"
+          }
+        },
+        {
+          "from": 37,
+          "to": 42,
+          "name": {
+            "es": "Brazales de defensa",
+            "en": "Bracers of Defense",
+            "pt": "Braçadeiras de Defesa"
+          }
+        },
+        {
+          "from": 43,
+          "to": 48,
+          "name": {
+            "es": "Amuleto de salud",
+            "en": "Amulet of Health",
+            "pt": "Amuleto da Saúde"
+          }
+        },
+        {
+          "from": 49,
+          "to": 54,
+          "name": {
+            "es": "Anillo de almacenar conjuros",
+            "en": "Ring of Spell Storing",
+            "pt": "Anel de Armazenar Magias"
+          }
+        },
+        {
+          "from": 55,
+          "to": 60,
+          "name": {
+            "es": "Varita de bolas de fuego",
+            "en": "Wand of Fireballs",
+            "pt": "Varinha de Bolas de Fogo"
+          }
+        },
+        {
+          "from": 61,
+          "to": 66,
+          "name": {
+            "es": "Bastón de curación",
+            "en": "Staff of Healing",
+            "pt": "Cajado da Cura"
+          }
+        },
+        {
+          "from": 67,
+          "to": 72,
+          "name": {
+            "es": "Collar de bolas de fuego",
+            "en": "Necklace of Fireballs",
+            "pt": "Colar de Bolas de Fogo"
+          }
+        },
+        {
+          "from": 73,
+          "to": 78,
+          "name": {
+            "es": "Anillo de evasión",
+            "en": "Ring of Evasion",
+            "pt": "Anel da Evasão"
+          }
+        },
+        {
+          "from": 79,
+          "to": 84,
+          "name": {
+            "es": "Maza del castigo",
+            "en": "Mace of Smiting",
+            "pt": "Maça da Destruição"
+          }
+        },
+        {
+          "from": 85,
+          "to": 90,
+          "name": {
+            "es": "Cinturón enano",
+            "en": "Belt of Dwarvenkind",
+            "pt": "Cinto do Anão"
+          }
+        }
+      ],
+      "D": [
+        {
+          "from": 1,
+          "to": 6,
+          "name": {
+            "es": "Arma +3 (a elección)",
+            "en": "+3 Weapon (your choice)",
+            "pt": "Arma +3 (à escolha)"
+          }
+        },
+        {
+          "from": 7,
+          "to": 12,
+          "name": {
+            "es": "Armadura +2 (a elección)",
+            "en": "+2 Armor (your choice)",
+            "pt": "Armadura +2 (à escolha)"
+          }
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "name": {
+            "es": "Escudo animado",
+            "en": "Animated Shield",
+            "pt": "Escudo Animado"
+          }
+        },
+        {
+          "from": 19,
+          "to": 24,
+          "name": {
+            "es": "Bastón de poder",
+            "en": "Staff of Power",
+            "pt": "Cajado do Poder"
+          }
+        },
+        {
+          "from": 25,
+          "to": 30,
+          "name": {
+            "es": "Marca de escarcha",
+            "en": "Frost Brand",
+            "pt": "Marca Gélida"
+          }
+        },
+        {
+          "from": 31,
+          "to": 36,
+          "name": {
+            "es": "Espada danzante (a elección)",
+            "en": "Dancing Sword (your choice)",
+            "pt": "Espada Dançante (à escolha)"
+          }
+        },
+        {
+          "from": 37,
+          "to": 42,
+          "name": {
+            "es": "Anillo de regeneración",
+            "en": "Ring of Regeneration",
+            "pt": "Anel da Regeneração"
+          }
+        },
+        {
+          "from": 43,
+          "to": 48,
+          "name": {
+            "es": "Alfombra voladora",
+            "en": "Carpet of Flying",
+            "pt": "Tapete Voador"
+          }
+        },
+        {
+          "from": 49,
+          "to": 54,
+          "name": {
+            "es": "Manual de salud corporal",
+            "en": "Manual of Bodily Health",
+            "pt": "Manual da Saúde Corporal"
+          }
+        },
+        {
+          "from": 55,
+          "to": 60,
+          "name": {
+            "es": "Tomo de pensamiento claro",
+            "en": "Tome of Clear Thought",
+            "pt": "Tomo do Pensamento Claro"
+          }
+        },
+        {
+          "from": 61,
+          "to": 66,
+          "name": {
+            "es": "Túnica de las estrellas",
+            "en": "Robe of Stars",
+            "pt": "Manto das Estrelas"
+          }
+        },
+        {
+          "from": 67,
+          "to": 72,
+          "name": {
+            "es": "Cinturón de fuerza de gigante de fuego",
+            "en": "Belt of Fire Giant Strength",
+            "pt": "Cinto de Força de Gigante do Fogo"
+          }
+        },
+        {
+          "from": 73,
+          "to": 78,
+          "name": {
+            "es": "Vara de absorción",
+            "en": "Rod of Absorption",
+            "pt": "Bastão da Absorção"
+          }
+        },
+        {
+          "from": 79,
+          "to": 84,
+          "name": {
+            "es": "Varita de polimorfar",
+            "en": "Wand of Polymorph",
+            "pt": "Varinha da Metamorfose"
+          }
+        },
+        {
+          "from": 85,
+          "to": 90,
+          "name": {
+            "es": "Martillo arrojadizo enano",
+            "en": "Dwarven Thrower",
+            "pt": "Martelo Arremessador Anão"
+          }
+        }
+      ],
+      "E": [
+        {
+          "from": 1,
+          "to": 6,
+          "name": {
+            "es": "Vengador sagrado",
+            "en": "Holy Avenger",
+            "pt": "Vingador Sagrado"
+          }
+        },
+        {
+          "from": 7,
+          "to": 12,
+          "name": {
+            "es": "Espada vorpalina (a elección)",
+            "en": "Vorpal Sword (your choice)",
+            "pt": "Espada Vorpal (à escolha)"
+          }
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "name": {
+            "es": "Hoja de la suerte",
+            "en": "Luck Blade",
+            "pt": "Lâmina da Sorte"
+          }
+        },
+        {
+          "from": 19,
+          "to": 24,
+          "name": {
+            "es": "Defensora",
+            "en": "Defender",
+            "pt": "Defensora"
+          }
+        },
+        {
+          "from": 25,
+          "to": 30,
+          "name": {
+            "es": "Martillo de los truenos",
+            "en": "Hammer of Thunderbolts",
+            "pt": "Martelo dos Trovões"
+          }
+        },
+        {
+          "from": 31,
+          "to": 36,
+          "name": {
+            "es": "Anillo de invisibilidad",
+            "en": "Ring of Invisibility",
+            "pt": "Anel da Invisibilidade"
+          }
+        },
+        {
+          "from": 37,
+          "to": 42,
+          "name": {
+            "es": "Anillo de reflejar conjuros",
+            "en": "Ring of Spell Turning",
+            "pt": "Anel de Refletir Magia"
+          }
+        },
+        {
+          "from": 43,
+          "to": 48,
+          "name": {
+            "es": "Bastón de los magos",
+            "en": "Staff of the Magi",
+            "pt": "Cajado dos Magos"
+          }
+        },
+        {
+          "from": 49,
+          "to": 54,
+          "name": {
+            "es": "Túnica del archimago",
+            "en": "Robe of the Archmagi",
+            "pt": "Manto do Arquimago"
+          }
+        },
+        {
+          "from": 55,
+          "to": 60,
+          "name": {
+            "es": "Armadura de invulnerabilidad",
+            "en": "Armor of Invulnerability",
+            "pt": "Armadura da Invulnerabilidade"
+          }
+        },
+        {
+          "from": 61,
+          "to": 66,
+          "name": {
+            "es": "Cinturón de fuerza de gigante de las tormentas",
+            "en": "Belt of Storm Giant Strength",
+            "pt": "Cinto de Força de Gigante da Tempestade"
+          }
+        },
+        {
+          "from": 67,
+          "to": 72,
+          "name": {
+            "es": "Vara de poderío señorial",
+            "en": "Rod of Lordly Might",
+            "pt": "Bastão do Poder Senhorial"
+          }
+        },
+        {
+          "from": 73,
+          "to": 78,
+          "name": {
+            "es": "Portal cúbico",
+            "en": "Cubic Gate",
+            "pt": "Portal Cúbico"
+          }
+        },
+        {
+          "from": 79,
+          "to": 84,
+          "name": {
+            "es": "Escarabajo de protección",
+            "en": "Scarab of Protection",
+            "pt": "Escaravelho de Proteção"
+          }
+        },
+        {
+          "from": 85,
+          "to": 90,
+          "name": {
+            "es": "Talismán de la esfera",
+            "en": "Talisman of the Sphere",
+            "pt": "Talismã da Esfera"
+          }
+        }
+      ]
+    },
+    "potion": {
+      "A": [
+        {
+          "from": 1,
+          "to": 70,
+          "name": {
+            "es": "Poción de curación",
+            "en": "Potion of Healing",
+            "pt": "Poção de Cura"
+          }
+        },
+        {
+          "from": 71,
+          "to": 90,
+          "name": {
+            "es": "Poción de trepar",
+            "en": "Potion of Climbing",
+            "pt": "Poção de Escalada"
+          }
+        }
+      ],
+      "B": [
+        {
+          "from": 1,
+          "to": 25,
+          "name": {
+            "es": "Poción de curación mayor",
+            "en": "Potion of Greater Healing",
+            "pt": "Poção de Cura Maior"
+          }
+        },
+        {
+          "from": 26,
+          "to": 35,
+          "name": {
+            "es": "Poción de resistencia",
+            "en": "Potion of Resistance",
+            "pt": "Poção de Resistência"
+          }
+        },
+        {
+          "from": 36,
+          "to": 43,
+          "name": {
+            "es": "Poción de aliento de fuego",
+            "en": "Potion of Fire Breath",
+            "pt": "Poção de Sopro de Fogo"
+          }
+        },
+        {
+          "from": 44,
+          "to": 51,
+          "name": {
+            "es": "Poción de fuerza de gigante de las colinas",
+            "en": "Potion of Hill Giant Strength",
+            "pt": "Poção de Força de Gigante da Colina"
+          }
+        },
+        {
+          "from": 52,
+          "to": 59,
+          "name": {
+            "es": "Poción de respirar bajo el agua",
+            "en": "Potion of Water Breathing",
+            "pt": "Poção de Respirar na Água"
+          }
+        },
+        {
+          "from": 60,
+          "to": 66,
+          "name": {
+            "es": "Poción de amistad animal",
+            "en": "Potion of Animal Friendship",
+            "pt": "Poção de Amizade Animal"
+          }
+        },
+        {
+          "from": 67,
+          "to": 73,
+          "name": {
+            "es": "Poción de crecimiento",
+            "en": "Potion of Growth",
+            "pt": "Poção de Crescimento"
+          }
+        },
+        {
+          "from": 74,
+          "to": 80,
+          "name": {
+            "es": "Aceite resbaladizo",
+            "en": "Oil of Slipperiness",
+            "pt": "Óleo Escorregadio"
+          }
+        },
+        {
+          "from": 81,
+          "to": 85,
+          "name": {
+            "es": "Filtro de amor",
+            "en": "Philter of Love",
+            "pt": "Filtro do Amor"
+          }
+        },
+        {
+          "from": 86,
+          "to": 90,
+          "name": {
+            "es": "Poción de veneno",
+            "en": "Potion of Poison",
+            "pt": "Poção de Veneno"
+          }
+        }
+      ],
+      "C": [
+        {
+          "from": 1,
+          "to": 20,
+          "name": {
+            "es": "Poción de curación superior",
+            "en": "Potion of Superior Healing",
+            "pt": "Poção de Cura Superior"
+          }
+        },
+        {
+          "from": 21,
+          "to": 29,
+          "name": {
+            "es": "Poción de heroísmo",
+            "en": "Potion of Heroism",
+            "pt": "Poção de Heroísmo"
+          }
+        },
+        {
+          "from": 30,
+          "to": 38,
+          "name": {
+            "es": "Poción de invisibilidad",
+            "en": "Potion of Invisibility",
+            "pt": "Poção de Invisibilidade"
+          }
+        },
+        {
+          "from": 39,
+          "to": 45,
+          "name": {
+            "es": "Poción de forma gaseosa",
+            "en": "Potion of Gaseous Form",
+            "pt": "Poção de Forma Gasosa"
+          }
+        },
+        {
+          "from": 46,
+          "to": 52,
+          "name": {
+            "es": "Elixir de salud",
+            "en": "Elixir of Health",
+            "pt": "Elixir da Saúde"
+          }
+        },
+        {
+          "from": 53,
+          "to": 58,
+          "name": {
+            "es": "Poción de clarividencia",
+            "en": "Potion of Clairvoyance",
+            "pt": "Poção de Clarividência"
+          }
+        },
+        {
+          "from": 59,
+          "to": 64,
+          "name": {
+            "es": "Poción de reducción",
+            "en": "Potion of Diminution",
+            "pt": "Poção de Diminuição"
+          }
+        },
+        {
+          "from": 65,
+          "to": 70,
+          "name": {
+            "es": "Poción de leer mentes",
+            "en": "Potion of Mind Reading",
+            "pt": "Poção de Ler Mentes"
+          }
+        },
+        {
+          "from": 71,
+          "to": 75,
+          "name": {
+            "es": "Aceite de etereidad",
+            "en": "Oil of Etherealness",
+            "pt": "Óleo da Etereidade"
+          }
+        },
+        {
+          "from": 76,
+          "to": 80,
+          "name": {
+            "es": "Poción de invulnerabilidad",
+            "en": "Potion of Invulnerability",
+            "pt": "Poção de Invulnerabilidade"
+          }
+        },
+        {
+          "from": 81,
+          "to": 84,
+          "name": {
+            "es": "Poción de fuerza de gigante de escarcha",
+            "en": "Potion of Frost Giant Strength",
+            "pt": "Poção de Força de Gigante do Gelo"
+          }
+        },
+        {
+          "from": 85,
+          "to": 87,
+          "name": {
+            "es": "Poción de fuerza de gigante de piedra",
+            "en": "Potion of Stone Giant Strength",
+            "pt": "Poção de Força de Gigante da Pedra"
+          }
+        },
+        {
+          "from": 88,
+          "to": 90,
+          "name": {
+            "es": "Poción de fuerza de gigante de fuego",
+            "en": "Potion of Fire Giant Strength",
+            "pt": "Poção de Força de Gigante do Fogo"
+          }
+        }
+      ],
+      "D": [
+        {
+          "from": 1,
+          "to": 25,
+          "name": {
+            "es": "Poción de curación suprema",
+            "en": "Potion of Supreme Healing",
+            "pt": "Poção de Cura Suprema"
+          }
+        },
+        {
+          "from": 26,
+          "to": 37,
+          "name": {
+            "es": "Poción de vuelo",
+            "en": "Potion of Flying",
+            "pt": "Poção de Voo"
+          }
+        },
+        {
+          "from": 38,
+          "to": 49,
+          "name": {
+            "es": "Poción de velocidad",
+            "en": "Potion of Speed",
+            "pt": "Poção de Velocidade"
+          }
+        },
+        {
+          "from": 50,
+          "to": 61,
+          "name": {
+            "es": "Poción de vitalidad",
+            "en": "Potion of Vitality",
+            "pt": "Poção de Vitalidade"
+          }
+        },
+        {
+          "from": 62,
+          "to": 73,
+          "name": {
+            "es": "Aceite de afilado",
+            "en": "Oil of Sharpness",
+            "pt": "Óleo de Afiação"
+          }
+        },
+        {
+          "from": 74,
+          "to": 83,
+          "name": {
+            "es": "Poción de fuerza de gigante de las nubes",
+            "en": "Potion of Cloud Giant Strength",
+            "pt": "Poção de Força de Gigante das Nuvens"
+          }
+        },
+        {
+          "from": 84,
+          "to": 90,
+          "name": {
+            "es": "Poción de longevidad",
+            "en": "Potion of Longevity",
+            "pt": "Poção de Longevidade"
+          }
+        }
+      ],
+      "E": [
+        {
+          "from": 1,
+          "to": 90,
+          "name": {
+            "es": "Poción de fuerza de gigante de las tormentas",
+            "en": "Potion of Storm Giant Strength",
+            "pt": "Poção de Força de Gigante da Tempestade"
+          }
+        }
+      ]
+    },
+    "scroll": {
+      "A": [
+        {
+          "from": 1,
+          "to": 9,
+          "name": {
+            "es": "Pergamino de conjuro: Descarga de fuego (truco)",
+            "en": "Spell Scroll: Fire Bolt (cantrip)",
+            "pt": "Pergaminho de Magia: Raio de Fogo (truque)"
+          }
+        },
+        {
+          "from": 10,
+          "to": 18,
+          "name": {
+            "es": "Pergamino de conjuro: Luz (truco)",
+            "en": "Spell Scroll: Light (cantrip)",
+            "pt": "Pergaminho de Magia: Luz (truque)"
+          }
+        },
+        {
+          "from": 19,
+          "to": 27,
+          "name": {
+            "es": "Pergamino de conjuro: Orientación (truco)",
+            "en": "Spell Scroll: Guidance (cantrip)",
+            "pt": "Pergaminho de Magia: Orientação (truque)"
+          }
+        },
+        {
+          "from": 28,
+          "to": 36,
+          "name": {
+            "es": "Pergamino de conjuro: Mano de mago (truco)",
+            "en": "Spell Scroll: Mage Hand (cantrip)",
+            "pt": "Pergaminho de Magia: Mão Mágica (truque)"
+          }
+        },
+        {
+          "from": 37,
+          "to": 45,
+          "name": {
+            "es": "Pergamino de conjuro: Proyectil mágico (nivel 1)",
+            "en": "Spell Scroll: Magic Missile (level 1)",
+            "pt": "Pergaminho de Magia: Mísseis Mágicos (nível 1)"
+          }
+        },
+        {
+          "from": 46,
+          "to": 54,
+          "name": {
+            "es": "Pergamino de conjuro: Curar heridas (nivel 1)",
+            "en": "Spell Scroll: Cure Wounds (level 1)",
+            "pt": "Pergaminho de Magia: Curar Ferimentos (nível 1)"
+          }
+        },
+        {
+          "from": 55,
+          "to": 63,
+          "name": {
+            "es": "Pergamino de conjuro: Palabra de curación (nivel 1)",
+            "en": "Spell Scroll: Healing Word (level 1)",
+            "pt": "Pergaminho de Magia: Palavra Curativa (nível 1)"
+          }
+        },
+        {
+          "from": 64,
+          "to": 72,
+          "name": {
+            "es": "Pergamino de conjuro: Detectar magia (nivel 1)",
+            "en": "Spell Scroll: Detect Magic (level 1)",
+            "pt": "Pergaminho de Magia: Detectar Magia (nível 1)"
+          }
+        },
+        {
+          "from": 73,
+          "to": 81,
+          "name": {
+            "es": "Pergamino de conjuro: Escudo (nivel 1)",
+            "en": "Spell Scroll: Shield (level 1)",
+            "pt": "Pergaminho de Magia: Escudo Arcano (nível 1)"
+          }
+        },
+        {
+          "from": 82,
+          "to": 90,
+          "name": {
+            "es": "Pergamino de conjuro: Bendición (nivel 1)",
+            "en": "Spell Scroll: Bless (level 1)",
+            "pt": "Pergaminho de Magia: Bênção (nível 1)"
+          }
+        }
+      ],
+      "B": [
+        {
+          "from": 1,
+          "to": 9,
+          "name": {
+            "es": "Pergamino de conjuro: Paso brumoso (nivel 2)",
+            "en": "Spell Scroll: Misty Step (level 2)",
+            "pt": "Pergaminho de Magia: Passo Nebuloso (nível 2)"
+          }
+        },
+        {
+          "from": 10,
+          "to": 18,
+          "name": {
+            "es": "Pergamino de conjuro: Arma espiritual (nivel 2)",
+            "en": "Spell Scroll: Spiritual Weapon (level 2)",
+            "pt": "Pergaminho de Magia: Arma Espiritual (nível 2)"
+          }
+        },
+        {
+          "from": 19,
+          "to": 27,
+          "name": {
+            "es": "Pergamino de conjuro: Pasar sin rastro (nivel 2)",
+            "en": "Spell Scroll: Pass without Trace (level 2)",
+            "pt": "Pergaminho de Magia: Passos sem Pegadas (nível 2)"
+          }
+        },
+        {
+          "from": 28,
+          "to": 36,
+          "name": {
+            "es": "Pergamino de conjuro: Invisibilidad (nivel 2)",
+            "en": "Spell Scroll: Invisibility (level 2)",
+            "pt": "Pergaminho de Magia: Invisibilidade (nível 2)"
+          }
+        },
+        {
+          "from": 37,
+          "to": 45,
+          "name": {
+            "es": "Pergamino de conjuro: Restablecimiento menor (nivel 2)",
+            "en": "Spell Scroll: Lesser Restoration (level 2)",
+            "pt": "Pergaminho de Magia: Restauração Menor (nível 2)"
+          }
+        },
+        {
+          "from": 46,
+          "to": 54,
+          "name": {
+            "es": "Pergamino de conjuro: Inmovilizar persona (nivel 2)",
+            "en": "Spell Scroll: Hold Person (level 2)",
+            "pt": "Pergaminho de Magia: Imobilizar Pessoa (nível 2)"
+          }
+        },
+        {
+          "from": 55,
+          "to": 63,
+          "name": {
+            "es": "Pergamino de conjuro: Bola de fuego (nivel 3)",
+            "en": "Spell Scroll: Fireball (level 3)",
+            "pt": "Pergaminho de Magia: Bola de Fogo (nível 3)"
+          }
+        },
+        {
+          "from": 64,
+          "to": 72,
+          "name": {
+            "es": "Pergamino de conjuro: Revivir (nivel 3)",
+            "en": "Spell Scroll: Revivify (level 3)",
+            "pt": "Pergaminho de Magia: Revivificar (nível 3)"
+          }
+        },
+        {
+          "from": 73,
+          "to": 81,
+          "name": {
+            "es": "Pergamino de conjuro: Espíritus guardianes (nivel 3)",
+            "en": "Spell Scroll: Spirit Guardians (level 3)",
+            "pt": "Pergaminho de Magia: Guardiões Espirituais (nível 3)"
+          }
+        },
+        {
+          "from": 82,
+          "to": 90,
+          "name": {
+            "es": "Pergamino de conjuro: Contraconjuro (nivel 3)",
+            "en": "Spell Scroll: Counterspell (level 3)",
+            "pt": "Pergaminho de Magia: Contramágica (nível 3)"
+          }
+        }
+      ],
+      "C": [
+        {
+          "from": 1,
+          "to": 9,
+          "name": {
+            "es": "Pergamino de conjuro: Puerta dimensional (nivel 4)",
+            "en": "Spell Scroll: Dimension Door (level 4)",
+            "pt": "Pergaminho de Magia: Porta Dimensional (nível 4)"
+          }
+        },
+        {
+          "from": 10,
+          "to": 18,
+          "name": {
+            "es": "Pergamino de conjuro: Invisibilidad mayor (nivel 4)",
+            "en": "Spell Scroll: Greater Invisibility (level 4)",
+            "pt": "Pergaminho de Magia: Invisibilidade Maior (nível 4)"
+          }
+        },
+        {
+          "from": 19,
+          "to": 27,
+          "name": {
+            "es": "Pergamino de conjuro: Polimorfar (nivel 4)",
+            "en": "Spell Scroll: Polymorph (level 4)",
+            "pt": "Pergaminho de Magia: Metamorfose (nível 4)"
+          }
+        },
+        {
+          "from": 28,
+          "to": 36,
+          "name": {
+            "es": "Pergamino de conjuro: Destierro (nivel 4)",
+            "en": "Spell Scroll: Banishment (level 4)",
+            "pt": "Pergaminho de Magia: Banimento (nível 4)"
+          }
+        },
+        {
+          "from": 37,
+          "to": 45,
+          "name": {
+            "es": "Pergamino de conjuro: Tormenta de hielo (nivel 4)",
+            "en": "Spell Scroll: Ice Storm (level 4)",
+            "pt": "Pergaminho de Magia: Tempestade de Gelo (nível 4)"
+          }
+        },
+        {
+          "from": 46,
+          "to": 54,
+          "name": {
+            "es": "Pergamino de conjuro: Cono de frío (nivel 5)",
+            "en": "Spell Scroll: Cone of Cold (level 5)",
+            "pt": "Pergaminho de Magia: Cone de Frio (nível 5)"
+          }
+        },
+        {
+          "from": 55,
+          "to": 63,
+          "name": {
+            "es": "Pergamino de conjuro: Revivir a los muertos (nivel 5)",
+            "en": "Spell Scroll: Raise Dead (level 5)",
+            "pt": "Pergaminho de Magia: Reviver os Mortos (nível 5)"
+          }
+        },
+        {
+          "from": 64,
+          "to": 72,
+          "name": {
+            "es": "Pergamino de conjuro: Muro de fuerza (nivel 5)",
+            "en": "Spell Scroll: Wall of Force (level 5)",
+            "pt": "Pergaminho de Magia: Muralha de Força (nível 5)"
+          }
+        },
+        {
+          "from": 73,
+          "to": 81,
+          "name": {
+            "es": "Pergamino de conjuro: Restablecimiento mayor (nivel 5)",
+            "en": "Spell Scroll: Greater Restoration (level 5)",
+            "pt": "Pergaminho de Magia: Restauração Maior (nível 5)"
+          }
+        },
+        {
+          "from": 82,
+          "to": 90,
+          "name": {
+            "es": "Pergamino de conjuro: Círculo de teletransporte (nivel 5)",
+            "en": "Spell Scroll: Teleportation Circle (level 5)",
+            "pt": "Pergaminho de Magia: Círculo de Teletransporte (nível 5)"
+          }
+        }
+      ],
+      "D": [
+        {
+          "from": 1,
+          "to": 9,
+          "name": {
+            "es": "Pergamino de conjuro: Relámpago en cadena (nivel 6)",
+            "en": "Spell Scroll: Chain Lightning (level 6)",
+            "pt": "Pergaminho de Magia: Relâmpago em Cadeia (nível 6)"
+          }
+        },
+        {
+          "from": 10,
+          "to": 18,
+          "name": {
+            "es": "Pergamino de conjuro: Curar (nivel 6)",
+            "en": "Spell Scroll: Heal (level 6)",
+            "pt": "Pergaminho de Magia: Cura Completa (nível 6)"
+          }
+        },
+        {
+          "from": 19,
+          "to": 27,
+          "name": {
+            "es": "Pergamino de conjuro: Desintegrar (nivel 6)",
+            "en": "Spell Scroll: Disintegrate (level 6)",
+            "pt": "Pergaminho de Magia: Desintegrar (nível 6)"
+          }
+        },
+        {
+          "from": 28,
+          "to": 36,
+          "name": {
+            "es": "Pergamino de conjuro: Visión verdadera (nivel 6)",
+            "en": "Spell Scroll: True Seeing (level 6)",
+            "pt": "Pergaminho de Magia: Visão da Verdade (nível 6)"
+          }
+        },
+        {
+          "from": 37,
+          "to": 45,
+          "name": {
+            "es": "Pergamino de conjuro: Teletransporte (nivel 7)",
+            "en": "Spell Scroll: Teleport (level 7)",
+            "pt": "Pergaminho de Magia: Teletransporte (nível 7)"
+          }
+        },
+        {
+          "from": 46,
+          "to": 54,
+          "name": {
+            "es": "Pergamino de conjuro: Resurrección (nivel 7)",
+            "en": "Spell Scroll: Resurrection (level 7)",
+            "pt": "Pergaminho de Magia: Ressurreição (nível 7)"
+          }
+        },
+        {
+          "from": 55,
+          "to": 63,
+          "name": {
+            "es": "Pergamino de conjuro: Desplazamiento entre planos (nivel 7)",
+            "en": "Spell Scroll: Plane Shift (level 7)",
+            "pt": "Pergaminho de Magia: Viagem Planar (nível 7)"
+          }
+        },
+        {
+          "from": 64,
+          "to": 72,
+          "name": {
+            "es": "Pergamino de conjuro: Dedo de la muerte (nivel 7)",
+            "en": "Spell Scroll: Finger of Death (level 7)",
+            "pt": "Pergaminho de Magia: Dedo da Morte (nível 7)"
+          }
+        },
+        {
+          "from": 73,
+          "to": 81,
+          "name": {
+            "es": "Pergamino de conjuro: Explosión solar (nivel 8)",
+            "en": "Spell Scroll: Sunburst (level 8)",
+            "pt": "Pergaminho de Magia: Explosão Solar (nível 8)"
+          }
+        },
+        {
+          "from": 82,
+          "to": 90,
+          "name": {
+            "es": "Pergamino de conjuro: Dominar monstruo (nivel 8)",
+            "en": "Spell Scroll: Dominate Monster (level 8)",
+            "pt": "Pergaminho de Magia: Dominar Monstro (nível 8)"
+          }
+        }
+      ],
+      "E": [
+        {
+          "from": 1,
+          "to": 15,
+          "name": {
+            "es": "Pergamino de conjuro: Deseo (nivel 9)",
+            "en": "Spell Scroll: Wish (level 9)",
+            "pt": "Pergaminho de Magia: Desejo (nível 9)"
+          }
+        },
+        {
+          "from": 16,
+          "to": 30,
+          "name": {
+            "es": "Pergamino de conjuro: Lluvia de meteoritos (nivel 9)",
+            "en": "Spell Scroll: Meteor Swarm (level 9)",
+            "pt": "Pergaminho de Magia: Chuva de Meteoros (nível 9)"
+          }
+        },
+        {
+          "from": 31,
+          "to": 45,
+          "name": {
+            "es": "Pergamino de conjuro: Resurrección verdadera (nivel 9)",
+            "en": "Spell Scroll: True Resurrection (level 9)",
+            "pt": "Pergaminho de Magia: Ressurreição Verdadeira (nível 9)"
+          }
+        },
+        {
+          "from": 46,
+          "to": 60,
+          "name": {
+            "es": "Pergamino de conjuro: Detener el tiempo (nivel 9)",
+            "en": "Spell Scroll: Time Stop (level 9)",
+            "pt": "Pergaminho de Magia: Parar o Tempo (nível 9)"
+          }
+        },
+        {
+          "from": 61,
+          "to": 75,
+          "name": {
+            "es": "Pergamino de conjuro: Palabra de poder: matar (nivel 9)",
+            "en": "Spell Scroll: Power Word Kill (level 9)",
+            "pt": "Pergaminho de Magia: Palavra de Poder: Matar (nível 9)"
+          }
+        },
+        {
+          "from": 76,
+          "to": 90,
+          "name": {
+            "es": "Pergamino de conjuro: Presciencia (nivel 9)",
+            "en": "Spell Scroll: Foresight (level 9)",
+            "pt": "Pergaminho de Magia: Presciência (nível 9)"
+          }
+        }
+      ]
+    }
+  },
+  "recipes": {
+    "basic": [
+      {
+        "maxLevel": 4,
+        "rolls": []
+      },
+      {
+        "maxLevel": 10,
+        "rolls": [
+          {
+            "kind": "potion",
+            "letter": "A",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "maxLevel": 16,
+        "rolls": [
+          {
+            "kind": "potion",
+            "letter": "B",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "maxLevel": 20,
+        "rolls": [
+          {
+            "kind": "potion",
+            "letter": "C",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "maxLevel": 4,
+        "rolls": [
+          {
+            "kind": "item",
+            "letter": "A",
+            "count": 1
+          },
+          {
+            "kind": "potion",
+            "letter": "A",
+            "count": 2
+          },
+          {
+            "kind": "scroll",
+            "letter": "A",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "maxLevel": 10,
+        "rolls": [
+          {
+            "kind": "item",
+            "letter": "B",
+            "count": 1
+          },
+          {
+            "kind": "potion",
+            "letter": "B",
+            "count": 2
+          },
+          {
+            "kind": "scroll",
+            "letter": "B",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "maxLevel": 16,
+        "rolls": [
+          {
+            "kind": "item",
+            "letter": "C",
+            "count": 1
+          },
+          {
+            "kind": "potion",
+            "letter": "C",
+            "count": 2
+          },
+          {
+            "kind": "scroll",
+            "letter": "C",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "maxLevel": 20,
+        "rolls": [
+          {
+            "kind": "item",
+            "letter": "D",
+            "count": 1
+          },
+          {
+            "kind": "potion",
+            "letter": "D",
+            "count": 2
+          },
+          {
+            "kind": "scroll",
+            "letter": "D",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "maxLevel": 4,
+        "rolls": [
+          {
+            "kind": "item",
+            "letter": "A",
+            "count": 2
+          },
+          {
+            "kind": "item",
+            "letter": "B",
+            "count": 1
+          },
+          {
+            "kind": "potion",
+            "letter": "A",
+            "count": 3
+          },
+          {
+            "kind": "potion",
+            "letter": "B",
+            "count": 1
+          },
+          {
+            "kind": "scroll",
+            "letter": "A",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "maxLevel": 10,
+        "rolls": [
+          {
+            "kind": "item",
+            "letter": "B",
+            "count": 2
+          },
+          {
+            "kind": "item",
+            "letter": "C",
+            "count": 1
+          },
+          {
+            "kind": "potion",
+            "letter": "B",
+            "count": 3
+          },
+          {
+            "kind": "potion",
+            "letter": "C",
+            "count": 1
+          },
+          {
+            "kind": "scroll",
+            "letter": "B",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "maxLevel": 16,
+        "rolls": [
+          {
+            "kind": "item",
+            "letter": "C",
+            "count": 2
+          },
+          {
+            "kind": "item",
+            "letter": "D",
+            "count": 1
+          },
+          {
+            "kind": "potion",
+            "letter": "C",
+            "count": 3
+          },
+          {
+            "kind": "potion",
+            "letter": "D",
+            "count": 1
+          },
+          {
+            "kind": "scroll",
+            "letter": "C",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "maxLevel": 20,
+        "rolls": [
+          {
+            "kind": "item",
+            "letter": "D",
+            "count": 2
+          },
+          {
+            "kind": "item",
+            "letter": "E",
+            "count": 1
+          },
+          {
+            "kind": "potion",
+            "letter": "D",
+            "count": 3
+          },
+          {
+            "kind": "potion",
+            "letter": "E",
+            "count": 1
+          },
+          {
+            "kind": "scroll",
+            "letter": "D",
+            "count": 2
+          }
+        ]
+      }
+    ]
+  }
+}

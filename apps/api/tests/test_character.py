@@ -19,6 +19,7 @@ from agents.character import (
     assign_rolls,
     build_character_agent,
     build_payload,
+    build_request_message,
     generate_character,
     preview_payload,
     roll_scores,
@@ -94,6 +95,9 @@ def test_llm_schema_is_strict():
     assert "minimum" not in str(schema) and "pattern" not in str(schema)
     # La clase solo puede salir de la tabla.
     assert "homebrew" not in str(schema["properties"]["cls"]).lower()
+    # El tesoro lo tira el código; la historia completa la escribe el modelo, y puede ir en null.
+    assert not {"items", "potions", "scrolls"} & set(schema["properties"])
+    assert {"type": "null"} in schema["properties"]["chronicle"]["anyOf"]
 
 
 def test_llm_schema_puts_who_they_are_first():
@@ -118,6 +122,44 @@ def test_build_payload_drops_nulls_and_adds_version():
     payload = build_payload(STRUCTURED, 7)
     assert payload["v"] == 1
     assert "sub" not in payload
+
+
+def test_the_request_message_always_says_equipment_and_story_length():
+    message = build_request_message(CharacterRequest(locale="es"))
+    assert "Nivel de equipo: basic" in message and "Largo de la historia: medium" in message
+    message = build_request_message(CharacterRequest(locale="es", species="dwarf", equipment="full", backstory="long"))
+    assert "Especie: dwarf" in message and "Nivel de equipo: full" in message and "Largo de la historia: long" in message
+    assert "al azar" not in message
+
+
+def test_full_equipment_puts_the_loot_in_its_own_fields():
+    request = CharacterRequest(locale="es", equipment="full", backstory="short")
+    payload = build_payload({**STRUCTURED, "lvl": 5, "gear": ["Hacha de batalla"]}, 7, request)
+    assert payload["items"] and payload["potions"] and payload["scrolls"]
+    assert payload["gear"] == ["Hacha de batalla"]
+    # Las puntuaciones no cambian por tener tesoro.
+    assert payload["abilities"] == build_payload({**STRUCTURED, "lvl": 5}, 7)["abilities"]
+
+
+def test_without_page_3_the_loot_goes_at_the_end_of_the_gear():
+    request = CharacterRequest(locale="es", equipment="intermediate")
+    payload = build_payload({**STRUCTURED, "gear": ["Hacha de batalla"]}, 7, request)
+    assert payload["gear"][0] == "Hacha de batalla" and len(payload["gear"]) > 1
+    assert not {"items", "potions", "scrolls"} & set(payload)
+
+
+def test_the_loot_follows_the_level_of_every_class():
+    request = CharacterRequest(locale="en", equipment="full")
+    multiclass = {**STRUCTURED, "lvl": None, "cls": [{"id": "fighter", "lvl": 10}, {"id": "wizard", "lvl": 7}]}
+    payload = build_payload(multiclass, 7, request)
+    single = build_payload({**STRUCTURED, "lvl": 17}, 7, request)
+    assert payload["items"] == single["items"]
+
+
+def test_the_full_story_is_kept_only_when_long():
+    answer = {**STRUCTURED, "story": "Resumen.", "chronicle": "### Origen\n\nTodo."}
+    assert build_payload(answer, 7, CharacterRequest(locale="es", backstory="long"))["chronicle"].startswith("###")
+    assert "chronicle" not in build_payload(answer, 7, CharacterRequest(locale="es", backstory="medium"))
 
 
 def test_out_of_range_is_rejected():
@@ -167,6 +209,21 @@ def test_preview_payload_drops_nulls_and_rolls_once_the_class_is_known():
     preview = preview_payload({"name": "A", "sub": None, "cls": "fighter", "abilities": STRUCTURED["abilities"]}, 7)
     assert preview["v"] == 1 and "sub" not in preview
     assert preview["abilities"] == build_payload(STRUCTURED, 7)["abilities"]
+
+
+def test_the_preview_shows_the_loot_once_the_level_is_known_and_it_does_not_change():
+    request = CharacterRequest(locale="es", seed=7, equipment="full", backstory="long")
+    answer = {**STRUCTURED, "story": "Resumen.", "chronicle": "### Origen\n\nCreció en **la Forja Hueca**."}
+    payload, events = run_streaming(answer, request)
+    previews = [data["payload"] for kind, data in events if kind == "partial"]
+    before = [preview for preview in previews if "lvl" not in preview]
+    after = [preview for preview in previews if "lvl" in preview]
+    assert before and all("items" not in preview for preview in before)
+    assert after and all(preview["items"] == payload["items"] for preview in after)
+    assert after[-1]["potions"] == payload["potions"] and after[-1]["scrolls"] == payload["scrolls"]
+    # La historia completa se ve mientras se escribe.
+    assert any(0 < len(preview.get("chronicle", "")) < len(answer["chronicle"]) for preview in previews)
+    assert payload["chronicle"] == answer["chronicle"]
 
 
 def test_commentary_blocks_are_removed():

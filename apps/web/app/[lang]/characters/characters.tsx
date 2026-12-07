@@ -18,7 +18,9 @@ import { CardDialog, type CardRequest, type SavedCard } from "../arcana/card-edi
 import type { Dictionary } from "../dictionaries";
 import {
   AGES,
+  BACKSTORY_LENGTHS,
   DISPOSITIONS,
+  EQUIPMENT_LEVELS,
   filledValues,
   MAX_TONES,
   SETTINGS,
@@ -40,6 +42,15 @@ const PARAMETERS = [
   { name: "setting", options: SETTINGS },
   { name: "disposition", options: DISPOSITIONS },
   { name: "age", options: AGES },
+] as const;
+
+/**
+ * Cuánto equipo y cuánta historia. Siempre tienen un valor (sin «Que lo decida la IA»): el default es lo de siempre,
+ * equipo de partida y una historia que entra en la página 2.
+ */
+const OUTFIT = [
+  { name: "equipment", options: EQUIPMENT_LEVELS, defaultValue: "basic" },
+  { name: "backstory", options: BACKSTORY_LENGTHS, defaultValue: "medium" },
 ] as const;
 
 interface CharactersProps {
@@ -393,6 +404,31 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
                   </NativeSelect>
                 </div>
               ))}
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {OUTFIT.map((p) => (
+                  <div key={p.name} className="flex flex-col gap-2">
+                    <Label htmlFor={`${formId}-${p.name}`}>{dict.drawer[p.name]}</Label>
+                    <NativeSelect
+                      id={`${formId}-${p.name}`}
+                      name={p.name}
+                      defaultValue={p.defaultValue}
+                      aria-describedby={`${formId}-extended`}
+                    >
+                      {p.options.map((id) => (
+                        <NativeSelectOption key={id} value={id}>
+                          {(dict.options[p.name] as Record<string, string>)[id]}
+                        </NativeSelectOption>
+                      ))}
+                    </NativeSelect>
+                  </div>
+                ))}
+              </div>
+              <p id={`${formId}-extended`} className="m-0 text-[15px] text-ink-soft">
+                {dict.drawer.extendedHint}
+              </p>
             </div>
 
             <WavyRule />

@@ -21,7 +21,7 @@ export function Page({
   decoration,
   children,
 }: {
-  number: 1 | 2;
+  number: 1 | 2 | 3;
   /** Idioma del nombre accesible de la página. Por defecto `es`. */
   locale?: Locale;
   decoration?: ReactNode;

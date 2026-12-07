@@ -6,7 +6,10 @@
  * muestra sale del diccionario de la página (`dict.characters.options`).
  */
 import type { Locale } from "@repo/i18n";
-import type { Catalog, CharacterPayload } from "@repo/rules";
+import { EQUIPMENT_LEVELS, type Catalog, type CharacterPayload, type EquipmentLevel } from "@repo/rules";
+
+/** Nivel de equipo: decide el equipo común y la receta del tesoro (`lootRecipe` en @repo/rules). */
+export { EQUIPMENT_LEVELS, type EquipmentLevel };
 
 export const SPECIES_OPTIONS = ["human", "elf", "dwarf", "halfling", "gnome", "orc", "tiefling", "dragonborn"] as const;
 export const PROFESSIONS = [
@@ -40,6 +43,8 @@ export const TONES = [
   "gritty",
   "warm",
 ] as const;
+/** Largo de la historia: la larga suma la página 3 de la hoja, con la historia completa. */
+export const BACKSTORY_LENGTHS = ["short", "medium", "long"] as const;
 /** Cuántos tonos se pueden combinar en un pedido. */
 export const MAX_TONES = 3;
 /** Límites de lo que viaja de la ficha ya cargada. */
@@ -52,6 +57,7 @@ export type Age = (typeof AGES)[number];
 export type Tone = (typeof TONES)[number];
 export type Setting = (typeof SETTINGS)[number];
 export type Disposition = (typeof DISPOSITIONS)[number];
+export type BackstoryLength = (typeof BACKSTORY_LENGTHS)[number];
 
 /** Lo que pide el usuario en el drawer. Todo es opcional: lo que falte lo decide el generador. */
 export interface CharacterRequest {
@@ -64,6 +70,10 @@ export interface CharacterRequest {
   disposition?: Disposition;
   /** Hasta `MAX_TONES` tonos combinados; vacío o ausente = lo decide el generador. */
   tones?: Tone[];
+  /** Equipo común y tesoro tirado en las tablas A–E. Ausente = `basic`. */
+  equipment?: EquipmentLevel;
+  /** Largo de la historia. Ausente = `medium`. */
+  backstory?: BackstoryLength;
   /**
    * Campos ya cargados en la ficha (clave de la hoja → valor). El generador los respeta y completa el resto:
    * si viene el nombre y el nivel, el personaje se arma alrededor de eso.
@@ -118,10 +128,20 @@ export function normalizeRequest(data: Record<string, unknown>, locale: Locale):
     setting: pick(SETTINGS, data.setting),
     disposition: pick(DISPOSITIONS, data.disposition),
     tones: normalizeTones(data.tones),
+    equipment: pick(EQUIPMENT_LEVELS, data.equipment),
+    backstory: pick(BACKSTORY_LENGTHS, data.backstory),
     sheet: normalizeSheet(data.sheet),
     locale,
     seed: typeof data.seed === "number" && Number.isFinite(data.seed) ? data.seed : undefined,
   };
+}
+
+/**
+ * Historia larga o full equipado: la hoja suma la página 3 y el tesoro va en sus recuadros; si no, al final del equipo.
+ * Misma regla que `is_extended` en `apps/api/agents/loot.py`.
+ */
+export function isExtended(equipment: EquipmentLevel = "basic", backstory: BackstoryLength = "medium"): boolean {
+  return equipment === "full" || backstory === "long";
 }
 
 /** Tonos válidos, sin repetir y como mucho `MAX_TONES`. */

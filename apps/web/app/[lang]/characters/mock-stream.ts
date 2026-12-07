@@ -7,10 +7,13 @@ import type { CharacterPayload } from "@repo/rules";
 import type { CharacterRequest, GenerationWireEvent } from "./contract";
 import { generateCharacterMock } from "./mock";
 
-/** El orden en que escribe el modelo (`LLM_ORDER` en `apps/api/agents/character.py`); el resto va después. */
-const WRITE_ORDER = ["name", "species", "cls", "sub", "lvl", "bg", "abilities"];
+/**
+ * El orden en que escribe el modelo (`LLM_ORDER` en `apps/api/agents/character.py`); el resto va después. El tesoro
+ * va con el nivel: la API lo tira apenas lo conoce.
+ */
+const WRITE_ORDER = ["name", "species", "cls", "sub", "lvl", "items", "potions", "scrolls", "bg", "abilities"];
 /** Texto que el modelo escribe de a poco (`LIVE_TEXT` en la API). */
-const LIVE_TEXT = new Set(["name", "look", "story"]);
+const LIVE_TEXT = new Set(["name", "look", "story", "chronicle"]);
 /** Pedazos en los que se corta cada texto: alcanza para verlo crecer. */
 const TEXT_STEPS = 4;
 const THINKING_MS = 400;

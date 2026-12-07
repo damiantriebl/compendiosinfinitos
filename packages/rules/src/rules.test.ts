@@ -220,6 +220,32 @@ describe("Character: output", () => {
     expect(missing).toEqual([]);
   });
 
+  it("page 3 carries the full story and the loot, one item per line, and comes back the same", () => {
+    const c = character({
+      story: "**Dagna** forja de noche.",
+      chronicle: "### Infancia\n\nCreció entre *yunques*.\n\n### La mina\n\nPerdió un ojo.",
+      items: ["Capa de protección"],
+      potions: ["Poción de curación ×2", "Poción de trepar"],
+      scrolls: ["Pergamino de conjuro: Escudo (nivel 1)"],
+    });
+    const v = c.toSheetValues();
+    expect(v).toMatchObject({
+      backstory_personality: "**Dagna** forja de noche.",
+      chronicle: "### Infancia\n\nCreció entre *yunques*.\n\n### La mina\n\nPerdió un ojo.",
+      magic_items: "Capa de protección",
+      potions: "Poción de curación ×2\nPoción de trepar",
+      scrolls: "Pergamino de conjuro: Escudo (nivel 1)",
+    });
+    const keys = new Set<string>(FIELDS.map((f) => f.key));
+    expect(Object.keys(v).filter((k) => !keys.has(k))).toEqual([]);
+    expect(Character.fromSheetValues(v).toJSON()).toEqual(c.toJSON());
+  });
+
+  it("a long full story is not cut at the usual 2000 characters", () => {
+    const chronicle = "Una frase larga de la historia. ".repeat(200).trim();
+    expect(character({ chronicle }).chronicle).toBe(chronicle);
+  });
+
   it("round trip through the sheet keeps the character (except armor and shield)", () => {
     const c = character({ expertise: ["ATH"], sub: "Herrería fina", lvl: 6 });
     expect(Character.fromSheetValues(c.toSheetValues()).toJSON()).toEqual(c.toJSON());

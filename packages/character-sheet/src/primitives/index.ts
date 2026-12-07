@@ -8,5 +8,6 @@ export * from "./number-field";
 export * from "./number-format";
 export * from "./select-field";
 export * from "./text-area";
+export * from "./markdown-area";
 export * from "./marker";
 export type { Align } from "./controls-common";

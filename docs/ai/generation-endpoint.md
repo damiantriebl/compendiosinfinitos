@@ -40,9 +40,9 @@ que cumplir exactamente lo mismo que hoy cumple el mock.
 
 | | Qué es |
 | --- | --- |
-| Entrada | `CharacterRequest`: todo opcional menos `locale`. `description` (500 caracteres como mucho), `species`, `profession`, `age`, `setting`, `disposition`, `tones` (3 como mucho), `sheet` (campos ya cargados en la hoja, clave → texto o casilla), `locale` (`es`, `en` o `pt`) y `seed` |
+| Entrada | `CharacterRequest`: todo opcional menos `locale`. `description` (500 caracteres como mucho), `species`, `profession`, `age`, `setting`, `disposition`, `tones` (3 como mucho), `equipment` (`basic`, `intermediate` o `full`; sin él, `basic`), `backstory` (`short`, `medium` o `long`; sin él, `medium`), `sheet` (campos ya cargados en la hoja, clave → texto o casilla), `locale` (`es`, `en` o `pt`) y `seed` |
 | Salida (200) | `{ "payload": CharacterPayload, "catalog": Catalog }`, que es `GeneratedCharacter`. `catalog` trae los nombres de los conjuros y dotes por id ([etapa 2](stages.md#etapa-2-conjuros-y-dotes-por-id)). Con SSE, el mismo objeto llega en el evento `done`; la ruta de la web lo reenvía sin tocarlo y `stream.ts` lo entrega como `{ type: "done", character }` |
-| `CharacterPayload` | Solo lo que no se puede calcular: puntuaciones, pericias, clase y nivel, armas por id, narrativa. Nada de modificadores, CA ni PG |
+| `CharacterPayload` | Solo lo que no se puede calcular: puntuaciones, pericias, clase y nivel, armas por id, narrativa. Nada de modificadores, CA ni PG. El tesoro (`items`, `potions`, `scrolls`, o al final de `gear`) lo tira el código ([tablas de tesoro](loot-tables.md)); `chronicle`, la historia completa de la hoja 3, solo viene con `backstory: "long"` |
 | Ids | En inglés (`dwarf`, `civilian`, `light_hammer`, `LN`); los garantizan los `enum` del esquema |
 
 | Status | Cuándo | Qué muestra la web (`api-errors.ts`) |
@@ -95,7 +95,8 @@ El stream termina siempre con `done` o `error`.
 | `generation_events` | `agents/routes.py` | Envuelve `run_generation` en SSE: la corre en una tarea que deja los eventos en un `asyncio.Queue`, y la respuesta los va sacando. Headers `Cache-Control: no-cache, no-transform` y `X-Accel-Buffering: no`, para que ningún proxy junte los pedazos |
 | `generate_character(request, *, agent=None, on_event=None)` | `agents/character.py` | `agent.astream(..., stream_mode=["messages", "values"])`: `messages` trae los tokens del nodo `model` y `values` el estado final, con `structured_response`. Un id de mensaje nuevo es un reintento de `ModelRetryMiddleware`, y la vista previa empieza de cero |
 | `PartialJson` | `agents/partial.py` | Instantáneas del JSON a medio escribir, con `parse_partial_json` de `langchain_core` |
-| `preview_payload` | `agents/character.py` | Le da a la instantánea la forma del payload (`v`, sin `null`) y le aplica las tiradas |
+| `preview_payload` | `agents/character.py` | Le da a la instantánea la forma del payload (`v`, sin `null`) y le aplica las tiradas y, apenas hay nivel, el tesoro (`apply_request`) |
+| `roll_loot`, `place_loot` | `agents/loot.py` | El tesoro: tablas A–E leídas de `schemas/loot-tables.json`, con la semilla ([tablas de tesoro](loot-tables.md)) |
 | `FinalAnswerChatOpenAI._astream` | `agents/models.py` | Saca los bloques `phase: "commentary"` también con streaming |
 
 **El orden del esquema decide qué aparece primero.** En salida estructurada estricta, el modelo escribe las claves en
@@ -104,13 +105,17 @@ proyección (`llm_schema(..., order=LLM_ORDER)`, ver [el esquema para el LLM](ll
 orden. Así la hoja se llena de arriba a abajo: quién es y su clase antes que la narrativa.
 
 **Qué se muestra de una clave.** Para `PartialJson`, una clave está completa cuando ya empezó la siguiente. La que se
-está escribiendo se muestra solo si es texto que crece (`LIVE_TEXT = ("name", "look", "story")`): un id a medio
+está escribiendo se muestra solo si es texto que crece (`LIVE_TEXT = ("name", "look", "story", "chronicle")`): un id a medio
 escribir (`"dw"` de `"dwarf"`) o un número cortado (`1` de `12`) no se muestran nunca. El texto que crece sale como
 mucho cada ~150 ms; una clave recién completada, enseguida.
 
 **Las puntuaciones no cambian al final.** `preview_payload` aplica las tiradas apenas hay clase, con la misma semilla
 que después usa `build_payload`. Si el pedido no trae `seed`, `generate_character` elige una al empezar, así la vista
 previa y el final tiran los mismos dados.
+
+**El tesoro tampoco.** Depende del nivel, que el modelo escribe al principio (`LLM_ORDER`). Apenas está `lvl` (o
+`cls` como lista, en multiclase), `apply_request` tira el tesoro con su propio generador (`{seed}:loot`) y lo pone en
+su lugar: la hoja 3 lo muestra desde ahí, y el final es el mismo. También saca `chronicle` si la historia no es larga.
 
 **La vista previa no se valida.** Si `preview_payload` falla, esa instantánea se descarta. El payload que vale es el del
 final, validado. La web pasa cada instantánea por `Character.fromPayload`, que tolera lo que falta.
@@ -129,7 +134,7 @@ final a los 9,7 s.
 | `app/api/characters/generate/route.ts` | `POST /api/characters/generate`, que reemplaza a la Server Action `generateCharacter`. Revisa la sesión (`getApiToken`), se defiende de CSRF (cuerpo JSON y `Origin` del mismo host: un Route Handler no trae la defensa de las Server Actions), pasa por `normalizeRequest` y reenvía el body SSE de FastAPI tal cual. Los errores antes del stream vuelven como JSON `{ error }`, ya traducido, con el status de la API. Con `GENERATOR=mock` usa `mock-stream.ts` |
 | `lib/api.ts` | `apiFetch` combina `init.signal` con su timeout (`AbortSignal.any`). La ruta le pasa `request.signal`: cerrar la pestaña corta el pedido a FastAPI. El timeout (90 s) cuenta hasta el final del stream |
 | `characters/stream.ts` | `streamCharacter(data, locale, signal)` lee el SSE y devuelve `GenerationEvent` tipados. Termina siempre con `done` o `error`, salvo que se aborte |
-| `characters/mock-stream.ts` | El mock contado como la API: etapas, instantáneas que crecen en el orden de `LLM_ORDER` y `done` |
+| `characters/mock-stream.ts` | El mock contado como la API: etapas, instantáneas que crecen en el orden de `LLM_ORDER` (con el tesoro junto al nivel) y `done` |
 | `characters/characters.tsx` | Al enviar cierra el drawer, muestra la etapa en la línea `role="status"` del encabezado (`drawer.stages`), deja la hoja de solo lectura y los botones deshabilitados, y pasa las vistas previas como `liveValues` (una por cuadro, con lo ya cargado encima). Si falla, la hoja vuelve a como estaba y el drawer se reabre con el error |
 | `@repo/character-sheet` | `liveValues?: SheetValues` en `SheetProvider`, `CharacterSheet` y `Dnd2024Sheet`: cada objeto nuevo reemplaza el estado entero, sin remontar la hoja |
 
@@ -185,7 +190,7 @@ sequenceDiagram
             API->>DB: quota.refund(session), con tope diario
             API-->>U: error generation_failed
         else válido
-            G->>G: build_payload valida, pone v = 1 y las tiradas (misma semilla)
+            G->>G: build_payload valida, pone v = 1, las tiradas y el tesoro (misma semilla)
             G-->>API: payload
             API-->>U: stage choosing y partial con el personaje validado (aventureros)
             API->>API: add_choices y catalog_for (segundo paso)
@@ -203,7 +208,8 @@ sequenceDiagram
 | `apps/api/agents/context.py` | `GenerationContext(locale)`: el `context_schema` del agente |
 | `apps/api/agents/models.py` | `build_chat_model()`: `ChatAnthropic` desde `settings`, con `effort`, `max_tokens` y fallbacks del servidor; `TRANSIENT_ERRORS` |
 | `apps/api/agents/schemas.py` | `llm_schema()` y `schema_complexity()`. Lee el esquema con `payloads.load_schema` (no lo duplica) |
-| `apps/api/agents/character.py` | `CharacterRequest`, el prompt por idioma, `roll_scores`, `assign_rolls`, `build_request_message`, el agente y `generate_character` |
+| `apps/api/agents/character.py` | `CharacterRequest`, el prompt por idioma, `roll_scores`, `assign_rolls`, `build_request_message`, `apply_request`, el agente y `generate_character` |
+| `apps/api/agents/loot.py` | El tesoro tirado en las tablas A–E ([tablas de tesoro](loot-tables.md)) |
 | `apps/api/agents/routes.py` | `POST /personajes/generar` con `GenerationQuotaDep` y la devolución del cupo |
 | `apps/api/app.py` | `app.include_router(generation_router)` |
 | `apps/api/settings.py` | `anthropic_api_key`, `llm_model`, `llm_effort`, `llm_max_tokens` |

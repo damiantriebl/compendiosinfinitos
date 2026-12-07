@@ -16,7 +16,7 @@ export interface Field {
   /** Id original del campo en el PDF. Va en `data-pdf-id`. */
   pdfId: string;
   bbox: Bbox;
-  page: 1 | 2;
+  page: 1 | 2 | 3;
   /** `key` de la sección del mapa (p. ej. `ability_dex`). */
   section: string;
   /** Solo casillas. */

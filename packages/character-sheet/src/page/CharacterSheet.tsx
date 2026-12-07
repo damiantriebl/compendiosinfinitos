@@ -1,14 +1,24 @@
 "use client";
 
-import type { Locale } from "@repo/i18n";
-import type { CSSProperties, ReactNode } from "react";
+import type { Locale, Localized } from "@repo/i18n";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import type { CatalogPicker } from "../catalog";
-import { SheetProvider } from "../state";
+import { FIELDS } from "../generated/fields.gen";
+import { SheetProvider, useSheet, useSheetLocale, useSheetReadOnly } from "../state";
 import type { FieldOptions, SheetValues } from "../types";
 import { ControlLayer, type RenderField } from "./ControlLayer";
 import { Page } from "./Page";
 
-/** La hoja completa: estado + las dos páginas, una debajo de la otra. */
+/** Claves de la página 3 (historia completa y tesoro). */
+const EXTRA_PAGE_KEYS = FIELDS.filter((f) => f.page === 3).map((f) => f.key);
+
+const ADD_EXTRA_PAGE: Localized = {
+  es: "Agregar hoja de historia y tesoro",
+  en: "Add backstory & treasure page",
+  pt: "Adicionar página de história e tesouro",
+};
+
+/** La hoja completa: estado + las páginas, una debajo de la otra. La 3 solo cuando hace falta (`ExtraPage`). */
 export function CharacterSheet({
   initial,
   liveValues,
@@ -29,7 +39,7 @@ export function CharacterSheet({
   /** Idioma de labels, nombres accesibles y decoración. Por defecto `es`. */
   locale?: Locale;
   /** Decoración SVG por página (la agregan las secciones). Lee el idioma con `useSheetLocale()`. */
-  decoration?: { 1?: ReactNode; 2?: ReactNode };
+  decoration?: { 1?: ReactNode; 2?: ReactNode; 3?: ReactNode };
   render?: RenderField;
   /** Estilo del contenedor `.sheet` (p. ej. la separación entre páginas). */
   style?: CSSProperties;
@@ -57,7 +67,39 @@ export function CharacterSheet({
         <Page number={2} locale={locale} decoration={decoration?.[2]}>
           <ControlLayer page={2} render={render} />
         </Page>
+        <ExtraPage decoration={decoration?.[3]} render={render} />
       </SheetProvider>
     </div>
+  );
+}
+
+/**
+ * Página 3: historia completa y tesoro. Es para los casos extensos, así que solo aparece si alguno de sus campos
+ * tiene texto. Una vez visible no se esconde aunque se borre todo (se vuelve a decidir al remontar la hoja). Sin
+ * texto, en una hoja editable, queda un botón para abrirla a mano.
+ */
+function ExtraPage({ decoration, render }: { decoration?: ReactNode; render?: RenderField }) {
+  const { values } = useSheet();
+  const locale = useSheetLocale();
+  const readOnly = useSheetReadOnly();
+  const [opened, setOpened] = useState(false);
+  const filled = EXTRA_PAGE_KEYS.some((key) => {
+    const value = values[key];
+    return typeof value === "string" && value.trim() !== "";
+  });
+  // Se marca durante el render (como `appliedLive` en `SheetProvider`): así la página no parpadea al vaciarse.
+  if (filled && !opened) setOpened(true);
+  if (!filled && !opened) {
+    if (readOnly) return null;
+    return (
+      <button type="button" className="sheet-add-page" onClick={() => setOpened(true)}>
+        {ADD_EXTRA_PAGE[locale]}
+      </button>
+    );
+  }
+  return (
+    <Page number={3} locale={locale} decoration={decoration}>
+      <ControlLayer page={3} render={render} />
+    </Page>
   );
 }

@@ -31,7 +31,11 @@
     "backstory_personality": "Backstory & Personality",
     "languages": "Languages",
     "equipment": "Equipment",
-    "coins": "Coins"
+    "coins": "Coins",
+    "chronicle": "Full Backstory",
+    "magic_items": "Magic Items",
+    "potions": "Potions",
+    "scrolls": "Scrolls"
   },
   "columns": {
     "weapons_and_cantrips": [
@@ -215,6 +219,10 @@
     "sp": "SP (silver)",
     "ep": "EP (electrum)",
     "gp": "GP (gold)",
-    "pp": "PP (platinum)"
+    "pp": "PP (platinum)",
+    "chronicle": "Full Backstory",
+    "magic_items": "Magic Items",
+    "potions": "Potions",
+    "scrolls": "Scrolls"
   }
 }

@@ -31,7 +31,11 @@
     "backstory_personality": "História e Personalidade",
     "languages": "Idiomas",
     "equipment": "Equipamento",
-    "coins": "Moedas"
+    "coins": "Moedas",
+    "chronicle": "História Completa",
+    "magic_items": "Itens Mágicos",
+    "potions": "Poções",
+    "scrolls": "Pergaminhos"
   },
   "columns": {
     "weapons_and_cantrips": [
@@ -215,6 +219,10 @@
     "sp": "PP (prata)",
     "ep": "PE (electro)",
     "gp": "PO (ouro)",
-    "pp": "PL (platina)"
+    "pp": "PL (platina)",
+    "chronicle": "História Completa",
+    "magic_items": "Itens Mágicos",
+    "potions": "Poções",
+    "scrolls": "Pergaminhos"
   }
 }
