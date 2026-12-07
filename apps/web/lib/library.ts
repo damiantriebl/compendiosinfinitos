@@ -77,7 +77,7 @@ export const KIND_ROUTES: Record<LibraryKind, { api: string; page: string }> = {
 /** Resultado de una lectura: los datos, o por qué no hay (sin sesión, no existe, la API no responde). */
 export type Read<T> = { ok: true; data: T } | { ok: false; reason: "signed-out" | "not-found" | "unavailable" };
 
-async function read<T>(path: string, options?: ApiFetchOptions): Promise<Read<T>> {
+export async function read<T>(path: string, options?: ApiFetchOptions): Promise<Read<T>> {
   let res: Response;
   try {
     res = await apiFetch(path, {}, options);

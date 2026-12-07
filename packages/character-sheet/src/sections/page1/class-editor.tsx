@@ -62,6 +62,7 @@ const TEXT = {
   casting: { es: "Lanzamiento", en: "Spellcasting", pt: "Conjuração" },
   none: { es: "Ninguno", en: "None", pt: "Nenhum" },
   editInClass: { es: "Se edita en Clase", en: "Edit it in Class", pt: "Edite em Classe" },
+  chooseClassFirst: { es: "Elegí una clase primero", en: "Choose a class first", pt: "Escolha uma classe primeiro" },
   errorName: { es: "Elegí o escribí una clase en cada fila.", en: "Choose or type a class in every row.", pt: "Escolha ou escreva uma classe em cada linha." },
   errorLevel: { es: "Cada nivel va de 1 a 20.", en: "Each level goes from 1 to 20.", pt: "Cada nível vai de 1 a 20." },
   errorTotal: {
@@ -91,6 +92,18 @@ const WITH_LEVEL = /^(.*?)\s+(\d+)$/;
 const splitSlash = (text: string) => text.split("/").map((p) => p.trim()).filter(Boolean);
 /** Para comparar sin mayúsculas ni tildes. */
 const fold = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().trim();
+
+/**
+ * Subclases de una clase (`subclass@<clase>`, sin importar mayúsculas ni tildes). Sin clase, o con una clase
+ * homebrew que no tiene lista, no hay sugerencias: nunca se ofrecen las subclases de otras clases.
+ */
+function subclassesOf(options: ReturnType<typeof useSheetOptions>, className: string): string[] {
+  const name = fold(className);
+  if (!name) return [];
+  const own = options[SUBCLASS_OPTIONS_PREFIX + className.trim()]
+    ?? Object.entries(options).find(([k]) => k.startsWith(SUBCLASS_OPTIONS_PREFIX) && fold(k.slice(SUBCLASS_OPTIONS_PREFIX.length)) === name)?.[1];
+  return (own ?? []).map((o) => (typeof o === "string" ? o : o.value));
+}
 
 type ClassData = Record<string, { hd?: unknown; saves?: unknown; cast?: unknown }>;
 
@@ -449,12 +462,7 @@ export function ClassField({ field, ariaLabel, size = 8.5 }: { field: Field; ari
   const input = useRef<HTMLInputElement>(null);
   const text = typeof values[field.key] === "string" ? (values[field.key] as string) : "";
 
-  const allSubclasses = (options.subclass ?? []).map((o) => (typeof o === "string" ? o : o.value));
-  const subclassOptions = (className: string) => {
-    const own = options[SUBCLASS_OPTIONS_PREFIX + className]
-      ?? Object.entries(options).find(([k]) => k.startsWith(SUBCLASS_OPTIONS_PREFIX) && fold(k.slice(SUBCLASS_OPTIONS_PREFIX.length)) === fold(className))?.[1];
-    return own ? own.map((o) => (typeof o === "string" ? o : o.value)) : allSubclasses;
-  };
+  const subclassOptions = (className: string) => subclassesOf(options, className);
 
   const close = () => {
     setOpen(false);
@@ -543,8 +551,13 @@ export function SubclassField({ field, ariaLabel, size = 8.5 }: { field: Field; 
     );
   }
   const className = typeof classValue === "string" ? classValue.trim() : "";
-  const own = options[SUBCLASS_OPTIONS_PREFIX + className];
-  const subclasses = (own ?? options.subclass ?? []).map((o) => (typeof o === "string" ? o : o.value));
+  // Sin clase no hay subclase: el campo queda cerrado hasta que se elija una.
+  if (!className) {
+    return (
+      <TextField field={field} ariaLabel={ariaLabel} size={size} readOnly title={translate(TEXT.chooseClassFirst, locale)} />
+    );
+  }
+  const subclasses = subclassesOf(options, className);
   return (
     <ComboField
       field={field}

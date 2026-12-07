@@ -51,9 +51,9 @@
     "eyebrow": "Índice general",
     "titleTop": "Compendios",
     "titleBottom": "Infinitos",
-    "lede": "Personajes, forja, herbolario, arcana y bestiario para tu mesa de rol, en un solo compendio.",
-    "createCharacter": "Crear un personaje",
-    "openTomes": "Abrir los tomos",
+    "lede": "Creá tu personaje y consultá los tomos durante la partida.",
+    "createCharacter": "Crear personaje",
+    "openTomes": "Explorar los tomos",
     "tomesTitle": "Los tomos",
     "tomesEyebrow": "Cinco tomos, un compendio",
     "bestiaryTitle": "Del bestiario",
@@ -62,7 +62,11 @@
     "plate": "Ilustración de la criatura",
     "lamplighter": {
       "name": "Farolera",
-      "tags": ["Espíritu menor", "Caminos y cruces", "Activa al anochecer"],
+      "tags": [
+        "Espíritu menor",
+        "Caminos y cruces",
+        "Activa al anochecer"
+      ],
       "description": "Enciende los faroles de los cruces que ya nadie recuerda. Quien sigue su luz siempre llega, aunque no adonde quería.",
       "note": "No ataca si se la saluda por su oficio. Acepta aceite, mecha o una historia a cambio de señalar el camino; miente una vez por viajero, y nunca avisa cuál."
     },
@@ -71,6 +75,27 @@
       "tag": "Bestia mayor · Salinas",
       "description": "Camina sobre la sal sin dejar huella. Las caravanas le dejan agua dulce en los mojones para que no las siga.",
       "note": "Ve por el temblor del suelo, no por los ojos. Quien se queda quieto es, para él, parte del paisaje."
+    },
+    "sample": {
+      "caption": "Hoja de personaje",
+      "portrait": "Retrato",
+      "name": "Elia del Fresno",
+      "subtitle": "Exploradora · Nivel 3",
+      "abilities": [
+        "FUE",
+        "DES",
+        "CON",
+        "INT",
+        "SAB",
+        "CAR"
+      ],
+      "traits": "Rasgos",
+      "gear": "Equipo",
+      "items": [
+        "Arco largo",
+        "Aljaba (20 flechas)",
+        "Capa de viaje"
+      ]
     }
   },
   "tome": {
@@ -90,6 +115,12 @@
     "submit": "Ingresar",
     "signUp": "Crear cuenta",
     "pending": "Un momento…",
+    "plan": "Plan",
+    "planNames": {
+      "free": "gratuito",
+      "pro": "Pro"
+    },
+    "quota": "Planillas generadas hoy: {used} de {limit}. Te quedan {remaining}; el cupo se renueva en {hours} h.",
     "signedInAs": "Sesión iniciada como",
     "signOut": "Cerrar sesión",
     "back": "Volver al compendio"
@@ -121,7 +152,8 @@
       "toneHint": "Elegí hasta 3 tonos para combinarlos, o ninguno y que lo decida la IA.",
       "submit": "Generar personaje",
       "generating": "Generando…",
-      "trialNotice": "Versión de prueba: por ahora el generador no usa IA real.",
+      "trialNotice": "Cada personaje generado usa una planilla de tu cupo diario.",
+      "quota": "Te quedan {remaining} de {limit} planillas hoy.",
       "invalidSheet": "La ficha generada no es válida. Probá de nuevo."
     },
     "options": {
@@ -268,8 +300,18 @@
       "classFeaturesColumn": "Rasgos de clase, columna {n}",
       "training": "Entrenamiento y competencias",
       "armor": "Armaduras",
-      "armorTypes": ["Ligeras", "Medias", "Pesadas", "Escudos"],
-      "armorTraining": ["Armadura ligera", "Armadura media", "Armadura pesada", "Escudos"],
+      "armorTypes": [
+        "Ligeras",
+        "Medias",
+        "Pesadas",
+        "Escudos"
+      ],
+      "armorTraining": [
+        "Armadura ligera",
+        "Armadura media",
+        "Armadura pesada",
+        "Escudos"
+      ],
       "weapons": "Armas",
       "tools": "Herramientas",
       "speciesTraits": "Rasgos de especie",

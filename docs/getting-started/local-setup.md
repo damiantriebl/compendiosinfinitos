@@ -42,7 +42,7 @@ para levantar la API en local y correr los tests. En Vercel se instala sin él (
 ## 2. Variables de entorno
 
 Ningún archivo de variables se commitea (`.gitignore` ignora `.env` y `.env*.local`; `apps/web/.gitignore`, todo
-`.env*`).
+`.env*` salvo `.env.example`). Los dos `.env.example` (`apps/api` y `apps/web`) sí se commitean: tienen los nombres, sin valores reales.
 
 ### API: `apps/api/.env`
 
@@ -57,6 +57,8 @@ Copiá `apps/api/.env.example` a `apps/api/.env` y completalo. `settings.py` (cl
 | `NEON_AUTH_BASE_URL` | Para todo lo que pide sesión | URL de Neon Auth del branch `dev` (`https://ep-….neonauth…/neondb/auth`) | `auth/deps.py`: baja el JWKS y fija `iss`/`aud`. Sin ella, las rutas con sesión responden 503 |
 | `FREE_DAILY_GENERATIONS` | No (3) | — | `accounts/quota.py` (`daily_limit`) |
 | `PRO_DAILY_GENERATIONS` | No (50) | — | `accounts/quota.py` (`daily_limit`) |
+| `OPENAI_API_KEY` | Para generar personajes | platform.openai.com → API keys | `agents/models.py`. Sin ella, `POST /personajes/generar` responde 503 (sin gastar cupo) |
+| `LLM_MODEL`, `LLM_EFFORT`, `LLM_MAX_TOKENS` | No (`gpt-6-luna`, `low`, `16000`) | — | `agents/models.py` |
 | `NEON_API_KEY` | No | Consola de Neon → Account settings → API keys | `scripts/rehearse_migration.py` |
 | `NEON_PROJECT_ID` | No | `rapid-grass-60597969` por defecto | `scripts/rehearse_migration.py` |
 
@@ -89,8 +91,11 @@ La API acepta un JWT solo si su `iss` y su `aud` coinciden con el origin de **su
 (`auth/tokens.py`, `TokenVerifier`). Si la web pide el token a un Auth y la API valida contra otro, todo responde 401.
 :::
 
-`pnpm dev:all` crea `apps/web/.env.local` si no existe, pero **solo con `API_URL`**. Las dos variables de Neon Auth
-las tenés que agregar vos.
+Copiá `apps/web/.env.example` a `apps/web/.env.local` y completá las dos variables de Neon Auth. `pnpm dev:all` hace
+la copia si `.env.local` no existe, pero las de Neon Auth quedan vacías: las tenés que completar vos.
+
+`GENERATOR=mock` (opcional) usa el generador falso de `characters/mock.ts` en lugar de la API: no gasta tokens ni
+cupo. Los tests de Playwright lo activan solos (`playwright.config.ts`).
 
 ## 3. Preparar la base
 
@@ -111,7 +116,7 @@ correr si no coincide. Con una base propia, agregá `--force`: `pnpm --filter @r
 1. **Libera los puertos 3000 y 8000.** Busca procesos escuchando ahí (`Get-NetTCPConnection`). Si la línea de comando
    del proceso contiene la ruta del repo, es un proceso viejo del proyecto y lo mata. Si es otro programa, avisa y sale
    con código 1.
-2. **Crea `apps/web/.env.local`** con `API_URL=http://127.0.0.1:8000` si no existe.
+2. **Crea `apps/web/.env.local`** copiando `apps/web/.env.example` si no existe.
 3. **Instala dependencias si faltan:** `pnpm install` si no hay `node_modules` en la raíz, y `uv sync` si no existe
    `apps/api/.venv`.
 4. **Levanta todo con turbo:** `pnpm exec turbo run dev --ui=stream`. Usa `--ui=stream` porque la TUI de turbo se
@@ -234,8 +239,9 @@ con ese 503, incluso antes de mirar el token.
 
 ### "El compendio no responde. Probá de nuevo en un rato."
 
-`apiFetch` tiró `ApiUnreachable`: falta `API_URL`, la API no está levantada o tardó más de 15 segundos (el branch de
-Neon puede tardar en despertar la primera vez). También aparece si Neon Auth no responde al pedir el JWT
+`apiFetch` tiró `ApiUnreachable`: falta `API_URL`, la API no está levantada o tardó más de 15 segundos (90 al
+generar; el branch de Neon puede tardar en despertar la primera vez). Al generar, también es un 503 de la API: falta
+`OPENAI_API_KEY` en `apps/api/.env`. También aparece si Neon Auth no responde al pedir el JWT
 (`AuthUnreachable`).
 
 ### El seed se niega a correr

@@ -177,7 +177,7 @@ Controles (`renderHeader`):
 | casillas (muerte) | `Marker` rombo |
 | `class` | `ClassField` 8,5 pt (`class-editor.tsx`): no se escribe; abre el panel de clases |
 | `level` | `LevelField` (`NumberField` 1–20; solo lectura en multiclase) |
-| `subclass` | `SubclassField` (`ComboField` con las subclases de la clase; solo lectura en multiclase) |
+| `subclass` | `SubclassField`: sin clase, solo lectura («Elegí una clase primero»); con clase, `ComboField` con las subclases de esa clase (una homebrew no tiene lista: texto libre); solo lectura en multiclase |
 | `species`, `background` | `ComboField` 8,5 pt con la lista de la SRD |
 | `name` | `TextField` 9,5 pt |
 | resto (`level`, `xp`, `ac`, puntos y dados de golpe) | `TextField number` (9 pt por defecto; `level` 12, `xp` 7,5, `ac` 17, `hp_current` 18) |

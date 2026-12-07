@@ -58,6 +58,68 @@ function Thumbnails() {
   );
 }
 
+interface Sample {
+  caption: string;
+  portrait: string;
+  name: string;
+  subtitle: string;
+  abilities: string[];
+  traits: string;
+  gear: string;
+  items: string[];
+}
+
+/** Puntajes de ejemplo, en el orden de `abilities` (STR, DEX, CON, INT, WIS, CHA). */
+const SAMPLE_SCORES = [12, 16, 13, 11, 15, 14];
+
+/**
+ * Hoja de personaje de muestra apoyada sobre el pergamino. Es decorativa: el retrato es un
+ * placeholder hasta que se defina el estilo de las ilustraciones.
+ */
+function SampleSheet({ sample }: { sample: Sample }) {
+  return (
+    <figure aria-hidden="true" className="ci-sample">
+      <span className="surface-torn ci-sample__paper" />
+      <figcaption className="ci-sample__caption eyebrow">{sample.caption}</figcaption>
+      <div className="ci-sample__top">
+        <div className="ci-hatched ci-sample__portrait">
+          <span className="eyebrow">{sample.portrait}</span>
+        </div>
+        <div className="ci-sample__identity">
+          <p className="ci-sample__name">{sample.name}</p>
+          <p className="ci-sample__subtitle">{sample.subtitle}</p>
+          <dl className="ci-sample__scores">
+            {sample.abilities.map((ability, i) => (
+              <div key={ability}>
+                <dt>{ability}</dt>
+                <dd>{SAMPLE_SCORES[i]}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+      <div className="ci-sample__bottom">
+        <div>
+          <p className="eyebrow">{sample.traits}</p>
+          <ul className="ci-sample__scribbles">
+            <li />
+            <li />
+            <li />
+          </ul>
+        </div>
+        <div>
+          <p className="eyebrow">{sample.gear}</p>
+          <ul className="ci-sample__list">
+            {sample.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </figure>
+  );
+}
+
 function Plate({ caption }: { caption: string }) {
   return (
     <figure className="ci-hatched ci-plate">
@@ -93,17 +155,23 @@ export default async function Home() {
             </h1>
             <Separator className="max-w-140" />
             <p className="ci-hero__lede">{t.lede}</p>
-            <div className="flex flex-wrap gap-3">
-              <Link href={`${href(locale, "/characters")}?${GENERATE_PARAM[locale]}`} className={buttonVariants({ size: "lg" })}>
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+              <Link
+                href={`${href(locale, "/characters")}?${GENERATE_PARAM[locale]}`}
+                className={buttonVariants({ size: "lg", className: "bg-oxblood hover:bg-oxblood-hover" })}
+              >
                 {t.createCharacter}
               </Link>
-              <a href="#tomes" className={buttonVariants({ variant: "outline", size: "lg" })}>
-                {t.openTomes}
+              <a href="#tomes" className={buttonVariants({ variant: "link", size: "inline", className: "font-serif text-[19px] tracking-normal normal-case text-ink" })}>
+                {t.openTomes} <span aria-hidden="true">↓</span>
               </a>
             </div>
           </div>
-          <div aria-hidden="true" className="ci-hero__compass">
-            <CompassRose />
+          <div className="ci-hero__art">
+            <div aria-hidden="true" className="ci-hero__compass">
+              <CompassRose />
+            </div>
+            <SampleSheet sample={t.sample} />
           </div>
         </div>
       </section>
@@ -115,8 +183,12 @@ export default async function Home() {
           </h2>
           <span className="eyebrow text-ink-soft">{t.tomesEyebrow}</span>
         </div>
-        {featured && <FeaturedTomeCard tome={featured} />}
         <div className="ci-tomes">
+          {featured && (
+            <div className="ci-tomes__featured">
+              <FeaturedTomeCard tome={featured} />
+            </div>
+          )}
           {rest.map((tome) => (
             <TomeCard key={tome.id} tome={tome} />
           ))}

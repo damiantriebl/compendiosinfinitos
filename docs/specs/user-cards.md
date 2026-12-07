@@ -1,6 +1,7 @@
 # Spec: tarjetas de conjuros y dotes del usuario
 
-**Estado:** implementada; la migración falta aplicarla en `dev` y `main` · **Fecha:** 2026-12-04 · **Relacionada:** [spells-and-feats](spells-and-feats.md),
+**Estado:** implementada; migración aplicada en `dev`, `main` y `test` · **Fecha:** 2026-12-04 ·
+**Actualizada:** 2026-12-06 · **Relacionada:** [spells-and-feats](spells-and-feats.md),
 [characters-web-api](characters-web-api.md), [auth-and-limits](auth-and-limits.md)
 
 ## Contexto
@@ -192,9 +193,16 @@ Lo que el diseño de arriba no dice, o donde la implementación se apartó de é
 
 ## Pendiente
 
-- Aplicar la migración `231f32cdfade` en `dev` y después en `main`, y comparar los esquemas.
-- `spells_for` (generador) filtra `owner_id IS NULL`, cuando exista
-  ([spells-and-feats](spells-and-feats.md#pendiente)).
+- ~~Aplicar la migración `231f32cdfade` en `dev` y después en `main`, y comparar los esquemas~~ (hecho). Al
+  2026-12-06:
+  - `dev`, `main` y `test` están en `231f32cdfade`;
+  - `compare_database_schema` entre `dev` y `main` sale vacío.
+  - La base de `main` se migró antes de mergear el código. No rompe nada, porque la migración solo agrega columnas
+    que aceptan `null` y un rango de ids.
+- ~~El generador filtra `owner_id IS NULL`~~ (hecho):
+  - `load_candidates` (`apps/api/agents/choices.py`) ofrece solo la SRD;
+  - `POST /personajes/generar` arma el `catalog` con `catalog_for(..., user.id)`;
+  - test: `test_candidates_leave_out_user_cards`.
 
 ## Fuera de alcance
 

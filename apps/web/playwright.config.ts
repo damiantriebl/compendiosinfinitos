@@ -14,5 +14,7 @@ export default defineConfig({
     url: "http://localhost:3100/es",
     reuseExistingServer: true,
     timeout: 120_000,
+    // El generador falso: los tests no llaman al modelo ni gastan el cupo diario de la cuenta de prueba.
+    env: { GENERATOR: "mock" },
   },
 });

@@ -51,9 +51,9 @@
     "eyebrow": "Índice geral",
     "titleTop": "Compendios",
     "titleBottom": "Infinitos",
-    "lede": "Personagens, forja, herbário, arcana e bestiário para a sua mesa de RPG, em um só compêndio.",
-    "createCharacter": "Criar um personagem",
-    "openTomes": "Abrir os tomos",
+    "lede": "Crie o seu personagem e consulte os tomos durante a partida.",
+    "createCharacter": "Criar personagem",
+    "openTomes": "Explorar os tomos",
     "tomesTitle": "Os tomos",
     "tomesEyebrow": "Cinco tomos, um compêndio",
     "bestiaryTitle": "Do bestiário",
@@ -62,7 +62,11 @@
     "plate": "Ilustração da criatura",
     "lamplighter": {
       "name": "Faroleira",
-      "tags": ["Espírito menor", "Caminhos e encruzilhadas", "Ativa ao anoitecer"],
+      "tags": [
+        "Espírito menor",
+        "Caminhos e encruzilhadas",
+        "Ativa ao anoitecer"
+      ],
       "description": "Acende os lampiões das encruzilhadas de que ninguém mais se lembra. Quem segue a sua luz sempre chega, ainda que não aonde queria.",
       "note": "Não ataca se for cumprimentada pelo seu ofício. Aceita óleo, pavio ou uma história em troca de apontar o caminho; mente uma vez para cada viajante, e nunca avisa quando."
     },
@@ -71,6 +75,27 @@
       "tag": "Fera maior · Salinas",
       "description": "Caminha sobre o sal sem deixar rastro. As caravanas deixam água doce nos marcos de pedra para que ele não as siga.",
       "note": "Enxerga pelo tremor do chão, não pelos olhos. Para ele, quem fica parado é parte da paisagem."
+    },
+    "sample": {
+      "caption": "Ficha de personagem",
+      "portrait": "Retrato",
+      "name": "Elia do Freixo",
+      "subtitle": "Patrulheira · Nível 3",
+      "abilities": [
+        "FOR",
+        "DES",
+        "CON",
+        "INT",
+        "SAB",
+        "CAR"
+      ],
+      "traits": "Traços",
+      "gear": "Equipamento",
+      "items": [
+        "Arco longo",
+        "Aljava (20 flechas)",
+        "Capa de viagem"
+      ]
     }
   },
   "tome": {
@@ -90,6 +115,12 @@
     "submit": "Entrar",
     "signUp": "Criar conta",
     "pending": "Um momento…",
+    "plan": "Plano",
+    "planNames": {
+      "free": "gratuito",
+      "pro": "Pro"
+    },
+    "quota": "Fichas geradas hoje: {used} de {limit}. Restam {remaining}; a cota renova em {hours} h.",
     "signedInAs": "Sessão iniciada como",
     "signOut": "Sair",
     "back": "Voltar ao compêndio"
@@ -121,7 +152,8 @@
       "toneHint": "Escolha até 3 tons para combinar, ou nenhum e deixe a IA decidir.",
       "submit": "Gerar personagem",
       "generating": "Gerando…",
-      "trialNotice": "Versão de teste: por enquanto o gerador não usa IA de verdade.",
+      "trialNotice": "Cada personagem gerado usa uma ficha da sua cota diária.",
+      "quota": "Restam {remaining} de {limit} fichas hoje.",
       "invalidSheet": "A ficha gerada não é válida. Tente de novo."
     },
     "options": {
@@ -268,8 +300,18 @@
       "classFeaturesColumn": "Características de classe, coluna {n}",
       "training": "Treinamento e proficiências",
       "armor": "Armaduras",
-      "armorTypes": ["Leves", "Médias", "Pesadas", "Escudos"],
-      "armorTraining": ["Armadura leve", "Armadura média", "Armadura pesada", "Escudos"],
+      "armorTypes": [
+        "Leves",
+        "Médias",
+        "Pesadas",
+        "Escudos"
+      ],
+      "armorTraining": [
+        "Armadura leve",
+        "Armadura média",
+        "Armadura pesada",
+        "Escudos"
+      ],
       "weapons": "Armas",
       "tools": "Ferramentas",
       "speciesTraits": "Traços de espécie",

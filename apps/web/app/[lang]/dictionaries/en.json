@@ -51,9 +51,9 @@
     "eyebrow": "General index",
     "titleTop": "Compendios",
     "titleBottom": "Infinitos",
-    "lede": "Characters, forge, herbarium, arcana and bestiary for your tabletop game, all in one compendium.",
-    "createCharacter": "Create a character",
-    "openTomes": "Open the tomes",
+    "lede": "Create your character and look up the tomes during play.",
+    "createCharacter": "Create character",
+    "openTomes": "Explore the tomes",
     "tomesTitle": "The tomes",
     "tomesEyebrow": "Five tomes, one compendium",
     "bestiaryTitle": "From the bestiary",
@@ -62,7 +62,11 @@
     "plate": "Creature illustration",
     "lamplighter": {
       "name": "Lamplighter",
-      "tags": ["Lesser spirit", "Roads and crossroads", "Active at dusk"],
+      "tags": [
+        "Lesser spirit",
+        "Roads and crossroads",
+        "Active at dusk"
+      ],
       "description": "She lights the lanterns at crossroads no one remembers anymore. Whoever follows her light always arrives, though not always where they meant to go.",
       "note": "She won't attack if greeted by her trade. She'll take oil, a wick or a story in exchange for pointing the way; she lies once to every traveler, and never says when."
     },
@@ -71,6 +75,27 @@
       "tag": "Greater beast · Salt flats",
       "description": "It walks across the salt without leaving a trace. Caravans leave fresh water at the cairns so it won't follow them.",
       "note": "It sees through the trembling of the ground, not with its eyes. To it, whoever stands still is part of the landscape."
+    },
+    "sample": {
+      "caption": "Character sheet",
+      "portrait": "Portrait",
+      "name": "Elia of the Ash",
+      "subtitle": "Ranger · Level 3",
+      "abilities": [
+        "STR",
+        "DEX",
+        "CON",
+        "INT",
+        "WIS",
+        "CHA"
+      ],
+      "traits": "Traits",
+      "gear": "Equipment",
+      "items": [
+        "Longbow",
+        "Quiver (20 arrows)",
+        "Traveling cloak"
+      ]
     }
   },
   "tome": {
@@ -90,6 +115,12 @@
     "submit": "Sign in",
     "signUp": "Create account",
     "pending": "One moment…",
+    "plan": "Plan",
+    "planNames": {
+      "free": "free",
+      "pro": "Pro"
+    },
+    "quota": "Sheets generated today: {used} of {limit}. {remaining} left; the limit resets in {hours} h.",
     "signedInAs": "Signed in as",
     "signOut": "Sign out",
     "back": "Back to the compendium"
@@ -121,7 +152,8 @@
       "toneHint": "Pick up to 3 tones to combine, or none and let the AI decide.",
       "submit": "Generate character",
       "generating": "Generating…",
-      "trialNotice": "Preview version: the generator doesn't use real AI yet.",
+      "trialNotice": "Each generated character uses one sheet from your daily limit.",
+      "quota": "{remaining} of {limit} sheets left today.",
       "invalidSheet": "The generated sheet isn't valid. Please try again."
     },
     "options": {
@@ -268,8 +300,18 @@
       "classFeaturesColumn": "Class features, column {n}",
       "training": "Equipment training & proficiencies",
       "armor": "Armor",
-      "armorTypes": ["Light", "Medium", "Heavy", "Shields"],
-      "armorTraining": ["Light armor", "Medium armor", "Heavy armor", "Shields"],
+      "armorTypes": [
+        "Light",
+        "Medium",
+        "Heavy",
+        "Shields"
+      ],
+      "armorTraining": [
+        "Light armor",
+        "Medium armor",
+        "Heavy armor",
+        "Shields"
+      ],
       "weapons": "Weapons",
       "tools": "Tools",
       "speciesTraits": "Species traits",

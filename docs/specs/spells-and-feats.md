@@ -1,7 +1,7 @@
 # Spec: conjuros y dotes en la base (ids enteros)
 
-**Estado:** hecha, salvo la integración con el generador (ver [Pendiente](#pendiente)) · **Fecha:** 2026-11-30 ·
-**Actualizada:** 2026-12-03 · **Relacionada:** [characters-web-api](characters-web-api.md),
+**Estado:** hecha, incluida la integración con el generador (ver [Pendiente](#pendiente)) · **Fecha:** 2026-11-30 ·
+**Actualizada:** 2026-12-06 · **Relacionada:** [characters-web-api](characters-web-api.md),
 [rules-engine-python](rules-engine-python.md), [auth-and-limits](auth-and-limits.md)
 
 ## Contexto
@@ -97,15 +97,37 @@ feats: list({ anyOf: [{ type: "integer", minimum: 1, description: "Id de la base
   de la aproximación de `spells.max_spell_level`.
 - El generador valida que cada id elegido esté entre los candidatos, y el BFF valida que exista al calcular la hoja.
 
+### Cómo quedó
+
+Detalle en [etapa 2](../ai/stages.md#etapa-2-conjuros-y-dotes-por-id).
+
+- No hay `SpellCatalog`. `load_candidates` (`apps/api/agents/choices.py`):
+  - hace el join con `spell_classes` y ordena por `(level, id)`;
+  - filtra `owner_id IS NULL`: solo la SRD, nunca tarjetas de usuarios ([user-cards](user-cards.md));
+  - el nivel se filtra en Python (`build_slots`).
+- El nivel máximo, los trucos y los preparados salen de tablas de la SRD copiadas en `apps/api/agents/progression.py`,
+  hasta que exista el motor en Python. Faltan:
+  - los espacios de conjuro;
+  - Eldritch Knight y Arcane Trickster;
+  - Mystic Arcanum.
+- `pick` descarta los ids que no están entre los candidatos. Del lado de la hoja no hay otra validación: `catalog_for`
+  deja afuera un id que no existe, y la hoja lo muestra tal cual.
+- Las dotes fijas por trasfondo, el requisito de Grappler y la exclusión de Ability Score Improvement usan ids del
+  seed (`BACKGROUND_FEATS`, `FEAT_ABILITY_PREREQUISITES`, `EXCLUDED_FEATS`).
+
 ## Seed (datos de ejemplo en `dev`)
 
-- `apps/api/seeds/spells.json`: unos 20 conjuros de la SRD 5.2 con ids fijos, que cubran:
-  - trucos y niveles 1 a 3;
-  - las clases del seed de personajes (druida, mago, explorador, clérigo);
-  - un ritual y uno de concentración.
-- `apps/api/seeds/feats.json`: 8 dotes: 4 de origen (Alert, Lucky, Magic Initiate, Tough) y 4 generales.
-- `pnpm --filter @repo/api db:seed` carga conjuros, dotes y personajes en ese orden. Es un upsert por id
-  (idempotente), solo contra `dev`.
+- `apps/api/seeds/spells.json`: 23 conjuros de la SRD 5.2 con ids fijos (7 trucos, 10 de nivel 1, 3 de nivel 2 y 3 de
+  nivel 3), que cubren:
+  - las clases del seed de personajes (druida, mago, explorador, clérigo) y las otras cuatro lanzadoras;
+  - dos rituales y ocho de concentración.
+- `apps/api/seeds/feats.json`: 8 dotes:
+  - 4 de origen: Alert, Magic Initiate, Savage Attacker, Skilled;
+  - 2 generales: Ability Score Improvement, Grappler;
+  - 2 de estilo de combate: Archery, Defense.
+- `pnpm --filter @repo/api db:seed` carga conjuros y dotes. Es un upsert por id (idempotente), solo contra `dev`, y no
+  toca las tarjetas de los usuarios. El seed de personajes de [characters-web-api](characters-web-api.md) todavía no
+  existe.
 - La importación completa de la SRD (cerca de 340 conjuros) es otra tarea, con su propio script.
 
 ## Tests
@@ -115,14 +137,14 @@ feats: list({ anyOf: [{ type: "integer", minimum: 1, description: "Id de la base
   - el idioma con fallback a `en` si falta una traducción;
   - un 404;
   - el seed es idempotente.
-- **Esquema:** un payload con `spells: [3, 42]` valida; con `"3"` (texto) también, mientras convivan ids viejos, si
-  así se decide; con `[0]` no.
+- **Esquema:** un payload con `spells: [3, 42]` valida; con `"3"` (texto) o `[0]`, no (ver
+  [Preguntas cerradas](#preguntas-cerradas)).
 - **Paridad:** una fixture golden de un mago con conjuros por id y su `catalog`.
 
 ## Criterios de aceptación
 
-- [ ] Las tablas `spells`, `spell_classes` y `feats` existen en `dev` por migración, y `compare_database_schema`
-      `dev` contra `main` muestra solo eso. *(La migración está; la comparación se hace antes de mergear a `main`.)*
+- [x] Las tablas `spells`, `spell_classes` y `feats` existen en `dev` por migración. *(Al 2026-12-06, `dev`, `main` y
+      `test` están en la misma revisión, y `compare_database_schema` entre `dev` y `main` sale vacío.)*
 - [x] `GET /conjuros?clase=druid&nivel_max=1` devuelve los del seed, ordenados y en el idioma pedido.
 - [x] `POST /personajes` acepta `spells: [3, 18]` y la hoja calculada muestra sus nombres.
 - [x] Correr el seed dos veces deja la misma cantidad de filas.
@@ -150,14 +172,18 @@ feats: list({ anyOf: [{ type: "integer", minimum: 1, description: "Id de la base
 ## Preguntas cerradas
 
 - **Ids viejos en texto (`"sp_fire_bolt"`):** se cortaron. El esquema acepta solo enteros (`minimum: 1`) u homebrew
-  en línea; `"3"` y `0` se rechazan (`test_character_rejects_text_uids_and_zero`).
-- **Descripciones de la SRD:** completas en la base. Al modelo nunca se le pasan; solo `id:nombre(nivel)`.
+  en línea; `"3"` y `0` se rechazan (`test_character_rejects_text_uids_and_zero`). El lector de `@repo/rules` es más
+  tolerante: lee `"3"` como 3.
+- **Descripciones de la SRD:** en el seed son resúmenes, de unos 200 caracteres; el texto completo llega con la
+  importación de la SRD. Al modelo nunca se le pasan; solo `id:nombre(nivel)`.
 
 ## Pendiente
 
-- **Integración con el generador:** `SpellCatalog.spells_for(class_id, max_level)` contra la base y el nivel máximo
-  por clase desde el motor en Python. Depende de `POST /personajes/generar`, que todavía no existe; se hace en la spec
-  de ese endpoint. Tiene que filtrar **`owner_id IS NULL`**: con las tarjetas en la misma tabla, sin ese filtro el
-  modelo podría elegir tarjetas de usuarios.
+- **Importar la SRD completa:** el generador ya elige del catálogo ([etapa 2](../ai/stages.md#etapa-2-conjuros-y-dotes-por-id)),
+  pero con 23 conjuros los niveles altos salen incompletos. La importación tiene que:
+  - llenar `duration`, `verbal`, `somatic`, `material_text` y `higher_levels`. Las columnas existen desde
+    [user-cards](user-cards.md) y en el seed están vacías;
+  - traer las dotes que faltan, incluidas las de `epic_boon`;
+  - cambiar los ids del seed que usa `apps/api/agents/progression.py` por búsquedas por nombre o categoría.
 - **Fixture golden de paridad:** un mago con conjuros por id y su `catalog`. Depende de
   [rules-engine-python](rules-engine-python.md).

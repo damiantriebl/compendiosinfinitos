@@ -17,18 +17,29 @@ async function Brand({ size }: { size: "large" | "small" }) {
   const width = size === "large" ? 56 : 44;
   return (
     <Link href={href(locale)} className="ci-brand inline-flex min-h-11 items-center gap-3 text-ink no-underline">
-      <Image src="/logo-infinito.svg" alt="" width={width} height={Math.round((width * 654) / 1495)} priority={size === "large"} />
+      {/* En la cabecera el logo va aparte, en el sello sobre el borde roto. */}
+      {size === "small" && <Image src="/logo-infinito.svg" alt="" width={width} height={Math.round((width * 654) / 1495)} />}
       <span className={size === "small" ? "ci-brand__name text-base" : "ci-brand__name"}>{dict.site.name}</span>
     </Link>
+  );
+}
+
+/** Sello de papel con el logo, montado sobre el borde roto de la cabecera. */
+function Seal() {
+  return (
+    <span aria-hidden="true" className="ci-seal">
+      <Image src="/logo-infinito.svg" alt="" width={88} height={38} priority />
+    </span>
   );
 }
 
 export async function Header() {
   const [locale, dict] = await Promise.all([getLocale(), getDictionary()]);
   return (
-    <header className="ci-container relative z-2 mt-7">
-      <div className="relative isolate">
-        <div aria-hidden="true" className="surface-torn -z-10" />
+    <header className="relative isolate z-2 mb-14 overflow-x-clip pt-4 pb-6 text-cream">
+      <div aria-hidden="true" className="surface-torn surface-torn--bottom -z-10" />
+      <div className="ci-container ci-header--dark">
+        <Seal />
         <HeaderBar>
           <Brand size="large" />
           <nav aria-label={dict.header.tomesNav} className="ci-nav flex flex-wrap items-center gap-x-4.5">
@@ -80,16 +91,19 @@ export async function TomeCard({ tome }: { tome: Tome }) {
   const text = dict.tomes[tome.id];
   return (
     <Link href={href(locale, `/${tome.id}`)} className="ci-tome block text-ink no-underline" style={{ "--tilt": tome.tilt } as CSSProperties}>
-      <Card className="min-h-70 px-7 pt-8 pb-6.5">
-        <CardHeader className="flex-1">
-          <span className="block size-14 text-ink">{tome.icon}</span>
-          <CardTitle>{text.name}</CardTitle>
-          <CardDescription>{text.description}</CardDescription>
-        </CardHeader>
-        <CardFooter className="pt-2.5">
-          {/* Dentro de un link no puede haber otro link: es un span con la misma forma. */}
-          <span className={buttonVariants({ variant: "link", size: "inline", className: "min-h-0" })}>{dict.tomes.openTome}</span>
-        </CardFooter>
+      <Card className="h-full px-6 py-6">
+        <div className="flex items-start gap-5">
+          <span className="block size-16 shrink-0 text-ink">{tome.icon}</span>
+          <CardHeader className="min-w-0 flex-1">
+            <CardTitle className="flex items-baseline justify-between gap-3 text-[clamp(22px,2vw,28px)] uppercase">
+              {text.name}
+              <span aria-hidden="true" className="ci-tome__arrow">→</span>
+            </CardTitle>
+            <CardDescription>{text.description}</CardDescription>
+            {/* Para lectores de pantalla; a la vista lo dice la flecha. */}
+            <span className="sr-only">{dict.tomes.openTome}</span>
+          </CardHeader>
+        </div>
       </Card>
     </Link>
   );
@@ -101,19 +115,19 @@ export async function FeaturedTomeCard({ tome }: { tome: Tome }) {
   const text = dict.tomes[tome.id];
   const path = href(locale, `/${tome.id}`);
   return (
-    <Card className="mt-9 px-[clamp(24px,4.5vw,56px)] py-10">
-      <div className="flex flex-wrap items-center gap-x-12 gap-y-6">
+    <Card className="ci-tome-featured h-full px-[clamp(24px,3.5vw,44px)] py-9">
+      <div className="flex h-full flex-col gap-6">
         <span className="block size-24 shrink-0 text-ink">{tome.icon}</span>
-        <CardHeader className="min-w-0 flex-[1_1_360px]">
+        <CardHeader className="min-w-0 flex-1">
           <span className="eyebrow text-oxblood">{dict.tomes.featured}</span>
-          <CardTitle className="text-[clamp(40px,5vw,60px)] uppercase">
+          <CardTitle className="text-[clamp(36px,4vw,52px)] uppercase">
             <Link href={path} className="text-ink no-underline hover:text-oxblood">
               {text.name}
             </Link>
           </CardTitle>
-          <CardDescription className="max-w-[48ch] text-[21px]">{text.contents}</CardDescription>
+          <CardDescription className="max-w-[40ch] text-[20px]">{text.contents}</CardDescription>
         </CardHeader>
-        <CardFooter className="mt-0 flex-[0_1_auto]">
+        <CardFooter className="mt-0 flex-wrap">
           <Link href={`${path}?${GENERATE_PARAM[locale]}`} className={buttonVariants({ size: "lg" })}>
             {dict.tomes.generateWithAi}
           </Link>

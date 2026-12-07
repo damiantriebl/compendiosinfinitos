@@ -12,9 +12,12 @@ API (`payloads.validation_errors`). Ya está pensado para salida estructurada: `
 
 Aun así, **no se le puede mandar entero al modelo**. Esta página explica por qué y qué se manda en su lugar.
 
-:::note Diseño, todavía no implementado
-`agents/schemas.py` no existe todavía. Los números de esta página están medidos sobre el `character.schema.json`
-con `spells` y `feats` ya como enteros, antes de que `cls` aceptara clases homebrew (eso suma dos `anyOf`).
+:::info Implementado con gpt-6-luna (2026-12-04)
+`apps/api/agents/schemas.py` arma la proyección para el **modo estricto de OpenAI**, no para Claude: saca `v`, `over`,
+`feats` y `spells`, deja en `cls` solo los ids de la tabla (sin `hd`, `saves` ni `cast`, que son de clases homebrew),
+pone todas las propiedades en `required` con `null` para las opcionales y quita `minimum`, `maximum`, `pattern` y
+`maxItems`. Los límites de 24 opcionales y 16 uniones de esta página son de Claude y no aplican. Lo demás (proyección
+derivada del completo y validación posterior con `validation_errors`) sigue igual.
 :::
 
 :::caution Clases homebrew
@@ -181,27 +184,20 @@ que se devuelve.
 Para conjuros y dotes, el modelo nunca escribe un id libre. Si un campo admite "cualquier entero", el modelo va a
 inventar uno. La solución es que el código arme la lista elegible y el esquema la restrinja:
 
-```python
-def spell_choice_schema(ids: tuple[int, ...]) -> dict:
-    return {
-        "title": "SpellChoice",
-        "description": "Ids de los conjuros elegidos, tomados de la lista de disponibles.",
-        "type": "object",
-        "additionalProperties": False,
-        "required": ["spells"],
-        "properties": {"spells": {"type": "array", "items": {"type": "integer", "enum": list(ids)}}},
-    }
+`choices_schema` (`agents/choices.py`) arma un objeto estricto con un array por casillero:
+
+```json
+{
+  "cantrips_wizard": { "type": "array", "items": { "type": "integer", "enum": [1, 2, 6] } },
+  "general": { "type": "array", "items": { "type": "integer", "enum": [6, 9] } }
+}
 ```
 
-- **Comprobado:** un `{"type": "integer", "enum": [3, 18, 42]}` viaja como `{"enum": [3, 18, 42]}` (LangChain saca el
-  `type`, que con el `enum` sobra) y el resultado llega como lista de `int`.
-- **Caché de la gramática:** la API compila cada esquema la primera vez que lo ve y lo cachea 24 horas. Si los
-  candidatos dependen solo de la clase y el nivel y salen **siempre en el mismo orden**, el esquema se repite y la
-  caché sirve. Por eso el orden `(level, id)` de `GET /conjuros` es parte del contrato (`catalog/routes.py`).
-- **Agente por esquema:** `create_agent` compila un grafo; conviene cachear el agente por la tupla de ids
-  (`lru_cache`) en vez de crearlo en cada pedido.
-- **Igual se valida en código:** ids de la lista, sin repetidos y dentro del tope. Con un modelo falso no hay
-  gramática, así que los tests de "id fuera de la lista" prueban esa validación.
+- **Sin `minItems`/`maxItems`:** la cantidad va en la descripción y `pick` recorta lo que sobre.
+- **Límite de OpenAI en modo estricto:** 1000 valores de `enum` en todo el esquema. Revisarlo al cargar la SRD completa.
+- **Orden estable `(level, id)`:** el mismo esquema se repite entre pedidos parecidos.
+- **Igual se valida en código:** con un modelo falso no hay gramática, así que los tests de "id fuera de la lista"
+  prueban esa validación.
 - `spells` y `feats` ya aceptan enteros en `character.schema.json` (`anyOf [integer, homebrew]`), así que los ids
   elegidos se pueden agregar **antes** de `validation_errors` y validarse junto con el resto.
 

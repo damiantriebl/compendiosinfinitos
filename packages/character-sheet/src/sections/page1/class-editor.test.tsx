@@ -94,6 +94,20 @@ describe("ClassField", () => {
     expect(screen.getAllByRole("option").map((o) => o.textContent)).toEqual(["Evocador"]);
   });
 
+  it("without a class the subclass is closed: no list, read-only, says to choose a class", () => {
+    renderIdentity({});
+    expect(screen.queryByRole("combobox", { name: /subclase/i })).toBeNull();
+    const subclass = screen.getByRole("textbox", { name: /subclase/i }) as HTMLInputElement;
+    expect(subclass.readOnly).toBe(true);
+    expect(subclass.title).toBe("Elegí una clase primero");
+  });
+
+  it("a homebrew class has no subclass list (other classes' subclasses are never offered)", () => {
+    renderIdentity({ class: "Artificiero", level: "2" });
+    expect(screen.queryByRole("combobox", { name: /subclase/i })).toBeNull();
+    expect((screen.getByRole("textbox", { name: /subclase/i }) as HTMLInputElement).readOnly).toBe(false);
+  });
+
   it("multiclass: «Agregar clase» adds a row; the level is the sum and is edited in the panel", () => {
     renderIdentity({ class: "Guerrero", level: "3" });
     fireEvent.click(screen.getByRole("textbox", { name: "Clase" }));
