@@ -56,7 +56,7 @@ compendiosinfinitos/
 ├── scripts/
 │   └── dev.ps1                 Levanta web + API (pnpm dev:all)
 ├── AGENTS.md                   Convenciones del proyecto
-├── README.md, LICENSE
+├── README.md, README.es.md, LICENSE
 ├── package.json                Scripts de la raíz, packageManager y engines
 ├── pnpm-workspace.yaml         apps/* y packages/*
 ├── pnpm-lock.yaml

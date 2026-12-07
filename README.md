@@ -1,5 +1,7 @@
 # Compendios Infinitos
 
+**English** · [Español](README.es.md)
+
 **An AI character generator for Dungeons & Dragons (2024 rules).** Describe who you need ("a grumpy dwarf
 blacksmith who used to be a soldier") and the app writes a complete, rules-valid character sheet. The sheet fills in
 live while the model writes it.
@@ -16,6 +18,93 @@ The web frontend (Next.js) is part of the repo, but the main work is in [`apps/a
 
 > Code is in English. Code comments, commit messages and the in-depth docs in [`docs/`](docs) are in Spanish,
 > because Spanish is the product's primary language. The UI ships in Spanish, English and Portuguese.
+
+---
+
+## The tomes
+
+The compendium is split into six tomes:
+
+| Tome           | What's in it                                                                           | Status                                                         |
+| -------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| **Characters** | Characters of any class (blacksmiths, innkeepers, fighters, druids…) with a full sheet | Working: AI generation, blank sheet, library and share links   |
+| **Arcana**     | Spells, cantrips and rituals                                                           | Working: the 338 SRD spells, plus your own and community cards |
+| **Feats**      | Origin and general feats, fighting styles and epic boons                               | Working: the 17 SRD feats, plus your own and community cards   |
+| **Forge**      | Weapons, armor and gear                                                                | Planned                                                        |
+| **Herbarium**  | Herbs, roots, poisons, salves and plasmas                                              | Planned                                                        |
+| **Bestiary**   | Creatures, spirits and beasts, with their stat block and plate                         | Planned                                                        |
+
+---
+
+## Everything that uses AI
+
+A map of every part of the project that calls a model, prepares data with one, or tests it.
+
+### Generation in the API ([`apps/api/agents/`](apps/api/agents))
+
+| File                                               | What it does                                                                             |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [`character.py`](apps/api/agents/character.py)     | Step 1: the agent that writes the character, its middleware, retry policy and time limit |
+| [`schemas.py`](apps/api/agents/schemas.py)         | The JSON Schema projection that OpenAI's strict mode accepts                             |
+| [`partial.py`](apps/api/agents/partial.py)         | Partial-JSON snapshots for streaming                                                     |
+| [`choices.py`](apps/api/agents/choices.py)         | Step 2: the model picks spells and feats by id, from a list built from the database      |
+| [`progression.py`](apps/api/agents/progression.py) | The SRD class tables that decide how many cantrips, spells and feats a character gets    |
+| [`loot.py`](apps/api/agents/loot.py)               | Treasure, rolled in code with a seed on d100 tables                                      |
+| [`models.py`](apps/api/agents/models.py)           | The `ChatOpenAI` subclass that cleans up a provider quirk                                |
+| [`routes.py`](apps/api/agents/routes.py)           | The SSE endpoint, quota refunds and cancellation                                         |
+| [`accounts/quota.py`](apps/api/accounts/quota.py)  | The daily quota of generated sheets, atomic in Postgres                                  |
+| [`settings.py`](apps/api/settings.py)              | The model and its limits: `LLM_MODEL`, `LLM_EFFORT`, `LLM_MAX_TOKENS`                    |
+
+### Generation in the web app ([`apps/web`](apps/web))
+
+| File                                                                                    | What it does                                                                       |
+| --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| [`app/api/characters/generate/route.ts`](apps/web/app/api/characters/generate/route.ts) | The route handler that calls the API from the server and passes the stream through |
+| [`app/[lang]/characters/stream.ts`](apps/web/app/[lang]/characters/stream.ts)           | The client that reads the SSE stream and turns it into typed events                |
+| [`app/[lang]/characters/contract.ts`](apps/web/app/[lang]/characters/contract.ts)       | The contract: the generator's input and the stream's events                        |
+| [`app/[lang]/characters/characters.tsx`](apps/web/app/[lang]/characters/characters.tsx) | The "Generate with AI" drawer and the sheet that fills in live                     |
+| [`app/[lang]/characters/mock-stream.ts`](apps/web/app/[lang]/characters/mock-stream.ts) | The fake generator (`GENERATOR=mock`), so Playwright and local dev spend no quota  |
+
+### Data prepared with AI
+
+- **The Spanish translation of all 338 spells**
+  ([`apps/api/scripts/srd/spell_texts_es.json`](apps/api/scripts/srd/spell_texts_es.json)).
+  - It was done with an LLM and checked automatically: same paragraphs, same dice expressions, and no English left
+    over.
+  - The translation rules (voseo, the project glossary, feet to meters) are in
+    [`apps/api/scripts/srd/README.md`](apps/api/scripts/srd/README.md).
+
+### Design docs ([`docs/ai/`](docs/ai), in Spanish)
+
+| Page                                                        | What it covers                                                                               |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| [Overview](docs/ai/index.md)                                | What the model decides and what the code decides, the "ladder", and the stage of each piece  |
+| [Generation endpoint](docs/ai/generation-endpoint.md)       | `POST /personajes/generar` step by step: quota, errors, streaming and the sequence diagram   |
+| [Schema for the LLM](docs/ai/llm-schema.md)                 | Why the model doesn't get the full schema, and how the answer is validated afterwards        |
+| [Equipment, backstory and treasure](docs/ai/loot-tables.md) | Equipment level, backstory length and treasure tables A–E                                    |
+| [Future stages](docs/ai/stages.md)                          | The four stages: character, spells and feats by id, a village with LangGraph, an assistant   |
+| [Claude rules](docs/ai/claude-rules.md)                     | The pitfalls of using Claude from LangChain (the original design, before the move to OpenAI) |
+| [Spells and feats](docs/specs/spells-and-feats.md)          | The spec of the catalog with integer ids, which is what step 2 offers the model              |
+| [Accounts and limits](docs/specs/auth-and-limits.md)        | The spec of accounts, plans and the daily generation quota                                   |
+
+### Tests
+
+- **API** ([`apps/api/tests/`](apps/api/tests)):
+  - [`test_character.py`](apps/api/tests/test_character.py): step 1, with the model replaced by a fake;
+  - [`test_choices.py`](apps/api/tests/test_choices.py) and [`test_progression.py`](apps/api/tests/test_progression.py):
+    step 2 and the class tables;
+  - [`test_partial.py`](apps/api/tests/test_partial.py): partial-JSON snapshots;
+  - [`test_loot.py`](apps/api/tests/test_loot.py): treasure rolls;
+  - [`test_generation_route.py`](apps/api/tests/test_generation_route.py): the endpoint, SSE and quota refunds;
+  - [`test_quota.py`](apps/api/tests/test_quota.py): the daily quota.
+- **Web:** [`apps/web/e2e/characters.spec.ts`](apps/web/e2e/characters.spec.ts), end to end with the fake generator.
+
+None of them spend tokens: model calls are replaced by fakes.
+
+### For coding agents
+
+[`AGENTS.md`](AGENTS.md) holds the repo's conventions (code in English, explanations in Spanish, SRD terms) for the
+agents that work on the code.
 
 ---
 
@@ -81,8 +170,7 @@ The web frontend (Next.js) is part of the repo, but the main work is in [`apps/a
   17 feats**.
   - It goes through `pdftotext` and parsers that rebuild paragraphs and drop page furniture.
   - Ids stay stable across rebuilds, so saved characters keep pointing at the same spells.
-  - All 338 spells are fully translated into Spanish. The translation was done with an LLM and checked automatically:
-    same number of paragraphs, same dice expressions, and no English left over.
+  - All 338 spells are fully translated into Spanish (see [Data prepared with AI](#data-prepared-with-ai)).
   - Lookups that miss a language fall back to English.
 - **User content:** users can write their own spell and feat cards and publish them to the community. Other users can
   star them.
@@ -322,7 +410,7 @@ To run one app only: `pnpm dev --filter web` or `pnpm --filter @repo/api dev`.
 
 1. **Create an account:** go to `/en/sign-in`, enter an email and a password, and choose **Create account**.
 2. **Generate a character:** open **Characters** (`/en/characters`) and choose **Generate with AI**.
-   - Describe the character, and optionally set the species, profession, age, setting, tone, equipment level and
+   - Describe the character, and optionally set the setting, disposition, age, up to three tones, equipment level and
      backstory length.
    - A long backstory or full equipment adds a third page to the sheet, with the full chronicle and the treasure.
    - Fields you already typed on the sheet are kept: the model builds the character around them.
@@ -407,9 +495,12 @@ call is cheaper, faster and more predictable than an agent.
 | 3     | A whole village of N characters that fit together | LangGraph orchestrator–workers with `Send` (parallel)   | Designed |
 | 4     | A conversational assistant for the Dungeon Master | Supervisor with subagents as tools, memory per campaign | Designed |
 
+Stages 3 and 4 are designed in [`docs/ai/stages.md`](docs/ai/stages.md).
+
 Other planned work:
 
-- Port the rules engine to Python, with golden fixtures that prove it gives the same results as the TypeScript one.
+- Port the rules engine to Python, with golden fixtures that prove it gives the same results as the TypeScript one
+  ([`docs/specs/rules-engine-python.md`](docs/specs/rules-engine-python.md)).
 - Monster generation, with the same pattern and its own schema.
 - Payments for the Pro plan.
 - The remaining tomes: Forge, Herbarium and Bestiary.
