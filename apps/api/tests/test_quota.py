@@ -68,7 +68,7 @@ def test_consume_until_limit_then_refund(session):
     assert [consume_generation(session, user_id, day, 3, NOW) for _ in range(4)] == [1, 2, 3, None]
     assert used_on(session, user_id, day) == 3
 
-    refund_generation(session, user_id, day)
+    assert refund_generation(session, user_id, day, 3) is True
     assert used_on(session, user_id, day) == 2
     assert consume_generation(session, user_id, day, 3, NOW) == 3
 
@@ -87,11 +87,26 @@ def test_refund_never_goes_negative(session):
     user_id = uuid.uuid4()
     ensure_account(session, user_id, NOW)
     day = usage_day(NOW)
-    refund_generation(session, user_id, day)  # sin fila: no hace nada
+    assert refund_generation(session, user_id, day, 3) is False  # sin fila: no hace nada
     consume_generation(session, user_id, day, 3, NOW)
-    refund_generation(session, user_id, day)
-    refund_generation(session, user_id, day)
+    assert refund_generation(session, user_id, day, 3) is True
+    assert refund_generation(session, user_id, day, 3) is False  # nada que devolver
     assert used_on(session, user_id, day) == 0
+
+
+def test_refunds_stop_at_the_daily_cap(session):
+    """Una falla que el usuario puede provocar (un rechazo) no puede salir gratis siempre: el tope la cobra."""
+    user_id = uuid.uuid4()
+    ensure_account(session, user_id, NOW)
+    day = usage_day(NOW)
+    for _ in range(3):
+        consume_generation(session, user_id, day, 5, NOW)
+    assert [refund_generation(session, user_id, day, 2) for _ in range(3)] == [True, True, False]
+    assert used_on(session, user_id, day) == 1
+    # Otro día empieza con el tope entero.
+    tomorrow = day + timedelta(days=1)
+    consume_generation(session, user_id, tomorrow, 5, NOW)
+    assert refund_generation(session, user_id, tomorrow, 2) is True
 
 
 def test_zero_limit_blocks_everything(session):

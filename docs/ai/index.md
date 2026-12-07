@@ -24,7 +24,7 @@ ids enteros (`apps/api/catalog/`).
 | --- | --- | --- |
 | Server Action `generateCharacter` (`generate.ts`) | Llama a `apiFetch("/personajes/generar")`; con `GENERATOR=mock`, al mock | Hecho |
 | `POST /personajes/generar` | FastAPI + `create_agent` de LangChain con gpt-6-luna (`apps/api/agents/`) | Hecho ([endpoint](generation-endpoint.md)) |
-| Cupo diario | Se cobra en el endpoint y se devuelve si el modelo falla; la web lo muestra | Hecho |
+| Cupo diario | Se cobra en el endpoint y se devuelve si el modelo falla (hasta 3 veces por día); la web lo muestra | Hecho |
 | Esquema del payload | `character.schema.json`, generado desde `packages/rules/src/schema.ts` | El modelo recibe una proyección reducida ([esquema para el LLM](llm-schema.md)) |
 | Conjuros y dotes | Tablas `spells`, `spell_classes` y `feats` con ids fijos; `GET /conjuros` y `GET /dotes` | Segundo paso del generador: el modelo elige ids de una lista ([etapas](stages.md#etapa-2-conjuros-y-dotes-por-id)) |
 | Pueblos y asistente | Nada | [Etapas 3 y 4](stages.md) |

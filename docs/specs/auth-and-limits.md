@@ -63,6 +63,10 @@ FastAPI  get_current_user  →  verifica el JWT con el JWKS de Neon Auth
 | free | 3 | `FREE_DAILY_GENERATIONS` |
 | pro | 50 | `PRO_DAILY_GENERATIONS` |
 
+- **Devoluciones con tope:** una generación que falla se devuelve, hasta `DAILY_GENERATION_REFUNDS` (3) por usuario y
+  día; pasado el tope, se cobra. Un rechazo del modelo lo puede provocar el usuario a propósito, y sin tope gastaría
+  tokens sin gastar cupo. Lo cuenta `generation_usage.refunded`.
+
 - **El día es UTC:** el cupo se renueva a las 00:00 UTC.
 - **Contador atómico:** una sola sentencia `INSERT … ON CONFLICT … DO UPDATE … WHERE count < :limit RETURNING count`,
   con commit **antes** de llamar al modelo. Si no devuelve fila, se llegó al límite. Con pedidos simultáneos nunca se
@@ -111,7 +115,8 @@ Actualizado el 2026-12-04.
 
 - ~~**Cupo en la generación**~~ (hecho): `POST /personajes/generar` (`apps/api/agents/routes.py`) cobra la planilla con
   `require_generation_quota` **dentro** del endpoint, después de validar el body: como dependencia, FastAPI la
-  resolvería antes y un 422 gastaría cupo. Devuelve la planilla si la generación falla (502 o cualquier excepción).
+  resolvería antes y un 422 gastaría cupo. Devuelve la planilla si la generación falla (502 o cualquier excepción),
+  hasta el tope diario de devoluciones.
   Sin `OPENAI_API_KEY` responde 503 sin cobrar.
 - ~~**El usuario no ve su cupo**~~ (hecho): el panel del generador muestra cuántas planillas quedan hoy y la página
   de cuenta (`/ingresar` con sesión) muestra plan, usadas y cuándo se renueva (`apps/web/lib/account.ts`).

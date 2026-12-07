@@ -57,6 +57,7 @@ Copiá `apps/api/.env.example` a `apps/api/.env` y completalo. `settings.py` (cl
 | `NEON_AUTH_BASE_URL` | Para todo lo que pide sesión | URL de Neon Auth del branch `dev` (`https://ep-….neonauth…/neondb/auth`) | `auth/deps.py`: baja el JWKS y fija `iss`/`aud`. Sin ella, las rutas con sesión responden 503 |
 | `FREE_DAILY_GENERATIONS` | No (3) | — | `accounts/quota.py` (`daily_limit`) |
 | `PRO_DAILY_GENERATIONS` | No (50) | — | `accounts/quota.py` (`daily_limit`) |
+| `DAILY_GENERATION_REFUNDS` | No (3) | — | `accounts/deps.py` (`GenerationQuota.refund`): generaciones fallidas que se devuelven por día |
 | `OPENAI_API_KEY` | Para generar personajes | platform.openai.com → API keys | `agents/models.py`. Sin ella, `POST /personajes/generar` responde 503 (sin gastar cupo) |
 | `LLM_MODEL`, `LLM_EFFORT`, `LLM_MAX_TOKENS` | No (`gpt-6-luna`, `low`, `16000`) | — | `agents/models.py` |
 | `NEON_API_KEY` | No | Consola de Neon → Account settings → API keys | `scripts/rehearse_migration.py` |

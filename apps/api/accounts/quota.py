@@ -8,7 +8,7 @@ cupo, así dos pedidos simultáneos no pueden pasarse del límite (un `SELECT` s
 import uuid
 from datetime import UTC, date, datetime, time, timedelta
 
-from sqlalchemy import func, update
+from sqlalchemy import update
 from sqlalchemy.dialects.postgresql import insert
 from sqlmodel import Session, col
 
@@ -76,19 +76,29 @@ def consume_generation(session: Session, user_id: uuid.UUID, day: date, limit: i
     return used
 
 
-def refund_generation(session: Session, user_id: uuid.UUID, day: date) -> None:
-    """Devuelve una generación que falló por un error nuestro o del modelo. Hace commit.
+def refund_generation(session: Session, user_id: uuid.UUID, day: date, max_refunds: int) -> bool:
+    """Devuelve una generación que falló, si ese día todavía no se devolvieron `max_refunds`. Hace commit.
+
+    Devuelve si la devolvió. Es una sola sentencia, como el consumo: dos fallas simultáneas no pasan el tope. Sin
+    nada consumido (`count = 0`) no devuelve ni gasta tope.
 
     Recibe el `day` del consumo y no la fecha actual: si la generación cruzó la medianoche, se devuelve al día
     correcto.
     """
     statement = (
         update(GenerationUsage)
-        .where(col(GenerationUsage.user_id) == user_id, col(GenerationUsage.day) == day)
-        .values(count=func.greatest(col(GenerationUsage.count) - 1, 0))
+        .where(
+            col(GenerationUsage.user_id) == user_id,
+            col(GenerationUsage.day) == day,
+            col(GenerationUsage.count) > 0,
+            col(GenerationUsage.refunded) < max_refunds,
+        )
+        .values(count=col(GenerationUsage.count) - 1, refunded=col(GenerationUsage.refunded) + 1)
+        .returning(col(GenerationUsage.count))
     )
-    session.execute(statement)
+    refunded = session.execute(statement).scalar_one_or_none() is not None
     session.commit()
+    return refunded
 
 
 def used_on(session: Session, user_id: uuid.UUID, day: date) -> int:

@@ -61,7 +61,12 @@ una migración.
 ### `GenerationUsage` (tabla `generation_usage`)
 
 Una fila por usuario y día UTC. PK compuesta `(user_id, day)`; `user_id` con FK a `accounts.user_id` y
-`ON DELETE CASCADE`. `count` sube con el `INSERT … ON CONFLICT` de `consume_generation`.
+`ON DELETE CASCADE`.
+
+- `count` sube con el `INSERT … ON CONFLICT` de `consume_generation`.
+- `refunded` (`smallint`, default 0) cuenta las generaciones fallidas que se devolvieron ese día. Tiene tope
+  (`DAILY_GENERATION_REFUNDS`, 3 por defecto), porque un rechazo del modelo lo puede provocar el usuario a propósito.
+  Ver [`refund_generation`](#refund_generation).
 
 ### `AccountRead`
 
@@ -82,7 +87,7 @@ propia memoria, y un contador en proceso se reinicia o se duplica.
 | `usage_day(now)` | `now.astimezone(UTC).date()`: el día **UTC** | — |
 | `next_reset(now)` | Medianoche UTC del día siguiente a `usage_day(now)` | — |
 | `consume_generation(session, user_id, day, limit, now)` | Suma 1 si queda cupo y devuelve el total del día; `None` si ya llegó al límite (o si `limit <= 0`) | Sí |
-| `refund_generation(session, user_id, day)` | Resta 1, sin bajar de 0. Sin fila, no hace nada | Sí |
+| `refund_generation(session, user_id, day, max_refunds)` | Resta 1 si hay algo consumido y ese día no se devolvieron `max_refunds`; devuelve si lo hizo | Sí |
 | `used_on(session, user_id, day)` | `count` del día o 0 | — |
 
 ### Plan efectivo
@@ -148,12 +153,19 @@ devolver explícitamente con `refund_generation`.
 ### `refund_generation`
 
 ```sql
-UPDATE generation_usage SET count = greatest(count - 1, 0)
-WHERE user_id = :user_id AND day = :day;
+UPDATE generation_usage SET count = count - 1, refunded = refunded + 1
+WHERE user_id = :user_id AND day = :day AND count > 0 AND refunded < :max_refunds
+RETURNING count;
 ```
 
-Recibe el `day` **del consumo**, no la fecha actual: si la generación cruzó la medianoche UTC, se devuelve al día
-correcto. `greatest(…, 0)` evita negativos si se llama de más.
+- Recibe el `day` **del consumo**, no la fecha actual: si la generación cruzó la medianoche UTC, se devuelve al día
+  correcto.
+- `count > 0` evita negativos si se llama de más, sin gastar tope.
+- **El tope de devoluciones:** `GenerationQuota.refund` lo pasa desde `settings.daily_generation_refunds` (variable
+  `DAILY_GENERATION_REFUNDS`, 3 por defecto). Sin tope, alguien podría provocar rechazos del modelo a propósito y
+  gastar tokens sin gastar cupo. Pasado el tope, la falla se cobra.
+- Es una sola sentencia, como el consumo: dos fallas simultáneas no se pasan del tope.
+- Devuelve `True` si devolvió. La ruta lo deja en el log (`Generación fallida (devuelta: …)`).
 
 ## La dependencia de cupo (`accounts/deps.py`)
 
@@ -166,7 +178,8 @@ correcto. `greatest(…, 0)` evita negativos si se llama de más.
 5. Si no, devuelve `GenerationQuota(user_id, plan, day, used, limit)`.
 
 `GenerationQuota` es un `dataclass(frozen=True)` con la propiedad `remaining = max(limit - used, 0)` y el método
-`refund(session)`, que llama a `refund_generation` con el `day` guardado.
+`refund(session) -> bool`, que llama a `refund_generation` con el `day` guardado y el tope
+`settings.daily_generation_refunds`.
 
 `GenerationQuotaDep = Annotated[GenerationQuota, Depends(require_generation_quota)]`.
 

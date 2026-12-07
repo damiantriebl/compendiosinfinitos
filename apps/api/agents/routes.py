@@ -36,13 +36,15 @@ async def generate_character_route(body: CharacterRequest, user: CurrentUser, se
     try:
         payload = await generate_character(body)
     except CharacterGenerationError as error:
-        logger.warning("Generación fallida: %s", error, exc_info=True)
-        await run_in_threadpool(quota.refund, session)
+        # Un rechazo o un JSON inválido. Se devuelve la planilla hasta el tope diario de devoluciones: el usuario
+        # puede provocar un rechazo a propósito, y sin tope gastaría tokens sin gastar cupo.
+        refunded = await run_in_threadpool(quota.refund, session)
+        logger.warning("Generación fallida (devuelta: %s): %s", refunded, error, exc_info=True)
         raise HTTPException(
             status.HTTP_502_BAD_GATEWAY, detail={"code": "generation_failed", "message": str(error)}
         ) from error
     except Exception:
-        # Cualquier otra falla (clave inválida, modelo inexistente, bug): el usuario no pierde la planilla.
+        # Cualquier otra falla (clave inválida, modelo inexistente, bug): se devuelve, con el mismo tope.
         await run_in_threadpool(quota.refund, session)
         raise
     catalog = CatalogOut()

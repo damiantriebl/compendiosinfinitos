@@ -9,7 +9,7 @@ import uuid
 from datetime import date, datetime
 from enum import StrEnum
 
-from sqlalchemy import String
+from sqlalchemy import SmallInteger, String, text
 from sqlmodel import Field, SQLModel
 
 from characters.models import utc_now
@@ -33,13 +33,18 @@ class Account(SQLModel, table=True):
 
 
 class GenerationUsage(SQLModel, table=True):
-    """Una fila por usuario y día UTC. `count` sube con un `INSERT … ON CONFLICT` atómico (ver `quota.py`)."""
+    """Una fila por usuario y día UTC. `count` sube con un `INSERT … ON CONFLICT` atómico (ver `quota.py`).
+
+    `refunded` cuenta las generaciones fallidas que se devolvieron ese día: tiene tope (`daily_generation_refunds`),
+    porque una falla del modelo (un rechazo) la puede provocar el usuario a propósito.
+    """
 
     __tablename__ = "generation_usage"
 
     user_id: uuid.UUID = Field(primary_key=True, foreign_key="accounts.user_id", ondelete="CASCADE")
     day: date = Field(primary_key=True)
     count: int = 0
+    refunded: int = Field(default=0, sa_type=SmallInteger, sa_column_kwargs={"server_default": text("0")})
     updated_at: datetime = Field(default_factory=utc_now)
 
 

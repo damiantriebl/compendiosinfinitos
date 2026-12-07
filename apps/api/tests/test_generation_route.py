@@ -87,6 +87,14 @@ def test_failed_generation_is_refunded(client, session, current_user, monkeypatc
     assert used(session, current_user) == 0
 
 
+def test_refunds_are_capped_per_day(client, session, current_user, monkeypatch):
+    monkeypatch.setattr(settings, "daily_generation_refunds", 1)
+    fake_generator(monkeypatch, CharacterGenerationError("rechazo"))
+    assert [client.post(URL, json=BODY).status_code for _ in range(2)] == [502, 502]
+    # La primera falla se devolvió; la segunda pasó el tope y se cobra.
+    assert used(session, current_user) == 1
+
+
 def test_unexpected_error_is_refunded(client, session, current_user, monkeypatch):
     fake_generator(monkeypatch, RuntimeError("boom"))
     with pytest.raises(RuntimeError):
