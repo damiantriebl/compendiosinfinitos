@@ -32,6 +32,9 @@ class Settings(BaseSettings):
     # Planillas generadas con el LLM por usuario y por día (00:00 UTC). Se cambian sin migrar.
     free_daily_generations: int = 3
     pro_daily_generations: int = 50
+    # Generaciones fallidas que se devuelven por usuario y día. Pasado el tope, una falla se cobra: un rechazo del
+    # modelo lo puede provocar el usuario, y sin tope podría gastar tokens sin gastar cupo.
+    daily_generation_refunds: int = 3
 
     # Generación con el LLM. Sin clave, `POST /personajes/generar` responde 503.
     openai_api_key: SecretStr | None = None

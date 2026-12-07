@@ -44,7 +44,7 @@ que cumplir exactamente lo mismo que hoy cumple el mock.
 | 401 | Sin sesión o JWT inválido (`get_current_user`) | "Iniciá sesión para guardar y generar personajes." |
 | 422 | El pedido no cumple `CharacterRequest` (FastAPI) | El mensaje propio de la acción |
 | 429 | Sin cupo (`detail.code = "daily_limit_reached"`) | "Ya generaste las N planillas de hoy…" |
-| 502 | Rechazo del modelo, JSON inválido o fuera de rango. **El cupo se devuelve** | Hoy: "El compendio no responde" (ver el paso 10) |
+| 502 | Rechazo del modelo, JSON inválido o fuera de rango. **El cupo se devuelve**, hasta 3 veces por día (`DAILY_GENERATION_REFUNDS`) | Hoy: "El compendio no responde" (ver el paso 10) |
 | 503 | Falta `NEON_AUTH_BASE_URL` o no se pudo bajar el JWKS | "El compendio no responde" |
 
 ## El flujo completo
@@ -485,7 +485,8 @@ async def generate_character(request: CharacterRequest, *, agent=None) -> dict:
 ### 9. La ruta, con el cupo (`agents/routes.py`)
 
 `require_generation_quota` descuenta la planilla **antes** de llamar al modelo (con commit, para que pedidos en
-paralelo no se pasen del límite). Si la generación falla por nuestra culpa o la del modelo, se devuelve.
+paralelo no se pasen del límite). Si la generación falla por nuestra culpa o la del modelo, se devuelve, hasta el tope
+diario de devoluciones (`DAILY_GENERATION_REFUNDS`, 3): un rechazo lo puede provocar el usuario a propósito.
 
 ```python
 """`POST /personajes/generar`: genera un personaje con Claude. Gasta una planilla del cupo diario."""

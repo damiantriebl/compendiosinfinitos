@@ -25,6 +25,7 @@ from sqlmodel import Session
 from auth import CurrentUser
 from characters.models import utc_now
 from db import SessionDep
+from settings import settings
 
 from .models import Plan
 from .quota import consume_generation, daily_limit, effective_plan, ensure_account, next_reset, refund_generation, usage_day
@@ -44,8 +45,9 @@ class GenerationQuota:
     def remaining(self) -> int:
         return max(self.limit - self.used, 0)
 
-    def refund(self, session: Session) -> None:
-        refund_generation(session, self.user_id, self.day)
+    def refund(self, session: Session) -> bool:
+        """Devuelve la generación si ese día no se pasó el tope de devoluciones. Devuelve si la devolvió."""
+        return refund_generation(session, self.user_id, self.day, settings.daily_generation_refunds)
 
 
 def limit_reached(limit: int, plan: Plan, now: datetime) -> HTTPException:
