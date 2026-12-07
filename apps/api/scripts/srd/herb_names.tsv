@@ -1,0 +1,41 @@
+id	category	cost_gp	poison_type	rarity	en	es	pt
+1	poison	150	ingested		Assassin's Blood	Sangre de asesino	Sangue de Assassino
+2	poison	500	inhaled		Burnt Othur Fumes	Vapores de othur quemado	Vapores de Othur Queimado
+3	poison	200	contact		Crawler Mucus	Moco de carroñero reptante	Muco de Rastejador
+4	poison	300	inhaled		Essence of Ether	Esencia de éter	Essência de Éter
+5	poison	250	inhaled		Malice	Malicia	Malícia
+6	poison	1500	ingested		Midnight Tears	Lágrimas de medianoche	Lágrimas da Meia-Noite
+7	poison	400	contact		Oil of Taggit	Aceite de taggit	Óleo de Taggit
+8	poison	250	ingested		Pale Tincture	Tintura pálida	Tintura Pálida
+9	poison	2000	injury		Purple Worm Poison	Veneno de gusano púrpura	Veneno de Verme Púrpura
+10	poison	200	injury		Serpent Venom	Ponzoña de serpiente	Peçonha de Serpente
+11	poison	200	injury		Spider's Sting	Picadura de araña	Picada de Aranha
+12	poison	600	ingested		Torpor	Letargo	Torpor
+13	poison	150	ingested		Truth Serum	Suero de la verdad	Soro da Verdade
+14	poison	1200	injury		Wyvern Poison	Veneno de guiverno	Veneno de Serpe
+15	poison	100	injury		Basic Poison	Veneno básico	Veneno Básico
+16	potion	50			Antitoxin	Antitoxina	Antitoxina
+17	potion			rare	Elixir of Health	Elixir de salud	Elixir de Saúde
+18	ointment			rare	Oil of Etherealness	Aceite de etereidad	Óleo de Etereidade
+19	ointment			very_rare	Oil of Sharpness	Aceite de afilado	Óleo de Afiação
+20	ointment			uncommon	Oil of Slipperiness	Aceite escurridizo	Óleo Escorregadio
+21	potion			uncommon	Philter of Love	Filtro de amor	Filtro do Amor
+22	potion			uncommon	Potion of Animal Friendship	Poción de amistad animal	Poção de Amizade Animal
+23	potion			rare	Potion of Clairvoyance	Poción de clarividencia	Poção de Clarividência
+24	potion			common	Potion of Climbing	Poción de trepar	Poção de Escalada
+25	potion			rare	Potion of Diminution	Poción de encoger	Poção de Diminuição
+26	potion			very_rare	Potion of Flying	Poción de vuelo	Poção de Voo
+27	potion			rare	Potion of Gaseous Form	Poción de forma gaseosa	Poção de Forma Gasosa
+28	potion			varies	Potion of Giant Strength	Poción de fuerza de gigante	Poção de Força de Gigante
+29	potion			uncommon	Potion of Growth	Poción de crecimiento	Poção de Crescimento
+30	potion			varies	Potion of Healing	Poción de curación	Poção de Cura
+31	potion			rare	Potion of Heroism	Poción de heroísmo	Poção de Heroísmo
+32	potion			rare	Potion of Invisibility	Poción de invisibilidad	Poção de Invisibilidade
+33	potion			rare	Potion of Invulnerability	Poción de invulnerabilidad	Poção de Invulnerabilidade
+34	potion			very_rare	Potion of Longevity	Poción de longevidad	Poção de Longevidade
+35	potion			rare	Potion of Mind Reading	Poción de leer mentes	Poção de Ler Mentes
+36	potion			uncommon	Potion of Poison	Poción de veneno	Poção de Veneno
+37	potion			uncommon	Potion of Resistance	Poción de resistencia	Poção de Resistência
+38	potion			very_rare	Potion of Speed	Poción de velocidad	Poção de Velocidade
+39	potion			very_rare	Potion of Vitality	Poción de vitalidad	Poção de Vitalidade
+40	potion			uncommon	Potion of Water Breathing	Poción de respirar bajo el agua	Poção de Respirar na Água

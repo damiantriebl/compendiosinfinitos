@@ -1,6 +1,6 @@
-# Conjuros y dotes de la SRD
+# Conjuros, dotes y herbolario de la SRD
 
-Arman `seeds/spells.json` y `seeds/feats.json` desde los PDF oficiales de Wizards of the Coast, publicados bajo
+Arman `seeds/spells.json`, `seeds/feats.json` y `seeds/herbs.json` desde los PDF oficiales de Wizards of the Coast, publicados bajo
 CC-BY-4.0. La atribución está en el pie de la web.
 
 - SRD 5.2.1 en inglés: https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf
@@ -75,3 +75,31 @@ pnpm --filter @repo/api db:seed
 - Conserva los ids, los nombres y los textos en español y portugués. Esas descripciones siguen siendo resúmenes.
 - Verifica que estén las 17 y que la categoría, el requisito y «Repeatable» coincidan con el seed. Si la SRD cambia,
   falla en lugar de escribir algo a medias.
+
+## Herbolario
+
+```sh
+python build_herb_seed.py en.txt herb_names.tsv herb_texts.json ../../seeds/herbs.json   # el mismo en.txt
+python build_herb_seed.py en.txt herb_names.tsv - -                                       # solo muestra el inglés
+pnpm --filter @repo/api db:seed
+```
+
+Son 40 entradas (`docs/specs/herbarium.md`):
+
+- **Venenos:** los 14 de muestra de Gameplay Toolbox › Poison, más el veneno básico del equipo («Poison, Basic» en el
+  PDF; en el seed, «Basic Poison», como dice su propio texto). El PDF no dice de qué tipo es el veneno básico: queda
+  como `injury`, porque se aplica a un arma.
+- **Pociones:** la antitoxina del equipo y los objetos mágicos de categoría *Potion*. Los tres aceites (afilado,
+  etereidad, resbaladizo) van como ungüentos (`ointment`). Las pociones de curación y de fuerza de gigante son una
+  sola entrada, con sus variantes en la descripción.
+- **`herb_names.tsv`:** fija el id, la categoría, el precio, el tipo de veneno, la rareza y los nombres. **Los ids no
+  cambian**: los personajes los guardan en el equipo (`{"herb": 3}`). El español es el nombre oficial de la SRD 5.1
+  cuando la entrada existe ahí; si no (el elixir de salud, la picadura de araña, el veneno básico y las pociones de
+  invulnerabilidad, longevidad y vitalidad), una traducción propia. El portugués es traducción propia.
+- **`herb_texts.json`:** las descripciones en español y portugués, completas, con los mismos criterios que los
+  conjuros (voseo, glosario, metros, mismos párrafos y dados). Las tablas del PDF (fuerza de gigante, curación,
+  resistencia) salen desordenadas del `pdftotext`: el script las escribe a mano, una fila por párrafo.
+- **Lo que revisa el script:** que estén las 40; que el precio, el tipo y la rareza del TSV coincidan con el PDF; que
+  cada traducción tenga los mismos párrafos, dados y CD que el inglés, sin palabras en inglés ni pies; y que ningún
+  nombre tenga `,`, `;` ni saltos de línea, porque el equipo de la hoja se separa con esos. Si algo no cierra, no
+  escribe.

@@ -498,7 +498,25 @@
     "gear": {
       "type": "array",
       "items": {
-        "type": "string"
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "herb": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "herb"
+            ],
+            "additionalProperties": false,
+            "description": "Entrada del herbolario."
+          },
+          {
+            "type": "string"
+          }
+        ]
       }
     },
     "traits": {

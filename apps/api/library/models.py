@@ -15,16 +15,17 @@ class Kind(StrEnum):
     """Tipo de creación. Sumar un tipo (conjuro, objeto, monstruo) es sumar un valor acá y una fuente en `sources`."""
 
     character = "character"
-    # Tarjetas de conjuro y de dote (`docs/specs/user-cards.md`).
+    # Tarjetas de conjuro, de dote y del herbolario (`docs/specs/user-cards.md`, `docs/specs/herbarium.md`).
     spell = "spell"
     feat = "feat"
+    herb = "herb"
 
 
 class LibraryItem(SQLModel):
     """Una creación en la biblioteca. `details` depende del tipo: para un personaje, `species`, `class_ids` y
-    `level`; para un conjuro, `level` y `school`; para una dote, `category`. La web lo formatea según `kind`.
+    `level`; para un conjuro, `level` y `school`; para una dote o una entrada del herbolario, `category`. La web lo formatea según `kind`.
 
-    `id` es un UUID en los personajes y un entero en las tarjetas (viven en `spells` y `feats`, con la SRD)."""
+    `id` es un UUID en los personajes y un entero en las tarjetas (viven en `spells`, `feats` y `herbs`, con la SRD)."""
 
     kind: Kind
     id: uuid.UUID | int

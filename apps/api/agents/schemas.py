@@ -14,6 +14,9 @@ from payloads import load_schema
 UNSUPPORTED_KEYS = ("minimum", "maximum", "pattern", "maxItems")
 # Campos de una clase que solo valen para una homebrew.
 HOMEBREW_CLASS_FIELDS = ("hd", "saves", "cast")
+# Listas que aceptan texto o referencias a tarjetas (`gear`: `{"herb": 3}`). El modelo escribe solo texto: no conoce
+# los ids del herbolario (`docs/specs/herbarium.md`).
+TEXT_ONLY_LISTS = ("gear",)
 
 
 def _to_strict(node: object) -> object:
@@ -79,6 +82,10 @@ def llm_schema(
         for option in cls["anyOf"]:
             for field in HOMEBREW_CLASS_FIELDS:
                 option.get("items", {}).get("properties", {}).pop(field, None)
+    for field in TEXT_ONLY_LISTS:
+        if field in properties:
+            items = properties[field]["items"]
+            properties[field]["items"] = next(option for option in items["anyOf"] if option.get("type") == "string")
     # Nombre simple a propósito: los nombres largos en snake_case disparan más el bug del mensaje extra.
     schema["title"] = name.capitalize()
     return _to_strict(schema)
