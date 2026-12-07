@@ -11,6 +11,7 @@ import { Page } from "./Page";
 /** La hoja completa: estado + las dos páginas, una debajo de la otra. */
 export function CharacterSheet({
   initial,
+  liveValues,
   locale,
   decoration,
   render,
@@ -21,6 +22,8 @@ export function CharacterSheet({
   catalogPicker,
 }: {
   initial?: SheetValues;
+  /** Instantáneas que reemplazan el estado mientras la hoja está montada (ver `SheetProvider`). */
+  liveValues?: SheetValues;
   /** Avisa cada vez que cambian los valores de la hoja. */
   onValuesChange?: (values: SheetValues) => void;
   /** Idioma de labels, nombres accesibles y decoración. Por defecto `es`. */
@@ -41,6 +44,7 @@ export function CharacterSheet({
     <div className="sheet" style={style}>
       <SheetProvider
         initial={initial}
+        liveValues={liveValues}
         locale={locale}
         onValuesChange={onValuesChange}
         readOnly={readOnly}

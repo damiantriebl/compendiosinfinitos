@@ -1,14 +1,18 @@
-"""`POST /personajes/generar`: cuándo gasta cupo y cuándo no. El modelo está reemplazado."""
+"""`POST /personajes/generar`, en JSON y en streaming (SSE): cuándo gasta cupo y cuándo no. El modelo está
+reemplazado."""
 
 import asyncio
+import json
 
 import pytest
 from fastapi.testclient import TestClient
 from pydantic import SecretStr
 
 import agents.routes
+from accounts.deps import require_generation_quota
 from accounts.quota import usage_day, used_on
-from agents.character import CharacterGenerationError
+from agents.character import CharacterGenerationError, CharacterRequest
+from agents.routes import generation_events
 from agents.choices import load_candidates
 from catalog.seed import seed_catalog
 from characters.models import utc_now
@@ -24,13 +28,31 @@ def api_key(monkeypatch):
     monkeypatch.setattr(settings, "free_daily_generations", 3)
 
 
-def fake_generator(monkeypatch, outcome):
-    async def generate(request):
+def fake_generator(monkeypatch, outcome, events=()):
+    """Avisa `events` por `on_event` y después devuelve (o tira) `outcome`."""
+
+    async def generate(request, *, on_event=None):
+        for kind, data in events:
+            if on_event is not None:
+                await on_event(kind, data)
         if isinstance(outcome, Exception):
             raise outcome
         return outcome
 
     monkeypatch.setattr(agents.routes, "generate_character", generate)
+
+
+def read_events(text: str) -> list[tuple[str, dict]]:
+    """Del cuerpo `text/event-stream` a una lista de `(evento, datos)`."""
+    events = []
+    for block in text.strip().split("\n\n"):
+        fields = dict(line.split(": ", 1) for line in block.splitlines())
+        events.append((fields["event"], json.loads(fields["data"])))
+    return events
+
+
+def stream(client, body=BODY):
+    return client.post(URL, json=body, headers={"Accept": "text/event-stream"})
 
 
 def fake_choices(monkeypatch, outcome=None):
@@ -153,6 +175,69 @@ def test_slow_choices_are_cut(client, session, current_user, monkeypatch, valid_
     response = client.post(URL, json=BODY)
     assert response.status_code == 200
     assert response.json()["payload"] == valid_payload
+    assert used(session, current_user) == 1
+
+
+def test_stream_shows_progress_then_the_character(client, session, current_user, monkeypatch, valid_payload):
+    events = [("stage", {"stage": "thinking"}), ("partial", {"payload": {"v": 1, "name": "Bru"}})]
+    fake_generator(monkeypatch, valid_payload, events)
+    response = stream(client)
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/event-stream")
+    received = read_events(response.text)
+    assert received[:2] == events
+    # Un guerrero pasa por el segundo paso: primero se avisa, con el personaje del primero ya entero.
+    assert received[2:4] == [("stage", {"stage": "choosing"}), ("partial", {"payload": valid_payload})]
+    assert received[-1] == ("done", {"payload": valid_payload, "catalog": {"spells": {}, "feats": {}}})
+    assert used(session, current_user) == 1
+
+
+def test_stream_failure_is_an_event_and_is_refunded(client, session, current_user, monkeypatch):
+    fake_generator(monkeypatch, CharacterGenerationError("rechazo"))
+    response = stream(client)
+    assert response.status_code == 200
+    assert read_events(response.text)[-1] == ("error", {"code": "generation_failed", "message": "rechazo"})
+    assert used(session, current_user) == 0
+
+
+def test_stream_unexpected_error_is_an_event_and_is_refunded(client, session, current_user, monkeypatch):
+    fake_generator(monkeypatch, RuntimeError("detalle interno"))
+    kind, data = read_events(stream(client).text)[-1]
+    assert kind == "error" and data["code"] == "generation_failed"
+    assert "detalle interno" not in data["message"]
+    assert used(session, current_user) == 0
+
+
+def test_stream_without_quota_is_still_a_429(client, monkeypatch, valid_payload):
+    fake_generator(monkeypatch, valid_payload)
+    assert [stream(client).status_code for _ in range(4)] == [200, 200, 200, 429]
+
+
+def test_closing_the_stream_stops_the_model_and_keeps_the_charge(session, current_user, monkeypatch):
+    # Si cortar devolviera el cupo, cortar y volver a pedir daría tokens gratis.
+    cancelled = False
+
+    async def generate(request, *, on_event=None):
+        nonlocal cancelled
+        await on_event("stage", {"stage": "thinking"})
+        try:
+            await asyncio.sleep(10)
+        except asyncio.CancelledError:
+            cancelled = True
+            raise
+
+    monkeypatch.setattr(agents.routes, "generate_character", generate)
+    user = current_user["user"]
+    quota = require_generation_quota(user, session)
+
+    async def open_and_leave() -> str:
+        events = generation_events(CharacterRequest(locale="es"), user, session, quota)
+        first = await anext(events)
+        await events.aclose()
+        return first
+
+    assert "thinking" in asyncio.run(open_and_leave())
+    assert cancelled
     assert used(session, current_user) == 1
 
 

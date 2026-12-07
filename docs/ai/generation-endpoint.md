@@ -2,12 +2,13 @@
 title: "El endpoint POST /personajes/generar"
 sidebar_label: Endpoint de generación
 sidebar_position: 2
-description: Diseño paso a paso del endpoint que genera un personaje con LangChain y Claude, con el código propuesto, el cupo, los errores y el diagrama de secuencia completo.
+description: Diseño paso a paso del endpoint que genera un personaje con LangChain y Claude, con el código propuesto, el cupo, los errores, el streaming por SSE y el diagrama de secuencia completo.
 ---
 
 :::info Implementado (2026-12-04) con gpt-6-luna
-El endpoint existe: `apps/api/agents/` (`models.py`, `schemas.py`, `character.py`, `routes.py`) y la web lo llama desde
-`generate.ts`. Este diseño se escribió para Claude; el código real cambia en esto:
+El endpoint existe: `apps/api/agents/` (`models.py`, `schemas.py`, `character.py`, `partial.py`, `routes.py`) y la web
+lo llama desde el Route Handler `apps/web/app/api/characters/generate/route.ts`, con [streaming](#streaming-con-sse).
+Este diseño se escribió para Claude; el código real cambia en esto:
 
 - **Modelo:** `gpt-6-luna` de OpenAI con la Responses API (`ChatOpenAI`, `langchain-openai`), `reasoning.effort`
   `low` por defecto. Variables: `OPENAI_API_KEY`, `LLM_MODEL`, `LLM_EFFORT`, `LLM_MAX_TOKENS` (no las de Anthropic de
@@ -17,14 +18,20 @@ El endpoint existe: `apps/api/agents/` (`models.py`, `schemas.py`, `character.py
 - **Cupo:** `require_generation_quota` se llama dentro del endpoint, después de validar el body (resuelve la
   advertencia del paso 9). Sin clave: 503 sin cobrar.
 - **Reintento:** si el JSON no parsea o no valida, un intento más; un rechazo no se reintenta. Corte total de 80 s.
-- **Mensaje extra:** los bloques con `phase: "commentary"` se descartan antes de parsear (`FinalAnswerChatOpenAI`).
+- **Mensaje extra:** los bloques con `phase: "commentary"` se descartan antes de parsear (`FinalAnswerChatOpenAI`),
+  con y sin streaming (`_astream` y `_agenerate`).
 - **Tiradas:** siempre, con o sin semilla (decidida la cuestión abierta del paso 5). Se valida lo que mandó el modelo
   antes de reemplazar las puntuaciones.
-- **Web:** `apiFetch(..., { timeoutMs: 90_000 })` y el 502 `generation_failed` con su propio mensaje. `GENERATOR=mock`
-  usa el mock (Playwright).
+- **Streaming:** con `Accept: text/event-stream` la ruta responde eventos SSE y la hoja se llena mientras el modelo
+  escribe; sin ese header, el mismo JSON de siempre. `generate_character` usa `astream`, no `ainvoke`
+  ([streaming con SSE](#streaming-con-sse)).
+- **Web:** un Route Handler, no una Server Action (una acción devuelve un solo valor al final). Llama a `apiFetch` con
+  `{ timeoutMs: 90_000 }` y la señal del pedido, y muestra `GENERATION_FAILED` cuando el modelo falla.
+  `GENERATOR=mock` usa `mock-stream.ts` (Playwright).
 :::
 
-El código de abajo es la propuesta original, basada en las plantillas de la skill `langchain-agents`.
+El código del paso a paso es la propuesta original, basada en las plantillas de la skill `langchain-agents`. El
+streaming y el flujo completo describen lo que hay hoy.
 
 ## El contrato que no hay que romper
 
@@ -34,7 +41,7 @@ que cumplir exactamente lo mismo que hoy cumple el mock.
 | | Qué es |
 | --- | --- |
 | Entrada | `CharacterRequest`: todo opcional menos `locale`. `description` (500 caracteres como mucho), `species`, `profession`, `age`, `setting`, `disposition`, `tones` (3 como mucho), `sheet` (campos ya cargados en la hoja, clave → texto o casilla), `locale` (`es`, `en` o `pt`) y `seed` |
-| Salida (200) | `{ "payload": CharacterPayload, "catalog": Catalog }`, que es `GeneratedCharacter`. `catalog` trae los nombres de los conjuros y dotes por id ([etapa 2](stages.md#etapa-2-conjuros-y-dotes-por-id)). `generate.ts` lo envuelve en `{ ok: true, character }` |
+| Salida (200) | `{ "payload": CharacterPayload, "catalog": Catalog }`, que es `GeneratedCharacter`. `catalog` trae los nombres de los conjuros y dotes por id ([etapa 2](stages.md#etapa-2-conjuros-y-dotes-por-id)). Con SSE, el mismo objeto llega en el evento `done`; la ruta de la web lo reenvía sin tocarlo y `stream.ts` lo entrega como `{ type: "done", character }` |
 | `CharacterPayload` | Solo lo que no se puede calcular: puntuaciones, pericias, clase y nivel, armas por id, narrativa. Nada de modificadores, CA ni PG |
 | Ids | En inglés (`dwarf`, `civilian`, `light_hammer`, `LN`); los garantizan los `enum` del esquema |
 
@@ -42,75 +49,150 @@ que cumplir exactamente lo mismo que hoy cumple el mock.
 | --- | --- | --- |
 | 200 | Personaje generado y válido | La hoja |
 | 401 | Sin sesión o JWT inválido (`get_current_user`) | "Iniciá sesión para guardar y generar personajes." |
-| 422 | El pedido no cumple `CharacterRequest` (FastAPI) | El mensaje propio de la acción |
+| 422 | El pedido no cumple `CharacterRequest` (FastAPI) | `GENERATION_FAILED`: "No se pudo generar el personaje. Probá de nuevo." |
 | 429 | Sin cupo (`detail.code = "daily_limit_reached"`) | "Ya generaste las N planillas de hoy…" |
-| 502 | Rechazo del modelo, JSON inválido o fuera de rango. **El cupo se devuelve**, hasta 3 veces por día (`DAILY_GENERATION_REFUNDS`) | Hoy: "El compendio no responde" (ver el paso 10) |
-| 503 | Falta `NEON_AUTH_BASE_URL` o no se pudo bajar el JWKS | "El compendio no responde" |
+| 502 | Rechazo del modelo, JSON inválido o fuera de rango. **El cupo se devuelve**, hasta 3 veces por día (`DAILY_GENERATION_REFUNDS`). Con SSE no es un status: llega como evento `error` | `GENERATION_FAILED` |
+| 503 | Falta `NEON_AUTH_BASE_URL`, no se pudo bajar el JWKS o falta `OPENAI_API_KEY` (sin cobrar) | "El compendio no responde" |
+
+## Streaming con SSE
+
+La hoja se llena mientras el modelo escribe. La ruta es la misma; lo que cambia es el header `Accept`:
+
+| `Accept` | Respuesta |
+| --- | --- |
+| `text/event-stream` | `StreamingResponse` con eventos SSE mientras trabaja. Es lo que usa la web |
+| Cualquier otro, o ninguno | El JSON `{ payload, catalog }` al final, como antes |
+
+### Los eventos
+
+Cada evento es `event: <tipo>` y `data: <JSON en una línea>`. En TypeScript son `GenerationWireEvent` (`contract.ts`).
+El stream termina siempre con `done` o `error`.
+
+| Evento | `data` | Cuándo |
+| --- | --- | --- |
+| `stage` | `{ "stage": ... }`, con `thinking`, `writing` o `choosing` | `thinking` al arrancar; `writing` con el primer texto del modelo; `choosing` cuando el personaje ya validó y empieza el segundo paso (solo aventureros: `civilian` no tiene conjuros ni dotes) |
+| `partial` | `{ "payload": ... }` | Lo escrito hasta ahí: una **instantánea entera**, no un delta, y **sin validar**. Con `choosing` llega una más, la del personaje ya validado |
+| `done` | `{ "payload": ..., "catalog": ... }` | El final: lo mismo que responde el modo JSON |
+| `error` | `{ "code": "generation_failed", "message": ... }` | Falló algo después de abrir el stream. `message` es para el log (y está en español); la web muestra `GENERATION_FAILED` en el idioma del usuario |
+
+### Status HTTP o evento `error`
+
+- **Antes de abrir el stream**, todo es status HTTP en los dos modos: 401 sin sesión, 422 si el body no cumple
+  `CharacterRequest`, 503 sin `OPENAI_API_KEY` (sin cobrar) y 429 sin cupo. El cupo se cobra justo antes de responder.
+- **Después** (ya respondió 200), una falla del modelo es un evento `error`, no un 502. La planilla se devuelve igual
+  que en el modo JSON, con el mismo tope diario (`DAILY_GENERATION_REFUNDS`). Una falla que no es del modelo también
+  llega como `error`, con un mensaje genérico; el detalle va al log.
+- **Si el cliente corta** (cierra la pestaña o se va de la página), Starlette cierra el generador de la respuesta,
+  `generation_events` cancela la tarea y se corta la llamada al modelo. La planilla **no** se devuelve: el modelo ya
+  gastó, y si se devolviera, cortar y volver a pedir daría tokens gratis. (`CancelledError` no entra en el
+  `except Exception` de `run_generation`.)
+
+### Cómo está armado
+
+| Pieza | Dónde | Qué hace |
+| --- | --- | --- |
+| `run_generation` | `agents/routes.py` | Los dos pasos con el cupo ya cobrado. La usan los dos modos; recibe un `emit` (en modo JSON, `ignore_events`) |
+| `generation_events` | `agents/routes.py` | Envuelve `run_generation` en SSE: la corre en una tarea que deja los eventos en un `asyncio.Queue`, y la respuesta los va sacando. Headers `Cache-Control: no-cache, no-transform` y `X-Accel-Buffering: no`, para que ningún proxy junte los pedazos |
+| `generate_character(request, *, agent=None, on_event=None)` | `agents/character.py` | `agent.astream(..., stream_mode=["messages", "values"])`: `messages` trae los tokens del nodo `model` y `values` el estado final, con `structured_response`. Un id de mensaje nuevo es un reintento de `ModelRetryMiddleware`, y la vista previa empieza de cero |
+| `PartialJson` | `agents/partial.py` | Instantáneas del JSON a medio escribir, con `parse_partial_json` de `langchain_core` |
+| `preview_payload` | `agents/character.py` | Le da a la instantánea la forma del payload (`v`, sin `null`) y le aplica las tiradas |
+| `FinalAnswerChatOpenAI._astream` | `agents/models.py` | Saca los bloques `phase: "commentary"` también con streaming |
+
+**El orden del esquema decide qué aparece primero.** En salida estructurada estricta, el modelo escribe las claves en
+el orden del esquema. `LLM_ORDER = ("name", "species", "cls", "sub", "lvl", "bg", "abilities")` las pone primero en la
+proyección (`llm_schema(..., order=LLM_ORDER)`, ver [el esquema para el LLM](llm-schema.md)) y el resto sigue en su
+orden. Así la hoja se llena de arriba a abajo: quién es y su clase antes que la narrativa.
+
+**Qué se muestra de una clave.** Para `PartialJson`, una clave está completa cuando ya empezó la siguiente. La que se
+está escribiendo se muestra solo si es texto que crece (`LIVE_TEXT = ("name", "look", "story")`): un id a medio
+escribir (`"dw"` de `"dwarf"`) o un número cortado (`1` de `12`) no se muestran nunca. El texto que crece sale como
+mucho cada ~150 ms; una clave recién completada, enseguida.
+
+**Las puntuaciones no cambian al final.** `preview_payload` aplica las tiradas apenas hay clase, con la misma semilla
+que después usa `build_payload`. Si el pedido no trae `seed`, `generate_character` elige una al empezar, así la vista
+previa y el final tiran los mismos dados.
+
+**La vista previa no se valida.** Si `preview_payload` falla, esa instantánea se descarta. El payload que vale es el del
+final, validado. La web pasa cada instantánea por `Character.fromPayload`, que tolera lo que falta.
+
+**El commentary con streaming.** Con streaming, LangChain llama a `_astream` y no a `_agenerate`. gpt-6-luna manda
+`phase: "commentary"` solo en el primer bloque de cada ítem, y los deltas siguientes traen solo `index`: `_astream`
+anota esos `index` y descarta también sus deltas.
+
+Medido con el modelo real: unos 4 s pensando, nombre y clase visibles a los 5 s, la historia que crece y el personaje
+final a los 9,7 s.
+
+### En la web
+
+| Archivo | Qué hace |
+| --- | --- |
+| `app/api/characters/generate/route.ts` | `POST /api/characters/generate`, que reemplaza a la Server Action `generateCharacter`. Revisa la sesión (`getApiToken`), se defiende de CSRF (cuerpo JSON y `Origin` del mismo host: un Route Handler no trae la defensa de las Server Actions), pasa por `normalizeRequest` y reenvía el body SSE de FastAPI tal cual. Los errores antes del stream vuelven como JSON `{ error }`, ya traducido, con el status de la API. Con `GENERATOR=mock` usa `mock-stream.ts` |
+| `lib/api.ts` | `apiFetch` combina `init.signal` con su timeout (`AbortSignal.any`). La ruta le pasa `request.signal`: cerrar la pestaña corta el pedido a FastAPI. El timeout (90 s) cuenta hasta el final del stream |
+| `characters/stream.ts` | `streamCharacter(data, locale, signal)` lee el SSE y devuelve `GenerationEvent` tipados. Termina siempre con `done` o `error`, salvo que se aborte |
+| `characters/mock-stream.ts` | El mock contado como la API: etapas, instantáneas que crecen en el orden de `LLM_ORDER` y `done` |
+| `characters/characters.tsx` | Al enviar cierra el drawer, muestra la etapa en la línea `role="status"` del encabezado (`drawer.stages`), deja la hoja de solo lectura y los botones deshabilitados, y pasa las vistas previas como `liveValues` (una por cuadro, con lo ya cargado encima). Si falla, la hoja vuelve a como estaba y el drawer se reabre con el error |
+| `@repo/character-sheet` | `liveValues?: SheetValues` en `SheetProvider`, `CharacterSheet` y `Dnd2024Sheet`: cada objeto nuevo reemplaza el estado entero, sin remontar la hoja |
 
 ## El flujo completo
+
+Con streaming, que es lo que usa la web. El modo JSON es igual hasta el cupo; después responde un error HTTP (502 si
+falló el modelo) donde acá va el evento `error`, y un 200 con `{ payload, catalog }` donde acá va `done`.
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor U as Navegador
-    participant SA as Next.js generateCharacter
+    actor U as Navegador (stream.ts)
+    participant RH as Next.js /api/characters/generate
     participant AF as apiFetch
     participant NA as Neon Auth
     participant API as FastAPI /personajes/generar
     participant DB as Postgres (cupo)
     participant G as generate_character
     participant AG as create_agent
-    participant AN as Anthropic API
+    participant M as gpt-6-luna
 
-    U->>SA: generateCharacter(form, locale)
-    SA->>SA: normalizeRequest(data, lang)
-    SA->>AF: POST /personajes/generar con el CharacterRequest
+    U->>RH: POST { data, locale } (JSON, mismo origen)
+    RH->>RH: isSameOriginJson, getApiToken y normalizeRequest(data, lang)
+    RH->>AF: POST /personajes/generar, Accept text/event-stream, con la señal del pedido
     AF->>NA: GET /token (JWT de 15 minutos)
     NA-->>AF: JWT EdDSA
     AF->>API: POST con Authorization Bearer
-    API->>API: get_current_user verifica el JWT con el JWKS
+    API->>API: get_current_user verifica el JWT y valida el body (CharacterRequest)
     API->>DB: require_generation_quota (INSERT ON CONFLICT, commit)
     alt sin cupo
         DB-->>API: sin fila
         API-->>AF: 429 daily_limit_reached
-        AF-->>SA: Response 429
-        SA-->>U: mensaje de cupo y cuándo se renueva
+        AF-->>RH: Response 429
+        RH-->>U: 429 { error } con el cupo y cuándo se renueva
     else con cupo
         DB-->>API: used = n
-        API->>API: valida el body (CharacterRequest)
-        API->>G: generate_character(request)
-        G->>G: build_request_message(request)
-        G->>AG: ainvoke(messages, context = GenerationContext(locale))
-        AG->>AG: dynamic_prompt elige el system prompt del idioma
-        AG->>AN: messages + output_config.format json_schema (llm_schema) + effort
-        alt error pasajero (rate limit, 5xx, timeout)
-            AN-->>AG: error
-            AG->>AN: ModelRetryMiddleware reintenta (hasta 2 veces)
+        API-->>U: 200 text/event-stream
+        Note over RH: reenvía cada evento sin tocarlo
+        API->>G: generate_character(request, on_event)
+        G-->>U: stage thinking
+        G->>AG: astream(messages, context, stream_mode messages y values)
+        AG->>M: messages + esquema estricto (llm_schema con LLM_ORDER) + effort
+        opt error pasajero (rate limit, 5xx, timeout)
+            AG->>M: ModelRetryMiddleware reintenta una vez (la vista previa empieza de cero)
         end
-        AN-->>AG: JSON (o un rechazo)
-        alt rechazo o JSON inválido
-            AG-->>G: StructuredOutputValidationError
+        loop mientras el modelo escribe
+            M-->>AG: tokens del JSON
+            AG-->>G: chunk del nodo model
+            G-->>U: stage writing (la primera vez) y partial con la instantánea
+        end
+        alt rechazo o JSON inválido, después del reintento
             G-->>API: CharacterGenerationError
-            API->>DB: quota.refund(session)
-            API-->>AF: 502 generation_failed
-            AF-->>SA: Response 502
-            SA-->>U: mensaje de error traducido
-        else JSON válido para la gramática
-            AG-->>G: structured_response
-            G->>G: v = 1, roll_scores y assign_rolls
-            G->>G: validation_errors contra el esquema completo
-            alt fuera de rango
-                G-->>API: CharacterGenerationError
-                API->>DB: quota.refund(session)
-                API-->>AF: 502
-            else válido
-                G-->>API: payload
-                API-->>AF: 200 con payload
-                AF-->>SA: Response 200
-                SA-->>U: ok true con el character
-            end
+            API->>DB: quota.refund(session), con tope diario
+            API-->>U: error generation_failed
+        else válido
+            G->>G: build_payload valida, pone v = 1 y las tiradas (misma semilla)
+            G-->>API: payload
+            API-->>U: stage choosing y partial con el personaje validado (aventureros)
+            API->>API: add_choices y catalog_for (segundo paso)
+            API-->>U: done con payload y catalog
         end
     end
+    Note over U,API: Si el navegador corta, se corta el fetch, FastAPI cancela la llamada al modelo y no devuelve la planilla
 ```
 
 ## Archivos a crear y a tocar
@@ -127,9 +209,10 @@ sequenceDiagram
 | `apps/api/settings.py` | `anthropic_api_key`, `llm_model`, `llm_effort`, `llm_max_tokens` |
 | `apps/api/.env.example` | Las variables nuevas, comentadas |
 | `apps/api/tests/test_character.py`, `tests/test_generation_route.py` | Tests con modelo falso y la guarda del pedido ([tests y evals](testing-and-evals.md)) |
-| `apps/web/app/[lang]/characters/generate.ts` | Cambiar el mock por `apiFetch` |
+| `apps/web/app/[lang]/characters/generate.ts` | Cambiar el mock por `apiFetch`. Hoy esto está en el Route Handler `apps/web/app/api/characters/generate/route.ts` y en `generate.ts` solo queda `fetchQuota` |
 
 La etapa 2 suma `agents/progression.py` y `agents/choices.py` ([etapas](stages.md#etapa-2-conjuros-y-dotes-por-id)).
+El streaming suma `agents/partial.py` y los archivos de la web de [streaming con SSE](#en-la-web).
 
 ### Dependencias
 
@@ -482,6 +565,11 @@ async def generate_character(request: CharacterRequest, *, agent=None) -> dict:
     return payload
 ```
 
+:::note Hoy
+`generate_character` usa `agent.astream(...)` en vez de `ainvoke` y avisa lo que va escribiendo con `on_event`. Ver
+[streaming con SSE](#streaming-con-sse).
+:::
+
 ### 9. La ruta, con el cupo (`agents/routes.py`)
 
 `require_generation_quota` descuenta la planilla **antes** de llamar al modelo (con commit, para que pedidos en
@@ -542,6 +630,13 @@ antes de mandarlo, así que en la práctica solo afecta a quien llame a la API d
 
 ### 10. El cambio en la web (`generate.ts`)
 
+:::note Reemplazado por un Route Handler
+Esto se implementó así y después se reemplazó: la Server Action `generateCharacter` ya no existe. La generación pasa
+por `apps/web/app/api/characters/generate/route.ts`, que pide el stream SSE ([en la web](#en-la-web)). Los tres
+detalles de abajo siguen valiendo ahí: el timeout de 90 s, `ApiUnreachable` como `API_DOWN` y `generation_failed` como
+`GENERATION_FAILED` (que ahora vive en `api-errors.ts`).
+:::
+
 ```ts
 const request = normalizeRequest(data, lang);
 try {
@@ -578,6 +673,9 @@ Más adelante, según [la web contra la API](../specs/characters-web-api.md), el
 | JSON fuera de rango (`STR: 35`, `lvl: 25`, dados mal escritos) | `validation_errors` | Se devuelve | 502 |
 | Vuelta de más del agente | `ModelCallLimitMiddleware(exit_behavior="error")` | Se devuelve | 500 |
 | Falta `ANTHROPIC_API_KEY` o es inválida | Error de autenticación del modelo (no se reintenta) | Se devuelve | 500 |
+
+Con SSE, todo lo que falla después de abrir el stream llega como evento `error` (`generation_failed`) en vez de 500 o
+502, con la misma devolución del cupo ([status HTTP o evento](#status-http-o-evento-error)).
 
 ## Costo y modelo
 

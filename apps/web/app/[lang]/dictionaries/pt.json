@@ -152,6 +152,11 @@
       "toneHint": "Escolha até 3 tons para combinar, ou nenhum e deixe a IA decidir.",
       "submit": "Gerar personagem",
       "generating": "Gerando…",
+      "stages": {
+        "thinking": "Pensando…",
+        "writing": "Escrevendo o personagem…",
+        "choosing": "Escolhendo magias e talentos…"
+      },
       "trialNotice": "Cada personagem gerado usa uma ficha da sua cota diária.",
       "quota": "Restam {remaining} de {limit} fichas hoje.",
       "invalidSheet": "A ficha gerada não é válida. Tente de novo."

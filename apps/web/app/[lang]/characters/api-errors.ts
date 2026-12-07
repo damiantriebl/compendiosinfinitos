@@ -1,5 +1,6 @@
 /**
- * Mensajes para el usuario según lo que respondió FastAPI. Lo comparten guardar y generar.
+ * Mensajes para el usuario según lo que respondió FastAPI. Lo comparten guardar y generar, en el servidor y en el
+ * cliente (solo depende de `@repo/i18n`).
  *
  * No lleva "use server": un archivo de Server Actions solo puede exportar funciones async.
  */
@@ -9,6 +10,13 @@ export const API_DOWN: Localized = {
   es: "El compendio no responde. Probá de nuevo en un rato.",
   en: "The compendium isn't responding. Try again in a moment.",
   pt: "O compêndio não está respondendo. Tente de novo daqui a pouco.",
+};
+
+/** El modelo no devolvió un personaje usable. Lo usan la ruta de generación y el cliente (evento `error`). */
+export const GENERATION_FAILED: Localized = {
+  es: "No se pudo generar el personaje. Probá de nuevo.",
+  en: "The character couldn't be generated. Please try again.",
+  pt: "Não foi possível gerar o personagem. Tente de novo.",
 };
 
 export const SIGN_IN_REQUIRED: Localized = {

@@ -85,7 +85,26 @@ export interface GeneratedCharacter {
   catalog?: Catalog;
 }
 
-export type GenerationResult = { ok: true; character: GeneratedCharacter } | { ok: false; error: string };
+/** En qué anda el generador (`apps/api/agents/routes.py`). La web muestra el texto de cada una mientras espera. */
+export type GenerationStage = "thinking" | "writing" | "choosing";
+
+/**
+ * Lo que manda `POST /api/characters/generate` como eventos SSE (`event: <tipo>`, `data: <JSON>`), tal cual llega de
+ * FastAPI. Termina siempre con `done` o `error`.
+ */
+export type GenerationWireEvent =
+  | { event: "stage"; data: { stage: GenerationStage } }
+  /** Lo escrito hasta ahí: una instantánea entera (no un delta), sin validar. `Character.fromPayload` la tolera. */
+  | { event: "partial"; data: { payload: Partial<CharacterPayload> } }
+  | { event: "done"; data: GeneratedCharacter }
+  | { event: "error"; data: { code: string; message: string } };
+
+/** Los eventos ya leídos por el cliente (`stream.ts`): el error viene traducido. */
+export type GenerationEvent =
+  | { type: "stage"; stage: GenerationStage }
+  | { type: "partial"; payload: Partial<CharacterPayload> }
+  | { type: "done"; character: GeneratedCharacter }
+  | { type: "error"; error: string };
 
 /** Valida lo que llega del formulario: descarta lo que no está en las listas. */
 export function normalizeRequest(data: Record<string, unknown>, locale: Locale): CharacterRequest {

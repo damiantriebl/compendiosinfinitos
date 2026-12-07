@@ -152,6 +152,11 @@
       "toneHint": "Elegí hasta 3 tonos para combinarlos, o ninguno y que lo decida la IA.",
       "submit": "Generar personaje",
       "generating": "Generando…",
+      "stages": {
+        "thinking": "Pensando…",
+        "writing": "Escribiendo el personaje…",
+        "choosing": "Eligiendo conjuros y dotes…"
+      },
       "trialNotice": "Cada personaje generado usa una planilla de tu cupo diario.",
       "quota": "Te quedan {remaining} de {limit} planillas hoy.",
       "invalidSheet": "La ficha generada no es válida. Probá de nuevo."

@@ -6,8 +6,8 @@ description: Componentes del sistema, qué hace cada uno y las decisiones de arq
 ---
 
 Compendios Infinitos son dos aplicaciones desplegadas en Vercel (la web en Next.js y la API en FastAPI), una base
-Postgres en Neon con un branch por ambiente, y Neon Auth para las cuentas. A futuro, la API va a llamar a Claude
-(Anthropic) a través de LangChain para generar personajes.
+Postgres en Neon con un branch por ambiente, y Neon Auth para las cuentas. Para generar personajes, la API llama a
+gpt-6-luna (OpenAI) a través de LangChain y le pasa a la web lo que el modelo va escribiendo, por SSE.
 
 ## Componentes
 
@@ -19,6 +19,7 @@ flowchart LR
     proxy["proxy.ts (idioma y rutas traducidas)"]
     rsc["Server Components (app/[lang])"]
     actions["Server Actions (generate.ts, actions.ts, sign-in/actions.ts)"]
+    genRoute["Route Handler /api/characters/generate (SSE)"]
     authProxy["Route Handler /api/auth/[...path]"]
   end
 
@@ -31,19 +32,22 @@ flowchart LR
     neonAuth["Neon Auth (un servidor por branch, esquema neon_auth)"]
   end
 
-  claude["Anthropic Claude vía LangChain (futuro)"]
+  llm["gpt-6-luna (OpenAI) vía LangChain"]
   gha["GitHub Actions"]
 
   user -->|"HTML, navegación"| proxy
   proxy --> rsc
   user -->|"POST de Server Action"| actions
+  user -->|"POST JSON, lee el stream SSE"| genRoute
   user -->|"GET /api/auth/get-session"| authProxy
   authProxy -->|"reenvía"| neonAuth
   actions -->|"sign-in, sign-up, GET /token"| neonAuth
   actions -->|"fetch con Bearer JWT (API_URL)"| fastapi
+  genRoute -->|"GET /token"| neonAuth
+  genRoute -->|"fetch con Bearer JWT, Accept text/event-stream"| fastapi
   fastapi -->|"JWKS"| neonAuth
   fastapi -->|"SQL (pooler)"| pg
-  fastapi -.->|"POST /personajes/generar"| claude
+  fastapi -->|"POST /personajes/generar (streaming)"| llm
   gha -->|"alembic upgrade head (directa)"| pg
 ```
 
@@ -51,24 +55,25 @@ flowchart LR
 
 | Pieza | Dónde | Qué hace | Qué **no** hace |
 | --- | --- | --- | --- |
-| Navegador | — | Renderiza la hoja, edita valores, calcula la hoja con `@repo/rules` al recibir un payload generado, pide la sesión a `/api/auth/get-session` para el botón de cuenta | No conoce la URL de la API ni ve ningún JWT |
+| Navegador | — | Renderiza la hoja, edita valores, calcula la hoja con `@repo/rules` al recibir un payload generado (también cada vista previa mientras se genera), pide la sesión a `/api/auth/get-session` para el botón de cuenta | No conoce la URL de la API ni ve ningún JWT |
 | `proxy.ts` | `apps/web/proxy.ts` | Elige el idioma, redirige las URLs sin prefijo o sin traducir, reescribe la URL traducida a la carpeta canónica y recuerda el idioma en la cookie `NEXT_LOCALE` | No toca `/api`, `/_next` ni archivos con extensión |
 | Server Components | `apps/web/app/[lang]/` | Arman el HTML en el idioma de la ruta, con los diccionarios cargados en el servidor | No leen cookies de sesión en el layout (así las páginas siguen estáticas) |
-| Server Actions | `characters/generate.ts`, `characters/actions.ts`, `sign-in/actions.ts` | Son el único punto donde la web habla con Neon Auth y con la API. Convierten la hoja en payload antes de guardar | — |
+| Server Actions | `characters/generate.ts`, `characters/actions.ts`, `sign-in/actions.ts` | Junto con la ruta de generación, son el único punto donde la web habla con Neon Auth y con la API. Convierten la hoja en payload antes de guardar | — |
+| Ruta de generación | `apps/web/app/api/characters/generate/route.ts` | Pide el personaje a la API con `Accept: text/event-stream` y le pasa el stream SSE al navegador tal cual, para que la hoja se llene mientras el modelo escribe. Es un Route Handler porque una Server Action devuelve un solo valor al final | No lee ni traduce los eventos: eso lo hace `stream.ts` en el cliente |
 | Proxy de Auth | `apps/web/app/api/auth/[...path]/route.ts` | Reenvía `/api/auth/*` al Neon Auth del branch y deja las cookies en el dominio de la web | — |
 | FastAPI | `apps/api/` | Verifica el JWT, crea la cuenta la primera vez, valida el payload contra el esquema, deriva columnas, guarda y lista personajes, sirve el catálogo y lleva el cupo diario | Hoy no calcula la hoja (lo hace `@repo/rules` en TypeScript) |
 | Neon Postgres | Proyecto `compendios-infinitos` | Tablas propias (`characters`, `accounts`, `generation_usage`, `spells`, `spell_classes`, `feats`) | — |
 | Neon Auth | Uno por branch de Neon | Usuarios, contraseñas, sesiones (esquema `neon_auth`), JWT EdDSA y JWKS | Alembic no lo administra |
-| Claude vía LangChain | Futuro, en `apps/api` | Generar el payload compacto de un personaje a partir de la descripción | — |
+| gpt-6-luna vía LangChain | `apps/api/agents/` | Generar el payload compacto de un personaje a partir de la descripción, en streaming ([endpoint de generación](../ai/generation-endpoint.md)) | — |
 | GitHub Actions | `.github/workflows/` | Validar PRs, ensayar migraciones en un branch efímero y migrar producción al mergear | No despliega: lo hace la integración Git de Vercel |
 
 ## Decisiones clave
 
 ### 1. La web llama a la API solo desde el servidor
 
-Todas las llamadas a FastAPI salen de Server Actions (y, a futuro, de Server Components) a través de `apiFetch`
-(`apps/web/lib/api.ts`), que lee `API_URL` del entorno del servidor. El navegador no recibe ni la URL de la API ni el
-JWT.
+Todas las llamadas a FastAPI salen de Server Actions, de la ruta de generación (`app/api/characters/generate`, un Route
+Handler que reenvía el stream SSE) y, a futuro, de Server Components, a través de `apiFetch` (`apps/web/lib/api.ts`),
+que lee `API_URL` del entorno del servidor. El navegador no recibe ni la URL de la API ni el JWT.
 
 - **Por qué:** el JWT de Neon Auth es una credencial de 15 minutos; si viviera en el navegador habría que protegerlo
   de XSS. Además, la API no necesita CORS.

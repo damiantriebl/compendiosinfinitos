@@ -10,9 +10,10 @@ más adelante, pueblos enteros y un asistente para quien dirige). Describe el di
 las trampas de Claude que hay que evitar.
 
 :::note Estado: etapa 1 implementada con gpt-6-luna (2026-12-04)
-`POST /personajes/generar` existe (`apps/api/agents/`) con `langchain` y `langchain-openai`, y la web lo llama
-(`generate.ts`; el mock queda para `GENERATOR=mock`). El modelo es **gpt-6-luna de OpenAI**, no Claude: lo que esta
-sección dice de Claude es el diseño original, y las diferencias están en [el endpoint](generation-endpoint.md).
+`POST /personajes/generar` existe (`apps/api/agents/`) con `langchain` y `langchain-openai`, y la web lo llama con
+streaming por SSE desde el Route Handler `app/api/characters/generate/route.ts` (el mock queda para `GENERATOR=mock`).
+El modelo es **gpt-6-luna de OpenAI**, no Claude: lo que esta sección dice de Claude es el diseño original, y las
+diferencias están en [el endpoint](generation-endpoint.md).
 Lo que sí existe y el generador va a usar: el cupo diario (`apps/api/accounts/`), la validación de payloads
 (`apps/api/payloads.py`), el esquema `apps/api/schemas/character.schema.json` y el catálogo de conjuros y dotes con
 ids enteros (`apps/api/catalog/`).
@@ -22,8 +23,8 @@ ids enteros (`apps/api/catalog/`).
 
 | Pieza | Hoy | Plan |
 | --- | --- | --- |
-| Server Action `generateCharacter` (`generate.ts`) | Llama a `apiFetch("/personajes/generar")`; con `GENERATOR=mock`, al mock | Hecho |
-| `POST /personajes/generar` | FastAPI + `create_agent` de LangChain con gpt-6-luna (`apps/api/agents/`) | Hecho ([endpoint](generation-endpoint.md)) |
+| Route Handler `POST /api/characters/generate` (`app/api/characters/generate/route.ts`) | Pide `/personajes/generar` con `Accept: text/event-stream` y reenvía el stream; con `GENERATOR=mock`, `mock-stream.ts`. El cliente lo lee con `stream.ts` y la hoja se llena mientras el modelo escribe | Hecho ([streaming](generation-endpoint.md#streaming-con-sse)) |
+| `POST /personajes/generar` | FastAPI + `create_agent` de LangChain con gpt-6-luna (`apps/api/agents/`). Eventos SSE con `Accept: text/event-stream`; si no, JSON al final | Hecho ([endpoint](generation-endpoint.md)) |
 | Cupo diario | Se cobra en el endpoint y se devuelve si el modelo falla (hasta 3 veces por día); la web lo muestra | Hecho |
 | Esquema del payload | `character.schema.json`, generado desde `packages/rules/src/schema.ts` | El modelo recibe una proyección reducida ([esquema para el LLM](llm-schema.md)) |
 | Conjuros y dotes | Tablas `spells`, `spell_classes` y `feats` con ids fijos; `GET /conjuros` y `GET /dotes` | Segundo paso del generador: el modelo elige ids de una lista ([etapas](stages.md#etapa-2-conjuros-y-dotes-por-id)) |
@@ -84,8 +85,8 @@ valida**.
 
 ```mermaid
 flowchart LR
-    B["Navegador"] -->|"Server Action"| N["Next.js: generateCharacter"]
-    N -->|"apiFetch con Bearer JWT"| F["FastAPI: POST /personajes/generar"]
+    B["Navegador (stream.ts)"] -->|"POST JSON"| N["Next.js: Route Handler /api/characters/generate"]
+    N -->|"apiFetch con Bearer JWT, Accept text/event-stream"| F["FastAPI: POST /personajes/generar"]
     F --> Q["Cupo diario (Postgres)"]
     F --> G["generate_character"]
     G --> A["create_agent sin tools"]
@@ -93,15 +94,17 @@ flowchart LR
     G --> R["Tiradas con RNG con semilla"]
     G --> V["Validación con jsonschema"]
     G -.->|"etapa 2"| K["Catálogo: spells y feats"]
-    V -->|"200 con payload"| N
-    V -->|"502 y devolución del cupo"| N
+    G -.->|"stage y partial mientras escribe"| N
+    V -->|"done con payload y catalog"| N
+    V -->|"error y devolución del cupo"| N
+    N -->|"SSE sin tocar"| B
 ```
 
 ## Mapa de esta sección
 
 | Página | Qué tiene |
 | --- | --- |
-| [El endpoint de generación](generation-endpoint.md) | `POST /personajes/generar` paso a paso: request, tiradas, mensaje, agente, validación, cupo, errores, diagrama de secuencia, archivos y variables |
+| [El endpoint de generación](generation-endpoint.md) | `POST /personajes/generar` paso a paso: request, tiradas, mensaje, agente, validación, cupo, errores, streaming por SSE, diagrama de secuencia, archivos y variables |
 | [El esquema para el LLM](llm-schema.md) | Por qué no se manda `character.schema.json` entero y cómo se arma la proyección `llm_schema` |
 | [Reglas de Claude con LangChain](claude-rules.md) | Las trampas que rompen código que "parece bien", con el porqué de cada una |
 | [Etapas futuras](stages.md) | Conjuros y dotes por id, "generá un pueblo" con LangGraph y el asistente con memoria, y cómo cada una usa el cupo |

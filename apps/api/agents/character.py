@@ -4,7 +4,9 @@ Genera un `CharacterPayload`. El modelo elige y narra; las tiradas, la versión 
 
 import asyncio
 import json
+import logging
 import random
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from functools import cache
 from typing import Annotated, Literal
@@ -14,12 +16,16 @@ from langchain.agents.middleware import ModelCallLimitMiddleware, ModelRequest, 
 from langchain.agents.structured_output import ProviderStrategy, StructuredOutputValidationError
 from langchain_core.exceptions import ModelRefusalError
 from langchain_core.language_models import BaseChatModel
+from langchain_core.messages import BaseMessage
 from pydantic import BaseModel, Field
 
 from payloads import validation_errors
 
 from .models import TRANSIENT_ERRORS, build_chat_model
+from .partial import PartialJson
 from .schemas import drop_nulls, llm_schema
+
+logger = logging.getLogger(__name__)
 
 PAYLOAD_VERSION = 1
 ABILITIES = ("STR", "DEX", "CON", "INT", "WIS", "CHA")
@@ -32,6 +38,11 @@ GENERATION_TIMEOUT_SECONDS = 80
 # elige el segundo paso (`choices.py`), de una lista de ids.
 LLM_OMIT = ("v", "over", "feats", "spells")
 LLM_REQUIRE = ("bg", "prof", "weapons", "tools", "langs", "gear", "traits", "look", "story", "align", "coins")
+# Lo que el modelo escribe primero (el resto sigue el orden del esquema): quién es y su clase antes que las
+# puntuaciones. Con streaming, la hoja se llena de arriba a abajo y las tiradas se aplican apenas hay clase.
+LLM_ORDER = ("name", "species", "cls", "sub", "lvl", "bg", "abilities")
+# Texto que se muestra mientras se escribe. Lo demás (ids, números, listas) aparece cuando está completo.
+LIVE_TEXT = ("name", "look", "story")
 
 # Espejo de las listas de `apps/web/app/[lang]/characters/contract.ts`: si cambian allá, cambian acá.
 Locale = Literal["es", "en", "pt"]
@@ -148,6 +159,23 @@ def build_payload(structured: dict, seed: float | None) -> dict:
     return payload
 
 
+def preview_payload(snapshot: dict, seed: float) -> dict:
+    """Lo que el modelo lleva escrito (`PartialJson`), con la forma del payload final pero sin validar.
+
+    Las puntuaciones salen con las tiradas apenas se conoce la clase: son las mismas que va a tener el final, así que
+    los números no cambian al terminar. La web lo pasa por `Character.fromPayload`, que tolera lo que falte.
+    """
+    payload = {"v": PAYLOAD_VERSION, **drop_nulls(snapshot)}
+    if isinstance(payload.get("abilities"), dict) and "cls" in payload:
+        payload["abilities"] = assign_rolls(roll_scores(seed, first_class(payload)), payload["abilities"])
+    return payload
+
+
+def character_llm_schema() -> dict:
+    """Lo que ve el modelo: la proyección de `character.schema.json`, en el orden en que conviene que escriba."""
+    return llm_schema("character", omit=LLM_OMIT, require=LLM_REQUIRE, order=LLM_ORDER)
+
+
 def build_character_agent(model: BaseChatModel | None = None):
     return create_agent(
         model=model or build_chat_model(),
@@ -158,7 +186,7 @@ def build_character_agent(model: BaseChatModel | None = None):
             ModelRetryMiddleware(max_retries=1, retry_on=TRANSIENT_ERRORS, on_failure="error"),
             ModelCallLimitMiddleware(run_limit=3, exit_behavior="error"),
         ],
-        response_format=ProviderStrategy(llm_schema("character", omit=LLM_OMIT, require=LLM_REQUIRE), strict=True),
+        response_format=ProviderStrategy(character_llm_schema(), strict=True),
         context_schema=GenerationContext,
     )
 
@@ -169,19 +197,81 @@ def get_character_agent():
     return build_character_agent()
 
 
-async def generate_character(request: CharacterRequest, *, agent=None) -> dict:
-    """`agent` se inyecta en los tests con un modelo falso."""
+# Cómo avisa el generador lo que va haciendo: tipo de evento y datos (ver `generate_character`).
+Emit = Callable[[str, dict], Awaitable[None]]
+
+
+async def ignore_events(kind: str, data: dict) -> None:
+    """`Emit` que no hace nada: para quien no necesita los avisos."""
+
+
+def chunk_text(chunk: BaseMessage) -> str:
+    """El texto de un pedazo del stream. Los bloques de razonamiento no cuentan; el commentary ya lo sacó el modelo."""
+    content = chunk.content
+    if isinstance(content, str):
+        return content
+    return "".join(
+        str(block.get("text", "")) for block in content if isinstance(block, dict) and block.get("type") == "text"
+    )
+
+
+async def generate_character(request: CharacterRequest, *, agent=None, on_event: Emit | None = None) -> dict:
+    """El payload final, validado. `agent` se inyecta en los tests con un modelo falso.
+
+    Con `on_event`, avisa mientras trabaja: `("stage", {"stage": "thinking" | "writing"})` y
+    `("partial", {"payload": ...})` con lo que el modelo lleva escrito (ver `preview_payload`).
+    """
     agent = agent or get_character_agent()
     message = {"role": "user", "content": build_request_message(request)}
+    # Sin semilla se elige una acá: la vista previa y el payload final tienen que tirar los mismos dados.
+    seed = request.seed if request.seed is not None else random.random()
+    emit = on_event or ignore_events
+    writing = False
+
+    async def stream_once() -> dict:
+        """Una corrida del agente: avisa lo que va escribiendo y devuelve su estado final."""
+        nonlocal writing
+        partial = PartialJson(live_text=LIVE_TEXT)
+        current_call = None
+        state: dict = {}
+        async for mode, data in agent.astream(
+            {"messages": [message]},
+            context=GenerationContext(locale=request.locale),
+            stream_mode=["messages", "values"],
+        ):
+            if mode == "values":
+                state = data
+                continue
+            chunk, metadata = data
+            if metadata.get("langgraph_node") != "model":
+                continue
+            if chunk.id != current_call:
+                # Otra llamada al modelo (un reintento de `ModelRetryMiddleware`): la vista previa empieza de cero.
+                current_call = chunk.id
+                partial.reset()
+            if not (text := chunk_text(chunk)):
+                continue
+            if not writing:
+                writing = True
+                await emit("stage", {"stage": "writing"})
+            if (snapshot := partial.feed(text)) is None:
+                continue
+            try:
+                preview = preview_payload(snapshot, seed)
+            except Exception:
+                # La vista previa es solo para mostrar: el payload que vale se valida al final.
+                logger.debug("Vista previa descartada: %s", snapshot, exc_info=True)
+                continue
+            await emit("partial", {"payload": preview})
+        return state
 
     async def attempts() -> dict:
         for attempt in range(1, MAX_ATTEMPTS + 1):
             try:
-                result = await agent.ainvoke({"messages": [message]}, context=GenerationContext(locale=request.locale))
-                structured = result.get("structured_response")
+                structured = (await stream_once()).get("structured_response")
                 if structured is None:
                     raise CharacterGenerationError("El agente terminó sin devolver un personaje.")
-                return build_payload(structured, request.seed)
+                return build_payload(structured, seed)
             except ModelRefusalError as error:
                 # Reintentar un rechazo es pagar otro "no".
                 raise CharacterGenerationError("El modelo rechazó el pedido.") from error
@@ -190,6 +280,7 @@ async def generate_character(request: CharacterRequest, *, agent=None) -> dict:
                     raise CharacterGenerationError("El modelo no devolvió un personaje válido.") from error
         raise AssertionError("inalcanzable")
 
+    await emit("stage", {"stage": "thinking"})
     try:
         return await asyncio.wait_for(attempts(), GENERATION_TIMEOUT_SECONDS)
     except TimeoutError as error:
