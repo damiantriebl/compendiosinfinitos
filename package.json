@@ -11,7 +11,7 @@
     "check-types": "turbo run check-types"
   },
   "devDependencies": {
-    "prettier": "3.9.6",
+    "prettier": "3.10.2",
     "turbo": "^2.11.13",
     "typescript": "7.0.2"
   },
