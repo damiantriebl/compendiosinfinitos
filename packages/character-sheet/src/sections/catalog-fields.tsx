@@ -1,19 +1,22 @@
 "use client";
 
 /**
- * Campos que buscan en el catálogo (`docs/specs/user-cards.md`): el nombre de cada conjuro de la página 2 y el
- * botón «Agregar dote» junto a las dotes de la página 1. Buscan en la SRD y en las tarjetas del usuario con el
+ * Campos que buscan en el catálogo (`docs/specs/user-cards.md`, `docs/specs/herbarium.md`): el nombre de cada
+ * conjuro de la página 2, el botón «Agregar dote» junto a las dotes de la página 1 y «Agregar del herbolario» en el
+ * equipo de la página 2. Buscan en la SRD y en las tarjetas del usuario con el
  * `CatalogPicker` que pasa quien monta la hoja; al final de la lista siempre está «+ Crear …» con lo escrito.
  *
- * Elegir un resultado llena la fila (o agrega la línea de la dote) y anota a qué id apunta en `extra.spell_refs`
- * o `extra.feat_refs`. Escribir a mano sigue funcionando: sin referencia, al guardar es homebrew en línea.
+ * Elegir un resultado llena la fila (o agrega la línea de la dote o del equipo) y anota a qué id apunta en
+ * `extra.spell_refs`, `extra.feat_refs` o `extra.gear_refs`. Escribir a mano sigue funcionando: sin referencia, al guardar es homebrew en línea.
  */
 import { translate, type Locale, type Localized } from "@repo/i18n";
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import {
   FEAT_REFS_KEY,
+  GEAR_REFS_KEY,
   SPELL_REFS_KEY,
   appendFeatLine,
+  appendGearItem,
   asSpellInfo,
   orderHits,
   readRef,
@@ -30,7 +33,7 @@ import { asText, fontSize, joinClasses, positionStyle } from "../primitives/cont
 import { TextArea } from "../primitives/text-area";
 import { TextField } from "../primitives/text-field";
 import { useCatalogPicker, useCatalogViewer, useField, useSheet, useSheetLocale, useSheetReadOnly } from "../state";
-import type { Field } from "../types";
+import type { Field, SheetValues } from "../types";
 
 /** Espera entre teclas antes de buscar. */
 const SEARCH_DELAY_MS = 200;
@@ -40,6 +43,9 @@ const TEXT = {
   createFeat: { es: "+ Crear dote «{name}»", en: "+ Create feat “{name}”", pt: "+ Criar talento «{name}»" },
   addFeat: { es: "Agregar dote", en: "Add feat", pt: "Adicionar talento" },
   searchFeat: { es: "Buscar dote", en: "Search feats", pt: "Buscar talento" },
+  createHerb: { es: "+ Crear entrada «{name}»", en: "+ Create entry “{name}”", pt: "+ Criar entrada «{name}»" },
+  addHerb: { es: "Agregar del herbolario", en: "Add from the herbarium", pt: "Adicionar do herbário" },
+  searchHerb: { es: "Buscar en el herbolario", en: "Search the herbarium", pt: "Buscar no herbário" },
   mine: { es: "Mi tarjeta", en: "My card", pt: "Minha carta" },
   cantrip: { es: "Truco", en: "Cantrip", pt: "Truque" },
   level: { es: "Nivel {n}", en: "Level {n}", pt: "Nível {n}" },
@@ -52,6 +58,17 @@ const FEAT_CATEGORIES: Record<string, Localized> = {
   fighting_style: { es: "Estilo de combate", en: "Fighting style", pt: "Estilo de luta" },
   epic_boon: { es: "Don épico", en: "Epic boon", pt: "Dádiva épica" },
 };
+
+const HERB_CATEGORIES: Record<string, Localized> = {
+  poison: { es: "Veneno", en: "Poison", pt: "Veneno" },
+  potion: { es: "Poción", en: "Potion", pt: "Poção" },
+  ointment: { es: "Ungüento", en: "Ointment", pt: "Unguento" },
+  herb: { es: "Hierba", en: "Herb", pt: "Erva" },
+  root: { es: "Raíz", en: "Root", pt: "Raiz" },
+  plasm: { es: "Plasma", en: "Plasm", pt: "Plasma" },
+};
+
+const CREATE_TEXT: Record<CatalogKind, Localized> = { spell: TEXT.createSpell, feat: TEXT.createFeat, herb: TEXT.createHerb };
 
 /** Una opción de la lista: un resultado, o crear una tarjeta con lo escrito. */
 type Entry = { hit: CatalogHit } | { create: string };
@@ -171,17 +188,18 @@ function useCatalogCombobox(
   return { entries, expanded, active, setActive, listId, search, choose, close, onKeyDown, inputProps };
 }
 
-function hitDetail(hit: CatalogHit, locale: Locale): string {
+function hitDetail(hit: CatalogHit, kind: CatalogKind, locale: Locale): string {
   const t = (text: Localized) => translate(text, locale);
-  const kind =
+  const categories = kind === "herb" ? HERB_CATEGORIES : FEAT_CATEGORIES;
+  const detail =
     hit.level !== undefined
       ? hit.level === 0
         ? t(TEXT.cantrip)
         : t(TEXT.level).replace("{n}", String(hit.level))
-      : hit.category && FEAT_CATEGORIES[hit.category]
-        ? t(FEAT_CATEGORIES[hit.category]!)
+      : hit.category && categories[hit.category]
+        ? t(categories[hit.category]!)
         : "";
-  return [kind, hit.mine ? t(TEXT.mine) : "SRD"].filter(Boolean).join(" · ");
+  return [detail, hit.mine ? t(TEXT.mine) : "SRD"].filter(Boolean).join(" · ");
 }
 
 function CatalogList({
@@ -194,7 +212,7 @@ function CatalogList({
   label: string;
 }) {
   const locale = useSheetLocale();
-  const createText = translate(kind === "spell" ? TEXT.createSpell : TEXT.createFeat, locale);
+  const createText = translate(CREATE_TEXT[kind], locale);
   return (
     <ul id={combo.listId} role="listbox" aria-label={label} className="sheet-combo__list sheet-catalog__list" hidden={!combo.expanded}>
       {combo.entries.map((entry, i) => {
@@ -202,7 +220,7 @@ function CatalogList({
         if ("hit" in entry) {
           content = (
             <>
-              {entry.hit.name} <span className="sheet-catalog__detail">{hitDetail(entry.hit, locale)}</span>
+              {entry.hit.name} <span className="sheet-catalog__detail">{hitDetail(entry.hit, kind, locale)}</span>
             </>
           );
         } else {
@@ -353,13 +371,42 @@ function SpellSearch({
   );
 }
 
-/* ------------------------------------------------------------------ dotes */
+/* ------------------------------------------- dotes y equipo: «Agregar …» */
+
+/** Qué busca el botón de un área de texto y cómo cambia la hoja al elegir. */
+interface AddConfig {
+  kind: CatalogKind;
+  label: Localized;
+  searchLabel: Localized;
+  /** Los valores a escribir: la línea nueva y la referencia. */
+  apply(values: SheetValues, field: Field, id: number, info: CatalogInfo): SheetValues;
+}
+
+const ADD_FEAT: AddConfig = {
+  kind: "feat",
+  label: TEXT.addFeat,
+  searchLabel: TEXT.searchFeat,
+  apply: (values, field, id, info) => ({
+    [field.key]: appendFeatLine(asText(values[field.key]), info),
+    [FEAT_REFS_KEY]: withRef(values[FEAT_REFS_KEY], info.name, id),
+  }),
+};
+
+const ADD_HERB: AddConfig = {
+  kind: "herb",
+  label: TEXT.addHerb,
+  searchLabel: TEXT.searchHerb,
+  apply: (values, field, id, info) => ({
+    [field.key]: appendGearItem(asText(values[field.key]), info.name),
+    [GEAR_REFS_KEY]: withRef(values[GEAR_REFS_KEY], info.name, id),
+  }),
+};
 
 /**
- * Las dotes: el área de texto de siempre y, con picker y hoja editable, el botón «Agregar dote» en la esquina. El
- * panel busca; elegir agrega la línea «Nombre: descripción» al final y recuerda el id por nombre.
+ * Un área de texto con, si hay picker y la hoja es editable, un botón en la esquina que abre un panel de búsqueda.
+ * Elegir agrega la línea al final y recuerda el id por nombre.
  */
-export function FeatsField({ field, ariaLabel, size = 7 }: { field: Field; ariaLabel?: string; size?: number }) {
+function CatalogArea({ field, ariaLabel, size, config }: { field: Field; ariaLabel?: string; size: number; config: AddConfig }) {
   const picker = useCatalogPicker();
   const readOnly = useSheetReadOnly();
   const area = <TextArea field={field} ariaLabel={ariaLabel} size={size} />;
@@ -367,20 +414,33 @@ export function FeatsField({ field, ariaLabel, size = 7 }: { field: Field; ariaL
   return (
     <>
       {area}
-      <AddFeat field={field} picker={picker} />
+      <AddFromCatalog field={field} picker={picker} config={config} />
     </>
   );
 }
 
-/** Lado del botón «Agregar dote», en pt de la hoja. */
+/** Las dotes: el botón «Agregar dote» agrega la línea «Nombre: descripción». */
+export function FeatsField({ field, ariaLabel, size = 7 }: { field: Field; ariaLabel?: string; size?: number }) {
+  return <CatalogArea field={field} ariaLabel={ariaLabel} size={size} config={ADD_FEAT} />;
+}
+
+/** El equipo: «Agregar del herbolario» suma el nombre al final, separado por «, ». */
+export function EquipmentField({ field, ariaLabel, size = 7 }: { field: Field; ariaLabel?: string; size?: number }) {
+  return <CatalogArea field={field} ariaLabel={ariaLabel} size={size} config={ADD_HERB} />;
+}
+
+/** Lado del botón «Agregar …», en pt de la hoja. */
 const ADD_BUTTON = 9;
 
-function AddFeat({ field, picker }: { field: Field; picker: CatalogPicker }) {
+function AddFromCatalog({ field, picker, config }: { field: Field; picker: CatalogPicker; config: AddConfig }) {
   const locale = useSheetLocale();
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
-  const label = translate(TEXT.addFeat, locale);
-  const [x, y, w] = field.bbox;
+  const label = translate(config.label, locale);
+  const [x, y, w, h] = field.bbox;
+  // La página corta lo que se sale: en la mitad de abajo el panel abre hacia arriba; si no, debajo del área.
+  const up = y + h / 2 > PAGE_HEIGHT / 2;
+  const place: CSSProperties = up ? { bottom: pt(PAGE_HEIGHT - y + 1) } : { top: pt(y + h + 1) };
 
   const close = () => {
     setOpen(false);
@@ -401,25 +461,26 @@ function AddFeat({ field, picker }: { field: Field; picker: CatalogPicker }) {
         onClick={() => setOpen((o) => !o)}
       />
       {open && (
-        // La caja de dotes está en la esquina de abajo a la derecha y la página corta lo que se sale: el panel abre
-        // hacia arriba, alineado al borde derecho de la caja.
-        <div className="sheet-catalog-popover" style={{ right: pt(PAGE_WIDTH - x - w), bottom: pt(PAGE_HEIGHT - y + 1), width: pt(w) }}>
-          <FeatDialog field={field} picker={picker} label={label} anchor={button.current} onClose={close} />
+        // Alineado al borde derecho del área.
+        <div className="sheet-catalog-popover" style={{ right: pt(PAGE_WIDTH - x - w), width: pt(w), ...place }}>
+          <CatalogDialog field={field} picker={picker} config={config} label={label} anchor={button.current} onClose={close} />
         </div>
       )}
     </>
   );
 }
 
-function FeatDialog({
+function CatalogDialog({
   field,
   picker,
+  config,
   label,
   anchor,
   onClose,
 }: {
   field: Field;
   picker: CatalogPicker;
+  config: AddConfig;
   label: string;
   anchor: HTMLElement | null;
   onClose: () => void;
@@ -430,12 +491,10 @@ function FeatDialog({
   const [query, setQuery] = useState("");
   const dialog = useRef<HTMLDivElement>(null);
   const titleId = useId();
-  const searchLabel = translate(TEXT.searchFeat, locale);
+  const searchLabel = translate(config.searchLabel, locale);
 
-  const combo = useCatalogCombobox("feat", picker, (id, info) => {
-    const current = latest.current;
-    setValue(field.key, appendFeatLine(asText(current[field.key]), info));
-    setValue(FEAT_REFS_KEY, withRef(current[FEAT_REFS_KEY], info.name, id));
+  const combo = useCatalogCombobox(config.kind, picker, (id, info) => {
+    for (const [key, value] of Object.entries(config.apply(latest.current, field, id, info))) setValue(key, value);
     onClose();
   });
 
@@ -485,7 +544,7 @@ function FeatDialog({
           spellCheck
           className="sheet-control sheet-field sheet-field--line sheet-combo__input"
         />
-        <CatalogList combo={combo} kind="feat" label={searchLabel} />
+        <CatalogList combo={combo} kind={config.kind} label={searchLabel} />
       </div>
     </div>
   );

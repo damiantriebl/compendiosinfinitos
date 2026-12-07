@@ -3,7 +3,7 @@
  * En el payload viaja el id entero de la base (`spells: [3, 18]`) para no gastar tokens; si es homebrew y no está
  * en la base, viaja la información mínima en línea. Los ids se resuelven con un `Catalog` que arma la app desde la DB.
  */
-import { asText } from "./normalize";
+import { asList, asText } from "./normalize";
 
 /** Conjuro homebrew (o ya resuelto desde la base). `lvl` 0 es truco. */
 export interface SpellInfo {
@@ -21,14 +21,23 @@ export interface SpellInfo {
 
 export interface FeatInfo { name: string; desc?: string }
 
+/** Entrada del herbolario: en el equipo solo se muestra el nombre. */
+export interface HerbInfo { name: string }
+
 /** Id entero de la base, o la información en línea si no está en la base. */
 export type SpellRef = number | SpellInfo;
 export type FeatRef = number | FeatInfo;
+/**
+ * Un elemento del equipo: texto, o una referencia con tipo a una tarjeta (`{ herb: 3 }`). El tipo va en la
+ * referencia porque cada tabla tiene sus ids y el equipo mezcla tablas (`docs/specs/herbarium.md`, decisión 10).
+ */
+export type GearRef = string | { herb: number };
 
 /** Lo que la app trae de la base para los ids de una ficha. */
 export interface Catalog {
   spells?: Readonly<Record<number, SpellInfo>>;
   feats?: Readonly<Record<number, FeatInfo>>;
+  herbs?: Readonly<Record<number, HerbInfo>>;
 }
 
 /** Rasgo con nombre: de clase, de oficio, de monstruo. */
@@ -91,6 +100,28 @@ export function readFeatRefs(raw: unknown, warnings: string[]): FeatRef[] {
     }
     const desc = asText(o.desc);
     return [desc ? { name, desc } : { name }];
+  });
+}
+
+/**
+ * El equipo: `{ herb: id }` queda como referencia; el texto se parte por `,`, `;` y salto de línea, como siempre
+ * (`asList`). Sin repetidos. Una referencia rota (sin id válido) se descarta con aviso.
+ */
+export function readGearRefs(raw: unknown, warnings: string[]): GearRef[] {
+  const seenText = new Set<string>();
+  const seenHerbs = new Set<number>();
+  return items(raw).flatMap((x): GearRef[] => {
+    if (x && typeof x === "object" && !Array.isArray(x)) {
+      const id = asId((x as Record<string, unknown>).herb);
+      if (id === undefined) {
+        warnings.push("gear: referencia sin id del herbolario; se descarta.");
+        return [];
+      }
+      if (seenHerbs.has(id)) return [];
+      seenHerbs.add(id);
+      return [{ herb: id }];
+    }
+    return asList(x).filter((t) => !seenText.has(t) && seenText.add(t));
   });
 }
 

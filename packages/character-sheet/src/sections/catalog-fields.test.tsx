@@ -1,11 +1,12 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { FEAT_REFS_KEY, SPELL_REFS_KEY, type CatalogHit, type CatalogPicker, type CatalogViewer } from "../catalog";
+import { FEAT_REFS_KEY, GEAR_REFS_KEY, SPELL_REFS_KEY, type CatalogHit, type CatalogPicker, type CatalogViewer } from "../catalog";
 import { FIELDS_BY_KEY } from "../generated/fields.gen";
 import { accessibleName } from "../localization";
 import { WithSheet } from "../primitives/test-utils";
 import type { SheetValues } from "../types";
 import { renderRightColumn } from "./page1/right-column";
+import { renderRightColumn2 } from "./page2/right-column";
 import { renderSpells } from "./page2/spells";
 
 afterEach(cleanup);
@@ -246,5 +247,52 @@ describe("feats with a catalog picker", () => {
     cleanup();
     renderFeats(fakePicker(), {}, true);
     expect(screen.queryByRole("button", { name: "Agregar dote" })).toBeNull();
+  });
+});
+
+describe("equipment with the herbarium", () => {
+  const EQUIPMENT = FIELDS_BY_KEY.equipment!;
+  const HERB_HITS: CatalogHit[] = [{ id: 10, name: "Ponzoña de serpiente", category: "poison", mine: false }];
+  const herbPicker = (): CatalogPicker =>
+    fakePicker({
+      search: vi.fn(async () => HERB_HITS),
+      pick: vi.fn(async () => ({ name: "Ponzoña de serpiente" })),
+    });
+
+  function renderEquipment(picker?: CatalogPicker, initial: SheetValues = {}, readOnly = false) {
+    render(
+      <WithSheet initial={initial} readOnly={readOnly} catalogPicker={picker}>
+        {renderRightColumn2(EQUIPMENT, "es")}
+      </WithSheet>,
+    );
+  }
+
+  it("the add button appends the chosen entry after a comma, remembering its id", async () => {
+    const picker = herbPicker();
+    renderEquipment(picker, { equipment: "Cuerda, Antorcha" });
+    fireEvent.click(screen.getByRole("button", { name: "Agregar del herbolario" }));
+    const dialog = screen.getByRole("dialog", { name: "Agregar del herbolario" });
+    fireEvent.change(within(dialog).getByRole("combobox", { name: "Buscar en el herbolario" }), { target: { value: "ponz" } });
+    fireEvent.click(await within(dialog).findByRole("option", { name: /Ponzoña de serpiente.*Veneno/ }));
+    await waitFor(() => expect(readState().equipment).toBe("Cuerda, Antorcha, Ponzoña de serpiente"));
+    expect(picker.search).toHaveBeenCalledWith("herb", "ponz");
+    expect(readState()[GEAR_REFS_KEY]).toBe(JSON.stringify({ "Ponzoña de serpiente": 10 }));
+  });
+
+  it("creating an entry offers the herbarium text and appends its name", async () => {
+    renderEquipment(herbPicker());
+    fireEvent.click(screen.getByRole("button", { name: "Agregar del herbolario" }));
+    fireEvent.change(screen.getByRole("combobox", { name: "Buscar en el herbolario" }), { target: { value: "Mandrágora" } });
+    fireEvent.click(await screen.findByRole("option", { name: "+ Crear entrada «Mandrágora»" }));
+    await waitFor(() => expect(readState().equipment).toBe("Mandrágora"));
+    expect(readState()[GEAR_REFS_KEY]).toBe(JSON.stringify({ Mandrágora: 1000006 }));
+  });
+
+  it("no add button without a picker or when read-only", () => {
+    renderEquipment(undefined);
+    expect(screen.queryByRole("button", { name: "Agregar del herbolario" })).toBeNull();
+    cleanup();
+    renderEquipment(herbPicker(), {}, true);
+    expect(screen.queryByRole("button", { name: "Agregar del herbolario" })).toBeNull();
   });
 });
