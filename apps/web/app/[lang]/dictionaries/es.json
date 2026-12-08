@@ -275,7 +275,7 @@
       "speciesTraits": "Visión en la oscuridad 18 m.\nAscendencia feérica.\nTrance.",
       "feats": "Alerta\nIniciado en la magia (clérigo)",
       "weapons": "Armas sencillas",
-      "tools": "Útiles de caligrafía"
+      "tools": "Suministros de calígrafo"
     },
     "primitives": {
       "showcase": "Muestrario de primitivas",
@@ -361,6 +361,7 @@
   },
   "spells": {
     "title": "Conjuros",
+    "countOne": "1 conjuro",
     "description": "Todos los conjuros del compendio, por nivel, con buscador y filtros por clase y nivel.",
     "eyebrow": "El grimorio",
     "lede": "Los conjuros de la SRD, los que publicó la comunidad y los tuyos. Filtralos por origen, clase o nivel; marcá tus favoritos con la estrella.",
@@ -391,6 +392,7 @@
     "star": "Marcar «{name}» como favorito",
     "unstar": "Quitar «{name}» de favoritos",
     "starCount": "{n} favoritos",
+    "countOne": "1 dote",
     "starFailed": "No se pudo guardar la estrella. Probá de nuevo.",
     "signInForOrigin": "Tus favoritos y tus conjuros se guardan en tu cuenta: ingresá para verlos."
   },
@@ -420,6 +422,7 @@
     "star": "Marcar «{name}» como favorita",
     "unstar": "Quitar «{name}» de favoritas",
     "starCount": "{n} favoritos",
+    "countOne": "1 entrada",
     "starFailed": "No se pudo guardar la estrella. Probá de nuevo.",
     "signInForOrigin": "Tus favoritas y tus dotes se guardan en tu cuenta: ingresá para verlas."
   },
@@ -500,6 +503,7 @@
     },
     "search": "Buscar por nombre",
     "sectionLabel": "Sección",
+    "countOne": "1 objeto",
     "anySection": "Todas las secciones",
     "rarityLabel": "Rareza",
     "anyRarity": "Todas las rarezas",

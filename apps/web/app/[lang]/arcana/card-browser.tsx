@@ -40,7 +40,7 @@ export interface CardSection {
 /** Los textos de la lista que cambian con el tipo: los cumplen `dict.spells`, `dict.feats`, `dict.herbarium` y `dict.forge`. */
 export type BrowserLabels = Pick<
   Dictionary["spells"],
-  "count" | "emptyTitle" | "emptyText" | "mine" | "community" | "star" | "unstar" | "starCount" | "starFailed"
+  "count" | "countOne" | "emptyTitle" | "emptyText" | "mine" | "community" | "star" | "unstar" | "starCount" | "starFailed"
 >;
 
 interface CardBrowserProps {
@@ -174,7 +174,7 @@ export function CardBrowser({
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <p className="m-0 text-ink-soft" role="status">
-          {status ?? labels.count.replace("{n}", String(total))}
+          {status ?? (total === 1 ? labels.countOne : labels.count.replace("{n}", String(total)))}
         </p>
         <Button onClick={() => setRequest({ kind })}>+ {CARD_FORMS[kind].title(dict, false)}</Button>
       </div>

@@ -174,7 +174,7 @@ const PROFESSION_DATA: Record<Profession, ProfessionData> = {
     ability: "WIS",
     prof: ["REL", "INS"],
     weapon: "quarterstaff",
-    tools: { es: ["Útiles de caligrafía"], en: ["Calligrapher's Supplies"], pt: ["Suprimentos de Caligrafia"] },
+    tools: { es: ["Suministros de calígrafo"], en: ["Calligrapher's Supplies"], pt: ["Suprimentos de Caligrafia"] },
     gear: {
       es: ["Hábito", "Símbolo sagrado de madera", "Incienso", "Libro de oraciones"],
       en: ["Vestments", "Wooden holy symbol", "Incense", "Prayer book"],
@@ -192,7 +192,7 @@ const PROFESSION_DATA: Record<Profession, ProfessionData> = {
     ability: "INT",
     prof: ["INV", "HIS"],
     weapon: "dagger",
-    tools: { es: ["Útiles de caligrafía"], en: ["Calligrapher's Supplies"], pt: ["Suprimentos de Caligrafia"] },
+    tools: { es: ["Suministros de calígrafo"], en: ["Calligrapher's Supplies"], pt: ["Suprimentos de Caligrafia"] },
     gear: {
       es: ["Pluma", "Tinta", "Pergaminos", "Sello de lacre"],
       en: ["Quill", "Ink", "Parchment", "Wax seal"],

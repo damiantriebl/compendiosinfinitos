@@ -361,6 +361,7 @@
   },
   "spells": {
     "title": "Magias",
+    "countOne": "1 magia",
     "description": "Todas as magias do compêndio, por nível, com busca e filtros por classe e nível.",
     "eyebrow": "O grimório",
     "lede": "As magias da SRD, as que a comunidade publicou e as suas. Filtre por origem, classe ou nível; marque suas favoritas com a estrela.",
@@ -391,6 +392,7 @@
     "star": "Marcar «{name}» como favorita",
     "unstar": "Tirar «{name}» das favoritas",
     "starCount": "{n} favoritos",
+    "countOne": "1 talento",
     "starFailed": "Não foi possível salvar a estrela. Tente de novo.",
     "signInForOrigin": "Suas favoritas e suas magias ficam na sua conta: entre para vê-las."
   },
@@ -420,6 +422,7 @@
     "star": "Marcar «{name}» como favorito",
     "unstar": "Tirar «{name}» dos favoritos",
     "starCount": "{n} favoritos",
+    "countOne": "1 entrada",
     "starFailed": "Não foi possível salvar a estrela. Tente de novo.",
     "signInForOrigin": "Seus favoritos e seus talentos ficam na sua conta: entre para vê-los."
   },
@@ -500,6 +503,7 @@
     },
     "search": "Buscar por nome",
     "sectionLabel": "Seção",
+    "countOne": "1 item",
     "anySection": "Todas as seções",
     "rarityLabel": "Raridade",
     "anyRarity": "Todas as raridades",
