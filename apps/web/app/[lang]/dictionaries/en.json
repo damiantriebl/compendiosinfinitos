@@ -818,6 +818,12 @@
       "acShort": "AC {ac}",
       "strength": "Minimum Strength",
       "stealthDisadvantage": "Stealth Disadvantage",
+      "columnName": "Name",
+      "columnStrength": "Strength",
+      "columnStealth": "Stealth",
+      "strengthValue": "Str {n}",
+      "stealthDisadvantageShort": "Disadvantage",
+      "emptyCell": "—",
       "donDoff": "Don / Doff",
       "donDoffTimes": {
         "light": "1 Minute / 1 Minute",

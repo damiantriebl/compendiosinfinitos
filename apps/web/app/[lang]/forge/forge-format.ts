@@ -136,6 +136,43 @@ export function acShort(section: string, stats: ForgeStats, t: ForgeDict): strin
   return t.acShort.replace("{ac}", section === "shield" ? `+${stats.ac}` : String(stats.ac));
 }
 
+/** Las pestañas que se listan como tabla: armas y armaduras tienen pocos datos, todos cortos y comparables. */
+export type TableCategory = "weapon" | "armor";
+export const isTableCategory = (category: string): category is TableCategory => category === "weapon" || category === "armor";
+
+/** Los encabezados de la tabla, después del nombre: una columna por dato, en el orden de la SRD. */
+export function tableColumns(category: TableCategory, t: ForgeDict): string[] {
+  return category === "weapon"
+    ? [t.damage, t.properties, t.mastery, t.weight, t.cost]
+    : [t.ac, t.columnStrength, t.columnStealth, t.weight, t.cost];
+}
+
+/** El ancho de cada columna, en %, con el nombre primero: igual en todas las secciones, así quedan alineadas. */
+export const tableWidths = (category: TableCategory): number[] =>
+  category === "weapon" ? [18, 14, 38, 11, 9, 10] : [26, 24, 13, 15, 11, 11];
+
+/** Las celdas de una fila de la tabla, en el orden de `tableColumns`; un dato que falta va como «—». */
+export function tableCells(item: ForgeSummary, locale: Locale, t: ForgeDict): string[] {
+  const or = (value: string | number | undefined | null | false) => (value ? String(value) : t.emptyCell);
+  const tail = [
+    or(item.weight_lb !== null && weightText(item.weight_lb, locale, t)),
+    or(item.cost_cp !== null && costText(item.cost_cp, locale, t)),
+  ];
+  const stats = item.stats;
+  if (item.category === "weapon") {
+    if (!isWeaponStats(stats)) return [t.emptyCell, t.emptyCell, t.emptyCell, ...tail];
+    const properties = stats.properties?.length ? propertiesText(stats, locale, t) : undefined;
+    return [damageText(stats, locale, t), or(properties), or(masteryText(stats, t)), ...tail];
+  }
+  if (!isArmorStats(stats)) return [t.emptyCell, t.emptyCell, t.emptyCell, ...tail];
+  return [
+    acText(item.section, stats.ac, t),
+    or(stats.strength && t.strengthValue.replace("{n}", String(stats.strength))),
+    or(stats.stealth_disadvantage && t.stealthDisadvantageShort),
+    ...tail,
+  ];
+}
+
 /**
  * Lo que la fila de la lista muestra a la derecha del nombre, sin abrir la tarjeta: el daño de un arma («2d6
  * cortante»), la CA de una armadura, la rareza de un objeto mágico y el precio de lo demás.

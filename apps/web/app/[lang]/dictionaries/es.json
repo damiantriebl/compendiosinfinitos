@@ -823,6 +823,12 @@
       "acShort": "CA {ac}",
       "strength": "Fuerza mínima",
       "stealthDisadvantage": "Desventaja en Sigilo",
+      "columnName": "Nombre",
+      "columnStrength": "Fuerza",
+      "columnStealth": "Sigilo",
+      "strengthValue": "FUE {n}",
+      "stealthDisadvantageShort": "Desventaja",
+      "emptyCell": "—",
       "donDoff": "Ponerse / quitarse",
       "donDoffTimes": {
         "light": "1 minuto / 1 minuto",

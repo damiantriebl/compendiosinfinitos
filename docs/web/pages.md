@@ -153,9 +153,13 @@ export default function ForgeArmorPage({ searchParams }: PageProps<"/[lang]/forg
   opción más) y `?sintonizacion=` (`si` o `no`). `listForge` (`arcana/actions.ts`) los pasa a la API como `categoria`,
   `seccion`, `rareza` y `sintonizacion`.
 - La lista es el `CardBrowser`, con una sección por cada sección de la categoría en el orden de `FORGE_SECTIONS`
-  (`apps/web/lib/forge.ts`), ordenada por nombre con `Intl.Collator` del idioma. A la derecha de cada fila va el dato
-  que más se busca (`rowDetail` de `forge-format.ts`): el daño de un arma, la CA de una armadura, la rareza de un
-  mágico o el precio del resto.
+  (`apps/web/lib/forge.ts`), ordenada por nombre con `Intl.Collator` del idioma.
+  - **Armas y armaduras van en tabla**, un objeto por fila, para comparar de un vistazo: la prop `columns` del
+    `CardBrowser` con `tableColumns`, `tableCells` y `tableWidths` de `forge-format.ts`. Las armas muestran daño,
+    propiedades, dominio, peso y precio; las armaduras, CA, Fuerza, Sigilo, peso y precio. Los anchos son fijos en
+    %, así las tablas de todas las secciones quedan alineadas. En móvil la tabla se desplaza y el nombre queda fijo.
+  - **El resto va en grilla**, con el dato que más se busca a la derecha (`rowDetail`): la rareza de un mágico o el
+    precio de los demás.
 - «+ Nuevo objeto» abre el `CardDialog` con la categoría de la pestaña ya elegida (y la sección, si se está filtrando
   por una): es el `preset` del `CardBrowser`. Si se guarda un objeto de otra categoría, la página lleva a su pestaña con
   `?ver=forge-N`.

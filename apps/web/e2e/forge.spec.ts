@@ -233,7 +233,7 @@ test("a weapon of mine keeps its range in feet: written in meters, read in feet"
   await editor.getByRole("button", { name: "Guardar tarjeta" }).click();
   await expect(editor).toBeHidden(SAVED);
 
-  const row = page.getByRole("region", { name: "Armas sencillas cuerpo a cuerpo" }).getByRole("listitem").filter({ hasText: name });
+  const row = page.getByRole("region", { name: "Armas sencillas cuerpo a cuerpo" }).getByRole("row").filter({ hasText: name });
   await expect(row).toContainText("1d6 cortante");
   const viewer = page.getByRole("dialog", { name });
   await open(page.getByRole("button", { name: new RegExp(`^${name}`) }), viewer);

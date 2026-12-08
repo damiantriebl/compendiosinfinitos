@@ -32,7 +32,7 @@ import {
 import { CardBrowser, type CardSection } from "../arcana/card-browser";
 import type { CardTarget } from "../arcana/card-view";
 import { getDictionary, getLocale, pageMetadata } from "../dictionaries";
-import { rarityName, rowDetail, sectionTitle } from "./forge-format";
+import { isTableCategory, rarityName, rowDetail, sectionTitle, tableCells, tableColumns, tableWidths } from "./forge-format";
 
 /**
  * La Forja (`docs/specs/forge.md`): cinco pestañas, una por categoría, cada una con su ruta y su `page.tsx`, que es
@@ -109,9 +109,15 @@ export async function ForgePage({ category, searchParams }: { category: ForgeCat
     title: sectionTitle(category, s, cards),
     rows: [],
   }));
+  // Armas y armaduras van en tabla, un dato por columna; lo demás, en grilla con un dato al lado del nombre.
+  const table = isTableCategory(category);
   for (const item of items ?? []) {
-    sections.find((s) => s.key === item.section)?.rows.push(toRow(item, rowDetail(item, locale, cards)));
+    const row = toRow(item, rowDetail(item, locale, cards));
+    sections.find((s) => s.key === item.section)?.rows.push(table ? { ...row, cells: tableCells(item, locale, cards) } : row);
   }
+  const columns = table
+    ? { name: cards.columnName, cells: tableColumns(category, cards), widths: tableWidths(category) }
+    : undefined;
   for (const s of sections) s.rows.sort((a, b) => collator.compare(a.name, b.name));
 
   const filtered = Boolean(q || section || rarity || attunement || origin !== "todos");
@@ -140,6 +146,7 @@ export async function ForgePage({ category, searchParams }: { category: ForgeCat
         // «Nuevo objeto» arranca en la categoría de la pestaña (y en la sección filtrada, si hay una).
         preset={{ category, ...(section ? { sections: [section] } : {}) }}
         sections={sections}
+        columns={columns}
         initialView={initialView}
         initialEdit={initialEdit}
         signedIn={signedIn}

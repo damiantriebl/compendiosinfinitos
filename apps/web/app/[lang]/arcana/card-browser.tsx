@@ -22,6 +22,8 @@ export interface CardRow {
   name: string;
   /** Lo que va a la derecha del nombre: la escuela de un conjuro. */
   detail?: string;
+  /** Con `columns`, una celda por columna (en vez de `detail`): el daño, las propiedades y el peso de un arma. */
+  cells?: readonly string[];
   mine: boolean;
   published: boolean;
   favorites: number;
@@ -49,6 +51,12 @@ interface CardBrowserProps {
   preset?: CardPreset;
   /** Ya agrupadas y en orden; las vacías no se muestran. */
   sections: CardSection[];
+  /**
+   * La lista como tabla, una fila por tarjeta y un dato por columna, para comparar de un vistazo (armas y armaduras).
+   * `name` encabeza la columna del nombre y `cells`, las de `CardRow.cells`. `widths` (en %, el nombre primero) fija
+   * el ancho de cada columna, así las tablas de todas las secciones quedan alineadas. Sin esto, la lista va en grilla.
+   */
+  columns?: { name: string; cells: readonly string[]; widths: readonly number[] };
   /** La tarjeta de `?ver=`, ya leída en el servidor. */
   initialView: CardTarget | null;
   /** La tarjeta propia de `?editar=`, ya leída en el servidor. */
@@ -69,6 +77,7 @@ export function CardBrowser({
   basePath,
   preset,
   sections,
+  columns,
   initialView,
   initialEdit,
   signedIn,
@@ -174,24 +183,58 @@ export function CardBrowser({
               <h2 id={`${kind}-section-${section.key}`} className="display m-0 mb-3 text-[28px]">
                 {section.title}
               </h2>
-              <ul className="m-0 grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-x-6 gap-y-1 p-0">
-                {section.rows.map((row) => (
-                  <li key={row.id} className="flex list-none items-baseline gap-1 border-b border-ink/15">
-                    <button
-                      type="button"
-                      aria-haspopup="dialog"
-                      onClick={() => setViewing({ kind, id: row.id, name: row.name })}
-                      className="flex min-w-0 flex-1 items-baseline gap-2 py-2 text-left hover:text-oxblood focus-visible:text-oxblood"
-                    >
-                      <span className="text-[19px]">{row.name}</span>
-                      {row.mine && <span className="eyebrow text-[11px] text-oxblood">{labels.mine}</span>}
-                      {!row.mine && row.published && <span className="eyebrow text-[11px] text-sepia">{labels.community}</span>}
-                      {row.detail && <span className="ml-auto shrink-0 text-[14px] text-ink-soft">{row.detail}</span>}
-                    </button>
-                    <StarButton row={row} star={stars[row.id] ?? row} signedIn={signedIn} onToggle={() => toggleStar(row)} labels={labels} />
-                  </li>
-                ))}
-              </ul>
+              {columns ? (
+                // En un teléfono la tabla se desplaza en horizontal; el nombre queda fijo a la izquierda.
+                <div className="overflow-x-auto">
+                  <table aria-labelledby={`${kind}-section-${section.key}`} className="w-full min-w-180 table-fixed border-collapse text-left">
+                    <colgroup>
+                      {columns.widths.map((width, i) => (
+                        <col key={i} style={{ width: `${width}%` }} />
+                      ))}
+                      <col className="w-14" />
+                    </colgroup>
+                    <thead>
+                      <tr className="border-b border-ink/40">
+                        <th scope="col" className="eyebrow sticky left-0 bg-paper py-2 pr-4 text-[11px] font-normal md:static md:bg-transparent">
+                          {columns.name}
+                        </th>
+                        {columns.cells.map((label) => (
+                          <th key={label} scope="col" className="eyebrow py-2 pr-4 text-[11px] font-normal">
+                            {label}
+                          </th>
+                        ))}
+                        <td />
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {section.rows.map((row) => (
+                        <tr key={row.id} className="border-b border-ink/15 align-baseline">
+                          <th scope="row" className="sticky left-0 bg-paper pr-4 font-normal md:static md:bg-transparent">
+                            <CardName row={row} labels={labels} onOpen={() => setViewing({ kind, id: row.id, name: row.name })} />
+                          </th>
+                          {columns.cells.map((label, i) => (
+                            <td key={label} className="py-2 pr-4 text-[15px] text-ink-soft">
+                              {row.cells?.[i]}
+                            </td>
+                          ))}
+                          <td className="w-px">
+                            <StarButton row={row} star={stars[row.id] ?? row} signedIn={signedIn} onToggle={() => toggleStar(row)} labels={labels} />
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <ul className="m-0 grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-x-6 gap-y-1 p-0">
+                  {section.rows.map((row) => (
+                    <li key={row.id} className="flex list-none items-baseline gap-1 border-b border-ink/15">
+                      <CardName row={row} labels={labels} onOpen={() => setViewing({ kind, id: row.id, name: row.name })} />
+                      <StarButton row={row} star={stars[row.id] ?? row} signedIn={signedIn} onToggle={() => toggleStar(row)} labels={labels} />
+                    </li>
+                  ))}
+                </ul>
+              )}
             </section>
           ))}
         </div>
@@ -208,6 +251,23 @@ export function CardBrowser({
         dict={dict}
       />
     </>
+  );
+}
+
+/** El nombre de una tarjeta, que la abre para leerla, con «Tuya» o «Comunidad» y, en la grilla, su dato a la derecha. */
+function CardName({ row, labels, onOpen }: { row: CardRow; labels: BrowserLabels; onOpen: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-haspopup="dialog"
+      onClick={onOpen}
+      className="flex min-w-0 flex-1 items-baseline gap-2 py-2 text-left hover:text-oxblood focus-visible:text-oxblood"
+    >
+      <span className="text-[19px]">{row.name}</span>
+      {row.mine && <span className="eyebrow text-[11px] text-oxblood">{labels.mine}</span>}
+      {!row.mine && row.published && <span className="eyebrow text-[11px] text-sepia">{labels.community}</span>}
+      {row.detail && !row.cells && <span className="ml-auto shrink-0 text-[14px] text-ink-soft">{row.detail}</span>}
+    </button>
   );
 }
 

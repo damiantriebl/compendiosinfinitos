@@ -822,6 +822,12 @@
       "acShort": "CA {ac}",
       "strength": "Força mínima",
       "stealthDisadvantage": "Desvantagem em Furtividade",
+      "columnName": "Nome",
+      "columnStrength": "Força",
+      "columnStealth": "Furtividade",
+      "strengthValue": "For {n}",
+      "stealthDisadvantageShort": "Desvantagem",
+      "emptyCell": "—",
       "donDoff": "Vestir / remover",
       "donDoffTimes": {
         "light": "1 minuto / 1 minuto",
