@@ -59,7 +59,7 @@ test("the five tabs are links, and only the current one is marked", async ({ pag
     }
   }
 
-  // Las armas, en sus cuatro secciones.
+  // Las armas, en sus cuatro secciones: filas de título de una sola tabla, como en el libro.
   await page.goto("/es/forja");
   for (const section of [
     "Armas sencillas cuerpo a cuerpo",
@@ -67,7 +67,7 @@ test("the five tabs are links, and only the current one is marked", async ({ pag
     "Armas marciales cuerpo a cuerpo",
     "Armas marciales a distancia",
   ]) {
-    await expect(page.getByRole("heading", { name: section, exact: true })).toBeVisible();
+    await expect(page.getByRole("rowgroup", { name: section, exact: true })).toBeVisible();
   }
   await expect(page.getByText("38 objetos")).toBeVisible();
   // Los mágicos avisan que las pociones están en el Herbolario.
@@ -83,9 +83,9 @@ test("filters by section, and magic items by exact rarity", async ({ page }) => 
   await page.getByLabel("Sección", { exact: true }).selectOption("heavy");
   await page.getByRole("button", { name: "Filtrar" }).click();
   await expect(page).toHaveURL(/\/es\/forja\/armaduras\?.*seccion=heavy/);
-  await expect(page.getByRole("heading", { name: "Armaduras pesadas", exact: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Armaduras ligeras", exact: true })).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Escudos", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("rowgroup", { name: "Armaduras pesadas", exact: true })).toBeVisible();
+  await expect(page.getByRole("rowgroup", { name: "Armaduras ligeras", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("rowgroup", { name: "Escudos", exact: true })).toHaveCount(0);
 
   // La rareza es exacta, y «varía» es una opción más.
   await page.goto("/es/forja/objetos-magicos");
@@ -233,7 +233,7 @@ test("a weapon of mine keeps its range in feet: written in meters, read in feet"
   await editor.getByRole("button", { name: "Guardar tarjeta" }).click();
   await expect(editor).toBeHidden(SAVED);
 
-  const row = page.getByRole("region", { name: "Armas sencillas cuerpo a cuerpo" }).getByRole("row").filter({ hasText: name });
+  const row = page.getByRole("rowgroup", { name: "Armas sencillas cuerpo a cuerpo" }).getByRole("row").filter({ hasText: name });
   await expect(row).toContainText("1d6 cortante");
   const viewer = page.getByRole("dialog", { name });
   await open(page.getByRole("button", { name: new RegExp(`^${name}`) }), viewer);

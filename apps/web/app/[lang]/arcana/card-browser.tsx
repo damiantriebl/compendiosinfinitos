@@ -53,8 +53,9 @@ interface CardBrowserProps {
   sections: CardSection[];
   /**
    * La lista como tabla, una fila por tarjeta y un dato por columna, para comparar de un vistazo (armas y armaduras).
-   * `name` encabeza la columna del nombre y `cells`, las de `CardRow.cells`. `widths` (en %, el nombre primero) fija
-   * el ancho de cada columna, así las tablas de todas las secciones quedan alineadas. Sin esto, la lista va en grilla.
+   * Va una sola tabla, con las secciones como filas de título, como en el libro. `name` encabeza la columna del nombre
+   * y `cells`, las de `CardRow.cells`. `widths` (en %, el nombre primero) fija el ancho de cada columna, así no bailan
+   * al filtrar. Sin esto, la lista va en grilla, con una sección por grupo.
    */
   columns?: { name: string; cells: readonly string[]; widths: readonly number[] };
   /** La tarjeta de `?ver=`, ya leída en el servidor. */
@@ -162,6 +163,13 @@ export function CardBrowser({
     });
   }
 
+  const nameOf = (row: CardRow) => (
+    <CardName row={row} labels={labels} onOpen={() => setViewing({ kind, id: row.id, name: row.name })} />
+  );
+  const starOf = (row: CardRow) => (
+    <StarButton row={row} star={stars[row.id] ?? row} signedIn={signedIn} onToggle={() => toggleStar(row)} labels={labels} />
+  );
+
   return (
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
@@ -176,6 +184,9 @@ export function CardBrowser({
           <h2 className="display m-0 text-[32px]">{labels.emptyTitle}</h2>
           <p className="m-0 max-w-[52ch] text-[19px]">{labels.emptyText}</p>
         </div>
+      ) : columns ? (
+        // Como en el libro: una sola tabla, con las secciones como filas de título.
+        <CardTable kind={kind} sections={shown} columns={columns} nameOf={nameOf} starOf={starOf} />
       ) : (
         <div className="flex flex-col gap-10">
           {shown.map((section) => (
@@ -183,58 +194,14 @@ export function CardBrowser({
               <h2 id={`${kind}-section-${section.key}`} className="display m-0 mb-3 text-[28px]">
                 {section.title}
               </h2>
-              {columns ? (
-                // En un teléfono la tabla se desplaza en horizontal; el nombre queda fijo a la izquierda.
-                <div className="overflow-x-auto">
-                  <table aria-labelledby={`${kind}-section-${section.key}`} className="w-full min-w-180 table-fixed border-collapse text-left">
-                    <colgroup>
-                      {columns.widths.map((width, i) => (
-                        <col key={i} style={{ width: `${width}%` }} />
-                      ))}
-                      <col className="w-14" />
-                    </colgroup>
-                    <thead>
-                      <tr className="border-b border-ink/40">
-                        <th scope="col" className="eyebrow sticky left-0 bg-paper py-2 pr-4 text-[11px] font-normal md:static md:bg-transparent">
-                          {columns.name}
-                        </th>
-                        {columns.cells.map((label) => (
-                          <th key={label} scope="col" className="eyebrow py-2 pr-4 text-[11px] font-normal">
-                            {label}
-                          </th>
-                        ))}
-                        <td />
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {section.rows.map((row) => (
-                        <tr key={row.id} className="border-b border-ink/15 align-baseline">
-                          <th scope="row" className="sticky left-0 bg-paper pr-4 font-normal md:static md:bg-transparent">
-                            <CardName row={row} labels={labels} onOpen={() => setViewing({ kind, id: row.id, name: row.name })} />
-                          </th>
-                          {columns.cells.map((label, i) => (
-                            <td key={label} className="py-2 pr-4 text-[15px] text-ink-soft">
-                              {row.cells?.[i]}
-                            </td>
-                          ))}
-                          <td className="w-px">
-                            <StarButton row={row} star={stars[row.id] ?? row} signedIn={signedIn} onToggle={() => toggleStar(row)} labels={labels} />
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              ) : (
-                <ul className="m-0 grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-x-6 gap-y-1 p-0">
-                  {section.rows.map((row) => (
-                    <li key={row.id} className="flex list-none items-baseline gap-1 border-b border-ink/15">
-                      <CardName row={row} labels={labels} onOpen={() => setViewing({ kind, id: row.id, name: row.name })} />
-                      <StarButton row={row} star={stars[row.id] ?? row} signedIn={signedIn} onToggle={() => toggleStar(row)} labels={labels} />
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <ul className="m-0 grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-x-6 gap-y-1 p-0">
+                {section.rows.map((row) => (
+                  <li key={row.id} className="flex list-none items-baseline gap-1 border-b border-ink/15">
+                    {nameOf(row)}
+                    {starOf(row)}
+                  </li>
+                ))}
+              </ul>
             </section>
           ))}
         </div>
@@ -251,6 +218,85 @@ export function CardBrowser({
         dict={dict}
       />
     </>
+  );
+}
+
+type TableColumns = NonNullable<CardBrowserProps["columns"]>;
+
+/**
+ * Las secciones en una sola tabla: un encabezado de columnas arriba y, por sección, un `<tbody>` que abre con una fila
+ * de título que cruza la tabla. El `<tbody>` lleva el nombre de su sección, así se la encuentra como antes la región.
+ */
+function CardTable({
+  kind,
+  sections,
+  columns,
+  nameOf,
+  starOf,
+}: {
+  kind: CardKind;
+  sections: CardSection[];
+  columns: TableColumns;
+  nameOf: (row: CardRow) => React.ReactNode;
+  starOf: (row: CardRow) => React.ReactNode;
+}) {
+  // En un teléfono la tabla se desplaza en horizontal; el nombre y los títulos quedan fijos a la izquierda.
+  const pinned = "sticky left-0 bg-paper md:static md:bg-transparent";
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-180 table-fixed border-collapse text-left">
+        <colgroup>
+          {columns.widths.map((width, i) => (
+            <col key={i} style={{ width: `${width}%` }} />
+          ))}
+          <col className="w-14" />
+        </colgroup>
+        <thead>
+          <tr className="border-b border-ink/40">
+            <th scope="col" className={`eyebrow py-2 pr-4 text-[11px] font-normal ${pinned}`}>
+              {columns.name}
+            </th>
+            {columns.cells.map((label) => (
+              <th key={label} scope="col" className="eyebrow py-2 pr-4 text-[11px] font-normal">
+                {label}
+              </th>
+            ))}
+            <td />
+          </tr>
+        </thead>
+        {sections.map((section, s) => {
+          const id = `${kind}-section-${section.key}`;
+          return (
+            <tbody key={section.key} aria-labelledby={id}>
+              <tr className="border-b border-ink/40">
+                <th
+                  id={id}
+                  scope="colgroup"
+                  colSpan={columns.cells.length + 2}
+                  className={`display pb-1 text-[22px] font-normal ${s === 0 ? "pt-4" : "pt-8"}`}
+                >
+                  {/* La celda cruza toda la tabla: lo que queda fijo al desplazar es el texto, no la celda. */}
+                  <span className="sticky left-0">{section.title}</span>
+                </th>
+              </tr>
+              {section.rows.map((row) => (
+                <tr key={row.id} className="border-b border-ink/15 align-baseline">
+                  <th scope="row" className={`pr-4 font-normal ${pinned}`}>
+                    {nameOf(row)}
+                  </th>
+                  {columns.cells.map((label, i) => (
+                    <td key={label} className="py-2 pr-4 text-[15px] text-ink-soft">
+                      {row.cells?.[i]}
+                    </td>
+                  ))}
+                  <td className="w-px">{starOf(row)}</td>
+                </tr>
+              ))}
+            </tbody>
+          );
+        })}
+      </table>
+    </div>
   );
 }
 
