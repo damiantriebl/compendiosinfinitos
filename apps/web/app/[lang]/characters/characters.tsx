@@ -99,7 +99,7 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
   const formId = useId();
   // Id en la base del personaje abierto: sin id, "Guardar" crea; con id, reemplaza.
   const [savedId, setSavedId] = useState<string | null>(saved?.id ?? null);
-  // Conjuros y dotes de la base que la hoja conoce: los del personaje guardado y los que se eligen en el buscador.
+  // Conjuros, dotes y entradas del herbolario que la hoja conoce: los del personaje guardado y los que se eligen en el buscador.
   // Solo crece (también con una hoja nueva): al guardar, las filas que apuntan a uno de estos van como id; si se
   // vaciara, una fila ya elegida pasaría a copia en línea. Las entradas de más no hacen daño.
   const [catalog, setCatalog] = useState<Catalog>(saved?.catalog ?? {});
@@ -109,11 +109,12 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
   );
   const picker = useMemo<CatalogPicker>(() => {
     const remember = (kind: CatalogKind, id: number, info: CatalogInfo) =>
-      setCatalog((c) =>
-        kind === "spell"
-          ? { ...c, spells: { ...c.spells, [id]: info as SpellInfo } }
-          : { ...c, feats: { ...c.feats, [id]: info as FeatInfo } },
-      );
+      setCatalog((c) => {
+        if (kind === "spell") return { ...c, spells: { ...c.spells, [id]: info as SpellInfo } };
+        // Del herbolario solo hace falta el nombre: al guardar, la línea del equipo vuelve a ser `{ herb: id }`.
+        if (kind === "herb") return { ...c, herbs: { ...c.herbs, [id]: { name: info.name } } };
+        return { ...c, feats: { ...c.feats, [id]: info as FeatInfo } };
+      });
     return {
       search: (kind, query) => searchCatalog(kind, query, locale),
       pick: async (kind, id) => {
@@ -141,7 +142,7 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
     const byName = idByName(catalog.spells);
     return {
       spellId: (name, ref) => spellRowId(catalog.spells, ref, name, byName),
-      open: (kind, id) => setViewing({ kind, id, name: (kind === "spell" ? catalog.spells : catalog.feats)?.[id]?.name }),
+      open: (kind, id) => setViewing({ kind, id, name: { spell: catalog.spells, feat: catalog.feats, herb: catalog.herbs }[kind]?.[id]?.name }),
     };
   }, [catalog]);
   const loadCard: CardLoader = (kind, id) => readCard(kind, id, locale);
@@ -251,6 +252,8 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
       const grow = (c: Catalog): Catalog => ({
         spells: { ...c.spells, ...generated.catalog?.spells },
         feats: { ...c.feats, ...generated.catalog?.feats },
+        // Sin esto, el equipo del herbolario que ya estaba en la hoja se perdería al generar encima.
+        herbs: { ...c.herbs, ...generated.catalog?.herbs },
       });
       load({ ...character.toSheetValues({ catalog: grow(catalog), locale }), ...filled }, character.summary(locale));
       setCatalog(grow);

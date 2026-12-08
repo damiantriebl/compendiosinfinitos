@@ -12,12 +12,21 @@ import { useActionState, useId, useState } from "react";
 import {
   CARD_LIMITS,
   FEAT_CATEGORIES,
+  GEAR_SEPARATORS,
+  HERB_CATEGORIES,
+  POISON_TYPES,
+  RARITIES,
   SPELL_SCHOOLS,
   SPELLCASTING_CLASSES,
   type CardKind,
   type FeatCard,
   type FeatCardInput,
   type FeatCategory,
+  type HerbCard,
+  type HerbCardInput,
+  type HerbCategory,
+  type PoisonType,
+  type Rarity,
   type SpellCard,
   type SpellCardInput,
   type SpellcastingClass,
@@ -32,7 +41,10 @@ type CardsDict = Dictionary["cards"];
 export type SavedCard = Extract<CardSaveResult, { ok: true }>;
 
 /** Qué abrir: una tarjeta nueva (con el nombre ya escrito, si vino del buscador) o una para editar. */
-export type CardRequest = { kind: "spell"; name?: string; card?: SpellCard } | { kind: "feat"; name?: string; card?: FeatCard };
+export type CardRequest =
+  | { kind: "spell"; name?: string; card?: SpellCard }
+  | { kind: "feat"; name?: string; card?: FeatCard }
+  | { kind: "herb"; name?: string; card?: HerbCard };
 
 interface CardDialogProps {
   /** `null` cierra el modal. */
@@ -46,7 +58,7 @@ interface CardDialogProps {
 }
 
 /**
- * El modal de una tarjeta de conjuro o de dote (`docs/specs/user-cards.md`). La edición es la tarjeta misma: el
+ * El modal de una tarjeta de conjuro, de dote o del herbolario (`docs/specs/user-cards.md`, `docs/specs/herbarium.md`). La edición es la tarjeta misma: el
  * nombre como título, rótulos en mayúsculas de máquina y las casillas de tiempo, alcance, componentes y duración.
  */
 export function CardDialog({ request, locale, dict, signedIn, onSaved, onClose }: CardDialogProps) {
@@ -87,10 +99,15 @@ function SignInPrompt({ locale, dict }: { locale: Locale; dict: CardsDict }) {
 
 type SpellDraft = Omit<SpellCardInput, "material_text" | "higher_levels"> & { material_text: string; higher_levels: string };
 type FeatDraft = Omit<FeatCardInput, "prerequisite"> & { prerequisite: string };
+/** El precio se escribe como texto: vacío es «sin precio». */
+type HerbDraft = Omit<HerbCardInput, "cost_gp" | "rarity" | "poison_type"> & { cost_gp: string; rarity: Rarity | ""; poison_type: PoisonType | "" };
 
 const isSchool = (s: string): s is SpellSchool => (SPELL_SCHOOLS as readonly string[]).includes(s);
 const isCategory = (c: string): c is FeatCategory => (FEAT_CATEGORIES as readonly string[]).includes(c);
 const isCaster = (c: string): c is SpellcastingClass => (SPELLCASTING_CLASSES as readonly string[]).includes(c);
+const isHerbCategory = (c: string): c is HerbCategory => (HERB_CATEGORIES as readonly string[]).includes(c);
+const isPoisonType = (t: string): t is PoisonType => (POISON_TYPES as readonly string[]).includes(t);
+const isRarity = (r: string): r is Rarity => (RARITIES as readonly string[]).includes(r);
 
 function spellDraft(name = "", card?: SpellCard): SpellDraft {
   return {
@@ -124,6 +141,18 @@ function featDraft(name = "", card?: FeatCard): FeatDraft {
   };
 }
 
+function herbDraft(name = "", card?: HerbCard): HerbDraft {
+  return {
+    name: card?.name ?? name,
+    category: card && isHerbCategory(card.category) ? card.category : "herb",
+    cost_gp: card?.cost_gp == null ? "" : String(card.cost_gp),
+    rarity: card?.rarity && isRarity(card.rarity) ? card.rarity : "",
+    poison_type: card?.poison_type && isPoisonType(card.poison_type) ? card.poison_type : "",
+    description: card?.description ?? "",
+    published: card?.published ?? false,
+  };
+}
+
 /** Vacío es "no tiene" (la API guarda `null`). */
 const orNull = (text: string) => text.trim() || null;
 
@@ -133,6 +162,13 @@ const spellInput = (d: SpellDraft): SpellCardInput => ({
   higher_levels: orNull(d.higher_levels),
 });
 const featInput = (d: FeatDraft): FeatCardInput => ({ ...d, prerequisite: orNull(d.prerequisite) });
+const herbInput = (d: HerbDraft): HerbCardInput => ({
+  ...d,
+  cost_gp: d.cost_gp.trim() ? Number(d.cost_gp) : null,
+  rarity: d.rarity || null,
+  // El tipo solo va en un veneno: la API rechaza otro (`HerbCardIn`).
+  poison_type: d.category === "poison" ? d.poison_type || null : null,
+});
 
 /* ---------------------------------------------------------------- formulario */
 
@@ -149,10 +185,21 @@ function CardForm({ request, locale, dict, onSaved, onCancel }: CardFormProps) {
   const editing = request.card !== undefined;
   const [spell, setSpell] = useState(() => spellDraft(request.name, request.kind === "spell" ? request.card : undefined));
   const [feat, setFeat] = useState(() => featDraft(request.name, request.kind === "feat" ? request.card : undefined));
+  const [herb, setHerb] = useState(() => herbDraft(request.name, request.kind === "herb" ? request.card : undefined));
+
+  // Lo común (nombre y publicar) del borrador del tipo que se está editando.
+  const common = { spell, feat, herb }[request.kind];
+  const setCommon = (change: Partial<Pick<SpellDraft, "name" | "published">>) => {
+    if (request.kind === "spell") setSpell({ ...spell, ...change });
+    else if (request.kind === "feat") setFeat({ ...feat, ...change });
+    else setHerb({ ...herb, ...change });
+  };
 
   // Lo escrito viaja en el pedido: el formulario se guarda tal como estaba al apretar «Guardar».
   const [error, submit, pending] = useActionState(
-    async (_previous: string | null, { kind, input }: { kind: CardKind; input: SpellCardInput | FeatCardInput }) => {
+    async (_previous: string | null, { kind, input }: { kind: CardKind; input: SpellCardInput | FeatCardInput | HerbCardInput }) => {
+      // Una coma partiría la entrada en dos en el equipo de la hoja: se avisa antes de que la API la rechace.
+      if (kind === "herb" && GEAR_SEPARATORS.test(input.name)) return dict.nameSeparators;
       const result = await saveCard(kind, input, locale, request.card?.id);
       if (!result.ok) return result.error;
       onSaved(result);
@@ -161,14 +208,21 @@ function CardForm({ request, locale, dict, onSaved, onCancel }: CardFormProps) {
     null,
   );
 
-  const title =
-    request.kind === "spell" ? (editing ? dict.editSpell : dict.newSpell) : editing ? dict.editFeat : dict.newFeat;
+  const TITLES: Record<CardKind, [string, string]> = {
+    spell: [dict.newSpell, dict.editSpell],
+    feat: [dict.newFeat, dict.editFeat],
+    herb: [dict.newHerb, dict.editHerb],
+  };
+  const title = TITLES[request.kind][editing ? 1 : 0];
+
+  function payload(): { kind: CardKind; input: SpellCardInput | FeatCardInput | HerbCardInput } {
+    if (request.kind === "spell") return { kind: "spell", input: spellInput(spell) };
+    if (request.kind === "feat") return { kind: "feat", input: featInput(feat) };
+    return { kind: "herb", input: herbInput(herb) };
+  }
 
   return (
-    <form
-      action={() => submit(request.kind === "spell" ? { kind: "spell", input: spellInput(spell) } : { kind: "feat", input: featInput(feat) })}
-      className="flex flex-col gap-5 px-[clamp(20px,4vw,36px)] pt-7 pb-6"
-    >
+    <form action={() => submit(payload())} className="flex flex-col gap-5 px-[clamp(20px,4vw,36px)] pt-7 pb-6">
       <DialogTitle className="eyebrow m-0 pr-10 text-[13px] text-oxblood">{title}</DialogTitle>
 
       <div className="flex flex-col gap-2">
@@ -177,28 +231,20 @@ function CardForm({ request, locale, dict, onSaved, onCancel }: CardFormProps) {
           id={`${id}-name`}
           required
           maxLength={CARD_LIMITS.name}
-          value={request.kind === "spell" ? spell.name : feat.name}
-          onChange={(e) =>
-            request.kind === "spell" ? setSpell({ ...spell, name: e.target.value }) : setFeat({ ...feat, name: e.target.value })
-          }
+          value={common.name}
+          onChange={(e) => setCommon({ name: e.target.value })}
           autoComplete="off"
           // El nombre es el título de la tarjeta: Bodoni grande sobre una línea, como en el libro.
           className="display w-full border-0 border-b border-sepia bg-transparent px-0 py-1 text-[clamp(28px,5vw,40px)] leading-[1.1] text-ink uppercase outline-none placeholder:text-ink-soft/50 focus-visible:border-oxblood"
         />
       </div>
 
-      {request.kind === "spell" ? (
-        <SpellFields id={id} draft={spell} setDraft={setSpell} dict={dict} locale={locale} />
-      ) : (
-        <FeatFields id={id} draft={feat} setDraft={setFeat} dict={dict} />
-      )}
+      {request.kind === "spell" && <SpellFields id={id} draft={spell} setDraft={setSpell} dict={dict} locale={locale} />}
+      {request.kind === "feat" && <FeatFields id={id} draft={feat} setDraft={setFeat} dict={dict} />}
+      {request.kind === "herb" && <HerbFields id={id} draft={herb} setDraft={setHerb} dict={dict} />}
 
       <div className="flex flex-col gap-1 border-t border-ink/15 pt-4">
-        <Diamond
-          label={dict.publish}
-          checked={request.kind === "spell" ? spell.published : feat.published}
-          onChange={(published) => (request.kind === "spell" ? setSpell({ ...spell, published }) : setFeat({ ...feat, published }))}
-        />
+        <Diamond label={dict.publish} checked={common.published} onChange={(published) => setCommon({ published })} />
         <p className="m-0 text-[14px] text-ink-soft">{dict.publishHint}</p>
       </div>
 
@@ -443,6 +489,108 @@ function FeatFields({
           required
           rows={7}
           maxLength={CARD_LIMITS.featDescription}
+          value={draft.description}
+          onChange={(e) => set("description", e.target.value)}
+          className="min-h-40 text-[17px] leading-relaxed"
+        />
+      </div>
+    </>
+  );
+}
+
+const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase() + text.slice(1);
+
+function HerbFields({
+  id,
+  draft,
+  setDraft,
+  dict,
+}: {
+  id: string;
+  draft: HerbDraft;
+  setDraft: (d: HerbDraft) => void;
+  dict: CardsDict;
+}) {
+  const set = <K extends keyof HerbDraft>(key: K, value: HerbDraft[K]) => setDraft({ ...draft, [key]: value });
+  return (
+    <>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="flex flex-col gap-2">
+          <Label htmlFor={`${id}-category`}>{dict.category}</Label>
+          <NativeSelect
+            id={`${id}-category`}
+            value={draft.category}
+            onChange={(e) => isHerbCategory(e.target.value) && set("category", e.target.value)}
+          >
+            {HERB_CATEGORIES.map((c) => (
+              <NativeSelectOption key={c} value={c}>
+                {dict.herbCategories[c]}
+              </NativeSelectOption>
+            ))}
+          </NativeSelect>
+        </div>
+        {/* El tipo de veneno solo tiene sentido en un veneno (la API rechaza otro). */}
+        {draft.category === "poison" && (
+          <div className="flex flex-col gap-2">
+            <Label htmlFor={`${id}-poison-type`}>{dict.poisonType}</Label>
+            <NativeSelect
+              id={`${id}-poison-type`}
+              value={draft.poison_type}
+              onChange={(e) => set("poison_type", isPoisonType(e.target.value) ? e.target.value : "")}
+            >
+              <NativeSelectOption value="">{dict.noPoisonType}</NativeSelectOption>
+              {POISON_TYPES.map((t) => (
+                <NativeSelectOption key={t} value={t}>
+                  {capitalize(dict.poisonTypes[t])}
+                </NativeSelectOption>
+              ))}
+            </NativeSelect>
+          </div>
+        )}
+      </div>
+
+      <WavyRule />
+
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <Cell label={dict.costLabel} htmlFor={`${id}-cost`}>
+          <input
+            id={`${id}-cost`}
+            type="number"
+            inputMode="numeric"
+            min={0}
+            max={CARD_LIMITS.costGp}
+            step={1}
+            value={draft.cost_gp}
+            onChange={(e) => set("cost_gp", e.target.value)}
+            placeholder="150"
+            autoComplete="off"
+            className={cellInput}
+          />
+        </Cell>
+        <Cell label={dict.rarity} htmlFor={`${id}-rarity`}>
+          <select
+            id={`${id}-rarity`}
+            value={draft.rarity}
+            onChange={(e) => set("rarity", isRarity(e.target.value) ? e.target.value : "")}
+            className={`${cellInput} cursor-pointer`}
+          >
+            <option value="">{dict.noRarity}</option>
+            {RARITIES.map((r) => (
+              <option key={r} value={r}>
+                {dict.rarities[r]}
+              </option>
+            ))}
+          </select>
+        </Cell>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <Label htmlFor={`${id}-description`}>{dict.description}</Label>
+        <Textarea
+          id={`${id}-description`}
+          required
+          rows={7}
+          maxLength={CARD_LIMITS.herbDescription}
           value={draft.description}
           onChange={(e) => set("description", e.target.value)}
           className="min-h-40 text-[17px] leading-relaxed"

@@ -85,7 +85,7 @@ test("a homebrew class keeps its hit die after saving and reopening", async ({ p
   await page.locator('[name="level"]').fill("3");
 
   await page.getByRole("button", { name: "Guardar" }).click();
-  await expect(page.getByRole("status")).toHaveText("Guardado en el compendio.", { timeout: 20_000 });
+  await expect(page.getByRole("status").filter({ hasText: "Guardado en el compendio." })).toBeVisible({ timeout: 20_000 });
 
   await page.goto("/es/biblioteca");
   const card = page.getByRole("listitem").filter({ hasText: name });

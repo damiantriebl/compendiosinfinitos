@@ -1,0 +1,162 @@
+{
+  "Assassin's Blood": {
+    "es": "Una criatura expuesta a la sangre de asesino hace una tirada de salvación de Constitución CD 10. Si la falla, sufre 6 (1d12) de daño de veneno y queda envenenada durante 24 horas. Si la supera, solo sufre la mitad del daño.",
+    "pt": "Uma criatura exposta ao sangue de assassino faz um teste de resistência de Constituição CD 10. Se falhar, sofre 6 (1d12) de dano de veneno e fica envenenada por 24 horas. Se passar, sofre apenas metade do dano."
+  },
+  "Burnt Othur Fumes": {
+    "es": "Una criatura expuesta a los vapores de othur quemado tiene que superar una tirada de salvación de Constitución CD 13 o sufre 10 (3d6) de daño de veneno, y tiene que repetir la tirada al comienzo de cada uno de sus turnos. Cada vez que vuelve a fallarla, sufre 3 (1d6) de daño de veneno. Después de tres tiradas superadas, el veneno termina.",
+    "pt": "Uma criatura exposta aos vapores de othur queimado precisa passar em um teste de resistência de Constituição CD 13 ou sofre 10 (3d6) de dano de veneno, e precisa repetir o teste no início de cada um de seus turnos. A cada nova falha, sofre 3 (1d6) de dano de veneno. Depois de três sucessos, o veneno termina."
+  },
+  "Crawler Mucus": {
+    "es": "Una criatura expuesta al moco de carroñero reptante tiene que superar una tirada de salvación de Constitución CD 13 o queda envenenada durante 1 minuto. Mientras está envenenada de esta forma, también queda paralizada. Repite la tirada al final de cada uno de sus turnos y, si la supera, el efecto termina.",
+    "pt": "Uma criatura exposta ao muco de rastejador precisa passar em um teste de resistência de Constituição CD 13 ou fica envenenada por 1 minuto. Enquanto estiver envenenada dessa forma, também fica paralisada. Ela repete o teste no fim de cada um de seus turnos e, se passar, o efeito termina."
+  },
+  "Essence of Ether": {
+    "es": "Una criatura expuesta a la esencia de éter tiene que superar una tirada de salvación de Constitución CD 15 o queda envenenada durante 8 horas. Mientras está envenenada de esta forma, también queda inconsciente. Se despierta si sufre daño o si otra criatura usa una acción para sacudirla.",
+    "pt": "Uma criatura exposta à essência de éter precisa passar em um teste de resistência de Constituição CD 15 ou fica envenenada por 8 horas. Enquanto estiver envenenada dessa forma, também fica inconsciente. Ela acorda se sofrer dano ou se outra criatura usar uma ação para sacudi-la."
+  },
+  "Malice": {
+    "es": "Una criatura expuesta a la malicia tiene que superar una tirada de salvación de Constitución CD 15 o queda envenenada durante 1 hora. Mientras está envenenada de esta forma, también queda cegada.",
+    "pt": "Uma criatura exposta à malícia precisa passar em um teste de resistência de Constituição CD 15 ou fica envenenada por 1 hora. Enquanto estiver envenenada dessa forma, também fica cega."
+  },
+  "Midnight Tears": {
+    "es": "Una criatura que ingiere lágrimas de medianoche no sufre ningún efecto hasta que dan las doce de la noche. Cualquier efecto que termine la condición de envenenado neutraliza este veneno. Si no se neutralizó antes de la medianoche, la criatura hace una tirada de salvación de Constitución CD 17: si la falla, sufre 31 (9d6) de daño de veneno, y si la supera, la mitad.",
+    "pt": "Uma criatura que ingere lágrimas da meia-noite não sofre nenhum efeito até soar a meia-noite. Qualquer efeito que encerre a condição envenenado neutraliza este veneno. Se ele não for neutralizado antes da meia-noite, a criatura faz um teste de resistência de Constituição CD 17: se falhar, sofre 31 (9d6) de dano de veneno, e se passar, metade."
+  },
+  "Oil of Taggit": {
+    "es": "Una criatura expuesta al aceite de taggit tiene que superar una tirada de salvación de Constitución CD 13 o queda envenenada durante 24 horas. Mientras está envenenada de esta forma, también queda inconsciente. Se despierta si sufre daño.",
+    "pt": "Uma criatura exposta ao óleo de taggit precisa passar em um teste de resistência de Constituição CD 13 ou fica envenenada por 24 horas. Enquanto estiver envenenada dessa forma, também fica inconsciente. Ela acorda se sofrer dano."
+  },
+  "Pale Tincture": {
+    "es": "Una criatura expuesta a la tintura pálida tiene que superar una tirada de salvación de Constitución CD 16 o sufre 3 (1d6) de daño de veneno y queda envenenada. Mientras está envenenada, repite la tirada cada 24 horas y sufre 3 (1d6) de daño de veneno cada vez que la falla. El daño de este veneno no se puede curar de ninguna forma mientras siga envenenada. Después de superar siete tiradas contra el veneno, deja de estar envenenada.",
+    "pt": "Uma criatura exposta à tintura pálida precisa passar em um teste de resistência de Constituição CD 16 ou sofre 3 (1d6) de dano de veneno e fica envenenada. Enquanto estiver envenenada, repete o teste a cada 24 horas e sofre 3 (1d6) de dano de veneno a cada falha. O dano deste veneno não pode ser curado de nenhuma forma enquanto ela continuar envenenada. Depois de sete sucessos contra o veneno, ela deixa de estar envenenada."
+  },
+  "Purple Worm Poison": {
+    "es": "Una criatura expuesta al veneno de gusano púrpura hace una tirada de salvación de Constitución CD 21: si la falla, sufre 35 (10d6) de daño de veneno, y si la supera, la mitad.",
+    "pt": "Uma criatura exposta ao veneno de verme púrpura faz um teste de resistência de Constituição CD 21: se falhar, sofre 35 (10d6) de dano de veneno, e se passar, metade."
+  },
+  "Serpent Venom": {
+    "es": "Una criatura expuesta a la ponzoña de serpiente hace una tirada de salvación de Constitución CD 11: si la falla, sufre 10 (3d6) de daño de veneno, y si la supera, la mitad.",
+    "pt": "Uma criatura exposta à peçonha de serpente faz um teste de resistência de Constituição CD 11: se falhar, sofre 10 (3d6) de dano de veneno, e se passar, metade."
+  },
+  "Spider's Sting": {
+    "es": "Una criatura expuesta a la picadura de araña tiene que superar una tirada de salvación de Constitución CD 13 o queda envenenada durante 1 hora. Si falla la tirada por 5 o más, mientras está envenenada de esta forma también queda inconsciente. Se despierta si sufre daño o si otra criatura usa una acción para sacudirla.",
+    "pt": "Uma criatura exposta à picada de aranha precisa passar em um teste de resistência de Constituição CD 13 ou fica envenenada por 1 hora. Se falhar o teste por 5 ou mais, enquanto estiver envenenada dessa forma também fica inconsciente. Ela acorda se sofrer dano ou se outra criatura usar uma ação para sacudi-la."
+  },
+  "Torpor": {
+    "es": "Una criatura expuesta al letargo tiene que superar una tirada de salvación de Constitución CD 15 o queda envenenada durante 4d6 horas. Mientras está envenenada de esta forma, su velocidad se reduce a la mitad.",
+    "pt": "Uma criatura exposta ao torpor precisa passar em um teste de resistência de Constituição CD 15 ou fica envenenada por 4d6 horas. Enquanto estiver envenenada dessa forma, seu deslocamento cai pela metade."
+  },
+  "Truth Serum": {
+    "es": "Una criatura expuesta al suero de la verdad tiene que superar una tirada de salvación de Constitución CD 11 o queda envenenada durante 1 hora. Mientras está envenenada, no puede decir una mentira a sabiendas.",
+    "pt": "Uma criatura exposta ao soro da verdade precisa passar em um teste de resistência de Constituição CD 11 ou fica envenenada por 1 hora. Enquanto estiver envenenada, não pode contar uma mentira de forma consciente."
+  },
+  "Wyvern Poison": {
+    "es": "Una criatura expuesta al veneno de guiverno hace una tirada de salvación de Constitución CD 14: si la falla, sufre 24 (7d6) de daño de veneno, y si la supera, la mitad.",
+    "pt": "Uma criatura exposta ao veneno de serpe faz um teste de resistência de Constituição CD 14: se falhar, sofre 24 (7d6) de dano de veneno, e se passar, metade."
+  },
+  "Basic Poison": {
+    "es": "Como acción adicional, podés usar un vial de veneno básico para untar un arma o hasta tres piezas de munición. Una criatura que sufre daño perforante o cortante del arma o la munición envenenada sufre 1d4 de daño de veneno adicional. Una vez aplicado, el veneno conserva su efecto durante 1 minuto o hasta que hace su daño, lo que pase primero.",
+    "pt": "Como ação bônus, você pode usar um frasco de veneno básico para cobrir uma arma ou até três peças de munição. Uma criatura que sofre dano perfurante ou cortante da arma ou da munição envenenada sofre 1d4 de dano de veneno extra. Depois de aplicado, o veneno mantém o efeito por 1 minuto ou até causar o dano, o que acontecer primeiro."
+  },
+  "Antitoxin": {
+    "es": "Como acción adicional, podés beber un vial de antitoxina para tener ventaja durante 1 hora en las tiradas de salvación para evitar o terminar la condición de envenenado.",
+    "pt": "Como ação bônus, você pode beber um frasco de antitoxina para ter vantagem por 1 hora nos testes de resistência para evitar ou encerrar a condição envenenado."
+  },
+  "Elixir of Health": {
+    "es": "Cuando bebés esta poción, te curás de todas las enfermedades mágicas. Además, terminan en vos estas condiciones: cegado, ensordecido, paralizado y envenenado.\n\nEl líquido, rojo y transparente, tiene adentro diminutas burbujas de luz.",
+    "pt": "Quando você bebe esta poção, é curado de todas as doenças mágicas. Além disso, estas condições terminam em você: cego, surdo, paralisado e envenenado.\n\nO líquido, vermelho e transparente, tem minúsculas bolhas de luz."
+  },
+  "Oil of Etherealness": {
+    "es": "Un vial de este aceite alcanza para cubrir a una criatura mediana o más pequeña, junto con el equipo que lleva puesto o carga (hace falta un vial más por cada categoría de tamaño por encima de mediana). Aplicarlo lleva 10 minutos. Después, la criatura obtiene el efecto del conjuro Excursión etérea durante 1 hora.\n\nEn el exterior del recipiente se forman gotas de este aceite gris y turbio, que se evaporan enseguida.",
+    "pt": "Um frasco deste óleo cobre uma criatura Média ou menor, junto com o equipamento que veste ou carrega (é preciso um frasco a mais para cada categoria de tamanho acima de Média). Aplicá-lo leva 10 minutos. Depois disso, a criatura recebe o efeito da magia Forma Etérea por 1 hora.\n\nGotas deste óleo cinza e turvo se formam do lado de fora do recipiente e evaporam logo em seguida."
+  },
+  "Oil of Sharpness": {
+    "es": "Un vial de este aceite alcanza para untar un arma cuerpo a cuerpo o veinte piezas de munición, pero solo afecta a la munición y las armas cuerpo a cuerpo no mágicas que hacen daño cortante o perforante. Aplicarlo lleva 1 minuto; después, el aceite penetra mágicamente en lo que cubre y convierte el arma en un arma +3, o la munición en munición +3.\n\nEste aceite gelatinoso y transparente brilla con diminutas esquirlas de plata, finísimas.",
+    "pt": "Um frasco deste óleo cobre uma arma corpo a corpo ou vinte peças de munição, mas só afeta munição e armas corpo a corpo não mágicas que causam dano cortante ou perfurante. Aplicá-lo leva 1 minuto; depois disso, o óleo penetra magicamente no que cobre e transforma a arma em uma arma +3, ou a munição em munição +3.\n\nEste óleo gelatinoso e transparente cintila com minúsculas lascas de prata, finíssimas."
+  },
+  "Oil of Slipperiness": {
+    "es": "Un vial de este aceite alcanza para cubrir a una criatura mediana o más pequeña, junto con el equipo que lleva puesto o carga (hace falta un vial más por cada categoría de tamaño por encima de mediana). Aplicarlo lleva 10 minutos. Después, la criatura obtiene el efecto del conjuro Libertad de movimiento durante 8 horas.\n\nTambién se puede derramar en el suelo con una acción de Magia: cubre un cuadrado de 3 m de lado y reproduce allí el efecto del conjuro Grasa durante 8 horas.\n\nEste ungüento negro y pegajoso es espeso y pesado, pero fluye rápido al verterlo.",
+    "pt": "Um frasco deste óleo cobre uma criatura Média ou menor, junto com o equipamento que veste ou carrega (é preciso um frasco a mais para cada categoria de tamanho acima de Média). Aplicá-lo leva 10 minutos. Depois disso, a criatura recebe o efeito da magia Movimentação Livre por 8 horas.\n\nTambém é possível derramá-lo no chão com uma ação de Magia: ele cobre um quadrado de 3 m de lado e reproduz ali o efeito da magia Área Escorregadia por 8 horas.\n\nEste unguento preto e pegajoso é espesso e pesado, mas escorre rápido quando derramado."
+  },
+  "Philter of Love": {
+    "es": "La próxima vez que veas a una criatura en los 10 minutos posteriores a beber este filtro, quedás enamorado de ella y hechizado por ella durante 1 hora.\n\nEste líquido efervescente, de tono rosado, tiene una burbuja con forma de corazón que es fácil pasar por alto.",
+    "pt": "Da próxima vez que você vir uma criatura nos 10 minutos depois de beber este filtro, fica apaixonado por ela e enfeitiçado por ela por 1 hora.\n\nEste líquido efervescente, de tom rosado, tem uma bolha em forma de coração fácil de passar despercebida."
+  },
+  "Potion of Animal Friendship": {
+    "es": "Cuando bebés esta poción, podés lanzar el conjuro Encantar animal a nivel 3 (CD de salvación 13).\n\nSi agitás el líquido turbio de esta poción, aparecen pedacitos: una escama de pez, una pluma de colibrí, una garra de gato o un pelo de ardilla.",
+    "pt": "Quando você bebe esta poção, pode conjurar a magia Amizade Animal no nível 3 (CD de resistência 13).\n\nAo agitar o líquido turvo desta poção, aparecem pedacinhos: uma escama de peixe, uma pena de beija-flor, uma garra de gato ou um pelo de esquilo."
+  },
+  "Potion of Clairvoyance": {
+    "es": "Cuando bebés esta poción, obtenés el efecto del conjuro Clarividencia (sin necesidad de concentración).\n\nEn el líquido amarillento de esta poción flota un globo ocular, que desaparece al abrirla.",
+    "pt": "Quando você bebe esta poção, recebe o efeito da magia Clarividência (sem precisar de concentração).\n\nNo líquido amarelado desta poção flutua um globo ocular, que desaparece quando ela é aberta."
+  },
+  "Potion of Climbing": {
+    "es": "Cuando bebés esta poción, obtenés durante 1 hora una velocidad trepando igual a tu velocidad. Mientras tanto, tenés ventaja en las pruebas de Fuerza (Atletismo) para trepar.\n\nEsta poción está separada en capas marrón, plateada y gris, como vetas de piedra. Agitar el frasco no mezcla los colores.",
+    "pt": "Quando você bebe esta poção, recebe por 1 hora um deslocamento de escalada igual ao seu deslocamento. Durante esse tempo, tem vantagem em testes de Força (Atletismo) para escalar.\n\nEsta poção é separada em camadas marrom, prateada e cinza, como veios de pedra. Agitar o frasco não mistura as cores."
+  },
+  "Potion of Diminution": {
+    "es": "Cuando bebés esta poción, obtenés el efecto de «reducir» del conjuro Agrandar/reducir durante 1d4 horas (sin necesidad de concentración).\n\nEl rojo del líquido se contrae sin parar hasta ser una gota diminuta y después se expande y tiñe el líquido transparente que lo rodea. Agitar el frasco no interrumpe el proceso.",
+    "pt": "Quando você bebe esta poção, recebe o efeito de «reduzir» da magia Aumentar/Reduzir por 1d4 horas (sem precisar de concentração).\n\nO vermelho do líquido se contrai sem parar até virar uma gota minúscula e depois se expande e tinge o líquido transparente ao redor. Agitar o frasco não interrompe o processo."
+  },
+  "Potion of Flying": {
+    "es": "Cuando bebés esta poción, obtenés durante 1 hora una velocidad de vuelo igual a tu velocidad y podés flotar en el aire. Si estás en el aire cuando termina el efecto, caés, salvo que tengas otra forma de mantenerte arriba.\n\nEl líquido transparente de esta poción flota en la parte de arriba del recipiente y tiene impurezas blancas y turbias a la deriva.",
+    "pt": "Quando você bebe esta poção, recebe por 1 hora um deslocamento de voo igual ao seu deslocamento e pode pairar. Se estiver no ar quando o efeito acabar, cai, a menos que tenha outro meio de se manter no alto.\n\nO líquido transparente desta poção flutua no topo do recipiente e tem impurezas brancas e turvas à deriva."
+  },
+  "Potion of Gaseous Form": {
+    "es": "Cuando bebés esta poción, obtenés el efecto del conjuro Forma gaseosa durante 1 hora (sin necesidad de concentración) o hasta que lo terminás como acción adicional.\n\nEl recipiente de esta poción parece contener una niebla que se mueve y se vierte como el agua.",
+    "pt": "Quando você bebe esta poção, recebe o efeito da magia Forma Gasosa por 1 hora (sem precisar de concentração) ou até encerrá-lo como ação bônus.\n\nO recipiente desta poção parece conter uma névoa que se move e se derrama como água."
+  },
+  "Potion of Giant Strength": {
+    "es": "Cuando bebés esta poción, tu puntuación de Fuerza cambia durante 1 hora. El tipo de gigante determina la puntuación (ver la tabla de abajo). La poción no tiene efecto si tu Fuerza ya es igual o mayor que esa puntuación.\n\nEn el líquido transparente de esta poción flota una astilla de luz que parece la uña de un gigante.\n\nGigante de las colinas: Fuerza 21, infrecuente.\n\nGigante de escarcha o de piedra: Fuerza 23, rara.\n\nGigante de fuego: Fuerza 25, rara.\n\nGigante de las nubes: Fuerza 27, muy rara.\n\nGigante de las tormentas: Fuerza 29, legendaria.",
+    "pt": "Quando você bebe esta poção, seu valor de Força muda por 1 hora. O tipo de gigante determina o valor (veja a tabela abaixo). A poção não tem efeito se sua Força já for igual ou maior que esse valor.\n\nNo líquido transparente desta poção flutua uma lasca de luz que lembra a unha de um gigante.\n\nGigante da colina: Força 21, incomum.\n\nGigante do gelo ou de pedra: Força 23, rara.\n\nGigante do fogo: Força 25, rara.\n\nGigante das nuvens: Força 27, muito rara.\n\nGigante das tempestades: Força 29, lendária."
+  },
+  "Potion of Growth": {
+    "es": "Cuando bebés esta poción, obtenés el efecto de «agrandar» del conjuro Agrandar/reducir durante 10 minutos (sin necesidad de concentración).\n\nEl rojo del líquido se expande sin parar desde una gota diminuta, tiñe el líquido transparente que lo rodea y después se contrae. Agitar el frasco no interrumpe el proceso.",
+    "pt": "Quando você bebe esta poção, recebe o efeito de «aumentar» da magia Aumentar/Reduzir por 10 minutos (sem precisar de concentração).\n\nO vermelho do líquido se expande sem parar a partir de uma gota minúscula, tinge o líquido transparente ao redor e depois se contrai. Agitar o frasco não interrompe o processo."
+  },
+  "Potion of Healing": {
+    "es": "Cuando bebés esta poción, recuperás puntos de golpe. Cuántos depende de la rareza de la poción, como muestra la tabla de abajo.\n\nSea cual sea su potencia, el líquido rojo de la poción centellea al agitarlo.\n\nPoción de curación: 2d4 + 2 puntos de golpe, común.\n\nMayor: 4d4 + 4 puntos de golpe, infrecuente.\n\nSuperior: 8d4 + 8 puntos de golpe, rara.\n\nSuprema: 10d4 + 20 puntos de golpe, muy rara.",
+    "pt": "Quando você bebe esta poção, recupera pontos de vida. Quantos depende da raridade da poção, como mostra a tabela abaixo.\n\nSeja qual for sua potência, o líquido vermelho da poção cintila quando agitado.\n\nPoção de cura: 2d4 + 2 pontos de vida, comum.\n\nMaior: 4d4 + 4 pontos de vida, incomum.\n\nSuperior: 8d4 + 8 pontos de vida, rara.\n\nSuprema: 10d4 + 20 pontos de vida, muito rara."
+  },
+  "Potion of Heroism": {
+    "es": "Cuando bebés esta poción, obtenés 10 puntos de golpe temporales que duran 1 hora. Durante ese tiempo, estás bajo el efecto del conjuro Bendición (sin necesidad de concentración).\n\nEl líquido azul de esta poción burbujea y echa vapor como si estuviera hirviendo.",
+    "pt": "Quando você bebe esta poção, recebe 10 pontos de vida temporários que duram 1 hora. Durante esse tempo, fica sob o efeito da magia Bênção (sem precisar de concentração).\n\nO líquido azul desta poção borbulha e solta vapor como se estivesse fervendo."
+  },
+  "Potion of Invisibility": {
+    "es": "El recipiente de esta poción parece vacío, pero se siente como si tuviera líquido. Cuando la bebés, quedás invisible durante 1 hora. El efecto termina antes si hacés una tirada de ataque, hacés daño o lanzás un conjuro.",
+    "pt": "O recipiente desta poção parece vazio, mas dá a sensação de conter líquido. Quando você a bebe, fica invisível por 1 hora. O efeito termina antes se você fizer uma jogada de ataque, causar dano ou conjurar uma magia."
+  },
+  "Potion of Invulnerability": {
+    "es": "Durante 1 minuto después de beber esta poción, tenés resistencia a todo el daño.\n\nEl líquido almibarado de esta poción parece hierro fundido.",
+    "pt": "Por 1 minuto depois de beber esta poção, você tem resistência a todo dano.\n\nO líquido xaroposo desta poção parece ferro derretido."
+  },
+  "Potion of Longevity": {
+    "es": "Cuando bebés esta poción, tu edad física se reduce en 1d6 + 6 años, hasta un mínimo de 13 años. Cada vez que volvés a beber una poción de longevidad, hay una probabilidad acumulativa del 10 % de que, en cambio, envejezcas 1d6 + 6 años.\n\nEn este líquido ambarino flota un corazón diminuto que, contra toda lógica, todavía late. Estos ingredientes desaparecen al abrir la poción.",
+    "pt": "Quando você bebe esta poção, sua idade física é reduzida em 1d6 + 6 anos, até um mínimo de 13 anos. Cada vez que você beber outra poção de longevidade, há uma chance cumulativa de 10% de, em vez disso, envelhecer 1d6 + 6 anos.\n\nNeste líquido âmbar flutua um coração minúsculo que, contra toda lógica, ainda bate. Esses ingredientes desaparecem quando a poção é aberta."
+  },
+  "Potion of Mind Reading": {
+    "es": "Cuando bebés esta poción, obtenés el efecto del conjuro Detectar pensamientos (CD de salvación 13) durante 10 minutos (sin necesidad de concentración).\n\nEn el líquido violeta y denso de esta poción flota una nube ovalada de color rosa.",
+    "pt": "Quando você bebe esta poção, recebe o efeito da magia Detectar Pensamentos (CD de resistência 13) por 10 minutos (sem precisar de concentração).\n\nNo líquido roxo e denso desta poção flutua uma nuvem oval cor-de-rosa."
+  },
+  "Potion of Poison": {
+    "es": "Este brebaje se ve, huele y sabe como una poción de curación u otra poción beneficiosa. Pero en realidad es veneno disimulado con magia de ilusión. El conjuro Identificar revela su verdadera naturaleza.\n\nSi bebés esta poción, sufrís 4d6 de daño de veneno y tenés que superar una tirada de salvación de Constitución CD 13 o quedás envenenado durante 1 hora.",
+    "pt": "Esta mistura tem a aparência, o cheiro e o gosto de uma poção de cura ou de outra poção benéfica. Mas na verdade é veneno disfarçado com magia de ilusão. A magia Identificação revela sua verdadeira natureza.\n\nSe você beber esta poção, sofre 4d6 de dano de veneno e precisa passar em um teste de resistência de Constituição CD 13 ou fica envenenado por 1 hora."
+  },
+  "Potion of Resistance": {
+    "es": "Cuando bebés esta poción, tenés resistencia a un tipo de daño durante 1 hora. El DM elige el tipo o lo determina al azar con la tabla siguiente.\n\n1d10: 1 ácido, 2 frío, 3 fuego, 4 fuerza, 5 relámpago, 6 necrótico, 7 veneno, 8 psíquico, 9 radiante, 10 trueno.",
+    "pt": "Quando você bebe esta poção, tem resistência a um tipo de dano por 1 hora. O Mestre escolhe o tipo ou o determina ao acaso com a tabela a seguir.\n\n1d10: 1 ácido, 2 frio, 3 fogo, 4 energia, 5 elétrico, 6 necrótico, 7 veneno, 8 psíquico, 9 radiante, 10 trovejante."
+  },
+  "Potion of Speed": {
+    "es": "Cuando bebés esta poción, obtenés el efecto del conjuro Acelerar durante 1 minuto (sin necesidad de concentración), sin sufrir la ola de letargo que suele venir cuando el efecto termina.\n\nEl líquido amarillo de esta poción tiene vetas negras y se arremolina solo.",
+    "pt": "Quando você bebe esta poção, recebe o efeito da magia Velocidade por 1 minuto (sem precisar de concentração), sem sofrer a onda de letargia que costuma vir quando o efeito termina.\n\nO líquido amarelo desta poção tem veios pretos e rodopia sozinho."
+  },
+  "Potion of Vitality": {
+    "es": "Cuando bebés esta poción, te quita todos los niveles de agotamiento que tengas y termina en vos la condición de envenenado. Durante las 24 horas siguientes, cada vez que gastás un dado de golpe recuperás el máximo de puntos de golpe posible.\n\nEl líquido carmesí de esta poción late con una luz tenue y regular, que hace pensar en un corazón.",
+    "pt": "Quando você bebe esta poção, ela remove todos os níveis de exaustão que você tiver e encerra a condição envenenado em você. Pelas 24 horas seguintes, cada vez que você gastar um dado de vida, recupera o máximo de pontos de vida possível.\n\nO líquido carmesim desta poção pulsa com uma luz fraca e regular, que lembra um coração."
+  },
+  "Potion of Water Breathing": {
+    "es": "Podés respirar bajo el agua durante 24 horas después de beber esta poción.\n\nEl líquido verde y turbio de esta poción huele a mar y tiene flotando una burbuja que parece una medusa.",
+    "pt": "Você pode respirar debaixo d'água por 24 horas depois de beber esta poção.\n\nO líquido verde e turvo desta poção cheira a mar e tem flutuando uma bolha que parece uma água-viva."
+  }
+}

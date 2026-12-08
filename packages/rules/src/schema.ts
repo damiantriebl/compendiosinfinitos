@@ -74,7 +74,9 @@ export function characterPayloadSchema(): Schema {
       shield: { type: "boolean" },
       tools: list(str()),
       langs: list(str()),
-      gear: list(str()),
+      // Texto, o una referencia con tipo a una tarjeta: `{ "herb": 3 }`. Con el tipo, un equipo mezclado puede sumar
+      // otras tablas (`{ "forge": 7 }`) sin migrar personajes; un entero pelado no diría de qué tabla es.
+      gear: list({ anyOf: [obj({ herb: { type: "integer", minimum: 1 } }, ["herb"], "Entrada del herbolario."), str()] }),
       traits: list(trait, "Rasgos propios. Los de especie no: salen de la tabla."),
       feats: list({ anyOf: [{ type: "integer", minimum: 1, description: "Id de la base." }, obj({ name: str(), desc: str() }, ["name"], "Dote homebrew.")] }),
       spells: list({

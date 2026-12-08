@@ -1,17 +1,17 @@
 /**
- * Buscador de conjuros y dotes en la hoja (`docs/specs/user-cards.md`).
+ * Buscador de conjuros, dotes y del herbolario en la hoja (`docs/specs/user-cards.md`, `docs/specs/herbarium.md`).
  *
  * La hoja no conoce la red: quien la monta le pasa un `CatalogPicker` (igual que le pasa las `options`). Sin picker,
  * el nombre del conjuro y las dotes son texto, como siempre.
  *
- * Las formas de `CatalogSpellInfo` y `CatalogFeatInfo` son las de `SpellInfo` y `FeatInfo` de `@repo/rules`
+ * Las formas de `CatalogSpellInfo`, `CatalogFeatInfo` y `CatalogHerbInfo` son las de `SpellInfo`, `FeatInfo` y `HerbInfo` de `@repo/rules`
  * (`packages/rules/src/refs.ts`): la web puede pasar lo que le da el `catalog` tal cual.
  */
 import type { Locale } from "@repo/i18n";
 import { CANTRIP_MARK } from "./primitives/number-format";
 import type { SheetValues } from "./types";
 
-export type CatalogKind = "spell" | "feat";
+export type CatalogKind = "spell" | "feat" | "herb";
 
 /** Un resultado de la búsqueda. `mine`: es una tarjeta del usuario (si no, de la SRD). */
 export interface CatalogHit {
@@ -20,7 +20,7 @@ export interface CatalogHit {
   /** Conjuros: nivel (0 = truco) y escuela. */
   level?: number;
   school?: string;
-  /** Dotes: categoría. */
+  /** Dotes y herbolario: categoría (`origin`, `poison`…). */
   category?: string;
   mine: boolean;
 }
@@ -42,8 +42,13 @@ export interface CatalogFeatInfo {
   desc?: string;
 }
 
-/** Un conjuro (con `lvl`) o una dote, según el `kind` que se pidió. */
-export type CatalogInfo = CatalogSpellInfo | CatalogFeatInfo;
+/** Entrada del herbolario: en el equipo solo va el nombre. */
+export interface CatalogHerbInfo {
+  name: string;
+}
+
+/** Un conjuro (con `lvl`), una dote o una entrada del herbolario, según el `kind` que se pidió. */
+export type CatalogInfo = CatalogSpellInfo | CatalogFeatInfo | CatalogHerbInfo;
 
 export interface CatalogPicker {
   /** Busca por nombre en la SRD y en las tarjetas del usuario. */
@@ -69,10 +74,11 @@ export const asSpellInfo = (info: CatalogInfo): CatalogSpellInfo => ("lvl" in in
 
 /**
  * Claves ocultas con a qué id apunta cada fila: `{ "<fila>": id }` y `{ "<nombre>": id }`. Son las mismas que
- * `SHEET_SPELL_REFS_KEY` y `SHEET_FEAT_REFS_KEY` de `@repo/rules`, que las lee al guardar.
+ * `SHEET_SPELL_REFS_KEY`, `SHEET_FEAT_REFS_KEY` y `SHEET_GEAR_REFS_KEY` de `@repo/rules`, que las lee al guardar.
  */
 export const SPELL_REFS_KEY = "extra.spell_refs";
 export const FEAT_REFS_KEY = "extra.feat_refs";
+export const GEAR_REFS_KEY = "extra.gear_refs";
 
 /** Mis tarjetas primero; dentro de cada grupo, el orden de la búsqueda. */
 export const orderHits = (hits: readonly CatalogHit[]): CatalogHit[] => [
@@ -123,4 +129,10 @@ export function appendFeatLine(text: string, info: CatalogFeatInfo): string {
   const line = desc ? `${info.name}: ${desc}` : info.name;
   const current = text.trimEnd();
   return current ? `${current}\n${line}` : line;
+}
+
+/** El equipo con `name` agregado al final, separado por «, » como lo escribe la hoja. */
+export function appendGearItem(text: string, name: string): string {
+  const current = text.trim().replace(/[,;]\s*$/, "");
+  return current ? `${current}, ${name}` : name;
 }

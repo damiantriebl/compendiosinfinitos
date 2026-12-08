@@ -229,7 +229,8 @@
     "kinds": {
       "character": "Character",
       "spell": "Spell",
-      "feat": "Feat"
+      "feat": "Feat",
+      "herb": "Herbarium"
     },
     "level": "level {n}",
     "updated": "Edited {date}",
@@ -421,6 +422,42 @@
     "starFailed": "The star couldn’t be saved. Try again.",
     "signInForOrigin": "Your favorites and your feats are saved to your account: sign in to see them."
   },
+  "herbarium": {
+    "lede": "SRD poisons, potions and oils, the ones the community published and yours. Filter them by category or source; star your favorites.",
+    "search": "Search by name",
+    "searchPlaceholder": "Antitoxin…",
+    "categoryLabel": "Category",
+    "anyCategory": "All categories",
+    "apply": "Filter",
+    "clear": "Clear",
+    "count": "{n} entries",
+    "emptyTitle": "No entry matches",
+    "emptyText": "Try another name or remove a filter.",
+    "mine": "Yours",
+    "apiDown": "The herbarium isn't answering right now. Try again in a while.",
+    "retry": "Try again",
+    "originLabel": "Source",
+    "origins": {
+      "todos": "All",
+      "srd": "SRD",
+      "comunidad": "Community",
+      "favoritos": "My favorites",
+      "mios": "Mine"
+    },
+    "community": "Community",
+    "star": "Add «{name}» to favorites",
+    "unstar": "Remove «{name}» from favorites",
+    "starCount": "{n} favorites",
+    "starFailed": "The star couldn’t be saved. Try again.",
+    "signInForOrigin": "Your favorites and your entries are saved to your account: sign in to see them."
+  },
+  "arcanaTabs": {
+    "label": "Arcana sections",
+    "spells": "Spells",
+    "spellsLine": "The SRD, the community and yours",
+    "herbarium": "Herbarium",
+    "herbariumLine": "Poisons, potions and oils"
+  },
   "cards": {
     "newSpell": "New spell",
     "newFeat": "New feat",
@@ -486,6 +523,48 @@
     "mine": "My card",
     "publish": "Publish to the community",
     "publishHint": "Anyone will be able to read it and add it to their favorites. Only you can edit it.",
-    "community": "Community"
+    "community": "Community",
+    "newHerb": "New entry",
+    "editHerb": "Edit entry",
+    "herb": "Herbarium",
+    "cost": "Cost",
+    "costLabel": "Cost in gp",
+    "costValue": "{n} gp",
+    "rarity": "Rarity",
+    "poisonType": "Poison type",
+    "noRarity": "No rarity",
+    "noPoisonType": "No type",
+    "herbCategories": {
+      "poison": "Poison",
+      "potion": "Potion",
+      "ointment": "Oil",
+      "herb": "Herb",
+      "root": "Root",
+      "plasm": "Plasm"
+    },
+    "herbSections": {
+      "poison": "Poisons",
+      "potion": "Potions",
+      "ointment": "Oils",
+      "herb": "Herbs",
+      "root": "Roots",
+      "plasm": "Plasms"
+    },
+    "poisonEyebrow": "{type} poison",
+    "poisonTypes": {
+      "contact": "contact",
+      "ingested": "ingested",
+      "inhaled": "inhaled",
+      "injury": "injury"
+    },
+    "rarities": {
+      "common": "Common",
+      "uncommon": "Uncommon",
+      "rare": "Rare",
+      "very_rare": "Very rare",
+      "legendary": "Legendary",
+      "varies": "Varies"
+    },
+    "nameSeparators": "The name can’t have commas, semicolons or line breaks: in the sheet’s equipment, each comma separates an item."
   }
 }

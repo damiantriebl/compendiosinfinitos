@@ -1,6 +1,8 @@
 import { FIELDS } from "@repo/character-sheet/fields";
 import { describe, expect, it } from "vitest";
-import { Character, SHEET_CLASS_DATA_KEY, SHEET_FEAT_REFS_KEY, SHEET_SPELL_REFS_KEY, type CharacterPayload } from "./character";
+import {
+  Character, SHEET_CLASS_DATA_KEY, SHEET_FEAT_REFS_KEY, SHEET_GEAR_REFS_KEY, SHEET_SPELL_REFS_KEY, type CharacterPayload,
+} from "./character";
 import { Creature } from "./creature";
 import { Dice, mulberry32 } from "./dice";
 import { Monster, type MonsterPayload } from "./monster";
@@ -683,5 +685,68 @@ describe("Dice: the tool", () => {
   it("assign follows the class priority", () => {
     const ab = Dice.assign([8, 15, 12, 14, 10, 13], CLASSES.wizard.priority);
     expect(ab).toEqual({ INT: 15, CON: 14, DEX: 13, WIS: 12, CHA: 10, STR: 8 });
+  });
+});
+
+describe("Gear: herbarium references", () => {
+  // Docs: specs/herbarium.md. El equipo mezcla texto y `{ herb: id }`; la hoja lo muestra separado por comas.
+  const catalog = { herbs: { 10: { name: "Ponzoña de serpiente" }, 1000003: { name: "Raíz de mandrágora" } } };
+
+  it("an old character with text gear reads and saves the same", () => {
+    const c = character();
+    expect(c.toJSON().gear).toEqual(["Mandil de cuero", "Tenazas"]);
+    expect(Character.fromSheetValues(c.toSheetValues(), "es").toJSON().gear).toEqual(["Mandil de cuero", "Tenazas"]);
+  });
+
+  it("references and text round-trip through the sheet", () => {
+    const c = character({ gear: ["Cuerda", { herb: 10 }, { herb: 1000003 }] });
+    expect(c.herbIds).toEqual([10, 1000003]);
+    const sheet = c.toSheetValues({ catalog });
+    expect(sheet.equipment).toBe("Cuerda, Ponzoña de serpiente, Raíz de mandrágora");
+    expect(sheet[SHEET_GEAR_REFS_KEY]).toBe(JSON.stringify({ "Ponzoña de serpiente": 10, "Raíz de mandrágora": 1000003 }));
+    expect(Character.fromSheetValues(sheet, "es", catalog).toJSON().gear).toEqual(["Cuerda", { herb: 10 }, { herb: 1000003 }]);
+  });
+
+  it("an exact name in the catalog becomes a reference; a quantity stays text", () => {
+    const sheet = { ...character().toSheetValues(), equipment: "ponzoña de serpiente, Raíz de mandrágora ×2" };
+    expect(Character.fromSheetValues(sheet, "es", catalog).toJSON().gear).toEqual([{ herb: 10 }, "Raíz de mandrágora ×2"]);
+  });
+
+  it("two entries with the same name resolve with gear_refs", () => {
+    const twins = { herbs: { 10: { name: "Ponzoña de serpiente" }, 1000004: { name: "Ponzoña de serpiente" } } };
+    const sheet = character({ gear: [{ herb: 1000004 }] }).toSheetValues({ catalog: twins });
+    expect(Character.fromSheetValues(sheet, "es", twins).toJSON().gear).toEqual([{ herb: 1000004 }]);
+  });
+
+  it("a reference missing from the catalog is kept as is", () => {
+    const sheet = character({ gear: [{ herb: 2000000 }] }).toSheetValues({ catalog });
+    expect(sheet.equipment).toBe("2000000");
+    expect(Character.fromSheetValues(sheet, "es", catalog).toJSON().gear).toEqual([{ herb: 2000000 }]);
+  });
+
+  it("a broken reference is dropped with a warning", () => {
+    const c = Character.fromPayload({ ...DAGNA, gear: [{ herb: 0 } as never, "Cuerda"] });
+    expect(c.toJSON().gear).toEqual(["Cuerda"]);
+    expect(c.warnings.some((w) => w.startsWith("gear:"))).toBe(true);
+  });
+});
+
+describe("Weapons: out-of-table weapons survive the sheet", () => {
+  // La hoja solo guarda el nombre, el daño («1d4+2 perforante») y las propiedades en notas. Antes de este arreglo, un
+  // arma fuera de tabla volvía como texto suelto y la API la rechazaba (422): el esquema solo acepta un id o el arma
+  // entera.
+  const knife = { name: "Cuchillo de cocina", dice: "1d4", dmg: "piercing", props: ["finesse", "light"] } as const;
+
+  it("an out-of-table weapon comes back whole, in any locale", () => {
+    for (const locale of ["es", "en", "pt"] as const) {
+      const sheet = character({ weapons: ["light_hammer", { ...knife, props: [...knife.props] }] }).toSheetValues({ locale });
+      expect(Character.fromSheetValues(sheet, locale).toJSON().weapons).toEqual(["light_hammer", knife]);
+    }
+  });
+
+  it("a negative modifier and no properties also read back", () => {
+    const sheet = character({ abilities: withAb({ STR: 6, DEX: 6 }), weapons: [{ name: "Pala de herrero", dice: "1d6", dmg: "bludgeoning" }] }).toSheetValues();
+    expect(sheet["weapons_and_cantrips.1.damage_type"]).toBe("1d6-2 contundente");
+    expect(Character.fromSheetValues(sheet, "es").toJSON().weapons).toEqual([{ name: "Pala de herrero", dice: "1d6", dmg: "bludgeoning" }]);
   });
 });

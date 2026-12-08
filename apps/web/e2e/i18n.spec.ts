@@ -126,6 +126,8 @@ test("translated tome routes are served from the canonical folder", async ({ pag
   await expect(page.getByRole("heading", { level: 1, name: "Forja" })).toBeVisible();
   await page.goto("/en/bestiary");
   await expect(page.getByRole("heading", { level: 1, name: "Bestiary" })).toBeVisible();
+  // El Herbolario es una pestaña de Arcana: su ruta de tomo redirige ahí (docs/specs/herbarium.md).
   await page.goto("/pt/herbario");
-  await expect(page.getByRole("heading", { level: 1, name: "Herbário" })).toBeVisible();
+  await expect(page).toHaveURL(/\/pt\/arcana\/herbario$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Arcana" })).toBeVisible();
 });

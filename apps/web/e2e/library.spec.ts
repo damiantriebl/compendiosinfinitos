@@ -15,17 +15,20 @@ async function createCharacter(page: Page, name: string) {
   await expect(drawer).toBeHidden();
   await page.locator('[name="name"]').fill(name);
   await page.getByRole("button", { name: "Guardar" }).click();
-  await expect(page.getByRole("status")).toHaveText("Guardado en el compendio.", { timeout: 20_000 });
+  await expect(page.getByRole("status").filter({ hasText: "Guardado en el compendio." })).toBeVisible({ timeout: 20_000 });
 }
 
 test("the header links to the library when signed in", async ({ page }) => {
   await page.goto("/es");
   await page.getByRole("link", { name: "Biblioteca" }).click();
-  await expect(page).toHaveURL(/\/es\/biblioteca$/);
+  // Con `next dev`, la primera visita compila la página de destino: tarda más que los 5 s de siempre.
+  await expect(page).toHaveURL(/\/es\/biblioteca$/, { timeout: 20_000 });
   await expect(page.getByRole("heading", { level: 1, name: "Biblioteca" })).toBeVisible();
 });
 
 test("saved → library → open and edit → share → read-only link → unshare → delete", async ({ page, browser }) => {
+  // Recorre más de diez páginas: con `next dev` compilando cada una la primera vez, no entra en los 30 s de siempre.
+  test.slow();
   const name = `E2E Biblioteca ${Date.now()}`;
   await createCharacter(page, name);
 
@@ -40,7 +43,7 @@ test("saved → library → open and edit → share → read-only link → unsha
   await expect(page.locator('[name="name"]')).toHaveValue(name);
   await page.locator('[name="name"]').fill(`${name} bis`);
   await page.getByRole("button", { name: "Guardar" }).click();
-  await expect(page.getByRole("status")).toHaveText("Guardado en el compendio.", { timeout: 20_000 });
+  await expect(page.getByRole("status").filter({ hasText: "Guardado en el compendio." })).toBeVisible({ timeout: 20_000 });
   await page.goto("/es/biblioteca");
   const edited = page.getByRole("listitem").filter({ hasText: name });
   await expect(edited).toHaveCount(1);

@@ -13,7 +13,7 @@ import type { Dictionary } from "../dictionaries";
 import type { CardRow } from "./card-browser";
 
 /**
- * Lo que comparten las páginas de Arcana y Dotes, los buscadores de tarjetas (`docs/specs/user-cards.md`): los
+ * Lo que comparten las páginas de Conjuros, Herbolario y Dotes, los buscadores de tarjetas (`docs/specs/user-cards.md`): los
  * parámetros, el formulario de filtros y los avisos en lugar de la lista.
  */
 
@@ -50,7 +50,7 @@ export function redirectMisplacedParam(kind: CardKind, locale: Locale, wanted: C
   redirect(`${href(locale, KIND_ROUTES[misplaced.kind].page)}?${param[locale]}=${cardParam(misplaced.kind, misplaced.id)}`);
 }
 
-/** Los textos del formulario: los cumplen `dict.spells` y `dict.feats`. */
+/** Los textos del formulario: los cumplen `dict.spells`, `dict.feats` y `dict.herbarium`. */
 type FilterLabels = Pick<Dictionary["spells"], "search" | "searchPlaceholder" | "originLabel" | "origins" | "apply" | "clear">;
 
 /**

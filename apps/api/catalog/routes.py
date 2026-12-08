@@ -1,4 +1,4 @@
-"""Rutas del catálogo: `/conjuros` y `/dotes`. Rutas y parámetros en español; claves JSON en inglés.
+"""Rutas del catálogo: `/conjuros`, `/dotes` y `/herbolario`. Rutas y parámetros en español; claves JSON en inglés.
 
 - **Lectura** con sesión opcional: sin sesión se ve la SRD; con sesión, la SRD y las tarjetas propias (`mine`). Una
   tarjeta ajena responde 404, igual que un id que no existe, salvo que su dueño la haya publicado (`published`).
@@ -26,7 +26,7 @@ from auth import AuthUser, CurrentUser, OptionalUser
 from characters.models import Character, Locale, utc_now
 from db import SessionDep, like_pattern
 
-from .lookup import feat_info, spell_info, visible_to
+from .lookup import feat_info, herb_info, spell_info, visible_to
 from .models import (
     CARD_SOURCE,
     Feat,
@@ -34,6 +34,11 @@ from .models import (
     FeatFavorite,
     FeatRead,
     FeatSummary,
+    Herb,
+    HerbCardIn,
+    HerbFavorite,
+    HerbRead,
+    HerbSummary,
     Spell,
     SpellCardIn,
     SpellClass,
@@ -45,6 +50,7 @@ from .models import (
 
 spells_router = APIRouter(prefix="/conjuros", tags=["catalog"])
 feats_router = APIRouter(prefix="/dotes", tags=["catalog"])
+herbs_router = APIRouter(prefix="/herbolario", tags=["catalog"])
 # Los conjuros de un personaje compartido: el token de `/compartidos/{token}` es la llave.
 shared_spells_router = APIRouter(prefix="/compartidos", tags=["catalog"])
 
@@ -67,12 +73,17 @@ OriginQuery = Annotated[
 
 SPELL_NOT_FOUND = "Conjuro no encontrado."
 FEAT_NOT_FOUND = "Dote no encontrada."
+HERB_NOT_FOUND = "Entrada del herbolario no encontrada."
+
+type Card = Spell | Feat | Herb
+type CardModel = type[Spell] | type[Feat] | type[Herb]
+type FavoriteModel = type[SpellFavorite] | type[FeatFavorite] | type[HerbFavorite]
 
 
 # ── Ayudas comunes ──────────────────────────────────────────
 
 
-def _mine(row: Spell | Feat, user: AuthUser | None) -> bool:
+def _mine(row: Card, user: AuthUser | None) -> bool:
     return user is not None and row.owner_id == user.id
 
 
@@ -80,7 +91,7 @@ def _owner_of(user: AuthUser | None) -> uuid.UUID | None:
     return user.id if user else None
 
 
-def _name_matches(model: type[Spell] | type[Feat], locale: Locale, text: str) -> Any:
+def _name_matches(model: CardModel, locale: Locale, text: str) -> Any:
     """El nombre en el idioma pedido (o en el de la tarjeta, o en inglés) contiene `text`, sin mayúsculas ni acentos.
 
     Una tarjeta tiene una sola clave de idioma: sin el `coalesce` con `locale` de la fila, mi tarjeta en español no
@@ -91,17 +102,17 @@ def _name_matches(model: type[Spell] | type[Feat], locale: Locale, text: str) ->
     return func.unaccent(name).ilike(func.unaccent(like_pattern(text)), escape="\\")
 
 
-def _readable(row: Spell | Feat, user: AuthUser | None) -> bool:
+def _readable(row: Card, user: AuthUser | None) -> bool:
     """La SRD, una tarjeta propia o una publicada."""
     return row.owner_id is None or _mine(row, user) or row.published_at is not None
 
 
-def _readable_filter(model: type[Spell] | type[Feat], user: AuthUser | None) -> Any:
+def _readable_filter(model: CardModel, user: AuthUser | None) -> Any:
     return or_(visible_to(model, _owner_of(user)), col(model.published_at).is_not(None))
 
 
 def _origin_filter(
-    model: type[Spell] | type[Feat], favorites: type[SpellFavorite] | type[FeatFavorite], origin: Origin | None, user: AuthUser | None
+    model: CardModel, favorites: FavoriteModel, origin: Origin | None, user: AuthUser | None
 ) -> Any:
     """El `WHERE` de cada origen. `favoritos` y `mios` sin sesión no traen nada."""
     if origin is None:
@@ -121,7 +132,7 @@ def _origin_filter(
 
 
 def _favorite_stats(
-    session: Session, favorites: type[SpellFavorite] | type[FeatFavorite], ids: list[int], user: AuthUser | None
+    session: Session, favorites: FavoriteModel, ids: list[int], user: AuthUser | None
 ) -> tuple[dict[int, int], set[int]]:
     """Cuántas estrellas tiene cada tarjeta de `ids` y cuáles marcó `user`. Dos consultas para toda la lista."""
     if not ids:
@@ -137,7 +148,7 @@ def _favorite_stats(
     return dict(counts), starred
 
 
-def _social(row: Spell | Feat, stats: tuple[dict[int, int], set[int]]) -> dict[str, Any]:
+def _social(row: Card, stats: tuple[dict[int, int], set[int]]) -> dict[str, Any]:
     counts, starred = stats
     return {"published": row.published_at is not None, "favorites": counts.get(row.id, 0), "favorite": row.id in starred}
 
@@ -149,8 +160,8 @@ def _published_at(published: bool, current: Any = None) -> Any:
 
 def _set_favorite(
     session: Session,
-    model: type[Spell] | type[Feat],
-    favorites: type[SpellFavorite] | type[FeatFavorite],
+    model: CardModel,
+    favorites: FavoriteModel,
     row_id: int,
     user: AuthUser,
     detail: str,
@@ -169,14 +180,14 @@ def _set_favorite(
     session.commit()
 
 
-def _visible_or_404[T: (Spell, Feat)](session: Session, model: type[T], row_id: int, user: AuthUser | None, detail: str) -> T:
+def _visible_or_404[T: (Spell, Feat, Herb)](session: Session, model: type[T], row_id: int, user: AuthUser | None, detail: str) -> T:
     row = session.get(model, row_id)
     if row is None or not _readable(row, user):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=detail)
     return row
 
 
-def _own_card_or_404[T: (Spell, Feat)](session: Session, model: type[T], row_id: int, user: AuthUser, detail: str) -> T:
+def _own_card_or_404[T: (Spell, Feat, Herb)](session: Session, model: type[T], row_id: int, user: AuthUser, detail: str) -> T:
     """Una tarjeta propia. La SRD y las tarjetas ajenas dan 404: no se editan ni se borran."""
     row = session.get(model, row_id)
     if row is None or not _mine(row, user):
@@ -184,7 +195,7 @@ def _own_card_or_404[T: (Spell, Feat)](session: Session, model: type[T], row_id:
     return row
 
 
-def _check_card_limit(session: Session, model: type[Spell] | type[Feat], owner_id: uuid.UUID) -> None:
+def _check_card_limit(session: Session, model: CardModel, owner_id: uuid.UUID) -> None:
     count = session.exec(select(func.count()).select_from(model).where(model.owner_id == owner_id)).one()
     if count >= MAX_CARDS_PER_KIND:
         raise HTTPException(
@@ -198,13 +209,16 @@ def _texts(locale: Locale, text: str | None) -> dict[str, str] | None:
     return {locale.value: text} if text else None
 
 
-def _inline_copy_in_characters(session: Session, owner_id: uuid.UUID, field: str, card_id: int, copy: dict) -> None:
-    """Antes de borrar una tarjeta: en los personajes del dueño, su id pasa a la copia en línea (homebrew). Así no
-    queda un id suelto. No toca `updated_at`: la hoja se ve igual."""
-    query = select(Character).where(Character.owner_id == owner_id, col(Character.payload)[field].contains([card_id]))
+def _inline_copy_in_characters(session: Session, owner_id: uuid.UUID, field: str, ref: int | dict, copy: Any) -> None:
+    """Antes de borrar una tarjeta: en los personajes del dueño, su referencia pasa a la copia en línea (homebrew). Así
+    no queda un id suelto. No toca `updated_at`: la hoja se ve igual.
+
+    `ref` es el id pelado (`spells`, `feats`) o la referencia con tipo (`{"herb": 3}` en `gear`)."""
+    query = select(Character).where(Character.owner_id == owner_id, col(Character.payload)[field].contains([ref]))
     for character in session.exec(query).all():
         refs = character.payload.get(field) or []
-        swapped = [copy if (r == card_id and not isinstance(r, bool)) else r for r in refs]
+        # `True == 1` en Python: un booleano en la lista no es un id.
+        swapped = [copy if (r == ref and not isinstance(r, bool)) else r for r in refs]
         # Un dict nuevo: SQLAlchemy no ve los cambios adentro de un JSONB.
         character.payload = {**character.payload, field: swapped}
         session.add(character)
@@ -509,4 +523,120 @@ def delete_feat(feat_id: int, user: CurrentUser, session: SessionDep) -> None:
     feat = _own_card_or_404(session, Feat, feat_id, user, FEAT_NOT_FOUND)
     _inline_copy_in_characters(session, user.id, "feats", feat_id, _feat_inline(feat))
     session.delete(feat)
+    session.commit()
+
+
+
+# ── Herbolario ──────────────────────────────────────────────
+
+
+def _herb_summary(herb: Herb, locale: Locale, user: AuthUser | None, stats: tuple[dict[int, int], set[int]]) -> HerbSummary:
+    return HerbSummary(
+        id=herb.id, category=herb.category, name=localized(herb.names, locale) or "", mine=_mine(herb, user), **_social(herb, stats)
+    )
+
+
+def _herb_read(session: Session, herb: Herb, locale: Locale, user: AuthUser | None) -> HerbRead:
+    stats = _favorite_stats(session, HerbFavorite, [herb.id], user)
+    return HerbRead(
+        **_herb_summary(herb, locale, user, stats).model_dump(),
+        description=localized(herb.descriptions, locale) or "",
+        cost_gp=herb.cost_gp,
+        rarity=herb.rarity,
+        poison_type=herb.poison_type,
+        source=herb.source,
+        locale=herb.locale,
+    )
+
+
+def _herb_columns(body: HerbCardIn) -> dict[str, Any]:
+    loc = body.locale
+    return {
+        "category": body.category.value,
+        "names": _texts(loc, body.name),
+        "descriptions": _texts(loc, body.description),
+        "cost_gp": body.cost_gp,
+        "rarity": body.rarity.value if body.rarity else None,
+        "poison_type": body.poison_type.value if body.poison_type else None,
+        "locale": loc.value,
+    }
+
+
+@herbs_router.get("", response_model=list[HerbSummary])
+def list_herbs(
+    session: SessionDep,
+    user: OptionalUser,
+    q: SearchQuery = None,
+    categoria: Annotated[
+        str | None, Query(max_length=20, description="`poison`, `potion`, `ointment`, `herb`, `root` o `plasm`.")
+    ] = None,
+    origen: OriginQuery = None,
+    limite: LimitQuery = None,
+    locale: LocaleQuery = Locale.es,
+) -> list[HerbSummary]:
+    query = select(Herb).where(_origin_filter(Herb, HerbFavorite, origen, user))
+    if q:
+        query = query.where(_name_matches(Herb, locale, q))
+    if categoria:
+        query = query.where(Herb.category == categoria)
+    query = query.order_by(col(Herb.id)).limit(limite)
+    herbs = session.exec(query).all()
+    stats = _favorite_stats(session, HerbFavorite, [h.id for h in herbs], user)
+    return [_herb_summary(h, locale, user, stats) for h in herbs]
+
+
+@herbs_router.get("/{herb_id}", response_model=HerbRead)
+def read_herb(herb_id: int, session: SessionDep, user: OptionalUser, locale: LocaleQuery = Locale.es) -> HerbRead:
+    return _herb_read(session, _visible_or_404(session, Herb, herb_id, user, HERB_NOT_FOUND), locale, user)
+
+
+@herbs_router.post("", status_code=status.HTTP_201_CREATED, response_model=HerbRead)
+def create_herb(body: HerbCardIn, user: CurrentUser, session: SessionDep) -> HerbRead:
+    now = utc_now()
+    ensure_account(session, user.id, now)
+    _check_card_limit(session, Herb, user.id)
+    herb = Herb(
+        **_herb_columns(body),
+        owner_id=user.id,
+        source=CARD_SOURCE,
+        published_at=_published_at(body.published),
+        created_at=now,
+        updated_at=now,
+    )
+    session.add(herb)
+    session.commit()
+    session.refresh(herb)
+    return _herb_read(session, herb, body.locale, user)
+
+
+@herbs_router.put("/{herb_id}", response_model=HerbRead)
+def replace_herb(herb_id: int, body: HerbCardIn, user: CurrentUser, session: SessionDep) -> HerbRead:
+    herb = _own_card_or_404(session, Herb, herb_id, user, HERB_NOT_FOUND)
+    herb.sqlmodel_update(
+        {**_herb_columns(body), "published_at": _published_at(body.published, herb.published_at), "updated_at": utc_now()}
+    )
+    session.add(herb)
+    session.commit()
+    session.refresh(herb)
+    return _herb_read(session, herb, body.locale, user)
+
+
+@herbs_router.put("/{herb_id}/favorito", status_code=status.HTTP_204_NO_CONTENT)
+def star_herb(herb_id: int, user: CurrentUser, session: SessionDep) -> None:
+    """Marca la entrada con estrella. Repetirlo no cambia nada."""
+    _set_favorite(session, Herb, HerbFavorite, herb_id, user, HERB_NOT_FOUND, on=True)
+
+
+@herbs_router.delete("/{herb_id}/favorito", status_code=status.HTTP_204_NO_CONTENT)
+def unstar_herb(herb_id: int, user: CurrentUser, session: SessionDep) -> None:
+    _set_favorite(session, Herb, HerbFavorite, herb_id, user, HERB_NOT_FOUND, on=False)
+
+
+@herbs_router.delete("/{herb_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_herb(herb_id: int, user: CurrentUser, session: SessionDep) -> None:
+    """En el equipo de los personajes del dueño, `{"herb": id}` pasa a ser el nombre como texto."""
+    herb = _own_card_or_404(session, Herb, herb_id, user, HERB_NOT_FOUND)
+    name = herb_info(herb, Locale(herb.locale or Locale.en)).name
+    _inline_copy_in_characters(session, user.id, "gear", {"herb": herb_id}, name)
+    session.delete(herb)
     session.commit()

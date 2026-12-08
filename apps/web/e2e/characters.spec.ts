@@ -4,7 +4,8 @@ test("the home page opens the character generator", async ({ page }) => {
   await page.goto("/es");
   // El botón del hero; la cabecera tiene otro «Crear personaje» que va al mismo lugar.
   await page.getByRole("main").getByRole("link", { name: "Crear personaje" }).click();
-  await expect(page).toHaveURL(/\/es\/personajes\?generar/);
+  // Con `next dev`, la primera visita compila la página de destino: tarda más que los 5 s de siempre.
+  await expect(page).toHaveURL(/\/es\/personajes\?generar/, { timeout: 20_000 });
   await expect(page.getByRole("dialog", { name: "Nuevo personaje" })).toBeVisible();
 });
 

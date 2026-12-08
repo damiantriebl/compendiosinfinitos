@@ -4,8 +4,8 @@ import { formatDistance } from "./format";
 import { SENSES } from "./monster";
 import { asInt, asList, asObject, asText, findId, readAbility, readAlignment, readDice, withSign } from "./normalize";
 import {
-  idByName, readFeatRefs, readSheetRefs, readSpellRefs, readTraits, sameName, spellRowId, traitFromLine, traitsAsText, idsOf,
-  type Catalog, type FeatInfo, type FeatRef, type SpellInfo, type SpellRef, type TraitPayload,
+  idByName, readFeatRefs, readGearRefs, readSheetRefs, readSpellRefs, readTraits, sameName, spellRowId, traitFromLine, traitsAsText,
+  idsOf, type Catalog, type FeatInfo, type FeatRef, type GearRef, type SpellInfo, type SpellRef, type TraitPayload,
 } from "./refs";
 import {
   ABILITIES, ABILITY_INFO, ALIGNMENTS, ARMOR, BACKGROUNDS, CLASSES, DAMAGE_TYPES, GENERIC_CLASS, GENERIC_SPECIES, HIT_DICE,
@@ -53,6 +53,8 @@ export const SHEET_CLASS_DATA_KEY = "extra.class_data";
  */
 export const SHEET_SPELL_REFS_KEY = "extra.spell_refs";
 export const SHEET_FEAT_REFS_KEY = "extra.feat_refs";
+/** Como `SHEET_FEAT_REFS_KEY`, para el equipo: `{ "<nombre>": id del herbolario }`. */
+export const SHEET_GEAR_REFS_KEY = "extra.gear_refs";
 
 export interface CharacterPayload extends CreaturePayload {
   name: string;
@@ -73,7 +75,8 @@ export interface CharacterPayload extends CreaturePayload {
   shield?: boolean;
   tools?: string[];
   langs?: string[];
-  gear?: string[];
+  /** Texto, o `{ herb: id }` para una entrada del herbolario. */
+  gear?: GearRef[];
   /** Rasgos propios (de clase, de oficio…). Los de especie los pone la tabla. */
   traits?: TraitPayload[];
   /** Dotes: id de la base, o `{ name, desc? }` si es homebrew. */
@@ -115,7 +118,7 @@ interface CharacterData extends CreatureBase {
   shield: boolean;
   tools: string[];
   languages: string[];
-  equipment: string[];
+  equipment: GearRef[];
   traits: TraitPayload[];
   feats: FeatRef[];
   spells: SpellRef[];
@@ -204,6 +207,19 @@ function classEntry(c: ClassLevel): ClassEntry {
   };
 }
 
+/**
+ * El arma propia de una fila de la hoja: el dado y el tipo de daño salen de la columna de daño, que escribe
+ * `toSheetValues` como «1d4+2 perforante» (el modificador se ignora: se recalcula), y las propiedades, de las notas.
+ * `undefined` si el daño no se puede leer.
+ */
+function customWeaponFromRow(name: string, damage: string | undefined, notes: string | undefined, locale: Locale): CustomWeaponPayload | undefined {
+  const m = /^\s*(\d{1,2}\s*d\s*\d{1,3})\s*(?:[+\-−]\s*\d+)?\s+(.+?)\s*$/i.exec(damage ?? "");
+  const dmg = m && findId(DAMAGE_TYPES, m[2], locale);
+  if (!m || !dmg) return undefined;
+  const props = (notes ?? "").split(",").flatMap((p) => findId(WEAPON_PROPERTIES, p.trim(), locale) ?? []);
+  return { name, dice: m[1]!.replace(/\s+/g, ""), dmg, ...(props.length ? { props } : {}) };
+}
+
 export class Character extends Creature {
   readonly name: string;
   /** Id de `SPECIES`, o el texto tal cual si la especie no está en la tabla. */
@@ -216,7 +232,7 @@ export class Character extends Creature {
   readonly shield: boolean;
   readonly tools: readonly string[];
   readonly languages: readonly string[];
-  readonly equipment: readonly string[];
+  readonly equipment: readonly GearRef[];
   readonly traits: readonly TraitPayload[];
   /** Id de la base o dote en línea. */
   readonly feats: readonly FeatRef[];
@@ -319,7 +335,7 @@ export class Character extends Creature {
         shield: o.shield === true,
         tools: asList(o.tools),
         languages: asList(o.langs),
-        equipment: asList(o.gear),
+        equipment: readGearRefs(o.gear, warnings),
         traits: readTraits(o.traits, "traits", warnings),
         feats: readFeatRefs(o.feats, warnings),
         spells: readSpellRefs(o.spells, warnings),
@@ -417,7 +433,7 @@ export class Character extends Creature {
    * La clase se lee como "Guerrero 3 / Mago 2"; sin números, es una sola clase con el nivel del campo `level`.
    * `locale` es el idioma en que está escrita la hoja: clases, especie, armas y alineamiento se buscan primero
    * en ese idioma (y después en los otros dos) y viajan como ids.
-   * `catalog` es el mismo que se usó en `toSheetValues`: un conjuro o una dote cuyo nombre esté ahí vuelve a ser
+   * `catalog` es el mismo que se usó en `toSheetValues`: un conjuro, una dote o un elemento del equipo cuyo nombre esté ahí vuelve a ser
    * su id (y sus otras columnas salen de la base); lo demás viaja en línea, como homebrew.
    */
   static fromSheetValues(v: SheetValuesRecord, locale: Locale = DEFAULT_LOCALE, catalog: Catalog = {}): Character {
@@ -481,9 +497,14 @@ export class Character extends Creature {
       ? { cls: entries }
       : { cls: entries[0]?.id, lvl: entries[0]?.lvl ?? level, sub: s("subclass") && subclassIdOf(s("subclass"), locale) };
 
-    const weapons = Array.from({ length: WEAPON_ROWS }, (_, i) => s(`weapons_and_cantrips.${i + 1}.name`))
-      .filter((n): n is string => Boolean(n))
-      .map((n) => findId(WEAPONS, n, locale) ?? n);
+    // Un arma de la tabla vuelve como id. Una fuera de tabla se rearma con lo que la hoja muestra en su fila: el daño
+    // («1d4+2 perforante») y las propiedades en notas. Como texto suelto, la API la rechazaría (el esquema pide el arma
+    // entera); solo queda como texto si la fila no trae un daño que se pueda leer.
+    const weapons = Array.from({ length: WEAPON_ROWS }, (_, i) => `weapons_and_cantrips.${i + 1}`).flatMap((row) => {
+      const weaponName = s(`${row}.name`);
+      if (!weaponName) return [];
+      return [findId(WEAPONS, weaponName, locale) ?? customWeaponFromRow(weaponName, s(`${row}.damage_type`), s(`${row}.notes`), locale) ?? weaponName];
+    });
     const species = s("species");
     const split = (k: string) => asList(s(k));
     const featByName = idByName(catalog.feats);
@@ -492,10 +513,20 @@ export class Character extends Creature {
       const ref = featRefs[name];
       return (ref !== undefined && sameName(catalog.feats?.[ref]?.name, name) ? ref : undefined) ?? featByName(name);
     };
+    // Equipo: la referencia elegida si el nombre sigue siendo el suyo (o el id que se mostró porque no estaba en el
+    // catálogo); si no, el nombre exacto en `catalog.herbs`. Lo demás, texto: «Poción de curación ×2» no es un id.
+    const herbByName = idByName(catalog.herbs);
+    const gearRefs = readSheetRefs(s(SHEET_GEAR_REFS_KEY));
+    const gearItem = (name: string): GearRef => {
+      const ref = gearRefs[name];
+      const kept = ref !== undefined && (catalog.herbs?.[ref] ? sameName(catalog.herbs[ref]!.name, name) : name === String(ref));
+      const id = (kept ? ref : undefined) ?? herbByName(name);
+      return id === undefined ? name : { herb: id };
+    };
     return Character.fromPayload({
       name: s("name"), species: (species && findId(SPECIES, species, locale)) ?? species, bg: (s("background") && findId(BACKGROUNDS, s("background"), locale)) ?? s("background"), ...classFields,
       abilities, prof, expertise, saves, weapons, tools: split("tools"), langs: split("languages"),
-      gear: split("equipment"), traits: lines("class_features_col1").map(traitFromLine),
+      gear: split("equipment").map(gearItem), traits: lines("class_features_col1").map(traitFromLine),
       feats: lines("feats").map(traitFromLine).map((f): FeatRef => featId(f.name) ?? f), spells,
       look: s("appearance"), story: s("backstory_personality"), chronicle: s("chronicle"),
       items: lines("magic_items"), potions: lines("potions"), scrolls: lines("scrolls"),
@@ -648,6 +679,10 @@ export class Character extends Creature {
     return idsOf(this.feats);
   }
 
+  get herbIds(): number[] {
+    return this.equipment.flatMap((g) => (typeof g === "string" ? [] : [g.herb]));
+  }
+
   /** "Guerrero" con una sola clase; "Guerrero 3 / Mago 2" en multiclase ("Fighter 3 / Wizard 2" en inglés). */
   classLabel(locale: Locale = DEFAULT_LOCALE): string {
     if (!this.isMulticlass) return this.classData.name[locale];
@@ -686,7 +721,7 @@ export class Character extends Creature {
     if (this.shield) payload.shield = true;
     if (this.tools.length) payload.tools = [...this.tools];
     if (this.languages.length) payload.langs = [...this.languages];
-    if (this.equipment.length) payload.gear = [...this.equipment];
+    if (this.equipment.length) payload.gear = this.equipment.map((g) => (typeof g === "string" ? g : { ...g }));
     if (this.traits.length) payload.traits = this.traits.map((t) => ({ ...t }));
     if (this.feats.length) payload.feats = this.feats.map((f) => (typeof f === "number" ? f : { ...f }));
     if (this.spells.length) payload.spells = this.spells.map((sp) => (typeof sp === "number" ? sp : { ...sp }));
@@ -709,7 +744,7 @@ export class Character extends Creature {
 
   /**
    * Expande todo a las claves de la hoja de personaje (`@repo/character-sheet`). Las casillas en false se omiten.
-   * `catalog` resuelve los ids de conjuros y dotes; un id que no esté se muestra tal cual.
+   * `catalog` resuelve los ids de conjuros, dotes y del herbolario; un id que no esté se muestra tal cual.
    * `locale` (por defecto `es`) elige el idioma de los nombres de tabla, las unidades (pies en inglés,
    * metros en español y portugués) y los textos que se generan.
    */
@@ -818,7 +853,11 @@ export class Character extends Creature {
     put("scrolls", this.scrolls.join("\n"));
     put("alignment", this.alignment && ALIGNMENTS[this.alignment].name[locale]);
     put("languages", this.languages.join(", "));
-    put("equipment", this.equipment.join(", "));
+    // Una referencia que no está en el catálogo se muestra con su id; `gear_refs` la conserva al guardar.
+    const gear = this.equipment.map((g) => (typeof g === "string" ? g : (catalog.herbs?.[g.herb]?.name ?? String(g.herb))));
+    put("equipment", gear.join(", "));
+    const gearRefs = Object.fromEntries(this.equipment.flatMap((g, i) => (typeof g === "string" ? [] : [[gear[i]!, g.herb]])));
+    if (Object.keys(gearRefs).length) put(SHEET_GEAR_REFS_KEY, JSON.stringify(gearRefs));
     for (const c of COINS) put(c, this.coins[c] || undefined);
     return v;
   }

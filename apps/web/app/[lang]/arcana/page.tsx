@@ -8,6 +8,7 @@ import { parseCardParam, SPELLCASTING_CLASSES, type SpellCard } from "../../../l
 import { TomeHero } from "../_compendium/tome-page";
 import { getDictionary, getLocale, pageMetadata } from "../dictionaries";
 import { listSpells, readCard } from "./actions";
+import { ArcanaTabs } from "./arcana-tabs";
 import {
   ApiDownNotice,
   FilterForm,
@@ -36,7 +37,8 @@ function parseLevel(raw: string | undefined): number | undefined {
  * Arcana: el buscador de conjuros (`docs/specs/user-cards.md`). Junta la SRD, los publicados por la comunidad, mis
  * favoritos y los míos, con filtros de nombre, clase, nivel y origen en un formulario GET (`?q=&clase=&nivel=&origen=`):
  * la lista se puede compartir y funciona sin JS. `?ver=spell-21` abre un conjuro para leerlo; `?editar=spell-1000003`,
- * uno propio en el editor. Un parámetro de dote (link viejo) redirige al tomo de Dotes.
+ * uno propio en el editor. Un parámetro de dote (link viejo) redirige al tomo de Dotes, y uno del herbolario, a su pestaña.
+ * En la cabecera, el selector pasa a Herbolario (`docs/specs/herbarium.md`).
  */
 export default async function ArcanaPage({ searchParams }: PageProps<"/[lang]/arcana">) {
   const [search, locale, dict, user] = await Promise.all([searchParams, getLocale(), getDictionary(), getSessionUser()]);
@@ -105,7 +107,7 @@ export default async function ArcanaPage({ searchParams }: PageProps<"/[lang]/ar
 
   return (
     <main>
-      <TomeHero id="arcana" lede={t.lede} />
+      <TomeHero id="arcana" lede={t.lede} aside={<ArcanaTabs current="spells" />} />
       <div className="ci-container mt-9">
         <FilterForm action={base} idPrefix="spells" q={q} origin={origin} filtered={filtered} labels={t}>
           <div className="flex flex-col gap-1.5">

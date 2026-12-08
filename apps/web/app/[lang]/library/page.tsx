@@ -28,7 +28,7 @@ function describeCharacter({ species, class_ids, level }: CharacterDetails, loca
   return `${speciesName} · ${classNames}, ${dict.level.replace("{n}", String(level))}`;
 }
 
-/** Una línea bajo el título: especie y clases, nivel y escuela de un conjuro, o categoría de una dote. */
+/** Una línea bajo el título: especie y clases, nivel y escuela de un conjuro, o categoría de una dote o del herbolario. */
 function describeItem(item: LibraryItem, locale: Locale, dict: Dictionary) {
   const cards = dict.cards;
   if (item.kind === "character") return describeCharacter(item.details, locale, dict.library);
@@ -36,6 +36,9 @@ function describeItem(item: LibraryItem, locale: Locale, dict: Dictionary) {
     const { level, school } = item.details;
     const levelText = level === 0 ? cards.cantrip : cards.levelN.replace("{n}", String(level));
     return `${levelText} · ${cards.schools[school as keyof typeof cards.schools] ?? school}`;
+  }
+  if (item.kind === "herb") {
+    return cards.herbCategories[item.details.category as keyof typeof cards.herbCategories] ?? item.details.category;
   }
   return cards.categories[item.details.category as keyof typeof cards.categories] ?? item.details.category;
 }
@@ -47,7 +50,7 @@ function itemHref(item: LibraryItem, locale: Locale) {
 }
 
 /** El tomo de cada tipo: de ahí sale el ícono de la tarjeta. */
-const KIND_TOME: Record<LibraryKind, TomeId> = { character: "characters", spell: "arcana", feat: "feats" };
+const KIND_TOME: Record<LibraryKind, TomeId> = { character: "characters", spell: "arcana", feat: "feats", herb: "herbarium" };
 const kindIcon = (kind: LibraryKind) => TOMES.find((t) => t.id === KIND_TOME[kind])?.icon;
 
 function ItemCard({ item, locale, dict: fullDict }: { item: LibraryItem; locale: Locale; dict: Dictionary }) {

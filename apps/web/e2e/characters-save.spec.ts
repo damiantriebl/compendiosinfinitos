@@ -18,13 +18,13 @@ test("generate → save creates the character, saving again replaces it", async 
 
   await page.locator('[name="name"]').fill(name);
   await page.getByRole("button", { name: "Guardar" }).click();
-  await expect(page.getByRole("status")).toHaveText("Guardado en el compendio.", { timeout: 20_000 });
+  await expect(page.getByRole("status").filter({ hasText: "Guardado en el compendio." })).toBeVisible({ timeout: 20_000 });
 
   // Segundo guardado: mismo personaje (PUT), no uno nuevo.
   await page.locator('[name="name"]').fill(`${name} bis`);
   await page.getByRole("button", { name: "Guardar" }).click();
   await expect(page.getByRole("button", { name: "Guardar" })).toBeEnabled({ timeout: 20_000 });
-  await expect(page.getByRole("status")).toHaveText("Guardado en el compendio.");
+  await expect(page.getByRole("status").filter({ hasText: "Guardado en el compendio." })).toBeVisible();
 
   // La API pide el JWT de la sesión: se pide al proxy de Neon Auth con las cookies del navegador.
   const { token } = (await (await page.request.get("/api/auth/token")).json()) as { token: string };

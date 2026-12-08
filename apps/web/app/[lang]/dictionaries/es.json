@@ -229,7 +229,8 @@
     "kinds": {
       "character": "Personaje",
       "spell": "Conjuro",
-      "feat": "Dote"
+      "feat": "Dote",
+      "herb": "Herbolario"
     },
     "level": "nivel {n}",
     "updated": "Editado el {date}",
@@ -421,6 +422,42 @@
     "starFailed": "No se pudo guardar la estrella. Probá de nuevo.",
     "signInForOrigin": "Tus favoritas y tus dotes se guardan en tu cuenta: ingresá para verlas."
   },
+  "herbarium": {
+    "lede": "Venenos, pociones y ungüentos de la SRD, los que publicó la comunidad y los tuyos. Filtralos por categoría u origen; marcá tus favoritos con la estrella.",
+    "search": "Buscar por nombre",
+    "searchPlaceholder": "Antitoxina…",
+    "categoryLabel": "Categoría",
+    "anyCategory": "Todas las categorías",
+    "apply": "Filtrar",
+    "clear": "Limpiar",
+    "count": "{n} entradas",
+    "emptyTitle": "Ninguna entrada coincide",
+    "emptyText": "Probá con otro nombre o sacá algún filtro.",
+    "mine": "Tuya",
+    "apiDown": "El herbolario no responde ahora. Probá de nuevo en un rato.",
+    "retry": "Reintentar",
+    "originLabel": "Origen",
+    "origins": {
+      "todos": "Todas",
+      "srd": "SRD",
+      "comunidad": "Comunidad",
+      "favoritos": "Mis favoritas",
+      "mios": "Mías"
+    },
+    "community": "Comunidad",
+    "star": "Marcar «{name}» como favorita",
+    "unstar": "Quitar «{name}» de favoritas",
+    "starCount": "{n} favoritos",
+    "starFailed": "No se pudo guardar la estrella. Probá de nuevo.",
+    "signInForOrigin": "Tus favoritas y tus entradas se guardan en tu cuenta: ingresá para verlas."
+  },
+  "arcanaTabs": {
+    "label": "Secciones de Arcana",
+    "spells": "Conjuros",
+    "spellsLine": "La SRD, la comunidad y los tuyos",
+    "herbarium": "Herbolario",
+    "herbariumLine": "Venenos, pociones y ungüentos"
+  },
   "cards": {
     "newSpell": "Nuevo conjuro",
     "newFeat": "Nueva dote",
@@ -486,6 +523,48 @@
     "mine": "Mi tarjeta",
     "publish": "Publicar para la comunidad",
     "publishHint": "Cualquiera la va a poder leer y marcar como favorita. Solo vos la podés editar.",
-    "community": "Comunidad"
+    "community": "Comunidad",
+    "newHerb": "Nueva entrada",
+    "editHerb": "Editar entrada",
+    "herb": "Herbolario",
+    "cost": "Precio",
+    "costLabel": "Precio en po",
+    "costValue": "{n} po",
+    "rarity": "Rareza",
+    "poisonType": "Tipo de veneno",
+    "noRarity": "Sin rareza",
+    "noPoisonType": "Sin tipo",
+    "herbCategories": {
+      "poison": "Veneno",
+      "potion": "Poción",
+      "ointment": "Ungüento",
+      "herb": "Hierba",
+      "root": "Raíz",
+      "plasm": "Plasma"
+    },
+    "herbSections": {
+      "poison": "Venenos",
+      "potion": "Pociones",
+      "ointment": "Ungüentos",
+      "herb": "Hierbas",
+      "root": "Raíces",
+      "plasm": "Plasmas"
+    },
+    "poisonEyebrow": "Veneno {type}",
+    "poisonTypes": {
+      "contact": "de contacto",
+      "ingested": "ingerido",
+      "inhaled": "inhalado",
+      "injury": "de herida"
+    },
+    "rarities": {
+      "common": "Común",
+      "uncommon": "Poco común",
+      "rare": "Rara",
+      "very_rare": "Muy rara",
+      "legendary": "Legendaria",
+      "varies": "Variable"
+    },
+    "nameSeparators": "El nombre no puede tener comas, punto y coma ni saltos de línea: en el equipo de la hoja, cada coma separa un objeto."
   }
 }

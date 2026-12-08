@@ -1,4 +1,4 @@
-"""Tablas del catálogo: `spells`, `spell_classes` y `feats`, con la SRD y las tarjetas de los usuarios.
+"""Tablas del catálogo: `spells`, `spell_classes`, `feats` y `herbs`, con la SRD y las tarjetas de los usuarios.
 
 - **SRD:** ids **fijos** por debajo de `FIRST_CARD_ID`. Vienen del archivo de datos (`seeds/*.json`) y no se reusan,
   así un payload guardado (`spells: [3, 18]`) apunta al mismo conjuro en `dev`, `test` y `main`. `owner_id` vacío.
@@ -9,12 +9,13 @@ Los textos van por idioma en JSONB (`{ "es": …, "en": …, "pt": … }`); `loc
 tarjeta tiene una sola clave (el idioma en que se escribió) y se ve igual desde las tres rutas.
 """
 
+import re
 import uuid
 from datetime import datetime
 from enum import StrEnum
 from typing import Annotated, Any
 
-from pydantic import StringConstraints, field_validator
+from pydantic import StringConstraints, field_validator, model_validator
 from sqlalchemy import CheckConstraint, Column, DateTime, ForeignKey, Identity, Index, Integer, SmallInteger, String, Uuid
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlmodel import Field, SQLModel
@@ -64,6 +65,38 @@ class FeatCategory(StrEnum):
     general = "general"
     fighting_style = "fighting_style"
     epic_boon = "epic_boon"
+
+
+class HerbCategory(StrEnum):
+    """Secciones del herbolario, en el orden en que se muestran. Las tres últimas solo tienen tarjetas de usuarios."""
+
+    poison = "poison"
+    potion = "potion"
+    ointment = "ointment"
+    herb = "herb"
+    root = "root"
+    plasm = "plasm"
+
+
+class PoisonType(StrEnum):
+    contact = "contact"
+    ingested = "ingested"
+    inhaled = "inhaled"
+    injury = "injury"
+
+
+class Rarity(StrEnum):
+    common = "common"
+    uncommon = "uncommon"
+    rare = "rare"
+    very_rare = "very_rare"
+    legendary = "legendary"
+    varies = "varies"
+
+
+# El equipo de la hoja se separa por `,`, `;` y salto de línea (`asList` en `packages/rules/src/normalize.ts`): un
+# nombre del herbolario con uno de esos se partiría al guardar y perdería el id sin aviso.
+GEAR_SEPARATORS = re.compile(r"[,;\r\n]")
 
 
 class SpellcastingClass(StrEnum):
@@ -142,6 +175,32 @@ class Feat(SQLModel, table=True):
     updated_at: datetime | None = Field(default=None, sa_type=DateTime(timezone=True))
 
 
+class Herb(SQLModel, table=True):
+    """Venenos, pociones, ungüentos, hierbas, raíces y plasmas. Se cargan en el equipo como `{ "herb": id }`."""
+
+    __tablename__ = "herbs"
+    __table_args__ = (_card_range_check("herbs"),)
+
+    id: int | None = Field(default=None, sa_column=_card_id_column())
+    owner_id: uuid.UUID | None = Field(default=None, sa_column=_owner_column())
+    # Una de `HerbCategory`.
+    category: str = Field(sa_type=String(20))
+    names: dict[str, Any] = Field(sa_type=JSONB)
+    descriptions: dict[str, Any] = Field(sa_type=JSONB)
+    # Precio de una dosis en po, si la fuente lo da.
+    cost_gp: int | None = None
+    # Una de `Rarity`; solo objetos mágicos.
+    rarity: str | None = Field(default=None, sa_type=String(20))
+    # Una de `PoisonType`; solo venenos.
+    poison_type: str | None = Field(default=None, sa_type=String(20))
+    locale: str | None = Field(default=None, sa_type=String(5))
+    source: str = Field(default="srd-5.2", sa_type=String(20))
+    # Publicada para la comunidad desde esta fecha; `None` es privada. La SRD no se publica: ya la ven todos.
+    published_at: datetime | None = Field(default=None, sa_type=DateTime(timezone=True))
+    created_at: datetime | None = Field(default=None, sa_type=DateTime(timezone=True))
+    updated_at: datetime | None = Field(default=None, sa_type=DateTime(timezone=True))
+
+
 def _favorite_user_column() -> Column:
     return Column(Uuid, ForeignKey("accounts.user_id", ondelete="CASCADE"), primary_key=True)
 
@@ -168,6 +227,16 @@ class FeatFavorite(SQLModel, table=True):
 
     user_id: uuid.UUID = Field(sa_column=_favorite_user_column())
     card_id: int = Field(sa_column=_favorite_card_column("feats"))
+    created_at: datetime = Field(sa_type=DateTime(timezone=True))
+
+
+class HerbFavorite(SQLModel, table=True):
+    """Igual que `SpellFavorite`, para el herbolario."""
+
+    __tablename__ = "herb_favorites"
+
+    user_id: uuid.UUID = Field(sa_column=_favorite_user_column())
+    card_id: int = Field(sa_column=_favorite_card_column("herbs"))
     created_at: datetime = Field(sa_type=DateTime(timezone=True))
 
 
@@ -225,6 +294,27 @@ class FeatRead(FeatSummary):
     locale: Locale | None
 
 
+class HerbSummary(SQLModel):
+    id: int
+    category: str
+    name: str
+    mine: bool
+    # Publicada para la comunidad.
+    published: bool = False
+    # Cuántos usuarios la marcaron con estrella, y si quien pregunta es uno de ellos.
+    favorites: int = 0
+    favorite: bool = False
+
+
+class HerbRead(HerbSummary):
+    description: str
+    cost_gp: int | None
+    rarity: str | None
+    poison_type: str | None
+    source: str
+    locale: Locale | None
+
+
 # ── Lo que entra: una tarjeta, en un solo idioma ────────────
 # Los largos acompañan los recortes de `packages/rules/src/refs.ts` (nombre 80, tiempo y alcance 40, descripción de
 # dote 2000): lo que la hoja muestra de una tarjeta nunca se corta.
@@ -277,3 +367,31 @@ class FeatCardIn(SQLModel):
     locale: Locale
     # Publicarla para la comunidad: cualquiera la puede leer y marcar con estrella.
     published: bool = False
+
+
+
+class HerbCardIn(SQLModel):
+    """Cuerpo de `POST` y `PUT /herbolario`."""
+
+    name: _text(80)
+    category: HerbCategory
+    cost_gp: int | None = Field(default=None, ge=0, le=1_000_000)
+    rarity: Rarity | None = None
+    poison_type: PoisonType | None = None
+    description: _text(4000)
+    locale: Locale
+    # Publicarla para la comunidad: cualquiera la puede leer y marcar con estrella.
+    published: bool = False
+
+    @field_validator("name")
+    @classmethod
+    def _no_gear_separators(cls, name: str) -> str:
+        if GEAR_SEPARATORS.search(name):
+            raise ValueError("El nombre no puede tener comas, punto y coma ni saltos de línea.")
+        return name
+
+    @model_validator(mode="after")
+    def _poison_type_only_for_poisons(self) -> "HerbCardIn":
+        if self.poison_type is not None and self.category != HerbCategory.poison:
+            raise ValueError("El tipo de veneno solo va en un veneno.")
+        return self

@@ -229,7 +229,8 @@
     "kinds": {
       "character": "Personagem",
       "spell": "Magia",
-      "feat": "Talento"
+      "feat": "Talento",
+      "herb": "Herbário"
     },
     "level": "nível {n}",
     "updated": "Editado em {date}",
@@ -421,6 +422,42 @@
     "starFailed": "Não foi possível salvar a estrela. Tente de novo.",
     "signInForOrigin": "Seus favoritos e seus talentos ficam na sua conta: entre para vê-los."
   },
+  "herbarium": {
+    "lede": "Os venenos, poções e óleos da SRD, os que a comunidade publicou e os seus. Filtre por categoria ou origem; marque seus favoritos com a estrela.",
+    "search": "Buscar por nome",
+    "searchPlaceholder": "Antitoxina…",
+    "categoryLabel": "Categoria",
+    "anyCategory": "Todas as categorias",
+    "apply": "Filtrar",
+    "clear": "Limpar",
+    "count": "{n} entradas",
+    "emptyTitle": "Nenhuma entrada corresponde",
+    "emptyText": "Tente outro nome ou tire algum filtro.",
+    "mine": "Sua",
+    "apiDown": "O herbário não está respondendo agora. Tente de novo daqui a pouco.",
+    "retry": "Tentar de novo",
+    "originLabel": "Origem",
+    "origins": {
+      "todos": "Todas",
+      "srd": "SRD",
+      "comunidad": "Comunidade",
+      "favoritos": "Minhas favoritas",
+      "mios": "Minhas"
+    },
+    "community": "Comunidade",
+    "star": "Marcar «{name}» como favorita",
+    "unstar": "Tirar «{name}» das favoritas",
+    "starCount": "{n} favoritos",
+    "starFailed": "Não foi possível salvar a estrela. Tente de novo.",
+    "signInForOrigin": "Suas favoritas e suas entradas ficam salvas na sua conta: entre para vê-las."
+  },
+  "arcanaTabs": {
+    "label": "Seções de Arcana",
+    "spells": "Magias",
+    "spellsLine": "A SRD, a comunidade e as suas",
+    "herbarium": "Herbário",
+    "herbariumLine": "Venenos, poções e óleos"
+  },
   "cards": {
     "newSpell": "Nova magia",
     "newFeat": "Novo talento",
@@ -486,6 +523,48 @@
     "mine": "Minha carta",
     "publish": "Publicar para a comunidade",
     "publishHint": "Qualquer pessoa vai poder lê-la e marcá-la como favorita. Só você pode editá-la.",
-    "community": "Comunidade"
+    "community": "Comunidade",
+    "newHerb": "Nova entrada",
+    "editHerb": "Editar entrada",
+    "herb": "Herbário",
+    "cost": "Preço",
+    "costLabel": "Preço em po",
+    "costValue": "{n} po",
+    "rarity": "Raridade",
+    "poisonType": "Tipo de veneno",
+    "noRarity": "Sem raridade",
+    "noPoisonType": "Sem tipo",
+    "herbCategories": {
+      "poison": "Veneno",
+      "potion": "Poção",
+      "ointment": "Óleo",
+      "herb": "Erva",
+      "root": "Raiz",
+      "plasm": "Plasma"
+    },
+    "herbSections": {
+      "poison": "Venenos",
+      "potion": "Poções",
+      "ointment": "Óleos",
+      "herb": "Ervas",
+      "root": "Raízes",
+      "plasm": "Plasmas"
+    },
+    "poisonEyebrow": "Veneno {type}",
+    "poisonTypes": {
+      "contact": "de contato",
+      "ingested": "ingerido",
+      "inhaled": "inalado",
+      "injury": "de ferimento"
+    },
+    "rarities": {
+      "common": "Comum",
+      "uncommon": "Incomum",
+      "rare": "Rara",
+      "very_rare": "Muito rara",
+      "legendary": "Lendária",
+      "varies": "Variável"
+    },
+    "nameSeparators": "O nome não pode ter vírgulas, ponto e vírgula nem quebras de linha: no equipamento da ficha, cada vírgula separa um item."
   }
 }

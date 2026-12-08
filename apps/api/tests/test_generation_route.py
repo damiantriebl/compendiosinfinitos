@@ -80,7 +80,7 @@ def test_success_spends_one(client, session, current_user, monkeypatch, valid_pa
     fake_generator(monkeypatch, valid_payload)
     response = client.post(URL, json=BODY)
     assert response.status_code == 200
-    assert response.json() == {"payload": valid_payload, "catalog": {"spells": {}, "feats": {}}}
+    assert response.json() == {"payload": valid_payload, "catalog": {"spells": {}, "feats": {}, "herbs": {}}}
     assert used(session, current_user) == 1
 
 
@@ -188,7 +188,7 @@ def test_stream_shows_progress_then_the_character(client, session, current_user,
     assert received[:2] == events
     # Un guerrero pasa por el segundo paso: primero se avisa, con el personaje del primero ya entero.
     assert received[2:4] == [("stage", {"stage": "choosing"}), ("partial", {"payload": valid_payload})]
-    assert received[-1] == ("done", {"payload": valid_payload, "catalog": {"spells": {}, "feats": {}}})
+    assert received[-1] == ("done", {"payload": valid_payload, "catalog": {"spells": {}, "feats": {}, "herbs": {}}})
     assert used(session, current_user) == 1
 
 
