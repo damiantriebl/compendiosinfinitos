@@ -10,8 +10,8 @@ from dataclasses import dataclass
 
 from sqlmodel import Session, col, select
 
-from catalog.lookup import catalog_for
-from catalog.models import Feat, Herb, Spell, localized
+from catalog.lookup import Card, catalog_for
+from catalog.models import Feat, ForgeItem, Herb, Spell, localized
 from characters.models import Character, Locale
 
 from .models import Kind, LibraryItem, SharedItem
@@ -65,7 +65,7 @@ def _shared_character(session: Session, token: str, locale: Locale | None) -> Sh
     )
 
 
-def _card_item(kind: Kind, card: Spell | Feat | Herb, details: dict) -> LibraryItem:
+def _card_item(kind: Kind, card: Card, details: dict) -> LibraryItem:
     locale = Locale(card.locale or Locale.en)
     assert card.id is not None and card.created_at is not None and card.updated_at is not None  # Siempre, en tarjetas.
     return LibraryItem(
@@ -81,7 +81,7 @@ def _card_item(kind: Kind, card: Spell | Feat | Herb, details: dict) -> LibraryI
     )
 
 
-def _latest_cards[T: (Spell, Feat, Herb)](session: Session, model: type[T], owner_id: uuid.UUID, limit: int) -> list[T]:
+def _latest_cards[T: (Spell, Feat, Herb, ForgeItem)](session: Session, model: type[T], owner_id: uuid.UUID, limit: int) -> list[T]:
     # Mismo desempate que la mezcla de `routes.list_library` (id descendente, comparado como texto): los ids de las
     # tarjetas tienen todos 7 dígitos, así que el orden de texto y el numérico coinciden.
     query = (
@@ -108,6 +108,13 @@ def _latest_herbs(session: Session, owner_id: uuid.UUID, limit: int) -> list[Lib
     return [_card_item(Kind.herb, h, {"category": h.category}) for h in _latest_cards(session, Herb, owner_id, limit)]
 
 
+def _latest_forge(session: Session, owner_id: uuid.UUID, limit: int) -> list[LibraryItem]:
+    return [
+        _card_item(Kind.forge, i, {"category": i.category, "section": i.section})
+        for i in _latest_cards(session, ForgeItem, owner_id, limit)
+    ]
+
+
 def _not_shared(session: Session, token: str, locale: Locale | None) -> SharedItem | None:
     return None
 
@@ -117,4 +124,5 @@ SOURCES: tuple[Source, ...] = (
     Source(kind=Kind.spell, latest=_latest_spells, shared=_not_shared),
     Source(kind=Kind.feat, latest=_latest_feats, shared=_not_shared),
     Source(kind=Kind.herb, latest=_latest_herbs, shared=_not_shared),
+    Source(kind=Kind.forge, latest=_latest_forge, shared=_not_shared),
 )

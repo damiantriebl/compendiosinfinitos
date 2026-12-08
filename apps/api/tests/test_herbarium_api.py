@@ -217,7 +217,7 @@ def test_old_text_gear_is_still_valid(client, valid_payload):
     _character(client, valid_payload, ["Mochila", "Antorcha (10)"])
 
 
-@pytest.mark.parametrize("item", [{"herb": 0}, {"herb": "3"}, {"herb": 3, "extra": 1}, {"forge": 3}, 3])
+@pytest.mark.parametrize("item", [{"herb": 0}, {"herb": "3"}, {"herb": 3, "extra": 1}, {"herb": 3, "forge": 3}, {"spell": 3}, 3])
 def test_gear_rejects_malformed_refs(client, valid_payload, item):
     response = client.post("/personajes", json={"payload": {**valid_payload, "gear": [item]}, "locale": "es"})
     assert response.status_code == 422

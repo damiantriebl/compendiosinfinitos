@@ -1,15 +1,17 @@
 import { DEFAULT_LOCALE, type Locale, type Localized } from "@repo/i18n";
 import { Creature, type CreatureBase, type CreaturePayload } from "./creature";
-import { formatDistance } from "./format";
+import { distanceUnit, distanceValue, formatDistance } from "./format";
 import { SENSES } from "./monster";
 import { asInt, asList, asObject, asText, findId, readAbility, readAlignment, readDice, withSign } from "./normalize";
 import {
-  idByName, readFeatRefs, readGearRefs, readSheetRefs, readSpellRefs, readTraits, sameName, spellRowId, traitFromLine, traitsAsText,
-  idsOf, type Catalog, type FeatInfo, type FeatRef, type GearRef, type SpellInfo, type SpellRef, type TraitPayload,
+  displayName, idByName, idsOf, nameKey, readFeatRefs, readForgeRef, readGearRefs, readSheetCardRefs, readSheetRefs,
+  readSpellRefs, readTraits, refKind, refMatchesName, sameName, sheetCardRefs, spellRowId, traitFromLine, traitsAsText,
+  unresolvedName, type CardKind, type CardRef, type Catalog, type FeatInfo, type FeatRef, type ForgeArmorStats,
+  type ForgeInfo, type ForgeRef, type ForgeWeaponStats, type GearRef, type SpellInfo, type SpellRef, type TraitPayload,
 } from "./refs";
 import {
-  ABILITIES, ABILITY_INFO, ALIGNMENTS, ARMOR, BACKGROUNDS, CLASSES, DAMAGE_TYPES, GENERIC_CLASS, GENERIC_SPECIES, HIT_DICE,
-  SIZES, SKILLS, SKILL_LIST, SPECIES, SUBCLASSES, WEAPONS, WEAPON_CATEGORIES, WEAPON_PROPERTIES, sameInAllLocales,
+  ABILITIES, ABILITY_INFO, ALIGNMENTS, ARMOR, ARMOR_TYPES, BACKGROUNDS, CLASSES, DAMAGE_TYPES, GENERIC_CLASS, GENERIC_SPECIES,
+  HIT_DICE, SIZES, SKILLS, SKILL_LIST, SPECIES, SUBCLASSES, WEAPONS, WEAPON_CATEGORIES, WEAPON_PROPERTIES, sameInAllLocales,
   type Ability, type Alignment, type ArmorId, type ArmorType, type ClassData, type ClassId, type DamageType, type HitDie,
   type SpeciesData, type WeaponCategory, type WeaponData, type WeaponId, type WeaponProperty,
 } from "./tables";
@@ -53,8 +55,84 @@ export const SHEET_CLASS_DATA_KEY = "extra.class_data";
  */
 export const SHEET_SPELL_REFS_KEY = "extra.spell_refs";
 export const SHEET_FEAT_REFS_KEY = "extra.feat_refs";
-/** Como `SHEET_FEAT_REFS_KEY`, para el equipo: `{ "<nombre>": id del herbolario }`. */
+/**
+ * Como `SHEET_FEAT_REFS_KEY`, para el equipo, con el tipo: `{ "<nombre>": { "forge": 7 } }`. Un número pelado
+ * (`{ "<nombre>": 7 }`, el formato de antes de la Forja) es del herbolario, y una lista guarda varias referencias con
+ * el mismo nombre en el orden en que aparecen (`readSheetCardRefs`).
+ */
 export const SHEET_GEAR_REFS_KEY = "extra.gear_refs";
+/** Como `SHEET_SPELL_REFS_KEY`, para la tabla de armas: `{ "<fila>": { "forge": 1019 } }` (`docs/specs/forge.md`). */
+export const SHEET_WEAPON_REFS_KEY = "extra.weapon_refs";
+/** La armadura puesta: un id de `ARMOR` (`chain_mail`) o la referencia a la Forja en JSON (`{"forge":2010}`). */
+export const SHEET_ARMOR_KEY = "extra.armor";
+/**
+ * El nombre de la armadura en el idioma de la hoja, solo para mostrar: la hoja no conoce las tablas ni el catálogo.
+ * Al guardar no se lee (vale `SHEET_ARMOR_KEY`).
+ */
+export const SHEET_ARMOR_NAME_KEY = "extra.armor_name";
+/** El rombo «Escudo» bajo la CA (`SHIELD_KEY` de la hoja). */
+export const SHEET_SHIELD_KEY = "extra.shield";
+
+/** Las notas de un arma sin datos para el ataque (de la Forja, sin catálogo o que no es un arma). */
+const NO_ATTACK: Localized = { es: "sin ataque calculado", en: "no computed attack", pt: "sem ataque calculado" };
+
+/** Lo que importa de una armadura para la CA: el tipo (el tope de Destreza) y la CA base. */
+export interface ArmorData { type: ArmorType; ac: number }
+
+/** «forja #7» en los tres idiomas: el nombre de un arma de la Forja hasta que el catálogo da el suyo. */
+const unresolvedNames = (ref: CardRef): Localized =>
+  ({ es: unresolvedName(ref, "es"), en: unresolvedName(ref, "en"), pt: unresolvedName(ref, "pt") });
+
+/**
+ * Un arma de la Forja en la forma de `WEAPONS` (`docs/specs/forge.md`, «Armas»): la sección da la categoría para la
+ * competencia (`simple_*`, `martial_*`) y si es a distancia (`*_ranged` suma `ranged`: ataca con DES), y las
+ * propiedades pasan a las de `WEAPON_PROPERTIES`. `undefined` si no es un arma o le faltan el daño o su tipo.
+ */
+export function forgeWeaponData(info: ForgeInfo | undefined): WeaponData | undefined {
+  if (!info || info.category !== "weapon" || !info.stats || !("damage" in info.stats)) return undefined;
+  const stats = info.stats as ForgeWeaponStats;
+  const damageType = findId(DAMAGE_TYPES, stats.damage_type);
+  if (!damageType || typeof stats.damage !== "string" || !/^\d+(d\d+)?$/.test(stats.damage)) return undefined;
+  const section = info.section ?? "";
+  const own = (stats.properties ?? []).flatMap((p) => (p.id in WEAPON_PROPERTIES ? [p.id as WeaponProperty] : []));
+  const properties: WeaponProperty[] = [...new Set<WeaponProperty>(section.endsWith("_ranged") ? ["ranged", ...own] : own)];
+  const category: WeaponCategory = section.startsWith("martial") ? "martial" : "simple";
+  return { name: sameInAllLocales(info.name), category, die: stats.damage, damageType, properties };
+}
+
+/** Una armadura de la Forja: la sección es el tipo y `stats.ac` la CA base. Un escudo o un mágico no son armadura acá. */
+export function forgeArmorData(info: ForgeInfo | undefined): ArmorData | undefined {
+  if (!info || info.category !== "armor" || !(ARMOR_TYPES as readonly string[]).includes(info.section ?? "")) return undefined;
+  const ac = (info.stats as Partial<ForgeArmorStats> | undefined)?.ac;
+  return typeof ac === "number" && Number.isFinite(ac) ? { type: info.section as ArmorType, ac } : undefined;
+}
+
+/** Un alcance en pies (`[80, 320]`) en el idioma: «24/96 m» o «80/320 ft» (5 pies = 1,5 m, como la SRD 5.1). */
+function rangeText([normal, long]: readonly [number, number], locale: Locale): string {
+  const value = (feet: number) => distanceValue(Math.round(feet * 3) / 10, locale);
+  return `${value(normal)}/${value(long)} ${distanceUnit(locale)}`;
+}
+
+/** Las propiedades de un arma de la Forja para las notas: «munición (24/96 m), recarga, a dos manos». */
+function forgeWeaponNotes(stats: ForgeWeaponStats, locale: Locale): string {
+  return (stats.properties ?? [])
+    .flatMap((p) => {
+      const property = WEAPON_PROPERTIES[p.id as WeaponProperty] as { name: Localized } | undefined;
+      if (!property) return [];
+      const detail = p.range ? rangeText(p.range, locale) : p.dice;
+      return [detail ? `${property.name[locale]} (${detail})` : property.name[locale]];
+    })
+    .join(", ");
+}
+
+/** Un JSON de la hoja, o `undefined` si está roto. */
+function parseJson(raw: string): unknown {
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return undefined;
+  }
+}
 
 export interface CharacterPayload extends CreaturePayload {
   name: string;
@@ -69,13 +147,14 @@ export interface CharacterPayload extends CreaturePayload {
   cls: string | ClassEntry[];
   sub?: string;
   lvl?: number;
-  /** Armas por id de tabla, o propias. */
-  weapons?: (string | CustomWeaponPayload)[];
-  armor?: string;
+  /** Armas por id de tabla, propias, o de la Forja (`{ forge: id }`). */
+  weapons?: (string | CustomWeaponPayload | ForgeRef)[];
+  /** Id de `ARMOR`, o `{ forge: id }` para una armadura de la Forja. */
+  armor?: string | ForgeRef;
   shield?: boolean;
   tools?: string[];
   langs?: string[];
-  /** Texto, o `{ herb: id }` para una entrada del herbolario. */
+  /** Texto, o `{ herb: id }` / `{ forge: id }` para una entrada del herbolario o un objeto de la Forja. */
   gear?: GearRef[];
   /** Rasgos propios (de clase, de oficio…). Los de especie los pone la tabla. */
   traits?: TraitPayload[];
@@ -103,10 +182,15 @@ export interface CharacterPayload extends CreaturePayload {
 export interface ClassLevel { id: string; level: number; subclass?: string; homebrew?: HomebrewClass }
 
 /**
- * `id` solo en las de tabla; las propias sin datos son solo un nombre (sin ataque calculado).
- * `name` está en los tres idiomas; en las propias es el mismo texto en todos.
+ * `id` solo en las de tabla y `forge` en las de la Forja; las propias sin datos son solo un nombre (sin ataque
+ * calculado). `name` está en los tres idiomas; en las propias es el mismo texto en todos, y en las de la Forja es
+ * «forja #7» hasta que el catálogo da el nombre (`weaponName`). Los datos de una de la Forja salen del catálogo
+ * (`weaponData`): sin catálogo no hay `data`.
  */
-export interface ResolvedWeapon { id?: WeaponId; name: Localized; data?: WeaponData; custom: boolean }
+export interface ResolvedWeapon { id?: WeaponId; forge?: number; name: Localized; data?: WeaponData; custom: boolean }
+
+/** La armadura: un id de `ARMOR` o una armadura de la Forja. */
+export type ArmorRef = ArmorId | ForgeRef;
 
 interface CharacterData extends CreatureBase {
   name: string;
@@ -114,7 +198,7 @@ interface CharacterData extends CreatureBase {
   background?: string;
   classes: ClassLevel[];
   weapons: ResolvedWeapon[];
-  armor?: ArmorId;
+  armor?: ArmorRef;
   shield: boolean;
   tools: string[];
   languages: string[];
@@ -216,7 +300,8 @@ function customWeaponFromRow(name: string, damage: string | undefined, notes: st
   const m = /^\s*(\d{1,2}\s*d\s*\d{1,3})\s*(?:[+\-−]\s*\d+)?\s+(.+?)\s*$/i.exec(damage ?? "");
   const dmg = m && findId(DAMAGE_TYPES, m[2], locale);
   if (!m || !dmg) return undefined;
-  const props = (notes ?? "").split(",").flatMap((p) => findId(WEAPON_PROPERTIES, p.trim(), locale) ?? []);
+  // «munición (30/120 m)»: el dato entre paréntesis (alcance, dado de versátil) no es parte del nombre.
+  const props = (notes ?? "").split(",").flatMap((p) => findId(WEAPON_PROPERTIES, p.replace(/\(.*\)/, "").trim(), locale) ?? []);
   return { name, dice: m[1]!.replace(/\s+/g, ""), dmg, ...(props.length ? { props } : {}) };
 }
 
@@ -228,7 +313,8 @@ export class Character extends Creature {
   /** Al menos una. La primera es la clase inicial. */
   readonly classes: readonly ClassLevel[];
   readonly weapons: readonly ResolvedWeapon[];
-  readonly armor?: ArmorId;
+  /** Id de `ARMOR`, o `{ forge: id }`: su CA sale del catálogo (`armorClass`). */
+  readonly armor?: ArmorRef;
   readonly shield: boolean;
   readonly tools: readonly string[];
   readonly languages: readonly string[];
@@ -294,8 +380,12 @@ export class Character extends Creature {
 
     const classes = Character.readClasses(o, warnings);
 
-    const armor = findId(ARMOR, o.armor);
-    if (o.armor != null && !armor) warnings.push(`armor: «${String(o.armor)}» no está en la tabla; se ignora.`);
+    // Un id de `ARMOR` (o su nombre), o `{ forge: id }`: la CA de esa la da el catálogo.
+    const armor: ArmorRef | undefined = readForgeRef(o.armor) ?? findId(ARMOR, o.armor);
+    if (o.armor != null && !armor) {
+      const shown = typeof o.armor === "string" ? o.armor : JSON.stringify(o.armor);
+      warnings.push(`armor: «${shown}» no está en la tabla ni es de la Forja; se ignora.`);
+    }
 
     const weapons = (Array.isArray(o.weapons) ? o.weapons : asList(o.weapons)).flatMap((x): ResolvedWeapon[] => {
       if (typeof x === "string") {
@@ -304,9 +394,17 @@ export class Character extends Creature {
         warnings.push(`weapons: «${x}» fuera de tabla; va sin ataque calculado.`);
         return [{ name: sameInAllLocales(x.trim()), custom: true }];
       }
+      if (x && typeof x === "object" && "forge" in x) {
+        // Los datos del ataque salen del catálogo al mostrarla (`weaponData`); acá solo queda la referencia.
+        const ref = readForgeRef(x);
+        if (ref) return [{ forge: ref.forge, name: unresolvedNames(ref), custom: false }];
+        warnings.push("weapons: referencia a la Forja sin id válido; se descarta.");
+        return [];
+      }
       if (x && typeof x === "object") {
         const p = x as Partial<Record<keyof CustomWeaponPayload, unknown>>;
-        const weaponName = asText(p.name, 40);
+        // 80, como el nombre de una tarjeta de la Forja: al borrarla, el arma queda como propia con ese nombre.
+        const weaponName = asText(p.name, 80);
         const damageType = findId(DAMAGE_TYPES, p.dmg);
         if (weaponName && readDice(p.dice) && damageType) {
           const properties = asList(p.props).flatMap((prop) => findId(WEAPON_PROPERTIES, prop) ?? []);
@@ -433,8 +531,9 @@ export class Character extends Creature {
    * La clase se lee como "Guerrero 3 / Mago 2"; sin números, es una sola clase con el nivel del campo `level`.
    * `locale` es el idioma en que está escrita la hoja: clases, especie, armas y alineamiento se buscan primero
    * en ese idioma (y después en los otros dos) y viajan como ids.
-   * `catalog` es el mismo que se usó en `toSheetValues`: un conjuro, una dote o un elemento del equipo cuyo nombre esté ahí vuelve a ser
-   * su id (y sus otras columnas salen de la base); lo demás viaja en línea, como homebrew.
+   * `catalog` es el mismo que se usó en `toSheetValues`: un conjuro, una dote, un arma o un elemento del equipo cuyo
+   * nombre esté ahí vuelve a ser su id (y sus otras columnas salen de la base); lo demás viaja en línea, como homebrew.
+   * La armadura y el escudo salen de `SHEET_ARMOR_KEY` y `SHEET_SHIELD_KEY`.
    */
   static fromSheetValues(v: SheetValuesRecord, locale: Locale = DEFAULT_LOCALE, catalog: Catalog = {}): Character {
     const s = (k: string) => (typeof v[k] === "string" ? (v[k] as string) : undefined);
@@ -497,14 +596,27 @@ export class Character extends Creature {
       ? { cls: entries }
       : { cls: entries[0]?.id, lvl: entries[0]?.lvl ?? level, sub: s("subclass") && subclassIdOf(s("subclass"), locale) };
 
-    // Un arma de la tabla vuelve como id. Una fuera de tabla se rearma con lo que la hoja muestra en su fila: el daño
-    // («1d4+2 perforante») y las propiedades en notas. Como texto suelto, la API la rechazaría (el esquema pide el arma
-    // entera); solo queda como texto si la fila no trae un daño que se pueda leer.
-    const weapons = Array.from({ length: WEAPON_ROWS }, (_, i) => `weapons_and_cantrips.${i + 1}`).flatMap((row) => {
-      const weaponName = s(`${row}.name`);
+    // Armas, por fila: la referencia de la fila si el nombre sigue siendo el suyo; si no, `WEAPONS` por nombre; si no,
+    // un arma de la Forja con ese nombre exacto (`docs/specs/forge.md`, «Armas»). Una fuera de tabla se rearma con lo
+    // que la hoja muestra en su fila: el daño («1d4+2 perforante») y las propiedades en notas. Como texto suelto, la
+    // API la rechazaría (el esquema pide el arma entera); solo queda como texto si la fila no trae un daño legible.
+    const weaponRefs = readSheetCardRefs(s(SHEET_WEAPON_REFS_KEY));
+    const forgeWeaponId = idByName(Object.fromEntries(Object.entries(catalog.forge ?? {}).filter(([, f]) => f.category === "weapon")));
+    const weapons = Array.from({ length: WEAPON_ROWS }, (_, i) => i + 1).flatMap((row): (string | CustomWeaponPayload | ForgeRef)[] => {
+      const key = `weapons_and_cantrips.${row}`;
+      const weaponName = s(`${key}.name`)?.trim();
       if (!weaponName) return [];
-      return [findId(WEAPONS, weaponName, locale) ?? customWeaponFromRow(weaponName, s(`${row}.damage_type`), s(`${row}.notes`), locale) ?? weaponName];
+      const ref = weaponRefs[String(row)]?.find((r): r is ForgeRef => refKind(r) === "forge");
+      if (ref && refMatchesName(catalog, ref, weaponName)) return [{ forge: ref.forge }];
+      const id = findId(WEAPONS, weaponName, locale);
+      if (id) return [id];
+      const forge = forgeWeaponId(weaponName);
+      if (forge !== undefined) return [{ forge }];
+      return [customWeaponFromRow(weaponName, s(`${key}.damage_type`), s(`${key}.notes`), locale) ?? weaponName];
     });
+    // La armadura: un id de `ARMOR` o la referencia en JSON. `fromPayload` avisa si no es ninguna de las dos.
+    const armorText = s(SHEET_ARMOR_KEY)?.trim();
+    const armor = armorText ? (armorText.startsWith("{") ? (parseJson(armorText) ?? armorText) : armorText) : undefined;
     const species = s("species");
     const split = (k: string) => asList(s(k));
     const featByName = idByName(catalog.feats);
@@ -513,28 +625,42 @@ export class Character extends Creature {
       const ref = featRefs[name];
       return (ref !== undefined && sameName(catalog.feats?.[ref]?.name, name) ? ref : undefined) ?? featByName(name);
     };
-    // Equipo: la referencia elegida si el nombre sigue siendo el suyo (o el id que se mostró porque no estaba en el
-    // catálogo); si no, el nombre exacto en `catalog.herbs`. Lo demás, texto: «Poción de curación ×2» no es un id.
+    // Equipo: la referencia elegida si el nombre sigue siendo el suyo (o el «forja #7» que se mostró porque no estaba en
+    // el catálogo); si no, el nombre exacto en `catalog.herbs` y después en `catalog.forge`. Lo demás, texto:
+    // «Poción de curación ×2» no es un id. Con el mismo nombre repetido (una «Cuerda» de cada tabla), cada aparición
+    // toma la referencia que le toca en `gear_refs`; por eso acá el texto no se deduplica (lo hace `readGearRefs`).
     const herbByName = idByName(catalog.herbs);
-    const gearRefs = readSheetRefs(s(SHEET_GEAR_REFS_KEY));
+    const forgeByName = idByName(catalog.forge);
+    const gearRefs = new Map<string, CardRef[]>();
+    for (const [name, refs] of Object.entries(readSheetCardRefs(s(SHEET_GEAR_REFS_KEY)))) {
+      gearRefs.set(nameKey(name), [...(gearRefs.get(nameKey(name)) ?? []), ...refs]);
+    }
+    const seenNames = new Map<string, number>();
     const gearItem = (name: string): GearRef => {
-      const ref = gearRefs[name];
-      const kept = ref !== undefined && (catalog.herbs?.[ref] ? sameName(catalog.herbs[ref]!.name, name) : name === String(ref));
-      const id = (kept ? ref : undefined) ?? herbByName(name);
-      return id === undefined ? name : { herb: id };
+      const key = nameKey(name);
+      const n = seenNames.get(key) ?? 0;
+      seenNames.set(key, n + 1);
+      const ref = gearRefs.get(key)?.[n];
+      if (ref && refMatchesName(catalog, ref, name)) return ref;
+      const herb = herbByName(name);
+      if (herb !== undefined) return { herb };
+      const forge = forgeByName(name);
+      return forge === undefined ? name : { forge };
     };
+    const gear = (s("equipment") ?? "").split(/[,;\n]/).map((t) => t.trim()).filter(Boolean).map(gearItem);
     return Character.fromPayload({
       name: s("name"), species: (species && findId(SPECIES, species, locale)) ?? species, bg: (s("background") && findId(BACKGROUNDS, s("background"), locale)) ?? s("background"), ...classFields,
-      abilities, prof, expertise, saves, weapons, tools: split("tools"), langs: split("languages"),
-      gear: split("equipment").map(gearItem), traits: lines("class_features_col1").map(traitFromLine),
+      abilities, prof, expertise, saves, weapons, armor, shield: v[SHEET_SHIELD_KEY] === true,
+      tools: split("tools"), langs: split("languages"),
+      gear, traits: lines("class_features_col1").map(traitFromLine),
       feats: lines("feats").map(traitFromLine).map((f): FeatRef => featId(f.name) ?? f), spells,
       look: s("appearance"), story: s("backstory_personality"), chronicle: s("chronicle"),
       items: lines("magic_items"), potions: lines("potions"), scrolls: lines("scrolls"),
       align: readAlignment(s("alignment"), locale),
       coins: Object.fromEntries(COINS.map((c) => [c, Number(s(c) ?? 0)])),
     } satisfies Partial<Record<keyof CharacterPayload, unknown>>);
-    // Nota: armadura y escudo no se reconstruyen (la hoja no los guarda por nombre). Conjuros y dotes vuelven
-    // como id solo si están en `catalog`; sin él, vuelven como datos en línea.
+    // Nota: conjuros y dotes vuelven como id solo si están en `catalog`; sin él, vuelven como datos en línea. Las
+    // referencias del equipo, las armas y la armadura vuelven igual aunque no estén (por sus claves `extra.*`).
   }
 
   // ── Reglas (todo lo calculado) ─────────────────────────────
@@ -610,7 +736,17 @@ export class Character extends Creature {
     return { armor, shields, weapons };
   }
 
+  /** La CA sin catálogo: una armadura de la Forja cuenta como armadura sin datos (ver `armorClass`). */
   get ac(): number {
+    return this.armorClass();
+  }
+
+  /**
+   * La CA. Con armadura, la de la armadura más Destreza según el tipo (ligera completa, media hasta 2, pesada sin
+   * Destreza); sin armadura, 10 + Destreza o la defensa sin armadura de la clase. El escudo suma 2. Una armadura de la
+   * Forja sale de `catalog` (`stats.ac` y la sección); si no está, cuenta como 10 + Destreza, sin defensa sin armadura.
+   */
+  armorClass(catalog: Catalog = {}): number {
     if (this.overrides.ac !== undefined) return this.overrides.ac;
     const dex = this.mod("DEX");
     const shield = this.shield ? 2 : 0;
@@ -621,9 +757,23 @@ export class Character extends Creature {
       if (extra && !(extra === "WIS" && this.shield)) return 10 + dex + this.mod(extra) + shield;
       return 10 + dex + shield;
     }
-    const { type, ac } = ARMOR[this.armor];
+    const worn = this.armorData(catalog);
+    if (!worn) return 10 + dex + shield;
+    const { type, ac } = worn;
     const base = type === "light" ? ac + dex : type === "medium" ? ac + Math.min(dex, 2) : ac;
     return base + shield;
+  }
+
+  /** El tipo y la CA base de la armadura puesta: de `ARMOR`, o de la Forja con `catalog`. Sin armadura o sin datos, nada. */
+  armorData(catalog: Catalog = {}): ArmorData | undefined {
+    if (!this.armor) return undefined;
+    return typeof this.armor === "string" ? ARMOR[this.armor] : forgeArmorData(catalog.forge?.[this.armor.forge]);
+  }
+
+  /** El nombre de la armadura en `locale` («Cota de malla»), con el catálogo para las de la Forja («forja #7» si no está). */
+  armorName(locale: Locale = DEFAULT_LOCALE, catalog: Catalog = {}): string | undefined {
+    if (!this.armor) return undefined;
+    return typeof this.armor === "string" ? ARMOR[this.armor].name[locale] : displayName(catalog, this.armor, locale);
   }
 
   /** `martialIf` (Monje, Pícaro) solo cuenta como clase inicial. */
@@ -632,18 +782,40 @@ export class Character extends Creature {
     return weapon.category === "martial" && (this.classData.martialIf ?? []).some((p) => weapon.properties.includes(p));
   }
 
+  /** Los datos de un arma para el ataque: los de la tabla o los propios, o los de la Forja con `catalog`. */
+  weaponData(weapon: ResolvedWeapon, catalog: Catalog = {}): WeaponData | undefined {
+    return weapon.forge === undefined ? weapon.data : forgeWeaponData(catalog.forge?.[weapon.forge]);
+  }
+
+  /** El nombre de un arma en `locale`; el de una de la Forja sale de `catalog` («forja #7» si no está). */
+  weaponName(weapon: ResolvedWeapon, locale: Locale = DEFAULT_LOCALE, catalog: Catalog = {}): string {
+    return weapon.forge === undefined ? weapon.name[locale] : displayName(catalog, { forge: weapon.forge }, locale);
+  }
+
   /**
    * Bonificador de ataque y daño ("1d4+2 contundente", con el tipo de daño en `locale`).
-   * A distancia usa DEX; sutil, la mejor entre STR y DEX; el resto, STR.
+   * A distancia usa DEX; sutil, la mejor entre STR y DEX; el resto, STR. Un arma de la Forja necesita `catalog`:
+   * sin él no hay ataque.
    */
-  attack(weapon: ResolvedWeapon, locale: Locale = DEFAULT_LOCALE): { bonus: number; damage: string } | undefined {
-    if (!weapon.data) return undefined;
-    const { properties, die, damageType } = weapon.data;
+  attack(weapon: ResolvedWeapon, locale: Locale = DEFAULT_LOCALE, catalog: Catalog = {}): { bonus: number; damage: string } | undefined {
+    const data = this.weaponData(weapon, catalog);
+    if (!data) return undefined;
+    const { properties, die, damageType } = data;
     const str = this.mod("STR");
     const dex = this.mod("DEX");
     const mod = properties.includes("ranged") ? dex : properties.includes("finesse") ? Math.max(str, dex) : str;
-    const prof = weapon.custom || this.isProficientWith(weapon.data) ? this.proficiencyBonus : 0;
+    const prof = weapon.custom || this.isProficientWith(data) ? this.proficiencyBonus : 0;
     return { bonus: mod + prof, damage: `${die}${mod ? withSign(mod) : ""} ${DAMAGE_TYPES[damageType].name[locale]}` };
+  }
+
+  /**
+   * Las notas de la fila de un arma: sus propiedades. En una de la Forja, con el alcance y el daño a dos manos
+   * («munición (24/96 m), recarga»); sin datos, el aviso de que va sin ataque calculado.
+   */
+  weaponNotes(weapon: ResolvedWeapon, locale: Locale = DEFAULT_LOCALE, catalog: Catalog = {}): string | undefined {
+    if (weapon.forge === undefined) return weapon.data?.properties.map((p) => WEAPON_PROPERTIES[p].name[locale]).join(", ");
+    const info = catalog.forge?.[weapon.forge];
+    return forgeWeaponData(info) ? forgeWeaponNotes(info!.stats as ForgeWeaponStats, locale) : NO_ATTACK[locale];
   }
 
   /** La de la primera clase lanzadora, en orden (la hoja tiene un solo campo). */
@@ -679,8 +851,20 @@ export class Character extends Creature {
     return idsOf(this.feats);
   }
 
+  /** Ids de las tarjetas de una tabla que hay en el equipo. */
+  gearIds(kind: CardKind): number[] {
+    return this.equipment.flatMap((g) => (typeof g === "string" || refKind(g) !== kind ? [] : ["herb" in g ? g.herb : g.forge]));
+  }
+
   get herbIds(): number[] {
-    return this.equipment.flatMap((g) => (typeof g === "string" ? [] : [g.herb]));
+    return this.gearIds("herb");
+  }
+
+  /** Ids de la Forja: los del equipo, las armas y la armadura, sin repetir. */
+  get forgeIds(): number[] {
+    const weapons = this.weapons.flatMap((w) => (w.forge === undefined ? [] : [w.forge]));
+    const armor = this.armor && typeof this.armor !== "string" ? [this.armor.forge] : [];
+    return [...new Set([...this.gearIds("forge"), ...weapons, ...armor])];
   }
 
   /** "Guerrero" con una sola clase; "Guerrero 3 / Mago 2" en multiclase ("Fighter 3 / Wizard 2" en inglés). */
@@ -711,13 +895,14 @@ export class Character extends Creature {
     if (this.weapons.length) {
       payload.weapons = this.weapons.map((w) => {
         if (w.id) return w.id;
+        if (w.forge !== undefined) return { forge: w.forge };
         // Las propias tienen el mismo nombre en los tres idiomas.
         if (!w.data) return w.name[DEFAULT_LOCALE];
         const { die, damageType, properties } = w.data;
         return { name: w.name[DEFAULT_LOCALE], dice: die, dmg: damageType, ...(properties.length ? { props: [...properties] } : {}) };
       });
     }
-    if (this.armor) payload.armor = this.armor;
+    if (this.armor) payload.armor = typeof this.armor === "string" ? this.armor : { forge: this.armor.forge };
     if (this.shield) payload.shield = true;
     if (this.tools.length) payload.tools = [...this.tools];
     if (this.languages.length) payload.langs = [...this.languages];
@@ -744,7 +929,9 @@ export class Character extends Creature {
 
   /**
    * Expande todo a las claves de la hoja de personaje (`@repo/character-sheet`). Las casillas en false se omiten.
-   * `catalog` resuelve los ids de conjuros, dotes y del herbolario; un id que no esté se muestra tal cual.
+   * `catalog` resuelve los ids de conjuros, dotes, del herbolario y de la Forja (también el ataque de sus armas y la CA
+   * de su armadura); un conjuro o una dote que no esté se muestra con su id, y una referencia del equipo, un arma o
+   * una armadura, con su tipo («forja #7»).
    * `locale` (por defecto `es`) elige el idioma de los nombres de tabla, las unidades (pies en inglés,
    * metros en español y portugués) y los textos que se generan.
    */
@@ -771,7 +958,11 @@ export class Character extends Creature {
     }
     put("species", species.name[locale]);
     put("level", this.level);
-    put("ac", this.ac);
+    put("ac", this.armorClass(catalog));
+    // La armadura y el escudo, para que guardar desde la hoja no los pierda. El nombre es solo para mostrar.
+    if (this.armor) put(SHEET_ARMOR_KEY, typeof this.armor === "string" ? this.armor : JSON.stringify({ forge: this.armor.forge }));
+    put(SHEET_ARMOR_NAME_KEY, this.armorName(locale, catalog));
+    put(SHEET_SHIELD_KEY, this.shield);
     put("hp_max", this.hpMax);
     put("hp_current", this.hpMax);
     put("hit_dice_max", this.hitDice);
@@ -795,14 +986,17 @@ export class Character extends Creature {
       put(`${k}_prof`, this.proficiencies.has(skill));
     }
 
+    const weaponRefs: [string, CardRef][] = [];
     this.weapons.slice(0, WEAPON_ROWS).forEach((weapon, i) => {
       const row = `weapons_and_cantrips.${i + 1}`;
-      const atk = this.attack(weapon, locale);
-      put(`${row}.name`, weapon.name[locale]);
+      const atk = this.attack(weapon, locale, catalog);
+      put(`${row}.name`, this.weaponName(weapon, locale, catalog));
       put(`${row}.attack_bonus_dc`, atk && withSign(atk.bonus));
       put(`${row}.damage_type`, atk?.damage);
-      put(`${row}.notes`, weapon.data?.properties.map((p) => WEAPON_PROPERTIES[p].name[locale]).join(", "));
+      put(`${row}.notes`, this.weaponNotes(weapon, locale, catalog));
+      if (weapon.forge !== undefined) weaponRefs.push([String(i + 1), { forge: weapon.forge }]);
     });
+    put(SHEET_WEAPON_REFS_KEY, sheetCardRefs(weaponRefs));
 
     put("class_features_col1", traitsAsText(this.traits));
     const feats = this.feats.map((f): FeatInfo => (typeof f === "number" ? (catalog.feats?.[f] ?? { name: String(f) }) : f));
@@ -853,11 +1047,10 @@ export class Character extends Creature {
     put("scrolls", this.scrolls.join("\n"));
     put("alignment", this.alignment && ALIGNMENTS[this.alignment].name[locale]);
     put("languages", this.languages.join(", "));
-    // Una referencia que no está en el catálogo se muestra con su id; `gear_refs` la conserva al guardar.
-    const gear = this.equipment.map((g) => (typeof g === "string" ? g : (catalog.herbs?.[g.herb]?.name ?? String(g.herb))));
+    // Una referencia que no está en el catálogo se muestra con su tipo («forja #7»); `gear_refs` la conserva al guardar.
+    const gear = this.equipment.map((g) => (typeof g === "string" ? g : displayName(catalog, g, locale)));
     put("equipment", gear.join(", "));
-    const gearRefs = Object.fromEntries(this.equipment.flatMap((g, i) => (typeof g === "string" ? [] : [[gear[i]!, g.herb]])));
-    if (Object.keys(gearRefs).length) put(SHEET_GEAR_REFS_KEY, JSON.stringify(gearRefs));
+    put(SHEET_GEAR_REFS_KEY, sheetCardRefs(this.equipment.flatMap((g, i): [string, CardRef][] => (typeof g === "string" ? [] : [[gear[i]!, g]]))));
     for (const c of COINS) put(c, this.coins[c] || undefined);
     return v;
   }

@@ -28,7 +28,7 @@ export default async function SignInPage() {
           <h1 className="display ci-h2">{signIn.title}</h1>
           {user ? (
             <>
-              <p className="mono-caps max-w-[52ch]">
+              <p className="typed max-w-[52ch]">
                 {signIn.signedInAs} {user.name || user.email}
               </p>
               {account?.ok && (
@@ -51,7 +51,7 @@ export default async function SignInPage() {
             </>
           ) : (
             <>
-              <p className="mono-caps max-w-[52ch]">{signIn.text}</p>
+              <p className="typed max-w-[52ch]">{signIn.text}</p>
               <SignInForm locale={locale} text={signIn} />
             </>
           )}

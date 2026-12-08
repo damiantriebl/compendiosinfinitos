@@ -28,6 +28,7 @@ import {
   type ArmorId,
   type CharacterPayload,
   type ClassId,
+  type CustomWeaponPayload,
   type EquipmentLevel,
   type Skill,
   type WeaponId,
@@ -48,11 +49,11 @@ import {
   type Tone,
 } from "./contract";
 
-/** Arma de tabla (id) o propia (`{ name, dice, dmg, props }`). */
+/** Arma de tabla (id), propia (`{ name, dice, dmg, props }`) o de la Forja (`{ forge }`, que el generador no usa). */
 type PayloadWeapon = NonNullable<CharacterPayload["weapons"]>[number];
 
-/** Arma propia con el nombre en los tres idiomas; se escribe en el idioma de la petición. */
-type LocalizedWeapon = string | (Omit<Exclude<PayloadWeapon, string>, "name"> & { name: Localized });
+/** Arma de tabla (id) o propia con el nombre en los tres idiomas; se escribe en el idioma de la petición. */
+type LocalizedWeapon = string | (Omit<CustomWeaponPayload, "name"> & { name: Localized });
 
 interface ProfessionData {
   /** Nombre del oficio, para el rasgo «Oficio». */
@@ -173,7 +174,7 @@ const PROFESSION_DATA: Record<Profession, ProfessionData> = {
     ability: "WIS",
     prof: ["REL", "INS"],
     weapon: "quarterstaff",
-    tools: { es: ["Útiles de caligrafía"], en: ["Calligrapher's Supplies"], pt: ["Suprimentos de Caligrafia"] },
+    tools: { es: ["Suministros de calígrafo"], en: ["Calligrapher's Supplies"], pt: ["Suprimentos de Caligrafia"] },
     gear: {
       es: ["Hábito", "Símbolo sagrado de madera", "Incienso", "Libro de oraciones"],
       en: ["Vestments", "Wooden holy symbol", "Incense", "Prayer book"],
@@ -191,7 +192,7 @@ const PROFESSION_DATA: Record<Profession, ProfessionData> = {
     ability: "INT",
     prof: ["INV", "HIS"],
     weapon: "dagger",
-    tools: { es: ["Útiles de caligrafía"], en: ["Calligrapher's Supplies"], pt: ["Suprimentos de Caligrafia"] },
+    tools: { es: ["Suministros de calígrafo"], en: ["Calligrapher's Supplies"], pt: ["Suprimentos de Caligrafia"] },
     gear: {
       es: ["Pluma", "Tinta", "Pergaminos", "Sello de lacre"],
       en: ["Quill", "Ink", "Parchment", "Wax seal"],

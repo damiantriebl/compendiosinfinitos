@@ -34,6 +34,7 @@ Las **rutas públicas** no cambian (son contenido): `/personajes` (antes `/civil
 | pericia / habilidad | skill | `SKILLS`, `Skill` |
 | competencia | proficiency (`prof`) | |
 | maestría (competencia doble) | expertise (`exp`) | |
+| dominio (de arma) | weapon mastery (`mastery`) | No es «maestría»: esa es expertise |
 | bonificador de competencia | proficiency bonus | |
 | clase de armadura (CA) | armor class (`ac`) | |
 | puntos de golpe (PG) | hit points (`hp`) | |
@@ -210,16 +211,65 @@ Entre paréntesis, la abreviatura que se escribe en la hoja.
 
 #### Propiedades de arma
 
+Los nombres en español son los de la SRD 5.1. «Alcance» es el de un arma a distancia (Range, «alcance 24/96 m»);
+Reach es «gran alcance».
+
 | id | es | en | pt |
 |---|---|---|---|
+| `ammunition` | munición | Ammunition | munição |
 | `finesse` | sutil | Finesse | acuidade |
-| `light` | ligera | Light | leve |
-| `thrown` | arrojadiza | Thrown | arremesso |
-| `versatile` | versátil | Versatile | versátil |
-| `two_handed` | a dos manos | Two-Handed | duas mãos |
-| `ranged` | distancia | Ranged | distância |
-| `reach` | alcance | Reach | alcance |
 | `heavy` | pesada | Heavy | pesada |
+| `light` | ligera | Light | leve |
+| `loading` | recarga | Loading | recarga |
+| `reach` | gran alcance | Reach | alcance |
+| `thrown` | arrojadiza | Thrown | arremesso |
+| `two_handed` | a dos manos | Two-Handed | duas mãos |
+| `versatile` | versátil | Versatile | versátil |
+| `ranged` | distancia | Ranged | distância |
+
+`ranged` no es una propiedad de la SRD: `WEAPONS` la usa para marcar un arma a distancia (ataca con DES). En la Forja
+lo dice la sección (`simple_ranged`, `martial_ranged`). El alcance (Range) va como dato de `ammunition` o `thrown`
+(`range: [80, 320]`, en pies).
+
+#### Dominios de arma (Weapon Mastery)
+
+«Maestría» ya es expertise: la Weapon Mastery de 2024 se llama **dominio** («Dominio: derribar»).
+
+| id | es | en | pt |
+|---|---|---|---|
+| `cleave` | hender | Cleave | trespassar |
+| `graze` | rozar | Graze | raspar |
+| `nick` | mellar | Nick | talhar |
+| `push` | empujar | Push | empurrar |
+| `sap` | debilitar | Sap | enfraquecer |
+| `slow` | ralentizar | Slow | lentidão |
+| `topple` | derribar | Topple | derrubar |
+| `vex` | hostigar | Vex | atormentar |
+
+#### Munición
+
+| id | es | en | pt |
+|---|---|---|---|
+| `arrow` | flecha | Arrow | flecha |
+| `bolt` | virote | Bolt | virote |
+| `bullet` | bala | Bullet | bala |
+| `needle` | aguja | Needle | agulha |
+
+#### Forja: categorías y secciones
+
+| `category` | es | `section` (es) |
+|---|---|---|
+| `weapon` | Armas | `simple_melee` cuerpo a cuerpo sencillas · `simple_ranged` a distancia sencillas · `martial_melee` cuerpo a cuerpo marciales · `martial_ranged` a distancia marciales |
+| `armor` | Armaduras | `light` ligeras · `medium` medias · `heavy` pesadas · `shield` escudos |
+| `magic` | Objetos mágicos | `armor` armaduras · `weapon` armas · `ring` anillos · `rod` varas · `scroll` pergaminos · `staff` bastones · `wand` varitas · `wondrous` objetos maravillosos |
+| `trinket` | Baratijas | `trinket` baratijas |
+| `gear` | Objetos no mágicos | `adventuring_gear` equipo de aventurero · `ammunition` munición · `focus` canalizadores · `pack` paquetes de equipo · `tool` herramientas · `mount` monturas · `vehicle` arreos y vehículos · `ship` barcos |
+
+Rareza (`rarity`): común, infrecuente, raro, muy raro, legendario, artefacto y «varía». Sintonización = attunement.
+
+**Unidades.** Los datos van en libras, pies y piezas de cobre (`weight_lb`, `range`, `cost_cp`). En es y pt se
+muestran en kg (1 lb = 0,5 kg, como la SRD 5.1) y metros (5 pies = 1,5 m); en en, en lb y pies. Monedas: pc, pp, pe,
+po, ppt (1 po = 100 pc).
 
 #### Clases
 
@@ -282,51 +332,71 @@ Entre paréntesis, la abreviatura que se escribe en la hoja.
 
 #### Armas
 
-| id | es | en | pt |
-|---|---|---|---|
-| `quarterstaff` | Bastón | Quarterstaff | Bordão |
-| `dagger` | Daga | Dagger | Adaga |
-| `club` | Garrote | Club | Clava |
-| `greatclub` | Gran clava | Greatclub | Clava Grande |
-| `handaxe` | Hacha de mano | Handaxe | Machadinha |
-| `sickle` | Hoz | Sickle | Foice Curta |
-| `javelin` | Jabalina | Javelin | Azagaia |
-| `spear` | Lanza | Spear | Lança |
-| `light_hammer` | Martillo ligero | Light Hammer | Martelo Leve |
-| `mace` | Maza | Mace | Maça |
-| `shortbow` | Arco corto | Shortbow | Arco Curto |
-| `light_crossbow` | Ballesta ligera | Light Crossbow | Besta Leve |
-| `dart` | Dardo | Dart | Dardo |
-| `sling` | Honda | Sling | Funda |
-| `halberd` | Alabarda | Halberd | Alabarda |
-| `longbow` | Arco largo | Longbow | Arco Longo |
-| `scimitar` | Cimitarra | Scimitar | Cimitarra |
-| `shortsword` | Espada corta | Shortsword | Espada Curta |
-| `longsword` | Espada larga | Longsword | Espada Longa |
-| `rapier` | Estoque | Rapier | Rapieira |
-| `greataxe` | Gran hacha | Greataxe | Machado Grande |
-| `battleaxe` | Hacha de batalla | Battleaxe | Machado de Batalha |
-| `whip` | Látigo | Whip | Chicote |
-| `greatsword` | Mandoble | Greatsword | Espada Grande |
-| `flail` | Mangual | Flail | Mangual |
-| `warhammer` | Martillo de guerra | Warhammer | Martelo de Guerra |
+Las 38 de la SRD 5.2.1, en el orden de su tabla. Los nombres en español son los oficiales de la SRD 5.1 (las que no
+existen ahí, Mosquete y Pistola, son traducción propia). `WEAPONS` (`packages/rules/src/tables.ts`) tiene un
+subconjunto con estos mismos nombres; el resto solo existe en la Forja, y su id es el que tendría en `WEAPONS`
+(`stats.rules_id` solo va en las que están).
+
+| id | es | en | pt | sección | en `WEAPONS`/`ARMOR` |
+|---|---|---|---|---|---|
+| `club` | Garrote | Club | Clava | `simple_melee` | sí |
+| `dagger` | Daga | Dagger | Adaga | `simple_melee` | sí |
+| `greatclub` | Garrote grande | Greatclub | Clava Grande | `simple_melee` | sí |
+| `handaxe` | Hacha de mano | Handaxe | Machadinha | `simple_melee` | sí |
+| `javelin` | Jabalina | Javelin | Azagaia | `simple_melee` | sí |
+| `light_hammer` | Martillo ligero | Light Hammer | Martelo Leve | `simple_melee` | sí |
+| `mace` | Maza | Mace | Maça | `simple_melee` | sí |
+| `quarterstaff` | Bastón | Quarterstaff | Bordão | `simple_melee` | sí |
+| `sickle` | Hoz | Sickle | Foice Curta | `simple_melee` | sí |
+| `spear` | Lanza | Spear | Lança | `simple_melee` | sí |
+| `dart` | Dardo | Dart | Dardo | `simple_ranged` | sí |
+| `light_crossbow` | Ballesta ligera | Light Crossbow | Besta Leve | `simple_ranged` | sí |
+| `shortbow` | Arco corto | Shortbow | Arco Curto | `simple_ranged` | sí |
+| `sling` | Honda | Sling | Funda | `simple_ranged` | sí |
+| `battleaxe` | Hacha de guerra | Battleaxe | Machado de Batalha | `martial_melee` | sí |
+| `flail` | Mangual | Flail | Mangual | `martial_melee` | sí |
+| `glaive` | Guja | Glaive | Glaive | `martial_melee` | — |
+| `greataxe` | Hacha a dos manos | Greataxe | Machado Grande | `martial_melee` | sí |
+| `greatsword` | Espadón | Greatsword | Espada Grande | `martial_melee` | sí |
+| `halberd` | Alabarda | Halberd | Alabarda | `martial_melee` | sí |
+| `lance` | Lanza de caballería | Lance | Lança de Montaria | `martial_melee` | — |
+| `longsword` | Espada larga | Longsword | Espada Longa | `martial_melee` | sí |
+| `maul` | Maza a dos manos | Maul | Malho | `martial_melee` | — |
+| `morningstar` | Lucero del alba | Morningstar | Maça Estrela | `martial_melee` | — |
+| `pike` | Pica | Pike | Pique | `martial_melee` | — |
+| `rapier` | Estoque | Rapier | Rapieira | `martial_melee` | sí |
+| `scimitar` | Cimitarra | Scimitar | Cimitarra | `martial_melee` | sí |
+| `shortsword` | Espada corta | Shortsword | Espada Curta | `martial_melee` | sí |
+| `trident` | Tridente | Trident | Tridente | `martial_melee` | — |
+| `warhammer` | Martillo de guerra | Warhammer | Martelo de Guerra | `martial_melee` | sí |
+| `war_pick` | Pico de guerra | War Pick | Picareta de Guerra | `martial_melee` | — |
+| `whip` | Látigo | Whip | Chicote | `martial_melee` | sí |
+| `blowgun` | Cerbatana | Blowgun | Zarabatana | `martial_ranged` | — |
+| `hand_crossbow` | Ballesta de mano | Hand Crossbow | Besta de Mão | `martial_ranged` | — |
+| `heavy_crossbow` | Ballesta pesada | Heavy Crossbow | Besta Pesada | `martial_ranged` | — |
+| `longbow` | Arco largo | Longbow | Arco Longo | `martial_ranged` | sí |
+| `musket` | Mosquete | Musket | Mosquete | `martial_ranged` | — |
+| `pistol` | Pistola | Pistol | Pistola | `martial_ranged` | — |
 
 #### Armaduras
 
-| id | es | en | pt |
-|---|---|---|---|
-| `padded` | Acolchada | Padded Armor | Acolchoada |
-| `leather` | Cuero | Leather Armor | Couro |
-| `studded_leather` | Cuero tachonado | Studded Leather Armor | Couro Batido |
-| `hide` | Pieles | Hide Armor | Gibão de Peles |
-| `chain_shirt` | Camisote de mallas | Chain Shirt | Camisão de Malha |
-| `scale_mail` | Cota de escamas | Scale Mail | Brunea |
-| `breastplate` | Coraza | Breastplate | Peitoral |
-| `half_plate` | Media armadura | Half Plate Armor | Meia-Armadura |
-| `ring_mail` | Cota de anillas | Ring Mail | Cota de Anéis |
-| `chain_mail` | Cota de mallas | Chain Mail | Cota de Malha |
-| `splint` | Bandas | Splint Armor | Cota de Talas |
-| `plate` | Placas | Plate Armor | Armadura de Placas |
+Las 13 de la SRD 5.2.1. `ARMOR` tiene las 12 que no son el escudo, con estos mismos nombres.
+
+| id | es | en | pt | sección | en `WEAPONS`/`ARMOR` |
+|---|---|---|---|---|---|
+| `padded` | Armadura acolchada | Padded Armor | Armadura Acolchoada | `light` | sí |
+| `leather` | Armadura de cuero | Leather Armor | Armadura de Couro | `light` | sí |
+| `studded_leather` | Armadura de cuero tachonado | Studded Leather Armor | Armadura de Couro Batido | `light` | sí |
+| `hide` | Armadura de pieles | Hide Armor | Gibão de Peles | `medium` | sí |
+| `chain_shirt` | Camisa de malla | Chain Shirt | Camisão de Malha | `medium` | sí |
+| `scale_mail` | Cota de escamas | Scale Mail | Brunea | `medium` | sí |
+| `breastplate` | Coraza | Breastplate | Peitoral | `medium` | sí |
+| `half_plate` | Media armadura | Half Plate Armor | Meia-Armadura | `medium` | sí |
+| `ring_mail` | Cota guarnecida | Ring Mail | Cota de Anéis | `heavy` | sí |
+| `chain_mail` | Cota de malla | Chain Mail | Cota de Malha | `heavy` | sí |
+| `splint` | Armadura de bandas | Splint Armor | Cota de Talas | `heavy` | sí |
+| `plate` | Armadura de placas | Plate Armor | Armadura de Placas | `heavy` | sí |
+| `shield` | Escudo | Shield | Escudo | `shield` | — |
 
 #### Velocidades (bloque de monstruo)
 
@@ -489,7 +559,8 @@ Tokens: `--pergamino` → `--parchment` · `--papel` → `--paper` · `--aguada`
 `--tinta-media` → `--ink-medium` · `--tinta-suave` → `--ink-soft` · `--sepia` igual · `--acento` → `--oxblood` ·
 `--acento-hover` → `--oxblood-hover` · `--crema` → `--cream` (utilidades: `bg-paper`, `text-ink`, `text-oxblood`…).
 Fuentes de next/font: `--fuente-bodoni/garamond/courier` → `--typeface-bodoni/garamond/courier`.
-Utilidades propias: `rotulo` → `eyebrow` · `ficha-texto` → `mono-caps` · `display` igual.
+Utilidades propias: `rotulo` → `eyebrow` → `typed-label` · `ficha-texto` → `mono-caps` → `typed` · `display` igual. (Las dos primeras dejaron
+de ir en mayúsculas espaciadas: hoy son Courier en minúsculas, y ya no van como rótulo suelto arriba de un título.)
 `--container-compendio` → `--container-compendium`.
 
 `Card`: prop `superficie` → `surface` (`"torn" | "wash" | "plain"`), clases `superficie-rasgado/aguada` →

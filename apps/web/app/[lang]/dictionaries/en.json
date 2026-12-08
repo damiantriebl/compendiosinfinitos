@@ -18,8 +18,6 @@
     "notAffiliated": "Not affiliated with Wizards of the Coast; Dungeons & Dragons is their trademark."
   },
   "tomes": {
-    "openTome": "Open tome",
-    "featured": "Main tome",
     "generateWithAi": "Generate with AI",
     "blankSheet": "Blank sheet",
     "characters": {
@@ -54,18 +52,15 @@
     }
   },
   "home": {
-    "eyebrow": "General index",
     "titleTop": "Compendios",
     "titleBottom": "Infinitos",
     "lede": "Create your character and look up the tomes during play.",
     "createCharacter": "Create character",
     "openTomes": "Explore the tomes",
     "tomesTitle": "The tomes",
-    "tomesEyebrow": "Five tomes, one compendium",
     "bestiaryTitle": "From the bestiary",
     "allCreatures": "See all creatures",
     "openEntry": "Open entry",
-    "plate": "Creature illustration",
     "lamplighter": {
       "name": "Lamplighter",
       "tags": [
@@ -74,19 +69,19 @@
         "Active at dusk"
       ],
       "description": "She lights the lanterns at crossroads no one remembers anymore. Whoever follows her light always arrives, though not always where they meant to go.",
-      "note": "She won't attack if greeted by her trade. She'll take oil, a wick or a story in exchange for pointing the way; she lies once to every traveler, and never says when."
+      "note": "She won't attack if greeted by her trade. She'll take oil, a wick or a story in exchange for pointing the way; she lies once to every traveler, and never says when.",
+      "portraitAlt": "The Lamplighter: a woman in a tattered cloak holding a lit lantern aloft"
     },
     "ashwalker": {
       "name": "Ashwalker",
-      "tag": "Greater beast · Salt flats",
+      "tag": "Greater beast, salt flats",
       "description": "It walks across the salt without leaving a trace. Caravans leave fresh water at the cairns so it won't follow them.",
       "note": "It sees through the trembling of the ground, not with its eyes. To it, whoever stands still is part of the landscape."
     },
     "sample": {
       "caption": "Character sheet",
-      "portrait": "Portrait",
       "name": "Elia of the Ash",
-      "subtitle": "Ranger · Level 3",
+      "subtitle": "Ranger, level 3",
       "abilities": [
         "STR",
         "DEX",
@@ -95,7 +90,6 @@
         "WIS",
         "CHA"
       ],
-      "traits": "Traits",
       "gear": "Equipment",
       "items": [
         "Longbow",
@@ -105,7 +99,6 @@
     }
   },
   "tome": {
-    "eyebrow": "Tome",
     "comingSoon": "Coming soon",
     "comingSoonText": "This tome is still being written. Here you'll be able to create and save:",
     "back": "Back to the tomes"
@@ -134,7 +127,6 @@
   "characters": {
     "title": "Characters",
     "description": "Generate characters for your tabletop game, each with a complete character sheet.",
-    "eyebrow": "Main tome",
     "lede": "Characters of any class for your table: describe who you need and the compendium fills in their sheet. You can also fill it in by hand.",
     "blankSheet": "Blank sheet",
     "save": "Save",
@@ -143,7 +135,6 @@
     "viewInLibrary": "View in your library",
     "generateWithAi": "Generate with AI",
     "drawer": {
-      "eyebrow": "Generator",
       "title": "New character",
       "description": "Tell us who you are looking for. Anything left on “Let the AI decide” gets made up.",
       "keepTitle": "Whatever is already on the sheet stays.",
@@ -221,7 +212,6 @@
   "library": {
     "title": "Library",
     "description": "Everything you saved in the compendium, ready to open, edit or share.",
-    "eyebrow": "Your collection",
     "lede": "What you saved in the compendium: open it to keep editing, or share a link with your table.",
     "emptyTitle": "Nothing saved yet",
     "emptyText": "Create a character and press “Save”: it will show up here.",
@@ -230,7 +220,8 @@
       "character": "Character",
       "spell": "Spell",
       "feat": "Feat",
-      "herb": "Herbarium"
+      "herb": "Herbarium",
+      "forge": "Forge"
     },
     "level": "level {n}",
     "updated": "Edited {date}",
@@ -252,7 +243,6 @@
     "retry": "Try again"
   },
   "shared": {
-    "eyebrow": "Shared sheet",
     "description": "A character sheet shared from Compendios Infinitos.",
     "readOnly": "Read only: this sheet belongs to someone else.",
     "cta": "Create your own character"
@@ -372,6 +362,7 @@
     "apply": "Filter",
     "clear": "Clear",
     "count": "{n} spells",
+    "countOne": "1 spell",
     "cantrips": "Cantrips",
     "emptyTitle": "No spell matches",
     "emptyText": "Try another name or remove a filter.",
@@ -402,6 +393,7 @@
     "apply": "Filter",
     "clear": "Clear",
     "count": "{n} feats",
+    "countOne": "1 feat",
     "emptyTitle": "No feat matches",
     "emptyText": "Try another name or remove a filter.",
     "mine": "Yours",
@@ -431,6 +423,7 @@
     "apply": "Filter",
     "clear": "Clear",
     "count": "{n} entries",
+    "countOne": "1 entry",
     "emptyTitle": "No entry matches",
     "emptyText": "Try another name or remove a filter.",
     "mine": "Yours",
@@ -457,6 +450,83 @@
     "spellsLine": "The SRD, the community and yours",
     "herbarium": "Herbarium",
     "herbariumLine": "Poisons, potions and oils"
+  },
+  "forge": {
+    "label": "Forge sections",
+    "tabs": {
+      "weapon": {
+        "name": "Weapons",
+        "line": "Swords, bows and crossbows",
+        "title": "Forge weapons",
+        "lede": "The SRD weapons, the ones the community published and yours, with their damage, properties and mastery. Star your favorites.",
+        "placeholder": "Greatsword…"
+      },
+      "armor": {
+        "name": "Armor",
+        "line": "Leather, mail, plate and shields",
+        "title": "Forge armor",
+        "lede": "Light, medium and heavy armor, and the shield: the AC they give, the Strength they ask for and how long they take to don.",
+        "placeholder": "Chain Mail…"
+      },
+      "magic": {
+        "name": "Magic items",
+        "line": "Rings, wands, staffs and wonders",
+        "title": "Forge magic items",
+        "lede": "Rings, rods, staffs, wands, scrolls, enchanted weapons and armor, and wondrous items, with their rarity and attunement.",
+        "placeholder": "Bag of Holding…"
+      },
+      "trinket": {
+        "name": "Trinkets",
+        "line": "A hundred oddities for your pocket",
+        "title": "Forge trinkets",
+        "lede": "The SRD's hundred trinkets, one for each number on the d100, and the ones you write: what turns up at the bottom of a backpack.",
+        "placeholder": "Goblin hand…"
+      },
+      "gear": {
+        "name": "Nonmagical items",
+        "line": "Gear, tools, mounts and ships",
+        "title": "Forge nonmagical items",
+        "lede": "Adventuring gear, ammunition, spellcasting focuses, packs, tools, mounts, tack, vehicles and ships, with their cost and weight.",
+        "placeholder": "Rope…"
+      }
+    },
+    "search": "Search by name",
+    "sectionLabel": "Section",
+    "anySection": "All sections",
+    "rarityLabel": "Rarity",
+    "anyRarity": "All rarities",
+    "attunementLabel": "Attunement",
+    "anyAttunement": "With or without attunement",
+    "attunementOptions": {
+      "si": "Requires attunement",
+      "no": "No attunement"
+    },
+    "apply": "Filter",
+    "clear": "Clear",
+    "count": "{n} items",
+    "countOne": "1 item",
+    "emptyTitle": "No item matches",
+    "emptyText": "Try another name or remove a filter.",
+    "mine": "Yours",
+    "apiDown": "The Forge isn't responding right now. Try again in a while.",
+    "retry": "Retry",
+    "originLabel": "Origin",
+    "origins": {
+      "todos": "All",
+      "srd": "SRD",
+      "comunidad": "Community",
+      "favoritos": "My favorites",
+      "mios": "Mine"
+    },
+    "community": "Community",
+    "star": "Star «{name}»",
+    "unstar": "Unstar «{name}»",
+    "starCount": "{n} stars",
+    "starFailed": "The star couldn't be saved. Try again.",
+    "signInForOrigin": "Your favorites and your items are saved in your account: sign in to see them.",
+    "potionsBefore": "Potions aren't here: they live in the ",
+    "potionsLink": "Herbarium",
+    "potionsAfter": ", with the poisons and the oils."
   },
   "cards": {
     "newSpell": "New spell",
@@ -565,6 +635,195 @@
       "legendary": "Legendary",
       "varies": "Varies"
     },
-    "nameSeparators": "The name can’t have commas, semicolons or line breaks: in the sheet’s equipment, each comma separates an item."
+    "nameSeparators": "The name can’t have commas, semicolons or line breaks: in the sheet’s equipment, each comma separates an item.",
+    "forge": {
+      "kind": "Forge",
+      "new": "New item",
+      "edit": "Edit item",
+      "categories": {
+        "weapon": "Weapon",
+        "armor": "Armor",
+        "magic": "Magic item",
+        "trinket": "Trinket",
+        "gear": "Nonmagical item"
+      },
+      "section": "Section",
+      "sections": {
+        "weapon": {
+          "simple_melee": "Simple melee weapons",
+          "simple_ranged": "Simple ranged weapons",
+          "martial_melee": "Martial melee weapons",
+          "martial_ranged": "Martial ranged weapons"
+        },
+        "armor": {
+          "light": "Light armor",
+          "medium": "Medium armor",
+          "heavy": "Heavy armor",
+          "shield": "Shields"
+        },
+        "magic": {
+          "armor": "Armor",
+          "weapon": "Weapons",
+          "ring": "Rings",
+          "rod": "Rods",
+          "scroll": "Scrolls",
+          "staff": "Staffs",
+          "wand": "Wands",
+          "wondrous": "Wondrous items"
+        },
+        "trinket": {
+          "trinket": "Trinkets"
+        },
+        "gear": {
+          "adventuring_gear": "Adventuring gear",
+          "ammunition": "Ammunition",
+          "focus": "Spellcasting focuses",
+          "pack": "Equipment packs",
+          "tool": "Tools",
+          "mount": "Mounts",
+          "vehicle": "Tack and vehicles",
+          "ship": "Ships"
+        }
+      },
+      "items": {
+        "weapon": {
+          "simple_melee": "Simple Melee Weapon",
+          "simple_ranged": "Simple Ranged Weapon",
+          "martial_melee": "Martial Melee Weapon",
+          "martial_ranged": "Martial Ranged Weapon"
+        },
+        "armor": {
+          "light": "Light Armor",
+          "medium": "Medium Armor",
+          "heavy": "Heavy Armor",
+          "shield": "Shield"
+        },
+        "magic": {
+          "armor": "Armor",
+          "weapon": "Weapon",
+          "ring": "Ring",
+          "rod": "Rod",
+          "scroll": "Scroll",
+          "staff": "Staff",
+          "wand": "Wand",
+          "wondrous": "Wondrous Item"
+        },
+        "trinket": {
+          "trinket": "Trinket"
+        },
+        "gear": {
+          "adventuring_gear": "Adventuring Gear",
+          "ammunition": "Ammunition",
+          "focus": "Spellcasting Focus",
+          "pack": "Equipment Pack",
+          "tool": "Tool",
+          "mount": "Mount",
+          "vehicle": "Tack or Vehicle",
+          "ship": "Ship"
+        }
+      },
+      "feminine": [],
+      "rarity": "Rarity",
+      "noRarity": "No rarity",
+      "rarities": {
+        "common": "Common",
+        "uncommon": "Uncommon",
+        "rare": "Rare",
+        "very_rare": "Very rare",
+        "legendary": "Legendary",
+        "artifact": "Artifact",
+        "varies": "Varies"
+      },
+      "rarityLine": {
+        "common": "Common",
+        "uncommon": "Uncommon",
+        "rare": "Rare",
+        "very_rare": "Very Rare",
+        "legendary": "Legendary",
+        "artifact": "Artifact",
+        "varies": "Rarity Varies"
+      },
+      "rarityLineFeminine": {
+        "common": "Common",
+        "uncommon": "Uncommon",
+        "rare": "Rare",
+        "very_rare": "Very Rare",
+        "legendary": "Legendary",
+        "artifact": "Artifact",
+        "varies": "Rarity Varies"
+      },
+      "kindWithRarity": "{kind}, {rarity}",
+      "attunement": "Requires attunement",
+      "attunementBy": "By whom",
+      "attunementByPlaceholder": "by a Wizard",
+      "baseItem": "Base item",
+      "baseItemPlaceholder": "Any Sword",
+      "cost": "Cost",
+      "coin": "Coin",
+      "coins": {
+        "gp": "gp",
+        "sp": "sp",
+        "cp": "cp"
+      },
+      "costValue": "{n} {coin}",
+      "weight": "Weight",
+      "weightLabel": "Weight in lb",
+      "weightValue": "{n} lb",
+      "damage": "Damage",
+      "damageType": "Damage type",
+      "damageValue": "{dice} {type}",
+      "mastery": "Mastery",
+      "noMastery": "No mastery",
+      "masteries": {
+        "cleave": "Cleave",
+        "graze": "Graze",
+        "nick": "Nick",
+        "push": "Push",
+        "sap": "Sap",
+        "slow": "Slow",
+        "topple": "Topple",
+        "vex": "Vex"
+      },
+      "properties": "Properties",
+      "noProperties": "None",
+      "propertyData": "{name} ({data})",
+      "ammo": "Ammunition",
+      "ammoTypes": {
+        "arrow": "Arrow",
+        "bolt": "Bolt",
+        "bullet": "Bullet",
+        "needle": "Needle"
+      },
+      "rangeNormal": "Normal range in ft",
+      "rangeLong": "Long range in ft",
+      "rangeValue": "Range {normal}/{long} ft",
+      "rangeInvalid": "The normal range can't be longer than the long range.",
+      "versatileDice": "Two-handed damage",
+      "unlessMounted": "unless mounted",
+      "ac": "AC",
+      "acShield": "AC bonus",
+      "acValues": {
+        "light": "{n} + Dex modifier",
+        "medium": "{n} + Dex modifier (max 2)",
+        "heavy": "{n}",
+        "shield": "+{n}"
+      },
+      "acShort": "AC {ac}",
+      "strength": "Minimum Strength",
+      "stealthDisadvantage": "Stealth Disadvantage",
+      "columnName": "Name",
+      "columnStrength": "Strength",
+      "columnStealth": "Stealth",
+      "strengthValue": "Str {n}",
+      "stealthDisadvantageShort": "Disadvantage",
+      "emptyCell": "—",
+      "donDoff": "Don / Doff",
+      "donDoffTimes": {
+        "light": "1 Minute / 1 Minute",
+        "medium": "5 Minutes / 1 Minute",
+        "heavy": "10 Minutes / 5 Minutes",
+        "shield": "Utilize action"
+      }
+    }
   }
 }

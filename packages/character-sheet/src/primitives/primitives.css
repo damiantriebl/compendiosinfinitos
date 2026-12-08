@@ -627,6 +627,73 @@
 .sheet-catalog__add[aria-expanded="true"] {
   opacity: 1;
 }
+/* La tabla de armas llena: el botón queda, apagado. */
+.sheet-catalog__add:disabled {
+  opacity: 0.25;
+}
+
+/* Mismo círculo que el «+», con otro dibujo: una hoja para el herbolario y un yunque para la Forja. */
+.sheet-catalog__add--herb::before,
+.sheet-catalog__add--forge::before {
+  background: var(--sheet-ink);
+}
+.sheet-catalog__add--herb::before {
+  inset: 18% 26%;
+  transform: rotate(35deg);
+  clip-path: polygon(50% 0, 78% 16%, 94% 42%, 90% 68%, 70% 88%, 54% 96%, 54% 100%, 46% 100%, 46% 96%, 30% 88%, 10% 68%, 6% 42%, 22% 16%);
+}
+.sheet-catalog__add--forge::before {
+  inset: 24% 14% 20%;
+  /* Cara plana con el cuerno a la izquierda, cintura y pie. */
+  clip-path: polygon(0 12%, 100% 12%, 100% 36%, 76% 46%, 64% 54%, 64% 72%, 86% 82%, 86% 100%, 14% 100%, 14% 82%, 36% 72%, 36% 54%, 24% 46%, 6% 32%);
+}
+
+/* «Armadura» bajo la CA: el nombre de la armadura puesta; con buscador, un botón que abre la Forja. */
+.sheet-armor {
+  position: absolute;
+  box-sizing: border-box;
+  display: block;
+  margin: 0;
+  padding: 0 calc(1 * var(--sheet-pt));
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
+  font: inherit;
+  font-size: calc(4.4 * var(--sheet-pt));
+  font-weight: 600;
+  line-height: calc(5.6 * var(--sheet-pt));
+  color: var(--sheet-ink);
+  background: transparent;
+  border: 0;
+}
+button.sheet-armor {
+  cursor: pointer;
+  border-radius: calc(1 * var(--sheet-pt));
+}
+button.sheet-armor:hover,
+button.sheet-armor:focus-visible,
+button.sheet-armor[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--sheet-focus) 60%, transparent);
+}
+.sheet-armor--empty {
+  font-weight: 500;
+  font-style: italic;
+  color: var(--sheet-line);
+}
+
+/* Una acción del panel de búsqueda que no es un resultado («Sin armadura»). */
+.sheet-catalog-dialog__action {
+  justify-self: start;
+  padding: 0;
+  font: inherit;
+  font-size: 0.85em;
+  color: var(--sheet-ink);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
 
 /* «Ver» al final del nombre de un conjuro: un libro abierto, tenue hasta que se apunta. */
 .sheet-catalog__view {
@@ -714,7 +781,8 @@
   .sheet-class-popover,
   .sheet-catalog__add,
   .sheet-catalog__view,
-  .sheet-catalog-popover {
+  .sheet-catalog-popover,
+  .sheet-armor--empty {
     display: none;
   }
   .sheet-class-field {

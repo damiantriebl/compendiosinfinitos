@@ -5,10 +5,12 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { cardParam } from "../../../lib/cards";
+import { cardParam, unknownKind } from "../../../lib/cards";
+import { forgeTabPath } from "../../../lib/forge";
 import { KIND_ROUTES, listLibrary, type CharacterDetails, type LibraryItem, type LibraryKind } from "../../../lib/library";
 import { TOMES, type TomeId } from "../_compendium/tomes";
 import { getDictionary, getLocale, pageMetadata, type Dictionary } from "../dictionaries";
+import { itemKind } from "../forge/forge-format";
 import { ItemActions } from "./item-actions";
 
 /** De a cuántas se muestran. "Ver más" suma otra tanda (`?n=`), hasta el máximo de la API (100). */
@@ -28,29 +30,49 @@ function describeCharacter({ species, class_ids, level }: CharacterDetails, loca
   return `${speciesName} · ${classNames}, ${dict.level.replace("{n}", String(level))}`;
 }
 
-/** Una línea bajo el título: especie y clases, nivel y escuela de un conjuro, o categoría de una dote o del herbolario. */
+/**
+ * Una línea bajo el título: especie y clases, nivel y escuela de un conjuro, categoría de una dote o del herbolario, o
+ * qué es un objeto de la Forja («Arma marcial cuerpo a cuerpo»).
+ */
 function describeItem(item: LibraryItem, locale: Locale, dict: Dictionary) {
   const cards = dict.cards;
-  if (item.kind === "character") return describeCharacter(item.details, locale, dict.library);
-  if (item.kind === "spell") {
-    const { level, school } = item.details;
-    const levelText = level === 0 ? cards.cantrip : cards.levelN.replace("{n}", String(level));
-    return `${levelText} · ${cards.schools[school as keyof typeof cards.schools] ?? school}`;
+  switch (item.kind) {
+    case "character":
+      return describeCharacter(item.details, locale, dict.library);
+    case "spell": {
+      const { level, school } = item.details;
+      const levelText = level === 0 ? cards.cantrip : cards.levelN.replace("{n}", String(level));
+      return `${levelText} · ${cards.schools[school as keyof typeof cards.schools] ?? school}`;
+    }
+    case "feat":
+      return cards.categories[item.details.category as keyof typeof cards.categories] ?? item.details.category;
+    case "herb":
+      return cards.herbCategories[item.details.category as keyof typeof cards.herbCategories] ?? item.details.category;
+    case "forge":
+      return itemKind(item.details.category, item.details.section, cards.forge);
+    default:
+      return unknownKind(item);
   }
-  if (item.kind === "herb") {
-    return cards.herbCategories[item.details.category as keyof typeof cards.herbCategories] ?? item.details.category;
-  }
-  return cards.categories[item.details.category as keyof typeof cards.categories] ?? item.details.category;
 }
 
-/** Dónde se abre: el personaje en su hoja; una tarjeta, en Arcana abierta para leerla (ahí está «Editar»). */
+/**
+ * Dónde se abre: el personaje en su hoja; una tarjeta, en su tomo abierta para leerla (ahí está «Editar»). Un objeto de
+ * la Forja, en la pestaña de su categoría.
+ */
 function itemHref(item: LibraryItem, locale: Locale) {
   if (item.kind === "character") return href(locale, `${KIND_ROUTES.character.page}/${item.id}`);
-  return `${href(locale, KIND_ROUTES[item.kind].page)}?${VIEW_PARAM[locale]}=${cardParam(item.kind, item.id)}`;
+  const page = item.kind === "forge" ? forgeTabPath(item.details.category) : KIND_ROUTES[item.kind].page;
+  return `${href(locale, page)}?${VIEW_PARAM[locale]}=${cardParam(item.kind, item.id)}`;
 }
 
 /** El tomo de cada tipo: de ahí sale el ícono de la tarjeta. */
-const KIND_TOME: Record<LibraryKind, TomeId> = { character: "characters", spell: "arcana", feat: "feats", herb: "herbarium" };
+const KIND_TOME: Record<LibraryKind, TomeId> = {
+  character: "characters",
+  spell: "arcana",
+  feat: "feats",
+  herb: "herbarium",
+  forge: "forge",
+};
 const kindIcon = (kind: LibraryKind) => TOMES.find((t) => t.id === KIND_TOME[kind])?.icon;
 
 function ItemCard({ item, locale, dict: fullDict }: { item: LibraryItem; locale: Locale; dict: Dictionary }) {
@@ -64,9 +86,9 @@ function ItemCard({ item, locale, dict: fullDict }: { item: LibraryItem; locale:
           <div className="flex w-full items-center justify-between gap-3">
             <span className="flex items-center gap-2.5">
               <span className="block size-9 text-ink">{kindIcon(item.kind)}</span>
-              <span className="eyebrow text-ink-soft">{dict.kinds[item.kind]}</span>
+              <span className="typed-label text-ink-soft">{dict.kinds[item.kind]}</span>
             </span>
-            {item.shared && <span className="eyebrow text-oxblood">{dict.shared}</span>}
+            {item.shared && <span className="typed-label text-oxblood">{dict.shared}</span>}
           </div>
           <CardTitle className="text-[28px]">
             <Link href={openHref} className="text-ink no-underline hover:text-oxblood">
@@ -74,7 +96,7 @@ function ItemCard({ item, locale, dict: fullDict }: { item: LibraryItem; locale:
             </Link>
           </CardTitle>
           <CardDescription>{describeItem(item, locale, fullDict)}</CardDescription>
-          <p className="mono-caps m-0 text-ink-soft">{dict.updated.replace("{date}", updated)}</p>
+          <p className="typed-label m-0 font-normal text-ink-soft">{dict.updated.replace("{date}", updated)}</p>
         </CardHeader>
         <CardFooter className="pt-4">
           <ItemActions
@@ -111,7 +133,6 @@ export default async function LibraryPage({ searchParams }: PageProps<"/[lang]/l
   return (
     <main className="ci-container pt-12">
       <div className="flex max-w-[60ch] flex-col items-start gap-3 pb-8">
-        <span className="eyebrow text-ink-soft">{dict.eyebrow}</span>
         <h1 className="display ci-h2">{dict.title}</h1>
         <p className="m-0 text-[19px] leading-snug text-pretty">{dict.lede}</p>
       </div>

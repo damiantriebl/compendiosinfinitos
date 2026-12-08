@@ -34,10 +34,25 @@ Funciones de `@repo/i18n` que se usan acá: `parsePath`, `canonicalizePath`, `lo
 | `/sheet/dev/abilities` | `/es/hoja/dev/atributos` | `/en/sheet/dev/abilities` | `/pt/ficha/dev/atributos` |
 | `/sheet/dev/header` | `/es/hoja/dev/cabecera` | `/en/sheet/dev/header` | `/pt/ficha/dev/cabecalho` |
 | `/forge` | `/es/forja` | `/en/forge` | `/pt/forja` |
+| `/forge/armor` | `/es/forja/armaduras` | `/en/forge/armor` | `/pt/forja/armaduras` |
+| `/forge/magic-items` | `/es/forja/objetos-magicos` | `/en/forge/magic-items` | `/pt/forja/itens-magicos` |
+| `/forge/trinkets` | `/es/forja/baratijas` | `/en/forge/trinkets` | `/pt/forja/bugigangas` |
+| `/forge/gear` | `/es/forja/objetos-no-magicos` | `/en/forge/gear` | `/pt/forja/itens-comuns` |
 | `/herbarium` | `/es/herbolario` | `/en/herbarium` | `/pt/herbario` |
 | `/arcana` | `/es/arcana` | `/en/arcana` | `/pt/arcana` |
 | `/feats` | `/es/dotes` | `/en/feats` | `/pt/talentos` |
 | `/bestiary` | `/es/bestiario` | `/en/bestiary` | `/pt/bestiario` |
+
+Las cuatro pestañas de la Forja que no son Armas son subcarpetas de `forge/`: `/forja` es la de armas.
+
+:::warning Un segmento traducido no se repite dentro de un idioma
+`SEGMENTS` (en `packages/i18n/src/routes.ts`) se traduce segmento por segmento, y para leer una URL se usa un mapa por
+idioma de segmento traducido → canónico (`TO_CANONICAL`), sin mirar en qué carpeta está. Si dos canónicos se
+tradujeran igual en el mismo idioma, uno pisaría al otro. Entre idiomas sí pueden coincidir (`armaduras` es `armor` en
+`es` y en `pt`). Los segmentos van además sin tildes ni mayúsculas (`objetos-magicos`), para que la URL no dependa de
+cómo se codifiquen. Lo controla el test `never repeats a translated segment within a locale, and writes them without
+accents` de `packages/i18n/src/i18n.test.ts`.
+:::
 
 El segmento `dev` no está en la tabla `SEGMENTS`, así que queda igual en los tres idiomas. Los segmentos viejos del tomo "Civiles" (`civiles`, `civis`, `civilians`) se leen como `characters` en cualquier idioma, para que los links viejos sigan andando.
 
@@ -127,7 +142,7 @@ La cookie se escribe en cualquier respuesta con prefijo, no solo cuando se usa e
 
 ### Por qué no hay segmento dinámico `[tome]`
 
-Los tomos son carpetas estáticas (`forge/`, `herbarium/`, `arcana/`, `bestiary/`) que comparten `_compendium/tome-page.tsx`. Con un `[tome]` al lado de `sign-in`, el router de Next, al precargar, confundía `/es/ingresar` (que el proxy reescribe a `/es/sign-in`) con `/es/[tome]` y pedía un tomo inexistente. Ver [Layout y componentes](./layout-components.md).
+Los tomos son carpetas estáticas (`forge/`, `herbarium/`, `arcana/`, `feats/`, `bestiary/`): los que todavía no tienen contenido usan `_compendium/tome-page.tsx`, y los que sí, su propia página (la Forja, una por pestaña). Con un `[tome]` al lado de `sign-in`, el router de Next, al precargar, confundía `/es/ingresar` (que el proxy reescribe a `/es/sign-in`) con `/es/[tome]` y pedía un tomo inexistente. Ver [Layout y componentes](./layout-components.md).
 
 ## `app/[lang]/layout.tsx`: el layout raíz
 
@@ -196,6 +211,8 @@ Los tres archivos tienen 425 líneas y exactamente las mismas claves. El tipo `D
 | `signIn` | Formulario de ingreso | `sign-in/page.tsx` y `sign-in-form.tsx` |
 | `characters` | Página de personajes, drawer del generador (`drawer`, con `drawer.stages`: lo que muestra el encabezado mientras genera; `drawer.equipment`, `drawer.backstory` y `drawer.extendedHint`: los selects de equipo y largo de la historia y su aviso de la tercera hoja) y rótulos de opciones (`options.setting`, `options.disposition`, `options.age`, `options.equipment`, `options.backstory`, `options.tone`) | `characters/page.tsx` y `characters.tsx` |
 | `sheetDev` | Títulos de las páginas de desarrollo, valores de ejemplo (`sample`) y rótulos del muestrario (`primitives`) | `sheet/primitives/page.tsx`, `sheet/dev/*` |
+| `forge` | Las páginas de la Forja: `tabs` (por categoría: nombre, renglón, título, bajada y placeholder de la búsqueda), los filtros, la lista y el aviso de las pociones (`potionsBefore`, `potionsLink`, `potionsAfter`) | `forge/forge-page.tsx` |
+| `cards.forge` | La tarjeta de un objeto: categorías, secciones (`sections` en plural para los títulos, `items` en singular para «Forja · Anillo»), rarezas, monedas, unidades, daño, propiedades, dominio, CA y tiempos de ponerse y quitarse. `feminine` lista las secciones de género femenino, para concordar la rareza («Vara, rara») | `card-view.tsx`, `forge-form.tsx`, `forge-format.ts`, `library/page.tsx` |
 
 Los textos con huecos usan `{clave}` (`"Éxito {n}"`) y se completan con `fill` de `_compendium/fill.ts`.
 

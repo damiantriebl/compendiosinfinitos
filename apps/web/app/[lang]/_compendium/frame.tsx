@@ -3,7 +3,6 @@ import { buttonVariants } from "@repo/ui/components/button";
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@repo/ui/components/card";
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { getDictionary, getLocale } from "../dictionaries";
 import { AccountLink } from "./account-link";
 import { Waves } from "./decorations";
@@ -42,23 +41,24 @@ export async function Header() {
         <Seal />
         <HeaderBar>
           <Brand size="large" />
-          <nav aria-label={dict.header.tomesNav} className="ci-nav flex flex-wrap items-center gap-x-4.5">
+          <nav aria-label={dict.header.tomesNav} className="ci-nav flex flex-wrap items-center gap-x-6">
             {TOMES.map((t) => (
               <Link key={t.id} href={href(locale, `/${t.id}`)} className={buttonVariants({ variant: "nav", size: "inline" })}>
                 {dict.tomes[t.id].name}
               </Link>
             ))}
           </nav>
+          {/* Primero los links de texto, después los botones; la acción principal cierra la fila. */}
           <div className="ci-header__actions">
-            <LanguageSwitcher locale={locale} label={dict.header.language} />
-            <Link href={`${href(locale, "/characters")}?${GENERATE_PARAM[locale]}`} className={buttonVariants()}>
-              {dict.header.createCharacter}
-            </Link>
             <Link href={href(locale, "/arcana")} className={buttonVariants({ variant: "nav", size: "inline" })}>
               {dict.header.spells}
             </Link>
             <LibraryLink href={href(locale, "/library")} label={dict.header.library} />
+            <LanguageSwitcher locale={locale} label={dict.header.language} />
             <AccountLink href={href(locale, "/sign-in")} signInLabel={dict.header.signIn} accountLabel={dict.header.account} />
+            <Link href={`${href(locale, "/characters")}?${GENERATE_PARAM[locale]}`} className={buttonVariants()}>
+              {dict.header.createCharacter}
+            </Link>
           </div>
         </HeaderBar>
       </div>
@@ -89,30 +89,32 @@ export async function Footer() {
   );
 }
 
-export async function TomeCard({ tome }: { tome: Tome }) {
+/**
+ * Los tomos como el índice de un libro: una fila por tomo, con su ícono, el nombre, la línea de puntos y de qué trata.
+ * Toda la fila es el link. El `<ol>` va sin números: el orden es el del menú, no una secuencia.
+ */
+export async function TomeIndex({ tomes, labelledBy }: { tomes: Tome[]; labelledBy: string }) {
   const [locale, dict] = await Promise.all([getLocale(), getDictionary()]);
-  const text = dict.tomes[tome.id];
   return (
-    <Link href={href(locale, `/${tome.id}`)} className="ci-tome block text-ink no-underline" style={{ "--tilt": tome.tilt } as CSSProperties}>
-      <Card className="h-full px-6 py-6">
-        <div className="flex items-start gap-5">
-          <span className="block size-16 shrink-0 text-ink">{tome.icon}</span>
-          <CardHeader className="min-w-0 flex-1">
-            <CardTitle className="flex items-baseline justify-between gap-3 text-[clamp(22px,2vw,28px)] uppercase">
-              {text.name}
-              <span aria-hidden="true" className="ci-tome__arrow">→</span>
-            </CardTitle>
-            <CardDescription>{text.description}</CardDescription>
-            {/* Para lectores de pantalla; a la vista lo dice la flecha. */}
-            <span className="sr-only">{dict.tomes.openTome}</span>
-          </CardHeader>
-        </div>
-      </Card>
-    </Link>
+    <ol aria-labelledby={labelledBy} className="ci-index">
+      {tomes.map((tome) => {
+        const text = dict.tomes[tome.id];
+        return (
+          <li key={tome.id}>
+            <Link href={href(locale, `/${tome.id}`)} className="ci-index__row">
+              <span className="ci-index__icon">{tome.icon}</span>
+              <span className="ci-index__name">{text.name}</span>
+              <span aria-hidden="true" className="ci-index__leader" />
+              <span className="ci-index__about">{text.description}</span>
+            </Link>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
-/** Tarjeta grande del tomo principal, a todo el ancho y con sus dos acciones. */
+/** Tarjeta grande del tomo principal, con sus dos acciones. */
 export async function FeaturedTomeCard({ tome }: { tome: Tome }) {
   const [locale, dict] = await Promise.all([getLocale(), getDictionary()]);
   const text = dict.tomes[tome.id];
@@ -122,7 +124,6 @@ export async function FeaturedTomeCard({ tome }: { tome: Tome }) {
       <div className="flex h-full flex-col gap-6">
         <span className="block size-24 shrink-0 text-ink">{tome.icon}</span>
         <CardHeader className="min-w-0 flex-1">
-          <span className="eyebrow text-oxblood">{dict.tomes.featured}</span>
           <CardTitle className="text-[clamp(36px,4vw,52px)] uppercase">
             <Link href={path} className="text-ink no-underline hover:text-oxblood">
               {text.name}

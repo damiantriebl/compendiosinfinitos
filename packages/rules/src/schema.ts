@@ -28,6 +28,8 @@ const numbersBy = (names: readonly string[], max: number, description: string): 
 const DICE = { type: "string", pattern: "^\\d{1,2}d\\d{1,3}$", description: "Dados: \"2d6\"." };
 const ability = (description?: string) => oneOfEnum(ABILITIES, description);
 const trait = obj({ name: str(), desc: str() }, ["name"]);
+/** Referencia a una tarjeta de la Forja (`docs/specs/forge.md`). El generador no la ve (`apps/api/agents/schemas.py`). */
+const forgeRef = (description: string) => obj({ forge: { type: "integer", minimum: 1 } }, ["forge"], description);
 
 const base = (): Record<string, Schema> => ({
   v: { const: PAYLOAD_VERSION, description: "Versión del formato." },
@@ -68,15 +70,16 @@ export function characterPayloadSchema(): Schema {
           oneOfEnum(keys(WEAPONS)),
           obj({ name: str(), dice: DICE, dmg: oneOfEnum(keys(DAMAGE_TYPES)), props: list(oneOfEnum(keys(WEAPON_PROPERTIES))) },
             ["name", "dice", "dmg"], "Arma fuera de tabla."),
+          forgeRef("Arma de la Forja."),
         ],
       }),
-      armor: oneOfEnum(keys(ARMOR)),
+      armor: { anyOf: [oneOfEnum(keys(ARMOR)), forgeRef("Armadura de la Forja.")] },
       shield: { type: "boolean" },
       tools: list(str()),
       langs: list(str()),
-      // Texto, o una referencia con tipo a una tarjeta: `{ "herb": 3 }`. Con el tipo, un equipo mezclado puede sumar
-      // otras tablas (`{ "forge": 7 }`) sin migrar personajes; un entero pelado no diría de qué tabla es.
-      gear: list({ anyOf: [obj({ herb: { type: "integer", minimum: 1 } }, ["herb"], "Entrada del herbolario."), str()] }),
+      // Texto, o una referencia con tipo a una tarjeta: `{ "herb": 3 }`, `{ "forge": 7 }`. Con el tipo, el equipo mezcla
+      // tablas sin migrar personajes; un entero pelado no diría de qué tabla es.
+      gear: list({ anyOf: [obj({ herb: { type: "integer", minimum: 1 } }, ["herb"], "Entrada del herbolario."), forgeRef("Objeto de la Forja."), str()] }),
       traits: list(trait, "Rasgos propios. Los de especie no: salen de la tabla."),
       feats: list({ anyOf: [{ type: "integer", minimum: 1, description: "Id de la base." }, obj({ name: str(), desc: str() }, ["name"], "Dote homebrew.")] }),
       spells: list({

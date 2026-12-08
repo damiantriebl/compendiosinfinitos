@@ -18,8 +18,6 @@
     "notAffiliated": "Sin afiliación con Wizards of the Coast; Dungeons & Dragons es marca registrada suya."
   },
   "tomes": {
-    "openTome": "Abrir tomo",
-    "featured": "Tomo principal",
     "generateWithAi": "Generar con IA",
     "blankSheet": "Hoja en blanco",
     "characters": {
@@ -54,18 +52,15 @@
     }
   },
   "home": {
-    "eyebrow": "Índice general",
     "titleTop": "Compendios",
     "titleBottom": "Infinitos",
     "lede": "Creá tu personaje y consultá los tomos durante la partida.",
     "createCharacter": "Crear personaje",
     "openTomes": "Explorar los tomos",
     "tomesTitle": "Los tomos",
-    "tomesEyebrow": "Cinco tomos, un compendio",
     "bestiaryTitle": "Del bestiario",
     "allCreatures": "Ver todas las criaturas",
     "openEntry": "Abrir ficha",
-    "plate": "Ilustración de la criatura",
     "lamplighter": {
       "name": "Farolera",
       "tags": [
@@ -74,19 +69,19 @@
         "Activa al anochecer"
       ],
       "description": "Enciende los faroles de los cruces que ya nadie recuerda. Quien sigue su luz siempre llega, aunque no adonde quería.",
-      "note": "No ataca si se la saluda por su oficio. Acepta aceite, mecha o una historia a cambio de señalar el camino; miente una vez por viajero, y nunca avisa cuál."
+      "note": "No ataca si se la saluda por su oficio. Acepta aceite, mecha o una historia a cambio de señalar el camino; miente una vez por viajero, y nunca avisa cuál.",
+      "portraitAlt": "La Farolera: mujer de capa raída que sostiene en alto un farol encendido"
     },
     "ashwalker": {
       "name": "Cenizo",
-      "tag": "Bestia mayor · Salinas",
+      "tag": "Bestia mayor, salinas",
       "description": "Camina sobre la sal sin dejar huella. Las caravanas le dejan agua dulce en los mojones para que no las siga.",
       "note": "Ve por el temblor del suelo, no por los ojos. Quien se queda quieto es, para él, parte del paisaje."
     },
     "sample": {
       "caption": "Hoja de personaje",
-      "portrait": "Retrato",
       "name": "Elia del Fresno",
-      "subtitle": "Exploradora · Nivel 3",
+      "subtitle": "Exploradora, nivel 3",
       "abilities": [
         "FUE",
         "DES",
@@ -95,7 +90,6 @@
         "SAB",
         "CAR"
       ],
-      "traits": "Rasgos",
       "gear": "Equipo",
       "items": [
         "Arco largo",
@@ -105,7 +99,6 @@
     }
   },
   "tome": {
-    "eyebrow": "Tomo",
     "comingSoon": "En preparación",
     "comingSoonText": "Este tomo todavía se está escribiendo. Acá vas a poder crear y guardar:",
     "back": "Volver a los tomos"
@@ -134,7 +127,6 @@
   "characters": {
     "title": "Personajes",
     "description": "Generá personajes para tu mesa de rol, con su hoja de personaje completa.",
-    "eyebrow": "Tomo principal",
     "lede": "Personajes de cualquier clase para tu mesa: describí a quién necesitás y el compendio completa su hoja. También podés llenarla a mano.",
     "blankSheet": "Hoja en blanco",
     "save": "Guardar",
@@ -143,7 +135,6 @@
     "viewInLibrary": "Ver en tu biblioteca",
     "generateWithAi": "Generar con IA",
     "drawer": {
-      "eyebrow": "Generador",
       "title": "Nuevo personaje",
       "description": "Contá a quién buscás. Lo que dejes en «Que lo decida la IA» se inventa.",
       "keepTitle": "Lo que ya está en la ficha se queda.",
@@ -221,7 +212,6 @@
   "library": {
     "title": "Biblioteca",
     "description": "Todo lo que guardaste en el compendio, listo para abrir, editar o compartir.",
-    "eyebrow": "Tu colección",
     "lede": "Lo que guardaste en el compendio: abrilo para seguir editándolo o compartí un link con tu mesa.",
     "emptyTitle": "Todavía no guardaste nada",
     "emptyText": "Creá un personaje y apretá «Guardar»: va a aparecer acá.",
@@ -230,7 +220,8 @@
       "character": "Personaje",
       "spell": "Conjuro",
       "feat": "Dote",
-      "herb": "Herbolario"
+      "herb": "Herbolario",
+      "forge": "Forja"
     },
     "level": "nivel {n}",
     "updated": "Editado el {date}",
@@ -252,7 +243,6 @@
     "retry": "Reintentar"
   },
   "shared": {
-    "eyebrow": "Hoja compartida",
     "description": "Una hoja de personaje compartida desde Compendios Infinitos.",
     "readOnly": "Solo lectura: la hoja es de otra persona.",
     "cta": "Creá tu propio personaje"
@@ -274,7 +264,7 @@
       "speciesTraits": "Visión en la oscuridad 18 m.\nAscendencia feérica.\nTrance.",
       "feats": "Alerta\nIniciado en la magia (clérigo)",
       "weapons": "Armas sencillas",
-      "tools": "Útiles de caligrafía"
+      "tools": "Suministros de calígrafo"
     },
     "primitives": {
       "showcase": "Muestrario de primitivas",
@@ -372,6 +362,7 @@
     "apply": "Filtrar",
     "clear": "Limpiar",
     "count": "{n} conjuros",
+    "countOne": "1 conjuro",
     "cantrips": "Trucos",
     "emptyTitle": "Ningún conjuro coincide",
     "emptyText": "Probá con otro nombre o sacá algún filtro.",
@@ -402,6 +393,7 @@
     "apply": "Filtrar",
     "clear": "Limpiar",
     "count": "{n} dotes",
+    "countOne": "1 dote",
     "emptyTitle": "Ninguna dote coincide",
     "emptyText": "Probá con otro nombre o sacá algún filtro.",
     "mine": "Tuya",
@@ -431,6 +423,7 @@
     "apply": "Filtrar",
     "clear": "Limpiar",
     "count": "{n} entradas",
+    "countOne": "1 entrada",
     "emptyTitle": "Ninguna entrada coincide",
     "emptyText": "Probá con otro nombre o sacá algún filtro.",
     "mine": "Tuya",
@@ -457,6 +450,83 @@
     "spellsLine": "La SRD, la comunidad y los tuyos",
     "herbarium": "Herbolario",
     "herbariumLine": "Venenos, pociones y ungüentos"
+  },
+  "forge": {
+    "label": "Secciones de la Forja",
+    "tabs": {
+      "weapon": {
+        "name": "Armas",
+        "line": "Espadas, arcos y ballestas",
+        "title": "Armas de la Forja",
+        "lede": "Las armas de la SRD, las que publicó la comunidad y las tuyas, con su daño, sus propiedades y su dominio. Marcá tus favoritas con la estrella.",
+        "placeholder": "Espadón…"
+      },
+      "armor": {
+        "name": "Armaduras",
+        "line": "De cuero, de malla, de placas y escudos",
+        "title": "Armaduras de la Forja",
+        "lede": "Armaduras ligeras, medias y pesadas, y el escudo: la CA que dan, la Fuerza que piden y cuánto tardás en ponértelas.",
+        "placeholder": "Cota de malla…"
+      },
+      "magic": {
+        "name": "Objetos mágicos",
+        "line": "Anillos, varitas, bastones y maravillas",
+        "title": "Objetos mágicos de la Forja",
+        "lede": "Anillos, varas, bastones, varitas, pergaminos, armas y armaduras encantadas y objetos maravillosos, con su rareza y su sintonización.",
+        "placeholder": "Bolsa de contención…"
+      },
+      "trinket": {
+        "name": "Baratijas",
+        "line": "Cien rarezas para el bolsillo",
+        "title": "Baratijas de la Forja",
+        "lede": "Las cien baratijas de la SRD, una por cada número del d100, y las que escribas vos: lo que aparece en el fondo de una mochila.",
+        "placeholder": "Mano de goblin…"
+      },
+      "gear": {
+        "name": "Objetos no mágicos",
+        "line": "Equipo, herramientas, monturas y barcos",
+        "title": "Objetos no mágicos de la Forja",
+        "lede": "Equipo de aventurero, munición, canalizadores, paquetes, herramientas, monturas, arreos, vehículos y barcos, con su precio y su peso.",
+        "placeholder": "Cuerda…"
+      }
+    },
+    "search": "Buscar por nombre",
+    "sectionLabel": "Sección",
+    "anySection": "Todas las secciones",
+    "rarityLabel": "Rareza",
+    "anyRarity": "Todas las rarezas",
+    "attunementLabel": "Sintonización",
+    "anyAttunement": "Con o sin sintonización",
+    "attunementOptions": {
+      "si": "Requiere sintonización",
+      "no": "Sin sintonización"
+    },
+    "apply": "Filtrar",
+    "clear": "Limpiar",
+    "count": "{n} objetos",
+    "countOne": "1 objeto",
+    "emptyTitle": "Ningún objeto coincide",
+    "emptyText": "Probá con otro nombre o sacá algún filtro.",
+    "mine": "Tuyo",
+    "apiDown": "La Forja no responde ahora. Probá de nuevo en un rato.",
+    "retry": "Reintentar",
+    "originLabel": "Origen",
+    "origins": {
+      "todos": "Todos",
+      "srd": "SRD",
+      "comunidad": "Comunidad",
+      "favoritos": "Mis favoritos",
+      "mios": "Míos"
+    },
+    "community": "Comunidad",
+    "star": "Marcar «{name}» como favorito",
+    "unstar": "Quitar «{name}» de favoritos",
+    "starCount": "{n} favoritos",
+    "starFailed": "No se pudo guardar la estrella. Probá de nuevo.",
+    "signInForOrigin": "Tus favoritos y tus objetos se guardan en tu cuenta: ingresá para verlos.",
+    "potionsBefore": "Las pociones no están acá: viven en el ",
+    "potionsLink": "Herbolario",
+    "potionsAfter": ", con los venenos y los ungüentos."
   },
   "cards": {
     "newSpell": "Nuevo conjuro",
@@ -559,12 +629,206 @@
     },
     "rarities": {
       "common": "Común",
-      "uncommon": "Poco común",
+      "uncommon": "Infrecuente",
       "rare": "Rara",
       "very_rare": "Muy rara",
       "legendary": "Legendaria",
       "varies": "Variable"
     },
-    "nameSeparators": "El nombre no puede tener comas, punto y coma ni saltos de línea: en el equipo de la hoja, cada coma separa un objeto."
+    "nameSeparators": "El nombre no puede tener comas, punto y coma ni saltos de línea: en el equipo de la hoja, cada coma separa un objeto.",
+    "forge": {
+      "kind": "Forja",
+      "new": "Nuevo objeto",
+      "edit": "Editar objeto",
+      "categories": {
+        "weapon": "Arma",
+        "armor": "Armadura",
+        "magic": "Objeto mágico",
+        "trinket": "Baratija",
+        "gear": "Objeto no mágico"
+      },
+      "section": "Sección",
+      "sections": {
+        "weapon": {
+          "simple_melee": "Armas sencillas cuerpo a cuerpo",
+          "simple_ranged": "Armas sencillas a distancia",
+          "martial_melee": "Armas marciales cuerpo a cuerpo",
+          "martial_ranged": "Armas marciales a distancia"
+        },
+        "armor": {
+          "light": "Armaduras ligeras",
+          "medium": "Armaduras medias",
+          "heavy": "Armaduras pesadas",
+          "shield": "Escudos"
+        },
+        "magic": {
+          "armor": "Armaduras",
+          "weapon": "Armas",
+          "ring": "Anillos",
+          "rod": "Varas",
+          "scroll": "Pergaminos",
+          "staff": "Bastones",
+          "wand": "Varitas",
+          "wondrous": "Objetos maravillosos"
+        },
+        "trinket": {
+          "trinket": "Baratijas"
+        },
+        "gear": {
+          "adventuring_gear": "Equipo de aventurero",
+          "ammunition": "Munición",
+          "focus": "Canalizadores",
+          "pack": "Paquetes de equipo",
+          "tool": "Herramientas",
+          "mount": "Monturas",
+          "vehicle": "Arreos y vehículos",
+          "ship": "Barcos"
+        }
+      },
+      "items": {
+        "weapon": {
+          "simple_melee": "Arma sencilla cuerpo a cuerpo",
+          "simple_ranged": "Arma sencilla a distancia",
+          "martial_melee": "Arma marcial cuerpo a cuerpo",
+          "martial_ranged": "Arma marcial a distancia"
+        },
+        "armor": {
+          "light": "Armadura ligera",
+          "medium": "Armadura media",
+          "heavy": "Armadura pesada",
+          "shield": "Escudo"
+        },
+        "magic": {
+          "armor": "Armadura",
+          "weapon": "Arma",
+          "ring": "Anillo",
+          "rod": "Vara",
+          "scroll": "Pergamino",
+          "staff": "Bastón",
+          "wand": "Varita",
+          "wondrous": "Objeto maravilloso"
+        },
+        "trinket": {
+          "trinket": "Baratija"
+        },
+        "gear": {
+          "adventuring_gear": "Equipo de aventurero",
+          "ammunition": "Munición",
+          "focus": "Canalizador",
+          "pack": "Paquete de equipo",
+          "tool": "Herramienta",
+          "mount": "Montura",
+          "vehicle": "Arreo o vehículo",
+          "ship": "Barco"
+        }
+      },
+      "feminine": [
+        "armor",
+        "weapon",
+        "rod",
+        "wand"
+      ],
+      "rarity": "Rareza",
+      "noRarity": "Sin rareza",
+      "rarities": {
+        "common": "Común",
+        "uncommon": "Infrecuente",
+        "rare": "Raro",
+        "very_rare": "Muy raro",
+        "legendary": "Legendario",
+        "artifact": "Artefacto",
+        "varies": "Varía"
+      },
+      "rarityLine": {
+        "common": "común",
+        "uncommon": "infrecuente",
+        "rare": "raro",
+        "very_rare": "muy raro",
+        "legendary": "legendario",
+        "artifact": "artefacto",
+        "varies": "rareza variable"
+      },
+      "rarityLineFeminine": {
+        "common": "común",
+        "uncommon": "infrecuente",
+        "rare": "rara",
+        "very_rare": "muy rara",
+        "legendary": "legendaria",
+        "artifact": "artefacto",
+        "varies": "rareza variable"
+      },
+      "kindWithRarity": "{kind}, {rarity}",
+      "attunement": "Requiere sintonización",
+      "attunementBy": "Por quién",
+      "attunementByPlaceholder": "por un mago",
+      "baseItem": "Objeto base",
+      "baseItemPlaceholder": "Cualquier espada",
+      "cost": "Precio",
+      "coin": "Moneda",
+      "coins": {
+        "gp": "po",
+        "sp": "pp",
+        "cp": "pc"
+      },
+      "costValue": "{n} {coin}",
+      "weight": "Peso",
+      "weightLabel": "Peso en kg",
+      "weightValue": "{n} kg",
+      "damage": "Daño",
+      "damageType": "Tipo de daño",
+      "damageValue": "{dice} {type}",
+      "mastery": "Dominio",
+      "noMastery": "Sin dominio",
+      "masteries": {
+        "cleave": "hender",
+        "graze": "rozar",
+        "nick": "mellar",
+        "push": "empujar",
+        "sap": "debilitar",
+        "slow": "ralentizar",
+        "topple": "derribar",
+        "vex": "hostigar"
+      },
+      "properties": "Propiedades",
+      "noProperties": "Ninguna",
+      "propertyData": "{name} ({data})",
+      "ammo": "Munición",
+      "ammoTypes": {
+        "arrow": "flecha",
+        "bolt": "virote",
+        "bullet": "bala",
+        "needle": "aguja"
+      },
+      "rangeNormal": "Alcance normal en m",
+      "rangeLong": "Alcance largo en m",
+      "rangeValue": "alcance {normal}/{long} m",
+      "rangeInvalid": "El alcance normal no puede ser mayor que el largo.",
+      "versatileDice": "Daño a dos manos",
+      "unlessMounted": "salvo a caballo",
+      "ac": "CA",
+      "acShield": "Bono a la CA",
+      "acValues": {
+        "light": "{n} + mod. de Des",
+        "medium": "{n} + mod. de Des (máx. 2)",
+        "heavy": "{n}",
+        "shield": "+{n}"
+      },
+      "acShort": "CA {ac}",
+      "strength": "Fuerza mínima",
+      "stealthDisadvantage": "Desventaja en Sigilo",
+      "columnName": "Nombre",
+      "columnStrength": "Fuerza",
+      "columnStealth": "Sigilo",
+      "strengthValue": "FUE {n}",
+      "stealthDisadvantageShort": "Desventaja",
+      "emptyCell": "—",
+      "donDoff": "Ponerse / quitarse",
+      "donDoffTimes": {
+        "light": "1 minuto / 1 minuto",
+        "medium": "5 minutos / 1 minuto",
+        "heavy": "10 minutos / 5 minutos",
+        "shield": "Acción de Utilizar"
+      }
+    }
   }
 }

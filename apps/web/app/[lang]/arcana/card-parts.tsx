@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
  */
 
 /** El rótulo de máquina: mono, en mayúsculas y espaciado, como `<Label>` pero sin campo. */
-export const machineLabel = "font-mono text-[11px] leading-none font-bold tracking-[0.16em] text-ink-medium uppercase";
+export const machineLabel = "typed-label text-[12px] leading-none text-ink-medium";
 
 /** Una casilla de la grilla: rótulo de máquina arriba, el texto sobre la línea. */
 export function Cell({ label, htmlFor, children }: { label: string; htmlFor?: string; children: ReactNode }) {

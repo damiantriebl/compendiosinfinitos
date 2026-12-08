@@ -1,0 +1,714 @@
+{
+  "3186": {
+    "_en": "Sphere of Annihilation",
+    "names": {
+      "es": "Esfera de aniquilación",
+      "pt": "Esfera da Aniquilação"
+    },
+    "descriptions": {
+      "es": "Esta esfera negra de 60 cm de diámetro es un agujero en el multiverso, suspendida en el espacio y estabilizada por un campo mágico que la rodea.\n\nLa esfera aniquila toda la materia que atraviesa y toda la materia que la atraviesa a ella. Los artefactos son la excepción: salvo que un artefacto sea vulnerable al daño de una esfera de aniquilación, la atraviesa sin sufrir daño. Cualquier otra cosa que toque la esfera pero no quede envuelta y aniquilada del todo por ella sufre 8d10 de daño de fuerza.\n\nControlar la esfera. Una esfera de aniquilación permanece inmóvil hasta que alguien toma el control. Si estás a 18 m o menos de una esfera, podés usar una acción de Magia para hacer una prueba de Inteligencia (Conocimiento arcano) CD 25. Si la superás, controlás la esfera hasta el comienzo de tu próximo turno y, si estaba bajo el control de otra criatura, esa criatura pierde el control de la esfera. Si la fallás, la esfera se mueve 3 m hacia vos en línea recta.\n\nMientras controlás la esfera, podés usar una acción adicional para moverla en una dirección que elijas, hasta 1,5 m por cada punto de tu modificador de Inteligencia (mínimo 1,5 m). Cualquier criatura en cuyo espacio entre la esfera tiene que superar una tirada de salvación de Destreza CD 19 o la esfera la toca y sufre 8d10 de daño de fuerza. Una criatura que queda con 0 puntos de golpe por este daño es aniquilada: deja atrás sus pertenencias, pero ningún otro resto físico.\n\nInteracciones de la esfera. Si la esfera entra en contacto con un portal planar (como el que crea el conjuro Portal) o con un espacio extradimensional (como el de un agujero portátil), el DM determina al azar qué pasa con la tabla siguiente.\n\n| 1d100 | Resultado |\n| --- | --- |\n| 01–50 | La esfera se destruye. |\n| 51–85 | La esfera atraviesa el portal o entra en el espacio extradimensional. |\n| 86–00 | Una grieta espacial envía la esfera y cada criatura y objeto que esté a 54 m o menos de ella a un plano de existencia al azar. |",
+      "pt": "Esta esfera negra de 60 cm de diâmetro é um buraco no multiverso, que flutua no espaço e é estabilizada por um campo mágico que a envolve.\n\nA esfera oblitera toda a matéria pela qual passa e toda a matéria que passa por ela. Os artefatos são a exceção: a menos que um artefato seja suscetível a dano de uma esfera da aniquilação, ele atravessa a esfera ileso. Qualquer outra coisa que toque a esfera, mas não seja totalmente engolida e obliterada por ela, sofre 8d10 de dano de energia.\n\nControlar a Esfera. Uma esfera da aniquilação fica parada até que alguém assuma o controle dela. Se você estiver a até 18 m de uma esfera, pode usar uma ação de Magia para fazer um teste de Inteligência (Arcanismo) CD 25. Se passar, você controla a esfera até o início do seu próximo turno e, se ela estava sob o controle de outra criatura, essa criatura perde o controle da esfera. Se falhar, a esfera se move 3 m em linha reta na sua direção.\n\nEnquanto controla a esfera, você pode usar uma ação bônus para movê-la em uma direção à sua escolha, até 1,5 m para cada ponto do seu modificador de Inteligência (mínimo de 1,5 m). Qualquer criatura em cujo espaço a esfera entrar precisa passar em um teste de resistência de Destreza CD 19 ou é tocada por ela e sofre 8d10 de dano de energia. Uma criatura reduzida a 0 pontos de vida por esse dano é obliterada, deixando para trás seus pertences, mas nenhum outro resto físico.\n\nInterações da Esfera. Se a esfera entrar em contato com um portal planar (como o criado pela magia Portal) ou com um espaço extradimensional (como o interior de um buraco portátil), o Mestre determina ao acaso o que acontece usando a tabela a seguir.\n\n| 1d100 | Resultado |\n| --- | --- |\n| 01–50 | A esfera é destruída. |\n| 51–85 | A esfera atravessa o portal ou entra no espaço extradimensional. |\n| 86–00 | Uma fenda espacial envia a esfera e cada criatura e objeto a até 54 m dela para um plano de existência aleatório. |"
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3187": {
+    "_en": "Staff of Charming",
+    "names": {
+      "es": "Bastón del cautivador",
+      "pt": "Cajado do Encantamento"
+    },
+    "descriptions": {
+      "es": "Este bastón tiene 10 cargas. Mientras lo sostenés, podés usar cualquiera de sus propiedades:\n\nLanzar conjuro. Podés gastar 1 de las cargas del bastón para lanzar con él Hechizar persona, Orden imperiosa o Entender idiomas, usando tu CD de salvación de conjuros.\n\nReflejar encantamiento. Si superás una tirada de salvación contra un conjuro de encantamiento que te tiene como único objetivo, podés usar una reacción para gastar 1 carga del bastón y devolverle el conjuro a quien lo lanzó, como si vos lo hubieras lanzado.\n\nResistir encantamiento. Si fallás una tirada de salvación contra un conjuro de encantamiento que te tiene como único objetivo, podés convertir esa tirada fallida en un éxito. No podés volver a usar esta propiedad del bastón hasta el siguiente amanecer.\n\nRecuperar cargas. El bastón recupera 1d8 + 2 cargas gastadas cada día al amanecer. Si gastás la última carga, tirá 1d20. Con un 1, el bastón se desmorona hasta quedar hecho polvo y se destruye.",
+      "pt": "Este cajado tem 10 cargas. Enquanto o segura, você pode usar qualquer uma de suas propriedades:\n\nConjurar Magia. Você pode gastar 1 das cargas do cajado para conjurar com ele Enfeitiçar Pessoa, Comando ou Compreender Idiomas, usando a CD de resistência das suas magias.\n\nRefletir Encantamento. Se você passar em um teste de resistência contra uma magia de encantamento que tenha apenas você como alvo, pode usar uma reação para gastar 1 carga do cajado e voltar a magia contra quem a conjurou, como se você a tivesse conjurado.\n\nResistir a Encantamento. Se você falhar em um teste de resistência contra uma magia de encantamento que tenha apenas você como alvo, pode transformar a falha em um sucesso. Você não pode usar esta propriedade do cajado de novo até o próximo amanhecer.\n\nRecuperar Cargas. O cajado recupera 1d8 + 2 cargas gastas por dia ao amanhecer. Se você gastar a última carga, role 1d20. Com um 1, o cajado se desfaz em pó e é destruído."
+    },
+    "base_item": null,
+    "attunement_by": {
+      "es": "por un bardo, clérigo, druida, hechicero, brujo o mago",
+      "pt": "por um bardo, clérigo, druida, feiticeiro, bruxo ou mago"
+    }
+  },
+  "3188": {
+    "_en": "Staff of Fire",
+    "names": {
+      "es": "Bastón de fuego",
+      "pt": "Cajado de Fogo"
+    },
+    "descriptions": {
+      "es": "Mientras sostenés este bastón, tenés resistencia al daño de fuego.\n\nConjuros. El bastón tiene 10 cargas. Mientras lo sostenés, podés lanzar con él uno de los conjuros de la tabla siguiente, usando tu CD de salvación de conjuros. La tabla indica cuántas cargas tenés que gastar para lanzar el conjuro.\n\n| Conjuro | Costo en cargas |\n| --- | --- |\n| Manos ardientes | 1 |\n| Bola de fuego | 3 |\n| Muro de fuego | 4 |\n\nRecuperar cargas. El bastón recupera 1d6 + 4 cargas gastadas cada día al amanecer. Si gastás la última carga, tirá 1d20. Con un 1, el bastón se deshace en cenizas y se destruye.",
+      "pt": "Enquanto segura este cajado, você tem resistência a dano de fogo.\n\nMagias. O cajado tem 10 cargas. Enquanto o segura, você pode conjurar com ele uma das magias da tabela a seguir, usando a CD de resistência das suas magias. A tabela indica quantas cargas você precisa gastar para conjurar a magia.\n\n| Magia | Custo em Cargas |\n| --- | --- |\n| Mãos Flamejantes | 1 |\n| Bola de Fogo | 3 |\n| Muralha de Fogo | 4 |\n\nRecuperar Cargas. O cajado recupera 1d6 + 4 cargas gastas por dia ao amanhecer. Se você gastar a última carga, role 1d20. Com um 1, o cajado se desfaz em cinzas e é destruído."
+    },
+    "base_item": null,
+    "attunement_by": {
+      "es": "por un druida, hechicero, brujo o mago",
+      "pt": "por um druida, feiticeiro, bruxo ou mago"
+    }
+  },
+  "3189": {
+    "_en": "Staff of Frost",
+    "names": {
+      "es": "Bastón de escarcha",
+      "pt": "Cajado de Gelo"
+    },
+    "descriptions": {
+      "es": "Mientras sostenés este bastón, tenés resistencia al daño de frío.\n\nConjuros. El bastón tiene 10 cargas. Mientras lo sostenés, podés lanzar con él uno de los conjuros de la tabla siguiente, usando tu CD de salvación de conjuros. La tabla indica cuántas cargas tenés que gastar para lanzar el conjuro.\n\n| Conjuro | Costo en cargas |\n| --- | --- |\n| Cono de frío | 5 |\n| Nube de oscurecimiento | 1 |\n| Tormenta de hielo | 4 |\n| Muro de hielo | 4 |\n\nRecuperar cargas. El bastón recupera 1d6 + 4 cargas gastadas cada día al amanecer. Si gastás la última carga, tirá 1d20. Con un 1, el bastón se convierte en agua y se destruye.",
+      "pt": "Enquanto segura este cajado, você tem resistência a dano de frio.\n\nMagias. O cajado tem 10 cargas. Enquanto o segura, você pode conjurar com ele uma das magias da tabela a seguir, usando a CD de resistência das suas magias. A tabela indica quantas cargas você precisa gastar para conjurar a magia.\n\n| Magia | Custo em Cargas |\n| --- | --- |\n| Cone de Frio | 5 |\n| Névoa Obscurecente | 1 |\n| Tempestade de Gelo | 4 |\n| Muralha de Gelo | 4 |\n\nRecuperar Cargas. O cajado recupera 1d6 + 4 cargas gastas por dia ao amanhecer. Se você gastar a última carga, role 1d20. Com um 1, o cajado se transforma em água e é destruído."
+    },
+    "base_item": null,
+    "attunement_by": {
+      "es": "por un druida, hechicero, brujo o mago",
+      "pt": "por um druida, feiticeiro, bruxo ou mago"
+    }
+  },
+  "3190": {
+    "_en": "Staff of Healing",
+    "names": {
+      "es": "Bastón de curación",
+      "pt": "Cajado da Cura"
+    },
+    "descriptions": {
+      "es": "Este bastón tiene 10 cargas. Mientras lo sostenés, podés lanzar con él uno de los conjuros de la tabla siguiente, usando tu modificador de aptitud mágica. La tabla indica cuántas cargas tenés que gastar para lanzar el conjuro.\n\n| Conjuro | Costo en cargas |\n| --- | --- |\n| Curar heridas | 1 carga por nivel del conjuro (máximo 4, para un conjuro de nivel 4) |\n| Restablecimiento menor | 2 |\n| Curar heridas en masa | 5 |\n\nRecuperar cargas. El bastón recupera 1d6 + 4 cargas gastadas cada día al amanecer. Si gastás la última carga, tirá 1d20. Con un 1, el bastón se desvanece en un destello de luz y se pierde para siempre.",
+      "pt": "Este cajado tem 10 cargas. Enquanto o segura, você pode conjurar com ele uma das magias da tabela a seguir, usando o seu modificador de atributo de conjuração. A tabela indica quantas cargas você precisa gastar para conjurar a magia.\n\n| Magia | Custo em Cargas |\n| --- | --- |\n| Curar Ferimentos | 1 carga por nível da magia (máximo de 4, para uma magia de nível 4) |\n| Restauração Menor | 2 |\n| Curar Ferimentos em Massa | 5 |\n\nRecuperar Cargas. O cajado recupera 1d6 + 4 cargas gastas por dia ao amanhecer. Se você gastar a última carga, role 1d20. Com um 1, o cajado desaparece num clarão de luz, perdido para sempre."
+    },
+    "base_item": null,
+    "attunement_by": {
+      "es": "por un bardo, clérigo o druida",
+      "pt": "por um bardo, clérigo ou druida"
+    }
+  },
+  "3191": {
+    "_en": "Staff of Power",
+    "names": {
+      "es": "Bastón de poder",
+      "pt": "Cajado do Poder"
+    },
+    "descriptions": {
+      "es": "Este bastón tiene 20 cargas y se puede empuñar como un bastón mágico que otorga un bonificador de +2 a las tiradas de ataque y de daño hechas con él. Mientras lo sostenés, obtenés un bonificador de +2 a la clase de armadura, a las tiradas de salvación y a las tiradas de ataque de conjuros.\n\nConjuros. Mientras sostenés el bastón, podés lanzar con él uno de los conjuros de la tabla siguiente, usando tu CD de salvación de conjuros. La tabla indica cuántas cargas tenés que gastar para lanzar el conjuro.\n\n| Conjuro | Costo en cargas |\n| --- | --- |\n| Cono de frío | 5 |\n| Bola de fuego (versión de nivel 5) | 5 |\n| Globo de invulnerabilidad | 6 |\n| Inmovilizar monstruo | 5 |\n| Levitar | 2 |\n| Relámpago (versión de nivel 5) | 5 |\n| Proyectil mágico | 1 |\n| Rayo debilitador | 1 |\n| Muro de fuerza | 5 |\n\nRecuperar cargas. El bastón recupera 2d8 + 4 cargas gastadas cada día al amanecer. Si gastás la última carga, tirá 1d20. Con un 1, el bastón conserva su bonificador de +2 a las tiradas de ataque y de daño, pero pierde todas las demás propiedades. Con un 20, el bastón recupera 1d8 + 2 cargas.\n\nGolpe retributivo. Podés usar una acción de Magia para romper el bastón sobre la rodilla o contra una superficie sólida. El bastón se destruye y libera su magia en una explosión que llena una emanación de 9 m que sale de él. Tenés un 50 % de probabilidades de viajar al instante a un plano de existencia al azar y así evitar la explosión. Si no lográs evitar el efecto, sufrís un daño de fuerza igual a 16 veces la cantidad de cargas que tenía el bastón. Cada una de las demás criaturas que estén en el área hace una tirada de salvación de Destreza CD 17. Si la falla, una criatura sufre un daño de fuerza igual a 4 veces la cantidad de cargas del bastón. Si la supera, sufre la mitad del daño.",
+      "pt": "Este cajado tem 20 cargas e pode ser empunhado como um bordão mágico que concede +2 de bônus nas jogadas de ataque e de dano feitas com ele. Enquanto o segura, você recebe +2 de bônus na Classe de Armadura, nos testes de resistência e nas jogadas de ataque de magia.\n\nMagias. Enquanto segura o cajado, você pode conjurar com ele uma das magias da tabela a seguir, usando a CD de resistência das suas magias. A tabela indica quantas cargas você precisa gastar para conjurar a magia.\n\n| Magia | Custo em Cargas |\n| --- | --- |\n| Cone de Frio | 5 |\n| Bola de Fogo (versão de nível 5) | 5 |\n| Globo de Invulnerabilidade | 6 |\n| Imobilizar Monstro | 5 |\n| Levitação | 2 |\n| Relâmpago (versão de nível 5) | 5 |\n| Mísseis Mágicos | 1 |\n| Raio do Enfraquecimento | 1 |\n| Muralha de Energia | 5 |\n\nRecuperar Cargas. O cajado recupera 2d8 + 4 cargas gastas por dia ao amanhecer. Se você gastar a última carga, role 1d20. Com um 1, o cajado mantém o bônus de +2 nas jogadas de ataque e de dano, mas perde todas as outras propriedades. Com um 20, o cajado recupera 1d8 + 2 cargas.\n\nGolpe Retributivo. Você pode usar uma ação de Magia para quebrar o cajado no joelho ou contra uma superfície sólida. O cajado é destruído e libera sua magia em uma explosão que preenche uma emanação de 9 m a partir dele. Você tem 50% de chance de viajar instantaneamente para um plano de existência aleatório, evitando a explosão. Se não conseguir evitar o efeito, você sofre dano de energia igual a 16 vezes o número de cargas no cajado. Cada outra criatura na área faz um teste de resistência de Destreza CD 17. Se falhar, a criatura sofre dano de energia igual a 4 vezes o número de cargas no cajado. Se passar, sofre metade desse dano."
+    },
+    "base_item": null,
+    "attunement_by": {
+      "es": "por un hechicero, brujo o mago",
+      "pt": "por um feiticeiro, bruxo ou mago"
+    }
+  },
+  "3192": {
+    "_en": "Staff of Striking",
+    "names": {
+      "es": "Bastón de impacto",
+      "pt": "Cajado do Impacto"
+    },
+    "descriptions": {
+      "es": "Este bastón se puede empuñar como un bastón mágico que otorga un bonificador de +3 a las tiradas de ataque y de daño hechas con él.\n\nEl bastón tiene 10 cargas. Cuando impactás con un ataque cuerpo a cuerpo hecho con él, podés gastar hasta 3 cargas. Por cada carga que gastás, el objetivo sufre 1d6 de daño de fuerza adicional.\n\nRecuperar cargas. El bastón recupera 1d6 + 4 cargas gastadas cada día al amanecer. Si gastás la última carga, tirá 1d20. Con un 1, el bastón se convierte en un bastón no mágico.",
+      "pt": "Este cajado pode ser empunhado como um bordão mágico que concede +3 de bônus nas jogadas de ataque e de dano feitas com ele.\n\nO cajado tem 10 cargas. Quando você acerta um ataque corpo a corpo com ele, pode gastar até 3 cargas. Para cada carga gasta, o alvo sofre 1d6 de dano de energia extra.\n\nRecuperar Cargas. O cajado recupera 1d6 + 4 cargas gastas por dia ao amanhecer. Se você gastar a última carga, role 1d20. Com um 1, o cajado se torna um bordão não mágico."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3193": {
+    "_en": "Staff of Swarming Insects",
+    "names": {
+      "es": "Bastón de enjambre de insectos",
+      "pt": "Cajado do Enxame de Insetos"
+    },
+    "descriptions": {
+      "es": "Este bastón tiene 10 cargas.\n\nNube de insectos. Mientras sostenés el bastón, podés usar una acción de Magia y gastar 1 carga para que un enjambre de insectos voladores inofensivos llene una emanación de 9 m que sale de vos. Los insectos permanecen 10 minutos, y durante ese tiempo el área queda muy oscurecida para las criaturas que no seas vos. Un viento fuerte (como el que crea Ráfaga de viento) dispersa el enjambre y termina el efecto.\n\nConjuros. Mientras sostenés el bastón, podés lanzar con él uno de los conjuros de la tabla siguiente, usando tu CD de salvación de conjuros y tu modificador de ataque de conjuros. La tabla indica cuántas cargas tenés que gastar para lanzar el conjuro.\n\n| Conjuro | Costo en cargas |\n| --- | --- |\n| Insecto gigante | 4 |\n| Plaga de insectos | 5 |\n\nRecuperar cargas. El bastón recupera 1d6 + 4 cargas gastadas cada día al amanecer. Si gastás la última carga, tirá 1d20. Con un 1, un enjambre de insectos devora y destruye el bastón, y después se dispersa.",
+      "pt": "Este cajado tem 10 cargas.\n\nNuvem de Insetos. Enquanto segura o cajado, você pode usar uma ação de Magia e gastar 1 carga para fazer um enxame de insetos voadores inofensivos preencher uma emanação de 9 m a partir de você. Os insetos permanecem por 10 minutos, deixando a área fortemente obscurecida para as criaturas que não sejam você. Um vento forte (como o criado por Lufada de Vento) dispersa o enxame e encerra o efeito.\n\nMagias. Enquanto segura o cajado, você pode conjurar com ele uma das magias da tabela a seguir, usando a CD de resistência e o modificador de ataque das suas magias. A tabela indica quantas cargas você precisa gastar para conjurar a magia.\n\n| Magia | Custo em Cargas |\n| --- | --- |\n| Inseto Gigante | 4 |\n| Praga de Insetos | 5 |\n\nRecuperar Cargas. O cajado recupera 1d6 + 4 cargas gastas por dia ao amanhecer. Se você gastar a última carga, role 1d20. Com um 1, um enxame de insetos devora e destrói o cajado e depois se dispersa."
+    },
+    "base_item": null,
+    "attunement_by": {
+      "es": "por un bardo, clérigo, druida, hechicero, brujo o mago",
+      "pt": "por um bardo, clérigo, druida, feiticeiro, bruxo ou mago"
+    }
+  },
+  "3194": {
+    "_en": "Staff of the Magi",
+    "names": {
+      "es": "Bastón de los magos",
+      "pt": "Cajado dos Magos"
+    },
+    "descriptions": {
+      "es": "Este bastón tiene 50 cargas y se puede empuñar como un bastón mágico que otorga un bonificador de +2 a las tiradas de ataque y de daño hechas con él. Mientras lo sostenés, obtenés un bonificador de +2 a las tiradas de ataque de conjuros.\n\nAbsorción de conjuros. Mientras sostenés el bastón, tenés ventaja en las tiradas de salvación contra conjuros. Además, podés usar una reacción cuando otra criatura lanza un conjuro que te tiene como único objetivo. Si lo hacés, el bastón absorbe la magia del conjuro, anula su efecto y gana una cantidad de cargas igual al nivel del conjuro absorbido. Sin embargo, si eso lleva el total de cargas del bastón por encima de 50, el bastón explota como si hubieras activado su golpe retributivo (ver más abajo).\n\nConjuros. Mientras sostenés el bastón, podés lanzar con él uno de los conjuros de la tabla siguiente, usando tu CD de salvación de conjuros. La tabla indica cuántas cargas tenés que gastar para lanzar el conjuro.\n\n| Conjuro | Costo en cargas |\n| --- | --- |\n| Cerradura arcana | 0 |\n| Conjurar elemental | 7 |\n| Detectar magia | 0 |\n| Disipar magia | 3 |\n| Agrandar/reducir | 0 |\n| Bola de fuego (versión de nivel 7) | 7 |\n| Esfera de llamas | 2 |\n| Tormenta de hielo | 4 |\n| Invisibilidad | 2 |\n| Abrir | 2 |\n| Luz | 0 |\n| Relámpago (versión de nivel 7) | 7 |\n| Mano de mago | 0 |\n| Pasamuros | 5 |\n| Desplazamiento entre planos | 7 |\n| Protección contra el bien y el mal | 0 |\n| Telequinesis | 5 |\n| Muro de fuego | 4 |\n| Telaraña | 2 |\n\nRecuperar cargas. El bastón recupera 4d6 + 2 cargas gastadas cada día al amanecer. Si gastás la última carga, tirá 1d20. Con un 20, el bastón recupera 1d12 + 1 cargas.\n\nGolpe retributivo. Podés usar una acción de Magia para romper el bastón sobre la rodilla o contra una superficie sólida. El bastón se destruye y libera su magia en una explosión que llena una emanación de 9 m que sale de él. Tenés un 50 % de probabilidades de viajar al instante a un plano de existencia al azar y así evitar la explosión. Si no lográs evitar el efecto, sufrís un daño de fuerza igual a 16 veces la cantidad de cargas que tenía el bastón. Cada una de las demás criaturas que estén en el área hace una tirada de salvación de Destreza CD 17. Si la falla, una criatura sufre un daño de fuerza igual a 6 veces la cantidad de cargas del bastón. Si la supera, sufre la mitad del daño.",
+      "pt": "Este cajado tem 50 cargas e pode ser empunhado como um bordão mágico que concede +2 de bônus nas jogadas de ataque e de dano feitas com ele. Enquanto o segura, você recebe +2 de bônus nas jogadas de ataque de magia.\n\nAbsorção de Magia. Enquanto segura o cajado, você tem vantagem em testes de resistência contra magias. Além disso, você pode usar uma reação quando outra criatura conjura uma magia que tenha apenas você como alvo. Se fizer isso, o cajado absorve a magia, cancelando seu efeito e ganhando um número de cargas igual ao nível da magia absorvida. No entanto, se isso levar o total de cargas do cajado acima de 50, o cajado explode como se você tivesse ativado o seu Golpe Retributivo (veja abaixo).\n\nMagias. Enquanto segura o cajado, você pode conjurar com ele uma das magias da tabela a seguir, usando a CD de resistência das suas magias. A tabela indica quantas cargas você precisa gastar para conjurar a magia.\n\n| Magia | Custo em Cargas |\n| --- | --- |\n| Tranca Arcana | 0 |\n| Conjurar Elemental | 7 |\n| Detectar Magia | 0 |\n| Dissipar Magia | 3 |\n| Aumentar/Reduzir | 0 |\n| Bola de Fogo (versão de nível 7) | 7 |\n| Esfera Flamejante | 2 |\n| Tempestade de Gelo | 4 |\n| Invisibilidade | 2 |\n| Arrombar | 2 |\n| Luz | 0 |\n| Relâmpago (versão de nível 7) | 7 |\n| Mão Mágica | 0 |\n| Criar Passagem | 5 |\n| Viagem Planar | 7 |\n| Proteção contra o Bem e o Mal | 0 |\n| Telecinesia | 5 |\n| Muralha de Fogo | 4 |\n| Teia | 2 |\n\nRecuperar Cargas. O cajado recupera 4d6 + 2 cargas gastas por dia ao amanhecer. Se você gastar a última carga, role 1d20. Com um 20, o cajado recupera 1d12 + 1 cargas.\n\nGolpe Retributivo. Você pode usar uma ação de Magia para quebrar o cajado no joelho ou contra uma superfície sólida. O cajado é destruído e libera sua magia em uma explosão que preenche uma emanação de 9 m a partir dele. Você tem 50% de chance de viajar instantaneamente para um plano de existência aleatório, evitando a explosão. Se não conseguir evitar o efeito, você sofre dano de energia igual a 16 vezes o número de cargas no cajado. Cada outra criatura na área faz um teste de resistência de Destreza CD 17. Se falhar, a criatura sofre dano de energia igual a 6 vezes o número de cargas no cajado. Se passar, sofre metade desse dano."
+    },
+    "base_item": null,
+    "attunement_by": {
+      "es": "por un hechicero, brujo o mago",
+      "pt": "por um feiticeiro, bruxo ou mago"
+    }
+  },
+  "3195": {
+    "_en": "Staff of the Python",
+    "names": {
+      "es": "Bastón de la pitón",
+      "pt": "Cajado da Píton"
+    },
+    "descriptions": {
+      "es": "Como acción de Magia, podés arrojar este bastón para que caiga en un espacio desocupado a 3 m o menos de vos, y el bastón se convierte en una serpiente constrictora gigante en ese espacio. La serpiente está bajo tu control y comparte tu iniciativa: juega su turno justo después del tuyo.\n\nEn tus turnos, podés darle órdenes mentales a la serpiente (no requiere acción) si está a 18 m o menos de vos y no estás incapacitado. Decidís qué acción hace la serpiente y adónde se mueve durante su turno, o podés darle una orden general, como atacar a tus enemigos o vigilar un lugar. Si no le das órdenes, la serpiente se defiende.\n\nComo acción adicional, podés ordenarle a la serpiente que vuelva a su forma de bastón en el espacio que ocupa, y no podés volver a usar la propiedad del bastón durante 1 hora. Si la serpiente queda con 0 puntos de golpe, muere y vuelve a su forma de bastón; después el bastón se hace añicos y se destruye. Si la serpiente vuelve a su forma de bastón antes de perder todos sus puntos de golpe, los recupera todos.",
+      "pt": "Como uma ação de Magia, você pode arremessar este cajado para que ele caia em um espaço desocupado a até 3 m de você, fazendo-o se transformar em uma cobra constritora gigante nesse espaço. A cobra fica sob o seu controle e compartilha a sua contagem de iniciativa, agindo imediatamente depois de você.\n\nNo seu turno, você pode comandar mentalmente a cobra (não requer ação) se ela estiver a até 18 m de você e você não estiver incapacitado. Você decide qual ação a cobra realiza e para onde ela se move durante o turno dela, ou pode dar a ela uma ordem geral, como atacar seus inimigos ou guardar um local. Sem ordens suas, a cobra se defende.\n\nComo uma ação bônus, você pode ordenar que a cobra volte à forma de cajado no espaço em que está, e não pode usar a propriedade do cajado de novo por 1 hora. Se a cobra for reduzida a 0 pontos de vida, ela morre e volta à forma de cajado; o cajado então se despedaça e é destruído. Se a cobra voltar à forma de cajado antes de perder todos os seus pontos de vida, ela os recupera todos."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3196": {
+    "_en": "Staff of the Woodlands",
+    "names": {
+      "es": "Bastón de los bosques",
+      "pt": "Cajado da Floresta"
+    },
+    "descriptions": {
+      "es": "Este bastón tiene 6 cargas y se puede empuñar como un bastón mágico que otorga un bonificador de +2 a las tiradas de ataque y de daño hechas con él. Mientras lo sostenés, tenés un bonificador de +2 a las tiradas de ataque de conjuros.\n\nConjuros. Mientras sostenés el bastón, podés lanzar con él uno de los conjuros de la tabla siguiente, usando tu CD de salvación de conjuros. La tabla indica cuántas cargas tenés que gastar para lanzar el conjuro.\n\n| Conjuro | Costo en cargas |\n| --- | --- |\n| Encantar animal | 1 |\n| Despertar | 5 |\n| Piel robliza | 2 |\n| Localizar animales o plantas | 2 |\n| Pasar sin rastro | 2 |\n| Hablar con los animales | 1 |\n| Hablar con las plantas | 3 |\n| Muro de espinas | 6 |\n\nForma de árbol. Podés usar una acción de Magia para clavar un extremo del bastón en la tierra de un espacio desocupado y gastar 1 carga para transformar el bastón en un árbol sano. El árbol mide 18 m de alto, su tronco tiene 1,5 m de diámetro y sus ramas superiores se extienden en un radio de 6 m. El árbol parece normal, pero irradia un aura débil de magia de transmutación que se puede percibir con el conjuro Detectar magia. Mientras tocás el árbol, podés usar una acción de Magia para devolverle al bastón su forma normal. Cualquier criatura que esté en el árbol cae cuando el árbol vuelve a ser un bastón.\n\nRecuperar cargas. El bastón recupera 1d6 cargas gastadas cada día al amanecer. Si gastás la última carga, tirá 1d20. Con un 1, el bastón pierde sus propiedades y se convierte en un bastón no mágico.",
+      "pt": "Este cajado tem 6 cargas e pode ser empunhado como um bordão mágico que concede +2 de bônus nas jogadas de ataque e de dano feitas com ele. Enquanto o segura, você tem +2 de bônus nas jogadas de ataque de magia.\n\nMagias. Enquanto segura o cajado, você pode conjurar com ele uma das magias da tabela a seguir, usando a CD de resistência das suas magias. A tabela indica quantas cargas você precisa gastar para conjurar a magia.\n\n| Magia | Custo em Cargas |\n| --- | --- |\n| Amizade Animal | 1 |\n| Despertar | 5 |\n| Pele de Árvore | 2 |\n| Localizar Animais ou Plantas | 2 |\n| Passos sem Pegadas | 2 |\n| Falar com Animais | 1 |\n| Falar com Plantas | 3 |\n| Muralha de Espinhos | 6 |\n\nForma de Árvore. Você pode usar uma ação de Magia para fincar uma ponta do cajado na terra, em um espaço desocupado, e gastar 1 carga para transformar o cajado em uma árvore saudável. A árvore tem 18 m de altura e um tronco de 1,5 m de diâmetro, e seus galhos no topo se espalham em um raio de 6 m. A árvore parece comum, mas irradia uma aura tênue de magia de transmutação que pode ser percebida com a magia Detectar Magia. Enquanto toca a árvore, você pode usar uma ação de Magia para devolver o cajado à sua forma normal. Qualquer criatura que esteja na árvore cai quando ela volta a ser um cajado.\n\nRecuperar Cargas. O cajado recupera 1d6 cargas gastas por dia ao amanhecer. Se você gastar a última carga, role 1d20. Com um 1, o cajado perde suas propriedades e se torna um bordão não mágico."
+    },
+    "base_item": null,
+    "attunement_by": {
+      "es": "por un druida",
+      "pt": "por um druida"
+    }
+  },
+  "3197": {
+    "_en": "Staff of Thunder and Lightning",
+    "names": {
+      "es": "Bastón de truenos y relámpagos",
+      "pt": "Cajado do Trovão e do Relâmpago"
+    },
+    "descriptions": {
+      "es": "Este bastón se puede empuñar como un bastón mágico que otorga un bonificador de +2 a las tiradas de ataque y de daño hechas con él. También tiene las siguientes propiedades adicionales. Una vez que se usa una de estas propiedades, no se puede volver a usar hasta el siguiente amanecer.\n\nRelámpago. Cuando impactás con un ataque cuerpo a cuerpo hecho con el bastón, podés hacer que el objetivo sufra 2d6 de daño de relámpago adicional (no requiere acción).\n\nTrueno. Cuando impactás con un ataque cuerpo a cuerpo hecho con el bastón, podés hacer que el bastón emita un estruendo que se oye hasta a 90 m (no requiere acción). El objetivo al que impactaste tiene que superar una tirada de salvación de Constitución CD 17 o queda aturdido hasta el final de tu próximo turno.\n\nTrueno y relámpago. Inmediatamente después de impactar con un ataque cuerpo a cuerpo hecho con el bastón, podés usar una acción adicional para usar a la vez las propiedades Relámpago y Trueno (ver más arriba). Hacerlo no gasta el uso diario de esas propiedades, solo el de esta.\n\nDescarga de relámpago. Podés usar una acción de Magia para que un rayo salte de la punta del bastón en una línea de 1,5 m de ancho y 36 m de largo. Cada criatura en esa línea hace una tirada de salvación de Destreza CD 17: si la falla, sufre 9d6 de daño de relámpago, y si la supera, la mitad.\n\nEstampido. Podés usar una acción de Magia para que el bastón produzca un trueno que se oye hasta a 180 m. Cada criatura que esté en una emanación de 18 m que sale de vos hace una tirada de salvación de Constitución CD 17. Si la falla, sufre 2d6 de daño de trueno y queda ensordecida durante 1 minuto. Si la supera, solo sufre la mitad del daño.",
+      "pt": "Este cajado pode ser empunhado como um bordão mágico que concede +2 de bônus nas jogadas de ataque e de dano feitas com ele. Ele também tem as seguintes propriedades adicionais. Depois que uma dessas propriedades é usada, ela não pode ser usada de novo até o próximo amanhecer.\n\nRelâmpago. Quando você acerta um ataque corpo a corpo com o cajado, pode fazer o alvo sofrer 2d6 de dano elétrico extra (não requer ação).\n\nTrovão. Quando você acerta um ataque corpo a corpo com o cajado, pode fazer o cajado emitir um estrondo de trovão audível a até 90 m (não requer ação). O alvo atingido precisa passar em um teste de resistência de Constituição CD 17 ou fica atordoado até o fim do seu próximo turno.\n\nTrovão e Relâmpago. Imediatamente depois de acertar um ataque corpo a corpo com o cajado, você pode usar uma ação bônus para usar as propriedades Relâmpago e Trovão (veja acima) ao mesmo tempo. Fazer isso não gasta o uso diário dessas propriedades, apenas o uso desta.\n\nGolpe de Relâmpago. Você pode usar uma ação de Magia para fazer um raio saltar da ponta do cajado em uma linha de 1,5 m de largura e 36 m de comprimento. Cada criatura nessa linha faz um teste de resistência de Destreza CD 17, sofrendo 9d6 de dano elétrico se falhar, ou metade desse dano se passar.\n\nEstrondo. Você pode usar uma ação de Magia para fazer o cajado produzir um estrondo de trovão audível a até 180 m. Cada criatura em uma emanação de 18 m a partir de você faz um teste de resistência de Constituição CD 17. Se falhar, a criatura sofre 2d6 de dano trovejante e fica surda por 1 minuto. Se passar, sofre apenas metade desse dano."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3198": {
+    "_en": "Staff of Withering",
+    "names": {
+      "es": "Bastón de marchitamiento",
+      "pt": "Cajado do Definhamento"
+    },
+    "descriptions": {
+      "es": "Este bastón tiene 3 cargas y recupera 1d3 cargas gastadas cada día al amanecer.\n\nEl bastón se puede empuñar como un bastón mágico. Al impactar, hace el daño de un bastón normal, y podés gastar 1 carga para hacerle al objetivo 2d10 de daño necrótico adicional y obligarlo a hacer una tirada de salvación de Constitución CD 15. Si la falla, el objetivo tiene desventaja durante 1 hora en cualquier prueba de atributo o tirada de salvación que use Fuerza o Constitución.",
+      "pt": "Este cajado tem 3 cargas e recupera 1d3 cargas gastas por dia ao amanhecer.\n\nO cajado pode ser empunhado como um bordão mágico. Ao acertar, ele causa dano como um bordão normal, e você pode gastar 1 carga para causar 2d10 de dano necrótico extra ao alvo e forçá-lo a fazer um teste de resistência de Constituição CD 15. Se falhar, o alvo tem desvantagem por 1 hora em qualquer teste de atributo ou teste de resistência que use Força ou Constituição."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3199": {
+    "_en": "Stone of Controlling Earth Elementals",
+    "names": {
+      "es": "Piedra de controlar elementales de tierra",
+      "pt": "Pedra de Controle de Elementais da Terra"
+    },
+    "descriptions": {
+      "es": "Mientras apoyás esta piedra de 2,5 kg contra el suelo, podés usar una acción de Magia para invocar un elemental de tierra. El elemental aparece en un espacio desocupado que elijas a 9 m o menos de vos, obedece tus órdenes y juega su turno justo después del tuyo, en tu misma iniciativa. El elemental desaparece al cabo de 1 hora, cuando muere o cuando lo despedís como acción adicional. La piedra no se puede volver a usar de esta forma hasta el siguiente amanecer.",
+      "pt": "Enquanto encosta esta pedra de 2,5 kg no chão, você pode usar uma ação de Magia para invocar um elemental da terra. O elemental aparece em um espaço desocupado que você escolher a até 9 m de você, obedece aos seus comandos e age imediatamente depois de você na sua contagem de iniciativa. O elemental desaparece depois de 1 hora, quando morre ou quando você o dispensa como uma ação bônus. A pedra não pode ser usada dessa forma de novo até o próximo amanhecer."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3200": {
+    "_en": "Stone of Good Luck (Luckstone)",
+    "names": {
+      "es": "Piedra de la buena fortuna (piedra de la suerte)",
+      "pt": "Pedra da Sorte"
+    },
+    "descriptions": {
+      "es": "Mientras tenés encima esta ágata pulida, obtenés un bonificador de +1 a las pruebas de atributo y a las tiradas de salvación.",
+      "pt": "Enquanto esta ágata polida estiver com você, você recebe +1 de bônus em testes de atributo e testes de resistência."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3201": {
+    "_en": "Sun Blade",
+    "names": {
+      "es": "Espada solar",
+      "pt": "Lâmina Solar"
+    },
+    "descriptions": {
+      "es": "Este objeto parece la empuñadura de una espada.\n\nHoja de resplandor. Mientras sujetás la empuñadura, podés usar una acción adicional para que surja una hoja de puro resplandor o para hacerla desaparecer. Mientras la hoja existe, esta arma mágica funciona como una espada larga con la propiedad sutil. Si tenés competencia con las espadas largas o las espadas cortas, tenés competencia con la espada solar.\n\nObtenés un bonificador de +2 a las tiradas de ataque y de daño hechas con esta arma, que hace daño radiante en lugar de daño cortante. Cuando impactás a un muerto viviente con ella, ese objetivo sufre 1d8 de daño radiante adicional.\n\nLuz solar. La hoja luminosa de la espada emite luz brillante en un radio de 4,5 m y luz tenue 4,5 m más allá. Esa luz es luz solar. Mientras la hoja exista, podés usar una acción de Magia para ampliar o reducir 1,5 m el radio de la luz brillante y el de la luz tenue, hasta un máximo de 9 m cada uno o un mínimo de 3 m cada uno.",
+      "pt": "Este item parece ser o punho de uma espada.\n\nLâmina de Radiância. Enquanto segura o punho, você pode usar uma ação bônus para fazer surgir uma lâmina de pura radiância ou para fazer a lâmina desaparecer. Enquanto a lâmina existir, esta arma mágica funciona como uma espada longa com a propriedade acuidade. Se você tiver proficiência com espadas longas ou espadas curtas, terá proficiência com a lâmina solar.\n\nVocê recebe +2 de bônus nas jogadas de ataque e de dano feitas com esta arma, que causa dano radiante em vez de dano cortante. Quando você atinge um morto-vivo com ela, esse alvo sofre 1d8 de dano radiante extra.\n\nLuz Solar. A lâmina luminosa da espada emite luz plena em um raio de 4,5 m e penumbra por mais 4,5 m. Essa luz é luz solar. Enquanto a lâmina existir, você pode usar uma ação de Magia para expandir ou reduzir em 1,5 m o raio da luz plena e o da penumbra, até um máximo de 9 m cada um ou um mínimo de 3 m cada um."
+    },
+    "base_item": {
+      "es": "Espada larga",
+      "pt": "Espada Longa"
+    },
+    "attunement_by": null
+  },
+  "3202": {
+    "_en": "Sword of Life Stealing",
+    "names": {
+      "es": "Espada ladrona de vida",
+      "pt": "Espada Ladra de Vida"
+    },
+    "descriptions": {
+      "es": "Cuando atacás a una criatura con esta arma mágica y sacás un 20 en el d20 de la tirada de ataque, ese objetivo sufre 15 de daño necrótico adicional si no es un constructo ni un muerto viviente, y obtenés puntos de golpe temporales iguales a la cantidad de daño necrótico que sufrió.",
+      "pt": "Quando você ataca uma criatura com esta arma mágica e tira 20 no d20 da jogada de ataque, esse alvo sofre 15 de dano necrótico extra se não for um constructo nem um morto-vivo, e você ganha pontos de vida temporários iguais à quantidade de dano necrótico sofrido."
+    },
+    "base_item": {
+      "es": "Guja, espadón, espada larga, estoque, cimitarra o espada corta",
+      "pt": "Glaive, espada grande, espada longa, rapieira, cimitarra ou espada curta"
+    },
+    "attunement_by": null
+  },
+  "3203": {
+    "_en": "Sword of Sharpness",
+    "names": {
+      "es": "Espada de hoja afilada",
+      "pt": "Espada Afiada"
+    },
+    "descriptions": {
+      "es": "Cuando atacás un objeto con esta arma mágica y lo impactás, tomá el valor máximo de los dados de daño del arma contra el objetivo.\n\nCuando atacás a una criatura con esta arma y sacás un 20 en el d20 de la tirada de ataque, ese objetivo sufre 14 de daño cortante adicional y gana 1 nivel de agotamiento.",
+      "pt": "Quando você ataca um objeto com esta arma mágica e acerta, use o valor máximo dos dados de dano da arma contra o alvo.\n\nQuando você ataca uma criatura com esta arma e tira 20 no d20 da jogada de ataque, esse alvo sofre 14 de dano cortante extra e ganha 1 nível de exaustão."
+    },
+    "base_item": {
+      "es": "Guja, espadón, espada larga o cimitarra",
+      "pt": "Glaive, espada grande, espada longa ou cimitarra"
+    },
+    "attunement_by": null
+  },
+  "3204": {
+    "_en": "Sword of Wounding",
+    "names": {
+      "es": "Espada hiriente",
+      "pt": "Espada Lacerante"
+    },
+    "descriptions": {
+      "es": "Cuando impactás a una criatura con un ataque hecho con esta arma mágica, el objetivo sufre 2d6 de daño necrótico adicional y tiene que superar una tirada de salvación de Constitución CD 15 o no puede recuperar puntos de golpe durante 1 hora. El objetivo repite la tirada al final de cada uno de sus turnos y, si la supera, el efecto termina para él.",
+      "pt": "Quando você atinge uma criatura com um ataque usando esta arma mágica, o alvo sofre 2d6 de dano necrótico extra e precisa passar em um teste de resistência de Constituição CD 15 ou não pode recuperar pontos de vida por 1 hora. O alvo repete o teste no fim de cada um de seus turnos e, se passar, o efeito termina para ele."
+    },
+    "base_item": {
+      "es": "Guja, espadón, espada larga, estoque, cimitarra o espada corta",
+      "pt": "Glaive, espada grande, espada longa, rapieira, cimitarra ou espada curta"
+    },
+    "attunement_by": null
+  },
+  "3205": {
+    "_en": "Talisman of Pure Good",
+    "names": {
+      "es": "Talismán del bien puro",
+      "pt": "Talismã do Bem Puro"
+    },
+    "descriptions": {
+      "es": "Este talismán es un poderoso símbolo de la bondad. Un infernal o un muerto viviente que toca el talismán sufre 8d6 de daño radiante, y vuelve a sufrir ese daño cada vez que termina su turno sosteniendo o cargando el talismán.\n\nSímbolo sagrado. Podés usar el talismán como símbolo sagrado. Obtenés un bonificador de +2 a las tiradas de ataque de conjuros mientras lo llevás puesto o lo sostenés.\n\nReprensión pura. El talismán tiene 7 cargas. Mientras lo llevás puesto o lo sostenés, podés usar una acción de Magia para gastar 1 carga y elegir como objetivo a una criatura que puedas ver en el suelo a 36 m o menos de vos. Bajo el objetivo se abre una grieta en llamas, y el objetivo hace una tirada de salvación de Destreza CD 20. Si el objetivo es un infernal o un muerto viviente, tiene desventaja en la tirada. Si la falla, el objetivo cae en la grieta y se destruye sin dejar restos. Si la supera, el objetivo no cae en la grieta, pero sufre 4d6 de daño psíquico por el calvario. En ambos casos, la grieta se cierra después sin dejar rastro de su existencia. Cuando gastás la última carga, el talismán se deshace en motas de luz dorada y se destruye.",
+      "pt": "Este talismã é um poderoso símbolo da bondade. Um corruptor ou um morto-vivo que toque o talismã sofre 8d6 de dano radiante e sofre esse dano de novo cada vez que terminar o turno segurando ou carregando o talismã.\n\nSímbolo Sagrado. Você pode usar o talismã como um símbolo sagrado. Você recebe +2 de bônus nas jogadas de ataque de magia enquanto o veste ou segura.\n\nRepreensão Pura. O talismã tem 7 cargas. Enquanto o veste ou segura, você pode usar uma ação de Magia para gastar 1 carga e escolher como alvo uma criatura que você possa ver no chão a até 36 m de você. Uma fissura flamejante se abre sob o alvo, e ele faz um teste de resistência de Destreza CD 20. Se o alvo for um corruptor ou um morto-vivo, ele tem desvantagem no teste. Se falhar, o alvo cai na fissura e é destruído, sem deixar restos. Se passar, o alvo não é lançado na fissura, mas sofre 4d6 de dano psíquico pela provação. Em ambos os casos, a fissura então se fecha, sem deixar vestígio de sua existência. Quando você gasta a última carga, o talismã se dispersa em partículas de luz dourada e é destruído."
+    },
+    "base_item": null,
+    "attunement_by": {
+      "es": "por un clérigo o paladín",
+      "pt": "por um clérigo ou paladino"
+    }
+  },
+  "3206": {
+    "_en": "Talisman of the Sphere",
+    "names": {
+      "es": "Talismán de la esfera",
+      "pt": "Talismã da Esfera"
+    },
+    "descriptions": {
+      "es": "Mientras sostenés o llevás puesto este talismán, tenés ventaja en cualquier prueba de Inteligencia (Conocimiento arcano) que hagas para controlar una esfera de aniquilación. Además, cuando empezás el turno controlando una esfera de aniquilación, podés usar una acción de Magia para moverla 3 m más 3 m adicionales por cada punto de tu modificador de Inteligencia. Este movimiento no tiene que ser en línea recta.",
+      "pt": "Enquanto segura ou veste este talismã, você tem vantagem em qualquer teste de Inteligência (Arcanismo) que fizer para controlar uma esfera da aniquilação. Além disso, quando você começa o turno no controle de uma esfera da aniquilação, pode usar uma ação de Magia para movê-la 3 m mais 3 m adicionais para cada ponto do seu modificador de Inteligência. Esse movimento não precisa ser em linha reta."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3207": {
+    "_en": "Talisman of Ultimate Evil",
+    "names": {
+      "es": "Talismán del mal definitivo",
+      "pt": "Talismã do Mal Supremo"
+    },
+    "descriptions": {
+      "es": "Este objeto simboliza la maldad impenitente. Una criatura que no sea un infernal ni un muerto viviente y que toque el talismán sufre 8d6 de daño necrótico, y vuelve a sufrir ese daño cada vez que termina su turno sosteniendo o cargando el talismán.\n\nSímbolo sagrado. Podés usar el talismán como símbolo sagrado. Obtenés un bonificador de +2 a las tiradas de ataque de conjuros mientras lo llevás puesto o lo sostenés.\n\nFin definitivo. El talismán tiene 6 cargas. Mientras lo llevás puesto o lo sostenés, podés usar una acción de Magia para gastar 1 carga y elegir como objetivo a una criatura que puedas ver en el suelo a 36 m o menos de vos. Bajo el objetivo se abre una grieta en llamas, y el objetivo hace una tirada de salvación de Destreza CD 20. Si el objetivo es un celestial, tiene desventaja en la tirada. Si la falla, el objetivo cae en la grieta y se destruye sin dejar restos. Si la supera, el objetivo no cae en la grieta, pero sufre 4d6 de daño psíquico por el calvario. En ambos casos, la grieta se cierra después sin dejar rastro de su existencia. Cuando gastás la última carga, el talismán se disuelve en un limo maloliente y se destruye.",
+      "pt": "Este item simboliza o mal impenitente. Uma criatura que não seja um corruptor nem um morto-vivo e que toque o talismã sofre 8d6 de dano necrótico e sofre esse dano de novo cada vez que terminar o turno segurando ou carregando o talismã.\n\nSímbolo Sagrado. Você pode usar o talismã como um símbolo sagrado. Você recebe +2 de bônus nas jogadas de ataque de magia enquanto o veste ou segura.\n\nFim Supremo. O talismã tem 6 cargas. Enquanto o veste ou segura, você pode usar uma ação de Magia para gastar 1 carga e escolher como alvo uma criatura que você possa ver no chão a até 36 m de você. Uma fissura flamejante se abre sob o alvo, e ele faz um teste de resistência de Destreza CD 20. Se o alvo for um celestial, ele tem desvantagem no teste. Se falhar, o alvo cai na fissura e é destruído, sem deixar restos. Se passar, o alvo não é lançado na fissura, mas sofre 4d6 de dano psíquico pela provação. Em ambos os casos, a fissura então se fecha, sem deixar vestígio de sua existência. Quando você gasta a última carga, o talismã se dissolve em um lodo fétido e é destruído."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3208": {
+    "_en": "Thunderous Greatclub",
+    "names": {
+      "es": "Garrote grande atronador",
+      "pt": "Clava Grande Trovejante"
+    },
+    "descriptions": {
+      "es": "Mientras estás sintonizado con esta arma mágica, tu Fuerza es 20, salvo que ya sea igual o superior a esa puntuación. El arma hace 1d8 de daño de trueno adicional a cualquier criatura que impacte y 3d8 de daño de trueno adicional a los objetos que impacte y que nadie lleve puestos ni cargue.\n\nEl arma tiene las siguientes propiedades adicionales.\n\nEstruendo. Como acción de Magia, podés golpear el arma contra una superficie dura para crear un fuerte trueno que se oye hasta a 90 m. También creás un cono de 9 m de energía atronadora. Cada criatura que esté en el cono tiene que superar una tirada de salvación de Fuerza CD 15 o queda derribada. Los objetos no mágicos que estén en el cono y que nadie lleve puestos ni cargue sufren 3d8 de daño de trueno.\n\nTerremoto. Como acción de Magia, podés golpear el suelo con el arma para crear una intensa perturbación sísmica en un círculo de 15 m de radio centrado en el punto del impacto. Las estructuras en contacto con el suelo en esa área sufren 50 de daño contundente, y cada criatura que esté sobre el suelo en esa área tiene que superar una tirada de salvación de Destreza CD 20 o queda derribada. Si esa criatura además se está concentrando, tiene que superar una tirada de salvación de Constitución CD 20 o pierde la concentración. Además, podés hacer que se abra en el suelo una grieta de 9 m de profundidad y 3 m de ancho en cualquier lugar del área. Cualquier criatura que esté en un punto donde se abre la grieta tiene que hacer una tirada de salvación de Destreza CD 20: si la falla, cae en la grieta, y si la supera, se mueve con el borde de la grieta. Cualquier estructura que esté en un punto donde se abre la grieta se derrumba dentro de ella. Una vez que usás esta propiedad, no se puede volver a usar hasta el siguiente amanecer.",
+      "pt": "Enquanto você estiver sintonizado com esta arma mágica, sua Força é 20, a menos que ela já seja igual ou maior que esse valor. A arma causa 1d8 de dano trovejante extra a qualquer criatura que atingir e 3d8 de dano trovejante extra a objetos que atingir e que não estejam sendo vestidos nem carregados.\n\nA arma tem as seguintes propriedades adicionais.\n\nEstrondo de Trovão. Como uma ação de Magia, você pode bater a arma contra uma superfície dura para criar um forte estrondo de trovão audível a até 90 m. Você também cria um cone de 9 m de energia trovejante. Cada criatura no cone precisa passar em um teste de resistência de Força CD 15 ou fica caída. Objetos não mágicos no cone que não estejam sendo vestidos nem carregados sofrem 3d8 de dano trovejante.\n\nTerremoto. Como uma ação de Magia, você pode bater a arma no chão para criar um intenso abalo sísmico em um círculo de 15 m de raio centrado no ponto de impacto. Estruturas em contato com o chão nessa área sofrem 50 de dano contundente, e cada criatura no chão nessa área precisa passar em um teste de resistência de Destreza CD 20 ou fica caída. Se essa criatura também estiver se concentrando, ela precisa passar em um teste de resistência de Constituição CD 20 ou perde a concentração. Além disso, você pode fazer uma fissura de 9 m de profundidade e 3 m de largura se abrir no chão em qualquer lugar da área. Qualquer criatura em um ponto onde a fissura se abrir precisa fazer um teste de resistência de Destreza CD 20, caindo na fissura se falhar ou se movendo com a borda da fissura se passar. Qualquer estrutura em um ponto onde a fissura se abrir desaba dentro dela. Depois que você usa esta propriedade, ela não pode ser usada de novo até o próximo amanhecer."
+    },
+    "base_item": {
+      "es": "Garrote grande",
+      "pt": "Clava Grande"
+    },
+    "attunement_by": null
+  },
+  "3209": {
+    "_en": "Tome of Clear Thought",
+    "names": {
+      "es": "Tomo de pensamiento claro",
+      "pt": "Tomo do Pensamento Claro"
+    },
+    "descriptions": {
+      "es": "Este libro contiene ejercicios de memoria y de lógica, y sus palabras están cargadas de magia. Si dedicás 48 horas, a lo largo de 6 días o menos, a estudiar el contenido del libro y a practicar sus indicaciones, tu Inteligencia aumenta en 2, hasta un máximo de 30. Después, el libro pierde su magia, pero la recupera al cabo de un siglo.",
+      "pt": "Este livro contém exercícios de memória e lógica, e suas palavras estão carregadas de magia. Se você passar 48 horas, ao longo de 6 dias ou menos, estudando o conteúdo do livro e praticando suas orientações, sua Inteligência aumenta em 2, até um máximo de 30. Depois, o livro perde sua magia, mas a recupera em um século."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3210": {
+    "_en": "Tome of Leadership and Influence",
+    "names": {
+      "es": "Tomo de liderazgo e influencia",
+      "pt": "Tomo de Liderança e Influência"
+    },
+    "descriptions": {
+      "es": "Este libro contiene indicaciones para influir en los demás y cautivarlos, y sus palabras están cargadas de magia. Si dedicás 48 horas, a lo largo de 6 días o menos, a estudiar el contenido del libro y a practicar sus indicaciones, tu Carisma aumenta en 2, hasta un máximo de 30. Después, el libro pierde su magia, pero la recupera al cabo de un siglo.",
+      "pt": "Este livro contém orientações para influenciar e encantar os outros, e suas palavras estão carregadas de magia. Se você passar 48 horas, ao longo de 6 dias ou menos, estudando o conteúdo do livro e praticando suas orientações, seu Carisma aumenta em 2, até um máximo de 30. Depois, o livro perde sua magia, mas a recupera em um século."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3211": {
+    "_en": "Tome of Understanding",
+    "names": {
+      "es": "Tomo de entendimiento",
+      "pt": "Tomo da Compreensão"
+    },
+    "descriptions": {
+      "es": "Este libro contiene ejercicios de intuición y de perspicacia, y sus palabras están cargadas de magia. Si dedicás 48 horas, a lo largo de 6 días o menos, a estudiar el contenido del libro y a practicar sus indicaciones, tu Sabiduría aumenta en 2, hasta un máximo de 30. Después, el libro pierde su magia, pero la recupera al cabo de un siglo.",
+      "pt": "Este livro contém exercícios de intuição e discernimento, e suas palavras estão carregadas de magia. Se você passar 48 horas, ao longo de 6 dias ou menos, estudando o conteúdo do livro e praticando suas orientações, sua Sabedoria aumenta em 2, até um máximo de 30. Depois, o livro perde sua magia, mas a recupera em um século."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3212": {
+    "_en": "Trident of Fish Command",
+    "names": {
+      "es": "Tridente de comandar peces",
+      "pt": "Tridente de Comando de Peixes"
+    },
+    "descriptions": {
+      "es": "Esta arma mágica tiene 3 cargas y recupera 1d3 cargas gastadas cada día al amanecer. Mientras la llevás encima, podés gastar 1 carga para lanzar con ella Dominar bestia (CD de salvación 15) sobre una bestia que tenga velocidad de nado.",
+      "pt": "Esta arma mágica tem 3 cargas e recupera 1d3 cargas gastas por dia ao amanhecer. Enquanto a carrega, você pode gastar 1 carga para conjurar com ela Dominar Besta (CD de resistência 15) em uma fera que tenha deslocamento de natação."
+    },
+    "base_item": {
+      "es": "Tridente",
+      "pt": "Tridente"
+    },
+    "attunement_by": null
+  },
+  "3213": {
+    "_en": "Universal Solvent",
+    "names": {
+      "es": "Disolvente universal",
+      "pt": "Solvente Universal"
+    },
+    "descriptions": {
+      "es": "Este tubo contiene un líquido lechoso con un fuerte olor a alcohol. Cuando se encuentra, el tubo contiene 1d6 + 1 onzas (unos 30 ml cada una).\n\nPodés usar una acción de Usar para verter 1 onza o más de disolvente del tubo sobre una superficie a tu alcance. Cada onza disuelve al instante hasta 0,1 m² del adhesivo que toque, incluido el pegamento soberano.",
+      "pt": "Este tubo contém um líquido leitoso com um forte cheiro de álcool. Quando encontrado, o tubo contém 1d6 + 1 onças (cerca de 30 ml cada).\n\nVocê pode usar uma ação de Usar para despejar 1 onça ou mais de solvente do tubo sobre uma superfície ao seu alcance. Cada onça dissolve instantaneamente até 0,1 m² do adesivo que tocar, incluindo a cola soberana."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3214": {
+    "_en": "Vicious Weapon",
+    "names": {
+      "es": "Arma feroz",
+      "pt": "Arma Cruel"
+    },
+    "descriptions": {
+      "es": "Esta arma mágica hace 2d6 de daño adicional a cualquier criatura que impacte. Este daño adicional es del mismo tipo que el daño normal del arma.",
+      "pt": "Esta arma mágica causa 2d6 de dano extra a qualquer criatura que atingir. Esse dano extra é do mesmo tipo que o dano normal da arma."
+    },
+    "base_item": {
+      "es": "Cualquier arma sencilla o marcial",
+      "pt": "Qualquer arma simples ou marcial"
+    },
+    "attunement_by": null
+  },
+  "3215": {
+    "_en": "Vorpal Sword",
+    "names": {
+      "es": "Espada vorpal",
+      "pt": "Espada Vorpal"
+    },
+    "descriptions": {
+      "es": "Obtenés un bonificador de +3 a las tiradas de ataque y de daño hechas con esta arma mágica. Además, el arma ignora la resistencia al daño cortante.\n\nCuando usás esta arma para atacar a una criatura que tiene al menos una cabeza y sacás un 20 en el d20 de la tirada de ataque, le cortás una de sus cabezas. La criatura muere si no puede sobrevivir sin la cabeza perdida. Una criatura es inmune a este efecto si tiene inmunidad al daño cortante, si no tiene cabeza o no la necesita, o si el DM decide que la criatura es demasiado grande para que esta arma le corte la cabeza. En su lugar, esa criatura sufre 30 de daño cortante adicional por el impacto. Si la criatura tiene resistencia legendaria, puede gastar un uso diario de ese rasgo para no perder la cabeza y sufrir el daño adicional en su lugar.",
+      "pt": "Você recebe +3 de bônus nas jogadas de ataque e de dano feitas com esta arma mágica. Além disso, a arma ignora resistência a dano cortante.\n\nQuando você usa esta arma para atacar uma criatura que tenha pelo menos uma cabeça e tira 20 no d20 da jogada de ataque, você corta uma das cabeças da criatura. A criatura morre se não puder sobreviver sem a cabeça perdida. Uma criatura é imune a esse efeito se tiver imunidade a dano cortante, se não tiver ou não precisar de cabeça, ou se o Mestre decidir que a criatura é grande demais para ter a cabeça cortada por esta arma. Em vez disso, essa criatura sofre 30 de dano cortante extra pelo acerto. Se a criatura tiver Resistência Lendária, ela pode gastar um uso diário desse traço para evitar perder a cabeça, sofrendo o dano extra em vez disso."
+    },
+    "base_item": {
+      "es": "Guja, espadón, espada larga o cimitarra",
+      "pt": "Glaive, espada grande, espada longa ou cimitarra"
+    },
+    "attunement_by": null
+  },
+  "3216": {
+    "_en": "Wand of Binding",
+    "names": {
+      "es": "Varita de atadura",
+      "pt": "Varinha de Aprisionamento"
+    },
+    "descriptions": {
+      "es": "Esta varita tiene 7 cargas.\n\nConjuros. Mientras sostenés la varita, podés lanzar con ella uno de los conjuros de la tabla siguiente (CD de salvación 17). La tabla indica cuántas cargas tenés que gastar para lanzar el conjuro.\n\n| Conjuro | Costo en cargas |\n| --- | --- |\n| Inmovilizar monstruo | 5 |\n| Inmovilizar persona | 2 |\n\nRecuperar cargas. La varita recupera 1d6 + 1 cargas gastadas cada día al amanecer. Si gastás la última carga de la varita, tirá 1d20. Con un 1, la varita se deshace en cenizas y se destruye.",
+      "pt": "Esta varinha tem 7 cargas.\n\nMagias. Enquanto segura a varinha, você pode conjurar com ela uma das magias da tabela a seguir (CD de resistência 17). A tabela indica quantas cargas você precisa gastar para conjurar a magia.\n\n| Magia | Custo em Cargas |\n| --- | --- |\n| Imobilizar Monstro | 5 |\n| Imobilizar Pessoa | 2 |\n\nRecuperar Cargas. A varinha recupera 1d6 + 1 cargas gastas por dia ao amanhecer. Se você gastar a última carga da varinha, role 1d20. Com um 1, a varinha se desfaz em cinzas e é destruída."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3217": {
+    "_en": "Wand of Enemy Detection",
+    "names": {
+      "es": "Varita de detectar enemigos",
+      "pt": "Varinha de Detecção de Inimigos"
+    },
+    "descriptions": {
+      "es": "Esta varita tiene 7 cargas. Mientras la sostenés, podés usar una acción de Magia para gastar 1 carga. Durante 1 minuto, sabés en qué dirección está la criatura hostil hacia vos más cercana que esté a 18 m o menos, pero no a qué distancia de vos se encuentra. La varita puede percibir la presencia de criaturas hostiles invisibles, etéreas, disfrazadas u ocultas, además de las que estén a plena vista. El efecto termina si dejás de sostener la varita.\n\nRecuperar cargas. La varita recupera 1d6 + 1 cargas gastadas cada día al amanecer. Si gastás la última carga de la varita, tirá 1d20. Con un 1, la varita se deshace en cenizas y se destruye.",
+      "pt": "Esta varinha tem 7 cargas. Enquanto a segura, você pode usar uma ação de Magia para gastar 1 carga. Por 1 minuto, você sabe a direção da criatura hostil a você mais próxima a até 18 m, mas não a distância entre ela e você. A varinha pode sentir a presença de criaturas hostis invisíveis, etéreas, disfarçadas ou escondidas, além das que estão à vista. O efeito termina se você parar de segurar a varinha.\n\nRecuperar Cargas. A varinha recupera 1d6 + 1 cargas gastas por dia ao amanhecer. Se você gastar a última carga da varinha, role 1d20. Com um 1, a varinha se desfaz em cinzas e é destruída."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3218": {
+    "_en": "Wand of Fear",
+    "names": {
+      "es": "Varita del terror",
+      "pt": "Varinha do Medo"
+    },
+    "descriptions": {
+      "es": "Esta varita tiene 7 cargas.\n\nConjuros. Mientras sostenés la varita, podés lanzar con ella uno de los conjuros de la tabla siguiente (CD de salvación 15). La tabla indica cuántas cargas tenés que gastar para lanzar el conjuro.\n\n| Conjuro | Costo en cargas |\n| --- | --- |\n| Orden imperiosa (solo «Huí» o «Postrate») | 1 |\n| Terror (cono de 18 m) | 3 |\n\nRecuperar cargas. La varita recupera 1d6 + 1 cargas gastadas cada día al amanecer. Si gastás la última carga de la varita, tirá 1d20. Con un 1, la varita se deshace en cenizas y se destruye.",
+      "pt": "Esta varinha tem 7 cargas.\n\nMagias. Enquanto segura a varinha, você pode conjurar com ela uma das magias da tabela a seguir (CD de resistência 15). A tabela indica quantas cargas você precisa gastar para conjurar a magia.\n\n| Magia | Custo em Cargas |\n| --- | --- |\n| Comando (apenas «Fuja» ou «Rasteje») | 1 |\n| Medo (cone de 18 m) | 3 |\n\nRecuperar Cargas. A varinha recupera 1d6 + 1 cargas gastas por dia ao amanhecer. Se você gastar a última carga da varinha, role 1d20. Com um 1, a varinha se desfaz em cinzas e é destruída."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3219": {
+    "_en": "Wand of Fireballs",
+    "names": {
+      "es": "Varita de bolas de fuego",
+      "pt": "Varinha de Bolas de Fogo"
+    },
+    "descriptions": {
+      "es": "Esta varita tiene 7 cargas. Mientras la sostenés, podés gastar hasta 3 cargas para lanzar con ella Bola de fuego (CD de salvación 15). Con 1 carga, lanzás la versión de nivel 3 del conjuro. Podés aumentar el nivel del conjuro en 1 por cada carga adicional que gastes.\n\nRecuperar cargas. La varita recupera 1d6 + 1 cargas gastadas cada día al amanecer. Si gastás la última carga de la varita, tirá 1d20. Con un 1, la varita se deshace en cenizas y se destruye.",
+      "pt": "Esta varinha tem 7 cargas. Enquanto a segura, você pode gastar até 3 cargas para conjurar com ela Bola de Fogo (CD de resistência 15). Com 1 carga, você conjura a versão de nível 3 da magia. Você pode aumentar o nível da magia em 1 para cada carga adicional que gastar.\n\nRecuperar Cargas. A varinha recupera 1d6 + 1 cargas gastas por dia ao amanhecer. Se você gastar a última carga da varinha, role 1d20. Com um 1, a varinha se desfaz em cinzas e é destruída."
+    },
+    "base_item": null,
+    "attunement_by": {
+      "es": "por un lanzador de conjuros",
+      "pt": "por um conjurador"
+    }
+  },
+  "3220": {
+    "_en": "Wand of Lightning Bolts",
+    "names": {
+      "es": "Varita de relámpagos",
+      "pt": "Varinha de Relâmpagos"
+    },
+    "descriptions": {
+      "es": "Esta varita tiene 7 cargas. Mientras la sostenés, podés gastar hasta 3 cargas para lanzar con ella Relámpago (CD de salvación 15). Con 1 carga, lanzás la versión de nivel 3 del conjuro. Podés aumentar el nivel del conjuro en 1 por cada carga adicional que gastes.\n\nRecuperar cargas. La varita recupera 1d6 + 1 cargas gastadas cada día al amanecer. Si gastás la última carga de la varita, tirá 1d20. Con un 1, la varita se deshace en cenizas y se destruye.",
+      "pt": "Esta varinha tem 7 cargas. Enquanto a segura, você pode gastar até 3 cargas para conjurar com ela Relâmpago (CD de resistência 15). Com 1 carga, você conjura a versão de nível 3 da magia. Você pode aumentar o nível da magia em 1 para cada carga adicional que gastar.\n\nRecuperar Cargas. A varinha recupera 1d6 + 1 cargas gastas por dia ao amanhecer. Se você gastar a última carga da varinha, role 1d20. Com um 1, a varinha se desfaz em cinzas e é destruída."
+    },
+    "base_item": null,
+    "attunement_by": {
+      "es": "por un lanzador de conjuros",
+      "pt": "por um conjurador"
+    }
+  },
+  "3221": {
+    "_en": "Wand of Magic Detection",
+    "names": {
+      "es": "Varita de detección mágica",
+      "pt": "Varinha de Detecção de Magia"
+    },
+    "descriptions": {
+      "es": "Esta varita tiene 3 cargas. Mientras la sostenés, podés gastar 1 carga para lanzar con ella Detectar magia. La varita recupera 1d3 cargas gastadas cada día al amanecer.",
+      "pt": "Esta varinha tem 3 cargas. Enquanto a segura, você pode gastar 1 carga para conjurar com ela Detectar Magia. A varinha recupera 1d3 cargas gastas por dia ao amanhecer."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3222": {
+    "_en": "Wand of Magic Missiles",
+    "names": {
+      "es": "Varita de proyectiles mágicos",
+      "pt": "Varinha de Mísseis Mágicos"
+    },
+    "descriptions": {
+      "es": "Esta varita tiene 7 cargas. Mientras la sostenés, podés gastar hasta 3 cargas para lanzar con ella Proyectil mágico. Con 1 carga, lanzás la versión de nivel 1 del conjuro. Podés aumentar el nivel del conjuro en 1 por cada carga adicional que gastes.\n\nRecuperar cargas. La varita recupera 1d6 + 1 cargas gastadas cada día al amanecer. Si gastás la última carga de la varita, tirá 1d20. Con un 1, la varita se deshace en cenizas y se destruye.",
+      "pt": "Esta varinha tem 7 cargas. Enquanto a segura, você pode gastar até 3 cargas para conjurar com ela Mísseis Mágicos. Com 1 carga, você conjura a versão de nível 1 da magia. Você pode aumentar o nível da magia em 1 para cada carga adicional que gastar.\n\nRecuperar Cargas. A varinha recupera 1d6 + 1 cargas gastas por dia ao amanhecer. Se você gastar a última carga da varinha, role 1d20. Com um 1, a varinha se desfaz em cinzas e é destruída."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3223": {
+    "_en": "Wand of Paralysis",
+    "names": {
+      "es": "Varita de parálisis",
+      "pt": "Varinha de Paralisia"
+    },
+    "descriptions": {
+      "es": "Esta varita tiene 7 cargas. Mientras la sostenés, podés usar una acción de Magia para gastar 1 carga y hacer que un fino rayo azul salga disparado de la punta hacia una criatura que puedas ver a 18 m o menos de vos. El objetivo tiene que superar una tirada de salvación de Constitución CD 15 o queda paralizado durante 1 minuto. Al final de cada uno de sus turnos, el objetivo repite la tirada y, si la supera, el efecto termina para él.\n\nRecuperar cargas. La varita recupera 1d6 + 1 cargas gastadas cada día al amanecer. Si gastás la última carga de la varita, tirá 1d20. Con un 1, la varita se deshace en cenizas y se destruye.",
+      "pt": "Esta varinha tem 7 cargas. Enquanto a segura, você pode usar uma ação de Magia para gastar 1 carga e fazer um fino raio azul disparar da ponta em direção a uma criatura que você possa ver a até 18 m de você. O alvo precisa passar em um teste de resistência de Constituição CD 15 ou fica paralisado por 1 minuto. No fim de cada um dos turnos do alvo, ele repete o teste e, se passar, o efeito termina para ele.\n\nRecuperar Cargas. A varinha recupera 1d6 + 1 cargas gastas por dia ao amanhecer. Se você gastar a última carga da varinha, role 1d20. Com um 1, a varinha se desfaz em cinzas e é destruída."
+    },
+    "base_item": null,
+    "attunement_by": {
+      "es": "por un lanzador de conjuros",
+      "pt": "por um conjurador"
+    }
+  },
+  "3224": {
+    "_en": "Wand of Polymorph",
+    "names": {
+      "es": "Varita de polimorfar",
+      "pt": "Varinha da Metamorfose"
+    },
+    "descriptions": {
+      "es": "Esta varita tiene 7 cargas. Mientras la sostenés, podés gastar 1 carga para lanzar con ella Polimorfar (CD de salvación 15).\n\nRecuperar cargas. La varita recupera 1d6 + 1 cargas gastadas cada día al amanecer. Si gastás la última carga de la varita, tirá 1d20. Con un 1, la varita se deshace en cenizas y se destruye.",
+      "pt": "Esta varinha tem 7 cargas. Enquanto a segura, você pode gastar 1 carga para conjurar com ela Metamorfose (CD de resistência 15).\n\nRecuperar Cargas. A varinha recupera 1d6 + 1 cargas gastas por dia ao amanhecer. Se você gastar a última carga da varinha, role 1d20. Com um 1, a varinha se desfaz em cinzas e é destruída."
+    },
+    "base_item": null,
+    "attunement_by": {
+      "es": "por un lanzador de conjuros",
+      "pt": "por um conjurador"
+    }
+  },
+  "3225": {
+    "_en": "Wand of Secrets",
+    "names": {
+      "es": "Varita de secretos",
+      "pt": "Varinha dos Segredos"
+    },
+    "descriptions": {
+      "es": "Esta varita tiene 3 cargas y recupera 1d3 cargas gastadas cada día al amanecer. Mientras la sostenés, podés usar una acción de Magia para gastar 1 carga y, si hay una puerta secreta o una trampa a 18 m o menos de vos, la varita vibra y apunta a la más cercana.",
+      "pt": "Esta varinha tem 3 cargas e recupera 1d3 cargas gastas por dia ao amanhecer. Enquanto a segura, você pode usar uma ação de Magia para gastar 1 carga e, se houver uma porta secreta ou uma armadilha a até 18 m de você, a varinha pulsa e aponta para a mais próxima."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3226": {
+    "_en": "Wand of the War Mage +1/+2/+3",
+    "names": {
+      "es": "Varita del mago de guerra +1/+2/+3",
+      "pt": "Varinha do Mago de Guerra +1/+2/+3"
+    },
+    "descriptions": {
+      "es": "Infrecuente (+1), raro (+2) o muy raro (+3).\n\nMientras sostenés esta varita, obtenés un bonificador a las tiradas de ataque de conjuros que depende de la rareza de la varita. Además, ignorás la cobertura media cuando hacés una tirada de ataque de conjuro.",
+      "pt": "Incomum (+1), raro (+2) ou muito raro (+3).\n\nEnquanto segura esta varinha, você recebe um bônus nas jogadas de ataque de magia determinado pela raridade da varinha. Além disso, você ignora meia cobertura ao fazer uma jogada de ataque de magia."
+    },
+    "base_item": null,
+    "attunement_by": {
+      "es": "por un lanzador de conjuros",
+      "pt": "por um conjurador"
+    }
+  },
+  "3227": {
+    "_en": "Wand of Web",
+    "names": {
+      "es": "Varita de telaraña",
+      "pt": "Varinha de Teia"
+    },
+    "descriptions": {
+      "es": "Esta varita tiene 7 cargas. Mientras la sostenés, podés gastar 1 carga para lanzar con ella Telaraña (CD de salvación 13).\n\nRecuperar cargas. La varita recupera 1d6 + 1 cargas gastadas cada día al amanecer. Si gastás la última carga de la varita, tirá 1d20. Con un 1, la varita se deshace en cenizas y se destruye.",
+      "pt": "Esta varinha tem 7 cargas. Enquanto a segura, você pode gastar 1 carga para conjurar com ela Teia (CD de resistência 13).\n\nRecuperar Cargas. A varinha recupera 1d6 + 1 cargas gastas por dia ao amanhecer. Se você gastar a última carga da varinha, role 1d20. Com um 1, a varinha se desfaz em cinzas e é destruída."
+    },
+    "base_item": null,
+    "attunement_by": {
+      "es": "por un lanzador de conjuros",
+      "pt": "por um conjurador"
+    }
+  },
+  "3228": {
+    "_en": "Wand of Wonder",
+    "names": {
+      "es": "Varita de las maravillas",
+      "pt": "Varinha das Maravilhas"
+    },
+    "descriptions": {
+      "es": "Esta varita tiene 7 cargas. Mientras la sostenés, podés usar una acción de Magia para gastar 1 carga y elegir un punto a 36 m o menos de vos. Ese lugar se convierte en el punto de origen de un conjuro u otro efecto mágico que se determina tirando en la tabla Efectos de la varita de las maravillas. Los conjuros lanzados con la varita tienen una CD de salvación de 15. Si el alcance máximo de un conjuro es normalmente menor de 36 m, pasa a ser de 36 m cuando se lanza con la varita. Si un efecto tiene varios sujetos posibles, el DM determina al azar a cuáles afecta.\n\nRecuperar cargas. La varita recupera 1d6 + 1 cargas gastadas cada día al amanecer. Si gastás la última carga de la varita, tirá 1d20. Con un 1, la varita se deshace en polvo y se destruye.\n\n| 1d100 | Efecto |\n| --- | --- |\n| 01–20 | Lanzás un conjuro que se origina en el punto elegido. Tirá 1d10 para determinar el conjuro: con 1–2, Oscuridad; con 3–4, Fuego feérico; con 5–6, Bola de fuego; con 7–8, Ralentizar; con 9–10, Nube apestosa. |\n| 21–25 | No pasa nada en el punto de origen elegido. En cambio, quedás aturdido hasta el comienzo de tu próximo turno, convencido de que acaba de pasar algo asombroso. |\n| 26–30 | Lanzás Ráfaga de viento. La línea que crea el conjuro se extiende desde vos hasta el punto de origen elegido. |\n| 31–35 | No pasa nada en el punto de origen elegido. En cambio, sufrís 1d6 de daño psíquico. |\n| 36–40 | Cae una lluvia intensa durante 1 minuto en un cilindro de 36 m de alto y 18 m de radio centrado en el punto de origen elegido. Durante ese tiempo, el área de efecto está ligeramente oscurecida. |\n| 41–45 | Una nube de 600 mariposas enormes llena un cilindro de 18 m de alto y 9 m de radio centrado en el punto de origen elegido. Las mariposas permanecen 10 minutos, y durante ese tiempo el área de efecto está muy oscurecida. |\n| 46–50 | Lanzás Relámpago. La línea que crea el conjuro se extiende desde vos hasta el punto de origen elegido. |\n| 51–55 | La criatura más cercana al punto de origen elegido se agranda como si le hubieras lanzado Agrandar/reducir. Si el objetivo no sos vos y no puede verse afectado por ese conjuro, vos pasás a ser el objetivo. |\n| 56–60 | Una criatura formada por magia aparece en un espacio desocupado lo más cerca posible del punto de origen elegido. La criatura no está bajo tu control, actúa con normalidad y desaparece al cabo de 1 hora o cuando queda con 0 puntos de golpe. Tirá 1d4 para determinar qué criatura aparece. Con un 1, aparece un rinoceronte; con un 2, un elefante, y con 3–4, una rata. |\n| 61–64 | La hierba cubre un círculo de suelo de 18 m de radio, con el centro lo más cerca posible del punto de origen elegido. La hierba que ya estaba allí crece hasta diez veces su tamaño normal y se mantiene así durante 1 minuto. |\n| 65–68 | Un objeto que elige el DM desaparece en el plano Etéreo. Nadie puede llevar puesto ni cargar el objeto, que tiene que estar a 36 m o menos del punto de origen elegido y no puede medir más de 3 m en ninguna dimensión. Si no hay ningún objeto así dentro del alcance, no pasa nada. |\n| 69–72 | No pasa nada en el punto de origen elegido. En cambio, te encogés como si te hubieras lanzado Agrandar/reducir y te quedás así durante 1 minuto. |\n| 73–77 | Le crecen hojas a la criatura más cercana al punto de origen elegido. Salvo que se las arranquen, las hojas se vuelven marrones y se caen al cabo de 24 horas. |\n| 78–82 | No pasa nada en el punto de origen elegido. En cambio, un estallido de luz colorida y reluciente sale de vos en una emanación de 9 m. Cada criatura en el área tiene que superar una tirada de salvación de Constitución CD 15 o queda cegada durante 1 minuto. Una criatura repite la tirada al final de cada uno de sus turnos y, si la supera, el efecto termina para ella. |\n| 83–87 | No pasa nada en el punto de origen elegido. En cambio, te lanzás Invisibilidad. |\n| 88–92 | No pasa nada en el punto de origen elegido. En cambio, un chorro de 1d4 × 10 gemas, cada una con un valor de 1 po, sale disparado de la punta de la varita en una línea de 9 m de largo y 1,5 m de ancho hacia el punto de origen elegido. Cada gema hace 1 de daño contundente, y el daño total de las gemas se reparte en partes iguales entre todas las criaturas que estén en la línea. |\n| 93–97 | Lanzás Polimorfar sobre la criatura más cercana al punto de origen elegido. Tirá 1d4 para determinar la nueva forma del objetivo. Con un 1, la nueva forma es un oso negro; con un 2, una avispa gigante, y con 3–4, una rana. |\n| 98–00 | La criatura más cercana al punto de origen elegido hace una tirada de salvación de Constitución CD 15. Si la falla, la criatura queda apresada y empieza a convertirse en piedra. Mientras está apresada de esta forma, la criatura repite la tirada al final de su siguiente turno. Si la supera, el efecto termina. Si la falla, la criatura queda petrificada en lugar de apresada. La petrificación dura hasta que la criatura es liberada con el conjuro Restablecimiento mayor o con una magia similar. |",
+      "pt": "Esta varinha tem 7 cargas. Enquanto a segura, você pode usar uma ação de Magia para gastar 1 carga enquanto escolhe um ponto a até 36 m de você. Esse local se torna o ponto de origem de uma magia ou outro efeito mágico determinado ao rolar na tabela Efeitos da Varinha das Maravilhas. As magias conjuradas com a varinha têm CD de resistência de 15. Se o alcance máximo de uma magia normalmente for menor que 36 m, ele passa a ser de 36 m quando ela é conjurada com a varinha. Se um efeito tiver vários alvos possíveis, o Mestre determina ao acaso quais deles são afetados.\n\nRecuperar Cargas. A varinha recupera 1d6 + 1 cargas gastas por dia ao amanhecer. Se você gastar a última carga da varinha, role 1d20. Com um 1, a varinha se desfaz em pó e é destruída.\n\n| 1d100 | Efeito |\n| --- | --- |\n| 01–20 | Você conjura uma magia que se origina no ponto escolhido. Role 1d10 para determinar a magia: com 1–2, Escuridão; com 3–4, Fogo Feérico; com 5–6, Bola de Fogo; com 7–8, Lentidão; com 9–10, Névoa Fétida. |\n| 21–25 | Nada acontece no ponto de origem escolhido. Em vez disso, você fica atordoado até o início do seu próximo turno, acreditando que algo incrível acabou de acontecer. |\n| 26–30 | Você conjura Lufada de Vento. A linha criada pela magia se estende de você até o ponto de origem escolhido. |\n| 31–35 | Nada acontece no ponto de origem escolhido. Em vez disso, você sofre 1d6 de dano psíquico. |\n| 36–40 | Uma chuva forte cai por 1 minuto em um cilindro de 36 m de altura e 18 m de raio centrado no ponto de origem escolhido. Durante esse tempo, a área de efeito fica levemente obscurecida. |\n| 41–45 | Uma nuvem de 600 borboletas enormes preenche um cilindro de 18 m de altura e 9 m de raio centrado no ponto de origem escolhido. As borboletas permanecem por 10 minutos, e durante esse tempo a área de efeito fica fortemente obscurecida. |\n| 46–50 | Você conjura Relâmpago. A linha criada pela magia se estende de você até o ponto de origem escolhido. |\n| 51–55 | A criatura mais próxima do ponto de origem escolhido aumenta de tamanho como se você tivesse conjurado Aumentar/Reduzir nela. Se o alvo não for você e não puder ser afetado por essa magia, você se torna o alvo. |\n| 56–60 | Uma criatura formada magicamente aparece em um espaço desocupado o mais perto possível do ponto de origem escolhido. A criatura não está sob o seu controle, age normalmente e desaparece depois de 1 hora ou quando chega a 0 pontos de vida. Role 1d4 para determinar qual criatura aparece. Com um 1, aparece um rinoceronte; com um 2, um elefante; e com 3–4, um rato. |\n| 61–64 | Grama cobre um círculo de chão de 18 m de raio, com o centro o mais perto possível do ponto de origem escolhido. A grama que já estava ali cresce até dez vezes o seu tamanho normal e permanece assim por 1 minuto. |\n| 65–68 | Um objeto à escolha do Mestre desaparece no Plano Etéreo. O objeto não pode estar sendo vestido nem carregado, precisa estar a até 36 m do ponto de origem escolhido e não pode ter mais de 3 m em nenhuma dimensão. Se não houver nenhum objeto assim no alcance, nada acontece. |\n| 69–72 | Nada acontece no ponto de origem escolhido. Em vez disso, você encolhe como se tivesse conjurado Aumentar/Reduzir em si mesmo e permanece assim por 1 minuto. |\n| 73–77 | Folhas brotam da criatura mais próxima do ponto de origem escolhido. A menos que sejam arrancadas, as folhas ficam marrons e caem depois de 24 horas. |\n| 78–82 | Nada acontece no ponto de origem escolhido. Em vez disso, uma explosão de luz colorida e cintilante se estende de você em uma emanação de 9 m. Cada criatura na área precisa passar em um teste de resistência de Constituição CD 15 ou fica cega por 1 minuto. Uma criatura repete o teste no fim de cada um de seus turnos e, se passar, o efeito termina para ela. |\n| 83–87 | Nada acontece no ponto de origem escolhido. Em vez disso, você conjura Invisibilidade em si mesmo. |\n| 88–92 | Nada acontece no ponto de origem escolhido. Em vez disso, um jato de 1d4 × 10 gemas, cada uma valendo 1 po, dispara da ponta da varinha em uma linha de 9 m de comprimento e 1,5 m de largura em direção ao ponto de origem escolhido. Cada gema causa 1 de dano contundente, e o dano total das gemas é dividido igualmente entre todas as criaturas na linha. |\n| 93–97 | Você conjura Metamorfose na criatura mais próxima do ponto de origem escolhido. Role 1d4 para determinar a nova forma do alvo. Com um 1, a nova forma é um urso-negro; com um 2, uma vespa gigante; e com 3–4, um sapo. |\n| 98–00 | A criatura mais próxima do ponto de origem escolhido faz um teste de resistência de Constituição CD 15. Se falhar, a criatura fica impedida e começa a se transformar em pedra. Enquanto estiver impedida dessa forma, a criatura repete o teste no fim do seu próximo turno. Se passar, o efeito termina. Se falhar, a criatura fica petrificada em vez de impedida. A petrificação dura até a criatura ser libertada pela magia Restauração Maior ou por magia semelhante. |"
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3229": {
+    "_en": "Weapon +1/+2/+3",
+    "names": {
+      "es": "Arma +1/+2/+3",
+      "pt": "Arma +1/+2/+3"
+    },
+    "descriptions": {
+      "es": "Infrecuente (+1), raro (+2) o muy raro (+3).\n\nTenés un bonificador a las tiradas de ataque y de daño hechas con esta arma mágica. El bonificador depende de la rareza del arma.",
+      "pt": "Incomum (+1), raro (+2) ou muito raro (+3).\n\nVocê tem um bônus nas jogadas de ataque e de dano feitas com esta arma mágica. O bônus é determinado pela raridade da arma."
+    },
+    "base_item": {
+      "es": "Cualquier arma sencilla o marcial",
+      "pt": "Qualquer arma simples ou marcial"
+    },
+    "attunement_by": null
+  },
+  "3230": {
+    "_en": "Weapon of Warning",
+    "names": {
+      "es": "Arma de advertencia",
+      "pt": "Arma de Aviso"
+    },
+    "descriptions": {
+      "es": "Mientras esta arma esté a tu alcance y estés sintonizado con ella, vos y tus aliados que estén a 9 m o menos de vos obtienen los siguientes beneficios.\n\nAlarma. El arma despierta mágicamente a cada beneficiario que esté durmiendo de forma natural cuando empieza el combate. Este beneficio no despierta a nadie de un sueño inducido por magia.\n\nPreparación sobrenatural. Cada beneficiario tiene ventaja en sus tiradas de iniciativa.",
+      "pt": "Enquanto esta arma estiver ao seu alcance e você estiver sintonizado com ela, você e seus aliados a até 9 m de você recebem os seguintes benefícios.\n\nAlarme. A arma desperta magicamente cada beneficiado que esteja dormindo naturalmente quando o combate começa. Este benefício não desperta ninguém de um sono induzido por magia.\n\nProntidão Sobrenatural. Cada beneficiado tem vantagem em suas jogadas de iniciativa."
+    },
+    "base_item": {
+      "es": "Cualquier arma sencilla o marcial",
+      "pt": "Qualquer arma simples ou marcial"
+    },
+    "attunement_by": null
+  },
+  "3231": {
+    "_en": "Well of Many Worlds",
+    "names": {
+      "es": "Pozo de los muchos mundos",
+      "pt": "Poço dos Muitos Mundos"
+    },
+    "descriptions": {
+      "es": "Esta fina tela negra, suave como la seda, está doblada hasta tener el tamaño de un pañuelo. Desplegada, es una lámina circular de 1,8 m de diámetro.\n\nPodés usar una acción de Magia para desplegar el pozo de los muchos mundos y colocarlo sobre una superficie sólida; entonces forma un portal circular de doble sentido, de 1,8 m de diámetro, hacia otro mundo o plano de existencia. Cada vez que el objeto abre un portal, el DM decide adónde lleva. El portal permanece abierto hasta que una criatura que esté a 1,5 m o menos de él usa una acción de Magia para cerrarlo tomando los bordes de la tela y doblándola.\n\nUna vez que el pozo de los muchos mundos abrió un portal, no puede volver a hacerlo durante 1d8 horas.",
+      "pt": "Este pano preto fino, macio como seda, fica dobrado até o tamanho de um lenço. Desdobrado, forma uma folha circular de 1,8 m de diâmetro.\n\nVocê pode usar uma ação de Magia para desdobrar o poço dos muitos mundos e colocá-lo sobre uma superfície sólida; então ele forma um portal circular de mão dupla, com 1,8 m de diâmetro, para outro mundo ou plano de existência. Cada vez que o item abre um portal, o Mestre decide para onde ele leva. O portal permanece aberto até que uma criatura a até 1,5 m dele use uma ação de Magia para fechá-lo, segurando as bordas do pano e dobrando-o.\n\nDepois que o poço dos muitos mundos abre um portal, ele não pode fazer isso de novo por 1d8 horas."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3232": {
+    "_en": "Wind Fan",
+    "names": {
+      "es": "Abanico del viento",
+      "pt": "Leque do Vento"
+    },
+    "descriptions": {
+      "es": "Mientras sostenés este abanico, podés lanzar con él Ráfaga de viento (CD de salvación 13). Cada vez que se vuelve a usar el abanico antes del siguiente amanecer, tiene una probabilidad acumulativa del 20 % de no funcionar; si el abanico no funciona, se rompe en jirones inútiles y no mágicos.",
+      "pt": "Enquanto segura este leque, você pode conjurar com ele Lufada de Vento (CD de resistência 13). Cada vez que o leque for usado de novo antes do próximo amanhecer, ele tem uma chance cumulativa de 20% de não funcionar; se o leque falhar, ele se rasga em farrapos inúteis e não mágicos."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3233": {
+    "_en": "Winged Boots",
+    "names": {
+      "es": "Botas aladas",
+      "pt": "Botas Aladas"
+    },
+    "descriptions": {
+      "es": "Estas botas tienen 4 cargas y recuperan 1d4 cargas gastadas cada día al amanecer. Mientras llevás puestas las botas, podés usar una acción de Magia para gastar 1 carga y obtener una velocidad de vuelo de 9 m durante 1 hora. Si estás volando cuando se acaba la duración, descendés a un ritmo de 9 m por asalto hasta que aterrizás.",
+      "pt": "Estas botas têm 4 cargas e recuperam 1d4 cargas gastas por dia ao amanhecer. Enquanto calça as botas, você pode usar uma ação de Magia para gastar 1 carga e ganhar um deslocamento de voo de 9 m por 1 hora. Se estiver voando quando a duração terminar, você desce a uma velocidade de 9 m por rodada até pousar."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3234": {
+    "_en": "Wings of Flying",
+    "names": {
+      "es": "Alas de vuelo",
+      "pt": "Asas de Voo"
+    },
+    "descriptions": {
+      "es": "Mientras llevás puesta esta capa, podés usar una acción de Magia para convertirla en un par de alas en tu espalda. Las alas duran 1 hora o hasta que terminás el efecto antes como acción de Magia. Las alas te dan una velocidad de vuelo de 18 m. Si estás en el aire cuando las alas desaparecen, caés. Cuando las alas desaparecen, no podés volver a usarlas durante 1d12 horas.",
+      "pt": "Enquanto veste esta capa, você pode usar uma ação de Magia para transformá-la em um par de asas nas suas costas. As asas duram 1 hora ou até você encerrar o efeito antes como uma ação de Magia. As asas lhe dão um deslocamento de voo de 18 m. Se estiver no ar quando as asas desaparecerem, você cai. Quando as asas desaparecem, você não pode usá-las de novo por 1d12 horas."
+    },
+    "base_item": null,
+    "attunement_by": null
+  }
+}

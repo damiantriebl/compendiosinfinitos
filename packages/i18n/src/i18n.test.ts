@@ -1,7 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { translate } from "./locales";
 import { negotiateLocale } from "./negotiate";
-import { alternates, canonicalizePath, hasGenerateParam, href, localizePath, parsePath, readEditParam, readViewParam } from "./routes";
+import { LOCALES } from "./locales";
+import {
+  alternates,
+  canonicalizePath,
+  hasGenerateParam,
+  href,
+  localizePath,
+  parsePath,
+  readEditParam,
+  readViewParam,
+  SEGMENTS,
+} from "./routes";
 
 describe("routes", () => {
   it("localizes canonical paths segment by segment", () => {
@@ -46,6 +57,34 @@ describe("routes", () => {
     expect(alternates("/herbarium")).toEqual({ es: "/es/herbolario", en: "/en/herbarium", pt: "/pt/herbario" });
     // El Herbolario es una pestaña de Arcana: la ruta hija se traduce segmento a segmento.
     expect(alternates("/arcana/herbarium")).toEqual({ es: "/es/arcana/herbolario", en: "/en/arcana/herbarium", pt: "/pt/arcana/herbario" });
+  });
+
+  it("translates the Forge tabs segment by segment", () => {
+    expect(alternates("/forge/armor")).toEqual({ es: "/es/forja/armaduras", en: "/en/forge/armor", pt: "/pt/forja/armaduras" });
+    expect(alternates("/forge/magic-items")).toEqual({
+      es: "/es/forja/objetos-magicos",
+      en: "/en/forge/magic-items",
+      pt: "/pt/forja/itens-magicos",
+    });
+    expect(alternates("/forge/trinkets")).toEqual({ es: "/es/forja/baratijas", en: "/en/forge/trinkets", pt: "/pt/forja/bugigangas" });
+    expect(alternates("/forge/gear")).toEqual({ es: "/es/forja/objetos-no-magicos", en: "/en/forge/gear", pt: "/pt/forja/itens-comuns" });
+    expect(parsePath("/pt/forja/itens-comuns")?.canonical).toBe("/forge/gear");
+    for (const path of ["/forge", "/forge/armor", "/forge/magic-items", "/forge/trinkets", "/forge/gear"]) {
+      for (const locale of LOCALES) {
+        expect(canonicalizePath(localizePath(path, locale), locale)).toBe(path);
+      }
+    }
+  });
+
+  it("never repeats a translated segment within a locale, and writes them without accents", () => {
+    // `TO_CANONICAL` es un mapa por idioma de toda la tabla: un segmento repetido haría que uno de los dos no se
+    // pudiera leer.
+    for (const locale of LOCALES) {
+      const segments = Object.values(SEGMENTS).map((s) => s[locale]);
+      const repeated = segments.filter((s, i) => segments.indexOf(s) !== i);
+      expect(repeated, locale).toEqual([]);
+      for (const segment of segments) expect(segment, locale).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+    }
   });
 
   it("parses public paths", () => {

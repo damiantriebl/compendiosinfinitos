@@ -8,22 +8,26 @@ import { cn } from "@repo/ui/lib/utils";
  * (sin role="button") y se pueden renderizar en el servidor.
  */
 const buttonVariantsBase = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border border-transparent font-serif font-medium tracking-[0.03em] whitespace-nowrap no-underline transition-colors select-none disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border border-transparent font-serif font-medium tracking-[0.03em] whitespace-nowrap no-underline transition-[color,background-color,border-color,translate] duration-150 select-none motion-reduce:transition-none disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         /** Acción principal: tinta llena sobre crema. */
         default:
-          "border-primary bg-primary font-semibold text-primary-foreground hover:border-ink hover:bg-ink hover:text-primary-foreground",
+          "border-primary bg-primary font-semibold text-primary-foreground hover:border-ink hover:bg-ink hover:text-primary-foreground active:translate-y-px",
         /** Acción secundaria: papel translúcido con filete sepia. */
-        outline: "border-sepia bg-paper/70 text-ink hover:bg-paper hover:text-ink",
-        secondary: "border-sepia/40 bg-secondary text-secondary-foreground hover:bg-wash/70 hover:text-ink",
-        ghost: "text-ink hover:bg-paper/70 hover:text-ink",
-        destructive: "border-oxblood bg-oxblood text-cream hover:border-oxblood-hover hover:bg-oxblood-hover hover:text-cream",
-        /** Link en rótulo: Courier en mayúsculas, color oxblood (acento) y subrayado. */
-        link: "font-mono text-[12px] font-bold tracking-[0.16em] uppercase rounded-none border-0 text-oxblood underline underline-offset-4 hover:text-oxblood-hover",
-        /** Ítem de navegación: rótulo en tinta; se subraya en hover y en la página actual. */
-        nav: "font-mono text-[12px] font-bold tracking-[0.16em] uppercase rounded-none border-0 text-ink underline-offset-5 hover:text-oxblood hover:underline aria-[current=page]:text-oxblood aria-[current=page]:underline",
+        outline: "border-sepia bg-paper/70 text-ink hover:bg-paper hover:text-ink active:translate-y-px",
+        secondary: "border-sepia/40 bg-secondary text-secondary-foreground hover:bg-wash/70 hover:text-ink active:translate-y-px",
+        ghost: "text-ink hover:bg-paper/70 hover:text-ink active:translate-y-px",
+        destructive:
+          "border-oxblood bg-oxblood text-cream hover:border-oxblood-hover hover:bg-oxblood-hover hover:text-cream active:translate-y-px",
+        /** Link suelto: el texto del cuerpo en oxblood (acento) y subrayado. */
+        link: "rounded-none border-0 tracking-normal text-oxblood underline hover:text-oxblood-hover",
+        /**
+         * Ítem de navegación: texto en tinta; se subraya en hover y en la página actual. El color de hover sale de
+         * `--link-hover`, que la cabecera oscura cambia a crema (el oxblood no se lee sobre el marrón).
+         */
+        nav: "rounded-none border-0 tracking-normal text-ink hover:text-(--link-hover) hover:underline aria-[current=page]:text-(--link-hover) aria-[current=page]:underline",
       },
       size: {
         default: "min-h-11 px-5 text-[17px]",
@@ -35,7 +39,7 @@ const buttonVariantsBase = cva(
       },
     },
     compoundVariants: [
-      { variant: ["link", "nav"], size: ["default", "lg", "sm"], className: "px-0 text-[12px]" },
+      { variant: ["link", "nav"], size: ["default", "lg", "sm"], className: "px-0" },
     ],
     defaultVariants: {
       variant: "default",

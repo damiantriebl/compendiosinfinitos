@@ -33,7 +33,7 @@ export function LanguageSwitcher({ locale, label }: { locale: Locale; label: str
         aria-label={`${label} (${code})`}
         className={buttonVariants({
           variant: "outline",
-          className: "gap-1.5 px-3 font-mono text-[13px] font-bold tracking-[0.14em] data-popup-open:bg-paper",
+          className: "gap-1.5 px-3 font-mono text-[14px] font-bold tracking-normal data-popup-open:bg-paper",
         })}
       >
         {code}

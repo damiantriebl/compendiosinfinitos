@@ -101,14 +101,14 @@ def test_character_read_brings_catalog_in_its_locale(client, seeded, valid_paylo
 def test_character_read_catalog_follows_requested_locale(client, seeded, valid_payload):
     created = _wizard(client, valid_payload, [21], [])
     body = client.get(f"/personajes/{created['id']}", params={"locale": "en"}).json()
-    assert body["catalog"] == {"spells": {"21": body["catalog"]["spells"]["21"]}, "feats": {}, "herbs": {}}
+    assert body["catalog"] == {"spells": {"21": body["catalog"]["spells"]["21"]}, "feats": {}, "herbs": {}, "forge": {}}
     assert body["catalog"]["spells"]["21"]["name"] == "Fireball"
     assert body["catalog"]["spells"]["21"]["range"] == "150 feet"
 
 
 def test_character_without_ids_has_empty_catalog(client, valid_payload):
     created = client.post("/personajes", json={"payload": valid_payload, "locale": "es"}).json()
-    assert client.get(f"/personajes/{created['id']}").json()["catalog"] == {"spells": {}, "feats": {}, "herbs": {}}
+    assert client.get(f"/personajes/{created['id']}").json()["catalog"] == {"spells": {}, "feats": {}, "herbs": {}, "forge": {}}
 
 
 def test_shared_link_brings_catalog(client, seeded, valid_payload):

@@ -1,0 +1,235 @@
+id	lot	category	section	en	pdf_name	rarity	attunement	es_hint
+3001	magic-1	magic	armor	Adamantine Armor		uncommon	no	Armadura adamantina
+3002	magic-1	magic	weapon	Ammunition +1/+2/+3	Ammunition, +1, +2, or +3	varies	no	Munición +1, +2 o +3
+3003	magic-1	magic	weapon	Ammunition of Slaying		very_rare	no	
+3004	magic-1	magic	wondrous	Amulet of Health		rare	yes	Amuleto de salud
+3005	magic-1	magic	wondrous	Amulet of Proof against Detection and Location		uncommon	yes	Amuleto a prueba de detección y localización
+3006	magic-1	magic	wondrous	Amulet of the Planes		very_rare	yes	Amuleto de los planos
+3007	magic-1	magic	armor	Animated Shield		very_rare	yes	Escudo animado
+3008	magic-1	magic	wondrous	Apparatus of the Crab		legendary	no	Aparato del crustáceo
+3009	magic-1	magic	armor	Armor +1/+2/+3	Armor, +1, +2, or +3	varies	no	Armadura +1, +2 o +3
+3010	magic-1	magic	armor	Armor of Invulnerability		legendary	yes	Armadura de invulnerabilidad
+3011	magic-1	magic	armor	Armor of Resistance		rare	yes	Armadura de resistencia
+3012	magic-1	magic	armor	Armor of Vulnerability		rare	yes	Armadura de vulnerabilidad
+3013	magic-1	magic	armor	Arrow-Catching Shield		rare	yes	Escudo atrapaflechas
+3014	magic-1	magic	wondrous	Bag of Beans		rare	no	Bolsa de judías
+3015	magic-1	magic	wondrous	Bag of Devouring		very_rare	no	Bolsa devoradora
+3016	magic-1	magic	wondrous	Bag of Holding		uncommon	no	Bolsa de contención
+3017	magic-1	magic	wondrous	Bag of Tricks		uncommon	no	Bolsa de trucos
+3018	magic-1	magic	wondrous	Bead of Force		rare	no	Canica de fuerza
+3019	magic-1	magic	wondrous	Bead of Nourishment		common	no	
+3020	magic-1	magic	wondrous	Belt of Dwarvenkind		rare	yes	Cinturón enano
+3021	magic-1	magic	wondrous	Belt of Giant Strength		varies	yes	Cinturón de fuerza de gigante
+3022	magic-1	magic	weapon	Berserker Axe		rare	yes	Hacha berserker
+3023	magic-1	magic	wondrous	Boots of Elvenkind		uncommon	no	Botas élficas
+3024	magic-1	magic	wondrous	Boots of Levitation		rare	yes	Botas de levitación
+3025	magic-1	magic	wondrous	Boots of Speed		rare	yes	Botas de velocidad
+3026	magic-1	magic	wondrous	Boots of Striding and Springing		uncommon	yes	Botas de zancadas y brincos
+3027	magic-1	magic	wondrous	Boots of the Winterlands		uncommon	yes	Botas de las tierras invernales
+3028	magic-1	magic	wondrous	Bowl of Commanding Water Elementals		rare	no	Cuenco para controlar elementales de agua
+3029	magic-1	magic	wondrous	Bracers of Archery		uncommon	yes	Brazales de arquería
+3030	magic-1	magic	wondrous	Bracers of Defense		rare	yes	Brazales de defensa
+3031	magic-1	magic	wondrous	Brazier of Commanding Fire Elementals		rare	no	Brasero para controlar elementales de fuego
+3032	magic-1	magic	wondrous	Brooch of Shielding		uncommon	yes	Broche escudo
+3033	magic-1	magic	wondrous	Broom of Flying		uncommon	yes	Escoba voladora
+3034	magic-1	magic	wondrous	Candle of Invocation		very_rare	yes	Vela de invocación
+3035	magic-1	magic	wondrous	Cape of the Mountebank		rare	no	Capa del charlatán
+3036	magic-1	magic	wondrous	Carpet of Flying		very_rare	no	Alfombra voladora
+3037	magic-1	magic	wondrous	Censer of Controlling Air Elementals		rare	no	Incensario de controlar elementales de aire
+3038	magic-1	magic	wondrous	Chime of Opening		rare	no	Carillón de apertura
+3039	magic-1	magic	wondrous	Circlet of Blasting		uncommon	no	Diadema de estallidos
+3040	magic-1	magic	wondrous	Cloak of Arachnida		very_rare	yes	Capa arácnida
+3041	magic-1	magic	wondrous	Cloak of Displacement		rare	yes	Capa de desplazamiento
+3042	magic-1	magic	wondrous	Cloak of Elvenkind		uncommon	yes	Capa élfica
+3043	magic-1	magic	wondrous	Cloak of Invisibility		legendary	yes	
+3044	magic-1	magic	wondrous	Cloak of Protection		uncommon	yes	Capa de protección
+3045	magic-1	magic	wondrous	Cloak of the Bat		rare	yes	Capa de murciélago
+3046	magic-1	magic	wondrous	Cloak of the Manta Ray		uncommon	yes	Capa de la mantarraya
+3047	magic-1	magic	wondrous	Crystal Ball		very_rare	yes	Bola de cristal
+3048	magic-1	magic	wondrous	Crystal Ball of Mind Reading		legendary	yes	Bola de cristal de leer mentes
+3049	magic-1	magic	wondrous	Crystal Ball of Telepathy		legendary	yes	Bola de cristal de telepatía
+3050	magic-1	magic	wondrous	Crystal Ball of True Seeing		legendary	yes	Bola de cristal de visión veraz
+3051	magic-1	magic	wondrous	Cube of Force		rare	yes	Cubo de fuerza
+3052	magic-1	magic	wondrous	Cubic Gate		legendary	no	Portal cúbico
+3053	magic-1	magic	weapon	Dagger of Venom		rare	no	Daga de la ponzoña
+3054	magic-1	magic	weapon	Dancing Sword		very_rare	yes	Espada danzarina
+3055	magic-1	magic	wondrous	Decanter of Endless Water		uncommon	no	Decantador de agua interminable
+3056	magic-1	magic	wondrous	Deck of Illusions		uncommon	no	Baraja de ilusiones
+3057	magic-2	magic	weapon	Defender		legendary	yes	Defensora
+3058	magic-2	magic	armor	Demon Armor		very_rare	yes	Armadura demoníaca
+3059	magic-2	magic	wondrous	Dimensional Shackles		rare	no	Grilletes dimensionales
+3060	magic-2	magic	wondrous	Dragon Orb		artifact	yes	Orbe de los Dragones
+3061	magic-2	magic	armor	Dragon Scale Mail		very_rare	yes	Cota de escamas de dragón
+3062	magic-2	magic	weapon	Dragon Slayer		rare	no	Matadragones
+3063	magic-2	magic	wondrous	Dust of Disappearance		uncommon	no	Polvo de desaparición
+3064	magic-2	magic	wondrous	Dust of Dryness		uncommon	no	Polvo de sequedad
+3065	magic-2	magic	wondrous	Dust of Sneezing and Choking		uncommon	no	Polvo de estornudar y atragantarse
+3066	magic-2	magic	armor	Dwarven Plate		very_rare	no	Armadura de placas enana
+3067	magic-2	magic	weapon	Dwarven Thrower		very_rare	yes	Martillo arrojadizo enano
+3068	magic-2	magic	wondrous	Efficient Quiver		uncommon	no	Aljaba eficiente
+3069	magic-2	magic	wondrous	Efreeti Bottle		very_rare	no	Botella de ifrit
+3070	magic-2	magic	wondrous	Elemental Gem		uncommon	no	Gema elemental
+3071	magic-2	magic	armor	Elven Chain		rare	no	Malla élfica
+3072	magic-2	magic	weapon	Energy Bow		very_rare	yes	
+3073	magic-2	magic	wondrous	Eversmoking Bottle		uncommon	no	Botella siemprehumeante
+3074	magic-2	magic	wondrous	Eyes of Charming		uncommon	yes	Anteojos de encantamiento
+3075	magic-2	magic	wondrous	Eyes of Minute Seeing		uncommon	no	Anteojos de visión minuciosa
+3076	magic-2	magic	wondrous	Eyes of the Eagle		uncommon	no	Anteojos de vista de águila
+3077	magic-2	magic	wondrous	Feather Token		varies	no	Ficha de pluma
+3078	magic-2	magic	wondrous	Figurine of Wondrous Power		varies	no	Estatuilla de poder maravilloso
+3079	magic-2	magic	weapon	Flame Tongue		rare	yes	Lengua de fuego
+3080	magic-2	magic	wondrous	Folding Boat		rare	no	Bote plegable
+3081	magic-2	magic	weapon	Frost Brand		very_rare	yes	Hierro de escarcha
+3082	magic-2	magic	wondrous	Gauntlets of Ogre Power		uncommon	yes	Guanteletes de fuerza de ogro
+3083	magic-2	magic	wondrous	Gem of Brightness		uncommon	no	Gema del resplandor
+3084	magic-2	magic	wondrous	Gem of Seeing		rare	yes	Gema de visión
+3085	magic-2	magic	weapon	Giant Slayer		rare	no	Matagigantes
+3086	magic-2	magic	armor	Glamoured Studded Leather		rare	no	Cuero tachonado encantado
+3087	magic-2	magic	wondrous	Gloves of Missile Snaring		uncommon	yes	Guantes atrapaflechas
+3088	magic-2	magic	wondrous	Gloves of Swimming and Climbing		uncommon	yes	Guantes de natación y escalada
+3089	magic-2	magic	wondrous	Gloves of Thievery		uncommon	no	
+3090	magic-2	magic	wondrous	Goggles of Night		uncommon	no	Anteojos de la noche
+3091	magic-2	magic	weapon	Hammer of Thunderbolts		legendary	yes	Martillo de rayos
+3092	magic-2	magic	wondrous	Handy Haversack		rare	no	Morral práctico
+3093	magic-2	magic	wondrous	Hat of Disguise		uncommon	yes	Sombrero de disfraz
+3094	magic-2	magic	wondrous	Hat of Many Spells		very_rare	yes	
+3095	magic-2	magic	wondrous	Headband of Intellect		uncommon	yes	Diadema de intelecto
+3096	magic-2	magic	wondrous	Helm of Brilliance		very_rare	yes	Yelmo de fulgor
+3097	magic-2	magic	wondrous	Helm of Comprehending Languages		uncommon	no	Yelmo de entender idiomas
+3098	magic-2	magic	wondrous	Helm of Telepathy		uncommon	yes	Yelmo de telepatía
+3099	magic-3	magic	wondrous	Helm of Teleportation		rare	yes	Yelmo de teletransporte
+3100	magic-3	magic	weapon	Holy Avenger		legendary	yes	Vengadora sagrada
+3101	magic-3	magic	wondrous	Horn of Blasting		rare	no	Cuerno de estallido
+3102	magic-3	magic	wondrous	Horn of Valhalla		varies	no	Cuerno del Valhalla
+3103	magic-3	magic	wondrous	Horseshoes of a Zephyr		very_rare	no	Herraduras del céfiro
+3104	magic-3	magic	wondrous	Horseshoes of Speed		rare	no	Herraduras de velocidad
+3105	magic-3	magic	rod	Immovable Rod		uncommon	no	Vara inamovible
+3106	magic-3	magic	wondrous	Instant Fortress		rare	yes	Fortaleza instantánea
+3107	magic-3	magic	wondrous	Ioun Stone		varies	yes	Piedra Ioun
+3108	magic-3	magic	wondrous	Iron Bands		rare	no	Bandas de hierro inmovilizadoras
+3109	magic-3	magic	wondrous	Iron Flask		legendary	no	Frasco de hierro
+3110	magic-3	magic	weapon	Javelin of Lightning		uncommon	no	Jabalina del relámpago
+3111	magic-3	magic	wondrous	Lantern of Revealing		uncommon	no	Linterna de revelación
+3112	magic-3	magic	weapon	Luck Blade		legendary	yes	Filo de la fortuna
+3113	magic-3	magic	weapon	Mace of Disruption		rare	yes	Maza disruptiva
+3114	magic-3	magic	weapon	Mace of Smiting		rare	no	Maza castigadora
+3115	magic-3	magic	weapon	Mace of Terror		rare	yes	Maza del terror
+3116	magic-3	magic	wondrous	Mantle of Spell Resistance		rare	yes	Manto de resistencia a conjuros
+3117	magic-3	magic	wondrous	Manual of Bodily Health		very_rare	no	Manual de la salud corporal
+3118	magic-3	magic	wondrous	Manual of Gainful Exercise		very_rare	no	Manual del ejercicio beneficioso
+3119	magic-3	magic	wondrous	Manual of Golems		very_rare	no	Manual de gólems
+3120	magic-3	magic	wondrous	Manual of Quickness of Action		very_rare	no	Manual de rapidez de acción
+3121	magic-3	magic	wondrous	Marvelous Pigments		very_rare	no	Pigmentos maravillosos
+3122	magic-3	magic	wondrous	Medallion of Thoughts		uncommon	yes	Medallón de los pensamientos
+3123	magic-3	magic	wondrous	Mirror of Life Trapping		very_rare	no	Espejo atrapavidas
+3124	magic-3	magic	armor	Mithral Armor		uncommon	no	Armadura de mithral
+3125	magic-3	magic	wondrous	Mysterious Deck		legendary	no	Baraja de múltiples cosas
+3126	magic-3	magic	wondrous	Necklace of Adaptation		uncommon	yes	Collar de adaptación
+3127	magic-3	magic	wondrous	Necklace of Fireballs		rare	no	Collar de bolas de fuego
+3128	magic-3	magic	wondrous	Necklace of Prayer Beads		rare	yes	Collar de plegarias
+3129	magic-3	magic	weapon	Nine Lives Stealer		very_rare	yes	Ladrona de nueve vidas
+3130	magic-3	magic	weapon	Oathbow		very_rare	yes	Arco juramentado
+3131	magic-3	magic	wondrous	Pearl of Power		uncommon	yes	Perla de poder
+3132	magic-3	magic	wondrous	Periapt of Health		uncommon	yes	Talismán de salud
+3133	magic-3	magic	wondrous	Periapt of Proof against Poison		rare	yes	Colgante de inmunidad al veneno
+3134	magic-3	magic	wondrous	Periapt of Wound Closure		uncommon	yes	Talismán de cerrar heridas
+3135	magic-3	magic	wondrous	Pipes of Haunting		uncommon	no	Flauta de la aparición
+3136	magic-4	magic	wondrous	Pipes of the Sewers		uncommon	yes	Flauta de las cloacas
+3137	magic-4	magic	armor	Plate Armor of Etherealness		legendary	yes	Armadura de placas de etereidad
+3138	magic-4	magic	wondrous	Portable Hole		rare	no	Agujero portátil
+3139	magic-4	magic	weapon	Quarterstaff of the Acrobat		very_rare	yes	
+3140	magic-4	magic	ring	Ring of Animal Influence		rare	no	Anillo de influencia animal
+3141	magic-4	magic	ring	Ring of Djinni Summoning		legendary	yes	Anillo de invocar djinns
+3142	magic-4	magic	ring	Ring of Elemental Command		legendary	yes	Anillo de comandar elementales
+3143	magic-4	magic	ring	Ring of Evasion		rare	yes	Anillo de evasión
+3144	magic-4	magic	ring	Ring of Feather Falling		rare	yes	Anillo de caída de pluma
+3145	magic-4	magic	ring	Ring of Free Action		rare	yes	Anillo de libertad de acción
+3146	magic-4	magic	ring	Ring of Invisibility		legendary	yes	Anillo de invisibilidad
+3147	magic-4	magic	ring	Ring of Jumping		uncommon	yes	Anillo de salto
+3148	magic-4	magic	ring	Ring of Mind Shielding		uncommon	yes	Anillo de escudo mental
+3149	magic-4	magic	ring	Ring of Protection		rare	yes	Anillo de protección
+3150	magic-4	magic	ring	Ring of Regeneration		very_rare	yes	Anillo de regeneración
+3151	magic-4	magic	ring	Ring of Resistance		rare	no	Anillo de resistencia
+3152	magic-4	magic	ring	Ring of Shooting Stars		very_rare	yes	Anillo de estrellas fugaces
+3153	magic-4	magic	ring	Ring of Spell Storing		rare	yes	Anillo de almacenamiento de conjuros
+3154	magic-4	magic	ring	Ring of Spell Turning		legendary	yes	Anillo de retorno de conjuros
+3155	magic-4	magic	ring	Ring of Swimming		uncommon	no	Anillo de natación
+3156	magic-4	magic	ring	Ring of Telekinesis		very_rare	yes	Anillo de telequinesis
+3157	magic-4	magic	ring	Ring of the Ram		rare	yes	Anillo del carnero
+3158	magic-4	magic	ring	Ring of Three Wishes		legendary	no	Anillo de los tres deseos
+3159	magic-4	magic	ring	Ring of Warmth		uncommon	yes	Anillo de calidez
+3160	magic-4	magic	ring	Ring of Water Walking		uncommon	no	Anillo de caminar sobre las aguas
+3161	magic-4	magic	ring	Ring of X-ray Vision		rare	yes	Anillo de visión de rayos X
+3162	magic-4	magic	wondrous	Robe of Eyes		rare	yes	Túnica de los ojos
+3163	magic-4	magic	wondrous	Robe of Scintillating Colors		very_rare	yes	Túnica de colores hipnóticos
+3164	magic-4	magic	wondrous	Robe of Stars		very_rare	yes	Túnica de las estrellas
+3165	magic-4	magic	wondrous	Robe of the Archmagi		legendary	yes	Túnica del archimago
+3166	magic-4	magic	wondrous	Robe of Useful Items		uncommon	no	Túnica de objetos útiles
+3167	magic-4	magic	rod	Rod of Absorption		very_rare	yes	Vara de la absorción
+3168	magic-4	magic	rod	Rod of Alertness		very_rare	yes	Vara de la alerta
+3169	magic-4	magic	rod	Rod of Lordly Might		legendary	yes	Cetro de poder señorial
+3170	magic-4	magic	rod	Rod of Resurrection		legendary	yes	
+3171	magic-4	magic	rod	Rod of Rulership		rare	yes	Cetro de mando
+3172	magic-4	magic	rod	Rod of Security		very_rare	no	Vara de la seguridad
+3173	magic-4	magic	wondrous	Rope of Climbing		uncommon	no	Cuerda de escalada
+3174	magic-4	magic	wondrous	Rope of Entanglement		rare	no	Cuerda enredadora
+3175	magic-4	magic	wondrous	Scarab of Protection		legendary	yes	Escarabajo protector
+3176	magic-4	magic	weapon	Scimitar of Speed		very_rare	yes	Cimitarra de velocidad
+3177	magic-4	magic	wondrous	Sending Stones		uncommon	no	
+3178	magic-4	magic	armor	Sentinel Shield		uncommon	no	
+3179	magic-4	magic	armor	Shield +1/+2/+3	Shield, +1, +2, or +3	varies	no	Escudo +1, +2 o +3
+3180	magic-4	magic	armor	Shield of Missile Attraction		rare	yes	Escudo de atraer proyectiles
+3181	magic-4	magic	armor	Shield of the Cavalier		very_rare	yes	
+3182	magic-4	magic	wondrous	Slippers of Spider Climbing		uncommon	yes	Babuchas de trepar cual arácnido
+3183	magic-4	magic	wondrous	Sovereign Glue		legendary	no	Pegamento soberano
+3184	magic-4	magic	armor	Spellguard Shield		very_rare	yes	Escudo de guarda contra conjuros
+3185	magic-4	magic	scroll	Spell Scroll		varies	no	Pergamino de conjuro
+3186	magic-5	magic	wondrous	Sphere of Annihilation		legendary	no	Esfera de aniquilación
+3187	magic-5	magic	staff	Staff of Charming		rare	yes	Bastón del cautivador
+3188	magic-5	magic	staff	Staff of Fire		very_rare	yes	Bastón de fuego
+3189	magic-5	magic	staff	Staff of Frost		very_rare	yes	Bastón de escarcha
+3190	magic-5	magic	staff	Staff of Healing		rare	yes	Bastón de curación
+3191	magic-5	magic	staff	Staff of Power		very_rare	yes	Bastón de poder
+3192	magic-5	magic	staff	Staff of Striking		very_rare	yes	Bastón de impacto
+3193	magic-5	magic	staff	Staff of Swarming Insects		rare	yes	Bastón de enjambre de insectos
+3194	magic-5	magic	staff	Staff of the Magi		legendary	yes	Bastón de los magos
+3195	magic-5	magic	staff	Staff of the Python		uncommon	yes	Bastón de la pitón
+3196	magic-5	magic	staff	Staff of the Woodlands		rare	yes	Bastón de los bosques
+3197	magic-5	magic	staff	Staff of Thunder and Lightning		very_rare	yes	Bastón de truenos y relámpagos
+3198	magic-5	magic	staff	Staff of Withering		rare	yes	Bastón de marchitamiento
+3199	magic-5	magic	wondrous	Stone of Controlling Earth Elementals		rare	no	Piedra de controlar elementales de tierra
+3200	magic-5	magic	wondrous	Stone of Good Luck (Luckstone)		uncommon	yes	Piedra de la buena fortuna (piedra de la suerte)
+3201	magic-5	magic	weapon	Sun Blade		rare	yes	Espada solar
+3202	magic-5	magic	weapon	Sword of Life Stealing		rare	yes	Espada ladrona de vida
+3203	magic-5	magic	weapon	Sword of Sharpness		very_rare	yes	Espada de hoja afilada
+3204	magic-5	magic	weapon	Sword of Wounding		rare	yes	Espada hiriente
+3205	magic-5	magic	wondrous	Talisman of Pure Good		legendary	yes	Talismán del bien puro
+3206	magic-5	magic	wondrous	Talisman of the Sphere		legendary	yes	Talismán de la esfera
+3207	magic-5	magic	wondrous	Talisman of Ultimate Evil		legendary	yes	Talismán del mal definitivo
+3208	magic-5	magic	weapon	Thunderous Greatclub		very_rare	yes	
+3209	magic-5	magic	wondrous	Tome of Clear Thought		very_rare	no	Tomo de pensamiento claro
+3210	magic-5	magic	wondrous	Tome of Leadership and Influence		very_rare	no	Tomo de liderazgo e influencia
+3211	magic-5	magic	wondrous	Tome of Understanding		very_rare	no	Tomo de entendimiento
+3212	magic-5	magic	weapon	Trident of Fish Command		uncommon	yes	Tridente de comandar peces
+3213	magic-5	magic	wondrous	Universal Solvent		legendary	no	Disolvente universal
+3214	magic-5	magic	weapon	Vicious Weapon		rare	no	Arma feroz
+3215	magic-5	magic	weapon	Vorpal Sword		legendary	yes	Espada vorpal
+3216	magic-5	magic	wand	Wand of Binding		rare	yes	Varita de atadura
+3217	magic-5	magic	wand	Wand of Enemy Detection		rare	yes	Varita de detectar enemigos
+3218	magic-5	magic	wand	Wand of Fear		rare	yes	Varita del terror
+3219	magic-5	magic	wand	Wand of Fireballs		rare	yes	Varita de bolas de fuego
+3220	magic-5	magic	wand	Wand of Lightning Bolts		rare	yes	Varita de relámpagos
+3221	magic-5	magic	wand	Wand of Magic Detection		uncommon	no	Varita de detección mágica
+3222	magic-5	magic	wand	Wand of Magic Missiles		uncommon	no	Varita de proyectiles mágicos
+3223	magic-5	magic	wand	Wand of Paralysis		rare	yes	Varita de parálisis
+3224	magic-5	magic	wand	Wand of Polymorph		very_rare	yes	Varita de polimorfar
+3225	magic-5	magic	wand	Wand of Secrets		uncommon	no	Varita de secretos
+3226	magic-5	magic	wand	Wand of the War Mage +1/+2/+3	Wand of the War Mage, +1, +2, or +3	varies	yes	Varita del mago de guerra +1, +2 o +3
+3227	magic-5	magic	wand	Wand of Web		uncommon	yes	Varita de telaraña
+3228	magic-5	magic	wand	Wand of Wonder		rare	yes	Varita de las maravillas
+3229	magic-5	magic	weapon	Weapon +1/+2/+3	Weapon, +1, +2, or +3	varies	no	Arma +1, +2 o +3
+3230	magic-5	magic	weapon	Weapon of Warning		uncommon	yes	
+3231	magic-5	magic	wondrous	Well of Many Worlds		legendary	no	Pozo de los muchos mundos
+3232	magic-5	magic	wondrous	Wind Fan		uncommon	no	Abanico del viento
+3233	magic-5	magic	wondrous	Winged Boots		uncommon	yes	Botas aladas
+3234	magic-5	magic	wondrous	Wings of Flying		rare	yes	Alas de vuelo

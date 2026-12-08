@@ -3,9 +3,10 @@ import { buttonVariants } from "@repo/ui/components/button";
 import { Card } from "@repo/ui/components/card";
 import { Separator } from "@repo/ui/components/separator";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Waves } from "./_compendium/decorations";
-import { FeaturedTomeCard, TomeCard } from "./_compendium/frame";
+import { FeaturedTomeCard, TomeIndex } from "./_compendium/frame";
 import { TOMES } from "./_compendium/tomes";
 import { getDictionary, getLocale, pageMetadata } from "./dictionaries";
 
@@ -14,7 +15,7 @@ const rest = TOMES.filter((t) => !t.featured);
 
 function CompassRose() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 520 520" fill="none" stroke="#6b5a3e" strokeWidth={1} style={{ display: "block", width: "100%", height: "auto" }}>
+    <svg aria-hidden="true" viewBox="0 0 520 520" fill="none" stroke="var(--sepia)" strokeWidth={1} className="block h-auto w-full">
       <circle cx="260" cy="260" r="252" />
       <circle cx="260" cy="260" r="244" strokeWidth={8} strokeDasharray="1 30.94" />
       <circle cx="260" cy="260" r="236" />
@@ -26,45 +27,24 @@ function CompassRose() {
       <ellipse cx="260" cy="260" rx="204" ry="50" transform="rotate(82 260 260)" />
       <path d="M260 0V520M0 260H520" strokeDasharray="2 9" />
       <path d="M76 76L444 444M444 76L76 444" strokeDasharray="1 12" />
-      <g stroke="#2b2118" strokeWidth={1.4} strokeLinejoin="round">
-        <path d="M260 190L320.6 225V295L260 330L199.4 295V225Z" fill="#f7f1e1" />
+      <g stroke="var(--ink)" strokeWidth={1.4} strokeLinejoin="round">
+        <path d="M260 190L320.6 225V295L260 330L199.4 295V225Z" fill="var(--paper)" />
         <path d="M260 218L296.4 281H223.6Z" />
         <path d="M260 190V218M260 218L320.6 225M260 218L199.4 225M296.4 281L320.6 225M296.4 281L320.6 295M296.4 281L260 330M223.6 281L199.4 225M223.6 281L199.4 295M223.6 281L260 330" />
       </g>
-      <circle cx="260" cy="8" r="5" fill="#2b2118" stroke="none" />
-      <circle cx="51.6" cy="370.8" r="7" fill="#8f3324" stroke="none" />
-      <circle cx="455.7" cy="392" r="4" fill="#2b2118" stroke="none" />
-      <circle cx="149.7" cy="149.7" r="4.5" fill="#f7f1e1" stroke="#2b2118" />
+      <circle cx="260" cy="8" r="5" fill="var(--ink)" stroke="none" />
+      <circle cx="51.6" cy="370.8" r="7" fill="var(--oxblood)" stroke="none" />
+      <circle cx="455.7" cy="392" r="4" fill="var(--ink)" stroke="none" />
+      <circle cx="149.7" cy="149.7" r="4.5" fill="var(--paper)" stroke="var(--ink)" />
     </svg>
-  );
-}
-
-function Palette({ colors }: { colors: string[] }) {
-  return (
-    <div aria-hidden="true" className="ci-palette">
-      {colors.map((c) => (
-        <span key={c} style={{ background: c }} />
-      ))}
-    </div>
-  );
-}
-
-function Thumbnails() {
-  return (
-    <div aria-hidden="true" className="ci-thumbnails">
-      <span className="ci-hatched" />
-      <span className="ci-hatched" />
-    </div>
   );
 }
 
 interface Sample {
   caption: string;
-  portrait: string;
   name: string;
   subtitle: string;
   abilities: string[];
-  traits: string;
   gear: string;
   items: string[];
 }
@@ -73,57 +53,32 @@ interface Sample {
 const SAMPLE_SCORES = [12, 16, 13, 11, 15, 14];
 
 /**
- * Hoja de personaje de muestra apoyada sobre el pergamino. Es decorativa: el retrato es un
- * placeholder hasta que se defina el estilo de las ilustraciones.
+ * Hoja de personaje de muestra apoyada sobre el pergamino: un personaje ya escrito, con sus puntajes y su equipo.
+ * Es decorativa (`aria-hidden`): no trae nada que la página no diga.
  */
 function SampleSheet({ sample }: { sample: Sample }) {
   return (
     <figure aria-hidden="true" className="ci-sample">
       <span className="surface-torn ci-sample__paper" />
-      <figcaption className="ci-sample__caption eyebrow">{sample.caption}</figcaption>
-      <div className="ci-sample__top">
-        <div className="ci-hatched ci-sample__portrait">
-          <span className="eyebrow">{sample.portrait}</span>
-        </div>
-        <div className="ci-sample__identity">
-          <p className="ci-sample__name">{sample.name}</p>
-          <p className="ci-sample__subtitle">{sample.subtitle}</p>
-          <dl className="ci-sample__scores">
-            {sample.abilities.map((ability, i) => (
-              <div key={ability}>
-                <dt>{ability}</dt>
-                <dd>{SAMPLE_SCORES[i]}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+      <figcaption className="ci-sample__caption typed-label">{sample.caption}</figcaption>
+      <p className="ci-sample__name">{sample.name}</p>
+      <p className="ci-sample__subtitle">{sample.subtitle}</p>
+      <dl className="ci-sample__scores">
+        {sample.abilities.map((ability, i) => (
+          <div key={ability}>
+            <dt>{ability}</dt>
+            <dd>{SAMPLE_SCORES[i]}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="ci-sample__gear">
+        <p className="typed-label">{sample.gear}</p>
+        <ul className="ci-sample__list">
+          {sample.items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
       </div>
-      <div className="ci-sample__bottom">
-        <div>
-          <p className="eyebrow">{sample.traits}</p>
-          <ul className="ci-sample__scribbles">
-            <li />
-            <li />
-            <li />
-          </ul>
-        </div>
-        <div>
-          <p className="eyebrow">{sample.gear}</p>
-          <ul className="ci-sample__list">
-            {sample.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </figure>
-  );
-}
-
-function Plate({ caption }: { caption: string }) {
-  return (
-    <figure className="ci-hatched ci-plate">
-      <figcaption className="eyebrow">{caption}</figcaption>
     </figure>
   );
 }
@@ -144,26 +99,22 @@ export default async function Home() {
         <Waves style={{ bottom: 0, height: 230 }} />
         <div className="ci-container ci-hero__body">
           <div className="ci-hero__text">
-            <div className="flex flex-wrap items-center gap-4">
-              <Palette colors={["#2b2118", "#6b5a3e", "#8f3324", "#2f6462", "#f7f1e1"]} />
-              <span className="eyebrow text-ink-soft">{t.eyebrow}</span>
-            </div>
             <h1 className="display ci-hero__title">
-              <span className="uppercase">{t.titleTop}</span>
+              {t.titleTop}
               <br />
-              <em className="font-normal italic">{t.titleBottom}</em>
+              {t.titleBottom}
             </h1>
             <Separator className="max-w-140" />
             <p className="ci-hero__lede">{t.lede}</p>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
               <Link
                 href={`${href(locale, "/characters")}?${GENERATE_PARAM[locale]}`}
-                className={buttonVariants({ size: "lg", className: "bg-oxblood hover:bg-oxblood-hover" })}
+                className={buttonVariants({ size: "lg", className: "border-oxblood bg-oxblood hover:border-oxblood-hover hover:bg-oxblood-hover" })}
               >
                 {t.createCharacter}
               </Link>
-              <a href="#tomes" className={buttonVariants({ variant: "link", size: "inline", className: "font-serif text-[19px] tracking-normal normal-case text-ink" })}>
-                {t.openTomes} <span aria-hidden="true">↓</span>
+              <a href="#tomes" className={buttonVariants({ variant: "link", size: "inline", className: "text-[19px] text-ink hover:text-oxblood" })}>
+                {t.openTomes}
               </a>
             </div>
           </div>
@@ -181,17 +132,10 @@ export default async function Home() {
           <h2 id="tomes-title" className="display ci-h2">
             {t.tomesTitle}
           </h2>
-          <span className="eyebrow text-ink-soft">{t.tomesEyebrow}</span>
         </div>
         <div className="ci-tomes">
-          {featured && (
-            <div className="ci-tomes__featured">
-              <FeaturedTomeCard tome={featured} />
-            </div>
-          )}
-          {rest.map((tome) => (
-            <TomeCard key={tome.id} tome={tome} />
-          ))}
+          {featured && <FeaturedTomeCard tome={featured} />}
+          <TomeIndex tomes={rest} labelledBy="tomes-title" />
         </div>
       </section>
 
@@ -201,7 +145,7 @@ export default async function Home() {
             <h2 id="bestiary-title" className="display ci-h2">
               {t.bestiaryTitle}
             </h2>
-            <Link href={bestiary} className={buttonVariants({ variant: "link", size: "inline", className: "text-[13px]" })}>
+            <Link href={bestiary} className={buttonVariants({ variant: "link", size: "inline" })}>
               {t.allCreatures}
             </Link>
           </div>
@@ -209,32 +153,27 @@ export default async function Home() {
 
         <article className="ci-container mt-7">
           <Card surface="wash">
-            <Waves style={{ top: 316, height: 140, opacity: 0.8 }} />
-            <div className="ci-entry__row items-start">
-              <div className="flex max-w-55 flex-[1_1_180px] flex-col gap-4">
-                <Palette colors={["#2b2118", "#7a5a16", "#c8922e", "#e9dcb4", "#55676b"]} />
-                <p className="eyebrow m-0 leading-[1.6] tracking-[0.12em] text-ink-medium">
-                  {t.lamplighter.tags.map((tag, i) => (
-                    <span key={tag}>
-                      {i > 0 && <br />}
-                      {tag}
-                    </span>
-                  ))}
-                </p>
-              </div>
-              <Plate caption={t.plate} />
-              <div className="flex min-w-0 flex-[1_1_340px] flex-col items-start gap-3.5 pt-2">
+            <Waves style={{ bottom: 0, height: 110, opacity: 0.7 }} />
+            <div className="ci-entry ci-entry--portrait pb-28">
+              <div className="flex min-w-0 flex-col gap-4">
                 <h3 className="display ci-h3-large">{t.lamplighter.name}</h3>
-                <Separator />
-                <p className="mono-caps max-w-[46ch]">{t.lamplighter.description}</p>
+                <ul className="ci-entry__tags typed-label">
+                  {t.lamplighter.tags.map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
+                </ul>
+              </div>
+              {/* La lámina va entre los rasgos y el texto; el webp ya trae el fondo transparente. */}
+              <figure className="ci-entry__portrait">
+                <Image src="/lamplighter.webp" width={512} height={768} sizes="(max-width: 860px) 220px, 260px" alt={t.lamplighter.portraitAlt} />
+              </figure>
+              <div className="flex min-w-0 flex-col items-start gap-5">
+                <p className="ci-entry__lead">{t.lamplighter.description}</p>
+                <p className="ci-entry__note">{t.lamplighter.note}</p>
                 <Link href={bestiary} className={buttonVariants({ variant: "outline" })}>
                   {t.openEntry}
                 </Link>
               </div>
-            </div>
-            <div className="ci-entry__footer">
-              <Thumbnails />
-              <p className="ci-entry__note">{t.lamplighter.note}</p>
             </div>
           </Card>
         </article>
@@ -243,25 +182,20 @@ export default async function Home() {
           <div className="mb-5 flex flex-wrap items-end gap-x-7 gap-y-2">
             <h3 className="display ci-h3-large">{t.ashwalker.name}</h3>
             <Separator className="mb-3.5 w-auto flex-[1_1_120px]" />
-            <span className="eyebrow mb-2 text-ink-soft">{t.ashwalker.tag}</span>
+            <span className="typed-label mb-2 text-ink-medium">{t.ashwalker.tag}</span>
           </div>
           <Card surface="wash">
-            <div className="ci-entry__row items-end pt-11 pb-7">
-              <div className="flex min-w-0 flex-[1_1_300px] flex-col items-start gap-4 self-start">
-                <Palette colors={["#3a342c", "#8c8474", "#cfc8b4", "#f4eede", "#8f3324"]} />
-                <p className="mono-caps max-w-[42ch]">{t.ashwalker.description}</p>
+            <div className="ci-entry ci-entry--art">
+              <div className="flex min-w-0 flex-col items-start gap-5">
+                <p className="ci-entry__lead">{t.ashwalker.description}</p>
+                <p className="ci-entry__note">{t.ashwalker.note}</p>
                 <Link href={bestiary} className={buttonVariants({ variant: "outline" })}>
                   {t.openEntry}
                 </Link>
               </div>
-              <Plate caption={t.plate} />
-              <div aria-hidden="true" className="min-w-0 max-w-130 flex-[1_1_320px]">
+              <div aria-hidden="true" className="w-full max-w-130 justify-self-end">
                 <SaltFlats />
               </div>
-            </div>
-            <div className="ci-entry__footer">
-              <p className="ci-entry__note">{t.ashwalker.note}</p>
-              <Thumbnails />
             </div>
           </Card>
         </article>
@@ -287,7 +221,7 @@ function SaltFlats() {
     "M480 400C468 346 508 310 496 250S478 170 512 110",
   ];
   return (
-    <svg aria-hidden="true" viewBox="0 0 520 400" fill="none" stroke="#6b5a3e" strokeWidth={1} style={{ display: "block", width: "100%", height: "auto" }}>
+    <svg aria-hidden="true" viewBox="0 0 520 400" fill="none" stroke="var(--sepia)" strokeWidth={1} className="block h-auto w-full">
       {veins.map((d) => (
         <path key={d} d={d} />
       ))}
@@ -297,10 +231,10 @@ function SaltFlats() {
       <circle cx="168" cy="36" r="3.5" />
       <circle cx="300" cy="44" r="3.5" />
       <circle cx="404" cy="30" r="3.5" />
-      <circle cx="98" cy="52" r="2.5" fill="#6b5a3e" />
-      <circle cx="216" cy="58" r="2.5" fill="#6b5a3e" />
-      <circle cx="372" cy="62" r="2.5" fill="#6b5a3e" />
-      <circle cx="482" cy="72" r="2.5" fill="#6b5a3e" />
+      <circle cx="98" cy="52" r="2.5" fill="var(--sepia)" />
+      <circle cx="216" cy="58" r="2.5" fill="var(--sepia)" />
+      <circle cx="372" cy="62" r="2.5" fill="var(--sepia)" />
+      <circle cx="482" cy="72" r="2.5" fill="var(--sepia)" />
     </svg>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { Dnd2024Sheet, type CatalogViewer, type SheetValues } from "@repo/character-sheet";
+import { Dnd2024Sheet, type CatalogKind, type CatalogViewer, type SheetValues } from "@repo/character-sheet";
 import type { Locale } from "@repo/i18n";
 import { idByName, spellRowId, type Catalog } from "@repo/rules";
 import { useMemo, useState } from "react";
@@ -26,12 +26,19 @@ export function SharedSheet({ token, values, catalog, locale, dict }: SharedShee
   const [viewing, setViewing] = useState<CardTarget | null>(null);
   const viewer = useMemo<CatalogViewer>(() => {
     const byName = idByName(catalog.spells);
+    const named: Record<CatalogKind, Readonly<Record<number, { name: string }>> | undefined> = {
+      spell: catalog.spells,
+      feat: catalog.feats,
+      herb: catalog.herbs,
+      forge: catalog.forge,
+    };
     return {
       spellId: (name, ref) => spellRowId(catalog.spells, ref, name, byName),
-      open: (kind, id) => setViewing({ kind, id, name: catalog.spells?.[id]?.name }),
+      open: (kind, id) => setViewing({ kind, id, name: named[kind]?.[id]?.name }),
     };
   }, [catalog]);
-  // Solo hay «Ver» en los conjuros: las dotes ya están enteras en la hoja.
+  // Solo hay «Ver» en los conjuros: las dotes ya están enteras en la hoja, y del equipo, las armas y la armadura de la
+  // Forja alcanza con el nombre (la API no da otras tarjetas por el token).
   const load: CardLoader = (kind, id) => (kind === "spell" ? readSharedSpell(token, id, locale) : Promise.resolve(null));
 
   return (

@@ -12,13 +12,14 @@
  */
 import { DEFAULT_LOCALE, translate, type Locale, type Localized } from "@repo/i18n";
 import type { ReactNode } from "react";
-import { useField, useSheetLocale } from "../../state";
+import { useCatalogPicker, useField, useOptionalSheet, useSheetLocale, useSheetReadOnly } from "../../state";
 import { position } from "../../measurements";
 import { accessibleName } from "../../localization";
 import { ArmorClassShield, Band, Box, Caption, Heading, Medallion } from "../../primitives/decoration";
 import { TextField } from "../../primitives/text-field";
 import { typedControl } from "../typed-control";
 import { ClassField, LevelField, SubclassField } from "./class-editor";
+import { ArmorControl, recomputeArmorClass } from "../forge-fields";
 import { Marker } from "../../primitives/marker";
 import {
   decorative,
@@ -207,11 +208,23 @@ export function HeaderDecoration() {
 
 /* --------------------------------------------------------------- controles */
 
-/** Rombo «Escudo» de la clase de armadura: casilla real sin `data-pdf-id` (no existe en el PDF). */
+/**
+ * Rombo «Escudo» de la clase de armadura: casilla real sin `data-pdf-id` (no existe en el PDF). Si el picker trae
+ * `recompute`, tildarlo recalcula la CA.
+ */
 function ShieldMarker() {
   const [value, setValue] = useField(SHIELD_KEY);
+  const sheet = useOptionalSheet();
+  const picker = useCatalogPicker();
+  const readOnly = useSheetReadOnly();
   const locale = useSheetLocale();
   const checked = value === true;
+  const toggle = () => {
+    setValue(!checked);
+    if (sheet && picker?.recompute && !readOnly) {
+      void recomputeArmorClass(picker, { ...sheet.values, [SHIELD_KEY]: !checked }, sheet.setValue);
+    }
+  };
   return (
     <span className="sheet-marker" data-shape="diamond" data-state={checked ? 1 : 0} style={position(SHIELD_DIAMOND)}>
       <input
@@ -219,7 +232,7 @@ function ShieldMarker() {
         name={SHIELD_KEY}
         aria-label={translate(TEXT.shield, locale)}
         checked={checked}
-        onChange={() => setValue(!checked)}
+        onChange={toggle}
         className="sheet-control sheet-marker__input"
       />
       <span className="sheet-marker__drawing" aria-hidden />
@@ -255,10 +268,12 @@ export function renderHeader(field: Field, locale: Locale = DEFAULT_LOCALE): Rea
   const typed = typedControl(field, aria, locale, { size: size ?? (identity ? 8.5 : 9) });
   if (identity) return typed ?? <TextField field={field} ariaLabel={aria} size={size ?? 8.5} />;
   const control = typed ?? <TextField field={field} ariaLabel={aria} number size={size ?? 9} />;
+  // La CA lleva debajo la armadura (de la Forja, con picker) y el rombo del escudo.
   if (field.key === "ac") {
     return (
       <>
         {control}
+        <ArmorControl />
         <ShieldMarker />
       </>
     );

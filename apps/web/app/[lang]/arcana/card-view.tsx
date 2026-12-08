@@ -5,15 +5,28 @@ import { CLASSES } from "@repo/rules";
 import { Button } from "@repo/ui/components/button";
 import { Dialog, DialogContent, DialogTitle } from "@repo/ui/components/dialog";
 import { useEffect, useRef, useState, useTransition, type ReactNode } from "react";
-import type { AnyCard, CardKind, FeatCard, HerbCard, SpellCard } from "../../../lib/cards";
+import { unknownKind, type AnyCard, type CardKind, type CardOf, type FeatCard, type HerbCard, type SpellCard } from "../../../lib/cards";
+import { isArmorStats, isWeaponStats, type ForgeCard } from "../../../lib/forge";
 import { WavyRule } from "../_compendium/decorations";
 import type { Dictionary } from "../dictionaries";
+import {
+  acText,
+  costText as forgeCostText,
+  damageText,
+  donDoffText,
+  kindLine,
+  masteryText,
+  propertiesText,
+  weightText,
+  type ForgeDict,
+} from "../forge/forge-format";
 import { Cell, machineLabel } from "./card-parts";
+import { RichText } from "./rich-text";
 
 type CardsDict = Dictionary["cards"];
 
-/** Una tarjeta leída, con su tipo. */
-export type ViewedCard = { kind: "spell"; card: SpellCard } | { kind: "feat"; card: FeatCard } | { kind: "herb"; card: HerbCard };
+/** Una tarjeta leída, con su tipo: `{ kind: "spell"; card: SpellCard } | { kind: "feat"; card: FeatCard } | …`. */
+export type ViewedCard = { [K in CardKind]: { kind: K; card: CardOf<K> } }[CardKind];
 
 /**
  * Qué tarjeta mostrar. `name` (si se sabe) es el título mientras llega; `card`, la tarjeta ya leída (Arcana con
@@ -43,7 +56,8 @@ interface CardViewDialogProps {
 }
 
 /**
- * La tarjeta completa de un conjuro, una dote o una entrada del herbolario, para leerla (`docs/specs/user-cards.md`, «Ver una tarjeta»). Se ve
+ * La tarjeta completa de un conjuro, una dote, una entrada del herbolario o un objeto de la Forja, para leerla
+ * (`docs/specs/user-cards.md`, «Ver una tarjeta»). Se ve
  * como el editor: el nombre como título, rótulos de máquina y las mismas casillas, pero con el texto en lugar de los
  * campos.
  */
@@ -67,9 +81,7 @@ export function CardViewDialog({ target, load, onEdit, onDelete, onClose, locale
     );
   } else if (loaded) {
     title = loaded.card.name;
-    if (loaded.kind === "spell") body = <SpellBody card={loaded.card} locale={locale} dict={dict} />;
-    else if (loaded.kind === "feat") body = <FeatBody card={loaded.card} dict={dict} />;
-    else body = <HerbBody card={loaded.card} locale={locale} dict={dict} />;
+    body = cardBody(loaded, locale, dict);
   }
 
   return (
@@ -78,8 +90,9 @@ export function CardViewDialog({ target, load, onEdit, onDelete, onClose, locale
         {shown && (
           <article className="flex flex-col gap-5 px-[clamp(20px,4vw,36px)] pt-7 pb-6">
             <header className="flex flex-col gap-2 pr-10">
-              <p className="eyebrow m-0 text-[13px] text-oxblood">{loaded ? eyebrow(loaded, dict) : KIND_LABEL[shown.kind](dict)}</p>
               <DialogTitle className="text-[clamp(28px,5vw,40px)]">{title}</DialogTitle>
+              {/* La línea de tipo va debajo del nombre, como en el libro («Evocación de nivel 3»). */}
+              <p className="typed-label m-0 text-oxblood">{loaded ? typeLine(loaded, dict) : KIND_LABEL[shown.kind](dict)}</p>
             </header>
             <WavyRule />
             {body}
@@ -174,13 +187,32 @@ function useLoadedCard(target: CardTarget | null, load: CardLoader): ViewedCard 
   return result?.target === target ? result.viewed : undefined;
 }
 
-function withKind(kind: CardKind, card: AnyCard): ViewedCard {
-  if (kind === "spell") return { kind, card: card as SpellCard };
-  return kind === "feat" ? { kind, card: card as FeatCard } : { kind, card: card as HerbCard };
-}
+/** La tarjeta que el cargador trajo para `kind`: la API de ese tipo devuelve una tarjeta de ese tipo. */
+const withKind = (kind: CardKind, card: AnyCard) => ({ kind, card }) as ViewedCard;
 
 /** El tipo, mientras la tarjeta llega. */
-const KIND_LABEL: Record<CardKind, (dict: CardsDict) => string> = { spell: (d) => d.spell, feat: (d) => d.feat, herb: (d) => d.herb };
+const KIND_LABEL: Record<CardKind, (dict: CardsDict) => string> = {
+  spell: (d) => d.spell,
+  feat: (d) => d.feat,
+  herb: (d) => d.herb,
+  forge: (d) => d.forge.kind,
+};
+
+/** El cuerpo de la tarjeta, según su tipo. */
+function cardBody(viewed: ViewedCard, locale: Locale, dict: CardsDict): ReactNode {
+  switch (viewed.kind) {
+    case "spell":
+      return <SpellBody card={viewed.card} locale={locale} dict={dict} />;
+    case "feat":
+      return <FeatBody card={viewed.card} dict={dict} />;
+    case "herb":
+      return <HerbBody card={viewed.card} locale={locale} dict={dict} />;
+    case "forge":
+      return <ForgeBody card={viewed.card} locale={locale} t={dict.forge} />;
+    default:
+      return unknownKind(viewed);
+  }
+}
 
 /** «Veneno ingerido» o «Poción»: la categoría, con el tipo si es un veneno. */
 export function herbKindText(card: Pick<HerbCard, "category" | "poison_type">, dict: CardsDict): string {
@@ -189,16 +221,28 @@ export function herbKindText(card: Pick<HerbCard, "category" | "poison_type">, d
   return dict.herbCategories[card.category as keyof CardsDict["herbCategories"]] ?? card.category;
 }
 
-/** «Nivel 3 · Evocación», «Truco · Ilusión», «Dote · General» o «Herbolario · Veneno ingerido». */
-function eyebrow(viewed: ViewedCard, dict: CardsDict): string {
-  if (viewed.kind === "herb") return `${dict.herb} · ${herbKindText(viewed.card, dict)}`;
-  if (viewed.kind === "feat") {
-    const category = dict.categories[viewed.card.category as keyof CardsDict["categories"]] ?? viewed.card.category;
-    return `${dict.feat} · ${category}`;
+/**
+ * «Nivel 3 · Evocación», «Truco · Ilusión», «Dote · General», «Herbolario · Veneno ingerido» o «Forja · Objeto
+ * maravilloso, raro».
+ */
+function typeLine(viewed: ViewedCard, dict: CardsDict): string {
+  switch (viewed.kind) {
+    case "spell": {
+      const { level, school } = viewed.card;
+      const levelText = level === 0 ? dict.cantrip : dict.levelN.replace("{n}", String(level));
+      return `${levelText} · ${dict.schools[school as keyof CardsDict["schools"]] ?? school}`;
+    }
+    case "feat": {
+      const category = dict.categories[viewed.card.category as keyof CardsDict["categories"]] ?? viewed.card.category;
+      return `${dict.feat} · ${category}`;
+    }
+    case "herb":
+      return `${dict.herb} · ${herbKindText(viewed.card, dict)}`;
+    case "forge":
+      return `${dict.forge.kind} · ${kindLine(viewed.card, dict.forge)}`;
+    default:
+      return unknownKind(viewed);
   }
-  const { level, school } = viewed.card;
-  const levelText = level === 0 ? dict.cantrip : dict.levelN.replace("{n}", String(level));
-  return `${levelText} · ${dict.schools[school as keyof CardsDict["schools"]] ?? school}`;
 }
 
 /**
@@ -318,6 +362,60 @@ function HerbBody({ card, locale, dict }: { card: HerbCard; locale: Locale; dict
         </div>
       )}
       <Section>{card.description}</Section>
+    </>
+  );
+}
+
+/**
+ * Un objeto de la Forja (`docs/specs/forge.md`): los datos de su categoría en casillas, en las unidades del idioma
+ * (`forge-format.ts`), y la descripción con sus tablas y viñetas.
+ *
+ * - Arma: daño y tipo, dominio, propiedades (con alcance, munición y daño a dos manos), precio y peso.
+ * - Armadura: CA, Fuerza, lo que tarda ponerse y quitarse (sale de la sección), sigilo con desventaja, precio y peso.
+ * - Mágico: la rareza va arriba (`kindLine`); acá, la sintonización, el objeto base, y precio y peso si los tiene.
+ * - Baratija y objeto no mágico: precio, peso y descripción.
+ */
+function ForgeBody({ card, locale, t }: { card: ForgeCard; locale: Locale; t: ForgeDict }) {
+  const weapon = card.category === "weapon" && isWeaponStats(card.stats) ? card.stats : undefined;
+  const armor = card.category === "armor" && isArmorStats(card.stats) ? card.stats : undefined;
+  const mastery = weapon && masteryText(weapon, t);
+  const donDoff = armor && donDoffText(card.section, t);
+  const cells: { label: string; text: string; wide?: boolean }[] = [];
+  if (weapon) {
+    cells.push({ label: t.damage, text: damageText(weapon, locale, t) });
+    if (mastery) cells.push({ label: t.mastery, text: mastery });
+    cells.push({ label: t.properties, text: propertiesText(weapon, locale, t), wide: true });
+  }
+  if (armor) {
+    cells.push({ label: card.section === "shield" ? t.acShield : t.ac, text: acText(card.section, armor.ac, t) });
+    if (armor.strength) cells.push({ label: t.strength, text: String(armor.strength) });
+    if (donDoff) cells.push({ label: t.donDoff, text: donDoff });
+  }
+  if (card.base_item) cells.push({ label: t.baseItem, text: card.base_item });
+  if (card.cost_cp !== null) cells.push({ label: t.cost, text: forgeCostText(card.cost_cp, locale, t) });
+  if (card.weight_lb !== null) cells.push({ label: t.weight, text: weightText(card.weight_lb, locale, t) });
+  const attunement = card.attunement && (card.attunement_by ? `${t.attunement} ${card.attunement_by}` : t.attunement);
+
+  return (
+    <>
+      {cells.length > 0 && (
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {cells.map((c) => (
+            <div key={c.label} className={c.wide ? "sm:col-span-2" : undefined}>
+              <Cell label={c.label}>
+                <p className={cellText}>{c.text}</p>
+              </Cell>
+            </div>
+          ))}
+        </div>
+      )}
+      {(attunement || armor?.stealth_disadvantage) && (
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
+          {attunement && <Mark>{attunement}</Mark>}
+          {armor?.stealth_disadvantage && <Mark>{t.stealthDisadvantage}</Mark>}
+        </div>
+      )}
+      {card.description && <RichText text={card.description} />}
     </>
   );
 }

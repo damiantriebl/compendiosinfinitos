@@ -60,7 +60,7 @@ lejos la letra, más raro.
 | B | Poco comunes de combate (Arma +1, Escudo +1, Capa de protección…) | Poco comunes | Niveles 2 y 3 |
 | C | Raros (Arma +2, Anillo de protección…) | Raras | Niveles 4 y 5 |
 | D | Muy raros (Arma +3, Bastón de poder…) | Muy raras | Niveles 6 a 8 |
-| E | Legendarios (Vengador sagrado, Espada vorpalina…) | Legendarias | Nivel 9 |
+| E | Legendarios (Vengadora sagrada, Espada vorpal…) | Legendarias | Nivel 9 |
 
 **Cada tirada es un d100.** De 1 a 90 sale un ítem de la tabla; de 91 a 100 se tira en la tabla siguiente, más rara,
 y puede encadenar (A → B → C). En la E, que es la última, 91–100 vuelve a tirar en la E. Cada tabla reparte los

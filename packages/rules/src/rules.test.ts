@@ -1,15 +1,17 @@
 import { FIELDS } from "@repo/character-sheet/fields";
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import {
-  Character, SHEET_CLASS_DATA_KEY, SHEET_FEAT_REFS_KEY, SHEET_GEAR_REFS_KEY, SHEET_SPELL_REFS_KEY, type CharacterPayload,
+  Character, SHEET_ARMOR_KEY, SHEET_ARMOR_NAME_KEY, SHEET_CLASS_DATA_KEY, SHEET_FEAT_REFS_KEY, SHEET_GEAR_REFS_KEY,
+  SHEET_SHIELD_KEY, SHEET_SPELL_REFS_KEY, SHEET_WEAPON_REFS_KEY, forgeWeaponData, type CharacterPayload,
 } from "./character";
 import { Creature } from "./creature";
 import { Dice, mulberry32 } from "./dice";
 import { Monster, type MonsterPayload } from "./monster";
 import { PayloadError, readSize } from "./normalize";
-import { spellRowId } from "./refs";
+import { spellRowId, type Catalog, type ForgeInfo } from "./refs";
 import { SUBCLASS_OPTIONS_PREFIX, sheetOptions } from "./sheet-options";
-import { BACKGROUNDS, CLASSES, SRD_CLASS_IDS, SUBCLASSES, classNames } from "./tables";
+import { ARMOR, BACKGROUNDS, CLASSES, SRD_CLASS_IDS, SUBCLASSES, WEAPONS, classNames, type ArmorId, type WeaponId } from "./tables";
 
 const DAGNA: CharacterPayload = {
   name: "Dagna Picoroca",
@@ -139,7 +141,7 @@ describe("Character: tolerant normalization", () => {
     const c = Character.fromPayload(JSON.stringify({ ...DAGNA, cls: "paladin", align: "legal neutral" }));
     expect(c.classId).toBe("paladin");
     expect(c.alignment).toBe("LN");
-    const es = character({ cls: "Paladín", species: "Enano", weapons: ["Daga", "martillo ligero"], armor: "Cuero tachonado" });
+    const es = character({ cls: "Paladín", species: "Enano", weapons: ["Daga", "martillo ligero"], armor: "armadura de cuero tachonado" });
     expect(es.classId).toBe("paladin");
     expect(es.species).toBe("dwarf");
     expect(es.weapons.map((w) => w.id)).toEqual(["dagger", "light_hammer"]);
@@ -249,9 +251,17 @@ describe("Character: output", () => {
     expect(character({ chronicle }).chronicle).toBe(chronicle);
   });
 
-  it("round trip through the sheet keeps the character (except armor and shield)", () => {
-    const c = character({ expertise: ["ATH"], sub: "Herrería fina", lvl: 6 });
-    expect(Character.fromSheetValues(c.toSheetValues()).toJSON()).toEqual(c.toJSON());
+  it("round trip through the sheet keeps the character, armor and shield included", () => {
+    const c = character({ expertise: ["ATH"], sub: "Herrería fina", lvl: 6, armor: "chain_mail", shield: true });
+    const sheet = c.toSheetValues();
+    expect(sheet).toMatchObject({
+      ac: "18", [SHEET_ARMOR_KEY]: "chain_mail", [SHEET_ARMOR_NAME_KEY]: "Cota de malla", [SHEET_SHIELD_KEY]: true,
+    });
+    expect(Character.fromSheetValues(sheet).toJSON()).toEqual(c.toJSON());
+    // Sin armadura ni escudo, las claves no van y al guardar siguen sin estar.
+    const bare = character();
+    expect(bare.toSheetValues()[SHEET_ARMOR_KEY]).toBeUndefined();
+    expect(Character.fromSheetValues(bare.toSheetValues()).toJSON()).toEqual(bare.toJSON());
   });
 });
 
@@ -703,7 +713,7 @@ describe("Gear: herbarium references", () => {
     expect(c.herbIds).toEqual([10, 1000003]);
     const sheet = c.toSheetValues({ catalog });
     expect(sheet.equipment).toBe("Cuerda, Ponzoña de serpiente, Raíz de mandrágora");
-    expect(sheet[SHEET_GEAR_REFS_KEY]).toBe(JSON.stringify({ "Ponzoña de serpiente": 10, "Raíz de mandrágora": 1000003 }));
+    expect(sheet[SHEET_GEAR_REFS_KEY]).toBe(JSON.stringify({ "Ponzoña de serpiente": { herb: 10 }, "Raíz de mandrágora": { herb: 1000003 } }));
     expect(Character.fromSheetValues(sheet, "es", catalog).toJSON().gear).toEqual(["Cuerda", { herb: 10 }, { herb: 1000003 }]);
   });
 
@@ -718,9 +728,10 @@ describe("Gear: herbarium references", () => {
     expect(Character.fromSheetValues(sheet, "es", twins).toJSON().gear).toEqual([{ herb: 1000004 }]);
   });
 
-  it("a reference missing from the catalog is kept as is", () => {
+  it("a reference missing from the catalog is shown with its kind and kept as is", () => {
     const sheet = character({ gear: [{ herb: 2000000 }] }).toSheetValues({ catalog });
-    expect(sheet.equipment).toBe("2000000");
+    expect(sheet.equipment).toBe("herbolario #2000000");
+    expect(character({ gear: [{ herb: 2000000 }] }).toSheetValues({ catalog, locale: "en" }).equipment).toBe("herbarium #2000000");
     expect(Character.fromSheetValues(sheet, "es", catalog).toJSON().gear).toEqual([{ herb: 2000000 }]);
   });
 
@@ -728,6 +739,244 @@ describe("Gear: herbarium references", () => {
     const c = Character.fromPayload({ ...DAGNA, gear: [{ herb: 0 } as never, "Cuerda"] });
     expect(c.toJSON().gear).toEqual(["Cuerda"]);
     expect(c.warnings.some((w) => w.startsWith("gear:"))).toBe(true);
+  });
+});
+
+describe("Gear: herbarium and forge references together", () => {
+  // Docs: specs/forge.md. `{ herb: 7 }` y `{ forge: 7 }` son tablas distintas con ids que se repiten.
+  const catalog: Catalog = {
+    herbs: { 1000007: { name: "Ponzoña de serpiente" }, 10: { name: "Cuerda" } },
+    forge: { 1000007: { name: "Cuerda de seda" }, 5061: { name: "Cuerda" } },
+  };
+
+  it("the same number in both tables: two references, shown and saved apart", () => {
+    const c = character({ gear: ["Antorcha", { herb: 1000007 }, { forge: 1000007 }] });
+    expect(c.gearIds("herb")).toEqual([1000007]);
+    expect(c.gearIds("forge")).toEqual([1000007]);
+    expect(c.herbIds).toEqual([1000007]);
+    const sheet = c.toSheetValues({ catalog });
+    expect(sheet.equipment).toBe("Antorcha, Ponzoña de serpiente, Cuerda de seda");
+    expect(JSON.parse(sheet[SHEET_GEAR_REFS_KEY] as string)).toEqual({
+      "Ponzoña de serpiente": { herb: 1000007 }, "Cuerda de seda": { forge: 1000007 },
+    });
+    expect(Character.fromSheetValues(sheet, "es", catalog).toJSON().gear).toEqual(["Antorcha", { herb: 1000007 }, { forge: 1000007 }]);
+  });
+
+  it("without the catalog each reference shows its kind and comes back the same", () => {
+    const c = character({ gear: [{ herb: 7 }, { forge: 7 }] });
+    const sheet = c.toSheetValues();
+    expect(sheet.equipment).toBe("herbolario #7, forja #7");
+    expect(c.toSheetValues({ locale: "en" }).equipment).toBe("herbarium #7, forge #7");
+    expect(c.toSheetValues({ locale: "pt" }).equipment).toBe("herbário #7, forja #7");
+    expect(Character.fromSheetValues(sheet, "es").toJSON().gear).toEqual([{ herb: 7 }, { forge: 7 }]);
+    expect(Character.fromSheetValues(c.toSheetValues({ locale: "en" }), "en").toJSON().gear).toEqual([{ herb: 7 }, { forge: 7 }]);
+  });
+
+  it("the same name in both tables: each «Cuerda» keeps its own reference", () => {
+    const c = character({ gear: [{ herb: 10 }, { forge: 5061 }] });
+    const sheet = c.toSheetValues({ catalog });
+    expect(sheet.equipment).toBe("Cuerda, Cuerda");
+    expect(JSON.parse(sheet[SHEET_GEAR_REFS_KEY] as string)).toEqual({ Cuerda: [{ herb: 10 }, { forge: 5061 }] });
+    expect(Character.fromSheetValues(sheet, "es", catalog).toJSON().gear).toEqual([{ herb: 10 }, { forge: 5061 }]);
+    // Solo la de la Forja: el herbolario tiene el mismo nombre, pero la referencia gana.
+    const forge = character({ gear: [{ forge: 5061 }] }).toSheetValues({ catalog });
+    expect(Character.fromSheetValues(forge, "es", catalog).toJSON().gear).toEqual([{ forge: 5061 }]);
+  });
+
+  it("a name typed by hand: first the herbarium, then the forge, then text", () => {
+    const sheet = { ...character().toSheetValues(), equipment: "cuerda, Cuerda de seda, Pala" };
+    expect(Character.fromSheetValues(sheet, "es", catalog).toJSON().gear).toEqual([{ herb: 10 }, { forge: 1000007 }, "Pala"]);
+  });
+
+  it("old gear_refs with a bare number still mean the herbarium", () => {
+    const twins: Catalog = { herbs: { 10: { name: "Ponzoña de serpiente" }, 1000004: { name: "Ponzoña de serpiente" } } };
+    const sheet = {
+      ...character().toSheetValues(),
+      equipment: "Ponzoña de serpiente, 2000000",
+      [SHEET_GEAR_REFS_KEY]: JSON.stringify({ "Ponzoña de serpiente": 1000004, 2000000: 2000000 }),
+    };
+    expect(Character.fromSheetValues(sheet, "es", twins).toJSON().gear).toEqual([{ herb: 1000004 }, { herb: 2000000 }]);
+  });
+
+  it("the payload dedupes by kind and id, and drops ambiguous or broken references", () => {
+    const c = Character.fromPayload({
+      ...DAGNA,
+      gear: [{ herb: 7 }, { forge: 7 }, { herb: 7 }, { forge: 7 }, { herb: 1, forge: 2 }, { forge: "x" }, "Cuerda"] as never,
+    });
+    expect(c.toJSON().gear).toEqual([{ herb: 7 }, { forge: 7 }, "Cuerda"]);
+    expect(c.warnings.filter((w) => w.startsWith("gear:"))).toHaveLength(2);
+  });
+});
+
+/** Las de la SRD que usan los tests, con la forma de `catalog_for`. */
+const FORGE: Record<number, ForgeInfo> = {
+  1019: {
+    name: "Espadón", category: "weapon", section: "martial_melee",
+    stats: { damage: "2d6", damage_type: "slashing", mastery: "graze", properties: [{ id: "heavy" }, { id: "two_handed" }], rules_id: "greatsword" },
+  },
+  1035: {
+    name: "Ballesta pesada", category: "weapon", section: "martial_ranged",
+    stats: {
+      damage: "1d10", damage_type: "piercing", mastery: "push",
+      properties: [{ id: "ammunition", range: [100, 400], ammo: "bolt" }, { id: "heavy" }, { id: "loading" }, { id: "two_handed" }],
+    },
+  },
+  1000020: { name: "Espadón", category: "weapon", section: "martial_melee", stats: { damage: "2d8", damage_type: "fire" } },
+  2002: { name: "Armadura de cuero", category: "armor", section: "light", stats: { ac: 11, rules_id: "leather" } },
+  2005: { name: "Camisa de malla", category: "armor", section: "medium", stats: { ac: 13, rules_id: "chain_shirt" } },
+  2010: { name: "Cota de malla", category: "armor", section: "heavy", stats: { ac: 16, strength: 13, stealth_disadvantage: true, rules_id: "chain_mail" } },
+  2013: { name: "Escudo", category: "armor", section: "shield", stats: { ac: 2 } },
+  3050: { name: "Bolsa de contención", category: "magic", section: "wondrous", stats: {} },
+};
+
+describe("Weapons from the forge", () => {
+  const catalog: Catalog = { forge: FORGE };
+
+  it("the attack comes from the card: section gives category and ranged, properties give the notes", () => {
+    const fighter = character({ cls: "fighter", weapons: [{ forge: 1019 }, { forge: 1035 }], abilities: withAb({ STR: 14, DEX: 16 }) });
+    const [greatsword, crossbow] = fighter.weapons;
+    expect(fighter.warnings).toEqual([]);
+    expect(fighter.attack(greatsword!, "es", catalog)).toEqual({ bonus: 4, damage: "2d6+2 cortante" });
+    expect(fighter.attack(crossbow!, "es", catalog)).toEqual({ bonus: 5, damage: "1d10+3 perforante" }); // a distancia: DES
+    // Civil: sin competencia con las marciales.
+    expect(character({ weapons: [{ forge: 1019 }] }).attack(character({ weapons: [{ forge: 1019 }] }).weapons[0]!, "es", catalog)?.bonus).toBe(2);
+    expect(fighter.toSheetValues({ catalog })).toMatchObject({
+      "weapons_and_cantrips.1.name": "Espadón",
+      "weapons_and_cantrips.1.attack_bonus_dc": "+4",
+      "weapons_and_cantrips.1.damage_type": "2d6+2 cortante",
+      "weapons_and_cantrips.1.notes": "pesada, a dos manos",
+      "weapons_and_cantrips.2.name": "Ballesta pesada",
+      "weapons_and_cantrips.2.notes": "munición (30/120 m), pesada, recarga, a dos manos",
+      [SHEET_WEAPON_REFS_KEY]: JSON.stringify({ 1: { forge: 1019 }, 2: { forge: 1035 } }),
+    });
+    expect(fighter.toSheetValues({ catalog, locale: "en" })["weapons_and_cantrips.2.notes"]).toBe("Ammunition (100/400 ft), Heavy, Loading, Two-Handed");
+  });
+
+  it("round trip: the row keeps its reference while the name is its own", () => {
+    const c = character({ cls: "fighter", weapons: ["dagger", { forge: 1019 }, { forge: 1000020 }] });
+    const sheet = c.toSheetValues({ catalog });
+    // «Espadón» también está en `WEAPONS` y en una tarjeta propia: la referencia de la fila desempata.
+    expect(Character.fromSheetValues(sheet, "es", catalog).toJSON().weapons).toEqual(["dagger", { forge: 1019 }, { forge: 1000020 }]);
+    expect(c.forgeIds).toEqual([1019, 1000020]);
+  });
+
+  it("without a reference: WEAPONS by name, then a forge weapon by exact name, then text", () => {
+    const sheet = {
+      ...character().toSheetValues(),
+      "weapons_and_cantrips.1.name": "Espadón",
+      "weapons_and_cantrips.2.name": "Ballesta pesada",
+      "weapons_and_cantrips.3.name": "Bolsa de contención",
+      "weapons_and_cantrips.4.name": "Silla rota",
+    };
+    expect(Character.fromSheetValues(sheet, "es", catalog).toJSON().weapons).toEqual([
+      "greatsword", { forge: 1035 }, "Bolsa de contención", "Silla rota",
+    ]);
+  });
+
+  it("renaming a row that pointed to the forge drops the reference and keeps the row as a custom weapon", () => {
+    const sheet = { ...character({ weapons: [{ forge: 1035 }] }).toSheetValues({ catalog }), "weapons_and_cantrips.1.name": "Ballesta vieja" };
+    // El alcance entre paréntesis («munición (30/120 m)») no le impide leer la propiedad.
+    expect(Character.fromSheetValues(sheet, "es", catalog).toJSON().weapons).toEqual([
+      { name: "Ballesta vieja", dice: "1d10", dmg: "piercing", props: ["ammunition", "heavy", "loading", "two_handed"] },
+    ]);
+  });
+
+  it("without the catalog: no computed attack, a note, and the reference survives the sheet", () => {
+    const c = character({ weapons: [{ forge: 1019 }] });
+    const sheet = c.toSheetValues();
+    expect(sheet["weapons_and_cantrips.1.name"]).toBe("forja #1019");
+    expect(sheet["weapons_and_cantrips.1.attack_bonus_dc"]).toBeUndefined();
+    expect(sheet["weapons_and_cantrips.1.notes"]).toBe("sin ataque calculado");
+    expect(c.attack(c.weapons[0]!)).toBeUndefined();
+    expect(Character.fromSheetValues(sheet).toJSON().weapons).toEqual([{ forge: 1019 }]);
+  });
+
+  it("a forge card that is not a weapon goes without attack", () => {
+    const c = character({ weapons: [{ forge: 3050 }] });
+    expect(c.attack(c.weapons[0]!, "es", catalog)).toBeUndefined();
+    expect(c.toSheetValues({ catalog })["weapons_and_cantrips.1.notes"]).toBe("sin ataque calculado");
+    expect(forgeWeaponData(FORGE[3050])).toBeUndefined();
+  });
+
+  it("a broken forge reference is dropped with a warning", () => {
+    const c = Character.fromPayload({ ...DAGNA, weapons: [{ forge: 0 }, "dagger"] as never });
+    expect(c.toJSON().weapons).toEqual(["dagger"]);
+    expect(c.warnings.some((w) => w.startsWith("weapons:"))).toBe(true);
+  });
+});
+
+describe("Armor from the forge", () => {
+  const catalog: Catalog = { forge: FORGE };
+  const dex16 = withAb({ DEX: 16 });
+
+  it("AC from stats.ac and the section: light adds DEX, medium up to 2, heavy none; the shield adds 2", () => {
+    expect(character({ abilities: dex16, armor: { forge: 2002 } }).armorClass(catalog)).toBe(11 + 3);
+    expect(character({ abilities: dex16, armor: { forge: 2005 } }).armorClass(catalog)).toBe(13 + 2);
+    expect(character({ abilities: dex16, armor: { forge: 2010 } }).armorClass(catalog)).toBe(16);
+    expect(character({ abilities: dex16, armor: { forge: 2010 }, shield: true }).armorClass(catalog)).toBe(18);
+  });
+
+  it("without the catalog (or with a shield as armor) it counts as armor without data: 10 + DEX", () => {
+    const barbarian = character({ cls: "barbarian", abilities: dex16, armor: { forge: 2010 } });
+    expect(barbarian.ac).toBe(10 + 3); // sin la defensa sin armadura: lleva puesta una armadura
+    expect(character({ abilities: dex16, armor: { forge: 2013 } }).armorClass(catalog)).toBe(13);
+  });
+
+  it("the sheet carries the AC, the reference and the name, and saving keeps armor and shield", () => {
+    const c = character({ cls: "fighter", armor: { forge: 2010 }, shield: true });
+    const sheet = c.toSheetValues({ catalog });
+    expect(sheet).toMatchObject({
+      ac: "18", [SHEET_ARMOR_KEY]: JSON.stringify({ forge: 2010 }), [SHEET_ARMOR_NAME_KEY]: "Cota de malla", [SHEET_SHIELD_KEY]: true,
+    });
+    const saved = Character.fromSheetValues(sheet, "es", catalog);
+    expect(saved.toJSON()).toMatchObject({ armor: { forge: 2010 }, shield: true });
+    expect(saved.forgeIds).toEqual([2010]);
+    // Sin catálogo, el nombre muestra el tipo y la referencia vuelve igual.
+    expect(c.toSheetValues()[SHEET_ARMOR_NAME_KEY]).toBe("forja #2010");
+    expect(Character.fromSheetValues(c.toSheetValues()).toJSON().armor).toEqual({ forge: 2010 });
+  });
+
+  it("a broken armor key is ignored with a warning", () => {
+    const sheet = { ...character().toSheetValues(), [SHEET_ARMOR_KEY]: "{no" };
+    const c = Character.fromSheetValues(sheet);
+    expect(c.armor).toBeUndefined();
+    expect(c.warnings.some((w) => w.startsWith("armor:"))).toBe(true);
+  });
+});
+
+describe("Forge seed vs. the rules tables", () => {
+  // Docs: specs/forge.md. Las filas de la SRD con `stats.rules_id` son las mismas armas y armaduras que `WEAPONS` y
+  // `ARMOR`: el mismo dado, el mismo tipo de daño, la misma categoría y CA, y los mismos nombres. Se comparan los
+  // idiomas que trae el seed (el inglés siempre): es y pt llegan cuando el builder suma los lotes traducidos.
+  interface SeedRow { id: number; category: string; section: string; names: Record<string, string>; stats: Record<string, unknown> }
+  const rows = JSON.parse(readFileSync(new URL("../../../apps/api/seeds/forge.json", import.meta.url), "utf8")) as SeedRow[];
+  const linked = rows.filter((r) => typeof r.stats.rules_id === "string");
+  const sameNames = (names: Record<string, string>, table: Record<string, string>) => {
+    expect(names.en).toBe(table.en);
+    for (const [locale, name] of Object.entries(names)) expect(name, locale).toBe(table[locale]);
+  };
+
+  it("the seed has weapons and armor linked to the tables", () => {
+    expect(linked.some((r) => r.category === "weapon")).toBe(true);
+    expect(linked.some((r) => r.category === "armor")).toBe(true);
+  });
+
+  it.each(linked.map((r) => [`${r.id} ${r.names.en}`, r] as const))("%s", (_, row) => {
+    const rulesId = row.stats.rules_id as string;
+    if (row.category === "weapon") {
+      const weapon = WEAPONS[rulesId as WeaponId];
+      expect(weapon, rulesId).toBeDefined();
+      sameNames(row.names, weapon.name);
+      const data = forgeWeaponData({ name: row.names.en!, category: row.category, section: row.section, stats: row.stats as never });
+      expect(data && { die: data.die, damageType: data.damageType, category: data.category })
+        .toEqual({ die: weapon.die, damageType: weapon.damageType, category: weapon.category });
+    } else {
+      const armor = ARMOR[rulesId as ArmorId];
+      expect(armor, rulesId).toBeDefined();
+      expect(row.category).toBe("armor");
+      sameNames(row.names, armor.name);
+      expect({ ac: row.stats.ac, type: row.section }).toEqual({ ac: armor.ac, type: armor.type });
+    }
   });
 });
 

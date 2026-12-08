@@ -49,9 +49,8 @@ export default async function SharedPage({ params }: PageProps<"/[lang]/shared/[
     <>
       <div className="ci-container flex flex-wrap items-end justify-between gap-x-8 gap-y-5 pt-12 pb-8">
         <div className="flex max-w-[60ch] flex-col items-start gap-3">
-          <span className="eyebrow text-ink-soft">{dict.shared.eyebrow}</span>
           <h1 className="display ci-h2">{result.data.title}</h1>
-          <p className="eyebrow m-0 text-oxblood">{character.summary(locale)}</p>
+          <p className="typed-label m-0 text-oxblood">{character.summary(locale)}</p>
           <p className="m-0 text-ink-soft">{dict.shared.readOnly}</p>
         </div>
         <Link href={`${href(locale, "/characters")}?${GENERATE_PARAM[locale]}`} className={buttonVariants({ size: "lg" })}>

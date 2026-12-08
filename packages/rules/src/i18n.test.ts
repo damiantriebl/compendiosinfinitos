@@ -208,7 +208,7 @@ describe("i18n: multilingual normalization", () => {
   it("a payload written in Portuguese or English normalizes without warnings", () => {
     const pt = Character.fromPayload({
       ...DAGNA,
-      cls: "Guerreiro", species: "Anão", weapons: ["Adaga", "Martelo Leve"], armor: "Couro Batido",
+      cls: "Guerreiro", species: "Anão", weapons: ["Adaga", "Martelo Leve"], armor: "Armadura de Couro Batido",
       prof: ["Furtividade", "Percepção"], align: "Leal e Bom",
       abilities: { Força: 14, DES: 10, CON: 15, INT: 12, SAB: 11, CAR: 8 },
     });
