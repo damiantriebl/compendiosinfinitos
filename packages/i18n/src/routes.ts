@@ -11,7 +11,10 @@ import { LOCALES, type Locale, type Localized } from "./locales";
 
 /**
  * Segmento canónico → segmento en cada idioma. Incluye los slugs de los tomos (valores del parámetro
- * `[tome]`). Un segmento que no está acá se deja igual en todos los idiomas.
+ * `[tome]`) y los de sus pestañas (`/forge/armor`). Un segmento que no está acá se deja igual en todos los idiomas.
+ *
+ * Van sin acentos, y un segmento traducido no se repite dentro de un idioma: `TO_CANONICAL` es un mapa por idioma
+ * de toda la tabla, sin importar en qué nivel de la ruta esté el segmento (lo controla `i18n.test.ts`).
  */
 export const SEGMENTS = {
   characters: { es: "personajes", en: "characters", pt: "personagens" },
@@ -21,6 +24,11 @@ export const SEGMENTS = {
   abilities: { es: "atributos", en: "abilities", pt: "atributos" },
   header: { es: "cabecera", en: "header", pt: "cabecalho" },
   forge: { es: "forja", en: "forge", pt: "forja" },
+  // Las pestañas de la Forja (`docs/specs/forge.md`): `/forge` es la de armas.
+  armor: { es: "armaduras", en: "armor", pt: "armaduras" },
+  "magic-items": { es: "objetos-magicos", en: "magic-items", pt: "itens-magicos" },
+  trinkets: { es: "baratijas", en: "trinkets", pt: "bugigangas" },
+  gear: { es: "objetos-no-magicos", en: "gear", pt: "itens-comuns" },
   herbarium: { es: "herbolario", en: "herbarium", pt: "herbario" },
   arcana: { es: "arcana", en: "arcana", pt: "arcana" },
   feats: { es: "dotes", en: "feats", pt: "talentos" },

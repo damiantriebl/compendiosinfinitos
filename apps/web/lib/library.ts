@@ -6,9 +6,13 @@ import type { Locale } from "@repo/i18n";
 import type { Catalog } from "@repo/rules";
 import { cache } from "react";
 import { apiFetch, type ApiFetchOptions } from "./api";
+import type { CardKind } from "./cards";
 
-/** Tipos de creación. Coincide con `Kind` de `apps/api/library/models.py`. */
-export type LibraryKind = "character" | "spell" | "feat" | "herb";
+/**
+ * Tipos de creación: el personaje y cada tipo de tarjeta (las tarjetas también son de la biblioteca). Coincide con
+ * `Kind` de `apps/api/library/models.py`.
+ */
+export type LibraryKind = "character" | CardKind;
 
 export interface CharacterDetails {
   species: string;
@@ -31,6 +35,12 @@ export interface HerbDetails {
   category: string;
 }
 
+/** Objetos de la Forja (`docs/specs/forge.md`): la categoría es la pestaña y la sección, el grupo dentro de ella. */
+export interface ForgeDetails {
+  category: string;
+  section: string;
+}
+
 interface LibraryItemBase {
   title: string;
   locale: Locale;
@@ -39,13 +49,18 @@ interface LibraryItemBase {
   updated_at: string;
 }
 
-export type LibraryItem = LibraryItemBase &
-  (
-    | { kind: "character"; id: string; details: CharacterDetails }
-    | { kind: "spell"; id: number; details: SpellDetails }
-    | { kind: "feat"; id: number; details: FeatDetails }
-    | { kind: "herb"; id: number; details: HerbDetails }
-  );
+/** Los `details` de cada tipo de tarjeta. Si un tipo de `CARD_KINDS` no tiene entrada acá, `LibraryItem` no compila. */
+interface CardDetailsMap {
+  spell: SpellDetails;
+  feat: FeatDetails;
+  herb: HerbDetails;
+  forge: ForgeDetails;
+}
+
+/** Una tarjeta de la biblioteca: id entero y los `details` de su tipo. */
+type CardItem = { [K in CardKind]: { kind: K; id: number; details: CardDetailsMap[K] } }[CardKind];
+
+export type LibraryItem = LibraryItemBase & ({ kind: "character"; id: string; details: CharacterDetails } | CardItem);
 
 /**
  * Los conjuros y dotes de la base que referencia el payload, ya en el idioma pedido: lo que espera
@@ -80,6 +95,9 @@ export const KIND_ROUTES: Record<LibraryKind, { api: string; page: string }> = {
   feat: { api: "/dotes", page: "/feats" },
   // El herbolario es una pestaña de Arcana.
   herb: { api: "/herbolario", page: "/arcana/herbarium" },
+  // La Forja reparte sus objetos en cinco pestañas: esta es la de armas, y cada una manda un `?ver=` de otra categoría
+  // a la suya. Quien sabe la categoría (la biblioteca) linkea directo con `forgeTabPath`.
+  forge: { api: "/forja", page: "/forge" },
 };
 
 /** Resultado de una lectura: los datos, o por qué no hay (sin sesión, no existe, la API no responde). */

@@ -238,12 +238,12 @@ criterio de quien escribe el parser.
 {
   "1019": {
     "_en": "Greatsword",
-    "names": { "es": "Espadón", "pt": "Montante" },
+    "names": { "es": "Espadón", "pt": "Espada Grande" },
     "descriptions": null
   },
   "3012": {
     "_en": "Bag of Holding",
-    "names": { "es": "Bolsa de contención", "pt": "Bolsa Devoradora" },
+    "names": { "es": "Bolsa de contención", "pt": "Bolsa Gulosa" },
     "descriptions": { "es": "…", "pt": "…" },
     "base_item": null,
     "attunement_by": null
@@ -362,7 +362,7 @@ armor: { anyOf: [oneOfEnum(keys(ARMOR)), obj({ forge: id }, ["forge"], "Armadura
   - Al leer, el nombre sale del catálogo de cada tipo.
   - Al guardar, un nombre exacto vuelve a ser referencia. Primero se mira `extra.gear_refs`, después el herbolario y
     después la Forja.
-  - En `extra.gear_refs`, los valores pasan a ser referencias con tipo: `{ "Cuerda": { "forge": 5061 } }`.
+  - En `extra.gear_refs`, los valores pasan a ser referencias con tipo: `{ "Cuerda": { "forge": 5054 } }`.
     Un número pelado (formato viejo) sigue significando herbolario.
 - **Armas:**
   - Una fila de la tabla guarda su referencia en `extra.weapon_refs`, por número de fila (`{ "2": { "forge": 1019 } }`),

@@ -19,7 +19,9 @@ Los componentes base (botones, tarjetas, separador, menú desplegable, drawer, i
 | `account-link.tsx` | Client Component | `AccountLink` | `Header` |
 | `decorations.tsx` | Componentes sin estado (sirven en servidor y cliente) | `Texture`, `WavyRule`, `Waves` | `layout.tsx`, `page.tsx`, `frame.tsx`, `tome-page.tsx`, `characters.tsx` |
 | `foreign-service-worker.tsx` | Client Component | `ForeignServiceWorkerCleanup` | `layout.tsx`. Compendios no usa service workers: si aparece uno en el origen (de otra app que corrió en `localhost:3000`), lo desregistra, borra Cache Storage y recarga una vez. Sin esto, un service worker ajeno con cache-first sobre `/_next/static` servía CSS de otra versión |
-| `tome-page.tsx` | Server Component | `TomePage`, `TomeHero`, `tomeMetadata` | `forge`, `herbarium`, `bestiary` (`TomePage`) y `arcana` (`TomeHero`) |
+| `tome-page.tsx` | Server Component | `TomePage`, `TomeHero`, `tomeMetadata` | `bestiary` (`TomePage`); Arcana, Dotes y la Forja (`TomeHero`) |
+| `tome-tabs.tsx` | Componente sin estado (Server Component) | `TomeTabs`, `TomeSection`, `TomeTabsProps` | Arcana (`arcana-tabs.tsx`, forma `aside`) y la Forja (`forge-page.tsx`, forma `row`) |
+| `forge-icons.tsx` | Datos | `FORGE_ICONS` | Las pestañas de la Forja: un ícono de línea por categoría |
 | `tomes.tsx` | Datos | `TomeId`, `Tome`, `TOMES`, `TOMES_WITH_GENERIC_PAGE` | `frame.tsx`, `page.tsx`, `tome-page.tsx` |
 | `fill.ts` | Función pura | `fill` | `sheet/primitives/page.tsx` |
 
@@ -98,7 +100,7 @@ La página "en preparación" de los tomos que todavía no tienen contenido propi
 | Export | Qué hace |
 | --- | --- |
 | `tomeMetadata(id)` | Devuelve una función `generateMetadata` que arma `pageMetadata("/" + id, { title, description })` con los textos del tomo |
-| `TomeHero({ id, lede? })` | Server Component: el encabezado del tomo, con ícono, nombre y descripción (o `lede`, si viene). Lo usan `TomePage` y Arcana |
+| `TomeHero({ id, lede?, aside?, below? })` | Server Component: el encabezado del tomo, con ícono, nombre y descripción (o `lede`, si viene). `aside` va a la derecha en pantallas anchas (el selector de Arcana); `below`, debajo de todo, a todo el ancho y antes de las olas (la fila de pestañas de la Forja). Lo usan `TomePage`, Arcana, Dotes y la Forja |
 | `TomePage({ id })` | Server Component: `TomeHero`, tarjeta "En preparación" y link de vuelta a `/{lang}#tomes` |
 | `findTome(id)` (local) | Busca el tomo en `TOMES_WITH_GENERIC_PAGE`; si no está (por ejemplo `characters`), `notFound()` |
 
@@ -106,14 +108,34 @@ La página "en preparación" de los tomos que todavía no tienen contenido propi
 Cada tomo tiene su carpeta estática que reexporta esto con su id. No se usa un segmento dinámico `app/[lang]/[tome]` a propósito: con rutas traducidas, al precargar, el router de Next confundía `/es/ingresar` (la URL no coincide con la carpeta, el proxy la reescribe a `/es/sign-in`) con `/es/[tome]` y pedía un tomo inexistente.
 :::
 
+## `tome-tabs.tsx`
+
+`TomeTabs` es el selector de secciones de un tomo cuando cada sección es **una página propia**: cada opción es un
+`Link` a `href(locale, path)`, no estado del cliente, así que funciona sin JavaScript y cada pestaña tiene su URL, su
+metadata y su botón «atrás».
+
+| Prop | Qué es |
+| --- | --- |
+| `label` | El nombre del `<nav>` («Secciones de la Forja») |
+| `sections` | `TomeSection[]` en orden: `{ path, icon, name, line }`. `path` es la ruta canónica (`/forge/armor`) e identifica a la sección; `icon`, un ícono de línea (`FORGE_ICONS`); `line`, el renglón de abajo del nombre |
+| `current` | La ruta de la página actual: esa pestaña lleva `aria-current="page"`, el borde oxblood y la sombra de abajo. Las otras van con borde sepia sobre el papel a medias |
+| `locale` | Para armar los links traducidos |
+| `variant` | `aside`: dos opciones grandes, una al lado de la otra, para el `aside` de `TomeHero` (Arcana: Conjuros y Herbolario). `row`: una tarjeta por sección en una fila a todo el ancho, para el `below` de `TomeHero` (la Forja, con cinco) |
+
+En pantallas angostas la fila `row` se desplaza en horizontal. La pestaña actual lleva
+`scroll-initial-target: nearest`, así la fila arranca mostrándola (en un teléfono, «Baratijas» no queda escondida a la
+derecha). Es solo CSS: donde el navegador no lo soporta, la fila arranca desde la primera.
+
+`app/[lang]/arcana/dev/tome-tabs/page.tsx` es una página de desarrollo con las dos formas.
+
 ## `tomes.tsx`
 
 | Export | Qué es |
 | --- | --- |
 | `TomeId` | `"characters"`, `"forge"`, `"herbarium"`, `"arcana"`, `"feats"` o `"bestiary"`. Es el segmento canónico de la ruta y la clave en `dict.tomes` |
 | `Tome` | `{ id, tilt, icon, featured?, hasOwnPage? }`. `tilt` es el leve giro de la tarjeta (`"-0.5deg"`…), `icon` un SVG de trazo, `featured` marca el tomo principal y `hasOwnPage` el que tiene página propia |
-| `TOMES` | Los cinco tomos en orden. Solo `characters` tiene `featured`; `characters` y `arcana` tienen `hasOwnPage` |
-| `TOMES_WITH_GENERIC_PAGE` | `TOMES` sin los que tienen página propia: los tres que usan `TomePage` |
+| `TOMES` | Los tomos en orden. Solo `characters` tiene `featured`; todos menos `bestiary` tienen `hasOwnPage` (la Forja con sus cinco pestañas; el Herbolario redirige a su pestaña de Arcana) |
+| `TOMES_WITH_GENERIC_PAGE` | `TOMES` sin los que tienen página propia: hoy solo `bestiary`, que usa `TomePage` |
 
 Los textos (nombre, descripción, contenido) no están acá sino en `dict.tomes[id]`. Algunos comentarios del archivo todavía hablan de una página genérica `/[tome]`, que ya no existe: hoy son carpetas estáticas.
 

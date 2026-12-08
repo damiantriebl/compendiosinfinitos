@@ -21,9 +21,10 @@ const SAVE_FAILED: Localized = {
  *
  * Pide sesión: `apiFetch` manda el JWT de Neon Auth y la API guarda el personaje a nombre de ese usuario.
  *
- * `catalog` es el que vino con el personaje: los conjuros y dotes cuyo nombre está ahí se guardan como id. Llega
- * desde el navegador, así que a lo sumo el dueño se asigna otro conjuro de la base a su propio personaje; el esquema
- * de la API igual valida el payload.
+ * `catalog` es el que vino con el personaje, más lo elegido en el buscador: los conjuros, las dotes, el equipo del
+ * herbolario y de la Forja, y las armas y la armadura de la Forja cuyo nombre está ahí se guardan como id. Llega desde
+ * el navegador, así que a lo sumo el dueño se asigna otra tarjeta de la base a su propio personaje; el esquema de la
+ * API igual valida el payload.
  */
 export async function saveCharacter(
   sheet: Parameters<typeof Character.fromSheetValues>[0],

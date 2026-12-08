@@ -1,14 +1,17 @@
 "use client";
 
-import { href, type Locale } from "@repo/i18n";
+import { href, VIEW_PARAM, type Locale } from "@repo/i18n";
 import { Button } from "@repo/ui/components/button";
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
-import type { CardKind } from "../../../lib/cards";
+import { cardParam, type CardKind } from "../../../lib/cards";
+import { forgeTabPath, type ForgeTabPath } from "../../../lib/forge";
 import type { Dictionary } from "../dictionaries";
 import { deleteItem } from "../library/actions";
 import { readCard, setFavorite } from "./actions";
-import { CardDialog, type CardRequest } from "./card-editor";
+import { CardDialog, type CardRequest, type SavedCard } from "./card-editor";
+import { CARD_FORMS } from "./card-forms/registry";
+import type { CardPreset } from "./card-forms/shared";
 import { CardViewDialog, type CardLoader, type CardTarget, type ViewedCard } from "./card-view";
 
 type CardsDict = Dictionary["cards"];
@@ -25,14 +28,14 @@ export interface CardRow {
   favorite: boolean;
 }
 
-/** Un grupo de la lista, con su título: un nivel en Conjuros, una categoría en Dotes y en Herbolario. */
+/** Un grupo de la lista, con su título: un nivel en Conjuros, una categoría en Dotes y en Herbolario, una sección en la Forja. */
 export interface CardSection {
   key: string;
   title: string;
   rows: CardRow[];
 }
 
-/** Los textos de la lista que cambian con el tipo: los cumplen `dict.spells`, `dict.feats` y `dict.herbarium`. */
+/** Los textos de la lista que cambian con el tipo: los cumplen `dict.spells`, `dict.feats`, `dict.herbarium` y `dict.forge`. */
 export type BrowserLabels = Pick<
   Dictionary["spells"],
   "count" | "emptyTitle" | "emptyText" | "mine" | "community" | "star" | "unstar" | "starCount" | "starFailed"
@@ -41,7 +44,9 @@ export type BrowserLabels = Pick<
 interface CardBrowserProps {
   kind: CardKind;
   /** Ruta canónica de la página: al cerrar un modal abierto desde la URL se vuelve a ella. */
-  basePath: "/arcana" | "/arcana/herbarium" | "/feats";
+  basePath: "/arcana" | "/arcana/herbarium" | "/feats" | ForgeTabPath;
+  /** Lo que ya se sabe de una tarjeta nueva («Nueva»): en la Forja, la categoría de la pestaña. */
+  preset?: CardPreset;
   /** Ya agrupadas y en orden; las vacías no se muestran. */
   sections: CardSection[];
   /** La tarjeta de `?ver=`, ya leída en el servidor. */
@@ -55,11 +60,22 @@ interface CardBrowserProps {
 }
 
 /**
- * La lista de un tomo de tarjetas (Conjuros, Herbolario o Dotes), por secciones. Cada tarjeta se abre para leerla; las propias se
+ * La lista de un tomo de tarjetas (Conjuros, Herbolario, Dotes o una pestaña de la Forja), por secciones. Cada tarjeta se abre para leerla; las propias se
  * editan y se borran desde ahí. La estrella marca favoritos (con sesión). Después de guardar, borrar o cambiar una
  * estrella se vuelve a leer la lista en el servidor, así los filtros («Mis favoritos») quedan al día.
  */
-export function CardBrowser({ kind, basePath, sections, initialView, initialEdit, signedIn, locale, dict, labels }: CardBrowserProps) {
+export function CardBrowser({
+  kind,
+  basePath,
+  preset,
+  sections,
+  initialView,
+  initialEdit,
+  signedIn,
+  locale,
+  dict,
+  labels,
+}: CardBrowserProps) {
   const router = useRouter();
   const [viewing, setViewing] = useState<CardTarget | null>(initialView);
   const [request, setRequest] = useState<CardRequest | null>(initialEdit);
@@ -90,6 +106,20 @@ export function CardBrowser({ kind, basePath, sections, initialView, initialEdit
   function closeEditor() {
     setRequest(null);
     clearUrl();
+  }
+
+  /**
+   * Después de guardar se vuelve a leer la lista. Un objeto de la Forja guardado en otra categoría (se escribió un
+   * objeto mágico desde Armas, o se le cambió la categoría) no está en esta pestaña: se abre en la suya.
+   */
+  function saved({ card }: SavedCard) {
+    closeEditor();
+    const page = kind === "forge" && "section" in card ? forgeTabPath(card.category) : basePath;
+    if (page !== basePath) {
+      router.push(`${href(locale, page)}?${VIEW_PARAM[locale]}=${cardParam(kind, card.id)}`);
+      return;
+    }
+    router.refresh();
   }
 
   function editViewed(viewed: ViewedCard) {
@@ -129,7 +159,7 @@ export function CardBrowser({ kind, basePath, sections, initialView, initialEdit
         <p className="m-0 text-ink-soft" role="status">
           {status ?? labels.count.replace("{n}", String(total))}
         </p>
-        <Button onClick={() => setRequest({ kind })}>+ {NEW_LABEL[kind](dict)}</Button>
+        <Button onClick={() => setRequest({ kind })}>+ {CARD_FORMS[kind].title(dict, false)}</Button>
       </div>
 
       {total === 0 ? (
@@ -167,17 +197,7 @@ export function CardBrowser({ kind, basePath, sections, initialView, initialEdit
         </div>
       )}
 
-      <CardDialog
-        request={request}
-        locale={locale}
-        dict={dict}
-        signedIn={signedIn}
-        onSaved={() => {
-          closeEditor();
-          router.refresh();
-        }}
-        onClose={closeEditor}
-      />
+      <CardDialog request={request} preset={preset} locale={locale} dict={dict} signedIn={signedIn} onSaved={saved} onClose={closeEditor} />
       <CardViewDialog
         target={viewing}
         load={loadCard}
@@ -190,9 +210,6 @@ export function CardBrowser({ kind, basePath, sections, initialView, initialEdit
     </>
   );
 }
-
-/** El botón de tarjeta nueva de cada tipo. */
-const NEW_LABEL: Record<CardKind, (dict: CardsDict) => string> = { spell: (d) => d.newSpell, feat: (d) => d.newFeat, herb: (d) => d.newHerb };
 
 /** La estrella con su cuenta. Sin sesión se ve la cuenta, pero no se puede marcar. */
 function StarButton({

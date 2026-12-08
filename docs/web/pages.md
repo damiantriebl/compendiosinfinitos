@@ -14,8 +14,12 @@ Todas las páginas viven bajo `app/[lang]/`. Comparten el layout raíz (`app/[la
 | `page.tsx` | `/es` | `/en` | `/pt` | Estático (build) | Portada |
 | `characters/page.tsx` | `/es/personajes` | `/en/characters` | `/pt/personagens` | Dinámico (lee `searchParams`) | Tomo principal: hoja + generador |
 | `sign-in/page.tsx` | `/es/ingresar` | `/en/sign-in` | `/pt/entrar` | Dinámico (lee la sesión) | Ingresar / mi cuenta |
-| `forge/page.tsx` | `/es/forja` | `/en/forge` | `/pt/forja` | Estático | Tomo en preparación |
-| `herbarium/page.tsx` | `/es/herbolario` | `/en/herbarium` | `/pt/herbario` | Estático | Tomo en preparación |
+| `forge/page.tsx` | `/es/forja` | `/en/forge` | `/pt/forja` | Dinámico (lee la sesión y `searchParams`) | Tomo: la Forja, pestaña Armas |
+| `forge/armor/page.tsx` | `/es/forja/armaduras` | `/en/forge/armor` | `/pt/forja/armaduras` | Dinámico | Forja, pestaña Armaduras |
+| `forge/magic-items/page.tsx` | `/es/forja/objetos-magicos` | `/en/forge/magic-items` | `/pt/forja/itens-magicos` | Dinámico | Forja, pestaña Objetos mágicos |
+| `forge/trinkets/page.tsx` | `/es/forja/baratijas` | `/en/forge/trinkets` | `/pt/forja/bugigangas` | Dinámico | Forja, pestaña Baratijas |
+| `forge/gear/page.tsx` | `/es/forja/objetos-no-magicos` | `/en/forge/gear` | `/pt/forja/itens-comuns` | Dinámico | Forja, pestaña Objetos no mágicos |
+| `herbarium/page.tsx` | `/es/herbolario` | `/en/herbarium` | `/pt/herbario` | Redirige a `/arcana/herbarium` con los mismos parámetros | — |
 | `arcana/page.tsx` | `/es/arcana` | `/en/arcana` | `/pt/arcana` | Dinámico (lee la sesión y `searchParams`) | Tomo: buscador de conjuros (SRD, comunidad, favoritos y propios) |
 | `feats/page.tsx` | `/es/dotes` | `/en/feats` | `/pt/talentos` | Dinámico (lee la sesión y `searchParams`) | Tomo: buscador de dotes (SRD, comunidad, favoritas y propias) |
 | `spells/page.tsx` | `/es/conjuros` | `/en/spells` | `/pt/magias` | Redirige a `/arcana` con los mismos parámetros | — |
@@ -117,26 +121,80 @@ link viejo `/arcana?editar=feat-3` termina en `/dotes?editar=feat-3`, y `/dotes?
 | `card-editor.tsx` | `CardDialog`: el modal con la tarjeta, sobre el `Dialog` de `@repo/ui`. Lo usan Arcana y la hoja de `/personajes` (el «+ Crear» del buscador). Sin sesión muestra la invitación a ingresar |
 | `card-view.tsx` | `CardViewDialog`: la tarjeta para leer, con el mismo aspecto que el editor. Recibe `load` para leerla (`readCard`, o `readSharedSpell` en un link compartido) y, en Arcana y Dotes, `onEdit` y `onDelete`. Lo usan Arcana, `/personajes` y la hoja compartida (el «Ver» de las filas de conjuros) |
 | `card-parts.tsx` | `Cell` y `machineLabel`: las piezas que comparten el editor y la vista |
-| `actions.ts` | Server Actions: `searchCatalog`, `readCard`, `readSharedSpell`, `readCatalogEntry`, `saveCard`, `listSpells`, `listFeats` y `setFavorite`, con `apiFetch`. Los errores 401, 404, 409 y 422 se traducen a mensajes por idioma |
+| `rich-text.tsx` | `RichText`: el Markdown mínimo de las descripciones de la Forja (párrafos, tablas con `\|`, viñetas «• », `**negrita**` y `*itálica*`). Arma elementos de React, nunca HTML |
+| `actions.ts` | Server Actions: `searchCatalog`, `readCard`, `readSharedSpell`, `readCatalogEntry`, `saveCard`, `listSpells`, `listFeats`, `listForge` y `setFavorite`, con `apiFetch`. Los errores 401, 404, 409 y 422 se traducen a mensajes por idioma |
 
 Los tipos de la tarjeta, los topes de cada campo (los mismos que la API) y `cardParam`/`parseCardParam` están en
 `apps/web/lib/cards.ts`.
 
-## Tomos en preparación: `forge`, `herbarium`, `bestiary`
+## Forja: `app/[lang]/forge/`
 
-Los tres `page.tsx` son idénticos salvo el id:
+El tomo de los objetos ([spec](../specs/forge.md)), con cinco pestañas, una por categoría: Armas (`/forge`),
+Armaduras (`/forge/armor`), Objetos mágicos (`/forge/magic-items`), Baratijas (`/forge/trinkets`) y Objetos no mágicos
+(`/forge/gear`). Las cinco `page.tsx` son iguales salvo la categoría:
+
+```tsx
+export function generateMetadata(): Promise<Metadata> {
+  return forgeMetadata("armor");
+}
+
+export default function ForgeArmorPage({ searchParams }: PageProps<"/[lang]/forge/armor">) {
+  return <ForgePage category="armor" searchParams={searchParams} />;
+}
+```
+
+`ForgePage` (`forge/forge-page.tsx`) hace todo lo demás:
+
+- Arriba, `TomeHero` con la bajada de la pestaña y, en `below`, la fila de pestañas (`TomeTabs` con `variant="row"`,
+  ver [Layout y componentes](./layout-components.md#tome-tabstsx)). Cada pestaña es un link; la actual lleva
+  `aria-current="page"`.
+- Los filtros son un formulario GET: `?q=` (nombre), `?origen=` (los mismos valores que en Arcana) y `?seccion=` (solo
+  si la categoría tiene más de una sección). En Objetos mágicos, además, `?rareza=` (exacta, con «varía» como una
+  opción más) y `?sintonizacion=` (`si` o `no`). `listForge` (`arcana/actions.ts`) los pasa a la API como `categoria`,
+  `seccion`, `rareza` y `sintonizacion`.
+- La lista es el `CardBrowser`, con una sección por cada sección de la categoría en el orden de `FORGE_SECTIONS`
+  (`apps/web/lib/forge.ts`), ordenada por nombre con `Intl.Collator` del idioma. A la derecha de cada fila va el dato
+  que más se busca (`rowDetail` de `forge-format.ts`): el daño de un arma, la CA de una armadura, la rareza de un
+  mágico o el precio del resto.
+- «+ Nuevo objeto» abre el `CardDialog` con la categoría de la pestaña ya elegida (y la sección, si se está filtrando
+  por una): es el `preset` del `CardBrowser`. Si se guarda un objeto de otra categoría, la página lleva a su pestaña con
+  `?ver=forge-N`.
+- En Objetos mágicos, un aviso con link al Herbolario (`/arcana/herbarium?categoria=potion`): las pociones viven ahí.
+- `?ver=forge-1019` y `?editar=forge-…` abren la tarjeta como en Arcana. Si el objeto es de otra categoría, la página
+  redirige a su pestaña (`/es/forja?ver=forge-2010`, una armadura, termina en `/es/forja/armaduras?ver=forge-2010`).
+  Un `?ver=forge-…` en Arcana o en Dotes redirige a la Forja de la misma forma (`redirectMisplacedParam`).
+
+| Archivo | Qué tiene |
+| --- | --- |
+| `forge/page.tsx` y `forge/{armor,magic-items,trinkets,gear}/page.tsx` | Una pestaña cada una: `forgeMetadata(categoría)` y `<ForgePage category … />` |
+| `forge/forge-page.tsx` | `ForgePage` y `forgeMetadata`: filtros, secciones, pestañas, `?ver=`/`?editar=` y la redirección a la pestaña correcta |
+| `forge/forge-format.ts` | Cómo se escribe un objeto en cada idioma: precio (`costText`), peso (`weightText`), alcance (`rangeText`), daño, propiedades, dominio, CA, tiempo de ponerse y quitarse, nombre de la sección y de la rareza (con género: «Anillo, raro», «Vara, rara»), y `rowDetail` |
+| `arcana/card-forms/forge-form.tsx` | `forgeForm`: el formulario de la tarjeta, con los campos de cada categoría. Está en `CARD_FORMS` con `goesToGear: true` |
+| `arcana/rich-text.tsx` | `RichText`: la descripción en la vista de la tarjeta |
+
+### Unidades y monedas
+
+La API guarda libras, pies y piezas de cobre (`weight_lb`, `range`, `cost_cp`). En `es` y `pt` la web muestra kg y m;
+en `en`, lb y ft (`USES_METRIC` de `lib/forge.ts`). Las conversiones son las de las reglas en castellano: 1 lb = ½ kg y
+5 ft = 1,5 m. El precio se muestra en la moneda más alta que da un número entero (`splitCost`): 5000 pc son «50 po»
+(«50 gp» en inglés) y 50 pc, «5 pp». El formulario escribe en las unidades del idioma y guarda el valor original
+(en libras o pies) mientras no se lo toque, así abrir y guardar una tarjeta no cambia nada por redondeo.
+
+## Tomo en preparación: `bestiary`
+
+El `page.tsx` del Bestiario solo usa la página genérica:
 
 ```tsx
 import { TomePage, tomeMetadata } from "../_compendium/tome-page";
 
-export const generateMetadata = tomeMetadata("forge");
+export const generateMetadata = tomeMetadata("bestiary");
 
 export default function Page() {
-  return <TomePage id="forge" />;
+  return <TomePage id="bestiary" />;
 }
 ```
 
-`TomePage` muestra `TomeHero` (el ícono, el nombre del tomo y la descripción), una tarjeta "En preparación" con lo que va a tener (`dict.tome.comingSoonText` + `contents` del tomo con la primera letra en minúscula, según el idioma) y un link "Volver a los tomos" a `/{lang}#tomes`. Son estáticas.
+`TomePage` muestra `TomeHero` (el ícono, el nombre del tomo y la descripción), una tarjeta "En preparación" con lo que va a tener (`dict.tome.comingSoonText` + `contents` del tomo con la primera letra en minúscula, según el idioma) y un link "Volver a los tomos" a `/{lang}#tomes`. Es estática.
 
 Se usan carpetas fijas en vez de un `[tome]` dinámico por un problema de precarga con las rutas traducidas: ver [Layout y componentes](./layout-components.md).
 

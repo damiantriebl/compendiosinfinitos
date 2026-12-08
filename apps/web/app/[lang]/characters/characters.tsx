@@ -2,6 +2,8 @@
 
 import {
   Dnd2024Sheet,
+  type CatalogFilter,
+  type CatalogForgeInfo,
   type CatalogInfo,
   type CatalogKind,
   type CatalogPicker,
@@ -9,7 +11,16 @@ import {
   type SheetValues,
 } from "@repo/character-sheet";
 import { href, type Locale } from "@repo/i18n";
-import { Character, idByName, sheetOptions, spellRowId, type Catalog, type FeatInfo, type SpellInfo } from "@repo/rules";
+import {
+  Character,
+  idByName,
+  sheetOptions,
+  spellRowId,
+  type Catalog,
+  type FeatInfo,
+  type ForgeInfo,
+  type SpellInfo,
+} from "@repo/rules";
 import { Button } from "@repo/ui/components/button";
 import { Label } from "@repo/ui/components/label";
 import { NativeSelect, NativeSelectOption } from "@repo/ui/components/native-select";
@@ -18,10 +29,12 @@ import { Textarea } from "@repo/ui/components/textarea";
 import { Sparkles } from "lucide-react";
 import Link from "next/link";
 import { startTransition as startQuietTransition, useEffect, useId, useMemo, useRef, useState, useTransition, type SubmitEvent } from "react";
+import { unknownKind } from "../../../lib/cards";
 import { WavyRule } from "../_compendium/decorations";
 import { fill } from "../_compendium/fill";
 import { readCard, readCatalogEntry, searchCatalog } from "../arcana/actions";
 import { CardDialog, type CardRequest, type SavedCard } from "../arcana/card-editor";
+import type { CardPreset } from "../arcana/card-forms/shared";
 import { CardViewDialog, type CardLoader, type CardTarget } from "../arcana/card-view";
 import type { Dictionary } from "../dictionaries";
 import {
@@ -77,6 +90,28 @@ interface CharactersProps {
   saved?: { id: string; values: SheetValues; summary: string; catalog: Catalog };
 }
 
+/**
+ * Un objeto de la Forja elegido en el buscador, como lo guarda el catálogo: el nombre para el equipo, y la categoría,
+ * la sección y los `stats` con los que las reglas calculan el ataque de un arma o la CA de una armadura. La hoja lo
+ * trae como `CatalogForgeInfo` (con `stats` sin tipo): es lo que dio `cardInfo("forge", …)`, con la forma de `ForgeInfo`.
+ */
+function asForgeInfo(info: CatalogInfo): ForgeInfo {
+  const { name, category, section, stats } = info as CatalogForgeInfo;
+  return { name, category, section, stats: stats as ForgeInfo["stats"] };
+}
+
+/**
+ * «+ Crear» de la Forja sin filtro: es el del Equipo, donde lo natural es un objeto no mágico (la tabla de armas y la
+ * armadura mandan su categoría).
+ */
+const GEAR_PRESET: CatalogFilter = { category: "gear" };
+
+/** El catálogo con `id` de la Forja apuntando a `info`. */
+const withForge = (catalog: Catalog, id: number, info: CatalogInfo): Catalog => ({
+  ...catalog,
+  forge: { ...catalog.forge, [id]: asForgeInfo(info) },
+});
+
 export function Characters({ initialOpen = false, locale, dict, cardsDict, signedIn, saved }: CharactersProps) {
   const [open, setOpen] = useState(initialOpen);
   const [values, setValues] = useState<SheetValues>(saved?.values ?? {});
@@ -99,39 +134,67 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
   const formId = useId();
   // Id en la base del personaje abierto: sin id, "Guardar" crea; con id, reemplaza.
   const [savedId, setSavedId] = useState<string | null>(saved?.id ?? null);
-  // Conjuros, dotes y entradas del herbolario que la hoja conoce: los del personaje guardado y los que se eligen en el buscador.
-  // Solo crece (también con una hoja nueva): al guardar, las filas que apuntan a uno de estos van como id; si se
-  // vaciara, una fila ya elegida pasaría a copia en línea. Las entradas de más no hacen daño.
+  // Conjuros, dotes, entradas del herbolario y objetos de la Forja que la hoja conoce: los del personaje guardado y
+  // los que se eligen en el buscador. Solo crece (también con una hoja nueva): al guardar, las filas que apuntan a uno
+  // de estos van como id; si se vaciara, una fila ya elegida pasaría a copia en línea. Las entradas de más no hacen
+  // daño.
   const [catalog, setCatalog] = useState<Catalog>(saved?.catalog ?? {});
+  // El catálogo de ahora, para `recompute`: el picker se arma una vez por idioma y no ve el estado nuevo.
+  const catalogRef = useRef(catalog);
+  useEffect(() => {
+    catalogRef.current = catalog;
+  }, [catalog]);
   // El modal de «+ Crear» del buscador: la promesa que espera `create` se resuelve al guardar o al cerrar.
   const [cardAsk, setCardAsk] = useState<{ request: CardRequest; resolve: (r: { id: number; info: CatalogInfo } | null) => void } | null>(
     null,
   );
+  // Lo que buscaba la hoja en la Forja al pedir «+ Crear» (un arma, una armadura; desde el Equipo, sin filtro, un
+  // objeto no mágico): el formulario arranca en esa categoría. No se borra al cerrar: si cambiara, el formulario se
+  // rearmaría mientras el modal se va.
+  const [cardPreset, setCardPreset] = useState<CardPreset>();
   const picker = useMemo<CatalogPicker>(() => {
     const remember = (kind: CatalogKind, id: number, info: CatalogInfo) =>
       setCatalog((c) => {
-        if (kind === "spell") return { ...c, spells: { ...c.spells, [id]: info as SpellInfo } };
-        // Del herbolario solo hace falta el nombre: al guardar, la línea del equipo vuelve a ser `{ herb: id }`.
-        if (kind === "herb") return { ...c, herbs: { ...c.herbs, [id]: { name: info.name } } };
-        return { ...c, feats: { ...c.feats, [id]: info as FeatInfo } };
+        switch (kind) {
+          case "spell":
+            return { ...c, spells: { ...c.spells, [id]: info as SpellInfo } };
+          case "feat":
+            return { ...c, feats: { ...c.feats, [id]: info as FeatInfo } };
+          // Del herbolario solo hace falta el nombre: al guardar, la línea del equipo vuelve a ser `{ herb: id }`.
+          case "herb":
+            return { ...c, herbs: { ...c.herbs, [id]: { name: info.name } } };
+          // De la Forja también los `stats`: con ellos las reglas calculan el ataque de la fila y la CA.
+          case "forge":
+            return withForge(c, id, info);
+          default:
+            return unknownKind(kind);
+        }
       });
     return {
-      search: (kind, query) => searchCatalog(kind, query, locale),
+      search: (kind, query, filter) => searchCatalog(kind, query, locale, filter),
       pick: async (kind, id) => {
         const info = await readCatalogEntry(kind, id, locale);
         if (info) remember(kind, id, info);
         return info;
       },
-      create: (kind, name) =>
-        new Promise((resolve) =>
+      create: (kind, name, filter) =>
+        new Promise((resolve) => {
+          setCardPreset(kind === "forge" ? { ...(filter ?? GEAR_PRESET) } : undefined);
           setCardAsk({
             request: { kind, name },
             resolve: (result) => {
               if (result) remember(kind, result.id, result.info);
               resolve(result);
             },
-          }),
-        ),
+          });
+        }),
+      // La CA y el ataque de las armas salen de las reglas, que la hoja no conoce. Lo recién elegido todavía no está
+      // en el catálogo (`setCatalog` llega después), así que se suma acá.
+      recompute: (values, chosen) => {
+        const current = catalogRef.current;
+        const cat = chosen?.kind === "forge" ? withForge(current, chosen.id, chosen.info) : current;
+        return Character.fromSheetValues(values, locale, cat).toSheetValues({ catalog: cat, locale });
+      },
     };
   }, [locale]);
 
@@ -140,9 +203,15 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
   // La fila apunta al mismo id con el que se guardaría: su referencia si el nombre sigue siendo ese, o el nombre.
   const viewer = useMemo<CatalogViewer>(() => {
     const byName = idByName(catalog.spells);
+    const named: Record<CatalogKind, Readonly<Record<number, { name: string }>> | undefined> = {
+      spell: catalog.spells,
+      feat: catalog.feats,
+      herb: catalog.herbs,
+      forge: catalog.forge,
+    };
     return {
       spellId: (name, ref) => spellRowId(catalog.spells, ref, name, byName),
-      open: (kind, id) => setViewing({ kind, id, name: { spell: catalog.spells, feat: catalog.feats, herb: catalog.herbs }[kind]?.[id]?.name }),
+      open: (kind, id) => setViewing({ kind, id, name: named[kind]?.[id]?.name }),
     };
   }, [catalog]);
   const loadCard: CardLoader = (kind, id) => readCard(kind, id, locale);
@@ -252,8 +321,10 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
       const grow = (c: Catalog): Catalog => ({
         spells: { ...c.spells, ...generated.catalog?.spells },
         feats: { ...c.feats, ...generated.catalog?.feats },
-        // Sin esto, el equipo del herbolario que ya estaba en la hoja se perdería al generar encima.
+        // Sin esto, el equipo del herbolario y de la Forja (y las armas y la armadura de la Forja) que ya estaban en la
+        // hoja se perderían al generar encima.
         herbs: { ...c.herbs, ...generated.catalog?.herbs },
+        forge: { ...c.forge, ...generated.catalog?.forge },
       });
       load({ ...character.toSheetValues({ catalog: grow(catalog), locale }), ...filled }, character.summary(locale));
       setCatalog(grow);
@@ -375,6 +446,7 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
 
       <CardDialog
         request={cardAsk?.request ?? null}
+        preset={cardPreset}
         locale={locale}
         dict={cardsDict}
         signedIn={signedIn}

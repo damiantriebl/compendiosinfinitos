@@ -40,14 +40,25 @@ export const toRow = ({ id, name, mine, published, favorites, favorite }: CardSu
 type CardParam = ReturnType<typeof parseCardParam>;
 
 /**
- * Un `?ver=` o `?editar=` del otro tipo se abre en el tomo que le toca: un link viejo `/arcana?editar=feat-3` termina en
- * `/dotes?editar=feat-3`, y un `/dotes?ver=spell-21`, en Arcana.
+ * La página de una tarjeta de este mismo tipo, para un tipo que reparte sus tarjetas en varias (la Forja: una pestaña
+ * por categoría): la ruta canónica si va en otra página, o `undefined` si va en esta o no se sabe.
  */
-export function redirectMisplacedParam(kind: CardKind, locale: Locale, wanted: CardParam, viewed: CardParam) {
-  const misplaced = wanted && wanted.kind !== kind ? wanted : viewed && viewed.kind !== kind ? viewed : null;
-  if (!misplaced) return;
+export type OwnPage = (param: NonNullable<CardParam>) => string | undefined;
+
+/**
+ * Un `?ver=` o `?editar=` del otro tipo se abre en el tomo que le toca: un link viejo `/arcana?editar=feat-3` termina en
+ * `/dotes?editar=feat-3`, y un `/dotes?ver=spell-21`, en Arcana. Manda `?editar=` si los dos están fuera de lugar.
+ *
+ * Un parámetro de este tipo se queda en esta página, salvo que `ownPage` diga otra: así un tipo con varias páginas
+ * lleva una tarjeta a la suya (con la tarjeta ya leída, para saber su categoría).
+ */
+export function redirectMisplacedParam(kind: CardKind, locale: Locale, wanted: CardParam, viewed: CardParam, ownPage?: OwnPage) {
+  const pageOf = (p: CardParam) => (!p ? undefined : p.kind !== kind ? KIND_ROUTES[p.kind].page : ownPage?.(p));
+  const wantedPage = pageOf(wanted);
+  const [misplaced, page] = wantedPage !== undefined ? [wanted, wantedPage] : [viewed, pageOf(viewed)];
+  if (!misplaced || page === undefined) return;
   const param = misplaced === wanted ? EDIT_PARAM : VIEW_PARAM;
-  redirect(`${href(locale, KIND_ROUTES[misplaced.kind].page)}?${param[locale]}=${cardParam(misplaced.kind, misplaced.id)}`);
+  redirect(`${href(locale, page)}?${param[locale]}=${cardParam(misplaced.kind, misplaced.id)}`);
 }
 
 /** Los textos del formulario: los cumplen `dict.spells`, `dict.feats` y `dict.herbarium`. */

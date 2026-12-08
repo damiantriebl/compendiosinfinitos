@@ -34,9 +34,10 @@ export function tomeMetadata(id: Tome["id"]) {
 /**
  * Encabezado de un tomo sobre las olas: ícono, nombre y bajada (por defecto, la descripción del tomo). Con `aside`
  * (el selector de secciones de Arcana), en pantallas anchas va a la derecha, centrado en vertical; en las angostas,
- * debajo de la bajada.
+ * debajo de la bajada. `below` va debajo de todo, a todo el ancho y antes de las olas: la fila de pestañas de la Forja
+ * (`TomeTabs` en su forma `row`).
  */
-export async function TomeHero({ id, lede, aside }: { id: Tome["id"]; lede?: string; aside?: ReactNode }) {
+export async function TomeHero({ id, lede, aside, below }: { id: Tome["id"]; lede?: string; aside?: ReactNode; below?: ReactNode }) {
   const tome = TOMES.find((t) => t.id === id);
   if (!tome) notFound();
   const dict = await getDictionary();
@@ -59,9 +60,14 @@ export async function TomeHero({ id, lede, aside }: { id: Tome["id"]; lede?: str
         <div className="ci-container grid items-center gap-x-12 gap-y-8 pt-14 pb-27.5 lg:grid-cols-[minmax(0,1fr)_auto]">
           <div className="flex min-w-0 flex-col items-start gap-4.5">{intro}</div>
           {aside}
+          {below && <div className="mb-8 min-w-0 lg:col-span-2">{below}</div>}
         </div>
       ) : (
-        <div className="ci-container flex flex-col items-start gap-4.5 pt-14 pb-27.5">{intro}</div>
+        <div className="ci-container flex flex-col items-start gap-4.5 pt-14 pb-27.5">
+          {intro}
+          {/* El margen de abajo la deja sobre las olas, no encima: las tarjetas son de papel a medias. */}
+          {below && <div className="mt-3.5 mb-8 w-full min-w-0">{below}</div>}
+        </div>
       )}
     </section>
   );

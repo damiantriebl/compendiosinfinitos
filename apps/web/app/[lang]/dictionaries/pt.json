@@ -230,7 +230,8 @@
       "character": "Personagem",
       "spell": "Magia",
       "feat": "Talento",
-      "herb": "Herbário"
+      "herb": "Herbário",
+      "forge": "Forja"
     },
     "level": "nível {n}",
     "updated": "Editado em {date}",
@@ -458,6 +459,82 @@
     "herbarium": "Herbário",
     "herbariumLine": "Venenos, poções e óleos"
   },
+  "forge": {
+    "label": "Seções da Forja",
+    "tabs": {
+      "weapon": {
+        "name": "Armas",
+        "line": "Espadas, arcos e bestas",
+        "title": "Armas da Forja",
+        "lede": "As armas da SRD, as que a comunidade publicou e as suas, com dano, propriedades e maestria. Marque suas favoritas com a estrela.",
+        "placeholder": "Espada Grande…"
+      },
+      "armor": {
+        "name": "Armaduras",
+        "line": "De couro, de malha, de placas e escudos",
+        "title": "Armaduras da Forja",
+        "lede": "Armaduras leves, médias e pesadas, e o escudo: a CA que dão, a Força que pedem e quanto tempo levam para vestir.",
+        "placeholder": "Cota de Malha…"
+      },
+      "magic": {
+        "name": "Itens mágicos",
+        "line": "Anéis, varinhas, cajados e maravilhas",
+        "title": "Itens mágicos da Forja",
+        "lede": "Anéis, bastões, cajados, varinhas, pergaminhos, armas e armaduras encantadas e itens maravilhosos, com raridade e sintonização.",
+        "placeholder": "Bolsa Gulosa…"
+      },
+      "trinket": {
+        "name": "Bugigangas",
+        "line": "Cem curiosidades para o bolso",
+        "title": "Bugigangas da Forja",
+        "lede": "As cem bugigangas da SRD, uma para cada número do d100, e as que você escrever: o que aparece no fundo de uma mochila.",
+        "placeholder": "Mão de goblin…"
+      },
+      "gear": {
+        "name": "Itens comuns",
+        "line": "Equipamento, ferramentas, montarias e navios",
+        "title": "Itens comuns da Forja",
+        "lede": "Equipamento de aventura, munição, focos, pacotes, ferramentas, montarias, arreios, veículos e navios, com preço e peso.",
+        "placeholder": "Corda…"
+      }
+    },
+    "search": "Buscar por nome",
+    "sectionLabel": "Seção",
+    "anySection": "Todas as seções",
+    "rarityLabel": "Raridade",
+    "anyRarity": "Todas as raridades",
+    "attunementLabel": "Sintonização",
+    "anyAttunement": "Com ou sem sintonização",
+    "attunementOptions": {
+      "si": "Requer sintonização",
+      "no": "Sem sintonização"
+    },
+    "apply": "Filtrar",
+    "clear": "Limpar",
+    "count": "{n} itens",
+    "emptyTitle": "Nenhum item corresponde",
+    "emptyText": "Tente outro nome ou tire algum filtro.",
+    "mine": "Seu",
+    "apiDown": "A Forja não está respondendo agora. Tente de novo daqui a pouco.",
+    "retry": "Tentar de novo",
+    "originLabel": "Origem",
+    "origins": {
+      "todos": "Todos",
+      "srd": "SRD",
+      "comunidad": "Comunidade",
+      "favoritos": "Meus favoritos",
+      "mios": "Meus"
+    },
+    "community": "Comunidade",
+    "star": "Marcar «{name}» como favorito",
+    "unstar": "Tirar «{name}» dos favoritos",
+    "starCount": "{n} favoritos",
+    "starFailed": "Não foi possível salvar a estrela. Tente de novo.",
+    "signInForOrigin": "Seus favoritos e seus itens ficam na sua conta: entre para vê-los.",
+    "potionsBefore": "As poções não estão aqui: elas ficam no ",
+    "potionsLink": "Herbário",
+    "potionsAfter": ", com os venenos e os óleos."
+  },
   "cards": {
     "newSpell": "Nova magia",
     "newFeat": "Novo talento",
@@ -565,6 +642,193 @@
       "legendary": "Lendária",
       "varies": "Variável"
     },
-    "nameSeparators": "O nome não pode ter vírgulas, ponto e vírgula nem quebras de linha: no equipamento da ficha, cada vírgula separa um item."
+    "nameSeparators": "O nome não pode ter vírgulas, ponto e vírgula nem quebras de linha: no equipamento da ficha, cada vírgula separa um item.",
+    "forge": {
+      "kind": "Forja",
+      "new": "Novo item",
+      "edit": "Editar item",
+      "categories": {
+        "weapon": "Arma",
+        "armor": "Armadura",
+        "magic": "Item mágico",
+        "trinket": "Bugiganga",
+        "gear": "Item comum"
+      },
+      "section": "Seção",
+      "sections": {
+        "weapon": {
+          "simple_melee": "Armas simples corpo a corpo",
+          "simple_ranged": "Armas simples à distância",
+          "martial_melee": "Armas marciais corpo a corpo",
+          "martial_ranged": "Armas marciais à distância"
+        },
+        "armor": {
+          "light": "Armaduras leves",
+          "medium": "Armaduras médias",
+          "heavy": "Armaduras pesadas",
+          "shield": "Escudos"
+        },
+        "magic": {
+          "armor": "Armaduras",
+          "weapon": "Armas",
+          "ring": "Anéis",
+          "rod": "Bastões",
+          "scroll": "Pergaminhos",
+          "staff": "Cajados",
+          "wand": "Varinhas",
+          "wondrous": "Itens maravilhosos"
+        },
+        "trinket": {
+          "trinket": "Bugigangas"
+        },
+        "gear": {
+          "adventuring_gear": "Equipamento de aventura",
+          "ammunition": "Munição",
+          "focus": "Focos",
+          "pack": "Pacotes de equipamento",
+          "tool": "Ferramentas",
+          "mount": "Montarias",
+          "vehicle": "Arreios e veículos",
+          "ship": "Navios"
+        }
+      },
+      "items": {
+        "weapon": {
+          "simple_melee": "Arma simples corpo a corpo",
+          "simple_ranged": "Arma simples à distância",
+          "martial_melee": "Arma marcial corpo a corpo",
+          "martial_ranged": "Arma marcial à distância"
+        },
+        "armor": {
+          "light": "Armadura leve",
+          "medium": "Armadura média",
+          "heavy": "Armadura pesada",
+          "shield": "Escudo"
+        },
+        "magic": {
+          "armor": "Armadura",
+          "weapon": "Arma",
+          "ring": "Anel",
+          "rod": "Bastão",
+          "scroll": "Pergaminho",
+          "staff": "Cajado",
+          "wand": "Varinha",
+          "wondrous": "Item maravilhoso"
+        },
+        "trinket": {
+          "trinket": "Bugiganga"
+        },
+        "gear": {
+          "adventuring_gear": "Equipamento de aventura",
+          "ammunition": "Munição",
+          "focus": "Foco",
+          "pack": "Pacote de equipamento",
+          "tool": "Ferramenta",
+          "mount": "Montaria",
+          "vehicle": "Arreio ou veículo",
+          "ship": "Navio"
+        }
+      },
+      "feminine": [
+        "armor",
+        "weapon",
+        "wand"
+      ],
+      "rarity": "Raridade",
+      "noRarity": "Sem raridade",
+      "rarities": {
+        "common": "Comum",
+        "uncommon": "Incomum",
+        "rare": "Raro",
+        "very_rare": "Muito raro",
+        "legendary": "Lendário",
+        "artifact": "Artefato",
+        "varies": "Varia"
+      },
+      "rarityLine": {
+        "common": "comum",
+        "uncommon": "incomum",
+        "rare": "raro",
+        "very_rare": "muito raro",
+        "legendary": "lendário",
+        "artifact": "artefato",
+        "varies": "raridade variável"
+      },
+      "rarityLineFeminine": {
+        "common": "comum",
+        "uncommon": "incomum",
+        "rare": "rara",
+        "very_rare": "muito rara",
+        "legendary": "lendária",
+        "artifact": "artefato",
+        "varies": "raridade variável"
+      },
+      "kindWithRarity": "{kind}, {rarity}",
+      "attunement": "Requer sintonização",
+      "attunementBy": "Por quem",
+      "attunementByPlaceholder": "por um mago",
+      "baseItem": "Item base",
+      "baseItemPlaceholder": "Qualquer espada",
+      "cost": "Preço",
+      "coin": "Moeda",
+      "coins": {
+        "gp": "po",
+        "sp": "pp",
+        "cp": "pc"
+      },
+      "costValue": "{n} {coin}",
+      "weight": "Peso",
+      "weightLabel": "Peso em kg",
+      "weightValue": "{n} kg",
+      "damage": "Dano",
+      "damageType": "Tipo de dano",
+      "damageValue": "{dice} {type}",
+      "mastery": "Maestria",
+      "noMastery": "Sem maestria",
+      "masteries": {
+        "cleave": "trespassar",
+        "graze": "raspar",
+        "nick": "talhar",
+        "push": "empurrar",
+        "sap": "enfraquecer",
+        "slow": "lentidão",
+        "topple": "derrubar",
+        "vex": "atormentar"
+      },
+      "properties": "Propriedades",
+      "noProperties": "Nenhuma",
+      "propertyData": "{name} ({data})",
+      "ammo": "Munição",
+      "ammoTypes": {
+        "arrow": "flecha",
+        "bolt": "virote",
+        "bullet": "bala",
+        "needle": "agulha"
+      },
+      "rangeNormal": "Alcance normal em m",
+      "rangeLong": "Alcance longo em m",
+      "rangeValue": "alcance {normal}/{long} m",
+      "rangeInvalid": "O alcance normal não pode ser maior que o longo.",
+      "versatileDice": "Dano com duas mãos",
+      "unlessMounted": "exceto montado",
+      "ac": "CA",
+      "acShield": "Bônus na CA",
+      "acValues": {
+        "light": "{n} + mod. de Des",
+        "medium": "{n} + mod. de Des (máx. 2)",
+        "heavy": "{n}",
+        "shield": "+{n}"
+      },
+      "acShort": "CA {ac}",
+      "strength": "Força mínima",
+      "stealthDisadvantage": "Desvantagem em Furtividade",
+      "donDoff": "Vestir / remover",
+      "donDoffTimes": {
+        "light": "1 minuto / 1 minuto",
+        "medium": "5 minutos / 1 minuto",
+        "heavy": "10 minutos / 5 minutos",
+        "shield": "Ação de Utilizar"
+      }
+    }
   }
 }
