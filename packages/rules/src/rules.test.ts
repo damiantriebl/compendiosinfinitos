@@ -999,3 +999,22 @@ describe("Weapons: out-of-table weapons survive the sheet", () => {
     expect(Character.fromSheetValues(sheet, "es").toJSON().weapons).toEqual([{ name: "Pala de herrero", dice: "1d6", dmg: "bludgeoning" }]);
   });
 });
+
+describe("Character: portrait", () => {
+  const portrait = "A weathered {gender} {species} {class} with a braided red beard";
+  const abilities = { STR: 16, DEX: 12, CON: 14, INT: 10, WIS: 10, CHA: 8 };
+
+  it("keeps gender and portrait through the sheet and back", () => {
+    const c = Character.fromPayload({
+      v: 1, name: "Brokk", species: "dwarf", cls: "fighter", abilities, gender: "male", portrait,
+    });
+    const back = Character.fromSheetValues(c.toSheetValues()).toJSON();
+    expect(back.gender).toBe("male");
+    expect(back.portrait).toBe(portrait);
+  });
+
+  it("drops an unknown gender", () => {
+    const c = Character.fromPayload({ v: 1, name: "X", species: "elf", cls: "wizard", abilities, gender: "robot" });
+    expect(c.toJSON().gender).toBeUndefined();
+  });
+});

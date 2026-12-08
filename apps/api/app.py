@@ -7,6 +7,9 @@ from agents.routes import router as generation_router
 from catalog.routes import feats_router, forge_router, herbs_router, shared_spells_router, spells_router
 from characters.routes import router as characters_router
 from library.routes import router as library_router
+from portraits.routes import router as portraits_router
+from portraits.routes import shared_router as shared_portraits_router
+from settings import settings
 
 app = FastAPI(title="Compendios Infinitos API")
 app.include_router(accounts_router)
@@ -18,8 +21,11 @@ app.include_router(feats_router)
 app.include_router(herbs_router)
 app.include_router(forge_router)
 app.include_router(shared_spells_router)
+app.include_router(portraits_router)
+app.include_router(shared_portraits_router)
 
 
 @app.get("/health")
 def health():
-    return {"status": "ok"}
+    # `portraits` dice si los retratos salen de Replicate o del reemplazo (`mock`): los tests e2e solo corren con este.
+    return {"status": "ok", "portraits": settings.portraits_backend}

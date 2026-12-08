@@ -19,6 +19,10 @@ ejemplos salen de los modelos de SQLModel y de los datos de `seeds/*.json`.
 | `GET` | `/personajes/{character_id}` | Sí | 200 `CharacterRead` | 401, 403, 404, 422, 503 | `characters/routes.py` |
 | `PUT` | `/personajes/{character_id}` | Sí | 200 `CharacterRead` | 401, 403, 404, 422, 503 | `characters/routes.py` |
 | `DELETE` | `/personajes/{character_id}` | Sí | 204 sin cuerpo | 401, 403, 404, 422, 503 | `characters/routes.py` |
+| `POST` | `/personajes/{character_id}/retrato` | Sí | 200 `PortraitState` | 401, 403, 404, 422, 429, 503 | `portraits/routes.py` |
+| `GET` | `/personajes/{character_id}/retrato/estado` | Sí | 200 `PortraitState` | 401, 403, 404, 422, 503 | `portraits/routes.py` |
+| `GET` | `/personajes/{character_id}/retrato` | Sí | 200 `image/webp` | 401, 403, 404, 422, 503 | `portraits/routes.py` |
+| `GET` | `/compartidos/{token}/retrato` | No | 200 `image/webp`, 304 | 404, 422 | `portraits/routes.py` |
 | `GET` | `/conjuros` | Opcional | 200 `SpellSummary[]` | 401, 403, 422, 503 | `catalog/routes.py` |
 | `GET` | `/conjuros/{spell_id}` | Opcional | 200 `SpellRead` | 401, 403, 404, 422, 503 | `catalog/routes.py` |
 | `POST` | `/conjuros` | Sí | 201 `SpellRead` | 401, 403, 409, 422, 503 | `catalog/routes.py` |
@@ -328,6 +332,13 @@ Borra el personaje.
 - **Respuesta:** 204 sin cuerpo.
 - **Errores:** 401, 403, 503, 422, 404 (no existe, ya se borró o es ajeno).
 
+Borra también su retrato, si tenía: la fila y el archivo.
+
+## Retratos: `/personajes/{character_id}/retrato`
+
+Pedir, consultar y servir el retrato de un personaje guardado. El detalle (estados, cupo mensual, prompt y
+almacenamiento) está en [Retratos](./portraits.md).
+
 ## `GET /conjuros`
 
 Lista resumida de conjuros, ordenada por `(level, id)`. Sesión **opcional**: sin sesión sale solo la SRD; con sesión,
@@ -571,3 +582,5 @@ con `+00:00`. Quien las lea tiene que aceptar las dos formas (cualquier parser I
 | `DELETE /conjuros/{id}`, `/dotes/{id}` | `deleteItem` de `apps/web/app/[lang]/library/actions.ts` (Arcana y la biblioteca) |
 | `GET /compartidos/{token}/conjuros/{id}` | `readSharedSpell` de `apps/web/app/[lang]/arcana/actions.ts` (el «Ver» de la hoja compartida) |
 | `GET /cuenta` | Ningún código de la web todavía; lo cubren los tests de la API |
+| `POST`/`GET /personajes/{id}/retrato`, `…/retrato/estado` | Route Handlers `apps/web/app/api/characters/[id]/portrait/` (`route.ts` y `status/route.ts`) |
+| `GET /compartidos/{token}/retrato` | Route Handler `apps/web/app/api/shared/[token]/portrait/route.ts` |

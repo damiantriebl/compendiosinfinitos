@@ -13,6 +13,7 @@ from sqlmodel import Session, col, select
 from catalog.lookup import Card, catalog_for
 from catalog.models import Feat, ForgeItem, Herb, Spell, localized
 from characters.models import Character, Locale
+from portraits.models import CharacterPortrait, PortraitStatus, to_read
 
 from .models import Kind, LibraryItem, SharedItem
 
@@ -26,7 +27,7 @@ class Source:
     shared: Callable[[Session, str, Locale | None], SharedItem | None]
 
 
-def _character_item(character: Character) -> LibraryItem:
+def _character_item(character: Character, portrait: CharacterPortrait | None = None) -> LibraryItem:
     return LibraryItem(
         kind=Kind.character,
         id=character.id,
@@ -34,6 +35,7 @@ def _character_item(character: Character) -> LibraryItem:
         details={"species": character.species, "class_ids": character.class_ids, "level": character.level},
         locale=character.locale,
         shared=character.shared,
+        portrait=to_read(portrait),
         created_at=character.created_at,
         updated_at=character.updated_at,
     )
@@ -48,19 +50,27 @@ def _latest_characters(session: Session, owner_id: uuid.UUID, limit: int) -> lis
         .order_by(col(Character.updated_at).desc(), col(Character.id).desc())
         .limit(limit)
     )
-    return [_character_item(c) for c in session.exec(query).all()]
+    characters = session.exec(query).all()
+    # Una sola consulta para los retratos de toda la página.
+    found = session.exec(
+        select(CharacterPortrait).where(col(CharacterPortrait.character_id).in_([c.id for c in characters]))
+    ).all()
+    portraits = {p.character_id: p for p in found}
+    return [_character_item(c, portraits.get(c.id)) for c in characters]
 
 
 def _shared_character(session: Session, token: str, locale: Locale | None) -> SharedItem | None:
     character = session.exec(select(Character).where(Character.share_token == token)).first()
     if character is None:
         return None
+    portrait = session.get(CharacterPortrait, character.id)
     return SharedItem(
         kind=Kind.character,
         title=character.name,
         locale=character.locale,
         payload=character.payload,
         catalog=catalog_for(session, character.payload, locale or character.locale, character.owner_id),
+        portrait=to_read(portrait) if portrait is not None and portrait.status == PortraitStatus.ready else None,
         updated_at=character.updated_at,
     )
 

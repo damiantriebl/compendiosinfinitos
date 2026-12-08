@@ -263,6 +263,10 @@ Las llamadas al modelo y el 502 de este diagrama son del endpoint futuro; lo que
 `plan_expires_at` se devuelve tal cual está en la columna; `plan` es el efectivo. Una cuenta `pro` vencida se ve como
 `plan: "free"` con un `plan_expires_at` en el pasado.
 
+`AccountRead` trae además el **cupo mensual de retratos** (`monthly_portrait_limit`, `portraits_used`,
+`portraits_remaining`, `portraits_reset_at`). Es otro cupo, con otra tabla (`portrait_usage`) y por mes calendario UTC,
+no por día: ver [Retratos](./portraits.md#cupo).
+
 ## Trampas
 
 - **El día es UTC.** Para alguien en Buenos Aires (UTC−3) el cupo se renueva a las 21:00. Hay un test que lo fija.

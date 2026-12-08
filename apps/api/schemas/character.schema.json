@@ -664,9 +664,22 @@
         ]
       }
     },
+    "gender": {
+      "type": "string",
+      "enum": [
+        "male",
+        "female",
+        "nonbinary"
+      ],
+      "description": "Género, para el retrato."
+    },
     "look": {
       "type": "string",
       "description": "Aspecto."
+    },
+    "portrait": {
+      "type": "string",
+      "description": "Descripción visual en inglés para el retrato, solo lo que se ve. Usa literalmente {gender}, {species} y {class} en vez de escribirlos."
     },
     "story": {
       "type": "string",

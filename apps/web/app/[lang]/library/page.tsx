@@ -3,11 +3,13 @@ import { CLASSES, SPECIES } from "@repo/rules";
 import { buttonVariants } from "@repo/ui/components/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@repo/ui/components/card";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { cardParam, unknownKind } from "../../../lib/cards";
 import { forgeTabPath } from "../../../lib/forge";
 import { KIND_ROUTES, listLibrary, type CharacterDetails, type LibraryItem, type LibraryKind } from "../../../lib/library";
+import { portraitUrl } from "../../../lib/portraits";
 import { TOMES, type TomeId } from "../_compendium/tomes";
 import { getDictionary, getLocale, pageMetadata, type Dictionary } from "../dictionaries";
 import { itemKind } from "../forge/forge-format";
@@ -85,7 +87,20 @@ function ItemCard({ item, locale, dict: fullDict }: { item: LibraryItem; locale:
         <CardHeader className="flex-1">
           <div className="flex w-full items-center justify-between gap-3">
             <span className="flex items-center gap-2.5">
-              <span className="block size-9 text-ink">{kindIcon(item.kind)}</span>
+              {item.kind === "character" && item.portrait?.status === "ready" ? (
+                // El retrato en lugar del ícono: la mitad de arriba de la lámina, que es de cuerpo entero. Sin
+                // optimizar: la ruta pide la sesión del visitante (ver `PortraitFigure`).
+                <Image
+                  src={portraitUrl(item.id, item.portrait.version)}
+                  alt=""
+                  width={48}
+                  height={64}
+                  unoptimized
+                  className="block h-16 w-12 border border-ink/15 bg-paper object-cover object-top"
+                />
+              ) : (
+                <span className="block size-9 text-ink">{kindIcon(item.kind)}</span>
+              )}
               <span className="typed-label text-ink-soft">{dict.kinds[item.kind]}</span>
             </span>
             {item.shared && <span className="typed-label text-oxblood">{dict.shared}</span>}

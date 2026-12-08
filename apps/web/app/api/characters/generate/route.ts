@@ -16,6 +16,7 @@ import { normalizeRequest } from "../../../[lang]/characters/contract";
 import { mockGenerationStream } from "../../../[lang]/characters/mock-stream";
 import { ApiUnreachable, apiFetch } from "../../../../lib/api";
 import { AuthUnreachable, getApiToken } from "../../../../lib/auth/server";
+import { isSameOriginJson } from "../../../../lib/same-origin";
 
 /** Más que el corte de la API (80 s): si el modelo tarda, corta FastAPI, avisa y devuelve la planilla. */
 const GENERATION_TIMEOUT_MS = 90_000;
@@ -28,22 +29,6 @@ const SSE_HEADERS = {
 };
 
 const failure = (message: string, status: number) => Response.json({ error: message }, { status });
-
-/**
- * Las Server Actions traen de fábrica la defensa contra CSRF; un Route Handler no. Pedir JSON obliga al navegador a
- * hacer un preflight de CORS en un pedido de otro sitio (que falla), y el `Origin`, si viene, tiene que ser este host.
- */
-function isSameOriginJson(request: Request): boolean {
-  if (!request.headers.get("content-type")?.startsWith("application/json")) return false;
-  const origin = request.headers.get("origin");
-  if (!origin) return true;
-  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
-  try {
-    return new URL(origin).host === host;
-  } catch {
-    return false;
-  }
-}
 
 export async function POST(request: Request): Promise<Response> {
   if (!isSameOriginJson(request)) return new Response(null, { status: 403 });

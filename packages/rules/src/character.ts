@@ -72,6 +72,17 @@ export const SHEET_ARMOR_KEY = "extra.armor";
 export const SHEET_ARMOR_NAME_KEY = "extra.armor_name";
 /** El rombo «Escudo» bajo la CA (`SHIELD_KEY` de la hoja). */
 export const SHEET_SHIELD_KEY = "extra.shield";
+/** Género (`male`, `female`, `nonbinary`): no está en la hoja impresa, pero lo usa el retrato. */
+export const SHEET_GENDER_KEY = "extra.gender";
+/** Descripción en inglés para el retrato, con `{gender}`, `{species}` y `{class}`. Viaja sin mostrarse. */
+export const SHEET_PORTRAIT_KEY = "extra.portrait";
+export const GENDERS = ["male", "female", "nonbinary"] as const;
+export type Gender = (typeof GENDERS)[number];
+
+/** Un género conocido, o `undefined`: un valor inventado no rompe la ficha. */
+function asGender(raw: unknown): Gender | undefined {
+  return GENDERS.find((g) => g === raw);
+}
 
 /** Las notas de un arma sin datos para el ataque (de la Forja, sin catálogo o que no es un arma). */
 const NO_ATTACK: Localized = { es: "sin ataque calculado", en: "no computed attack", pt: "sem ataque calculado" };
@@ -162,7 +173,10 @@ export interface CharacterPayload extends CreaturePayload {
   feats?: FeatRef[];
   /** Conjuros y trucos: id de la base, o los datos mínimos si es homebrew. */
   spells?: SpellRef[];
+  gender?: Gender;
   look?: string;
+  /** Descripción en inglés para el retrato, con `{gender}`, `{species}` y `{class}`: el backend las resuelve. */
+  portrait?: string;
   /** Historia y personalidad (Markdown). Con historia larga es un resumen y la completa va en `chronicle`. */
   story?: string;
   /** Historia completa (Markdown), en la hoja 3. */
@@ -206,7 +220,9 @@ interface CharacterData extends CreatureBase {
   traits: TraitPayload[];
   feats: FeatRef[];
   spells: SpellRef[];
+  gender?: Gender;
   appearance?: string;
+  portrait?: string;
   backstory?: string;
   chronicle?: string;
   magicItems: string[];
@@ -324,7 +340,9 @@ export class Character extends Creature {
   readonly feats: readonly FeatRef[];
   /** Id de la base o conjuro en línea. */
   readonly spells: readonly SpellRef[];
+  readonly gender?: Gender;
   readonly appearance?: string;
+  readonly portrait?: string;
   readonly backstory?: string;
   /** Historia completa (Markdown) de la hoja 3. */
   readonly chronicle?: string;
@@ -350,7 +368,9 @@ export class Character extends Creature {
     this.traits = d.traits;
     this.feats = d.feats;
     this.spells = d.spells;
+    this.gender = d.gender;
     this.appearance = d.appearance;
+    this.portrait = d.portrait;
     this.backstory = d.backstory;
     this.chronicle = d.chronicle;
     this.magicItems = d.magicItems;
@@ -437,7 +457,9 @@ export class Character extends Creature {
         traits: readTraits(o.traits, "traits", warnings),
         feats: readFeatRefs(o.feats, warnings),
         spells: readSpellRefs(o.spells, warnings),
+        gender: asGender(o.gender),
         appearance: asText(o.look),
+        portrait: asText(o.portrait),
         backstory: asText(o.story),
         // La historia larga pasa holgada los 2000 caracteres de un texto común.
         chronicle: asText(o.chronicle, MAX_CHRONICLE),
@@ -654,6 +676,7 @@ export class Character extends Creature {
       tools: split("tools"), langs: split("languages"),
       gear, traits: lines("class_features_col1").map(traitFromLine),
       feats: lines("feats").map(traitFromLine).map((f): FeatRef => featId(f.name) ?? f), spells,
+      gender: s(SHEET_GENDER_KEY), portrait: s(SHEET_PORTRAIT_KEY),
       look: s("appearance"), story: s("backstory_personality"), chronicle: s("chronicle"),
       items: lines("magic_items"), potions: lines("potions"), scrolls: lines("scrolls"),
       align: readAlignment(s("alignment"), locale),
@@ -915,7 +938,9 @@ export class Character extends Creature {
     const extra = ABILITIES.filter((a) => this.extraSaves.has(a) && !classSaves.has(a));
     if (extra.length) payload.saves = extra;
     else delete payload.saves;
+    if (this.gender) payload.gender = this.gender;
     if (this.appearance) payload.look = this.appearance;
+    if (this.portrait) payload.portrait = this.portrait;
     if (this.backstory) payload.story = this.backstory;
     if (this.chronicle) payload.chronicle = this.chronicle;
     if (this.magicItems.length) payload.items = [...this.magicItems];
@@ -963,6 +988,8 @@ export class Character extends Creature {
     if (this.armor) put(SHEET_ARMOR_KEY, typeof this.armor === "string" ? this.armor : JSON.stringify({ forge: this.armor.forge }));
     put(SHEET_ARMOR_NAME_KEY, this.armorName(locale, catalog));
     put(SHEET_SHIELD_KEY, this.shield);
+    put(SHEET_GENDER_KEY, this.gender);
+    put(SHEET_PORTRAIT_KEY, this.portrait);
     put("hp_max", this.hpMax);
     put("hp_current", this.hpMax);
     put("hit_dice_max", this.hitDice);

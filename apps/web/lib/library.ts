@@ -7,6 +7,7 @@ import type { Catalog } from "@repo/rules";
 import { cache } from "react";
 import { apiFetch, type ApiFetchOptions } from "./api";
 import type { CardKind } from "./cards";
+import type { Portrait } from "./portraits";
 
 /**
  * Tipos de creación: el personaje y cada tipo de tarjeta (las tarjetas también son de la biblioteca). Coincide con
@@ -60,7 +61,10 @@ interface CardDetailsMap {
 /** Una tarjeta de la biblioteca: id entero y los `details` de su tipo. */
 type CardItem = { [K in CardKind]: { kind: K; id: number; details: CardDetailsMap[K] } }[CardKind];
 
-export type LibraryItem = LibraryItemBase & ({ kind: "character"; id: string; details: CharacterDetails } | CardItem);
+/** Un personaje de la biblioteca. `portrait` es el estado de su retrato, o null si no tiene. */
+type CharacterItem = { kind: "character"; id: string; details: CharacterDetails; portrait: Portrait | null };
+
+export type LibraryItem = LibraryItemBase & (CharacterItem | CardItem);
 
 /**
  * Los conjuros y dotes de la base que referencia el payload, ya en el idioma pedido: lo que espera
@@ -75,6 +79,8 @@ export interface SharedItem {
   locale: Locale;
   payload: unknown;
   catalog: ApiCatalog;
+  /** El retrato, solo si está listo. La imagen se pide a `sharedPortraitUrl(token)`. */
+  portrait: Portrait | null;
   updated_at: string;
 }
 
@@ -85,6 +91,8 @@ export interface SavedCharacter {
   payload: unknown;
   catalog: ApiCatalog;
   share_token: string | null;
+  /** Estado de su retrato, o null si nunca se pidió. */
+  portrait: Portrait | null;
 }
 
 /** Ruta de la API de cada tipo (para abrir, compartir y borrar) y su página en la web (ruta canónica). */

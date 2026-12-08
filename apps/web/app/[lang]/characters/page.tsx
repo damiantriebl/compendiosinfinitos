@@ -24,6 +24,7 @@ export default async function CharactersPage({ searchParams }: PageProps<"/[lang
       locale={locale}
       dict={dict.characters}
       cardsDict={dict.cards}
+      siteName={dict.site.name}
       signedIn={user !== null}
     />
   );

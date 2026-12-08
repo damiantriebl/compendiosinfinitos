@@ -604,34 +604,55 @@
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: center;
   }
-  /* Ficha con lámina: la ilustración va en el medio, entre quién es y qué hace, como en el viejo marco de la lámina.
-     Entre 861 y 1099px no entran tres columnas sin apretar el texto: la lámina baja debajo del nombre. */
+  /* Ficha con lámina: la ilustración va en el medio, entre quién es y qué hace. Las láminas no tienen fondo y son
+     más grandes que la aguada: la cabeza y el farol se salen por arriba y los pies se hunden en las olas.
+     Entre 861 y 1099px no entran tres columnas sin apretar el texto: la lámina pasa a la derecha, como la del Cenizo. */
   .ci-entry--portrait {
-    grid-template-columns: max-content minmax(200px, 260px) minmax(0, 1fr);
+    grid-template-columns: max-content minmax(250px, 345px) minmax(0, 1fr);
   }
-  @media (max-width: 1099px) {
-    .ci-entry--portrait {
-      grid-template-columns: minmax(41.6%, max-content) minmax(0, 1fr);
-    }
-    .ci-entry--portrait > .ci-entry__portrait {
-      grid-column: 1;
-      grid-row: 2;
-      width: min(240px, 100%);
-    }
-    /* El texto ocupa las dos filas: si no, la primera fila crece hasta su alto y la lámina arranca recién debajo. */
-    .ci-entry--portrait > :last-child {
-      grid-column: 2;
-      grid-row: 1 / span 2;
-    }
-  }
-  .ci-entry__portrait {
+  .ci-entry__portrait,
+  .ci-entry__creature {
+    position: relative;
     margin: 0;
     align-self: end;
+    /* Sombra suave en vez de marco: despega la figura del papel donde se sale de la aguada. */
+    filter: drop-shadow(0 10px 14px color-mix(in srgb, var(--shade) 22%, transparent));
   }
-  .ci-entry__portrait img {
+  .ci-entry__portrait img,
+  .ci-entry__creature img {
     display: block;
     width: 100%;
     height: auto;
+  }
+  /* El margen negativo no suma al alto de la fila: la figura se alinea abajo y lo que sobra asoma por arriba. */
+  .ci-entry__portrait {
+    margin-block: -172px -64px;
+  }
+  /* El cenizo se sale por la derecha y su lomo asoma por arriba; abajo calza en el borde de la aguada
+     (el margen inferior compensa el padding de la ficha, menos lo que se come el borde irregular). */
+  .ci-entry__creature {
+    width: calc((100% + clamp(20px, 4.5vw, 56px) + 24px) * 1.15);
+    max-width: 690px;
+    justify-self: end;
+    margin-block: -120px -44px;
+    margin-right: calc(-1 * (clamp(20px, 4.5vw, 56px) + 24px));
+  }
+  @media (max-width: 1099px) {
+    .ci-entry--portrait {
+      grid-template-columns: minmax(0, 1fr) minmax(250px, 322px);
+    }
+    .ci-entry--portrait > :first-child {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .ci-entry--portrait > .ci-entry__portrait {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+    .ci-entry--portrait > :last-child {
+      grid-column: 1;
+      grid-row: 2;
+    }
   }
   @media (max-width: 860px) {
     .ci-entry,
@@ -639,14 +660,21 @@
     .ci-entry--portrait {
       grid-template-columns: minmax(0, 1fr);
     }
+    /* En el móvil la lámina va al final, después del texto: por arriba no se puede salir sin tapar los rasgos,
+       así que solo hunde los pies en las olas. Las filas 1 y 2 (nombre y texto) vienen del corte de 1099px. */
     .ci-entry--portrait > .ci-entry__portrait {
-      grid-row: auto;
+      grid-column: 1;
+      grid-row: 3;
       justify-self: center;
-      width: min(220px, 60vw);
+      width: min(300px, 80vw);
+      margin-block: 0 -48px;
     }
-    .ci-entry--portrait > :last-child {
-      grid-column: auto;
-      grid-row: auto;
+    /* En el móvil no se sale por el costado (habría scroll horizontal), solo por abajo. */
+    .ci-entry__creature {
+      width: 100%;
+      max-width: 500px;
+      justify-self: center;
+      margin: 0 0 -44px;
     }
   }
   .ci-entry__tags {

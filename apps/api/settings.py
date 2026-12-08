@@ -43,7 +43,24 @@ class Settings(BaseSettings):
     llm_effort: Literal["low", "medium", "high", "xhigh", "max"] = "low"
     llm_max_tokens: int = 16_000
 
-    @field_validator("openai_api_key", mode="before")
+    # Retratos de personajes (Replicate). Sin token, `POST /personajes/{id}/retrato` responde 503.
+    replicate_api_token: SecretStr | None = None
+    # `mock` no llama a Replicate: devuelve una imagen fija. Para desarrollo y Playwright, sin gastar saldo.
+    portraits_backend: Literal["replicate", "mock"] = "replicate"
+    # Retratos por cuenta y por mes calendario (UTC). Es aparte del cupo diario de planillas.
+    monthly_portraits: int = 100
+    # Retratos fallidos que se devuelven por cuenta y mes. Pasado el tope, una falla se cobra: un aspecto que
+    # dispare el filtro de contenido lo puede escribir el usuario a propósito.
+    monthly_portrait_refunds: int = 10
+    # Dónde se guardan las imágenes. Con esta carpeta (relativa a `apps/api`), en disco: solo para desarrollo y
+    # tests, porque en Vercel el disco no persiste. Sin ella, en Vercel Blob (store privado).
+    portrait_storage_dir: Path | None = None
+    # Vercel Blob fuera de Vercel. En Vercel no hace falta: el SDK usa OIDC con `BLOB_STORE_ID`.
+    blob_read_write_token: SecretStr | None = None
+
+    @field_validator(
+        "openai_api_key", "replicate_api_token", "blob_read_write_token", "portrait_storage_dir", mode="before"
+    )
     @classmethod
     def _blank_key_is_missing(cls, value: object) -> object:
         # `OPENAI_API_KEY=` vacía (como en `.env.example`) es lo mismo que no tenerla.

@@ -13,6 +13,8 @@ import {
 import { href, type Locale } from "@repo/i18n";
 import {
   Character,
+  GENDERS,
+  SHEET_GENDER_KEY,
   idByName,
   sheetOptions,
   spellRowId,
@@ -37,6 +39,8 @@ import { CardDialog, type CardRequest, type SavedCard } from "../arcana/card-edi
 import type { CardPreset } from "../arcana/card-forms/shared";
 import { CardViewDialog, type CardLoader, type CardTarget } from "../arcana/card-view";
 import type { Dictionary } from "../dictionaries";
+import type { Portrait } from "../../../lib/portraits";
+import { CharacterPortrait } from "./character-portrait";
 import {
   AGES,
   BACKSTORY_LENGTHS,
@@ -81,13 +85,15 @@ interface CharactersProps {
   dict: Dictionary["characters"];
   /** Textos de las tarjetas de conjuros y dotes (el modal que abre «+ Crear» desde la hoja). */
   cardsDict: Dictionary["cards"];
+  /** El nombre del sitio: la marca de agua del retrato impreso. */
+  siteName: string;
   /** Hay sesión: «+ Crear» abre la tarjeta. Sin sesión, invita a ingresar (la búsqueda igual anda, con la SRD). */
   signedIn: boolean;
   /**
-   * Personaje guardado que se abre (`/personajes/{id}`): su hoja ya calculada, su resumen, su id en la base y el
-   * catálogo de sus conjuros y dotes (para que guardar conserve los ids).
+   * Personaje guardado que se abre (`/personajes/{id}`): su hoja ya calculada, su resumen, su id en la base, el
+   * catálogo de sus conjuros y dotes (para que guardar conserve los ids), su nombre y el estado de su retrato.
    */
-  saved?: { id: string; values: SheetValues; summary: string; catalog: Catalog };
+  saved?: { id: string; values: SheetValues; summary: string; catalog: Catalog; name: string; portrait: Portrait | null };
 }
 
 /**
@@ -112,7 +118,7 @@ const withForge = (catalog: Catalog, id: number, info: CatalogInfo): Catalog => 
   forge: { ...catalog.forge, [id]: asForgeInfo(info) },
 });
 
-export function Characters({ initialOpen = false, locale, dict, cardsDict, signedIn, saved }: CharactersProps) {
+export function Characters({ initialOpen = false, locale, dict, cardsDict, siteName, signedIn, saved }: CharactersProps) {
   const [open, setOpen] = useState(initialOpen);
   const [values, setValues] = useState<SheetValues>(saved?.values ?? {});
   // Cambiar la key remonta la hoja con los valores nuevos como estado inicial.
@@ -398,7 +404,29 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
             )}
           </div>
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          {/* El género no está en la hoja impresa, pero el retrato lo usa: `{gender}` en la descripción. */}
+          <NativeSelect
+            id={`${formId}-gender`}
+            aria-label={dict.gender.label}
+            value={typeof values[SHEET_GENDER_KEY] === "string" ? (values[SHEET_GENDER_KEY] as string) : ""}
+            disabled={generating}
+            onChange={(event) => {
+              const next = { ...sheetRef.current };
+              if (event.target.value) next[SHEET_GENDER_KEY] = event.target.value;
+              else delete next[SHEET_GENDER_KEY];
+              remount(next);
+            }}
+          >
+            <NativeSelectOption value="">
+              {dict.gender.label}: {dict.gender.unset}
+            </NativeSelectOption>
+            {GENDERS.map((gender) => (
+              <NativeSelectOption key={gender} value={gender}>
+                {dict.gender[gender]}
+              </NativeSelectOption>
+            ))}
+          </NativeSelect>
           {Object.keys(values).length > 0 && (
             <Button variant="outline" onClick={() => load({}, null)} disabled={generating}>
               {dict.blankSheet}
@@ -413,6 +441,20 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
           </Button>
         </div>
       </div>
+
+      {/* El retrato es de un personaje guardado, y va fuera de la hoja (que es solo vectores). `key`: otro personaje,
+          otro estado. Lo que trajo la página solo vale para el personaje con el que se abrió. */}
+      {savedId && (
+        <CharacterPortrait
+          key={savedId}
+          characterId={savedId}
+          initial={savedId === saved?.id ? saved.portrait : undefined}
+          name={savedId === saved?.id ? saved.name : undefined}
+          locale={locale}
+          dict={dict.portrait}
+          watermark={siteName}
+        />
+      )}
 
       {/* Pestaña fija en el borde derecho: el generador queda a mano aunque se baje por la hoja. */}
       <Button

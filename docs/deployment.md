@@ -41,6 +41,11 @@ Vercel:
   `NEON_AUTH_BASE_URL`, la URL de Neon Auth **del mismo branch que su base** (production → `main`, preview → `dev`).
 - `compendios-api`: `OPENAI_API_KEY`, marcada como sensitive. Sin ella, generar responde 503. Las previews de la web
   llaman a la API de producción: generar desde una preview gasta tokens y cupo reales.
+- `compendios-api`: `REPLICATE_API_TOKEN`, marcada como sensitive, y un **store privado de Vercel Blob** conectado al
+  proyecto (deja `BLOB_STORE_ID` y usa OIDC; no hace falta cargar un token a mano). Sin el token o sin el store,
+  «Ilustrar personaje» responde 503 sin gastar cupo. Opcionales: `MONTHLY_PORTRAITS` (100) y
+  `MONTHLY_PORTRAIT_REFUNDS` (10). Como con generar, ilustrar desde una preview gasta saldo y cupo reales. Detalle en
+  [api/portraits.md](api/portraits.md).
 - `compendios-web`: `API_URL` (production y preview → API de producción).
 - `compendios-web`: `NEON_AUTH_BASE_URL` → Neon Auth de **`main`**, en production y en preview.
   - Tiene que ser el mismo Auth que valida la API a la que llama. Como las previews llaman a la API de producción,
