@@ -21,11 +21,14 @@ async function createCharacter(page: Page, name: string) {
 test("the header links to the library when signed in", async ({ page }) => {
   await page.goto("/es");
   await page.getByRole("link", { name: "Biblioteca" }).click();
-  await expect(page).toHaveURL(/\/es\/biblioteca$/);
+  // Con `next dev`, la primera visita compila la página de destino: tarda más que los 5 s de siempre.
+  await expect(page).toHaveURL(/\/es\/biblioteca$/, { timeout: 20_000 });
   await expect(page.getByRole("heading", { level: 1, name: "Biblioteca" })).toBeVisible();
 });
 
 test("saved → library → open and edit → share → read-only link → unshare → delete", async ({ page, browser }) => {
+  // Recorre más de diez páginas: con `next dev` compilando cada una la primera vez, no entra en los 30 s de siempre.
+  test.slow();
   const name = `E2E Biblioteca ${Date.now()}`;
   await createCharacter(page, name);
 
