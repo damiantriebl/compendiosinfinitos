@@ -15,7 +15,7 @@ async function createCharacter(page: Page, name: string) {
   await expect(drawer).toBeHidden();
   await page.locator('[name="name"]').fill(name);
   await page.getByRole("button", { name: "Guardar" }).click();
-  await expect(page.getByRole("status")).toHaveText("Guardado en el compendio.", { timeout: 20_000 });
+  await expect(page.getByRole("status").filter({ hasText: "Guardado en el compendio." })).toBeVisible({ timeout: 20_000 });
 }
 
 test("the header links to the library when signed in", async ({ page }) => {
@@ -40,7 +40,7 @@ test("saved → library → open and edit → share → read-only link → unsha
   await expect(page.locator('[name="name"]')).toHaveValue(name);
   await page.locator('[name="name"]').fill(`${name} bis`);
   await page.getByRole("button", { name: "Guardar" }).click();
-  await expect(page.getByRole("status")).toHaveText("Guardado en el compendio.", { timeout: 20_000 });
+  await expect(page.getByRole("status").filter({ hasText: "Guardado en el compendio." })).toBeVisible({ timeout: 20_000 });
   await page.goto("/es/biblioteca");
   const edited = page.getByRole("listitem").filter({ hasText: name });
   await expect(edited).toHaveCount(1);
