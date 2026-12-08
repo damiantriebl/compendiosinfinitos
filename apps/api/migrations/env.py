@@ -14,6 +14,7 @@ from sqlmodel import SQLModel
 import accounts.models  # noqa: F401  Registran las tablas en SQLModel.metadata.
 import catalog.models  # noqa: F401
 import characters.models  # noqa: F401
+import portraits.models  # noqa: F401
 
 config = context.config
 

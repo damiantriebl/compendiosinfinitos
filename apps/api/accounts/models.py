@@ -59,3 +59,8 @@ class AccountRead(SQLModel):
     used_today: int
     remaining_today: int
     resets_at: datetime
+    # Retratos: cupo aparte, por mes calendario UTC (`portraits/quota.py`).
+    monthly_portrait_limit: int
+    portraits_used: int
+    portraits_remaining: int
+    portraits_reset_at: datetime

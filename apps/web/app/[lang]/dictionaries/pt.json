@@ -76,7 +76,8 @@
       "name": "Cinzento",
       "tag": "Fera maior, salinas",
       "description": "Caminha sobre o sal sem deixar rastro. As caravanas deixam água doce nos marcos de pedra para que ele não as siga.",
-      "note": "Enxerga pelo tremor do chão, não pelos olhos. Para ele, quem fica parado é parte da paisagem."
+      "note": "Enxerga pelo tremor do chão, não pelos olhos. Para ele, quem fica parado é parte da paisagem.",
+      "portraitAlt": "O Cinzento: uma fera enorme de pele rachada como o sal, junto a uma tigela de água e uma pilha de pedras"
     },
     "sample": {
       "caption": "Ficha de personagem",
@@ -133,7 +134,26 @@
     "saving": "Salvando…",
     "saved": "Salvo no compêndio.",
     "viewInLibrary": "Ver na sua biblioteca",
+    "gender": {
+      "label": "Gênero",
+      "unset": "Não definido",
+      "male": "Masculino",
+      "female": "Feminino",
+      "nonbinary": "Não binário"
+    },
     "generateWithAi": "Gerar com IA",
+    "portrait": {
+      "title": "Retrato",
+      "illustrate": "Ilustrar personagem",
+      "cost": "Usa 1 retrato da sua cota. Restam {remaining} de {limit} neste mês.",
+      "fromSaved": "É desenhado a partir da ficha salva: salve antes as alterações.",
+      "noQuota": "Você já usou os {limit} retratos deste mês. A cota renova em {date}.",
+      "drawing": "Desenhando o retrato… Leva alguns segundos. Você pode sair da ficha: ao voltar, ele vai estar aqui.",
+      "failed": "Não foi possível desenhar o retrato. Você pode tentar de novo.",
+      "rejected": "O ilustrador recusou a descrição. Mude a aparência do personagem, salve e tente de novo.",
+      "retry": "Tentar de novo",
+      "alt": "Retrato de {name}"
+    },
     "drawer": {
       "title": "Novo personagem",
       "description": "Conte quem você procura. O que ficar em “A IA decide” é inventado.",

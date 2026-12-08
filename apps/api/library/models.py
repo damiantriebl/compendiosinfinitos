@@ -9,6 +9,7 @@ from sqlmodel import SQLModel
 
 from catalog.lookup import CatalogOut
 from characters.models import Locale
+from portraits.models import PortraitRead
 
 
 class Kind(StrEnum):
@@ -37,6 +38,8 @@ class LibraryItem(SQLModel):
     details: dict[str, Any]
     locale: Locale
     shared: bool
+    # Solo en personajes: el estado de su retrato, o null si no tiene.
+    portrait: PortraitRead | None = None
     created_at: datetime
     updated_at: datetime
 
@@ -50,4 +53,6 @@ class SharedItem(SQLModel):
     locale: Locale
     payload: dict[str, Any]
     catalog: CatalogOut
+    # Solo si está listo: quien abre el link ve el retrato, pero no si se está generando ni si falló.
+    portrait: PortraitRead | None = None
     updated_at: datetime

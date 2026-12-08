@@ -1,1 +1,3 @@
 .vercel
+# Retratos guardados en disco en desarrollo (PORTRAIT_STORAGE_DIR)
+.portraits/

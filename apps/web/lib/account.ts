@@ -1,5 +1,6 @@
 /**
- * La cuenta del usuario contra FastAPI (`GET /cuenta`): plan y cupo diario de planillas generadas. Solo servidor.
+ * La cuenta del usuario contra FastAPI (`GET /cuenta`): plan, cupo diario de planillas generadas y cupo mensual de
+ * retratos. Solo servidor.
  */
 import { read } from "./library";
 
@@ -14,6 +15,11 @@ export interface Account {
   remaining_today: number;
   /** Cuándo vuelve a cero el contador (00:00 UTC del día siguiente). */
   resets_at: string;
+  /** Retratos: cupo aparte, por mes calendario UTC. */
+  monthly_portrait_limit: number;
+  portraits_used: number;
+  portraits_remaining: number;
+  portraits_reset_at: string;
 }
 
 export const getAccount = () => read<Account>("/cuenta");

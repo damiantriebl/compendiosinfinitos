@@ -76,7 +76,8 @@
       "name": "Ashwalker",
       "tag": "Greater beast, salt flats",
       "description": "It walks across the salt without leaving a trace. Caravans leave fresh water at the cairns so it won't follow them.",
-      "note": "It sees through the trembling of the ground, not with its eyes. To it, whoever stands still is part of the landscape."
+      "note": "It sees through the trembling of the ground, not with its eyes. To it, whoever stands still is part of the landscape.",
+      "portraitAlt": "The Ashwalker: a huge beast with skin cracked like salt, beside a bowl of water and a cairn"
     },
     "sample": {
       "caption": "Character sheet",
@@ -133,7 +134,26 @@
     "saving": "Saving…",
     "saved": "Saved to the compendium.",
     "viewInLibrary": "View in your library",
+    "gender": {
+      "label": "Gender",
+      "unset": "Unset",
+      "male": "Male",
+      "female": "Female",
+      "nonbinary": "Non-binary"
+    },
     "generateWithAi": "Generate with AI",
+    "portrait": {
+      "title": "Portrait",
+      "illustrate": "Illustrate character",
+      "cost": "Uses 1 portrait from your allowance. You have {remaining} of {limit} left this month.",
+      "fromSaved": "It's drawn from the saved sheet: save your changes first.",
+      "noQuota": "You've used this month's {limit} portraits. The allowance renews on {date}.",
+      "drawing": "Drawing the portrait… It takes a few seconds. You can leave the sheet: it will be here when you come back.",
+      "failed": "The portrait couldn't be drawn. You can try again.",
+      "rejected": "The illustrator rejected the description. Change the character's appearance, save and try again.",
+      "retry": "Try again",
+      "alt": "Portrait of {name}"
+    },
     "drawer": {
       "title": "New character",
       "description": "Tell us who you are looking for. Anything left on “Let the AI decide” gets made up.",

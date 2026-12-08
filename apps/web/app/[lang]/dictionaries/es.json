@@ -76,7 +76,8 @@
       "name": "Cenizo",
       "tag": "Bestia mayor, salinas",
       "description": "Camina sobre la sal sin dejar huella. Las caravanas le dejan agua dulce en los mojones para que no las siga.",
-      "note": "Ve por el temblor del suelo, no por los ojos. Quien se queda quieto es, para él, parte del paisaje."
+      "note": "Ve por el temblor del suelo, no por los ojos. Quien se queda quieto es, para él, parte del paisaje.",
+      "portraitAlt": "El Cenizo: una bestia enorme de piel agrietada como la sal, junto a un cuenco de agua y una pila de piedras"
     },
     "sample": {
       "caption": "Hoja de personaje",
@@ -133,7 +134,26 @@
     "saving": "Guardando…",
     "saved": "Guardado en el compendio.",
     "viewInLibrary": "Ver en tu biblioteca",
+    "gender": {
+      "label": "Género",
+      "unset": "Sin definir",
+      "male": "Masculino",
+      "female": "Femenino",
+      "nonbinary": "No binario"
+    },
     "generateWithAi": "Generar con IA",
+    "portrait": {
+      "title": "Retrato",
+      "illustrate": "Ilustrar personaje",
+      "cost": "Usa 1 retrato de tu cupo. Te quedan {remaining} de {limit} este mes.",
+      "fromSaved": "Se dibuja con la ficha guardada: guardá antes los cambios.",
+      "noQuota": "Ya usaste los {limit} retratos de este mes. El cupo se renueva el {date}.",
+      "drawing": "Dibujando el retrato… Tarda unos segundos. Podés salir de la ficha: al volver va a estar.",
+      "failed": "No se pudo dibujar el retrato. Podés probar de nuevo.",
+      "rejected": "El ilustrador rechazó la descripción. Cambiá la apariencia del personaje, guardá y probá de nuevo.",
+      "retry": "Probar de nuevo",
+      "alt": "Retrato de {name}"
+    },
     "drawer": {
       "title": "Nuevo personaje",
       "description": "Contá a quién buscás. Lo que dejes en «Que lo decida la IA» se inventa.",

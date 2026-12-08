@@ -1,10 +1,11 @@
-"""`GET /cuenta`: plan y cupo del día del usuario que hace el pedido."""
+"""`GET /cuenta`: plan, cupo del día (planillas) y cupo del mes (retratos) del usuario que hace el pedido."""
 
 from fastapi import APIRouter
 
 from auth import CurrentUser
 from characters.models import utc_now
 from db import SessionDep
+from portraits.quota import quota_for
 
 from .models import AccountRead
 from .quota import daily_limit, effective_plan, ensure_account, next_reset, usage_day, used_on
@@ -19,6 +20,7 @@ def read_account(user: CurrentUser, session: SessionDep) -> AccountRead:
     plan = effective_plan(account, now)
     limit = daily_limit(plan)
     used = used_on(session, user.id, usage_day(now))
+    portraits = quota_for(session, user.id, now)
     return AccountRead(
         user_id=user.id,
         email=user.email,
@@ -28,4 +30,8 @@ def read_account(user: CurrentUser, session: SessionDep) -> AccountRead:
         used_today=used,
         remaining_today=max(limit - used, 0),
         resets_at=next_reset(now),
+        monthly_portrait_limit=portraits.limit,
+        portraits_used=portraits.used,
+        portraits_remaining=portraits.remaining,
+        portraits_reset_at=portraits.resets_at,
     )

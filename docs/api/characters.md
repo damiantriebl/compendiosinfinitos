@@ -143,5 +143,8 @@ trigram sobre `name`: con el volumen actual (personajes de un usuario) no hace f
   (`clase`, `nivel_max`, `categoria`).
 - **`POST` crea la cuenta** si falta, con su propio commit, antes de insertar el personaje.
 - **Borrar la cuenta borra los personajes** (`ON DELETE CASCADE`).
+- **El retrato vive aparte.** `GET /personajes/{id}` trae `portrait` (`{status, version, error_code}` o `null`), pero
+  la tabla, el cupo y las rutas son de [`portraits/`](./portraits.md). Guardar una ficha nunca genera una imagen, y
+  borrar el personaje borra también el archivo del retrato.
 - **Hoja calculada pendiente.** Las rutas `…/hoja` y `POST /personajes/calcular` de la spec
   [characters-web-api](../specs/characters-web-api.md) no existen; hoy la web calcula la hoja en el navegador.

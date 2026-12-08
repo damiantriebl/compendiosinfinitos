@@ -38,7 +38,9 @@ GENERATION_TIMEOUT_SECONDS = 80
 # Lo que el modelo no completa: `v` lo pone el código, `over` es para valores fijados a mano, conjuros y dotes los
 # elige el segundo paso (`choices.py`), de una lista de ids, y el tesoro lo tira el código (`loot.py`).
 LLM_OMIT = ("v", "over", "feats", "spells", "items", "potions", "scrolls")
-LLM_REQUIRE = ("bg", "prof", "weapons", "tools", "langs", "gear", "traits", "look", "story", "align", "coins")
+LLM_REQUIRE = (
+    "bg", "prof", "weapons", "tools", "langs", "gear", "traits", "gender", "look", "portrait", "story", "align", "coins",
+)
 # Lo que el modelo escribe primero (el resto sigue el orden del esquema): quién es y su clase antes que las
 # puntuaciones. Con streaming, la hoja se llena de arriba a abajo y las tiradas se aplican apenas hay clase.
 LLM_ORDER = ("name", "species", "cls", "sub", "lvl", "bg", "abilities")
@@ -121,6 +123,13 @@ compacta del esquema: elecciones y narrativa, nunca valores que se calculan (mod
 - Usá los ids del esquema (en inglés) para especie, clase, pericias, armas, armadura y alineamiento.
 - Las listas que no apliquen van vacías; los campos que no apliquen van en null.
 - Escribí en {language} todo el texto narrativo: bg homebrew, look, story, chronicle, traits, tools, langs y gear.
+- gender: el del personaje (male, female o nonbinary), coherente con el pedido y el nombre.
+- portrait es la descripción para el generador de imágenes y va SIEMPRE en inglés, de 40 a 60 palabras, aunque el
+  resto esté en {language}. Solo lo que se ve: complexión, rostro, piel, pelo, ojos, edad aparente, ropa y marcas.
+  Sin nombre, historia, personalidad, armas ni armadura (el equipo lo agrega el sistema). No escribas el género, la
+  especie ni la clase: usá literalmente {{gender}}, {{species}} y {{class}}, que se completan con la ficha. Ejemplo:
+  "A weathered {{gender}} {{species}} {{class}} with a braided red beard, a scar across the left eyebrow and a
+  travel-stained wool cloak."
 """
 
 

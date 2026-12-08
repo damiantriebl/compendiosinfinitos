@@ -57,7 +57,8 @@ class FinalAnswerChatOpenAI(ChatOpenAI):
             yield chunk
 
 
-def build_chat_model() -> ChatOpenAI:
+def build_chat_model(*, max_tokens: int | None = None, timeout: float = 40) -> ChatOpenAI:
+    """`max_tokens` y `timeout` se achican para los pedidos cortos (traducir el aspecto de un retrato)."""
     options: dict = {}
     if settings.openai_api_key is not None:
         # `pydantic-settings` no exporta el `.env` a os.environ: se pasa explícita.
@@ -67,8 +68,8 @@ def build_chat_model() -> ChatOpenAI:
         use_responses_api=True,
         output_version="responses/v1",
         reasoning={"effort": settings.llm_effort},
-        max_tokens=settings.llm_max_tokens,
-        timeout=40,
+        max_tokens=max_tokens or settings.llm_max_tokens,
+        timeout=timeout,
         # Los reintentos los hace `ModelRetryMiddleware`; dos capas multiplicarían los pedidos.
         max_retries=0,
         **options,

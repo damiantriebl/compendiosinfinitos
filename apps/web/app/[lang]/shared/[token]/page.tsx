@@ -6,6 +6,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSharedItem } from "../../../../lib/library";
+import { sharedPortraitUrl } from "../../../../lib/portraits";
+import { fill } from "../../_compendium/fill";
+import { PortraitFigure } from "../../_compendium/portrait-figure";
 import { getDictionary, getLocale } from "../../dictionaries";
 import { SharedSheet } from "./shared-sheet";
 
@@ -57,6 +60,17 @@ export default async function SharedPage({ params }: PageProps<"/[lang]/shared/[
           {dict.shared.cta}
         </Link>
       </div>
+      {/* El retrato, si el dueño lo pidió: quien visita lo ve, pero no puede generar uno. */}
+      {result.data.portrait?.status === "ready" && (
+        <div className="ci-container pb-8">
+          <PortraitFigure
+            src={sharedPortraitUrl(token)}
+            alt={fill(dict.characters.portrait.alt, { name: result.data.title })}
+            watermark={dict.site.name}
+            preload
+          />
+        </div>
+      )}
       <main className="mx-auto max-w-[1500px] px-4 pb-6">
         <SharedSheet
           token={token}
