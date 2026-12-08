@@ -656,8 +656,10 @@ def delete_herb(herb_id: int, user: CurrentUser, session: SessionDep) -> None:
 # Los dados de un arma propia del payload (`DICE` de `packages/rules/src/schema.ts`): «1d8» sí, «1» no.
 PAYLOAD_DICE = re.compile(r"^\d{1,2}d\d{1,3}$")
 # Las propiedades que acepta un arma propia del payload (`WEAPON_PROPERTIES` de `packages/rules/src/tables.ts`), en
-# su orden. `ammunition` y `loading` no están: un arma propia no las guarda.
-PAYLOAD_WEAPON_PROPERTIES = ("finesse", "light", "thrown", "versatile", "two_handed", "ranged", "reach", "heavy")
+# su orden. Van sin sus datos (alcance, munición, dado de versátil): un arma propia no los guarda.
+PAYLOAD_WEAPON_PROPERTIES = (
+    "finesse", "light", "thrown", "versatile", "two_handed", "ranged", "reach", "heavy", "ammunition", "loading",
+)
 
 
 def _forge_summary(

@@ -439,15 +439,18 @@ def test_deleting_a_weapon_card_leaves_a_custom_weapon(client, seeded, valid_pay
     assert payload["gear"] == [{"herb": card["id"]}]
 
 
-def test_a_ranged_weapon_card_keeps_ranged_and_drops_what_the_payload_lacks(client, seeded, valid_payload):
+def test_a_ranged_weapon_card_keeps_its_properties_and_ranged(client, seeded, valid_payload):
     stats = {"damage": "1d10", "damage_type": "piercing", "mastery": "slow",
-             "properties": [{"id": "ammunition", "range": [100, 400], "ammo": "arrow"}, {"id": "heavy"}, {"id": "two_handed"}]}
+             "properties": [{"id": "ammunition", "range": [100, 400], "ammo": "arrow"}, {"id": "loading"},
+                            {"id": "heavy"}, {"id": "two_handed"}]}
     card = _create(client, "/forja", _weapon(name="Arco de hueso", section="martial_ranged", stats=stats))
     created = _character(client, valid_payload, weapons=[{"forge": card["id"]}])
     assert client.delete(f"/forja/{card['id']}").status_code == 204
-    # `ammunition` no es una propiedad de arma propia; `ranged` sale de la sección.
+    # Las propiedades van en el orden de `WEAPON_PROPERTIES`, sin sus datos (alcance, munición); `ranged` sale de la
+    # sección.
     assert _payload_after(client, created)["weapons"] == [
-        {"name": "Arco de hueso", "dice": "1d10", "dmg": "piercing", "props": ["two_handed", "ranged", "heavy"]}
+        {"name": "Arco de hueso", "dice": "1d10", "dmg": "piercing",
+         "props": ["two_handed", "ranged", "heavy", "ammunition", "loading"]}
     ]
 
 

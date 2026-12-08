@@ -389,7 +389,8 @@ export class Character extends Creature {
       }
       if (x && typeof x === "object") {
         const p = x as Partial<Record<keyof CustomWeaponPayload, unknown>>;
-        const weaponName = asText(p.name, 40);
+        // 80, como el nombre de una tarjeta de la Forja: al borrarla, el arma queda como propia con ese nombre.
+        const weaponName = asText(p.name, 80);
         const damageType = findId(DAMAGE_TYPES, p.dmg);
         if (weaponName && readDice(p.dice) && damageType) {
           const properties = asList(p.props).flatMap((prop) => findId(WEAPON_PROPERTIES, prop) ?? []);
