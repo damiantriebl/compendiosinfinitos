@@ -1,4 +1,5 @@
-"""Rutas del catálogo: `/conjuros`, `/dotes` y `/herbolario`. Rutas y parámetros en español; claves JSON en inglés.
+"""Rutas del catálogo: `/conjuros`, `/dotes`, `/herbolario` y `/forja`. Rutas y parámetros en español; claves JSON en
+inglés.
 
 - **Lectura** con sesión opcional: sin sesión se ve la SRD; con sesión, la SRD y las tarjetas propias (`mine`). Una
   tarjeta ajena responde 404, igual que un id que no existe, salvo que su dueño la haya publicado (`published`).
@@ -13,6 +14,7 @@ El orden de `/conjuros` por `(level, id)` es parte del contrato: el generador ar
 candidatos, y si el orden cambiara entre pedidos, la gramática no se podría cachear.
 """
 
+import re
 import uuid
 from typing import Annotated, Any, Literal
 
@@ -26,7 +28,7 @@ from auth import AuthUser, CurrentUser, OptionalUser
 from characters.models import Character, Locale, utc_now
 from db import SessionDep, like_pattern
 
-from .lookup import feat_info, herb_info, spell_info, visible_to
+from .lookup import Card, CardModel, feat_info, forge_info, herb_info, spell_info, visible_to
 from .models import (
     CARD_SOURCE,
     Feat,
@@ -34,6 +36,12 @@ from .models import (
     FeatFavorite,
     FeatRead,
     FeatSummary,
+    ForgeCardIn,
+    ForgeCategory,
+    ForgeFavorite,
+    ForgeItem,
+    ForgeRead,
+    ForgeSummary,
     Herb,
     HerbCardIn,
     HerbFavorite,
@@ -51,6 +59,7 @@ from .models import (
 spells_router = APIRouter(prefix="/conjuros", tags=["catalog"])
 feats_router = APIRouter(prefix="/dotes", tags=["catalog"])
 herbs_router = APIRouter(prefix="/herbolario", tags=["catalog"])
+forge_router = APIRouter(prefix="/forja", tags=["catalog"])
 # Los conjuros de un personaje compartido: el token de `/compartidos/{token}` es la llave.
 shared_spells_router = APIRouter(prefix="/compartidos", tags=["catalog"])
 
@@ -74,10 +83,9 @@ OriginQuery = Annotated[
 SPELL_NOT_FOUND = "Conjuro no encontrado."
 FEAT_NOT_FOUND = "Dote no encontrada."
 HERB_NOT_FOUND = "Entrada del herbolario no encontrada."
+FORGE_NOT_FOUND = "Objeto de la Forja no encontrado."
 
-type Card = Spell | Feat | Herb
-type CardModel = type[Spell] | type[Feat] | type[Herb]
-type FavoriteModel = type[SpellFavorite] | type[FeatFavorite] | type[HerbFavorite]
+type FavoriteModel = type[SpellFavorite] | type[FeatFavorite] | type[HerbFavorite] | type[ForgeFavorite]
 
 
 # ── Ayudas comunes ──────────────────────────────────────────
@@ -180,14 +188,14 @@ def _set_favorite(
     session.commit()
 
 
-def _visible_or_404[T: (Spell, Feat, Herb)](session: Session, model: type[T], row_id: int, user: AuthUser | None, detail: str) -> T:
+def _visible_or_404[T: (Spell, Feat, Herb, ForgeItem)](session: Session, model: type[T], row_id: int, user: AuthUser | None, detail: str) -> T:
     row = session.get(model, row_id)
     if row is None or not _readable(row, user):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=detail)
     return row
 
 
-def _own_card_or_404[T: (Spell, Feat, Herb)](session: Session, model: type[T], row_id: int, user: AuthUser, detail: str) -> T:
+def _own_card_or_404[T: (Spell, Feat, Herb, ForgeItem)](session: Session, model: type[T], row_id: int, user: AuthUser, detail: str) -> T:
     """Una tarjeta propia. La SRD y las tarjetas ajenas dan 404: no se editan ni se borran."""
     row = session.get(model, row_id)
     if row is None or not _mine(row, user):
@@ -213,7 +221,8 @@ def _inline_copy_in_characters(session: Session, owner_id: uuid.UUID, field: str
     """Antes de borrar una tarjeta: en los personajes del dueño, su referencia pasa a la copia en línea (homebrew). Así
     no queda un id suelto. No toca `updated_at`: la hoja se ve igual.
 
-    `ref` es el id pelado (`spells`, `feats`) o la referencia con tipo (`{"herb": 3}` en `gear`)."""
+    `ref` es el id pelado (`spells`, `feats`) o la referencia con tipo (`{"herb": 3}` en `gear`, `{"forge": 7}` en
+    `gear` y `weapons`). Una referencia de otro tipo con el mismo número (`{"herb": 7}`) no es igual y no se toca."""
     query = select(Character).where(Character.owner_id == owner_id, col(Character.payload)[field].contains([ref]))
     for character in session.exec(query).all():
         refs = character.payload.get(field) or []
@@ -639,4 +648,211 @@ def delete_herb(herb_id: int, user: CurrentUser, session: SessionDep) -> None:
     name = herb_info(herb, Locale(herb.locale or Locale.en)).name
     _inline_copy_in_characters(session, user.id, "gear", {"herb": herb_id}, name)
     session.delete(herb)
+    session.commit()
+
+
+# ── Forja ───────────────────────────────────────────────────
+
+# Los dados de un arma propia del payload (`DICE` de `packages/rules/src/schema.ts`): «1d8» sí, «1» no.
+PAYLOAD_DICE = re.compile(r"^\d{1,2}d\d{1,3}$")
+# Las propiedades que acepta un arma propia del payload (`WEAPON_PROPERTIES` de `packages/rules/src/tables.ts`), en
+# su orden. `ammunition` y `loading` no están: un arma propia no las guarda.
+PAYLOAD_WEAPON_PROPERTIES = ("finesse", "light", "thrown", "versatile", "two_handed", "ranged", "reach", "heavy")
+
+
+def _forge_summary(
+    item: ForgeItem, locale: Locale, user: AuthUser | None, social: tuple[dict[int, int], set[int]]
+) -> ForgeSummary:
+    return ForgeSummary(
+        id=item.id,
+        category=item.category,
+        section=item.section,
+        name=localized(item.names, locale) or "",
+        mine=_mine(item, user),
+        **_social(item, social),
+        rarity=item.rarity,
+        attunement=item.attunement,
+        cost_cp=item.cost_cp,
+        weight_lb=item.weight_lb,
+        stats=item.stats or {},
+    )
+
+
+def _forge_read(session: Session, item: ForgeItem, locale: Locale, user: AuthUser | None) -> ForgeRead:
+    social = _favorite_stats(session, ForgeFavorite, [item.id], user)
+    return ForgeRead(
+        **_forge_summary(item, locale, user, social).model_dump(),
+        description=localized(item.descriptions, locale),
+        base_item=localized(item.base_item, locale),
+        attunement_by=localized(item.attunement_by, locale),
+        source=item.source,
+        locale=item.locale,
+    )
+
+
+def _forge_columns(body: ForgeCardIn) -> dict[str, Any]:
+    """`ForgeCardIn` ya validó la sección y normalizó `stats` según la categoría."""
+    loc = body.locale
+    return {
+        "category": body.category.value,
+        "section": body.section,
+        "names": _texts(loc, body.name),
+        "descriptions": _texts(loc, body.description),
+        "base_item": _texts(loc, body.base_item),
+        "attunement_by": _texts(loc, body.attunement_by),
+        "cost_cp": body.cost_cp,
+        "weight_lb": body.weight_lb,
+        "rarity": body.rarity.value if body.rarity else None,
+        "attunement": body.attunement,
+        "stats": body.stats,
+        "locale": loc.value,
+    }
+
+
+def _forge_weapon_inline(item: ForgeItem, name: str) -> dict[str, Any] | None:
+    """La tarjeta como arma propia del payload (`{name, dice, dmg, props}`), para que siga con ataque calculado.
+
+    `None` si no se puede: no es un arma, o su daño no es un dado (la cerbatana hace «1»)."""
+    stats = item.stats or {}
+    damage, damage_type = stats.get("damage"), stats.get("damage_type")
+    if item.category != ForgeCategory.weapon or not isinstance(damage, str) or not PAYLOAD_DICE.match(damage):
+        return None
+    if not damage_type:
+        return None
+    properties = {p.get("id") for p in stats.get("properties") or [] if isinstance(p, dict)}
+    if item.section.endswith("_ranged"):
+        properties.add("ranged")
+    inline: dict[str, Any] = {"name": name, "dice": damage, "dmg": damage_type}
+    if props := [p for p in PAYLOAD_WEAPON_PROPERTIES if p in properties]:
+        inline["props"] = props
+    return inline
+
+
+def _move_to_gear_in_characters(session: Session, owner_id: uuid.UUID, field: str, ref: dict, name: str) -> None:
+    """Antes de borrar una tarjeta: en los personajes del dueño, `ref` sale de `field` y su nombre va al final del
+    equipo, como texto. `field` es una lista (`weapons`) o un valor solo (`armor`). No toca `updated_at`."""
+    payload = col(Character.payload)
+    query = select(Character).where(
+        Character.owner_id == owner_id, or_(payload[field].contains([ref]), payload.contains({field: ref}))
+    )
+    for character in session.exec(query).all():
+        value = character.payload.get(field)
+        rest = {key: v for key, v in character.payload.items() if key != field}
+        if isinstance(value, list):
+            kept = [v for v in value if v != ref]
+            moved = len(value) - len(kept)
+            if kept:
+                rest[field] = kept
+        else:
+            moved = 1
+        gear = character.payload.get("gear")
+        # Un dict nuevo: SQLAlchemy no ve los cambios adentro de un JSONB.
+        character.payload = {**rest, "gear": [*(gear if isinstance(gear, list) else []), *[name] * moved]}
+        session.add(character)
+
+
+@forge_router.get("", response_model=list[ForgeSummary])
+def list_forge(
+    session: SessionDep,
+    user: OptionalUser,
+    q: SearchQuery = None,
+    categoria: Annotated[
+        str | None, Query(max_length=20, description="`weapon`, `armor`, `magic`, `trinket` o `gear`.")
+    ] = None,
+    seccion: Annotated[
+        str | None, Query(max_length=20, description="Una sección de la categoría: `martial_melee`, `heavy`, `ring`…")
+    ] = None,
+    rareza: Annotated[
+        str | None, Query(max_length=20, description="Rareza exacta: `common`… `artifact`, o `varies`.")
+    ] = None,
+    sintonizacion: Annotated[
+        Literal["si", "no"] | None, Query(description="`si`: solo las que requieren sintonización; `no`: las que no.")
+    ] = None,
+    origen: OriginQuery = None,
+    limite: LimitQuery = None,
+    locale: LocaleQuery = Locale.es,
+) -> list[ForgeSummary]:
+    query = select(ForgeItem).where(_origin_filter(ForgeItem, ForgeFavorite, origen, user))
+    if q:
+        query = query.where(_name_matches(ForgeItem, locale, q))
+    if categoria:
+        query = query.where(ForgeItem.category == categoria)
+    if seccion:
+        query = query.where(ForgeItem.section == seccion)
+    if rareza:
+        query = query.where(ForgeItem.rarity == rareza)
+    if sintonizacion:
+        query = query.where(col(ForgeItem.attunement).is_(sintonizacion == "si"))
+    query = query.order_by(col(ForgeItem.category), col(ForgeItem.section), col(ForgeItem.id)).limit(limite)
+    items = session.exec(query).all()
+    social = _favorite_stats(session, ForgeFavorite, [i.id for i in items], user)
+    return [_forge_summary(i, locale, user, social) for i in items]
+
+
+@forge_router.get("/{item_id}", response_model=ForgeRead)
+def read_forge_item(item_id: int, session: SessionDep, user: OptionalUser, locale: LocaleQuery = Locale.es) -> ForgeRead:
+    return _forge_read(session, _visible_or_404(session, ForgeItem, item_id, user, FORGE_NOT_FOUND), locale, user)
+
+
+@forge_router.post("", status_code=status.HTTP_201_CREATED, response_model=ForgeRead)
+def create_forge_item(body: ForgeCardIn, user: CurrentUser, session: SessionDep) -> ForgeRead:
+    now = utc_now()
+    ensure_account(session, user.id, now)
+    _check_card_limit(session, ForgeItem, user.id)
+    item = ForgeItem(
+        **_forge_columns(body),
+        owner_id=user.id,
+        source=CARD_SOURCE,
+        published_at=_published_at(body.published),
+        created_at=now,
+        updated_at=now,
+    )
+    session.add(item)
+    session.commit()
+    session.refresh(item)
+    return _forge_read(session, item, body.locale, user)
+
+
+@forge_router.put("/{item_id}", response_model=ForgeRead)
+def replace_forge_item(item_id: int, body: ForgeCardIn, user: CurrentUser, session: SessionDep) -> ForgeRead:
+    item = _own_card_or_404(session, ForgeItem, item_id, user, FORGE_NOT_FOUND)
+    item.sqlmodel_update(
+        {**_forge_columns(body), "published_at": _published_at(body.published, item.published_at), "updated_at": utc_now()}
+    )
+    session.add(item)
+    session.commit()
+    session.refresh(item)
+    return _forge_read(session, item, body.locale, user)
+
+
+@forge_router.put("/{item_id}/favorito", status_code=status.HTTP_204_NO_CONTENT)
+def star_forge_item(item_id: int, user: CurrentUser, session: SessionDep) -> None:
+    """Marca el objeto con estrella. Repetirlo no cambia nada."""
+    _set_favorite(session, ForgeItem, ForgeFavorite, item_id, user, FORGE_NOT_FOUND, on=True)
+
+
+@forge_router.delete("/{item_id}/favorito", status_code=status.HTTP_204_NO_CONTENT)
+def unstar_forge_item(item_id: int, user: CurrentUser, session: SessionDep) -> None:
+    _set_favorite(session, ForgeItem, ForgeFavorite, item_id, user, FORGE_NOT_FOUND, on=False)
+
+
+@forge_router.delete("/{item_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_forge_item(item_id: int, user: CurrentUser, session: SessionDep) -> None:
+    """En los personajes del dueño, `{"forge": id}` no queda suelto:
+
+    - en el equipo pasa a ser el nombre como texto;
+    - en las armas, un arma propia con los datos de la tarjeta (o, si no es un arma con dados, el nombre al equipo);
+    - en la armadura, se saca y el nombre va al equipo.
+
+    Todo en el idioma de la tarjeta. Un `{"herb": id}` con el mismo número no se toca."""
+    item = _own_card_or_404(session, ForgeItem, item_id, user, FORGE_NOT_FOUND)
+    name = forge_info(item, Locale(item.locale or Locale.en)).name
+    ref = {"forge": item_id}
+    _inline_copy_in_characters(session, user.id, "gear", ref, name)
+    if (weapon := _forge_weapon_inline(item, name)) is not None:
+        _inline_copy_in_characters(session, user.id, "weapons", ref, weapon)
+    else:
+        _move_to_gear_in_characters(session, user.id, "weapons", ref, name)
+    _move_to_gear_in_characters(session, user.id, "armor", ref, name)
+    session.delete(item)
     session.commit()

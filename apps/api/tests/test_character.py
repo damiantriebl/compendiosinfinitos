@@ -108,6 +108,20 @@ def test_llm_schema_puts_who_they_are_first():
     assert set(schema["properties"]) == set(llm_schema("character", omit=LLM_OMIT, require=LLM_REQUIRE)["properties"])
 
 
+def test_llm_schema_hides_card_refs():
+    # El modelo no conoce los ids del herbolario ni de la Forja: el equipo va como texto, y las armas y la armadura con
+    # ids de tabla (`docs/specs/forge.md`). Sin las referencias, el esquema es el mismo de antes de la Forja.
+    properties = llm_schema("character", omit=LLM_OMIT, require=LLM_REQUIRE)["properties"]
+    for field in ("gear", "weapons", "armor"):
+        assert '"herb"' not in json.dumps(properties[field]) and '"forge"' not in json.dumps(properties[field])
+    assert properties["gear"]["items"] == {"type": "string"}
+    weapon_options = properties["weapons"]["items"]["anyOf"]
+    assert len(weapon_options) == 2 and "chain_mail" not in str(weapon_options) and "dagger" in weapon_options[0]["enum"]
+    # `armor` es opcional: el `enum` de la tabla, o `null`.
+    armor, none = properties["armor"]["anyOf"]
+    assert (armor["type"], "chain_mail" in armor["enum"], none) == ("string", True, {"type": "null"})
+
+
 def test_agent_builds_with_a_fake_model():
     assert build_character_agent(FakeListChatModel(responses=["{}"])) is not None
 

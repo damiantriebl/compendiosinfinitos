@@ -1,0 +1,685 @@
+{
+  "1001": {
+    "_en": "Club",
+    "names": {
+      "es": "Garrote",
+      "pt": "Clava"
+    },
+    "descriptions": null
+  },
+  "1002": {
+    "_en": "Dagger",
+    "names": {
+      "es": "Daga",
+      "pt": "Adaga"
+    },
+    "descriptions": null
+  },
+  "1003": {
+    "_en": "Greatclub",
+    "names": {
+      "es": "Garrote grande",
+      "pt": "Clava Grande"
+    },
+    "descriptions": null
+  },
+  "1004": {
+    "_en": "Handaxe",
+    "names": {
+      "es": "Hacha de mano",
+      "pt": "Machadinha"
+    },
+    "descriptions": null
+  },
+  "1005": {
+    "_en": "Javelin",
+    "names": {
+      "es": "Jabalina",
+      "pt": "Azagaia"
+    },
+    "descriptions": null
+  },
+  "1006": {
+    "_en": "Light Hammer",
+    "names": {
+      "es": "Martillo ligero",
+      "pt": "Martelo Leve"
+    },
+    "descriptions": null
+  },
+  "1007": {
+    "_en": "Mace",
+    "names": {
+      "es": "Maza",
+      "pt": "Maça"
+    },
+    "descriptions": null
+  },
+  "1008": {
+    "_en": "Quarterstaff",
+    "names": {
+      "es": "Bastón",
+      "pt": "Bordão"
+    },
+    "descriptions": null
+  },
+  "1009": {
+    "_en": "Sickle",
+    "names": {
+      "es": "Hoz",
+      "pt": "Foice Curta"
+    },
+    "descriptions": null
+  },
+  "1010": {
+    "_en": "Spear",
+    "names": {
+      "es": "Lanza",
+      "pt": "Lança"
+    },
+    "descriptions": null
+  },
+  "1011": {
+    "_en": "Dart",
+    "names": {
+      "es": "Dardo",
+      "pt": "Dardo"
+    },
+    "descriptions": null
+  },
+  "1012": {
+    "_en": "Light Crossbow",
+    "names": {
+      "es": "Ballesta ligera",
+      "pt": "Besta Leve"
+    },
+    "descriptions": null
+  },
+  "1013": {
+    "_en": "Shortbow",
+    "names": {
+      "es": "Arco corto",
+      "pt": "Arco Curto"
+    },
+    "descriptions": null
+  },
+  "1014": {
+    "_en": "Sling",
+    "names": {
+      "es": "Honda",
+      "pt": "Funda"
+    },
+    "descriptions": null
+  },
+  "1015": {
+    "_en": "Battleaxe",
+    "names": {
+      "es": "Hacha de guerra",
+      "pt": "Machado de Batalha"
+    },
+    "descriptions": null
+  },
+  "1016": {
+    "_en": "Flail",
+    "names": {
+      "es": "Mangual",
+      "pt": "Mangual"
+    },
+    "descriptions": null
+  },
+  "1017": {
+    "_en": "Glaive",
+    "names": {
+      "es": "Guja",
+      "pt": "Glaive"
+    },
+    "descriptions": null
+  },
+  "1018": {
+    "_en": "Greataxe",
+    "names": {
+      "es": "Hacha a dos manos",
+      "pt": "Machado Grande"
+    },
+    "descriptions": null
+  },
+  "1019": {
+    "_en": "Greatsword",
+    "names": {
+      "es": "Espadón",
+      "pt": "Espada Grande"
+    },
+    "descriptions": null
+  },
+  "1020": {
+    "_en": "Halberd",
+    "names": {
+      "es": "Alabarda",
+      "pt": "Alabarda"
+    },
+    "descriptions": null
+  },
+  "1021": {
+    "_en": "Lance",
+    "names": {
+      "es": "Lanza de caballería",
+      "pt": "Lança de Montaria"
+    },
+    "descriptions": null
+  },
+  "1022": {
+    "_en": "Longsword",
+    "names": {
+      "es": "Espada larga",
+      "pt": "Espada Longa"
+    },
+    "descriptions": null
+  },
+  "1023": {
+    "_en": "Maul",
+    "names": {
+      "es": "Maza a dos manos",
+      "pt": "Malho"
+    },
+    "descriptions": null
+  },
+  "1024": {
+    "_en": "Morningstar",
+    "names": {
+      "es": "Lucero del alba",
+      "pt": "Maça Estrela"
+    },
+    "descriptions": null
+  },
+  "1025": {
+    "_en": "Pike",
+    "names": {
+      "es": "Pica",
+      "pt": "Pique"
+    },
+    "descriptions": null
+  },
+  "1026": {
+    "_en": "Rapier",
+    "names": {
+      "es": "Estoque",
+      "pt": "Rapieira"
+    },
+    "descriptions": null
+  },
+  "1027": {
+    "_en": "Scimitar",
+    "names": {
+      "es": "Cimitarra",
+      "pt": "Cimitarra"
+    },
+    "descriptions": null
+  },
+  "1028": {
+    "_en": "Shortsword",
+    "names": {
+      "es": "Espada corta",
+      "pt": "Espada Curta"
+    },
+    "descriptions": null
+  },
+  "1029": {
+    "_en": "Trident",
+    "names": {
+      "es": "Tridente",
+      "pt": "Tridente"
+    },
+    "descriptions": null
+  },
+  "1030": {
+    "_en": "Warhammer",
+    "names": {
+      "es": "Martillo de guerra",
+      "pt": "Martelo de Guerra"
+    },
+    "descriptions": null
+  },
+  "1031": {
+    "_en": "War Pick",
+    "names": {
+      "es": "Pico de guerra",
+      "pt": "Picareta de Guerra"
+    },
+    "descriptions": null
+  },
+  "1032": {
+    "_en": "Whip",
+    "names": {
+      "es": "Látigo",
+      "pt": "Chicote"
+    },
+    "descriptions": null
+  },
+  "1033": {
+    "_en": "Blowgun",
+    "names": {
+      "es": "Cerbatana",
+      "pt": "Zarabatana"
+    },
+    "descriptions": null
+  },
+  "1034": {
+    "_en": "Hand Crossbow",
+    "names": {
+      "es": "Ballesta de mano",
+      "pt": "Besta de Mão"
+    },
+    "descriptions": null
+  },
+  "1035": {
+    "_en": "Heavy Crossbow",
+    "names": {
+      "es": "Ballesta pesada",
+      "pt": "Besta Pesada"
+    },
+    "descriptions": null
+  },
+  "1036": {
+    "_en": "Longbow",
+    "names": {
+      "es": "Arco largo",
+      "pt": "Arco Longo"
+    },
+    "descriptions": null
+  },
+  "1037": {
+    "_en": "Musket",
+    "names": {
+      "es": "Mosquete",
+      "pt": "Mosquete"
+    },
+    "descriptions": null
+  },
+  "1038": {
+    "_en": "Pistol",
+    "names": {
+      "es": "Pistola",
+      "pt": "Pistola"
+    },
+    "descriptions": null
+  },
+  "2001": {
+    "_en": "Padded Armor",
+    "names": {
+      "es": "Armadura acolchada",
+      "pt": "Armadura Acolchoada"
+    },
+    "descriptions": null
+  },
+  "2002": {
+    "_en": "Leather Armor",
+    "names": {
+      "es": "Armadura de cuero",
+      "pt": "Armadura de Couro"
+    },
+    "descriptions": null
+  },
+  "2003": {
+    "_en": "Studded Leather Armor",
+    "names": {
+      "es": "Armadura de cuero tachonado",
+      "pt": "Armadura de Couro Batido"
+    },
+    "descriptions": null
+  },
+  "2004": {
+    "_en": "Hide Armor",
+    "names": {
+      "es": "Armadura de pieles",
+      "pt": "Gibão de Peles"
+    },
+    "descriptions": null
+  },
+  "2005": {
+    "_en": "Chain Shirt",
+    "names": {
+      "es": "Camisa de malla",
+      "pt": "Camisão de Malha"
+    },
+    "descriptions": null
+  },
+  "2006": {
+    "_en": "Scale Mail",
+    "names": {
+      "es": "Cota de escamas",
+      "pt": "Brunea"
+    },
+    "descriptions": null
+  },
+  "2007": {
+    "_en": "Breastplate",
+    "names": {
+      "es": "Coraza",
+      "pt": "Peitoral"
+    },
+    "descriptions": null
+  },
+  "2008": {
+    "_en": "Half Plate Armor",
+    "names": {
+      "es": "Media armadura",
+      "pt": "Meia-Armadura"
+    },
+    "descriptions": null
+  },
+  "2009": {
+    "_en": "Ring Mail",
+    "names": {
+      "es": "Cota guarnecida",
+      "pt": "Cota de Anéis"
+    },
+    "descriptions": null
+  },
+  "2010": {
+    "_en": "Chain Mail",
+    "names": {
+      "es": "Cota de malla",
+      "pt": "Cota de Malha"
+    },
+    "descriptions": null
+  },
+  "2011": {
+    "_en": "Splint Armor",
+    "names": {
+      "es": "Armadura de bandas",
+      "pt": "Cota de Talas"
+    },
+    "descriptions": null
+  },
+  "2012": {
+    "_en": "Plate Armor",
+    "names": {
+      "es": "Armadura de placas",
+      "pt": "Armadura de Placas"
+    },
+    "descriptions": null
+  },
+  "2013": {
+    "_en": "Shield",
+    "names": {
+      "es": "Escudo",
+      "pt": "Escudo"
+    },
+    "descriptions": null
+  },
+  "5401": {
+    "_en": "Alchemist's Supplies",
+    "names": {
+      "es": "Suministros de alquimista",
+      "pt": "Suprimentos de Alquimista"
+    },
+    "descriptions": {
+      "es": "Atributo: Inteligencia\n\nUsar: Identificar una sustancia (CD 15) o encender un fuego (CD 15)\n\nFabricar: Ácido, fuego de alquimista, saquito de componentes, aceite, papel, perfume",
+      "pt": "Atributo: Inteligência\n\nUsar: Identificar uma substância (CD 15) ou acender uma fogueira (CD 15)\n\nFabricar: Ácido, fogo alquímico, bolsa de componentes, óleo, papel, perfume"
+    }
+  },
+  "5402": {
+    "_en": "Brewer's Supplies",
+    "names": {
+      "es": "Suministros de cervecero",
+      "pt": "Suprimentos de Cervejeiro"
+    },
+    "descriptions": {
+      "es": "Atributo: Inteligencia\n\nUsar: Detectar una bebida envenenada (CD 15) o identificar un licor (CD 10)\n\nFabricar: Antitoxina",
+      "pt": "Atributo: Inteligência\n\nUsar: Detectar uma bebida envenenada (CD 15) ou identificar uma bebida alcoólica (CD 10)\n\nFabricar: Antitoxina"
+    }
+  },
+  "5403": {
+    "_en": "Calligrapher's Supplies",
+    "names": {
+      "es": "Suministros de calígrafo",
+      "pt": "Suprimentos de Caligrafia"
+    },
+    "descriptions": {
+      "es": "Atributo: Destreza\n\nUsar: Escribir un texto con floreos impresionantes que lo protegen de las falsificaciones (CD 15)\n\nFabricar: Tinta, pergamino de conjuro",
+      "pt": "Atributo: Destreza\n\nUsar: Escrever um texto com floreios impressionantes que o protegem contra falsificações (CD 15)\n\nFabricar: Tinta, pergaminho de magia"
+    }
+  },
+  "5404": {
+    "_en": "Carpenter's Tools",
+    "names": {
+      "es": "Herramientas de carpintero",
+      "pt": "Ferramentas de Carpinteiro"
+    },
+    "descriptions": {
+      "es": "Atributo: Fuerza\n\nUsar: Sellar o abrir a la fuerza una puerta o un contenedor (CD 20)\n\nFabricar: Garrote, garrote grande, bastón, barril, cofre, escalera, vara, ariete portátil, antorcha",
+      "pt": "Atributo: Força\n\nUsar: Selar ou forçar a abertura de uma porta ou um recipiente (CD 20)\n\nFabricar: Clava, clava grande, bordão, barril, baú, escada, vara, aríete portátil, tocha"
+    }
+  },
+  "5405": {
+    "_en": "Cartographer's Tools",
+    "names": {
+      "es": "Herramientas de cartógrafo",
+      "pt": "Ferramentas de Cartógrafo"
+    },
+    "descriptions": {
+      "es": "Atributo: Sabiduría\n\nUsar: Trazar el mapa de una zona pequeña (CD 15)\n\nFabricar: Mapa",
+      "pt": "Atributo: Sabedoria\n\nUsar: Desenhar o mapa de uma área pequena (CD 15)\n\nFabricar: Mapa"
+    }
+  },
+  "5406": {
+    "_en": "Cobbler's Tools",
+    "names": {
+      "es": "Herramientas de zapatero",
+      "pt": "Ferramentas de Sapateiro"
+    },
+    "descriptions": {
+      "es": "Atributo: Destreza\n\nUsar: Modificar un calzado para que quien lo lleve tenga ventaja en su siguiente prueba de Destreza (Acrobacias) (CD 10)\n\nFabricar: Útiles de escalada",
+      "pt": "Atributo: Destreza\n\nUsar: Modificar um calçado para que quem o usa tenha vantagem no próximo teste de Destreza (Acrobacia) (CD 10)\n\nFabricar: Kit de escalada"
+    }
+  },
+  "5407": {
+    "_en": "Cook's Utensils",
+    "names": {
+      "es": "Útiles de cocinero",
+      "pt": "Utensílios de Cozinheiro"
+    },
+    "descriptions": {
+      "es": "Atributo: Sabiduría\n\nUsar: Mejorar el sabor de la comida (CD 10) o detectar comida en mal estado o envenenada (CD 15)\n\nFabricar: Raciones",
+      "pt": "Atributo: Sabedoria\n\nUsar: Melhorar o sabor da comida (CD 10) ou detectar comida estragada ou envenenada (CD 15)\n\nFabricar: Rações"
+    }
+  },
+  "5408": {
+    "_en": "Glassblower's Tools",
+    "names": {
+      "es": "Herramientas de soplador de vidrio",
+      "pt": "Ferramentas de Vidreiro"
+    },
+    "descriptions": {
+      "es": "Atributo: Inteligencia\n\nUsar: Discernir qué contuvo un objeto de vidrio en las últimas 24 horas (CD 15)\n\nFabricar: Botella de cristal, lupa, catalejo, vial",
+      "pt": "Atributo: Inteligência\n\nUsar: Discernir o que um objeto de vidro conteve nas últimas 24 horas (CD 15)\n\nFabricar: Garrafa de vidro, lupa, luneta, ampola"
+    }
+  },
+  "5409": {
+    "_en": "Jeweler's Tools",
+    "names": {
+      "es": "Herramientas de joyero",
+      "pt": "Ferramentas de Joalheiro"
+    },
+    "descriptions": {
+      "es": "Atributo: Inteligencia\n\nUsar: Discernir el valor de una gema (CD 15)\n\nFabricar: Canalizador arcano, símbolo sagrado",
+      "pt": "Atributo: Inteligência\n\nUsar: Discernir o valor de uma gema (CD 15)\n\nFabricar: Foco arcano, símbolo sagrado"
+    }
+  },
+  "5410": {
+    "_en": "Leatherworker's Tools",
+    "names": {
+      "es": "Herramientas de curtidor",
+      "pt": "Ferramentas de Coureiro"
+    },
+    "descriptions": {
+      "es": "Atributo: Destreza\n\nUsar: Añadir un diseño a un objeto de cuero (CD 10)\n\nFabricar: Honda, látigo, armadura de pieles, armadura de cuero, armadura de cuero tachonado, mochila, estuche para virotes de ballesta, estuche para mapa o pergamino, pergamino, bolsa, aljaba, cantimplora",
+      "pt": "Atributo: Destreza\n\nUsar: Adicionar um desenho a um item de couro (CD 10)\n\nFabricar: Funda, chicote, gibão de peles, armadura de couro, armadura de couro batido, mochila, estojo de virotes, estojo para mapas ou pergaminhos, pergaminho, bolsa, aljava, odre"
+    }
+  },
+  "5411": {
+    "_en": "Mason's Tools",
+    "names": {
+      "es": "Herramientas de albañil",
+      "pt": "Ferramentas de Pedreiro"
+    },
+    "descriptions": {
+      "es": "Atributo: Fuerza\n\nUsar: Cincelar un símbolo o un agujero en la piedra (CD 10)\n\nFabricar: Polipasto",
+      "pt": "Atributo: Força\n\nUsar: Cinzelar um símbolo ou um buraco na pedra (CD 10)\n\nFabricar: Talha"
+    }
+  },
+  "5412": {
+    "_en": "Painter's Supplies",
+    "names": {
+      "es": "Suministros de pintor",
+      "pt": "Suprimentos de Pintor"
+    },
+    "descriptions": {
+      "es": "Atributo: Sabiduría\n\nUsar: Pintar una imagen reconocible de algo que hayas visto (CD 10)\n\nFabricar: Canalizador druídico, símbolo sagrado",
+      "pt": "Atributo: Sabedoria\n\nUsar: Pintar uma imagem reconhecível de algo que você já viu (CD 10)\n\nFabricar: Foco druídico, símbolo sagrado"
+    }
+  },
+  "5413": {
+    "_en": "Potter's Tools",
+    "names": {
+      "es": "Herramientas de alfarero",
+      "pt": "Ferramentas de Oleiro"
+    },
+    "descriptions": {
+      "es": "Atributo: Inteligencia\n\nUsar: Discernir qué contuvo un objeto de cerámica en las últimas 24 horas (CD 15)\n\nFabricar: Jarro, lámpara",
+      "pt": "Atributo: Inteligência\n\nUsar: Discernir o que um objeto de cerâmica conteve nas últimas 24 horas (CD 15)\n\nFabricar: Jarro, lamparina"
+    }
+  },
+  "5414": {
+    "_en": "Smith's Tools",
+    "names": {
+      "es": "Herramientas de herrero",
+      "pt": "Ferramentas de Ferreiro"
+    },
+    "descriptions": {
+      "es": "Atributo: Fuerza\n\nUsar: Abrir a la fuerza una puerta o un contenedor (CD 20)\n\nFabricar: Cualquier arma cuerpo a cuerpo (salvo garrote, garrote grande, bastón y látigo), armaduras medias (salvo la armadura de pieles), armaduras pesadas, bolas de metal, cubo, abrojos, cadena, palanqueta, balas de arma de fuego, garfio de escalada, olla de hierro, pinchos de hierro, balas de honda",
+      "pt": "Atributo: Força\n\nUsar: Forçar a abertura de uma porta ou um recipiente (CD 20)\n\nFabricar: Qualquer arma corpo a corpo (exceto clava, clava grande, bordão e chicote), armaduras médias (exceto gibão de peles), armaduras pesadas, rolamentos, balde, estrepes, corrente, pé de cabra, balas de arma de fogo, gancho de escalada, panela de ferro, cravos de ferro, balas de funda"
+    }
+  },
+  "5415": {
+    "_en": "Tinker's Tools",
+    "names": {
+      "es": "Herramientas de manitas",
+      "pt": "Ferramentas de Funileiro"
+    },
+    "descriptions": {
+      "es": "Atributo: Destreza\n\nUsar: Montar un objeto Diminuto hecho de chatarra, que se desarma al cabo de 1 minuto (CD 20)\n\nFabricar: Mosquete, pistola, campana, linterna de ojo de buey, frasco, linterna sorda, trampa para cazar, cerradura, esposas, espejo, pala, silbato de supervivencia, yesquero",
+      "pt": "Atributo: Destreza\n\nUsar: Montar um item Miúdo feito de sucata, que se desmancha após 1 minuto (CD 20)\n\nFabricar: Mosquete, pistola, sino, lanterna furta-fogo, frasco, lanterna coberta, armadilha de caça, fechadura, algemas, espelho, pá, apito de sinalização, pederneira"
+    }
+  },
+  "5416": {
+    "_en": "Weaver's Tools",
+    "names": {
+      "es": "Herramientas de tejedor",
+      "pt": "Ferramentas de Tecelão"
+    },
+    "descriptions": {
+      "es": "Atributo: Destreza\n\nUsar: Remendar un desgarrón en una prenda (CD 10) o coser un diseño Diminuto (CD 10)\n\nFabricar: Armadura acolchada, cesta, petate, manta, ropas de calidad, red, túnica, cuerda, saco, cordel, tienda, ropas de viaje",
+      "pt": "Atributo: Destreza\n\nUsar: Remendar um rasgo em uma roupa (CD 10) ou costurar um desenho Miúdo (CD 10)\n\nFabricar: Armadura acolchoada, cesto, saco de dormir, cobertor, roupas finas, rede, manto, corda, saco, barbante, tenda, roupas de viajante"
+    }
+  },
+  "5417": {
+    "_en": "Woodcarver's Tools",
+    "names": {
+      "es": "Herramientas de ebanista",
+      "pt": "Ferramentas de Entalhador"
+    },
+    "descriptions": {
+      "es": "Atributo: Destreza\n\nUsar: Tallar un motivo en la madera (CD 10)\n\nFabricar: Garrote, garrote grande, bastón, armas a distancia (salvo pistola, mosquete y honda), canalizador arcano, flechas, virotes, canalizador druídico, pluma, agujas",
+      "pt": "Atributo: Destreza\n\nUsar: Entalhar um padrão na madeira (CD 10)\n\nFabricar: Clava, clava grande, bordão, armas à distância (exceto pistola, mosquete e funda), foco arcano, flechas, virotes, foco druídico, pena de escrever, agulhas"
+    }
+  },
+  "5418": {
+    "_en": "Disguise Kit",
+    "names": {
+      "es": "Útiles para disfrazarse",
+      "pt": "Kit de Disfarce"
+    },
+    "descriptions": {
+      "es": "Atributo: Carisma\n\nUsar: Aplicar maquillaje (CD 10)\n\nFabricar: Disfraz",
+      "pt": "Atributo: Carisma\n\nUsar: Aplicar maquiagem (CD 10)\n\nFabricar: Fantasia"
+    }
+  },
+  "5419": {
+    "_en": "Forgery Kit",
+    "names": {
+      "es": "Útiles para falsificar",
+      "pt": "Kit de Falsificação"
+    },
+    "descriptions": {
+      "es": "Atributo: Destreza\n\nUsar: Imitar hasta 10 palabras de la letra de otra persona (CD 15) o duplicar un sello de lacre (CD 20)",
+      "pt": "Atributo: Destreza\n\nUsar: Imitar até 10 palavras da caligrafia de outra pessoa (CD 15) ou duplicar um selo de cera (CD 20)"
+    }
+  },
+  "5420": {
+    "_en": "Gaming Set",
+    "names": {
+      "es": "Juego",
+      "pt": "Kit de Jogos"
+    },
+    "descriptions": {
+      "es": "Atributo: Sabiduría\n\nUsar: Discernir si alguien hace trampa (CD 10) o ganar la partida (CD 20)\n\nVariantes: Dados (1 pp), ajedrez de dragones (1 po), naipes (5 pp), apuesta de los tres dragones (1 po)",
+      "pt": "Atributo: Sabedoria\n\nUsar: Discernir se alguém está trapaceando (CD 10) ou vencer a partida (CD 20)\n\nVariantes: Dados (1 pp), xadrez de dragão (1 po), baralho (5 pp), aposta dos três dragões (1 po)"
+    }
+  },
+  "5421": {
+    "_en": "Herbalism Kit",
+    "names": {
+      "es": "Útiles de herborista",
+      "pt": "Kit de Herbalismo"
+    },
+    "descriptions": {
+      "es": "Atributo: Inteligencia\n\nUsar: Identificar una planta (CD 10)\n\nFabricar: Antitoxina, vela, útiles de sanador, poción de curación",
+      "pt": "Atributo: Inteligência\n\nUsar: Identificar uma planta (CD 10)\n\nFabricar: Antitoxina, vela, kit de primeiros socorros, poção de cura"
+    }
+  },
+  "5422": {
+    "_en": "Musical Instrument",
+    "names": {
+      "es": "Instrumento musical",
+      "pt": "Instrumento Musical"
+    },
+    "descriptions": {
+      "es": "Atributo: Carisma\n\nUsar: Tocar una melodía conocida (CD 10) o improvisar una canción (CD 15)\n\nVariantes: Gaita (30 po, 3 kg), tambor (6 po, 1,5 kg), dulcémele (25 po, 5 kg), flauta (2 po, 0,5 kg), cuerno (3 po, 1 kg), laúd (35 po, 1 kg), lira (30 po, 1 kg), flauta de pan (12 po, 1 kg), chirimía (2 po, 0,5 kg), viola (30 po, 0,5 kg)",
+      "pt": "Atributo: Carisma\n\nUsar: Tocar uma melodia conhecida (CD 10) ou improvisar uma canção (CD 15)\n\nVariantes: Gaita de foles (30 po, 3 kg), tambor (6 po, 1,5 kg), saltério (25 po, 5 kg), flauta (2 po, 0,5 kg), trompa (3 po, 1 kg), alaúde (35 po, 1 kg), lira (30 po, 1 kg), flauta de pã (12 po, 1 kg), charamela (2 po, 0,5 kg), viola (30 po, 0,5 kg)"
+    }
+  },
+  "5423": {
+    "_en": "Navigator's Tools",
+    "names": {
+      "es": "Herramientas de navegante",
+      "pt": "Ferramentas de Navegador"
+    },
+    "descriptions": {
+      "es": "Atributo: Sabiduría\n\nUsar: Trazar un rumbo (CD 10) o determinar la posición observando las estrellas (CD 15)",
+      "pt": "Atributo: Sabedoria\n\nUsar: Traçar um curso (CD 10) ou determinar a posição observando as estrelas (CD 15)"
+    }
+  },
+  "5424": {
+    "_en": "Poisoner's Kit",
+    "names": {
+      "es": "Útiles de envenenador",
+      "pt": "Kit de Venenos"
+    },
+    "descriptions": {
+      "es": "Atributo: Inteligencia\n\nUsar: Detectar un objeto envenenado (CD 10)\n\nFabricar: Veneno básico",
+      "pt": "Atributo: Inteligência\n\nUsar: Detectar um objeto envenenado (CD 10)\n\nFabricar: Veneno básico"
+    }
+  },
+  "5425": {
+    "_en": "Thieves' Tools",
+    "names": {
+      "es": "Herramientas de ladrón",
+      "pt": "Ferramentas de Ladrão"
+    },
+    "descriptions": {
+      "es": "Atributo: Destreza\n\nUsar: Forzar una cerradura (CD 15) o desarmar una trampa (CD 15)",
+      "pt": "Atributo: Destreza\n\nUsar: Abrir uma fechadura (CD 15) ou desarmar uma armadilha (CD 15)"
+    }
+  }
+}

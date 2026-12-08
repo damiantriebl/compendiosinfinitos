@@ -1,0 +1,679 @@
+{
+  "3136": {
+    "_en": "Pipes of the Sewers",
+    "names": {
+      "es": "Flauta de las cloacas",
+      "pt": "Flauta dos Esgotos"
+    },
+    "descriptions": {
+      "es": "Mientras llevás esta flauta encima, las ratas comunes y las ratas gigantes son indiferentes hacia vos y no te atacan, salvo que las amenaces o las dañes.\n\nLa flauta tiene 3 cargas y recupera 1d3 cargas gastadas cada día al amanecer. Si tocás la flauta como acción de Magia, podés usar una acción adicional para gastar de 1 a 3 cargas y convocar un enjambre de ratas por cada carga gastada, siempre que haya suficientes ratas a 750 m o menos de vos para convocarlas de este modo (según lo determine el DM). Si no hay suficientes ratas para formar un enjambre, la carga se desperdicia. Los enjambres convocados se mueven hacia la música por la ruta más corta disponible, pero, fuera de eso, no están bajo tu control.\n\nCada vez que un enjambre de ratas que no esté bajo el control de otra criatura se acerque a 9 m o menos de vos mientras tocás la flauta, el enjambre hace una tirada de salvación de Sabiduría CD 15. Si la supera, el enjambre se comporta como lo haría normalmente y la música de la flauta no puede influir en él durante las siguientes 24 horas. Si la falla, la música de la flauta lo domina y el enjambre se vuelve amistoso con vos y tus aliados mientras sigas tocando la flauta cada asalto como acción de Magia. Un enjambre amistoso obedece tus órdenes. Si no le das ninguna orden a un enjambre amistoso, se defiende, pero no hace ninguna otra acción. Si un enjambre amistoso empieza su turno a más de 9 m de vos, tu control sobre ese enjambre termina, el enjambre se comporta como lo haría normalmente y la música de la flauta no puede influir en él durante las siguientes 24 horas.",
+      "pt": "Enquanto estiver com esta flauta, ratos comuns e ratos gigantes ficam indiferentes a você e não o atacam, a menos que você os ameace ou os machuque.\n\nA flauta tem 3 cargas e recupera 1d3 cargas gastas diariamente ao amanhecer. Se você tocar a flauta como uma ação de Magia, pode usar uma ação bônus para gastar de 1 a 3 cargas, convocando um enxame de ratos para cada carga gasta, desde que haja ratos suficientes a até 750 m de você para serem convocados dessa forma (a critério do Mestre). Se não houver ratos suficientes para formar um enxame, a carga é desperdiçada. Os enxames convocados se movem em direção à música pelo caminho mais curto disponível, mas, fora isso, não estão sob seu controle.\n\nSempre que um enxame de ratos que não esteja sob o controle de outra criatura chegar a até 9 m de você enquanto você toca a flauta, o enxame faz um teste de resistência de Sabedoria CD 15. Se passar, o enxame se comporta normalmente e não pode ser influenciado pela música da flauta pelas próximas 24 horas. Se falhar, o enxame é dominado pela música da flauta e se torna amigável a você e a seus aliados enquanto você continuar tocando a flauta a cada rodada como uma ação de Magia. Um enxame amigável obedece aos seus comandos. Se você não der nenhum comando a um enxame amigável, ele se defende, mas não realiza nenhuma outra ação. Se um enxame amigável começar o turno dele a mais de 9 m de você, seu controle sobre esse enxame termina, e o enxame se comporta normalmente e não pode ser influenciado pela música da flauta pelas próximas 24 horas."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3137": {
+    "_en": "Plate Armor of Etherealness",
+    "names": {
+      "es": "Armadura de placas de etereidad",
+      "pt": "Armadura de Placas de Etereidade"
+    },
+    "descriptions": {
+      "es": "Mientras llevás puesta esta armadura, podés hacer una acción de Magia y pronunciar una palabra de mando para obtener el efecto del conjuro Excursión etérea. El conjuro termina de inmediato si te quitás la armadura o si hacés una acción de Magia para repetir la palabra de mando. Esta propiedad de la armadura no se puede volver a usar hasta el siguiente amanecer.",
+      "pt": "Enquanto estiver vestindo esta armadura, você pode realizar uma ação de Magia e usar uma palavra de comando para receber o efeito da magia Forma Etérea. A magia termina imediatamente se você remover a armadura ou realizar uma ação de Magia para repetir a palavra de comando. Esta propriedade da armadura não pode ser usada novamente até o próximo amanhecer."
+    },
+    "base_item": {
+      "es": "Media armadura o armadura de placas",
+      "pt": "Meia-Armadura ou Armadura de Placas"
+    },
+    "attunement_by": null
+  },
+  "3138": {
+    "_en": "Portable Hole",
+    "names": {
+      "es": "Agujero portátil",
+      "pt": "Buraco Portátil"
+    },
+    "descriptions": {
+      "es": "Esta fina tela negra, suave como la seda, viene doblada hasta tener el tamaño de un pañuelo. Desplegada, forma una lámina circular de 1,8 m de diámetro.\n\nPodés hacer una acción de Magia para desplegar un agujero portátil y colocarlo sobre una superficie sólida o contra ella; entonces el agujero portátil crea un agujero extradimensional de 3 m de profundidad. El espacio cilíndrico que hay dentro del agujero existe en otro plano de existencia, así que no se puede usar para abrir pasajes. Cualquier criatura que esté dentro de un agujero portátil abierto puede salir trepando.\n\nPodés hacer una acción de Magia para cerrar un agujero portátil: tomás la tela por los bordes y la doblás. Al doblar la tela, el agujero se cierra, y las criaturas u objetos que haya dentro quedan en el espacio extradimensional. Contenga lo que contenga, el agujero casi no pesa nada.\n\nSi el agujero está doblado, una criatura que esté en su espacio extradimensional puede usar una acción para hacer una prueba de Fuerza (Atletismo) CD 10. Si la supera, la criatura se abre paso hacia afuera y aparece a 1,5 m o menos del agujero portátil. Un agujero portátil cerrado contiene aire suficiente para 1 hora de respiración, dividida entre la cantidad de criaturas que respiran adentro.\n\nMeter un agujero portátil dentro de un espacio extradimensional creado por una bolsa de contención, un morral práctico u otro objeto parecido destruye al instante ambos objetos y abre un portal al plano Astral. El portal se origina donde se metió un objeto dentro del otro. Cualquier criatura que esté a 3 m o menos del portal y no tenga cobertura total es absorbida por él y depositada en un lugar al azar del plano Astral. Después, el portal se cierra. El portal es de un solo sentido y no se puede volver a abrir.",
+      "pt": "Este fino tecido preto, macio como seda, vem dobrado até ficar do tamanho de um lenço. Desdobrado, forma uma lâmina circular de 1,8 m de diâmetro.\n\nVocê pode realizar uma ação de Magia para desdobrar um buraco portátil e colocá-lo sobre uma superfície sólida ou contra ela; então o buraco portátil cria um buraco extradimensional de 3 m de profundidade. O espaço cilíndrico dentro do buraco existe em outro plano de existência, portanto não pode ser usado para criar passagens abertas. Qualquer criatura dentro de um buraco portátil aberto pode sair dele escalando.\n\nVocê pode realizar uma ação de Magia para fechar um buraco portátil, segurando as bordas do tecido e dobrando-o. Dobrar o tecido fecha o buraco, e quaisquer criaturas ou objetos dentro dele permanecem no espaço extradimensional. Não importa o que haja dentro, o buraco quase não pesa nada.\n\nSe o buraco estiver dobrado, uma criatura dentro do espaço extradimensional dele pode realizar uma ação para fazer um teste de Força (Atletismo) CD 10. Se passar, a criatura abre caminho para fora e aparece a até 1,5 m do buraco portátil. Um buraco portátil fechado contém ar suficiente para 1 hora de respiração, dividida pelo número de criaturas que respiram lá dentro.\n\nColocar um buraco portátil dentro de um espaço extradimensional criado por uma bolsa gulosa, uma mochila prática ou um item semelhante destrói instantaneamente os dois itens e abre um portal para o Plano Astral. O portal se origina no ponto em que um item foi colocado dentro do outro. Qualquer criatura a até 3 m do portal que não esteja atrás de cobertura total é sugada por ele e depositada em um local aleatório do Plano Astral. Então o portal se fecha. O portal é de mão única e não pode ser reaberto."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3139": {
+    "_en": "Quarterstaff of the Acrobat",
+    "names": {
+      "es": "Bastón del acróbata",
+      "pt": "Bordão do Acrobata"
+    },
+    "descriptions": {
+      "es": "Tenés un bonificador de +2 a las tiradas de ataque y de daño que hagas con esta arma mágica.\n\nMientras empuñás esta arma, podés hacer que emita luz tenue verde en un radio de 3 m, ya sea como acción adicional o después de tirar iniciativa, y podés apagar la luz como acción adicional.\n\nMientras empuñás esta arma, podés usar una acción adicional para cambiar su forma y convertirla en una vara de 15 cm (para guardarla con facilidad) o en una pértiga de 3 m, o devolverle su forma de bastón; el arma solo se alarga hasta donde lo permite el espacio que la rodea.\n\nEn ciertas formas, el arma tiene las siguientes propiedades adicionales.\n\nAyuda acrobática (solo en forma de bastón o de pértiga de 3 m). Mientras empuñás esta arma, tenés ventaja en las pruebas de Destreza (Acrobacias).\n\nDesvío de ataques (solo en forma de bastón). Cuando te impacta un ataque mientras empuñás el arma, podés usar una reacción para hacerla girar a tu alrededor y obtener un bonificador de +5 a tu clase de armadura contra el ataque que la desencadenó, lo que puede hacer que el ataque falle. No podés volver a usar esta propiedad hasta que termines un descanso corto o largo.\n\nArma a distancia (solo en forma de bastón). Esta arma tiene la propiedad arrojadiza, con un alcance normal de 9 m y un alcance largo de 36 m. Inmediatamente después de que hacés un ataque a distancia con el arma, vuelve volando a tu mano.",
+      "pt": "Você recebe um bônus de +2 nas jogadas de ataque e de dano feitas com esta arma mágica.\n\nEnquanto empunhar esta arma, você pode fazê-la emitir penumbra verde em um raio de 3 m, seja como ação bônus ou depois de rolar iniciativa, e pode apagar a luz como ação bônus.\n\nEnquanto empunhar esta arma, você pode usar uma ação bônus para alterar a forma dela, transformando-a em um bastão de 15 cm (para guardá-la com facilidade) ou em uma vara de 3 m, ou fazendo-a voltar à forma de bordão; a arma só se alonga até onde o espaço ao redor permite.\n\nEm certas formas, a arma tem as seguintes propriedades adicionais.\n\nAuxílio Acrobático (apenas nas formas de bordão e de vara de 3 m). Enquanto empunhar esta arma, você tem vantagem em testes de Destreza (Acrobacia).\n\nDesvio de Ataques (apenas na forma de bordão). Quando for atingido por um ataque enquanto empunha a arma, você pode usar uma reação para girá-la ao seu redor, recebendo um bônus de +5 na sua Classe de Armadura contra o ataque que desencadeou a reação, o que pode fazer o ataque errar. Você não pode usar esta propriedade novamente até terminar um descanso curto ou longo.\n\nArma à Distância (apenas na forma de bordão). Esta arma tem a propriedade arremesso, com alcance normal de 9 m e alcance longo de 36 m. Imediatamente depois de você fazer um ataque à distância com a arma, ela volta voando para a sua mão."
+    },
+    "base_item": {
+      "es": "Bastón",
+      "pt": "Bordão"
+    },
+    "attunement_by": null
+  },
+  "3140": {
+    "_en": "Ring of Animal Influence",
+    "names": {
+      "es": "Anillo de influencia animal",
+      "pt": "Anel de Influência Animal"
+    },
+    "descriptions": {
+      "es": "Este anillo tiene 3 cargas y recupera 1d3 cargas gastadas cada día al amanecer. Mientras llevás puesto el anillo, podés gastar 1 carga para lanzar con él uno de los siguientes conjuros (CD de salvación 13):\n\n• Encantar animal\n\n• Terror (solo afecta a bestias)\n\n• Hablar con los animales",
+      "pt": "Este anel tem 3 cargas e recupera 1d3 cargas gastas diariamente ao amanhecer. Enquanto usar o anel, você pode gastar 1 carga para conjurar a partir dele uma das seguintes magias (CD de resistência 13):\n\n• Amizade Animal\n\n• Medo (afeta apenas feras)\n\n• Falar com Animais"
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3141": {
+    "_en": "Ring of Djinni Summoning",
+    "names": {
+      "es": "Anillo de invocar djinns",
+      "pt": "Anel de Invocação de Djinni"
+    },
+    "descriptions": {
+      "es": "Mientras llevás puesto este anillo, podés hacer una acción de Magia para invocar a un djinn concreto del plano Elemental del Aire. El djinn aparece en un espacio desocupado que elijas a 36 m o menos de vos. Permanece mientras mantengas la concentración, hasta un máximo de 1 hora, o hasta que sus puntos de golpe bajen a 0.\n\nMientras está invocado, el djinn es amistoso con vos y tus aliados, y obedece tus órdenes. Si no le das órdenes, el djinn se defiende de quienes lo atacan, pero no hace ninguna otra acción.\n\nDespués de que el djinn se va, no se lo puede volver a invocar durante 24 horas, y el anillo deja de ser mágico si el djinn muere.\n\nLos anillos de invocar djinns suelen fabricarlos los mismos djinns que invocan, que se los regalan a mortales como muestra de amistad o de estima.",
+      "pt": "Enquanto usar este anel, você pode realizar uma ação de Magia para invocar um djinni específico do Plano Elemental do Ar. O djinni aparece em um espaço desocupado à sua escolha a até 36 m de você. Ele permanece enquanto você mantiver a concentração, até um máximo de 1 hora, ou até cair a 0 pontos de vida.\n\nEnquanto estiver invocado, o djinni é amigável a você e a seus aliados e obedece aos seus comandos. Se você não lhe der comandos, o djinni se defende de quem o atacar, mas não realiza nenhuma outra ação.\n\nDepois que o djinni parte, ele não pode ser invocado novamente por 24 horas, e o anel deixa de ser mágico se o djinni morrer.\n\nAnéis de Invocação de Djinni costumam ser criados pelos próprios djinn que invocam e dados a mortais como presentes de amizade ou sinais de estima."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3142": {
+    "_en": "Ring of Elemental Command",
+    "names": {
+      "es": "Anillo de comandar elementales",
+      "pt": "Anel de Comando Elemental"
+    },
+    "descriptions": {
+      "es": "Cada anillo de comandar elementales está vinculado a uno de los cuatro planos Elementales. El DM elige el plano vinculado o lo determina al azar. Por ejemplo, un anillo de comandar elementales (aire) está vinculado al plano Elemental del Aire.\n\nTodos los anillos de comandar elementales tienen las dos propiedades siguientes:\n\nPerdición elemental. Mientras llevás puesto el anillo, tenés ventaja en las tiradas de ataque contra elementales, y ellos tienen desventaja en las tiradas de ataque contra vos.\n\nCompulsión elemental. Mientras llevás puesto el anillo, podés hacer una acción de Magia para intentar someter a un elemental que veas a 18 m o menos de vos. El elemental hace una tirada de salvación de Sabiduría CD 18. Si la falla, queda hechizado hasta el inicio de tu siguiente turno, y vos decidís qué hace con su movimiento y su acción en su siguiente turno.\n\nFoco elemental. Mientras llevás puesto el anillo, obtenés propiedades adicionales que corresponden al plano Elemental al que está vinculado:\n\nAire. Sabés aurano, tenés resistencia al daño de relámpago y tenés una velocidad de vuelo igual a tu velocidad, y podés quedarte suspendido en el aire.\n\nTierra. Sabés terrano y tenés resistencia al daño de ácido. El terreno formado por escombros, rocas o tierra no es terreno difícil para vos. Además, podés moverte a través de tierra o roca sólidas como si fueran terreno difícil, sin alterar la materia por la que pasás. Si terminás el turno dentro de tierra o roca sólidas, salís despedido al espacio desocupado más cercano que hayas ocupado por última vez.\n\nFuego. Sabés ígneo y tenés inmunidad al daño de fuego.\n\nAgua. Sabés acuano, obtenés una velocidad de nado de 18 m y podés respirar bajo el agua.\n\nLanzamiento de conjuros. El anillo tiene 5 cargas y recupera 1d4 + 1 cargas gastadas cada día al amanecer. Mientras llevás puesto el anillo, podés lanzar con él un conjuro. Elegí el conjuro de la lista de conjuros disponibles según el plano Elemental al que está vinculado el anillo, como se muestra en la tabla siguiente. La tabla indica cuántas cargas tenés que gastar para lanzar el conjuro, que tiene una CD de salvación de 18.\n\n| Plano | Conjuros (cargas) |\n| --- | --- |\n| Aire | Relámpago en cadena (3 cargas), Caída de pluma (0 cargas), Ráfaga de viento (2 cargas), Muro de viento (1 carga) |\n| Tierra | Terremoto (5 cargas), Moldear la piedra (2 cargas), Piel pétrea (3 cargas), Muro de piedra (3 cargas) |\n| Fuego | Manos ardientes (1 carga), Bola de fuego (2 cargas), Tormenta de fuego (4 cargas), Muro de fuego (3 cargas) |\n| Agua | Crear o destruir agua (1 carga), Tormenta de hielo (2 cargas), Tsunami (5 cargas), Muro de hielo (3 cargas), Caminar sobre el agua (2 cargas) |",
+      "pt": "Cada Anel de Comando Elemental está ligado a um dos quatro Planos Elementais. O Mestre escolhe o plano ligado ou o determina aleatoriamente. Por exemplo, um Anel de Comando Elemental (ar) está ligado ao Plano Elemental do Ar.\n\nTodo Anel de Comando Elemental tem as duas propriedades a seguir:\n\nRuína Elemental. Enquanto usar o anel, você tem vantagem em jogadas de ataque contra elementais, e eles têm desvantagem em jogadas de ataque contra você.\n\nCompulsão Elemental. Enquanto usar o anel, você pode realizar uma ação de Magia para tentar subjugar um elemental que você veja a até 18 m de você. O elemental faz um teste de resistência de Sabedoria CD 18. Se falhar, ele fica com a condição enfeitiçado até o início do seu próximo turno, e você determina o que ele faz com o movimento e a ação dele no próximo turno dele.\n\nFoco Elemental. Enquanto usar o anel, você recebe propriedades adicionais que correspondem ao Plano Elemental ao qual o anel está ligado:\n\nAr. Você conhece o auran, tem resistência a dano elétrico e tem um deslocamento de voo igual ao seu deslocamento, além de poder pairar.\n\nTerra. Você conhece o terran e tem resistência a dano de ácido. Terreno composto de entulho, rochas ou terra não é terreno difícil para você. Além disso, você pode se mover através de terra ou rocha sólida como se essas áreas fossem terreno difícil, sem perturbar a matéria pela qual passa. Se terminar o turno dentro de terra ou rocha sólida, você é expelido para o espaço desocupado mais próximo que ocupou por último.\n\nFogo. Você conhece o ignan e tem imunidade a dano de fogo.\n\nÁgua. Você conhece o aquan, recebe um deslocamento de natação de 18 m e pode respirar debaixo d'água.\n\nConjuração. O anel tem 5 cargas e recupera 1d4 + 1 cargas gastas diariamente ao amanhecer. Enquanto usar o anel, você pode conjurar uma magia a partir dele. Escolha a magia da lista de magias disponíveis de acordo com o Plano Elemental ao qual o anel está ligado, como mostra a tabela a seguir. A tabela indica quantas cargas você precisa gastar para conjurar a magia, cuja CD de resistência é 18.\n\n| Plano | Magias (Cargas) |\n| --- | --- |\n| Ar | Corrente de Relâmpagos (3 cargas), Queda Suave (0 cargas), Lufada de Vento (2 cargas), Muralha de Vento (1 carga) |\n| Terra | Terremoto (5 cargas), Moldar Rochas (2 cargas), Pele de Pedra (3 cargas), Muralha de Pedra (3 cargas) |\n| Fogo | Mãos Flamejantes (1 carga), Bola de Fogo (2 cargas), Tempestade de Fogo (4 cargas), Muralha de Fogo (3 cargas) |\n| Água | Criar ou Destruir Água (1 carga), Tempestade de Gelo (2 cargas), Tsunami (5 cargas), Muralha de Gelo (3 cargas), Caminhar na Água (2 cargas) |"
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3143": {
+    "_en": "Ring of Evasion",
+    "names": {
+      "es": "Anillo de evasión",
+      "pt": "Anel da Evasão"
+    },
+    "descriptions": {
+      "es": "Este anillo tiene 3 cargas y recupera 1d3 cargas gastadas cada día al amanecer. Cuando fallás una tirada de salvación de Destreza mientras llevás puesto el anillo, podés usar una reacción para gastar 1 carga y, en su lugar, superar esa tirada de salvación.",
+      "pt": "Este anel tem 3 cargas e recupera 1d3 cargas gastas diariamente ao amanhecer. Quando você falhar em um teste de resistência de Destreza enquanto usa o anel, pode usar uma reação para gastar 1 carga e, em vez disso, passar nesse teste."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3144": {
+    "_en": "Ring of Feather Falling",
+    "names": {
+      "es": "Anillo de caída de pluma",
+      "pt": "Anel de Queda Suave"
+    },
+    "descriptions": {
+      "es": "Cuando caés mientras llevás puesto este anillo, descendés 18 m por asalto y no sufrís daño por la caída.",
+      "pt": "Quando você cai enquanto usa este anel, desce 18 m por rodada e não sofre dano de queda."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3145": {
+    "_en": "Ring of Free Action",
+    "names": {
+      "es": "Anillo de libertad de acción",
+      "pt": "Anel de Ação Livre"
+    },
+    "descriptions": {
+      "es": "Mientras llevás puesto este anillo, el terreno difícil no te cuesta movimiento adicional. Además, la magia no puede reducir ninguna de tus velocidades ni hacer que quedes paralizado o apresado.",
+      "pt": "Enquanto usar este anel, terreno difícil não lhe custa movimento extra. Além disso, magia não pode reduzir nenhum dos seus deslocamentos nem fazer com que você fique com a condição paralisado ou impedido."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3146": {
+    "_en": "Ring of Invisibility",
+    "names": {
+      "es": "Anillo de invisibilidad",
+      "pt": "Anel da Invisibilidade"
+    },
+    "descriptions": {
+      "es": "Mientras llevás puesto este anillo, podés hacer una acción de Magia para darte el estado invisible. Seguís invisible hasta que te quiten el anillo o te lo quites, o hasta que uses una acción adicional para volver a ser visible.",
+      "pt": "Enquanto usar este anel, você pode realizar uma ação de Magia para receber a condição invisível. Você permanece invisível até que o anel seja removido ou até usar uma ação bônus para ficar visível novamente."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3147": {
+    "_en": "Ring of Jumping",
+    "names": {
+      "es": "Anillo de salto",
+      "pt": "Anel do Salto"
+    },
+    "descriptions": {
+      "es": "Mientras llevás puesto este anillo, podés lanzar con él el conjuro Salto, pero solo podés tomarte a vos mismo como objetivo.",
+      "pt": "Enquanto usar este anel, você pode conjurar Salto a partir dele, mas só pode escolher a si mesmo como alvo ao fazê-lo."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3148": {
+    "_en": "Ring of Mind Shielding",
+    "names": {
+      "es": "Anillo de escudo mental",
+      "pt": "Anel do Escudo Mental"
+    },
+    "descriptions": {
+      "es": "Mientras llevás puesto este anillo, sos inmune a la magia que permite a otras criaturas leer tus pensamientos, saber si mentís, conocer tu alineamiento o conocer tu tipo de criatura. Las criaturas solo pueden comunicarse telepáticamente con vos si se lo permitís.\n\nPodés hacer una acción de Magia para que el anillo se vuelva imperceptible hasta que hagas otra acción de Magia para volverlo perceptible, hasta que te quites el anillo o hasta que mueras.\n\nSi morís mientras llevás puesto el anillo, tu alma entra en él, salvo que ya albergue otra alma. Podés quedarte en el anillo o partir hacia el más allá. Mientras tu alma esté en el anillo, podés comunicarte telepáticamente con cualquier criatura que lo lleve puesto. Quien lo lleve no puede impedir esta comunicación telepática.",
+      "pt": "Enquanto usar este anel, você é imune a magias que permitam a outras criaturas ler seus pensamentos, determinar se você está mentindo, saber sua tendência ou saber seu tipo de criatura. Criaturas só podem se comunicar telepaticamente com você se você permitir.\n\nVocê pode realizar uma ação de Magia para tornar o anel imperceptível até realizar outra ação de Magia para torná-lo perceptível, até remover o anel ou até morrer.\n\nSe você morrer enquanto usa o anel, sua alma entra nele, a menos que ele já abrigue uma alma. Você pode permanecer no anel ou partir para o além. Enquanto sua alma estiver no anel, você pode se comunicar telepaticamente com qualquer criatura que o esteja usando. Quem o usa não pode impedir essa comunicação telepática."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3149": {
+    "_en": "Ring of Protection",
+    "names": {
+      "es": "Anillo de protección",
+      "pt": "Anel de Proteção"
+    },
+    "descriptions": {
+      "es": "Obtenés un bonificador de +1 a la clase de armadura y a las tiradas de salvación mientras llevás puesto este anillo.",
+      "pt": "Você recebe um bônus de +1 na Classe de Armadura e nos testes de resistência enquanto usa este anel."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3150": {
+    "_en": "Ring of Regeneration",
+    "names": {
+      "es": "Anillo de regeneración",
+      "pt": "Anel da Regeneração"
+    },
+    "descriptions": {
+      "es": "Mientras llevás puesto este anillo, recuperás 1d6 puntos de golpe cada 10 minutos si tenés al menos 1 punto de golpe. Si perdés una parte del cuerpo, el anillo hace que la parte que falta vuelva a crecer y recupere toda su funcionalidad al cabo de 1d6 + 1 días, siempre que tengas al menos 1 punto de golpe durante todo ese tiempo.",
+      "pt": "Enquanto usar este anel, você recupera 1d6 pontos de vida a cada 10 minutos se tiver pelo menos 1 ponto de vida. Se perder uma parte do corpo, o anel faz a parte perdida crescer de novo e voltar a funcionar plenamente depois de 1d6 + 1 dias, desde que você tenha pelo menos 1 ponto de vida durante todo esse tempo."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3151": {
+    "_en": "Ring of Resistance",
+    "names": {
+      "es": "Anillo de resistencia",
+      "pt": "Anel de Resistência"
+    },
+    "descriptions": {
+      "es": "Tenés resistencia a un tipo de daño mientras llevás puesto este anillo. La gema del anillo indica el tipo, que el DM elige o determina al azar tirando en la tabla siguiente.\n\n| 1d10 | Tipo de daño | Gema |\n| --- | --- | --- |\n| 1 | Ácido | Perla |\n| 2 | Frío | Turmalina |\n| 3 | Fuego | Granate |\n| 4 | Fuerza | Zafiro |\n| 5 | Relámpago | Citrino |\n| 6 | Necrótico | Azabache |\n| 7 | Veneno | Amatista |\n| 8 | Psíquico | Jade |\n| 9 | Radiante | Topacio |\n| 10 | Trueno | Espinela |",
+      "pt": "Você tem resistência a um tipo de dano enquanto usa este anel. A gema do anel indica o tipo, que o Mestre escolhe ou determina aleatoriamente rolando na tabela a seguir.\n\n| 1d10 | Tipo de Dano | Gema |\n| --- | --- | --- |\n| 1 | Ácido | Pérola |\n| 2 | Frio | Turmalina |\n| 3 | Fogo | Granada |\n| 4 | Energia | Safira |\n| 5 | Elétrico | Citrino |\n| 6 | Necrótico | Azeviche |\n| 7 | Veneno | Ametista |\n| 8 | Psíquico | Jade |\n| 9 | Radiante | Topázio |\n| 10 | Trovejante | Espinélio |"
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3152": {
+    "_en": "Ring of Shooting Stars",
+    "names": {
+      "es": "Anillo de estrellas fugaces",
+      "pt": "Anel das Estrelas Cadentes"
+    },
+    "descriptions": {
+      "es": "Podés lanzar con el anillo los conjuros Luces danzantes o Luz. El anillo tiene 6 cargas y recupera 1d6 cargas gastadas cada día al amanecer. Podés gastar sus cargas para usar las propiedades siguientes.\n\nFuego feérico. Podés gastar 1 carga para lanzar con el anillo el conjuro Fuego feérico.\n\nEsferas de relámpago. Podés gastar 2 cargas como acción de Magia para crear hasta cuatro esferas de relámpago de 90 cm de diámetro.\n\nCada esfera aparece en un espacio desocupado que puedas ver a 36 m o menos de vos. Las esferas duran mientras mantengas la concentración, hasta 1 minuto. Cada esfera emite luz tenue en un radio de 9 m.\n\nComo acción adicional, podés mover cada esfera hasta 9 m, pero nunca a más de 36 m de vos. La primera vez que una esfera se acerca a 1,5 m o menos de una criatura que no seas vos y que no tenga cobertura total, la esfera le descarga un relámpago a esa criatura y desaparece. Esa criatura hace una tirada de salvación de Destreza CD 15. Si la falla, sufre daño de relámpago según la cantidad de esferas que creaste, como se muestra en la tabla siguiente. Si la supera, sufre la mitad del daño.\n\n| Cantidad de esferas de relámpago | Daño |\n| --- | --- |\n| 1 | 4d12 |\n| 2 | 5d4 |\n| 3 | 2d6 |\n| 4 | 2d4 |\n\nEstrellas fugaces. Podés gastar de 1 a 3 cargas como acción de Magia. Por cada carga que gastes, lanzás desde el anillo una mota de luz resplandeciente hacia un punto que puedas ver a 18 m o menos de vos. Cada criatura que esté en un cubo de 4,5 m de lado que se origina en ese punto recibe una lluvia de chispas y hace una tirada de salvación de Destreza CD 15: sufre 5d4 de daño radiante si la falla o la mitad del daño si la supera.",
+      "pt": "Você pode conjurar Luzes Dançantes ou Luz a partir do anel. O anel tem 6 cargas e recupera 1d6 cargas gastas diariamente ao amanhecer. Você pode gastar as cargas dele para usar as propriedades a seguir.\n\nFogo Feérico. Você pode gastar 1 carga para conjurar Fogo Feérico a partir do anel.\n\nEsferas Elétricas. Você pode gastar 2 cargas como uma ação de Magia para criar até quatro esferas elétricas de 90 cm de diâmetro.\n\nCada esfera aparece em um espaço desocupado que você possa ver a até 36 m de você. As esferas duram enquanto você mantiver a concentração, até 1 minuto. Cada esfera emite penumbra em um raio de 9 m.\n\nComo uma ação bônus, você pode mover cada esfera até 9 m, mas nunca a mais de 36 m de você. Na primeira vez que uma esfera chega a até 1,5 m de uma criatura que não seja você e que não esteja atrás de cobertura total, a esfera descarrega um relâmpago nessa criatura e desaparece. Essa criatura faz um teste de resistência de Destreza CD 15. Se falhar, ela sofre dano elétrico de acordo com o número de esferas que você criou, como mostra a tabela a seguir. Se passar, sofre metade desse dano.\n\n| Número de Esferas Elétricas | Dano |\n| --- | --- |\n| 1 | 4d12 |\n| 2 | 5d4 |\n| 3 | 2d6 |\n| 4 | 2d4 |\n\nEstrelas Cadentes. Você pode gastar de 1 a 3 cargas como uma ação de Magia. Para cada carga gasta, você lança do anel uma partícula de luz cintilante em um ponto que você possa ver a até 18 m de você. Cada criatura em um cubo de 4,5 m originado nesse ponto é atingida por uma chuva de faíscas e faz um teste de resistência de Destreza CD 15, sofrendo 5d4 de dano radiante se falhar ou metade desse dano se passar."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3153": {
+    "_en": "Ring of Spell Storing",
+    "names": {
+      "es": "Anillo de almacenamiento de conjuros",
+      "pt": "Anel de Armazenar Magias"
+    },
+    "descriptions": {
+      "es": "Este anillo almacena los conjuros que se lanzan en él y los guarda hasta que el portador sintonizado los usa. El anillo puede almacenar hasta 5 niveles de conjuros a la vez. Cuando se lo encuentra, contiene 1d6 − 1 niveles de conjuros almacenados que elige el DM.\n\nCualquier criatura puede lanzar un conjuro de nivel 1 a 5 en el anillo tocándolo mientras lanza el conjuro. El conjuro no tiene más efecto que quedar almacenado en el anillo. Si el anillo no puede contener el conjuro, el conjuro se gasta sin efecto. El nivel del espacio usado para lanzar el conjuro determina cuánto lugar ocupa.\n\nMientras llevás puesto este anillo, podés lanzar cualquier conjuro almacenado en él. El conjuro usa el nivel del espacio, la CD de salvación de conjuros, el bonificador de ataque de conjuros y la aptitud mágica del lanzador original, pero en todo lo demás se trata como si lo lanzaras vos. El conjuro lanzado desde el anillo deja de estar almacenado en él, lo que libera lugar.",
+      "pt": "Este anel armazena magias conjuradas nele e as guarda até que o portador sintonizado as use. O anel pode armazenar até 5 níveis de magias por vez. Quando encontrado, ele contém 1d6 − 1 níveis de magias armazenadas, escolhidas pelo Mestre.\n\nQualquer criatura pode conjurar uma magia de nível 1 a 5 no anel tocando-o enquanto conjura a magia. A magia não tem nenhum efeito além de ficar armazenada no anel. Se o anel não puder conter a magia, ela é gasta sem efeito. O nível do espaço usado para conjurar a magia determina quanto espaço ela ocupa.\n\nEnquanto usar este anel, você pode conjurar qualquer magia armazenada nele. A magia usa o nível do espaço, a CD de resistência de magia, o bônus de ataque mágico e a atributo de conjuração do conjurador original, mas, fora isso, é tratada como se você a tivesse conjurado. A magia conjurada a partir do anel deixa de estar armazenada nele, liberando espaço."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3154": {
+    "_en": "Ring of Spell Turning",
+    "names": {
+      "es": "Anillo de retorno de conjuros",
+      "pt": "Anel de Refletir Magia"
+    },
+    "descriptions": {
+      "es": "Mientras llevás puesto este anillo, tenés ventaja en las tiradas de salvación contra conjuros. Si superás la tirada de salvación contra un conjuro de nivel 7 o inferior, el conjuro no tiene efecto sobre vos. Si ese conjuro te tenía solo a vos como objetivo y no creaba un área de efecto, podés usar una reacción para devolverle el conjuro a quien lo lanzó; el lanzador tiene que hacer una tirada de salvación contra el conjuro usando su propia CD de salvación de conjuros.",
+      "pt": "Enquanto usar este anel, você tem vantagem em testes de resistência contra magias. Se passar no teste de resistência contra uma magia de nível 7 ou inferior, a magia não tem efeito sobre você. Se essa magia tinha apenas você como alvo e não criava uma área de efeito, você pode usar uma reação para refletir a magia de volta para quem a conjurou; o conjurador deve fazer um teste de resistência contra a magia usando a própria CD de resistência de magia."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3155": {
+    "_en": "Ring of Swimming",
+    "names": {
+      "es": "Anillo de natación",
+      "pt": "Anel da Natação"
+    },
+    "descriptions": {
+      "es": "Tenés una velocidad de nado de 12 m mientras llevás puesto este anillo.",
+      "pt": "Você tem um deslocamento de natação de 12 m enquanto usa este anel."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3156": {
+    "_en": "Ring of Telekinesis",
+    "names": {
+      "es": "Anillo de telequinesis",
+      "pt": "Anel de Telecinesia"
+    },
+    "descriptions": {
+      "es": "Mientras llevás puesto este anillo, podés lanzar con él el conjuro Telequinesis.",
+      "pt": "Enquanto usar este anel, você pode conjurar Telecinesia a partir dele."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3157": {
+    "_en": "Ring of the Ram",
+    "names": {
+      "es": "Anillo del carnero",
+      "pt": "Anel do Carneiro"
+    },
+    "descriptions": {
+      "es": "Este anillo tiene 3 cargas y recupera 1d3 cargas gastadas cada día al amanecer. Mientras llevás puesto el anillo, podés hacer una acción de Magia para gastar de 1 a 3 cargas y hacer un ataque de conjuro a distancia contra una criatura que puedas ver a 18 m o menos de vos. El anillo produce una cabeza de carnero espectral y hace su tirada de ataque con un bonificador de +7. Si impacta, por cada carga que gastaste, el objetivo sufre 2d10 de daño de fuerza y es empujado 1,5 m en dirección contraria a vos.\n\nComo alternativa, podés gastar de 1 a 3 cargas del anillo como acción de Magia para intentar romper un objeto no mágico que puedas ver a 18 m o menos de vos y que nadie lleve puesto ni cargue. El anillo hace una prueba de Fuerza con un bonificador de +5 por cada carga que gastes.",
+      "pt": "Este anel tem 3 cargas e recupera 1d3 cargas gastas diariamente ao amanhecer. Enquanto usar o anel, você pode realizar uma ação de Magia para gastar de 1 a 3 cargas e fazer um ataque mágico à distância contra uma criatura que você possa ver a até 18 m de você. O anel produz uma cabeça de carneiro espectral e faz sua jogada de ataque com um bônus de +7. Se acertar, para cada carga gasta, o alvo sofre 2d10 de dano de energia e é empurrado 1,5 m para longe de você.\n\nAlternativamente, você pode gastar de 1 a 3 cargas do anel como uma ação de Magia para tentar quebrar um objeto não mágico que você possa ver a até 18 m de você e que não esteja sendo vestido nem carregado. O anel faz um teste de Força com um bônus de +5 para cada carga gasta."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3158": {
+    "_en": "Ring of Three Wishes",
+    "names": {
+      "es": "Anillo de los tres deseos",
+      "pt": "Anel dos Três Desejos"
+    },
+    "descriptions": {
+      "es": "Mientras llevás puesto este anillo, podés gastar 1 de sus 3 cargas para lanzar con él el conjuro Deseo. El anillo deja de ser mágico cuando usás la última carga.",
+      "pt": "Enquanto usar este anel, você pode gastar 1 das 3 cargas dele para conjurar Desejo a partir dele. O anel deixa de ser mágico quando você usa a última carga."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3159": {
+    "_en": "Ring of Warmth",
+    "names": {
+      "es": "Anillo de calidez",
+      "pt": "Anel do Calor"
+    },
+    "descriptions": {
+      "es": "Si sufrís daño de frío mientras llevás puesto este anillo, el anillo reduce en 2d8 el daño que sufrís.\n\nAdemás, mientras llevás puesto este anillo, vos y todo lo que llevás puesto o cargás quedan a salvo de temperaturas de −18 °C o menos.",
+      "pt": "Se você sofrer dano de frio enquanto usa este anel, o anel reduz em 2d8 o dano sofrido.\n\nAlém disso, enquanto usar este anel, você e tudo o que estiver vestindo e carregando ficam ilesos a temperaturas de −18 °C ou menos."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3160": {
+    "_en": "Ring of Water Walking",
+    "names": {
+      "es": "Anillo de caminar sobre las aguas",
+      "pt": "Anel de Caminhar na Água"
+    },
+    "descriptions": {
+      "es": "Mientras llevás puesto este anillo, podés lanzar con él el conjuro Caminar sobre el agua, tomándote solo a vos como objetivo.",
+      "pt": "Enquanto usar este anel, você pode conjurar Caminhar na Água a partir dele, tendo apenas você mesmo como alvo."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3161": {
+    "_en": "Ring of X-ray Vision",
+    "names": {
+      "es": "Anillo de visión de rayos X",
+      "pt": "Anel de Visão de Raio X"
+    },
+    "descriptions": {
+      "es": "Mientras llevás puesto este anillo, podés hacer una acción de Magia para obtener visión de rayos X con un alcance de 9 m durante 1 minuto. Para vos, los objetos sólidos dentro de ese radio parecen transparentes y no impiden que la luz los atraviese. La visión puede atravesar 30 cm de piedra, 2,5 cm de metal común o hasta 90 cm de madera o tierra. Las sustancias más gruesas o una lámina delgada de plomo bloquean la visión.\n\nCada vez que volvés a usar el anillo antes de hacer un descanso largo, tenés que superar una tirada de salvación de Constitución CD 15 o ganás 1 nivel de agotamiento.",
+      "pt": "Enquanto usar este anel, você pode realizar uma ação de Magia para receber visão de raio X com alcance de 9 m por 1 minuto. Para você, objetos sólidos dentro desse raio parecem transparentes e não impedem a passagem da luz. A visão pode penetrar 30 cm de pedra, 2,5 cm de metal comum ou até 90 cm de madeira ou terra. Substâncias mais grossas ou uma fina lâmina de chumbo bloqueiam a visão.\n\nSempre que usar o anel de novo antes de fazer um descanso longo, você deve passar em um teste de resistência de Constituição CD 15 ou recebe 1 nível de Exaustão."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3162": {
+    "_en": "Robe of Eyes",
+    "names": {
+      "es": "Túnica de los ojos",
+      "pt": "Manto dos Olhos"
+    },
+    "descriptions": {
+      "es": "Esta túnica está adornada con motivos que parecen ojos. Mientras llevás puesta la túnica, obtenés los siguientes beneficios:\n\nVisión en todas direcciones. La túnica te da ventaja en las pruebas de Sabiduría (Percepción) que dependen de la vista.\n\nSentidos especiales. Tenés visión en la oscuridad y visión verdadera, ambas con un alcance de 36 m.\n\nInconvenientes. Un conjuro Luz lanzado sobre la túnica o un conjuro Luz del día lanzado a 1,5 m o menos de la túnica te deja cegado durante 1 minuto. Al final de cada uno de tus turnos, hacés una tirada de salvación de Constitución (CD 11 para Luz o CD 15 para Luz del día) y, si la superás, el estado termina para vos.",
+      "pt": "Este manto é adornado com padrões que parecem olhos. Enquanto usar o manto, você recebe os seguintes benefícios:\n\nVisão Total. O manto lhe dá vantagem em testes de Sabedoria (Percepção) que dependam da visão.\n\nSentidos Especiais. Você tem visão no escuro e visão verdadeira, ambas com alcance de 36 m.\n\nInconvenientes. Uma magia Luz conjurada sobre o manto ou uma magia Luz do Dia conjurada a até 1,5 m do manto lhe dá a condição cego por 1 minuto. No final de cada um dos seus turnos, você faz um teste de resistência de Constituição (CD 11 para Luz ou CD 15 para Luz do Dia), encerrando a condição em si mesmo se passar."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3163": {
+    "_en": "Robe of Scintillating Colors",
+    "names": {
+      "es": "Túnica de colores hipnóticos",
+      "pt": "Manto de Cores Cintilantes"
+    },
+    "descriptions": {
+      "es": "Esta túnica tiene 3 cargas y recupera 1d3 cargas gastadas cada día al amanecer. Mientras la llevás puesta, podés hacer una acción de Magia y gastar 1 carga para que la prenda muestre un patrón cambiante de colores deslumbrantes hasta el final de tu siguiente turno. Durante ese tiempo, la túnica emite luz brillante en un radio de 9 m y luz tenue 9 m más allá, y las criaturas que pueden verte tienen desventaja en las tiradas de ataque contra vos. Cualquier criatura que esté en la luz brillante y pueda verte cuando se activa el poder de la túnica tiene que superar una tirada de salvación de Sabiduría CD 15 o queda aturdida hasta que el efecto termine.",
+      "pt": "Este manto tem 3 cargas e recupera 1d3 cargas gastas diariamente ao amanhecer. Enquanto o estiver usando, você pode realizar uma ação de Magia e gastar 1 carga para fazer a vestimenta exibir um padrão mutável de cores ofuscantes até o final do seu próximo turno. Durante esse tempo, o manto emite luz plena em um raio de 9 m e penumbra por mais 9 m, e criaturas que possam ver você têm desvantagem em jogadas de ataque contra você. Qualquer criatura na luz plena que possa ver você quando o poder do manto é ativado deve passar em um teste de resistência de Sabedoria CD 15 ou fica com a condição atordoado até o efeito terminar."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3164": {
+    "_en": "Robe of Stars",
+    "names": {
+      "es": "Túnica de las estrellas",
+      "pt": "Manto das Estrelas"
+    },
+    "descriptions": {
+      "es": "Esta túnica negra o azul oscuro está bordada con pequeñas estrellas blancas o plateadas. Obtenés un bonificador de +1 a las tiradas de salvación mientras la llevás puesta.\n\nSeis estrellas, ubicadas en la parte delantera superior de la túnica, son especialmente grandes. Mientras llevás puesta esta túnica, podés hacer una acción de Magia para quitar una de las estrellas y gastarla para lanzar la versión de nivel 5 de Proyectil mágico. Cada día al anochecer, reaparecen en la túnica 1d6 estrellas quitadas.\n\nMientras llevás puesta la túnica, podés hacer una acción de Magia para entrar en el plano Astral junto con todo lo que llevás puesto y cargás. Te quedás allí hasta que hacés una acción de Magia para volver al plano en el que estabas. Reaparecés en el último espacio que ocupaste o, si ese espacio está ocupado, en el espacio desocupado más cercano.",
+      "pt": "Este manto preto ou azul-escuro é bordado com pequenas estrelas brancas ou prateadas. Você recebe um bônus de +1 nos testes de resistência enquanto o usa.\n\nSeis estrelas, localizadas na parte frontal superior do manto, são particularmente grandes. Enquanto usar este manto, você pode realizar uma ação de Magia para remover uma das estrelas e gastá-la para conjurar a versão de nível 5 de Mísseis Mágicos. Diariamente ao anoitecer, 1d6 estrelas removidas reaparecem no manto.\n\nEnquanto usar o manto, você pode realizar uma ação de Magia para entrar no Plano Astral junto com tudo o que estiver vestindo e carregando. Você permanece lá até realizar uma ação de Magia para voltar ao plano em que estava. Você reaparece no último espaço que ocupou ou, se esse espaço estiver ocupado, no espaço desocupado mais próximo."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3165": {
+    "_en": "Robe of the Archmagi",
+    "names": {
+      "es": "Túnica del archimago",
+      "pt": "Manto do Arquimago"
+    },
+    "descriptions": {
+      "es": "Esta elegante prenda está hecha de una tela exquisita y adornada con runas.\n\nObtenés estos beneficios mientras llevás puesta la túnica.\n\nArmadura. Si no llevás armadura, tu clase de armadura base es 15 más tu modificador de Destreza.\n\nResistencia mágica. Tenés ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos.\n\nMago de guerra. Tu CD de salvación de conjuros y tu bonificador de ataque de conjuros aumentan en 2 cada uno.",
+      "pt": "Esta vestimenta elegante é feita de um tecido requintado e adornada com runas.\n\nVocê recebe estes benefícios enquanto usa o manto.\n\nArmadura. Se não estiver usando armadura, sua Classe de Armadura base é 15 mais seu modificador de Destreza.\n\nResistência à Magia. Você tem vantagem em testes de resistência contra magias e outros efeitos mágicos.\n\nMago de Guerra. Sua CD de resistência de magia e seu bônus de ataque mágico aumentam em 2 cada um."
+    },
+    "base_item": null,
+    "attunement_by": {
+      "es": "por un hechicero, brujo o mago",
+      "pt": "por um feiticeiro, bruxo ou mago"
+    }
+  },
+  "3166": {
+    "_en": "Robe of Useful Items",
+    "names": {
+      "es": "Túnica de objetos útiles",
+      "pt": "Manto de Itens Úteis"
+    },
+    "descriptions": {
+      "es": "Esta túnica está cubierta de parches de tela de diversas formas y colores. Mientras llevás puesta la túnica, podés hacer una acción de Magia para quitar uno de los parches y hacer que se convierta en el objeto o la criatura que representa. Cuando se quita el último parche, la túnica se convierte en una prenda común y corriente.\n\nLa túnica tiene dos de cada uno de los siguientes parches:\n\n• Linterna de ojo de buey (llena y encendida)\n\n• Daga\n\n• Espejo\n\n• Vara\n\n• Cuerda (enrollada)\n\n• Saco\n\nAdemás, la túnica tiene otros 4d4 parches. El DM elige los parches o los determina al azar tirando en la tabla siguiente.\n\n| 1d100 | Parche |\n| --- | --- |\n| 01–08 | Bolsa con 100 po |\n| 09–15 | Cofre de plata (de 30 cm de largo y 15 cm de ancho y de alto) que vale 500 po |\n| 16–22 | Puerta de hierro (de hasta 3 m de ancho y 3 m de alto, atrancada del lado que elijas), que podés colocar en una abertura a tu alcance; se adapta a la abertura y se fija y se pone las bisagras sola |\n| 23–30 | 10 gemas de 100 po cada una |\n| 31–44 | Escalera de madera (de 7,2 m de largo) |\n| 45–51 | Caballo de monta con silla de monta |\n| 52–59 | Pozo abierto (un cubo de 3 m de lado), que podés colocar en el suelo a 3 m o menos de vos |\n| 60–68 | 4 pociones de curación |\n| 69–75 | Bote de remos (de 3,6 m de largo) |\n| 76–83 | Pergamino de conjuro con un conjuro de nivel 1, 2 o 3 (a tu elección) |\n| 84–90 | 2 mastines |\n| 91–96 | Ventana (de 60 cm por 1,2 m, con hasta 60 cm de profundidad), que podés colocar en una superficie vertical a tu alcance |\n| 97–00 | Ariete portátil |",
+      "pt": "Este manto é coberto de remendos de tecido de várias formas e cores. Enquanto usar o manto, você pode realizar uma ação de Magia para destacar um dos remendos, fazendo-o se transformar no objeto ou na criatura que representa. Depois que o último remendo é removido, o manto se torna uma vestimenta comum.\n\nO manto tem dois de cada um dos seguintes remendos:\n\n• Lanterna furta-fogo (abastecida e acesa)\n\n• Adaga\n\n• Espelho\n\n• Vara\n\n• Corda (enrolada)\n\n• Saco\n\nAlém disso, o manto tem outros 4d4 remendos. O Mestre escolhe os remendos ou os determina aleatoriamente rolando na tabela a seguir.\n\n| 1d100 | Remendo |\n| --- | --- |\n| 01–08 | Bolsa com 100 po |\n| 09–15 | Cofre de prata (de 30 cm de comprimento e 15 cm de largura e de altura) que vale 500 po |\n| 16–22 | Porta de ferro (de até 3 m de largura e 3 m de altura, trancada com barra do lado à sua escolha), que você pode colocar em uma abertura ao seu alcance; ela se ajusta à abertura, fixando-se e instalando as próprias dobradiças |\n| 23–30 | 10 gemas de 100 po cada |\n| 31–44 | Escada de madeira (de 7,2 m de comprimento) |\n| 45–51 | Cavalo de montaria com sela de montaria |\n| 52–59 | Poço aberto (um cubo de 3 m), que você pode colocar no chão a até 3 m de você |\n| 60–68 | 4 poções de cura |\n| 69–75 | Barco a remo (de 3,6 m de comprimento) |\n| 76–83 | Pergaminho de magia com uma magia de nível 1, 2 ou 3 (à sua escolha) |\n| 84–90 | 2 mastins |\n| 91–96 | Janela (de 60 cm por 1,2 m, com até 60 cm de profundidade), que você pode colocar em uma superfície vertical ao seu alcance |\n| 97–00 | Aríete portátil |"
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3167": {
+    "_en": "Rod of Absorption",
+    "names": {
+      "es": "Vara de la absorción",
+      "pt": "Bastão da Absorção"
+    },
+    "descriptions": {
+      "es": "Mientras empuñás esta vara, podés usar una reacción para absorber un conjuro que te tenga solo a vos como objetivo y no cree un área de efecto. El efecto del conjuro absorbido se anula, y la energía del conjuro (no el conjuro en sí) queda almacenada en la vara. La energía tiene el mismo nivel que tenía el conjuro cuando se lanzó. Un conjuro anulado se disipa sin efecto, y cualquier recurso usado para lanzarlo se desperdicia. La vara puede absorber y almacenar hasta 50 niveles de energía a lo largo de su existencia. Una vez que absorbió 50 niveles de energía, no puede absorber más. Si sos objetivo de un conjuro que la vara no puede almacenar, la vara no tiene efecto sobre ese conjuro.\n\nCuando te sintonizás con la vara, sabés cuántos niveles de energía absorbió la vara a lo largo de su existencia y cuántos niveles de energía de conjuro tiene almacenados en ese momento.\n\nSi sos lanzador de conjuros y empuñás la vara, podés convertir la energía almacenada en ella en espacios de conjuro para lanzar conjuros que tengas preparados o que conozcas. Solo podés crear espacios de conjuro de un nivel igual o inferior al de tus propios espacios de conjuro, hasta un máximo de nivel 5. Usás los niveles almacenados en lugar de tus espacios, pero en todo lo demás lanzás el conjuro de forma normal. Por ejemplo, podés usar 3 niveles almacenados en la vara como un espacio de conjuro de nivel 3.\n\nUna vara recién encontrada suele tener 1d10 niveles de energía de conjuro almacenados. Una vara que ya no puede absorber energía de conjuro y no tiene energía restante deja de ser mágica.",
+      "pt": "Enquanto empunhar este bastão, você pode usar uma reação para absorver uma magia que tenha apenas você como alvo e não crie uma área de efeito. O efeito da magia absorvida é anulado, e a energia da magia (não a magia em si) fica armazenada no bastão. A energia tem o mesmo nível que a magia tinha quando foi conjurada. Uma magia anulada se dissipa sem efeito, e quaisquer recursos usados para conjurá-la são desperdiçados. O bastão pode absorver e armazenar até 50 níveis de energia ao longo de sua existência. Depois que o bastão absorve 50 níveis de energia, ele não pode absorver mais. Se você for alvo de uma magia que o bastão não pode armazenar, o bastão não tem efeito sobre essa magia.\n\nQuando você se sintoniza com o bastão, sabe quantos níveis de energia o bastão absorveu ao longo de sua existência e quantos níveis de energia mágica ele tem armazenados no momento.\n\nSe você for um conjurador empunhando o bastão, pode converter a energia armazenada nele em espaços de magia para conjurar magias que tenha preparadas ou conheça. Você só pode criar espaços de magia de nível igual ou inferior ao dos seus próprios espaços de magia, até um máximo de nível 5. Você usa os níveis armazenados no lugar dos seus espaços, mas, fora isso, conjura a magia normalmente. Por exemplo, você pode usar 3 níveis armazenados no bastão como um espaço de magia de nível 3.\n\nUm bastão recém-encontrado normalmente tem 1d10 níveis de energia mágica armazenados. Um bastão que não pode mais absorver energia mágica e não tem energia restante deixa de ser mágico."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3168": {
+    "_en": "Rod of Alertness",
+    "names": {
+      "es": "Vara de la alerta",
+      "pt": "Bastão do Alerta"
+    },
+    "descriptions": {
+      "es": "Esta vara tiene las siguientes propiedades.\n\nAlerta. Mientras empuñás la vara, tenés ventaja en las pruebas de Sabiduría (Percepción) y en las tiradas de iniciativa.\n\nConjuros. Mientras empuñás la vara, podés lanzar con ella los siguientes conjuros:\n\n• Detectar el bien y el mal\n\n• Detectar magia\n\n• Detectar venenos y enfermedades\n\n• Ver invisibilidad\n\nAura protectora. Como acción de Magia, podés clavar en el suelo el extremo del mango de la vara; entonces la cabeza de la vara emite luz brillante en un radio de 18 m y luz tenue 18 m más allá. Mientras están en esa luz brillante, vos y tus aliados obtienen un bonificador de +1 a la clase de armadura y a las tiradas de salvación, y pueden percibir la ubicación de cualquier criatura invisible que también esté en la luz brillante.\n\nLa cabeza de la vara deja de brillar y el efecto termina al cabo de 10 minutos o cuando una criatura hace una acción de Magia para arrancar la vara del suelo. Una vez usada, esta propiedad no se puede volver a usar hasta el siguiente amanecer.",
+      "pt": "Este bastão tem as seguintes propriedades.\n\nAlerta. Enquanto empunhar o bastão, você tem vantagem em testes de Sabedoria (Percepção) e em jogadas de iniciativa.\n\nMagias. Enquanto empunhar o bastão, você pode conjurar as seguintes magias a partir dele:\n\n• Detectar o Bem e o Mal\n\n• Detectar Magia\n\n• Detectar Veneno e Doença\n\n• Ver o Invisível\n\nAura Protetora. Como uma ação de Magia, você pode fincar no chão a ponta do cabo do bastão; então a cabeça do bastão emite luz plena em um raio de 18 m e penumbra por mais 18 m. Enquanto estiverem nessa luz plena, você e seus aliados recebem um bônus de +1 na Classe de Armadura e nos testes de resistência e podem sentir a localização de qualquer criatura invisível que também esteja na luz plena.\n\nA cabeça do bastão para de brilhar e o efeito termina depois de 10 minutos ou quando uma criatura realiza uma ação de Magia para arrancar o bastão do chão. Depois de usada, esta propriedade não pode ser usada novamente até o próximo amanhecer."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3169": {
+    "_en": "Rod of Lordly Might",
+    "names": {
+      "es": "Cetro de poder señorial",
+      "pt": "Bastão do Poder Senhorial"
+    },
+    "descriptions": {
+      "es": "Este cetro tiene una cabeza con rebordes y funciona como una maza mágica que otorga un bonificador de +3 a las tiradas de ataque y de daño que se hagan con ella. El cetro tiene propiedades asociadas a seis botones distintos colocados en fila a lo largo del mango. También tiene otras tres propiedades, que se detallan más abajo.\n\nBotones. Podés apretar uno de los siguientes botones como acción adicional; el efecto de un botón dura hasta que aprietes otro botón o hasta que vuelvas a apretar el mismo, lo que hace que el cetro recupere su forma normal:\n\nBotón 1. Del extremo opuesto a la cabeza con rebordes brota una hoja ardiente. Las llamas emiten luz brillante en un radio de 12 m y luz tenue 12 m más allá, y la hoja funciona como una espada larga o una espada corta mágica (a tu elección) que inflige 2d6 de daño de fuego adicional al impactar.\n\nBotón 2. La cabeza con rebordes del cetro se pliega y salen dos hojas con forma de media luna, que transforman el cetro en un hacha de guerra mágica que otorga un bonificador de +3 a las tiradas de ataque y de daño que se hagan con ella.\n\nBotón 3. La cabeza con rebordes del cetro se pliega, una punta de lanza sale del extremo del cetro y el mango se alarga hasta medir 1,8 m, lo que transforma el cetro en una lanza mágica que otorga un bonificador de +3 a las tiradas de ataque y de daño que se hagan con ella.\n\nBotón 4. El cetro se transforma en una pértiga para escalar de hasta 15 m de largo (vos elegís la longitud), aunque los botones del cetro siguen a tu alcance. En superficies tan duras como el granito, un pincho en la base y tres ganchos en el extremo superior anclan la pértiga. De los costados se despliegan barras horizontales de 7,5 cm de largo, separadas 30 cm entre sí, que forman una escalera. La pértiga puede soportar hasta 2.000 kg. Más peso o la falta de un anclaje firme hacen que el cetro recupere su forma normal.\n\nBotón 5. El cetro se transforma en un ariete de mano y le otorga a quien lo usa un bonificador de +10 a las pruebas de Fuerza (Atletismo) que haga para derribar puertas, barricadas y otras barreras.\n\nBotón 6. El cetro adopta su forma normal o se mantiene en ella e indica el norte magnético. (No pasa nada si se usa esta función del cetro en un lugar que no tiene norte magnético). El cetro también te da una idea aproximada de a qué profundidad estás bajo tierra o a qué altura estás sobre ella.\n\nDrenar vida. Cuando impactás a una criatura con un ataque cuerpo a cuerpo usando el cetro, podés obligar al objetivo a hacer una tirada de salvación de Constitución CD 17. Si la falla, el objetivo sufre 4d6 de daño necrótico adicional y vos recuperás una cantidad de puntos de golpe igual a la mitad de ese daño necrótico. Una vez usada, esta propiedad no se puede volver a usar hasta el siguiente amanecer.\n\nParalizar. Cuando impactás a una criatura con un ataque cuerpo a cuerpo usando el cetro, podés obligar al objetivo a hacer una tirada de salvación de Constitución CD 17. Si la falla, el objetivo queda paralizado durante 1 minuto. El objetivo repite la tirada de salvación al final de cada uno de sus turnos y, si la supera, el efecto termina. Una vez usada, esta propiedad no se puede volver a usar hasta el siguiente amanecer.\n\nAterrorizar. Mientras empuñás el cetro, podés hacer una acción de Magia para obligar a cada criatura que puedas ver a 9 m o menos de vos a hacer una tirada de salvación de Sabiduría CD 17. Si la falla, el objetivo queda asustado durante 1 minuto. Un objetivo asustado repite la tirada de salvación al final de cada uno de sus turnos y, si la supera, el efecto termina para él. Una vez usada, esta propiedad no se puede volver a usar hasta el siguiente amanecer.",
+      "pt": "Este bastão tem uma cabeça com flanges e funciona como uma maça mágica que concede um bônus de +3 nas jogadas de ataque e de dano feitas com ela. O bastão tem propriedades associadas a seis botões diferentes dispostos em fileira ao longo do cabo. Ele também tem outras três propriedades, detalhadas a seguir.\n\nBotões. Você pode apertar um dos botões a seguir como uma ação bônus; o efeito de um botão dura até você apertar outro botão ou até apertar o mesmo botão de novo, o que faz o bastão voltar à forma normal:\n\nBotão 1. Uma lâmina flamejante brota da extremidade oposta à cabeça com flanges do bastão. As chamas emitem luz plena em um raio de 12 m e penumbra por mais 12 m, e a lâmina funciona como uma espada longa ou espada curta mágica (à sua escolha) que causa 2d6 de dano de fogo extra ao acertar.\n\nBotão 2. A cabeça com flanges do bastão se dobra e duas lâminas em forma de meia-lua saltam para fora, transformando o bastão em um machado de batalha mágico que concede um bônus de +3 nas jogadas de ataque e de dano feitas com ele.\n\nBotão 3. A cabeça com flanges do bastão se dobra, uma ponta de lança salta da extremidade do bastão e o cabo se alonga até formar uma haste de 1,8 m, transformando o bastão em uma lança mágica que concede um bônus de +3 nas jogadas de ataque e de dano feitas com ela.\n\nBotão 4. O bastão se transforma em uma vara de escalada de até 15 m de comprimento (você especifica o comprimento), embora os botões do bastão continuem ao seu alcance. Em superfícies tão duras quanto granito, um cravo na base e três ganchos no topo ancoram a vara. Barras horizontais de 7,5 cm de comprimento se desdobram das laterais, a 30 cm umas das outras, formando uma escada. A vara pode suportar até 2.000 kg. Mais peso ou a falta de uma ancoragem firme faz o bastão voltar à forma normal.\n\nBotão 5. O bastão se transforma em um aríete de mão e concede a quem o usa um bônus de +10 em testes de Força (Atletismo) feitos para arrombar portas, barricadas e outras barreiras.\n\nBotão 6. O bastão assume ou mantém a forma normal e indica o norte magnético. (Nada acontece se esta função do bastão for usada em um local que não tenha norte magnético.) O bastão também lhe dá uma noção da sua profundidade aproximada abaixo do solo ou da sua altura acima dele.\n\nDrenar Vida. Quando você acerta uma criatura com um ataque corpo a corpo usando o bastão, pode forçar o alvo a fazer um teste de resistência de Constituição CD 17. Se falhar, o alvo sofre 4d6 de dano necrótico extra, e você recupera uma quantidade de pontos de vida igual à metade desse dano necrótico. Depois de usada, esta propriedade não pode ser usada novamente até o próximo amanhecer.\n\nParalisar. Quando você acerta uma criatura com um ataque corpo a corpo usando o bastão, pode forçar o alvo a fazer um teste de resistência de Constituição CD 17. Se falhar, o alvo fica com a condição paralisado por 1 minuto. O alvo repete o teste de resistência no final de cada um dos turnos dele, encerrando o efeito se passar. Depois de usada, esta propriedade não pode ser usada novamente até o próximo amanhecer.\n\nAterrorizar. Enquanto empunhar o bastão, você pode realizar uma ação de Magia para forçar cada criatura que você possa ver a até 9 m de você a fazer um teste de resistência de Sabedoria CD 17. Se falhar, o alvo fica com a condição amedrontado por 1 minuto. Um alvo amedrontado repete o teste de resistência no final de cada um dos turnos dele, encerrando o efeito em si mesmo se passar. Depois de usada, esta propriedade não pode ser usada novamente até o próximo amanhecer."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3170": {
+    "_en": "Rod of Resurrection",
+    "names": {
+      "es": "Vara de la resurrección",
+      "pt": "Bastão da Ressurreição"
+    },
+    "descriptions": {
+      "es": "La vara tiene 5 cargas. Mientras la empuñás, podés lanzar con ella uno de los siguientes conjuros: Curar (gasta 1 carga) o Resurrección (gasta 5 cargas).\n\nLa vara recupera 1 carga gastada cada día al amanecer. Si gastás la última carga, tirá 1d20. Con un 1, la vara desaparece en un estallido inofensivo de resplandor.",
+      "pt": "O bastão tem 5 cargas. Enquanto o empunhar, você pode conjurar a partir dele uma das seguintes magias: Cura Completa (gasta 1 carga) ou Ressurreição (gasta 5 cargas).\n\nO bastão recupera 1 carga gasta diariamente ao amanhecer. Se você gastar a última carga, role 1d20. Com um 1, o bastão desaparece em uma explosão inofensiva de radiância."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3171": {
+    "_en": "Rod of Rulership",
+    "names": {
+      "es": "Cetro de mando",
+      "pt": "Bastão do Comando"
+    },
+    "descriptions": {
+      "es": "Podés hacer una acción de Magia para mostrar el cetro y exigir obediencia a cada criatura de tu elección que puedas ver a 36 m o menos de vos. Cada objetivo tiene que superar una tirada de salvación de Sabiduría CD 15 o queda hechizado durante 8 horas. Mientras está hechizada de este modo, la criatura te considera su líder de confianza. Si vos o tus aliados lo dañan, o si se le ordena hacer algo contrario a su naturaleza, el objetivo deja de estar hechizado de este modo. Una vez usada, esta propiedad no se puede volver a usar hasta el siguiente amanecer.",
+      "pt": "Você pode realizar uma ação de Magia para exibir o bastão e exigir obediência de cada criatura à sua escolha que você possa ver a até 36 m de você. Cada alvo deve passar em um teste de resistência de Sabedoria CD 15 ou fica com a condição enfeitiçado por 8 horas. Enquanto estiver enfeitiçada dessa forma, a criatura considera você seu líder de confiança. Se for ferido por você ou por seus aliados, ou se receber uma ordem para fazer algo contrário à sua natureza, o alvo deixa de estar enfeitiçado dessa forma. Depois de usada, esta propriedade não pode ser usada novamente até o próximo amanhecer."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3172": {
+    "_en": "Rod of Security",
+    "names": {
+      "es": "Vara de la seguridad",
+      "pt": "Bastão da Segurança"
+    },
+    "descriptions": {
+      "es": "Mientras empuñás esta vara, podés hacer una acción de Magia para activarla. Al instante, la vara te transporta a vos y a hasta otras 199 criaturas voluntarias que puedas ver a un semiplano. Vos elegís la forma que adopta el semiplano. Puede ser un jardín tranquilo, una taberna alegre, un palacio inmenso, una isla tropical, un carnaval fantástico o cualquier otra cosa que puedas imaginar. Sea cual sea su naturaleza, el semiplano contiene agua y comida suficientes para mantener a sus visitantes, y su entorno no puede dañar a sus ocupantes. Todo lo demás con lo que se pueda interactuar allí solo puede existir allí. Por ejemplo, una flor arrancada de un jardín de ese lugar desaparece si se la saca del semiplano.\n\nPor cada hora que pasa en el semiplano, un visitante recupera puntos de golpe como si hubiera gastado 1 dado de golpe. Además, las criaturas no envejecen mientras están allí, aunque el tiempo pasa con normalidad. Los visitantes pueden quedarse allí hasta 200 días divididos entre la cantidad de criaturas presentes (redondeando hacia abajo).\n\nCuando se acaba el tiempo o hacés una acción de Magia para terminar el efecto, todos los visitantes reaparecen en el lugar que ocupaban cuando activaste la vara o en el espacio desocupado más cercano a ese lugar. Una vez usada, esta propiedad no se puede volver a usar hasta que pasen 10 días.",
+      "pt": "Enquanto empunhar este bastão, você pode realizar uma ação de Magia para ativá-lo. O bastão então transporta instantaneamente você e até 199 outras criaturas voluntárias que você possa ver para um semiplano. Você escolhe a forma que o semiplano assume. Pode ser um jardim tranquilo, uma taverna animada, um palácio imenso, uma ilha tropical, um carnaval fantástico ou qualquer outra coisa que você consiga imaginar. Seja qual for sua natureza, o semiplano contém água e comida suficientes para sustentar seus visitantes, e o ambiente do semiplano não pode ferir seus ocupantes. Todo o resto com que se pode interagir lá só pode existir lá. Por exemplo, uma flor colhida de um jardim de lá desaparece se for levada para fora do semiplano.\n\nPara cada hora passada no semiplano, um visitante recupera pontos de vida como se tivesse gastado 1 dado de vida. Além disso, as criaturas não envelhecem enquanto estão lá, embora o tempo passe normalmente. Os visitantes podem permanecer lá por até 200 dias divididos pelo número de criaturas presentes (arredondado para baixo).\n\nQuando o tempo acaba ou você realiza uma ação de Magia para encerrar o efeito, todos os visitantes reaparecem no local que ocupavam quando você ativou o bastão ou no espaço desocupado mais próximo desse local. Depois de usada, esta propriedade não pode ser usada novamente até que se passem 10 dias."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3173": {
+    "_en": "Rope of Climbing",
+    "names": {
+      "es": "Cuerda de escalada",
+      "pt": "Corda de Escalada"
+    },
+    "descriptions": {
+      "es": "Esta cuerda de 18 m de largo puede sostener hasta 1.500 kg. Mientras sostenés un extremo de la cuerda, podés hacer una acción de Magia para ordenarle al otro extremo que se anime y se mueva hacia un destino que elijas, como máximo a la longitud de la cuerda de distancia de vos. Ese extremo se mueve 3 m en el turno en que le das la orden por primera vez y 3 m al inicio de cada uno de tus turnos siguientes, hasta que llega a su destino o hasta que le digas que se detenga. También podés ordenarle a la cuerda que se ate con firmeza a un objeto o que se desate, que se anude o se desanude, o que se enrolle para llevarla.\n\nSi le ordenás a la cuerda que se anude, aparecen grandes nudos cada 30 cm a lo largo de la cuerda. Mientras está anudada, la cuerda se acorta hasta medir 15 m y da ventaja en las pruebas de atributo que se hagan para trepar usando la cuerda.\n\nLa cuerda tiene CA 20, 20 PG e inmunidad al daño de veneno y psíquico. Recupera 1 punto de golpe cada 5 minutos mientras tenga al menos 1 punto de golpe. Si los puntos de golpe de la cuerda bajan a 0, se destruye.",
+      "pt": "Esta corda de 18 m de comprimento pode sustentar até 1.500 kg. Enquanto segurar uma ponta da corda, você pode realizar uma ação de Magia para ordenar que a outra ponta ganhe vida e se mova em direção a um destino à sua escolha, no máximo à distância do comprimento da corda. Essa ponta se move 3 m no turno em que você dá a ordem pela primeira vez e 3 m no início de cada um dos seus turnos seguintes, até chegar ao destino ou até você mandar que pare. Você também pode mandar a corda se prender firmemente a um objeto ou se soltar, dar nós em si mesma ou desatá-los, ou se enrolar para ser carregada.\n\nSe você mandar a corda dar nós, grandes nós aparecem a cada 30 cm ao longo dela. Enquanto estiver com nós, a corda encolhe para 15 m de comprimento e concede vantagem em testes de atributo feitos para escalar usando a corda.\n\nA corda tem CA 20, 20 PV e imunidade a dano de veneno e psíquico. Ela recupera 1 ponto de vida a cada 5 minutos, desde que tenha pelo menos 1 ponto de vida. Se a corda cair a 0 pontos de vida, ela é destruída."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3174": {
+    "_en": "Rope of Entanglement",
+    "names": {
+      "es": "Cuerda enredadora",
+      "pt": "Corda do Enredamento"
+    },
+    "descriptions": {
+      "es": "Esta cuerda mide 9 m de largo. Mientras sostenés un extremo de la cuerda, podés hacer una acción de Magia para ordenarle al otro extremo que salga disparado y enrede a una criatura que puedas ver a 6 m o menos de vos. El objetivo tiene que superar una tirada de salvación de Destreza CD 15 o queda apresado. Podés liberar al objetivo soltando tu extremo de la cuerda (lo que hace que la cuerda se enrolle en el espacio del objetivo) o usando una acción adicional para repetir la orden (lo que hace que la cuerda se enrolle en tu mano).\n\nUn objetivo apresado por la cuerda puede usar una acción para hacer, a su elección, una prueba de Fuerza (Atletismo) o de Destreza (Acrobacias) CD 15. Si la supera, el objetivo deja de estar apresado por la cuerda. Si todavía sostenés la cuerda cuando un objetivo se escapa, podés usar una reacción para ordenarle a la cuerda que se enrolle en tu mano; si no, la cuerda se enrolla en el espacio del objetivo.\n\nLa cuerda tiene CA 20, 20 PG e inmunidad al daño de veneno y psíquico. Recupera 1 punto de golpe cada 5 minutos mientras tenga al menos 1 punto de golpe. Si los puntos de golpe de la cuerda bajan a 0, se destruye.",
+      "pt": "Esta corda tem 9 m de comprimento. Enquanto segurar uma ponta da corda, você pode realizar uma ação de Magia para ordenar que a outra ponta dispare para a frente e enrede uma criatura que você possa ver a até 6 m de você. O alvo deve passar em um teste de resistência de Destreza CD 15 ou fica com a condição impedido. Você pode libertar o alvo soltando a sua ponta da corda (o que faz a corda se enrolar no espaço do alvo) ou usando uma ação bônus para repetir a ordem (o que faz a corda se enrolar na sua mão).\n\nUm alvo impedido pela corda pode realizar uma ação para fazer, à escolha dele, um teste de Força (Atletismo) ou de Destreza (Acrobacia) CD 15. Se passar, o alvo deixa de estar impedido pela corda. Se você ainda estiver segurando a corda quando um alvo escapar dela, pode usar uma reação para ordenar que a corda se enrole na sua mão; caso contrário, a corda se enrola no espaço do alvo.\n\nA corda tem CA 20, 20 PV e imunidade a dano de veneno e psíquico. Ela recupera 1 ponto de vida a cada 5 minutos, desde que tenha pelo menos 1 ponto de vida. Se a corda cair a 0 pontos de vida, ela é destruída."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3175": {
+    "_en": "Scarab of Protection",
+    "names": {
+      "es": "Escarabajo protector",
+      "pt": "Escaravelho de Proteção"
+    },
+    "descriptions": {
+      "es": "Este medallón con forma de escarabajo ofrece tres beneficios mientras lo llevás encima.\n\nDefensa. Obtenés un bonificador de +1 a la clase de armadura.\n\nPreservación. El escarabajo tiene 12 cargas. Si fallás una tirada de salvación contra un conjuro de nigromancia o un efecto dañino que provenga de un muerto viviente, podés usar una reacción para gastar 1 carga y convertir la tirada fallida en un éxito. El escarabajo se deshace en polvo y se destruye cuando se gasta su última carga.\n\nResistencia a conjuros. Tenés ventaja en las tiradas de salvación contra conjuros.",
+      "pt": "Este medalhão em forma de besouro oferece três benefícios enquanto estiver com você.\n\nDefesa. Você recebe um bônus de +1 na Classe de Armadura.\n\nPreservação. O escaravelho tem 12 cargas. Se você falhar em um teste de resistência contra uma magia de necromancia ou um efeito nocivo originado de um morto-vivo, pode usar uma reação para gastar 1 carga e transformar a falha em um sucesso. O escaravelho se desfaz em pó e é destruído quando sua última carga é gasta.\n\nResistência a Magia. Você tem vantagem em testes de resistência contra magias."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3176": {
+    "_en": "Scimitar of Speed",
+    "names": {
+      "es": "Cimitarra de velocidad",
+      "pt": "Cimitarra da Velocidade"
+    },
+    "descriptions": {
+      "es": "Obtenés un bonificador de +2 a las tiradas de ataque y de daño que hagas con esta arma mágica. Además, podés hacer un ataque con ella como acción adicional en cada uno de tus turnos.",
+      "pt": "Você recebe um bônus de +2 nas jogadas de ataque e de dano feitas com esta arma mágica. Além disso, você pode fazer um ataque com ela como uma ação bônus em cada um dos seus turnos."
+    },
+    "base_item": {
+      "es": "Cimitarra",
+      "pt": "Cimitarra"
+    },
+    "attunement_by": null
+  },
+  "3177": {
+    "_en": "Sending Stones",
+    "names": {
+      "es": "Piedras mensajeras",
+      "pt": "Pedras de Mensagem"
+    },
+    "descriptions": {
+      "es": "Las piedras mensajeras vienen en pares, y cada piedra está tallada para que coincida con la otra, de modo que es fácil reconocer la pareja. Mientras tocás una piedra, podés lanzar con ella el conjuro Recado. El objetivo es quien lleve la otra piedra. Si ninguna criatura lleva la otra piedra, lo sabés en cuanto usás la piedra, y no lanzás el conjuro.\n\nUna vez que se lanza Recado con cualquiera de las dos piedras, las piedras no se pueden volver a usar hasta el siguiente amanecer. Si una de las piedras de un par se destruye, la otra deja de ser mágica.",
+      "pt": "Pedras de mensagem vêm em pares, com cada pedra entalhada para combinar com a outra, de modo que o par seja facilmente reconhecido. Enquanto tocar uma das pedras, você pode conjurar Enviar Mensagem a partir dela. O alvo é o portador da outra pedra. Se nenhuma criatura estiver com a outra pedra, você fica sabendo disso assim que usa a pedra, e não conjura a magia.\n\nDepois que Enviar Mensagem é conjurada com qualquer uma das pedras, as pedras não podem ser usadas novamente até o próximo amanhecer. Se uma das pedras de um par for destruída, a outra deixa de ser mágica."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3178": {
+    "_en": "Sentinel Shield",
+    "names": {
+      "es": "Escudo centinela",
+      "pt": "Escudo Sentinela"
+    },
+    "descriptions": {
+      "es": "Mientras sostenés este escudo, tenés ventaja en las tiradas de iniciativa y en las pruebas de Sabiduría (Percepción). En el escudo está estampado el símbolo de un ojo.",
+      "pt": "Enquanto segurar este escudo, você tem vantagem em jogadas de iniciativa e em testes de Sabedoria (Percepção). O escudo é decorado com o símbolo de um olho."
+    },
+    "base_item": {
+      "es": "Escudo",
+      "pt": "Escudo"
+    },
+    "attunement_by": null
+  },
+  "3179": {
+    "_en": "Shield +1/+2/+3",
+    "names": {
+      "es": "Escudo +1/+2/+3",
+      "pt": "Escudo +1/+2/+3"
+    },
+    "descriptions": {
+      "es": "Infrecuente (+1), raro (+2) o muy raro (+3).\n\nMientras sostenés este escudo, tenés un bonificador a la clase de armadura que depende de la rareza del escudo, además del bonificador normal del escudo a la CA.",
+      "pt": "Incomum (+1), raro (+2) ou muito raro (+3).\n\nEnquanto segurar este escudo, você recebe um bônus na Classe de Armadura determinado pela raridade do escudo, além do bônus normal do escudo na CA."
+    },
+    "base_item": {
+      "es": "Escudo",
+      "pt": "Escudo"
+    },
+    "attunement_by": null
+  },
+  "3180": {
+    "_en": "Shield of Missile Attraction",
+    "names": {
+      "es": "Escudo de atraer proyectiles",
+      "pt": "Escudo de Atrair Projéteis"
+    },
+    "descriptions": {
+      "es": "Mientras sostenés este escudo, tenés resistencia al daño de los ataques hechos con armas a distancia.\n\nMaldición. Este escudo está maldito. Sintonizarte con él te maldice hasta que seas objetivo de un conjuro Levantar maldición o de una magia similar. Quitarte el escudo no pone fin a la maldición. Cada vez que un ataque con un arma a distancia tiene como objetivo a una criatura que esté a 3 m o menos de vos, la maldición hace que vos pases a ser el objetivo.",
+      "pt": "Enquanto segurar este escudo, você tem resistência a dano de ataques feitos com armas à distância.\n\nMaldição. Este escudo é amaldiçoado. Sintonizar-se com ele amaldiçoa você até que seja alvo de uma magia Remover Maldição ou de magia semelhante. Remover o escudo não encerra a maldição sobre você. Sempre que um ataque com uma arma à distância tiver como alvo uma criatura a até 3 m de você, a maldição faz com que você se torne o alvo no lugar dela."
+    },
+    "base_item": {
+      "es": "Escudo",
+      "pt": "Escudo"
+    },
+    "attunement_by": null
+  },
+  "3181": {
+    "_en": "Shield of the Cavalier",
+    "names": {
+      "es": "Escudo del caballero",
+      "pt": "Escudo do Cavaleiro"
+    },
+    "descriptions": {
+      "es": "Mientras sostenés este escudo, tenés un bonificador de +2 a la clase de armadura. Este bonificador se suma al bonificador normal del escudo a la CA.\n\nEl escudo tiene las siguientes propiedades adicionales, que podés usar mientras lo sostenés.\n\nEmbestida contundente. Cuando hacés la acción de Ataque, podés hacer una de las tiradas de ataque con el escudo contra un objetivo que esté a 1,5 m o menos de vos. Aplicá tu bonificador de competencia y tu modificador de Fuerza a la tirada de ataque. Si impacta, el escudo le inflige al objetivo daño de fuerza igual a 2d6 + 2 más tu modificador de Fuerza y, si el objetivo es una criatura, podés empujarla hasta 3 m en línea recta para alejarla de vos. Si la criatura es de tu tamaño o más pequeña, también podés tirarla al suelo y dejarla derribada.\n\nCampo protector. Como reacción, cuando vos o un aliado que puedas ver a 1,5 m o menos de vos sean objetivo de un ataque o hagan una tirada de salvación contra un área de efecto, podés usar el escudo para crear una emanación inmóvil de 1,5 m que se origina en vos. Cuando aparece la emanación, cualquier criatura u objeto que no esté contenido por completo dentro de ella es empujado a los espacios desocupados más cercanos fuera de ella. El ataque o el área de efecto que desencadenó la reacción no tiene efecto sobre las criaturas y los objetos que están dentro de la emanación, que dura mientras mantengas la concentración, hasta 1 minuto. Nada puede entrar en la emanación ni salir de ella. Una criatura u objeto que esté dentro de la emanación no puede sufrir daño de ataques o efectos que se originen afuera, ni una criatura que esté dentro de la emanación puede dañar nada que esté afuera. Una vez usada, esta propiedad no se puede volver a usar hasta el siguiente amanecer.",
+      "pt": "Enquanto segurar este escudo, você recebe um bônus de +2 na Classe de Armadura. Este bônus se soma ao bônus normal do escudo na CA.\n\nO escudo tem as seguintes propriedades adicionais, que você pode usar enquanto o segura.\n\nPancada Vigorosa. Quando você realiza a ação de Ataque, pode fazer uma das jogadas de ataque usando o escudo contra um alvo a até 1,5 m de você. Aplique seu bônus de proficiência e seu modificador de Força à jogada de ataque. Se acertar, o escudo causa ao alvo dano de energia igual a 2d6 + 2 mais seu modificador de Força e, se o alvo for uma criatura, você pode empurrá-la até 3 m diretamente para longe de você. Se a criatura for do seu tamanho ou menor, você também pode derrubá-la, deixando-a com a condição caído.\n\nCampo Protetor. Como uma reação, quando você ou um aliado que você possa ver a até 1,5 m de você for alvo de um ataque ou fizer um teste de resistência contra uma área de efeito, você pode usar o escudo para criar uma emanação imóvel de 1,5 m originada em você. Quando a emanação aparece, quaisquer criaturas ou objetos que não estejam totalmente contidos nela são empurrados para os espaços desocupados mais próximos fora dela. O ataque ou a área de efeito que desencadeou a reação não tem efeito sobre criaturas e objetos dentro da emanação, que dura enquanto você mantiver a concentração, até 1 minuto. Nada pode entrar na emanação nem sair dela. Uma criatura ou um objeto dentro da emanação não pode sofrer dano de ataques ou efeitos originados de fora, nem uma criatura dentro da emanação pode causar dano a nada fora dela. Depois de usada, esta propriedade não pode ser usada novamente até o próximo amanhecer."
+    },
+    "base_item": {
+      "es": "Escudo",
+      "pt": "Escudo"
+    },
+    "attunement_by": null
+  },
+  "3182": {
+    "_en": "Slippers of Spider Climbing",
+    "names": {
+      "es": "Babuchas de trepar cual arácnido",
+      "pt": "Sapatilhas de Escalada Aranha"
+    },
+    "descriptions": {
+      "es": "Mientras llevás puesto este calzado liviano, podés moverte hacia arriba, hacia abajo y de lado por superficies verticales, y también por los techos, con las manos libres. Tenés una velocidad de trepar igual a tu velocidad. Sin embargo, las babuchas no te permiten moverte así sobre una superficie resbaladiza, como una cubierta de hielo o de aceite.",
+      "pt": "Enquanto calçar estes sapatos leves, você pode se mover para cima, para baixo e de um lado para o outro em superfícies verticais e pelo teto, deixando as mãos livres. Você tem um deslocamento de escalada igual ao seu deslocamento. No entanto, as sapatilhas não permitem que você se mova dessa forma em uma superfície escorregadia, como uma coberta de gelo ou de óleo."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3183": {
+    "_en": "Sovereign Glue",
+    "names": {
+      "es": "Pegamento soberano",
+      "pt": "Cola Soberana"
+    },
+    "descriptions": {
+      "es": "Esta sustancia viscosa de color blanco lechoso puede crear una unión adhesiva permanente entre dos objetos cualesquiera. Tiene que guardarse en un frasco o una botella cuyo interior se haya recubierto con aceite escurridizo. Cuando se encuentra, un recipiente contiene 1d6 + 1 onzas (unos 30 ml cada una).\n\nUna onza de pegamento alcanza para cubrir una superficie de 30 cm de lado. Aplicar una onza de pegamento soberano requiere una acción de Usar, y el pegamento aplicado tarda 1 minuto en fraguar. Una vez que fraguó, la unión que crea solo se puede romper aplicando disolvente universal o aceite de etereidad, o con un conjuro Deseo.",
+      "pt": "Esta substância viscosa, de um branco leitoso, pode formar uma ligação adesiva permanente entre dois objetos quaisquer. Ela deve ser guardada em um pote ou frasco com o interior revestido de óleo escorregadio. Quando encontrado, um recipiente contém 1d6 + 1 onças (cerca de 30 ml cada).\n\nUma onça de cola pode cobrir uma superfície de 30 cm de lado. Aplicar uma onça de cola soberana exige uma ação de Usar, e a cola aplicada leva 1 minuto para secar. Depois disso, a ligação que ela cria só pode ser rompida com a aplicação de solvente universal ou de óleo de etereidade, ou com uma magia Desejo."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3184": {
+    "_en": "Spellguard Shield",
+    "names": {
+      "es": "Escudo de guarda contra conjuros",
+      "pt": "Escudo de Proteção contra Magia"
+    },
+    "descriptions": {
+      "es": "Mientras sostenés este escudo, tenés ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos, y las tiradas de ataque de conjuro tienen desventaja contra vos.",
+      "pt": "Enquanto segurar este escudo, você tem vantagem em testes de resistência contra magias e outros efeitos mágicos, e jogadas de ataque mágico têm desvantagem contra você."
+    },
+    "base_item": {
+      "es": "Escudo",
+      "pt": "Escudo"
+    },
+    "attunement_by": null
+  },
+  "3185": {
+    "_en": "Spell Scroll",
+    "names": {
+      "es": "Pergamino de conjuro",
+      "pt": "Pergaminho de Magia"
+    },
+    "descriptions": {
+      "es": "Rareza variable.\n\nUn pergamino de conjuro contiene las palabras de un solo conjuro, escritas en un código místico. Si el conjuro está en tu lista de conjuros, podés leer el pergamino y lanzar su conjuro sin componentes materiales. Si no, el pergamino es ininteligible. Lanzar el conjuro leyendo el pergamino requiere el tiempo de lanzamiento normal del conjuro. Una vez lanzado el conjuro, el pergamino se deshace en polvo. Si el lanzamiento se interrumpe, el pergamino no se pierde.\n\nSi el conjuro está en tu lista de conjuros pero es de un nivel superior al que normalmente podés lanzar, hacés una prueba de atributo usando tu aptitud mágica para determinar si lanzás el conjuro. La CD es igual a 10 más el nivel del conjuro. Si fallás la prueba, el conjuro desaparece del pergamino sin ningún otro efecto.\n\nEl nivel del conjuro del pergamino determina la CD de salvación y el bonificador de ataque del conjuro, además de la rareza del pergamino, como se muestra en la tabla siguiente.\n\n| Nivel del conjuro | Rareza | CD de salvación | Bonificador de ataque |\n| --- | --- | --- | --- |\n| Truco | Común | 13 | +5 |\n| 1 | Común | 13 | +5 |\n| 2 | Infrecuente | 13 | +5 |\n| 3 | Infrecuente | 15 | +7 |\n| 4 | Raro | 15 | +7 |\n| 5 | Raro | 17 | +9 |\n| 6 | Muy raro | 17 | +9 |\n| 7 | Muy raro | 18 | +10 |\n| 8 | Muy raro | 18 | +10 |\n| 9 | Legendario | 19 | +11 |\n\nCopiar un pergamino en un libro de conjuros. Un conjuro de mago que esté en un pergamino de conjuro se puede copiar en un libro de conjuros. Cuando un conjuro se copia de este modo, quien lo copia tiene que superar una prueba de Inteligencia (Conocimiento arcano) con una CD igual a 10 más el nivel del conjuro. Si la supera, el conjuro se copia. Tanto si supera la prueba como si la falla, el pergamino de conjuro se destruye.",
+      "pt": "Raridade variável.\n\nUm pergaminho de magia contém as palavras de uma única magia, escritas em uma cifra mística. Se a magia estiver na sua lista de magias, você pode ler o pergaminho e conjurar a magia dele sem componentes materiais. Caso contrário, o pergaminho é ininteligível. Conjurar a magia lendo o pergaminho exige o tempo de conjuração normal da magia. Depois que a magia é conjurada, o pergaminho se desfaz em pó. Se a conjuração for interrompida, o pergaminho não é perdido.\n\nSe a magia estiver na sua lista de magias, mas for de um nível superior ao que você normalmente consegue conjurar, você faz um teste de atributo usando sua atributo de conjuração para determinar se conjura a magia. A CD é igual a 10 mais o nível da magia. Se falhar no teste, a magia desaparece do pergaminho sem nenhum outro efeito.\n\nO nível da magia no pergaminho determina a CD de resistência e o bônus de ataque da magia, além da raridade do pergaminho, como mostra a tabela a seguir.\n\n| Nível da Magia | Raridade | CD de Resistência | Bônus de Ataque |\n| --- | --- | --- | --- |\n| Truque | Comum | 13 | +5 |\n| 1 | Comum | 13 | +5 |\n| 2 | Incomum | 13 | +5 |\n| 3 | Incomum | 15 | +7 |\n| 4 | Raro | 15 | +7 |\n| 5 | Raro | 17 | +9 |\n| 6 | Muito raro | 17 | +9 |\n| 7 | Muito raro | 18 | +10 |\n| 8 | Muito raro | 18 | +10 |\n| 9 | Lendário | 19 | +11 |\n\nCopiar um Pergaminho em um Grimório. Uma magia de mago em um pergaminho de magia pode ser copiada em um grimório. Quando uma magia é copiada dessa forma, quem a copia deve passar em um teste de Inteligência (Arcanismo) com CD igual a 10 mais o nível da magia. Se passar, a magia é copiada. Passando ou falhando no teste, o pergaminho de magia é destruído."
+    },
+    "base_item": null,
+    "attunement_by": null
+  }
+}

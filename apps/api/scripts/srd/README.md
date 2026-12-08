@@ -1,6 +1,6 @@
 # Conjuros, dotes y herbolario de la SRD
 
-Arman `seeds/spells.json`, `seeds/feats.json` y `seeds/herbs.json` desde los PDF oficiales de Wizards of the Coast, publicados bajo
+Arman `seeds/spells.json`, `seeds/feats.json`, `seeds/herbs.json` y `seeds/forge.json` desde los PDF oficiales de Wizards of the Coast, publicados bajo
 CC-BY-4.0. La atribución está en el pie de la web.
 
 - SRD 5.2.1 en inglés: https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf
@@ -103,3 +103,120 @@ Son 40 entradas (`docs/specs/herbarium.md`):
   cada traducción tenga los mismos párrafos, dados y CD que el inglés, sin palabras en inglés ni pies; y que ningún
   nombre tenga `,`, `;` ni saltos de línea, porque el equipo de la hoja se separa con esos. Si algo no cierra, no
   escribe.
+
+## Forja
+
+Desde `apps/api`, con `uv run`, porque el script valida con los modelos de la API (`catalog/models.py`):
+
+```sh
+uv run python scripts/srd/build_forge_seed.py --dump gear > gear.en.json   # el inglés de un lote, para traducir
+uv run python scripts/srd/build_forge_seed.py --check gear                 # valida forge_texts/gear.json
+uv run python scripts/srd/build_forge_seed.py --en-only                    # seeds/forge.json provisorio, solo en inglés
+uv run python scripts/srd/build_forge_seed.py                              # valida todo y escribe seeds/forge.json
+pnpm --filter @repo/api db:seed
+```
+
+`--en-text` cambia la ruta de `en.txt` (por defecto, `C:/tmp/srd/en.txt`). Son 517 entradas (`docs/specs/forge.md`):
+
+| Pestaña (`category`) | Secciones | Ids |
+| --- | --- | --- |
+| Armas (`weapon`) | 10 `simple_melee`, 4 `simple_ranged`, 18 `martial_melee`, 6 `martial_ranged` | 1001–1038, en el orden de la tabla Weapons |
+| Armaduras (`armor`) | 3 `light`, 5 `medium`, 4 `heavy`, 1 `shield` | 2001–2013, en el orden de la tabla Armor |
+| Objetos mágicos (`magic`) | 234, sin pociones | 3001+, de `forge_magic.py` |
+| Baratijas (`trinket`) | 100 `trinket` | 4001–4100: 4000 más la tirada del d100 (el 00 es 4100) |
+| Objetos no mágicos (`gear`) | 65 `adventuring_gear`, 5 `ammunition`, 4 `focus`, 7 `pack`, 25 `tool`, 8 `mount`, 11 `vehicle`, 7 `ship` | 5001+, ver abajo |
+
+**Los ids no cambian nunca:** los personajes los guardan (`{"forge": 1019}`). Una entrada nueva toma un id libre al
+final de su bloque; ninguna se renumera.
+
+### `forge_equipment.tsv`
+
+Una fila por entrada que no es mágica. Las columnas:
+
+- `id`, `lot` (el lote de traducción), `category`, `section` y `en` (el nombre en inglés, ya sin comas).
+- `cost` y `weight`, escritos como en el PDF («1,500 GP», «1/4 lb.», «58½ lb.», «Varies», «—»). El script los pasa a
+  `cost_cp` (1 po = 100 pc) y `weight_lb`; «Varies» y «—» quedan en null.
+- `srd`: el nombre en el PDF cuando no es el de `en` («Bottle, Glass»). En las baratijas, la frase de la tabla, que es
+  su descripción.
+- `data`: lo que la tabla del PDF dice de la entrada, con sus columnas separadas por ` | `.
+  - En las armas, «daño | propiedades | dominio»: `1d8 Piercing | Ammunition (Range 80/320; Bolt), Loading, Two-Handed | Slow`.
+  - En las armaduras, «CA | Fuerza | sigilo»: `16 | Str 13 | Disadvantage`.
+  - En las monturas, la capacidad de carga.
+  - En los barcos, «velocidad | tripulación | pasajeros | carga | CA | PG | umbral de daño».
+- `rules_id`: la clave de `WEAPONS` o `ARMOR` (`packages/rules/src/tables.ts`), solo si la entrada está ahí (columna «en
+  `WEAPONS`/`ARMOR`» del glosario). El escudo no lleva.
+
+Las tablas salen desordenadas de `pdftotext`: el TSV las escribe a mano y el script las compara, columna por columna,
+con los bloques del PDF (nombres, daño, propiedades, dominio, CA, Fuerza, sigilo, peso y precio). Las 34 primeras
+baratijas salen numeradas; las otras 66, pegadas en dos bloques, y se comparan enteras.
+
+**Los ids de los objetos no mágicos** dejan huecos para sumar después:
+
+| Sección | Ids | Orden |
+| --- | --- | --- |
+| `adventuring_gear` | 5001–5065 | El de la tabla Adventuring Gear (alfabético, con el nombre del PDF) |
+| `ammunition` | 5201–5205 | El de la tabla Ammunition |
+| `focus` | 5251–5254 | El de la tabla Adventuring Gear |
+| `pack` | 5301–5307 | El de la tabla Adventuring Gear |
+| `tool` | 5401–5425 | El del PDF: los 17 de artesano y los 8 de «Other Tools» |
+| `mount` | 5601–5608 | El de la tabla Mounts and Other Animals |
+| `vehicle` | 5701–5711 | El de la tabla Tack, Harness, and Drawn Vehicles; la barda (Barding) al final |
+| `ship` | 5801–5807 | El de la tabla Airborne and Waterborne Vehicles |
+
+Decisiones:
+
+- **Nombres sin coma:** «Bottle, Glass» → Glass Bottle; «Case, Crossbow Bolt» → Crossbow Bolt Case; «Case, Map or
+  Scroll» → Map or Scroll Case; «Clothes, Fine» → Fine Clothes; «Clothes, Traveler's» → Traveler's Clothes;
+  «Lantern, Bullseye» → Bullseye Lantern; «Lantern, Hooded» → Hooded Lantern; «Pot, Iron» → Iron Pot; «Ram,
+  Portable» → Portable Ram; «Spikes, Iron» → Iron Spikes; «Bullets, Firearm» → Firearm Bullets; «Bullets, Sling» →
+  Sling Bullets; «Horse, Draft» → Draft Horse; «Horse, Riding» → Riding Horse. Son los nombres que la propia SRD usa
+  en sus textos. «Feed per day» y «Stabling per day» quedan como Feed (per day) y Stabling (per day).
+- **Afuera:** Antitoxin, Basic Poison y Potion of Healing están en el herbolario; Spell Scroll va en los mágicos.
+- **Munición:** una entrada por tipo, con el precio y el peso del lote. La descripción dice la cantidad y el estuche.
+- **Focos:** Arcane Focus, Druidic Focus y Holy Symbol son una tarjeta cada uno, con sus variantes en una tabla
+  Markdown (escrita a mano en `FOCUS_VARIANTS` y comparada con el PDF). Component Pouch también va en `focus`.
+- **Herramientas:** la descripción tiene «Ability», «Utilize», «Craft» y «Variants», un párrafo cada uno; el peso va
+  en `weight_lb`. Gaming Set y Musical Instrument son una tarjeta cada una, con sus variantes en «Variants».
+- **Monturas:** una tabla Markdown con tamaño, CA, PG y velocidad (de su bloque en Monsters) y capacidad de carga.
+- **Arreos y vehículos:** las tres sillas de montar van separadas (tienen precio y regla propios), con su frase de
+  «Saddles». Los vehículos de tiro llevan la regla de carga de «Mounts and Cargo». La barda (Barding) es una entrada
+  con precio y peso variables. La comida y el establo por día no tienen descripción.
+- **Barcos:** una tabla Markdown con sus datos y las notas de «Speed» y «Crew» que les tocan. El bote de remos pesa
+  100 lb., como dice el texto.
+- **Baratijas:** un nombre corto propio en inglés (de 2 a 5 palabras, sin `,` ni `;`), y la frase de la SRD como
+  descripción.
+- **Errores de `pdftotext`** que se corrigen en los textos: «11/2 pints» (1½), «10-footsquare» y «15foot».
+- **Las armas y armaduras no tienen descripción:** sus datos van en `stats`.
+
+### Mágicos
+
+`forge_magic.py` (`magic_entries(en_text)`), `forge_magic.tsv` y `forge_magic_tables.py` dan los 234 objetos mágicos
+con sus ids, lotes, rareza y sintonización. Si `forge_magic` no está o falla, `--dump`, `--check` y `--en-only` siguen
+sin mágicos y lo avisan; el seed completo no se escribe.
+
+### `forge_texts/<lote>.json`
+
+Los textos en español y portugués, un archivo por lote: `weapons-armor-tools` (armas, armaduras y herramientas),
+`gear` (el resto de los objetos no mágicos), `trinkets` y `magic-1` a `magic-5`. La clave es el id:
+
+```json
+{ "1019": { "_en": "Greatsword", "names": { "es": "Espadón", "pt": "Espada Grande" }, "descriptions": null } }
+```
+
+- `descriptions`, `base_item` y `attunement_by` llevan `{ "es", "pt" }` cuando el inglés tiene texto, y null cuando
+  no. Las dos últimas pueden faltar fuera de los mágicos.
+- Párrafos separados por una línea en blanco; las tablas en Markdown, con las mismas filas.
+- Mismos criterios que los conjuros: voseo, `docs/glossary.md`, metros y kg, po/pp/pc.
+
+**Lo que revisa `--check`** (y el modo completo, para todos los lotes):
+
+- Que estén todos los ids del lote, sin sobrantes, y que `_en` coincida con el nombre en inglés (atrapa ids corridos).
+- Nombres en es y pt: no vacíos, sin `,`, `;` ni saltos de línea, sin repetidos dentro de la Forja (contra los lotes
+  que ya estén) y distintos de los de `seeds/herbs.json`.
+- Cada texto contra el inglés: los mismos párrafos, dados (`1d8`), CD, bonos `+N` y filas de tabla; sin `feet`,
+  `foot`, `ft`, `lb`, `pound`, «pies» ni «libras»; sin palabras en inglés sueltas. El tuteo en español es un aviso.
+
+**El seed:** cada fila lleva `id`, `category`, `section`, `names`, `descriptions`, `base_item`, `attunement_by`,
+`cost_cp`, `weight_lb`, `rarity`, `attunement`, `stats` y `source` (`srd-5.2`), en ese orden y todas con las mismas
+claves, porque `_upsert` toma las columnas de la primera. `stats` pasa por `validate_forge_stats` y la sección tiene
+que ser de su categoría. Si algo falla, no escribe nada.

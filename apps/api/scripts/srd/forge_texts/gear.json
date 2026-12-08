@@ -1,0 +1,1173 @@
+{
+  "5001": {
+    "_en": "Acid",
+    "names": {
+      "es": "Ácido",
+      "pt": "Ácido"
+    },
+    "descriptions": {
+      "es": "Cuando hacés la acción de Ataque, podés reemplazar uno de tus ataques por lanzar un vial de ácido. Elegí como objetivo una criatura u objeto que puedas ver a 6 m o menos de vos. El objetivo tiene que superar una tirada de salvación de Destreza (CD 8 más tu modificador de Destreza y tu bonificador de competencia) o sufre 2d6 de daño de ácido.",
+      "pt": "Quando você realiza a ação de Ataque, pode substituir um de seus ataques pelo arremesso de uma ampola de ácido. Escolha como alvo uma criatura ou objeto que você possa ver a até 6 m de você. O alvo precisa passar em um teste de resistência de Destreza (CD 8 mais seu modificador de Destreza e seu bônus de proficiência) ou sofre 2d6 de dano de ácido."
+    }
+  },
+  "5002": {
+    "_en": "Alchemist's Fire",
+    "names": {
+      "es": "Fuego de alquimista",
+      "pt": "Fogo Alquímico"
+    },
+    "descriptions": {
+      "es": "Cuando hacés la acción de Ataque, podés reemplazar uno de tus ataques por lanzar un frasco de fuego de alquimista. Elegí como objetivo una criatura u objeto que puedas ver a 6 m o menos de vos. El objetivo tiene que superar una tirada de salvación de Destreza (CD 8 más tu modificador de Destreza y tu bonificador de competencia) o sufre 1d4 de daño de fuego y empieza a arder (consultá el «Glosario de reglas»).",
+      "pt": "Quando você realiza a ação de Ataque, pode substituir um de seus ataques pelo arremesso de um frasco de fogo alquímico. Escolha como alvo uma criatura ou objeto que você possa ver a até 6 m de você. O alvo precisa passar em um teste de resistência de Destreza (CD 8 mais seu modificador de Destreza e seu bônus de proficiência) ou sofre 1d4 de dano de fogo e começa a queimar (veja o «Glossário de Regras»)."
+    }
+  },
+  "5003": {
+    "_en": "Backpack",
+    "names": {
+      "es": "Mochila",
+      "pt": "Mochila"
+    },
+    "descriptions": {
+      "es": "Una mochila puede contener hasta 15 kg en 0,03 m³. También puede servir como alforja.",
+      "pt": "Uma mochila comporta até 15 kg em 0,03 m³. Também pode servir como alforje."
+    }
+  },
+  "5004": {
+    "_en": "Ball Bearings",
+    "names": {
+      "es": "Bolas de metal",
+      "pt": "Rolamentos"
+    },
+    "descriptions": {
+      "es": "Con la acción de Usar, podés derramar las bolas de metal de su bolsa. Se esparcen y cubren un área cuadrada y nivelada de 3 m de lado a 3 m o menos de vos. Una criatura que entra en esta área por primera vez en un turno tiene que superar una tirada de salvación de Destreza CD 10 o queda derribada. Recoger las bolas de metal lleva 10 minutos.",
+      "pt": "Com a ação de Usar, você pode espalhar os rolamentos de sua algibeira. Eles cobrem uma área quadrada e plana de 3 m de lado a até 3 m de você. Uma criatura que entre nessa área pela primeira vez em um turno precisa passar em um teste de resistência de Destreza CD 10 ou fica caída. Recolher os rolamentos leva 10 minutos."
+    }
+  },
+  "5005": {
+    "_en": "Barrel",
+    "names": {
+      "es": "Barril",
+      "pt": "Barril"
+    },
+    "descriptions": {
+      "es": "Un barril puede contener hasta 160 l de líquido o hasta 0,12 m³ de sólidos.",
+      "pt": "Um barril comporta até 160 l de líquido ou até 0,12 m³ de mercadorias secas."
+    }
+  },
+  "5006": {
+    "_en": "Basket",
+    "names": {
+      "es": "Cesta",
+      "pt": "Cesto"
+    },
+    "descriptions": {
+      "es": "Una cesta puede contener hasta 20 kg en 0,06 m³.",
+      "pt": "Um cesto comporta até 20 kg em 0,06 m³."
+    }
+  },
+  "5007": {
+    "_en": "Bedroll",
+    "names": {
+      "es": "Petate",
+      "pt": "Saco de Dormir"
+    },
+    "descriptions": {
+      "es": "En un petate puede dormir una criatura Pequeña o Mediana. Mientras estás en un petate, superás automáticamente las tiradas de salvación contra el frío extremo (consultá la «Caja de herramientas de juego»).",
+      "pt": "Um saco de dormir acomoda uma criatura Pequena ou Média. Enquanto estiver em um saco de dormir, você passa automaticamente nos testes de resistência contra frio extremo (veja a «Caixa de Ferramentas de Jogo»)."
+    }
+  },
+  "5008": {
+    "_en": "Bell",
+    "names": {
+      "es": "Campana",
+      "pt": "Sino"
+    },
+    "descriptions": {
+      "es": "Si la hacés sonar con la acción de Usar, una campana produce un sonido que se oye hasta a 18 m de distancia.",
+      "pt": "Ao ser tocado com a ação de Usar, um sino produz um som que pode ser ouvido a até 18 m de distância."
+    }
+  },
+  "5009": {
+    "_en": "Blanket",
+    "names": {
+      "es": "Manta",
+      "pt": "Cobertor"
+    },
+    "descriptions": {
+      "es": "Mientras estás envuelto en una manta, tenés ventaja en las tiradas de salvación contra el frío extremo (consultá la «Caja de herramientas de juego»).",
+      "pt": "Enquanto estiver enrolado em um cobertor, você tem vantagem em testes de resistência contra frio extremo (veja a «Caixa de Ferramentas de Jogo»)."
+    }
+  },
+  "5010": {
+    "_en": "Block and Tackle",
+    "names": {
+      "es": "Polipasto",
+      "pt": "Roldana"
+    },
+    "descriptions": {
+      "es": "Un polipasto te permite alzar hasta cuatro veces el peso que podés levantar normalmente.",
+      "pt": "Uma roldana permite içar até quatro vezes o peso que você normalmente consegue levantar."
+    }
+  },
+  "5011": {
+    "_en": "Book",
+    "names": {
+      "es": "Libro",
+      "pt": "Livro"
+    },
+    "descriptions": {
+      "es": "Un libro contiene ficción o no ficción. Si consultás un libro de no ficción preciso sobre su tema, obtenés un bonificador de +5 a las pruebas de Inteligencia (Conocimiento arcano, Historia, Naturaleza o Religión) que hagas sobre ese tema.",
+      "pt": "Um livro contém ficção ou não ficção. Se você consultar um livro de não ficção preciso sobre o assunto dele, recebe +5 de bônus em testes de Inteligência (Arcanismo, História, Natureza ou Religião) que fizer sobre esse assunto."
+    }
+  },
+  "5012": {
+    "_en": "Glass Bottle",
+    "names": {
+      "es": "Botella de cristal",
+      "pt": "Garrafa de Vidro"
+    },
+    "descriptions": {
+      "es": "Una botella de cristal puede contener hasta 0,75 l.",
+      "pt": "Uma garrafa de vidro comporta até 0,75 l."
+    }
+  },
+  "5013": {
+    "_en": "Bucket",
+    "names": {
+      "es": "Cubo",
+      "pt": "Balde"
+    },
+    "descriptions": {
+      "es": "Un cubo puede contener hasta 0,015 m³ de contenido.",
+      "pt": "Um balde comporta até 0,015 m³ de conteúdo."
+    }
+  },
+  "5014": {
+    "_en": "Caltrops",
+    "names": {
+      "es": "Abrojos",
+      "pt": "Estrepes"
+    },
+    "descriptions": {
+      "es": "Con la acción de Usar, podés esparcir los abrojos de su bolsa para cubrir un área cuadrada de 1,5 m de lado a 1,5 m o menos de vos. Una criatura que entra en esta área por primera vez en un turno tiene que superar una tirada de salvación de Destreza CD 15 o sufre 1 de daño perforante y su velocidad se reduce a 0 hasta el comienzo de su siguiente turno. Recoger los abrojos lleva 10 minutos.",
+      "pt": "Com a ação de Usar, você pode espalhar os estrepes de seu saco para cobrir uma área quadrada de 1,5 m de lado a até 1,5 m de você. Uma criatura que entre nessa área pela primeira vez em um turno precisa passar em um teste de resistência de Destreza CD 15 ou sofre 1 de dano perfurante e tem seu deslocamento reduzido a 0 até o início do próximo turno dela. Recolher os estrepes leva 10 minutos."
+    }
+  },
+  "5015": {
+    "_en": "Candle",
+    "names": {
+      "es": "Vela",
+      "pt": "Vela"
+    },
+    "descriptions": {
+      "es": "Durante 1 hora, una vela encendida emite luz brillante en un radio de 1,5 m y luz tenue 1,5 m más allá.",
+      "pt": "Por 1 hora, uma vela acesa emite luz plena em um raio de 1,5 m e penumbra por mais 1,5 m."
+    }
+  },
+  "5016": {
+    "_en": "Crossbow Bolt Case",
+    "names": {
+      "es": "Estuche para virotes de ballesta",
+      "pt": "Estojo de Virotes de Besta"
+    },
+    "descriptions": {
+      "es": "Un estuche para virotes de ballesta puede contener hasta 20 virotes.",
+      "pt": "Um estojo de virotes de besta comporta até 20 virotes."
+    }
+  },
+  "5017": {
+    "_en": "Map or Scroll Case",
+    "names": {
+      "es": "Estuche para mapas o pergaminos",
+      "pt": "Estojo de Mapas ou Pergaminhos"
+    },
+    "descriptions": {
+      "es": "Un estuche para mapas o pergaminos puede contener hasta 10 hojas de papel o 5 hojas de pergamino.",
+      "pt": "Um estojo de mapas ou pergaminhos comporta até 10 folhas de papel ou 5 folhas de pergaminho."
+    }
+  },
+  "5018": {
+    "_en": "Chain",
+    "names": {
+      "es": "Cadena",
+      "pt": "Corrente"
+    },
+    "descriptions": {
+      "es": "Con la acción de Usar, podés enrollar una cadena alrededor de una criatura no voluntaria que esté a 1,5 m o menos de vos y que esté agarrada, incapacitada o apresada si superás una prueba de Fuerza (Atletismo) CD 13. Si la criatura tiene las piernas atadas, queda apresada hasta que escape. Para escapar de la cadena, la criatura tiene que superar una prueba de Destreza (Acrobacias) CD 18 como acción. Romper la cadena requiere superar una prueba de Fuerza (Atletismo) CD 20 como acción.",
+      "pt": "Com a ação de Usar, você pode enrolar uma corrente em uma criatura relutante a até 1,5 m de você que esteja agarrada, incapacitada ou impedida, se passar em um teste de Força (Atletismo) CD 13. Se as pernas da criatura estiverem presas, ela fica impedida até escapar. Para escapar da corrente, a criatura precisa passar em um teste de Destreza (Acrobacia) CD 18 como uma ação. Arrebentar a corrente exige passar em um teste de Força (Atletismo) CD 20 como uma ação."
+    }
+  },
+  "5019": {
+    "_en": "Chest",
+    "names": {
+      "es": "Cofre",
+      "pt": "Baú"
+    },
+    "descriptions": {
+      "es": "Un cofre puede contener hasta 0,3 m³ de contenido.",
+      "pt": "Um baú comporta até 0,3 m³ de conteúdo."
+    }
+  },
+  "5020": {
+    "_en": "Climber's Kit",
+    "names": {
+      "es": "Útiles de escalada",
+      "pt": "Kit de Escalada"
+    },
+    "descriptions": {
+      "es": "Los útiles de escalada incluyen punteras para las botas, guantes, pitones y un arnés. Con la acción de Usar, podés usar los útiles de escalada para anclarte; si lo hacés, no podés caer más de 7,5 m desde el punto de anclaje ni alejarte más de 7,5 m de ahí sin deshacer el anclaje como acción adicional.",
+      "pt": "Um kit de escalada inclui pontas para botas, luvas, pitões e um arnês. Com a ação de Usar, você pode usar o kit de escalada para se ancorar; ao fazer isso, você não pode cair mais de 7,5 m a partir do ponto de ancoragem nem se afastar mais de 7,5 m dali sem desfazer a ancoragem como uma ação bônus."
+    }
+  },
+  "5021": {
+    "_en": "Fine Clothes",
+    "names": {
+      "es": "Ropas de calidad",
+      "pt": "Roupas Finas"
+    },
+    "descriptions": {
+      "es": "Las ropas de calidad están hechas con telas caras y adornadas con detalles de factura experta. Algunos eventos y lugares solo admiten a quienes las llevan puestas.",
+      "pt": "Roupas finas são feitas de tecidos caros e adornadas com detalhes de acabamento primoroso. Alguns eventos e locais só admitem pessoas que as estejam vestindo."
+    }
+  },
+  "5022": {
+    "_en": "Traveler's Clothes",
+    "names": {
+      "es": "Ropas de viaje",
+      "pt": "Roupas de Viajante"
+    },
+    "descriptions": {
+      "es": "Las ropas de viaje son prendas resistentes pensadas para viajar por entornos diversos.",
+      "pt": "Roupas de viajante são trajes resistentes feitos para viajar por ambientes variados."
+    }
+  },
+  "5023": {
+    "_en": "Costume",
+    "names": {
+      "es": "Disfraz",
+      "pt": "Fantasia"
+    },
+    "descriptions": {
+      "es": "Mientras llevás puesto un disfraz, tenés ventaja en cualquier prueba de característica que hagas para hacerte pasar por la persona o el tipo de persona que representa.",
+      "pt": "Enquanto estiver usando uma fantasia, você tem vantagem em qualquer teste de atributo que fizer para se passar pela pessoa ou pelo tipo de pessoa que ela representa."
+    }
+  },
+  "5024": {
+    "_en": "Crowbar",
+    "names": {
+      "es": "Palanqueta",
+      "pt": "Pé de Cabra"
+    },
+    "descriptions": {
+      "es": "Usar una palanqueta te da ventaja en las pruebas de Fuerza en las que se pueda aprovechar su efecto de palanca.",
+      "pt": "Usar um pé de cabra concede vantagem em testes de Força nos quais a alavanca do pé de cabra possa ser aplicada."
+    }
+  },
+  "5025": {
+    "_en": "Flask",
+    "names": {
+      "es": "Frasco",
+      "pt": "Frasco"
+    },
+    "descriptions": {
+      "es": "Un frasco puede contener hasta 0,5 l.",
+      "pt": "Um frasco comporta até 0,5 l."
+    }
+  },
+  "5026": {
+    "_en": "Grappling Hook",
+    "names": {
+      "es": "Garfio de escalada",
+      "pt": "Gancho de Escalada"
+    },
+    "descriptions": {
+      "es": "Con la acción de Usar, podés lanzar el garfio de escalada hacia una baranda, una cornisa u otro punto de agarre a 15 m o menos de vos, y el garfio se engancha si superás una prueba de Destreza (Acrobacias) CD 13. Si ataste una cuerda al garfio, después podés trepar por ella.",
+      "pt": "Com a ação de Usar, você pode arremessar o gancho de escalada em um parapeito, uma saliência ou outro ponto de apoio a até 15 m de você, e o gancho se prende se você passar em um teste de Destreza (Acrobacia) CD 13. Se você amarrou uma corda ao gancho, pode então escalá-la."
+    }
+  },
+  "5027": {
+    "_en": "Healer's Kit",
+    "names": {
+      "es": "Útiles de sanador",
+      "pt": "Kit de Curandeiro"
+    },
+    "descriptions": {
+      "es": "Los útiles de sanador tienen diez usos. Con la acción de Usar, podés gastar uno de sus usos para estabilizar a una criatura inconsciente que tenga 0 puntos de golpe sin necesidad de hacer una prueba de Sabiduría (Medicina).",
+      "pt": "Um kit de curandeiro tem dez usos. Com a ação de Usar, você pode gastar um de seus usos para estabilizar uma criatura inconsciente com 0 pontos de vida sem precisar fazer um teste de Sabedoria (Medicina)."
+    }
+  },
+  "5028": {
+    "_en": "Holy Water",
+    "names": {
+      "es": "Agua bendita",
+      "pt": "Água Benta"
+    },
+    "descriptions": {
+      "es": "Cuando hacés la acción de Ataque, podés reemplazar uno de tus ataques por lanzar un frasco de agua bendita. Elegí como objetivo una criatura que puedas ver a 6 m o menos de vos. El objetivo tiene que superar una tirada de salvación de Destreza (CD 8 más tu modificador de Destreza y tu bonificador de competencia) o sufre 2d8 de daño radiante si es un infernal o un muerto viviente.",
+      "pt": "Quando você realiza a ação de Ataque, pode substituir um de seus ataques pelo arremesso de um frasco de água benta. Escolha como alvo uma criatura que você possa ver a até 6 m de você. O alvo precisa passar em um teste de resistência de Destreza (CD 8 mais seu modificador de Destreza e seu bônus de proficiência) ou sofre 2d8 de dano radiante se for um corruptor ou um morto-vivo."
+    }
+  },
+  "5029": {
+    "_en": "Hunting Trap",
+    "names": {
+      "es": "Trampa para cazar",
+      "pt": "Armadilha de Caça"
+    },
+    "descriptions": {
+      "es": "Con la acción de Usar, podés armar una trampa para cazar, que es un aro de acero con dientes de sierra que se cierra de golpe cuando una criatura pisa la placa de presión del centro.\n\nLa trampa se fija con una cadena pesada a un objeto inmóvil, como un árbol o una estaca clavada en el suelo. Una criatura que pisa la placa tiene que superar una tirada de salvación de Destreza CD 13 o sufre 1d4 de daño perforante y su velocidad se reduce a 0 hasta el comienzo de su siguiente turno. A partir de entonces, hasta que la criatura se libere de la trampa, su movimiento queda limitado por el largo de la cadena (normalmente, 90 cm). Una criatura puede usar su acción para hacer una prueba de Fuerza (Atletismo) CD 13 y, si la supera, se libera a sí misma o libera a otra criatura que esté a su alcance. Cada prueba fallida le causa 1 de daño perforante a la criatura atrapada.",
+      "pt": "Com a ação de Usar, você pode armar uma armadilha de caça, que é um aro de aço serrilhado que se fecha de repente quando uma criatura pisa na placa de pressão no centro.\n\nA armadilha é presa por uma corrente pesada a um objeto imóvel, como uma árvore ou uma estaca cravada no chão. Uma criatura que pise na placa precisa passar em um teste de resistência de Destreza CD 13 ou sofre 1d4 de dano perfurante e tem seu deslocamento reduzido a 0 até o início do próximo turno dela. Depois disso, até que a criatura se solte da armadilha, seu movimento fica limitado pelo comprimento da corrente (normalmente 90 cm). Uma criatura pode usar sua ação para fazer um teste de Força (Atletismo) CD 13 e, se passar, liberta a si mesma ou outra criatura ao seu alcance. Cada teste fracassado causa 1 de dano perfurante à criatura presa."
+    }
+  },
+  "5030": {
+    "_en": "Ink",
+    "names": {
+      "es": "Tinta",
+      "pt": "Tinta"
+    },
+    "descriptions": {
+      "es": "La tinta viene en una botella de 30 ml, que alcanza para escribir unas 500 páginas.",
+      "pt": "A tinta vem em um vidro de 30 ml, que basta para escrever cerca de 500 páginas."
+    }
+  },
+  "5031": {
+    "_en": "Ink Pen",
+    "names": {
+      "es": "Pluma",
+      "pt": "Caneta Tinteiro"
+    },
+    "descriptions": {
+      "es": "Con tinta, una pluma sirve para escribir o dibujar.",
+      "pt": "Com tinta, uma caneta tinteiro serve para escrever ou desenhar."
+    }
+  },
+  "5032": {
+    "_en": "Jug",
+    "names": {
+      "es": "Jarro",
+      "pt": "Jarro"
+    },
+    "descriptions": {
+      "es": "Un jarro puede contener hasta 4 l.",
+      "pt": "Um jarro comporta até 4 l."
+    }
+  },
+  "5033": {
+    "_en": "Ladder",
+    "names": {
+      "es": "Escalera",
+      "pt": "Escada"
+    },
+    "descriptions": {
+      "es": "Una escalera mide 3 m de alto. Tenés que trepar para subirla o bajarla.",
+      "pt": "Uma escada tem 3 m de altura. Você precisa escalar para subir ou descer por ela."
+    }
+  },
+  "5034": {
+    "_en": "Lamp",
+    "names": {
+      "es": "Lámpara",
+      "pt": "Lamparina"
+    },
+    "descriptions": {
+      "es": "Una lámpara quema aceite como combustible y emite luz brillante en un radio de 4,5 m y luz tenue 9 m más allá.",
+      "pt": "Uma lamparina queima óleo como combustível e emite luz plena em um raio de 4,5 m e penumbra por mais 9 m."
+    }
+  },
+  "5035": {
+    "_en": "Bullseye Lantern",
+    "names": {
+      "es": "Linterna de ojo de buey",
+      "pt": "Lanterna Furta-Fogo"
+    },
+    "descriptions": {
+      "es": "Una linterna de ojo de buey quema aceite como combustible y emite luz brillante en un cono de 18 m y luz tenue 18 m más allá.",
+      "pt": "Uma lanterna furta-fogo queima óleo como combustível e emite luz plena em um cone de 18 m e penumbra por mais 18 m."
+    }
+  },
+  "5036": {
+    "_en": "Hooded Lantern",
+    "names": {
+      "es": "Linterna sorda",
+      "pt": "Lanterna Coberta"
+    },
+    "descriptions": {
+      "es": "Una linterna sorda quema aceite como combustible y emite luz brillante en un radio de 9 m y luz tenue 9 m más allá. Como acción adicional, podés bajar la tapa, lo que reduce la luz a luz tenue en un radio de 1,5 m, o volver a subirla.",
+      "pt": "Uma lanterna coberta queima óleo como combustível e emite luz plena em um raio de 9 m e penumbra por mais 9 m. Como uma ação bônus, você pode baixar a cobertura, reduzindo a luz a penumbra em um raio de 1,5 m, ou erguê-la novamente."
+    }
+  },
+  "5037": {
+    "_en": "Lock",
+    "names": {
+      "es": "Cerradura",
+      "pt": "Cadeado"
+    },
+    "descriptions": {
+      "es": "Una cerradura viene con una llave. Sin la llave, una criatura puede usar herramientas de ladrón para forzar esta cerradura si supera una prueba de Destreza (Juego de manos) CD 15.",
+      "pt": "Um cadeado vem com uma chave. Sem a chave, uma criatura pode usar ferramentas de ladrão para abrir este cadeado se passar em um teste de Destreza (Prestidigitação) CD 15."
+    }
+  },
+  "5038": {
+    "_en": "Magnifying Glass",
+    "names": {
+      "es": "Lupa",
+      "pt": "Lupa"
+    },
+    "descriptions": {
+      "es": "Una lupa da ventaja en cualquier prueba de característica para tasar o inspeccionar un objeto muy detallado. Encender un fuego con una lupa requiere una luz tan brillante como la del sol para concentrarla, yesca que prender y unos 5 minutos para que el fuego prenda.",
+      "pt": "Uma lupa concede vantagem em qualquer teste de atributo feito para avaliar ou inspecionar um item muito detalhado. Acender uma fogueira com uma lupa exige uma luz tão intensa quanto a do sol para concentrar, isca para pegar fogo e cerca de 5 minutos para o fogo acender."
+    }
+  },
+  "5039": {
+    "_en": "Manacles",
+    "names": {
+      "es": "Esposas",
+      "pt": "Algemas"
+    },
+    "descriptions": {
+      "es": "Con la acción de Usar, podés usar unas esposas para inmovilizar a una criatura Pequeña o Mediana no voluntaria que esté a 1,5 m o menos de vos y que esté agarrada, incapacitada o apresada si superás una prueba de Destreza (Juego de manos) CD 13. Mientras está esposada, una criatura tiene desventaja en las tiradas de ataque, y queda apresada si las esposas están sujetas a una cadena o un gancho fijos. Escapar de las esposas requiere superar una prueba de Destreza (Juego de manos) CD 20 como acción. Romperlas requiere superar una prueba de Fuerza (Atletismo) CD 25 como acción.\n\nCada juego de esposas viene con una llave. Sin la llave, una criatura puede usar herramientas de ladrón para forzar la cerradura de las esposas si supera una prueba de Destreza (Juego de manos) CD 15.",
+      "pt": "Com a ação de Usar, você pode usar algemas para prender uma criatura Pequena ou Média relutante a até 1,5 m de você que esteja agarrada, incapacitada ou impedida, se passar em um teste de Destreza (Prestidigitação) CD 13. Enquanto estiver algemada, a criatura tem desvantagem em jogadas de ataque e fica impedida se as algemas estiverem presas a uma corrente ou a um gancho fixo. Escapar das algemas exige passar em um teste de Destreza (Prestidigitação) CD 20 como uma ação. Arrebentá-las exige passar em um teste de Força (Atletismo) CD 25 como uma ação.\n\nCada par de algemas vem com uma chave. Sem a chave, uma criatura pode usar ferramentas de ladrão para abrir a fechadura das algemas se passar em um teste de Destreza (Prestidigitação) CD 15."
+    }
+  },
+  "5040": {
+    "_en": "Map",
+    "names": {
+      "es": "Mapa",
+      "pt": "Mapa"
+    },
+    "descriptions": {
+      "es": "Si consultás un mapa preciso, obtenés un bonificador de +5 a las pruebas de Sabiduría (Supervivencia) que hagas para orientarte en el lugar que representa.",
+      "pt": "Se você consultar um mapa preciso, recebe +5 de bônus em testes de Sabedoria (Sobrevivência) que fizer para se orientar no lugar representado nele."
+    }
+  },
+  "5041": {
+    "_en": "Mirror",
+    "names": {
+      "es": "Espejo",
+      "pt": "Espelho"
+    },
+    "descriptions": {
+      "es": "Un espejo de acero de mano es útil para el arreglo personal, pero también para espiar detrás de las esquinas y reflejar la luz como señal.",
+      "pt": "Um espelho de aço de mão é útil para cuidados pessoais, mas também para espiar por cantos e refletir luz como sinal."
+    }
+  },
+  "5042": {
+    "_en": "Net",
+    "names": {
+      "es": "Red",
+      "pt": "Rede"
+    },
+    "descriptions": {
+      "es": "Cuando hacés la acción de Ataque, podés reemplazar uno de tus ataques por lanzar una red. Elegí como objetivo una criatura que puedas ver a 4,5 m o menos de vos. El objetivo tiene que superar una tirada de salvación de Destreza (CD 8 más tu modificador de Destreza y tu bonificador de competencia) o queda apresado hasta que escape. El objetivo supera la tirada automáticamente si es Enorme o más grande.\n\nPara escapar, el objetivo o una criatura a 1,5 m o menos de él tiene que usar una acción para hacer una prueba de Fuerza (Atletismo) CD 10; si la supera, libera a la criatura apresada. Destruir la red (CA 10; 5 PG; inmunidad al daño contundente, de veneno y psíquico) también libera al objetivo y pone fin al efecto.",
+      "pt": "Quando você realiza a ação de Ataque, pode substituir um de seus ataques pelo arremesso de uma rede. Escolha como alvo uma criatura que você possa ver a até 4,5 m de você. O alvo precisa passar em um teste de resistência de Destreza (CD 8 mais seu modificador de Destreza e seu bônus de proficiência) ou fica impedido até escapar. O alvo passa automaticamente se for Enorme ou maior.\n\nPara escapar, o alvo ou uma criatura a até 1,5 m dele precisa usar uma ação para fazer um teste de Força (Atletismo) CD 10, libertando a criatura impedida se passar. Destruir a rede (CA 10; 5 PV; imunidade a dano contundente, de veneno e psíquico) também liberta o alvo, encerrando o efeito."
+    }
+  },
+  "5043": {
+    "_en": "Oil",
+    "names": {
+      "es": "Aceite",
+      "pt": "Óleo"
+    },
+    "descriptions": {
+      "es": "Podés empapar con aceite a una criatura, un objeto o un espacio, o usarlo como combustible, como se detalla a continuación.\n\nEmpapar a una criatura o un objeto. Cuando hacés la acción de Ataque, podés reemplazar uno de tus ataques por lanzar un frasco de aceite. Elegí como objetivo una criatura u objeto a 6 m o menos de vos. El objetivo tiene que superar una tirada de salvación de Destreza (CD 8 más tu modificador de Destreza y tu bonificador de competencia) o queda cubierto de aceite. Si el objetivo sufre daño de fuego antes de que el aceite se seque (al cabo de 1 minuto), sufre 5 de daño de fuego adicional por el aceite ardiendo.\n\nEmpapar un espacio. Podés hacer la acción de Usar para derramar un frasco de aceite sobre suelo nivelado y cubrir un área cuadrada de 1,5 m de lado a 1,5 m o menos de vos. Si se enciende, el aceite arde hasta el final del turno que llega 2 asaltos después de encenderse (o 12 segundos) y causa 5 de daño de fuego a cualquier criatura que entre en el área o termine su turno ahí. Una criatura solo puede sufrir este daño una vez por turno.\n\nCombustible. El aceite sirve de combustible para lámparas y linternas. Una vez encendido, un frasco de aceite arde durante 6 horas en una lámpara o una linterna. Esa duración no tiene por qué ser seguida: podés apagar el aceite encendido (con la acción de Usar) y volver a encenderlo hasta que haya ardido un total de 6 horas.",
+      "pt": "Você pode encharcar uma criatura, um objeto ou um espaço com óleo, ou usá-lo como combustível, como detalhado a seguir.\n\nEncharcar uma Criatura ou um Objeto. Quando você realiza a ação de Ataque, pode substituir um de seus ataques pelo arremesso de um frasco de óleo. Escolha como alvo uma criatura ou objeto a até 6 m de você. O alvo precisa passar em um teste de resistência de Destreza (CD 8 mais seu modificador de Destreza e seu bônus de proficiência) ou fica coberto de óleo. Se o alvo sofrer dano de fogo antes de o óleo secar (após 1 minuto), ele sofre 5 de dano de fogo adicional do óleo em chamas.\n\nEncharcar um Espaço. Você pode realizar a ação de Usar para derramar um frasco de óleo em chão plano e cobrir uma área quadrada de 1,5 m de lado a até 1,5 m de você. Se for aceso, o óleo queima até o fim do turno que ocorre 2 rodadas depois de ter sido aceso (ou 12 segundos) e causa 5 de dano de fogo a qualquer criatura que entre na área ou termine o turno nela. Uma criatura só pode sofrer esse dano uma vez por turno.\n\nCombustível. O óleo serve de combustível para lamparinas e lanternas. Depois de aceso, um frasco de óleo queima por 6 horas em uma lamparina ou lanterna. Essa duração não precisa ser consecutiva; você pode apagar o óleo em chamas (com a ação de Usar) e reacendê-lo até que tenha queimado um total de 6 horas."
+    }
+  },
+  "5044": {
+    "_en": "Paper",
+    "names": {
+      "es": "Papel",
+      "pt": "Papel"
+    },
+    "descriptions": {
+      "es": "En una hoja de papel caben unas 250 palabras escritas a mano.",
+      "pt": "Uma folha de papel comporta cerca de 250 palavras manuscritas."
+    }
+  },
+  "5045": {
+    "_en": "Parchment",
+    "names": {
+      "es": "Pergamino",
+      "pt": "Pergaminho"
+    },
+    "descriptions": {
+      "es": "En una hoja de pergamino caben unas 250 palabras escritas a mano.",
+      "pt": "Uma folha de pergaminho comporta cerca de 250 palavras manuscritas."
+    }
+  },
+  "5046": {
+    "_en": "Perfume",
+    "names": {
+      "es": "Perfume",
+      "pt": "Perfume"
+    },
+    "descriptions": {
+      "es": "El perfume viene en un vial de 120 ml. Durante 1 hora después de ponerte perfume, tenés ventaja en las pruebas de Carisma (Persuasión) para influir en un humanoide indiferente que esté a 1,5 m o menos de vos.",
+      "pt": "O perfume vem em uma ampola de 120 ml. Por 1 hora depois de aplicar perfume em si mesmo, você tem vantagem em testes de Carisma (Persuasão) feitos para influenciar um humanoide indiferente a até 1,5 m de você."
+    }
+  },
+  "5047": {
+    "_en": "Pole",
+    "names": {
+      "es": "Vara",
+      "pt": "Vara"
+    },
+    "descriptions": {
+      "es": "Una vara mide 3 m de largo. Podés usarla para tocar algo que esté hasta a 3 m de distancia. Si tenés que hacer una prueba de Fuerza (Atletismo) como parte de un salto de altura o de longitud, podés usar la vara para impulsarte y tener ventaja en la prueba.",
+      "pt": "Uma vara tem 3 m de comprimento. Você pode usá-la para tocar algo a até 3 m de distância. Se precisar fazer um teste de Força (Atletismo) como parte de um salto em altura ou em distância, você pode usar a vara como apoio e ter vantagem no teste."
+    }
+  },
+  "5048": {
+    "_en": "Iron Pot",
+    "names": {
+      "es": "Olla de hierro",
+      "pt": "Panela de Ferro"
+    },
+    "descriptions": {
+      "es": "Una olla de hierro puede contener hasta 4 l.",
+      "pt": "Uma panela de ferro comporta até 4 l."
+    }
+  },
+  "5049": {
+    "_en": "Pouch",
+    "names": {
+      "es": "Bolsa",
+      "pt": "Algibeira"
+    },
+    "descriptions": {
+      "es": "Una bolsa puede contener hasta 3 kg en 0,006 m³.",
+      "pt": "Uma algibeira comporta até 3 kg em 0,006 m³."
+    }
+  },
+  "5050": {
+    "_en": "Quiver",
+    "names": {
+      "es": "Aljaba",
+      "pt": "Aljava"
+    },
+    "descriptions": {
+      "es": "Una aljaba puede contener hasta 20 flechas.",
+      "pt": "Uma aljava comporta até 20 flechas."
+    }
+  },
+  "5051": {
+    "_en": "Portable Ram",
+    "names": {
+      "es": "Ariete portátil",
+      "pt": "Aríete Portátil"
+    },
+    "descriptions": {
+      "es": "Podés usar un ariete portátil para derribar puertas. Cuando lo hacés, obtenés un bonificador de +4 a la prueba de Fuerza. Otro personaje puede ayudarte a usar el ariete, lo que te da ventaja en esta prueba.",
+      "pt": "Você pode usar um aríete portátil para arrombar portas. Ao fazer isso, recebe +4 de bônus no teste de Força. Outro personagem pode ajudar você a usar o aríete, concedendo vantagem nesse teste."
+    }
+  },
+  "5052": {
+    "_en": "Rations",
+    "names": {
+      "es": "Raciones",
+      "pt": "Rações"
+    },
+    "descriptions": {
+      "es": "Las raciones son comida preparada para viajar, como cecina, fruta deshidratada, galleta marinera y frutos secos. Consultá «Desnutrición» en el «Glosario de reglas» para ver los riesgos de no comer.",
+      "pt": "Rações consistem em comida pronta para viagem, como carne-seca, frutas secas, biscoito duro e castanhas. Veja «Desnutrição» no «Glossário de Regras» para conhecer os riscos de não comer."
+    }
+  },
+  "5053": {
+    "_en": "Robe",
+    "names": {
+      "es": "Túnica",
+      "pt": "Túnica"
+    },
+    "descriptions": {
+      "es": "Una túnica tiene un significado profesional o ceremonial. Algunos eventos y lugares solo admiten a quienes llevan una túnica con ciertos colores o símbolos.",
+      "pt": "Uma túnica tem significado profissional ou cerimonial. Alguns eventos e locais só admitem pessoas que vistam uma túnica com certas cores ou símbolos."
+    }
+  },
+  "5054": {
+    "_en": "Rope",
+    "names": {
+      "es": "Cuerda",
+      "pt": "Corda"
+    },
+    "descriptions": {
+      "es": "Con la acción de Usar, podés hacer un nudo con una cuerda si superás una prueba de Destreza (Juego de manos) CD 10. La cuerda se puede romper superando una prueba de Fuerza (Atletismo) CD 20.\n\nSolo podés atar con la cuerda a una criatura no voluntaria si está agarrada, incapacitada o apresada. Si la criatura tiene las piernas atadas, queda apresada hasta que escape. Para escapar de la cuerda, la criatura tiene que superar una prueba de Destreza (Acrobacias) CD 15 como acción.",
+      "pt": "Com a ação de Usar, você pode dar um nó com uma corda se passar em um teste de Destreza (Prestidigitação) CD 10. A corda pode ser arrebentada com um teste de Força (Atletismo) CD 20 bem-sucedido.\n\nVocê só pode amarrar uma criatura relutante com a corda se ela estiver agarrada, incapacitada ou impedida. Se as pernas da criatura estiverem amarradas, ela fica impedida até escapar. Para escapar da corda, a criatura precisa passar em um teste de Destreza (Acrobacia) CD 15 como uma ação."
+    }
+  },
+  "5055": {
+    "_en": "Sack",
+    "names": {
+      "es": "Saco",
+      "pt": "Saco"
+    },
+    "descriptions": {
+      "es": "Un saco puede contener hasta 15 kg en 0,03 m³.",
+      "pt": "Um saco comporta até 15 kg em 0,03 m³."
+    }
+  },
+  "5056": {
+    "_en": "Shovel",
+    "names": {
+      "es": "Pala",
+      "pt": "Pá"
+    },
+    "descriptions": {
+      "es": "Trabajando durante 1 hora, podés usar una pala para cavar un hoyo de 1,5 m de lado en tierra o en un material similar.",
+      "pt": "Trabalhando por 1 hora, você pode usar uma pá para cavar um buraco de 1,5 m de lado em terra ou em material semelhante."
+    }
+  },
+  "5057": {
+    "_en": "Signal Whistle",
+    "names": {
+      "es": "Silbato de supervivencia",
+      "pt": "Apito de Sinalização"
+    },
+    "descriptions": {
+      "es": "Si lo soplás con la acción de Usar, un silbato de supervivencia produce un sonido que se oye hasta a 180 m de distancia.",
+      "pt": "Ao ser soprado com a ação de Usar, um apito de sinalização produz um som que pode ser ouvido a até 180 m de distância."
+    }
+  },
+  "5058": {
+    "_en": "Iron Spikes",
+    "names": {
+      "es": "Pinchos de hierro",
+      "pt": "Cravos de Ferro"
+    },
+    "descriptions": {
+      "es": "Los pinchos de hierro vienen en atados de diez. Con la acción de Usar, podés usar un objeto contundente, como un martillo ligero, para clavar un pincho en madera, tierra o un material similar. Podés hacerlo para trabar una puerta o para después atar una cuerda o una cadena al pincho.",
+      "pt": "Cravos de ferro vêm em feixes de dez. Com a ação de Usar, você pode usar um objeto contundente, como um martelo leve, para cravar um cravo em madeira, terra ou material semelhante. Você pode fazer isso para emperrar uma porta fechada ou para depois amarrar uma corda ou uma corrente ao cravo."
+    }
+  },
+  "5059": {
+    "_en": "Spyglass",
+    "names": {
+      "es": "Catalejo",
+      "pt": "Luneta"
+    },
+    "descriptions": {
+      "es": "Los objetos que se miran a través de un catalejo se ven al doble de su tamaño.",
+      "pt": "Objetos vistos através de uma luneta aparecem com o dobro do tamanho."
+    }
+  },
+  "5060": {
+    "_en": "String",
+    "names": {
+      "es": "Cordel",
+      "pt": "Barbante"
+    },
+    "descriptions": {
+      "es": "El cordel mide 3 m de largo. Podés hacerle un nudo con la acción de Usar.",
+      "pt": "O barbante tem 3 m de comprimento. Você pode dar um nó nele com a ação de Usar."
+    }
+  },
+  "5061": {
+    "_en": "Tent",
+    "names": {
+      "es": "Tienda",
+      "pt": "Tenda"
+    },
+    "descriptions": {
+      "es": "En una tienda pueden dormir hasta dos criaturas Pequeñas o Medianas.",
+      "pt": "Uma tenda acomoda até duas criaturas Pequenas ou Médias para dormir."
+    }
+  },
+  "5062": {
+    "_en": "Tinderbox",
+    "names": {
+      "es": "Yesquero",
+      "pt": "Estojo de Pederneira"
+    },
+    "descriptions": {
+      "es": "Un yesquero es una cajita con pedernal, eslabón y yesca (normalmente, tela seca empapada en aceite ligero) que se usa para encender un fuego. Usarlo para encender una vela, una lámpara, una linterna o una antorcha (o cualquier otra cosa con combustible expuesto) requiere una acción adicional. Encender cualquier otro fuego lleva 1 minuto.",
+      "pt": "Um estojo de pederneira é um pequeno recipiente com sílex, fuzil e isca (normalmente pano seco embebido em óleo leve) usado para acender fogo. Usá-lo para acender uma vela, lamparina, lanterna ou tocha (ou qualquer outra coisa com combustível exposto) exige uma ação bônus. Acender qualquer outro fogo leva 1 minuto."
+    }
+  },
+  "5063": {
+    "_en": "Torch",
+    "names": {
+      "es": "Antorcha",
+      "pt": "Tocha"
+    },
+    "descriptions": {
+      "es": "Una antorcha arde durante 1 hora y emite luz brillante en un radio de 6 m y luz tenue 6 m más allá. Cuando hacés la acción de Ataque, podés atacar con la antorcha usándola como un arma sencilla cuerpo a cuerpo. Si impactás, el objetivo sufre 1 de daño de fuego.",
+      "pt": "Uma tocha queima por 1 hora, emitindo luz plena em um raio de 6 m e penumbra por mais 6 m. Quando você realiza a ação de Ataque, pode atacar com a tocha, usando-a como uma arma simples corpo a corpo. Se acertar, o alvo sofre 1 de dano de fogo."
+    }
+  },
+  "5064": {
+    "_en": "Vial",
+    "names": {
+      "es": "Vial",
+      "pt": "Ampola"
+    },
+    "descriptions": {
+      "es": "Un vial puede contener hasta 120 ml.",
+      "pt": "Uma ampola comporta até 120 ml."
+    }
+  },
+  "5065": {
+    "_en": "Waterskin",
+    "names": {
+      "es": "Cantimplora",
+      "pt": "Cantil"
+    },
+    "descriptions": {
+      "es": "Una cantimplora puede contener hasta 2 l. Si no bebés suficiente agua, te arriesgás a deshidratarte (consultá el «Glosario de reglas»).",
+      "pt": "Um cantil comporta até 2 l. Se você não beber água suficiente, corre o risco de desidratação (veja o «Glossário de Regras»)."
+    }
+  },
+  "5201": {
+    "_en": "Arrows",
+    "names": {
+      "es": "Flechas",
+      "pt": "Flechas"
+    },
+    "descriptions": {
+      "es": "Cantidad: 20\n\nAlmacenamiento: aljaba (se compra aparte)",
+      "pt": "Quantidade: 20\n\nArmazenamento: aljava (comprada à parte)"
+    }
+  },
+  "5202": {
+    "_en": "Bolts",
+    "names": {
+      "es": "Virotes",
+      "pt": "Virotes"
+    },
+    "descriptions": {
+      "es": "Cantidad: 20\n\nAlmacenamiento: estuche para virotes de ballesta (se compra aparte)",
+      "pt": "Quantidade: 20\n\nArmazenamento: estojo de virotes de besta (comprado à parte)"
+    }
+  },
+  "5203": {
+    "_en": "Firearm Bullets",
+    "names": {
+      "es": "Balas de arma de fuego",
+      "pt": "Balas de Arma de Fogo"
+    },
+    "descriptions": {
+      "es": "Cantidad: 10\n\nAlmacenamiento: bolsa (se compra aparte)",
+      "pt": "Quantidade: 10\n\nArmazenamento: algibeira (comprada à parte)"
+    }
+  },
+  "5204": {
+    "_en": "Sling Bullets",
+    "names": {
+      "es": "Balas de honda",
+      "pt": "Balas de Funda"
+    },
+    "descriptions": {
+      "es": "Cantidad: 20\n\nAlmacenamiento: bolsa (se compra aparte)",
+      "pt": "Quantidade: 20\n\nArmazenamento: algibeira (comprada à parte)"
+    }
+  },
+  "5205": {
+    "_en": "Needles",
+    "names": {
+      "es": "Agujas",
+      "pt": "Agulhas"
+    },
+    "descriptions": {
+      "es": "Cantidad: 50\n\nAlmacenamiento: bolsa (se compra aparte)",
+      "pt": "Quantidade: 50\n\nArmazenamento: algibeira (comprada à parte)"
+    }
+  },
+  "5251": {
+    "_en": "Arcane Focus",
+    "names": {
+      "es": "Canalizador arcano",
+      "pt": "Foco Arcano"
+    },
+    "descriptions": {
+      "es": "Un canalizador arcano tiene una de las formas de la tabla «Canalizadores arcanos» y está engarzado con gemas o tallado para canalizar la magia arcana. Un hechicero, un brujo o un mago puede usar un objeto así como canalizador mágico.\n\n| Canalizador | Peso | Precio |\n| --- | --- | --- |\n| Cristal | 0,5 kg | 10 po |\n| Orbe | 1,5 kg | 20 po |\n| Vara | 1 kg | 10 po |\n| Bastón (también es el arma Bastón) | 2 kg | 5 po |\n| Varita | 0,5 kg | 10 po |",
+      "pt": "Um foco arcano tem uma das formas da tabela «Focos Arcanos» e é adornado com joias ou entalhado para canalizar magia arcana. Um feiticeiro, bruxo ou mago pode usar um item assim como foco de conjuração.\n\n| Foco | Peso | Preço |\n| --- | --- | --- |\n| Cristal | 0,5 kg | 10 po |\n| Orbe | 1,5 kg | 20 po |\n| Bastão | 1 kg | 10 po |\n| Cajado (também é um Bordão) | 2 kg | 5 po |\n| Varinha | 0,5 kg | 10 po |"
+    }
+  },
+  "5252": {
+    "_en": "Component Pouch",
+    "names": {
+      "es": "Saquito de componentes",
+      "pt": "Bolsa de Componentes"
+    },
+    "descriptions": {
+      "es": "Un saquito de componentes es hermético y está lleno de compartimentos que guardan todos los componentes materiales gratuitos de tus conjuros.",
+      "pt": "Uma bolsa de componentes é impermeável e cheia de compartimentos que guardam todos os componentes materiais gratuitos de suas magias."
+    }
+  },
+  "5253": {
+    "_en": "Druidic Focus",
+    "names": {
+      "es": "Canalizador druídico",
+      "pt": "Foco Druídico"
+    },
+    "descriptions": {
+      "es": "Un canalizador druídico tiene una de las formas de la tabla «Canalizadores druídicos» y está tallado, atado con cintas o pintado para canalizar la magia primigenia. Un druida o un explorador puede usar un objeto así como canalizador mágico.\n\n| Canalizador | Peso | Precio |\n| --- | --- | --- |\n| Rama de muérdago | — | 1 po |\n| Bastón de madera (también es el arma Bastón) | 2 kg | 5 po |\n| Varita de tejo | 0,5 kg | 10 po |",
+      "pt": "Um foco druídico tem uma das formas da tabela «Focos Druídicos» e é entalhado, amarrado com fitas ou pintado para canalizar magia primal. Um druida ou patrulheiro pode usar um objeto assim como foco de conjuração.\n\n| Foco | Peso | Preço |\n| --- | --- | --- |\n| Ramo de visco | — | 1 po |\n| Cajado de madeira (também é um Bordão) | 2 kg | 5 po |\n| Varinha de teixo | 0,5 kg | 10 po |"
+    }
+  },
+  "5254": {
+    "_en": "Holy Symbol",
+    "names": {
+      "es": "Símbolo sagrado",
+      "pt": "Símbolo Sagrado"
+    },
+    "descriptions": {
+      "es": "Un símbolo sagrado tiene una de las formas de la tabla «Símbolos sagrados» y está engarzado con gemas o pintado para canalizar la magia divina. Un clérigo o un paladín puede usar un símbolo sagrado como canalizador mágico.\n\nLa tabla indica si un símbolo sagrado tiene que sostenerse en la mano, llevarse puesto o lucirse sobre una tela (como un tabardo o un estandarte) o sobre un escudo.\n\n| Símbolo | Peso | Precio |\n| --- | --- | --- |\n| Amuleto (puesto o en la mano) | 0,5 kg | 5 po |\n| Emblema (sobre una tela o un escudo) | — | 5 po |\n| Relicario (en la mano) | 1 kg | 5 po |",
+      "pt": "Um símbolo sagrado tem uma das formas da tabela «Símbolos Sagrados» e é adornado com joias ou pintado para canalizar magia divina. Um clérigo ou paladino pode usar um símbolo sagrado como foco de conjuração.\n\nA tabela indica se um símbolo sagrado precisa ser empunhado, usado no corpo ou exibido em um tecido (como um tabardo ou estandarte) ou em um escudo.\n\n| Símbolo | Peso | Preço |\n| --- | --- | --- |\n| Amuleto (usado ou empunhado) | 0,5 kg | 5 po |\n| Emblema (exibido em tecido ou escudo) | — | 5 po |\n| Relicário (empunhado) | 1 kg | 5 po |"
+    }
+  },
+  "5301": {
+    "_en": "Burglar's Pack",
+    "names": {
+      "es": "Paquete de ladrón",
+      "pt": "Pacote de Assaltante"
+    },
+    "descriptions": {
+      "es": "Un paquete de ladrón contiene los siguientes objetos: mochila, bolas de metal, campana, 10 velas, palanqueta, linterna sorda, 7 frascos de aceite, raciones para 5 días, cuerda, yesquero y cantimplora.",
+      "pt": "Um pacote de assaltante contém os seguintes itens: mochila, rolamentos, sino, 10 velas, pé de cabra, lanterna coberta, 7 frascos de óleo, 5 dias de rações, corda, estojo de pederneira e cantil."
+    }
+  },
+  "5302": {
+    "_en": "Diplomat's Pack",
+    "names": {
+      "es": "Paquete de diplomático",
+      "pt": "Pacote de Diplomata"
+    },
+    "descriptions": {
+      "es": "Un paquete de diplomático contiene los siguientes objetos: cofre, ropas de calidad, tinta, 5 plumas, lámpara, 2 estuches para mapas o pergaminos, 4 frascos de aceite, 5 hojas de papel, 5 hojas de pergamino, perfume y yesquero.",
+      "pt": "Um pacote de diplomata contém os seguintes itens: baú, roupas finas, tinta, 5 canetas tinteiro, lamparina, 2 estojos de mapas ou pergaminhos, 4 frascos de óleo, 5 folhas de papel, 5 folhas de pergaminho, perfume e estojo de pederneira."
+    }
+  },
+  "5303": {
+    "_en": "Dungeoneer's Pack",
+    "names": {
+      "es": "Paquete de explorador de mazmorras",
+      "pt": "Pacote de Aventureiro"
+    },
+    "descriptions": {
+      "es": "Un paquete de explorador de mazmorras contiene los siguientes objetos: mochila, abrojos, palanqueta, 2 frascos de aceite, raciones para 10 días, cuerda, yesquero, 10 antorchas y cantimplora.",
+      "pt": "Um pacote de aventureiro contém os seguintes itens: mochila, estrepes, pé de cabra, 2 frascos de óleo, 10 dias de rações, corda, estojo de pederneira, 10 tochas e cantil."
+    }
+  },
+  "5304": {
+    "_en": "Entertainer's Pack",
+    "names": {
+      "es": "Paquete de artista",
+      "pt": "Pacote de Artista"
+    },
+    "descriptions": {
+      "es": "Un paquete de artista contiene los siguientes objetos: mochila, petate, campana, linterna de ojo de buey, 3 disfraces, espejo, 8 frascos de aceite, raciones para 9 días, yesquero y cantimplora.",
+      "pt": "Um pacote de artista contém os seguintes itens: mochila, saco de dormir, sino, lanterna furta-fogo, 3 fantasias, espelho, 8 frascos de óleo, 9 dias de rações, estojo de pederneira e cantil."
+    }
+  },
+  "5305": {
+    "_en": "Explorer's Pack",
+    "names": {
+      "es": "Paquete de explorador",
+      "pt": "Pacote de Explorador"
+    },
+    "descriptions": {
+      "es": "Un paquete de explorador contiene los siguientes objetos: mochila, petate, 2 frascos de aceite, raciones para 10 días, cuerda, yesquero, 10 antorchas y cantimplora.",
+      "pt": "Um pacote de explorador contém os seguintes itens: mochila, saco de dormir, 2 frascos de óleo, 10 dias de rações, corda, estojo de pederneira, 10 tochas e cantil."
+    }
+  },
+  "5306": {
+    "_en": "Priest's Pack",
+    "names": {
+      "es": "Paquete de sacerdote",
+      "pt": "Pacote de Sacerdote"
+    },
+    "descriptions": {
+      "es": "Un paquete de sacerdote contiene los siguientes objetos: mochila, manta, agua bendita, lámpara, raciones para 7 días, túnica y yesquero.",
+      "pt": "Um pacote de sacerdote contém os seguintes itens: mochila, cobertor, água benta, lamparina, 7 dias de rações, túnica e estojo de pederneira."
+    }
+  },
+  "5307": {
+    "_en": "Scholar's Pack",
+    "names": {
+      "es": "Paquete de erudito",
+      "pt": "Pacote de Estudioso"
+    },
+    "descriptions": {
+      "es": "Un paquete de erudito contiene los siguientes objetos: mochila, libro, tinta, pluma, lámpara, 10 frascos de aceite, 10 hojas de pergamino y yesquero.",
+      "pt": "Um pacote de estudioso contém os seguintes itens: mochila, livro, tinta, caneta tinteiro, lamparina, 10 frascos de óleo, 10 folhas de pergaminho e estojo de pederneira."
+    }
+  },
+  "5601": {
+    "_en": "Camel",
+    "names": {
+      "es": "Camello",
+      "pt": "Camelo"
+    },
+    "descriptions": {
+      "es": "| Tamaño | CA | PG | Velocidad | Capacidad de carga |\n| --- | --- | --- | --- | --- |\n| Grande | 10 | 17 (2d10 + 6) | 15 m | 225 kg |",
+      "pt": "| Tamanho | CA | PV | Deslocamento | Capacidade de Carga |\n| --- | --- | --- | --- | --- |\n| Grande | 10 | 17 (2d10 + 6) | 15 m | 225 kg |"
+    }
+  },
+  "5602": {
+    "_en": "Elephant",
+    "names": {
+      "es": "Elefante",
+      "pt": "Elefante"
+    },
+    "descriptions": {
+      "es": "| Tamaño | CA | PG | Velocidad | Capacidad de carga |\n| --- | --- | --- | --- | --- |\n| Enorme | 12 | 76 (8d12 + 24) | 12 m | 660 kg |",
+      "pt": "| Tamanho | CA | PV | Deslocamento | Capacidade de Carga |\n| --- | --- | --- | --- | --- |\n| Enorme | 12 | 76 (8d12 + 24) | 12 m | 660 kg |"
+    }
+  },
+  "5603": {
+    "_en": "Draft Horse",
+    "names": {
+      "es": "Caballo de tiro",
+      "pt": "Cavalo de Tração"
+    },
+    "descriptions": {
+      "es": "| Tamaño | CA | PG | Velocidad | Capacidad de carga |\n| --- | --- | --- | --- | --- |\n| Grande | 10 | 15 (2d10 + 4) | 12 m | 270 kg |",
+      "pt": "| Tamanho | CA | PV | Deslocamento | Capacidade de Carga |\n| --- | --- | --- | --- | --- |\n| Grande | 10 | 15 (2d10 + 4) | 12 m | 270 kg |"
+    }
+  },
+  "5604": {
+    "_en": "Riding Horse",
+    "names": {
+      "es": "Caballo de monta",
+      "pt": "Cavalo de Montaria"
+    },
+    "descriptions": {
+      "es": "| Tamaño | CA | PG | Velocidad | Capacidad de carga |\n| --- | --- | --- | --- | --- |\n| Grande | 11 | 13 (2d10 + 2) | 18 m | 240 kg |",
+      "pt": "| Tamanho | CA | PV | Deslocamento | Capacidade de Carga |\n| --- | --- | --- | --- | --- |\n| Grande | 11 | 13 (2d10 + 2) | 18 m | 240 kg |"
+    }
+  },
+  "5605": {
+    "_en": "Mastiff",
+    "names": {
+      "es": "Mastín",
+      "pt": "Mastim"
+    },
+    "descriptions": {
+      "es": "| Tamaño | CA | PG | Velocidad | Capacidad de carga |\n| --- | --- | --- | --- | --- |\n| Mediano | 12 | 5 (1d8 + 1) | 12 m | 97,5 kg |",
+      "pt": "| Tamanho | CA | PV | Deslocamento | Capacidade de Carga |\n| --- | --- | --- | --- | --- |\n| Médio | 12 | 5 (1d8 + 1) | 12 m | 97,5 kg |"
+    }
+  },
+  "5606": {
+    "_en": "Mule",
+    "names": {
+      "es": "Mula",
+      "pt": "Mula"
+    },
+    "descriptions": {
+      "es": "| Tamaño | CA | PG | Velocidad | Capacidad de carga |\n| --- | --- | --- | --- | --- |\n| Mediano | 10 | 11 (2d8 + 2) | 12 m | 210 kg |",
+      "pt": "| Tamanho | CA | PV | Deslocamento | Capacidade de Carga |\n| --- | --- | --- | --- | --- |\n| Médio | 10 | 11 (2d8 + 2) | 12 m | 210 kg |"
+    }
+  },
+  "5607": {
+    "_en": "Pony",
+    "names": {
+      "es": "Poni",
+      "pt": "Pônei"
+    },
+    "descriptions": {
+      "es": "| Tamaño | CA | PG | Velocidad | Capacidad de carga |\n| --- | --- | --- | --- | --- |\n| Mediano | 10 | 11 (2d8 + 2) | 12 m | 112,5 kg |",
+      "pt": "| Tamanho | CA | PV | Deslocamento | Capacidade de Carga |\n| --- | --- | --- | --- | --- |\n| Médio | 10 | 11 (2d8 + 2) | 12 m | 112,5 kg |"
+    }
+  },
+  "5608": {
+    "_en": "Warhorse",
+    "names": {
+      "es": "Caballo de guerra",
+      "pt": "Cavalo de Guerra"
+    },
+    "descriptions": {
+      "es": "| Tamaño | CA | PG | Velocidad | Capacidad de carga |\n| --- | --- | --- | --- | --- |\n| Grande | 11 | 19 (3d10 + 3) | 18 m | 270 kg |",
+      "pt": "| Tamanho | CA | PV | Deslocamento | Capacidade de Carga |\n| --- | --- | --- | --- | --- |\n| Grande | 11 | 19 (3d10 + 3) | 18 m | 270 kg |"
+    }
+  },
+  "5701": {
+    "_en": "Carriage",
+    "names": {
+      "es": "Carruaje",
+      "pt": "Carruagem"
+    },
+    "descriptions": {
+      "es": "Un animal que tira de un carruaje, una carreta, un carro de guerra, un trineo o un carro puede mover hasta cinco veces su capacidad de carga base, incluido el peso del vehículo. Si varios animales tiran del mismo vehículo, sumá sus capacidades de carga.",
+      "pt": "Um animal que puxa uma carruagem, carroça, biga, trenó ou carroção pode mover até cinco vezes sua capacidade de carga base, incluindo o peso do veículo. Se vários animais puxarem o mesmo veículo, some suas capacidades de carga."
+    }
+  },
+  "5702": {
+    "_en": "Cart",
+    "names": {
+      "es": "Carreta",
+      "pt": "Carroça"
+    },
+    "descriptions": {
+      "es": "Un animal que tira de un carruaje, una carreta, un carro de guerra, un trineo o un carro puede mover hasta cinco veces su capacidad de carga base, incluido el peso del vehículo. Si varios animales tiran del mismo vehículo, sumá sus capacidades de carga.",
+      "pt": "Um animal que puxa uma carruagem, carroça, biga, trenó ou carroção pode mover até cinco vezes sua capacidade de carga base, incluindo o peso do veículo. Se vários animais puxarem o mesmo veículo, some suas capacidades de carga."
+    }
+  },
+  "5703": {
+    "_en": "Chariot",
+    "names": {
+      "es": "Carro de guerra",
+      "pt": "Biga"
+    },
+    "descriptions": {
+      "es": "Un animal que tira de un carruaje, una carreta, un carro de guerra, un trineo o un carro puede mover hasta cinco veces su capacidad de carga base, incluido el peso del vehículo. Si varios animales tiran del mismo vehículo, sumá sus capacidades de carga.",
+      "pt": "Um animal que puxa uma carruagem, carroça, biga, trenó ou carroção pode mover até cinco vezes sua capacidade de carga base, incluindo o peso do veículo. Se vários animais puxarem o mesmo veículo, some suas capacidades de carga."
+    }
+  },
+  "5704": {
+    "_en": "Feed (per day)",
+    "names": {
+      "es": "Alimento (por día)",
+      "pt": "Forragem (por Dia)"
+    },
+    "descriptions": null
+  },
+  "5705": {
+    "_en": "Exotic Saddle",
+    "names": {
+      "es": "Silla exótica",
+      "pt": "Sela Exótica"
+    },
+    "descriptions": {
+      "es": "Una silla de montar viene con bocado, brida, riendas y cualquier otro equipo necesario para usarla. Se necesita una silla exótica para montar una montura acuática o voladora.",
+      "pt": "Uma sela vem com freio, cabeçada, rédeas e qualquer outro equipamento necessário para usá-la. Uma sela exótica é necessária para montar uma montaria aquática ou voadora."
+    }
+  },
+  "5706": {
+    "_en": "Military Saddle",
+    "names": {
+      "es": "Silla militar",
+      "pt": "Sela Militar"
+    },
+    "descriptions": {
+      "es": "Una silla de montar viene con bocado, brida, riendas y cualquier otro equipo necesario para usarla. Una silla militar da ventaja en cualquier prueba de característica que hagas para mantenerte montado.",
+      "pt": "Uma sela vem com freio, cabeçada, rédeas e qualquer outro equipamento necessário para usá-la. Uma sela militar concede vantagem em qualquer teste de atributo que você fizer para permanecer montado."
+    }
+  },
+  "5707": {
+    "_en": "Riding Saddle",
+    "names": {
+      "es": "Silla de monta",
+      "pt": "Sela de Montaria"
+    },
+    "descriptions": {
+      "es": "Una silla de montar viene con bocado, brida, riendas y cualquier otro equipo necesario para usarla.",
+      "pt": "Uma sela vem com freio, cabeçada, rédeas e qualquer outro equipamento necessário para usá-la."
+    }
+  },
+  "5708": {
+    "_en": "Sled",
+    "names": {
+      "es": "Trineo",
+      "pt": "Trenó"
+    },
+    "descriptions": {
+      "es": "Un animal que tira de un carruaje, una carreta, un carro de guerra, un trineo o un carro puede mover hasta cinco veces su capacidad de carga base, incluido el peso del vehículo. Si varios animales tiran del mismo vehículo, sumá sus capacidades de carga.",
+      "pt": "Um animal que puxa uma carruagem, carroça, biga, trenó ou carroção pode mover até cinco vezes sua capacidade de carga base, incluindo o peso do veículo. Se vários animais puxarem o mesmo veículo, some suas capacidades de carga."
+    }
+  },
+  "5709": {
+    "_en": "Stabling (per day)",
+    "names": {
+      "es": "Estabulado (por día)",
+      "pt": "Estábulo (por Dia)"
+    },
+    "descriptions": null
+  },
+  "5710": {
+    "_en": "Wagon",
+    "names": {
+      "es": "Carro",
+      "pt": "Carroção"
+    },
+    "descriptions": {
+      "es": "Un animal que tira de un carruaje, una carreta, un carro de guerra, un trineo o un carro puede mover hasta cinco veces su capacidad de carga base, incluido el peso del vehículo. Si varios animales tiran del mismo vehículo, sumá sus capacidades de carga.",
+      "pt": "Um animal que puxa uma carruagem, carroça, biga, trenó ou carroção pode mover até cinco vezes sua capacidade de carga base, incluindo o peso do veículo. Se vários animais puxarem o mesmo veículo, some suas capacidades de carga."
+    }
+  },
+  "5711": {
+    "_en": "Barding",
+    "names": {
+      "es": "Barda",
+      "pt": "Barda"
+    },
+    "descriptions": {
+      "es": "La barda es una armadura diseñada para una montura. Cualquier tipo de armadura de la tabla «Armaduras» de «Equipo» puede comprarse como barda. Cuesta cuatro veces el precio normal y pesa el doble.",
+      "pt": "Barda é uma armadura projetada para uma montaria. Qualquer tipo de armadura da tabela «Armaduras» em «Equipamento» pode ser comprado como barda. O custo é quatro vezes o normal, e ela pesa o dobro."
+    }
+  },
+  "5801": {
+    "_en": "Airship",
+    "names": {
+      "es": "Aeronave",
+      "pt": "Aeronave"
+    },
+    "descriptions": {
+      "es": "| Velocidad | Tripulación | Pasajeros | Carga (t) | CA | PG | Umbral de daño |\n| --- | --- | --- | --- | --- | --- | --- |\n| 12 km/h | 10 | 20 | 1 | 13 | 300 | — |\n\nUn barco más grande que una barcaza o un bote de remos necesita una tripulación de asalariados cualificados para funcionar.",
+      "pt": "| Velocidade | Tripulação | Passageiros | Carga (t) | CA | PV | Limiar de Dano |\n| --- | --- | --- | --- | --- | --- | --- |\n| 12 km/h | 10 | 20 | 1 | 13 | 300 | — |\n\nUma embarcação maior que uma barcaça ou um barco a remo precisa de uma tripulação de contratados qualificados para funcionar."
+    }
+  },
+  "5802": {
+    "_en": "Galley",
+    "names": {
+      "es": "Galera",
+      "pt": "Galé"
+    },
+    "descriptions": {
+      "es": "| Velocidad | Tripulación | Pasajeros | Carga (t) | CA | PG | Umbral de daño |\n| --- | --- | --- | --- | --- | --- | --- |\n| 6 km/h | 80 | — | 150 | 15 | 500 | 20 |\n\nUn barco que navega contra un viento fuerte se mueve a la mitad de su velocidad. En una calma chicha (sin viento), los barcos que navegan sobre el agua no pueden avanzar a vela y hay que impulsarlos a remo. Un barco más grande que una barcaza o un bote de remos necesita una tripulación de asalariados cualificados para funcionar.",
+      "pt": "| Velocidade | Tripulação | Passageiros | Carga (t) | CA | PV | Limiar de Dano |\n| --- | --- | --- | --- | --- | --- | --- |\n| 6 km/h | 80 | — | 150 | 15 | 500 | 20 |\n\nUma embarcação que navega contra um vento forte se move à metade da velocidade. Em uma calmaria total (sem vento), embarcações que navegam na água não conseguem se mover a vela e precisam ser impulsionadas a remo. Uma embarcação maior que uma barcaça ou um barco a remo precisa de uma tripulação de contratados qualificados para funcionar."
+    }
+  },
+  "5803": {
+    "_en": "Keelboat",
+    "names": {
+      "es": "Barcaza",
+      "pt": "Barcaça"
+    },
+    "descriptions": {
+      "es": "| Velocidad | Tripulación | Pasajeros | Carga (t) | CA | PG | Umbral de daño |\n| --- | --- | --- | --- | --- | --- | --- |\n| 1,5 km/h | 1 | 6 | 1/2 | 15 | 100 | 10 |\n\nLas barcazas y los botes de remos se usan en lagos y ríos. Si van río abajo, sumá la velocidad de la corriente (normalmente, 4,5 km/h) a la del vehículo. Estos vehículos no pueden avanzar a remo contra una corriente considerable, pero animales de tiro pueden arrastrarlos río arriba desde la orilla.",
+      "pt": "| Velocidade | Tripulação | Passageiros | Carga (t) | CA | PV | Limiar de Dano |\n| --- | --- | --- | --- | --- | --- | --- |\n| 1,5 km/h | 1 | 6 | 1/2 | 15 | 100 | 10 |\n\nBarcaças e barcos a remo são usados em lagos e rios. Se estiverem descendo o rio, some a velocidade da correnteza (normalmente 4,5 km/h) à do veículo. Esses veículos não podem ser remados contra uma correnteza significativa, mas podem ser puxados rio acima por animais de tração nas margens."
+    }
+  },
+  "5804": {
+    "_en": "Longship",
+    "names": {
+      "es": "Drakkar",
+      "pt": "Dracar"
+    },
+    "descriptions": {
+      "es": "| Velocidad | Tripulación | Pasajeros | Carga (t) | CA | PG | Umbral de daño |\n| --- | --- | --- | --- | --- | --- | --- |\n| 4,5 km/h | 40 | 150 | 10 | 15 | 300 | 15 |\n\nUn barco que navega contra un viento fuerte se mueve a la mitad de su velocidad. En una calma chicha (sin viento), los barcos que navegan sobre el agua no pueden avanzar a vela y hay que impulsarlos a remo. Un barco más grande que una barcaza o un bote de remos necesita una tripulación de asalariados cualificados para funcionar.",
+      "pt": "| Velocidade | Tripulação | Passageiros | Carga (t) | CA | PV | Limiar de Dano |\n| --- | --- | --- | --- | --- | --- | --- |\n| 4,5 km/h | 40 | 150 | 10 | 15 | 300 | 15 |\n\nUma embarcação que navega contra um vento forte se move à metade da velocidade. Em uma calmaria total (sem vento), embarcações que navegam na água não conseguem se mover a vela e precisam ser impulsionadas a remo. Uma embarcação maior que uma barcaça ou um barco a remo precisa de uma tripulação de contratados qualificados para funcionar."
+    }
+  },
+  "5805": {
+    "_en": "Rowboat",
+    "names": {
+      "es": "Bote de remos",
+      "pt": "Barco a Remo"
+    },
+    "descriptions": {
+      "es": "| Velocidad | Tripulación | Pasajeros | Carga (t) | CA | PG | Umbral de daño |\n| --- | --- | --- | --- | --- | --- | --- |\n| 2,25 km/h | 1 | 3 | — | 11 | 50 | — |\n\nLas barcazas y los botes de remos se usan en lagos y ríos. Si van río abajo, sumá la velocidad de la corriente (normalmente, 4,5 km/h) a la del vehículo. Estos vehículos no pueden avanzar a remo contra una corriente considerable, pero animales de tiro pueden arrastrarlos río arriba desde la orilla. Un bote de remos se puede cargar a cuestas y pesa 50 kg.",
+      "pt": "| Velocidade | Tripulação | Passageiros | Carga (t) | CA | PV | Limiar de Dano |\n| --- | --- | --- | --- | --- | --- | --- |\n| 2,25 km/h | 1 | 3 | — | 11 | 50 | — |\n\nBarcaças e barcos a remo são usados em lagos e rios. Se estiverem descendo o rio, some a velocidade da correnteza (normalmente 4,5 km/h) à do veículo. Esses veículos não podem ser remados contra uma correnteza significativa, mas podem ser puxados rio acima por animais de tração nas margens. Um barco a remo pode ser carregado e pesa 50 kg."
+    }
+  },
+  "5806": {
+    "_en": "Sailing Ship",
+    "names": {
+      "es": "Velero",
+      "pt": "Veleiro"
+    },
+    "descriptions": {
+      "es": "| Velocidad | Tripulación | Pasajeros | Carga (t) | CA | PG | Umbral de daño |\n| --- | --- | --- | --- | --- | --- | --- |\n| 3 km/h | 20 | 20 | 100 | 15 | 300 | 15 |\n\nUn barco que navega contra un viento fuerte se mueve a la mitad de su velocidad. En una calma chicha (sin viento), los barcos que navegan sobre el agua no pueden avanzar a vela y hay que impulsarlos a remo. Un barco más grande que una barcaza o un bote de remos necesita una tripulación de asalariados cualificados para funcionar.",
+      "pt": "| Velocidade | Tripulação | Passageiros | Carga (t) | CA | PV | Limiar de Dano |\n| --- | --- | --- | --- | --- | --- | --- |\n| 3 km/h | 20 | 20 | 100 | 15 | 300 | 15 |\n\nUma embarcação que navega contra um vento forte se move à metade da velocidade. Em uma calmaria total (sem vento), embarcações que navegam na água não conseguem se mover a vela e precisam ser impulsionadas a remo. Uma embarcação maior que uma barcaça ou um barco a remo precisa de uma tripulação de contratados qualificados para funcionar."
+    }
+  },
+  "5807": {
+    "_en": "Warship",
+    "names": {
+      "es": "Navío de guerra",
+      "pt": "Navio de Guerra"
+    },
+    "descriptions": {
+      "es": "| Velocidad | Tripulación | Pasajeros | Carga (t) | CA | PG | Umbral de daño |\n| --- | --- | --- | --- | --- | --- | --- |\n| 3,75 km/h | 60 | 60 | 200 | 15 | 500 | 20 |\n\nUn barco que navega contra un viento fuerte se mueve a la mitad de su velocidad. En una calma chicha (sin viento), los barcos que navegan sobre el agua no pueden avanzar a vela y hay que impulsarlos a remo. Un barco más grande que una barcaza o un bote de remos necesita una tripulación de asalariados cualificados para funcionar.",
+      "pt": "| Velocidade | Tripulação | Passageiros | Carga (t) | CA | PV | Limiar de Dano |\n| --- | --- | --- | --- | --- | --- | --- |\n| 3,75 km/h | 60 | 60 | 200 | 15 | 500 | 20 |\n\nUma embarcação que navega contra um vento forte se move à metade da velocidade. Em uma calmaria total (sem vento), embarcações que navegam na água não conseguem se mover a vela e precisam ser impulsionadas a remo. Uma embarcação maior que uma barcaça ou um barco a remo precisa de uma tripulação de contratados qualificados para funcionar."
+    }
+  }
+}

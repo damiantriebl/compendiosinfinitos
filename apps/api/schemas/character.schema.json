@@ -447,7 +447,9 @@
                     "two_handed",
                     "ranged",
                     "reach",
-                    "heavy"
+                    "heavy",
+                    "ammunition",
+                    "loading"
                   ]
                 }
               }
@@ -459,25 +461,57 @@
             ],
             "additionalProperties": false,
             "description": "Arma fuera de tabla."
+          },
+          {
+            "type": "object",
+            "properties": {
+              "forge": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "forge"
+            ],
+            "additionalProperties": false,
+            "description": "Arma de la Forja."
           }
         ]
       }
     },
     "armor": {
-      "type": "string",
-      "enum": [
-        "padded",
-        "leather",
-        "studded_leather",
-        "hide",
-        "chain_shirt",
-        "scale_mail",
-        "breastplate",
-        "half_plate",
-        "ring_mail",
-        "chain_mail",
-        "splint",
-        "plate"
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "padded",
+            "leather",
+            "studded_leather",
+            "hide",
+            "chain_shirt",
+            "scale_mail",
+            "breastplate",
+            "half_plate",
+            "ring_mail",
+            "chain_mail",
+            "splint",
+            "plate"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "forge": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "forge"
+          ],
+          "additionalProperties": false,
+          "description": "Armadura de la Forja."
+        }
       ]
     },
     "shield": {
@@ -512,6 +546,20 @@
             ],
             "additionalProperties": false,
             "description": "Entrada del herbolario."
+          },
+          {
+            "type": "object",
+            "properties": {
+              "forge": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "forge"
+            ],
+            "additionalProperties": false,
+            "description": "Objeto de la Forja."
           },
           {
             "type": "string"

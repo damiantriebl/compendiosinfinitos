@@ -1,0 +1,766 @@
+{
+  "3001": {
+    "_en": "Adamantine Armor",
+    "names": {
+      "es": "Armadura adamantina",
+      "pt": "Armadura de Adamante"
+    },
+    "descriptions": {
+      "es": "Esta armadura está reforzada con adamantina, una de las sustancias más duras que existen. Mientras la llevás puesta, cualquier golpe crítico contra vos se convierte en un impacto normal.",
+      "pt": "Esta armadura é reforçada com adamante, uma das substâncias mais duras que existem. Enquanto você a estiver vestindo, qualquer acerto crítico contra você se torna um acerto normal."
+    },
+    "base_item": {
+      "es": "Cualquier armadura media o pesada salvo la de pieles",
+      "pt": "Qualquer armadura média ou pesada exceto o gibão de peles"
+    },
+    "attunement_by": null
+  },
+  "3002": {
+    "_en": "Ammunition +1/+2/+3",
+    "names": {
+      "es": "Munición +1/+2/+3",
+      "pt": "Munição +1/+2/+3"
+    },
+    "descriptions": {
+      "es": "Infrecuente (+1), raro (+2) o muy raro (+3).\n\nTenés un bonificador a las tiradas de ataque y de daño que hagas con esta munición mágica. El bonificador depende de la rareza de la munición. Una vez que impacta a un objetivo, la munición deja de ser mágica.\n\nEsta munición suele encontrarse o venderse en lotes de diez o veinte piezas. Diez piezas de esta munición equivalen en valor a una poción de la misma rareza.",
+      "pt": "Incomum (+1), raro (+2) ou muito raro (+3).\n\nVocê recebe um bônus nas jogadas de ataque e de dano feitas com esta munição mágica. O bônus é determinado pela raridade da munição. Depois de atingir um alvo, a munição deixa de ser mágica.\n\nEsta munição costuma ser encontrada ou vendida em lotes de dez ou vinte peças. Dez peças desta munição equivalem em valor a uma poção da mesma raridade."
+    },
+    "base_item": {
+      "es": "Cualquier munición",
+      "pt": "Qualquer munição"
+    },
+    "attunement_by": null
+  },
+  "3003": {
+    "_en": "Ammunition of Slaying",
+    "names": {
+      "es": "Munición asesina",
+      "pt": "Munição Assassina"
+    },
+    "descriptions": {
+      "es": "Esta munición mágica está pensada para matar criaturas de un tipo concreto, que el DM elige o determina al azar tirando en la tabla de abajo. Si una criatura de ese tipo sufre daño de la munición, hace una tirada de salvación de Constitución CD 17; si la falla, sufre 6d10 de daño de fuerza adicional, y si la supera, la mitad de ese daño adicional.\n\nDespués de infligir su daño adicional a una criatura, la munición deja de ser mágica.\n\n| 1d100 | Tipo de criatura |\n| --- | --- |\n| 01–10 | Aberraciones |\n| 11–15 | Bestias |\n| 16–20 | Celestiales |\n| 21–25 | Constructos |\n| 26–35 | Dragones |\n| 36–45 | Elementales |\n| 46–50 | Humanoides |\n| 51–60 | Feéricos |\n| 61–70 | Infernales |\n| 71–75 | Gigantes |\n| 76–80 | Monstruosidades |\n| 81–85 | Cienos |\n| 86–90 | Plantas |\n| 91–00 | Muertos vivientes |",
+      "pt": "Esta munição mágica foi feita para matar criaturas de um tipo específico, que o Mestre escolhe ou determina aleatoriamente rolando na tabela abaixo. Se uma criatura desse tipo sofrer dano da munição, ela faz um teste de resistência de Constituição CD 17; se falhar, sofre 6d10 de dano de energia adicional, e se passar, metade desse dano adicional.\n\nDepois de causar seu dano adicional a uma criatura, a munição deixa de ser mágica.\n\n| 1d100 | Tipo de criatura |\n| --- | --- |\n| 01–10 | Aberrações |\n| 11–15 | Feras |\n| 16–20 | Celestiais |\n| 21–25 | Constructos |\n| 26–35 | Dragões |\n| 36–45 | Elementais |\n| 46–50 | Humanoides |\n| 51–60 | Fadas |\n| 61–70 | Corruptores |\n| 71–75 | Gigantes |\n| 76–80 | Monstruosidades |\n| 81–85 | Limos |\n| 86–90 | Plantas |\n| 91–00 | Mortos-vivos |"
+    },
+    "base_item": {
+      "es": "Cualquier munición",
+      "pt": "Qualquer munição"
+    },
+    "attunement_by": null
+  },
+  "3004": {
+    "_en": "Amulet of Health",
+    "names": {
+      "es": "Amuleto de salud",
+      "pt": "Amuleto da Saúde"
+    },
+    "descriptions": {
+      "es": "Tu Constitución es 19 mientras llevás este amuleto. No tiene ningún efecto sobre vos si tu Constitución ya es 19 o más sin él.",
+      "pt": "Sua Constituição é 19 enquanto você estiver usando este amuleto. Ele não tem efeito sobre você se sua Constituição já for 19 ou mais sem ele."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3005": {
+    "_en": "Amulet of Proof against Detection and Location",
+    "names": {
+      "es": "Amuleto a prueba de detección y localización",
+      "pt": "Amuleto à Prova de Detecção e Localização"
+    },
+    "descriptions": {
+      "es": "Mientras llevás este amuleto, no podés ser objetivo de conjuros de adivinación ni ser percibido a través de sensores mágicos de escudriñamiento, salvo que lo permitas.",
+      "pt": "Enquanto estiver usando este amuleto, você não pode ser alvo de magias de adivinhação nem ser percebido por sensores mágicos de vidência, a menos que permita."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3006": {
+    "_en": "Amulet of the Planes",
+    "names": {
+      "es": "Amuleto de los planos",
+      "pt": "Amuleto dos Planos"
+    },
+    "descriptions": {
+      "es": "Mientras llevás este amuleto, podés usar una acción de Magia para nombrar un lugar que conozcas de otro plano de existencia. Después, hacé una prueba de Inteligencia (Conocimiento arcano) CD 15. Si la superás, lanzás el conjuro Desplazamiento entre planos. Si la fallás, vos y cada criatura y objeto que esté a 4,5 m o menos de vos viajan a un destino aleatorio, que se determina tirando 1d100 y consultando la tabla siguiente.\n\n| 1d100 | Destino |\n| --- | --- |\n| 01–60 | Un lugar aleatorio del plano que nombraste |\n| 61–70 | Un lugar aleatorio de un Plano Interior, que se determina tirando 1d6: con 1, el Plano del Aire; con 2, el Plano de la Tierra; con 3, el Plano del Fuego; con 4, el Plano del Agua; con 5, los Parajes Feéricos; con 6, el Páramo Sombrío |\n| 71–80 | Un lugar aleatorio de un Plano Exterior, que se determina tirando 1d8: con 1, Arbórea; con 2, Arcadia; con 3, las Tierras de las Bestias; con 4, Bytopia; con 5, el Elíseo; con 6, Mechanus; con 7, el Monte Celestia; con 8, Ysgard |\n| 81–90 | Un lugar aleatorio de un Plano Exterior, que se determina tirando 1d8: con 1, el Abismo; con 2, Aqueronte; con 3, Carceri; con 4, Gehenna; con 5, Hades; con 6, el Limbo; con 7, los Nueve Infiernos; con 8, Pandemónium |\n| 91–00 | Un lugar aleatorio del Plano Astral |",
+      "pt": "Enquanto estiver usando este amuleto, você pode realizar uma ação de Magia para nomear um local que conheça em outro plano de existência. Em seguida, faça um teste de Inteligência (Arcanismo) CD 15. Se passar, você conjura a magia Viagem Planar. Se falhar, você e cada criatura e objeto a até 4,5 m de você viajam para um destino aleatório, determinado rolando 1d100 e consultando a tabela a seguir.\n\n| 1d100 | Destino |\n| --- | --- |\n| 01–60 | Um local aleatório no plano que você nomeou |\n| 61–70 | Um local aleatório em um Plano Interior, determinado rolando 1d6: com 1, o Plano do Ar; com 2, o Plano da Terra; com 3, o Plano do Fogo; com 4, o Plano da Água; com 5, a Agrestia das Fadas; com 6, o Pendor das Sombras |\n| 71–80 | Um local aleatório em um Plano Exterior, determinado rolando 1d8: com 1, Arbórea; com 2, Arcádia; com 3, as Terras Bestiais; com 4, Bytopia; com 5, o Elísio; com 6, Mechanus; com 7, o Monte Celestia; com 8, Ysgard |\n| 81–90 | Um local aleatório em um Plano Exterior, determinado rolando 1d8: com 1, o Abismo; com 2, Aqueronte; com 3, Carceri; com 4, Gehenna; com 5, Hades; com 6, o Limbo; com 7, os Nove Infernos; com 8, Pandemônio |\n| 91–00 | Um local aleatório no Plano Astral |"
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3007": {
+    "_en": "Animated Shield",
+    "names": {
+      "es": "Escudo animado",
+      "pt": "Escudo Animado"
+    },
+    "descriptions": {
+      "es": "Mientras sostenés este escudo, podés usar una acción adicional para animarlo. El escudo salta al aire y flota en tu espacio para protegerte como si lo estuvieras empuñando, lo que te deja las manos libres. El escudo permanece animado durante 1 minuto, hasta que uses una acción adicional para terminar este efecto o hasta que mueras o quedes incapacitado; en ese momento, el escudo cae al suelo, o a tu mano si tenés una libre.",
+      "pt": "Enquanto estiver segurando este escudo, você pode realizar uma ação bônus para animá-lo. O escudo salta no ar e paira no seu espaço para proteger você como se você o estivesse empunhando, deixando suas mãos livres. O escudo permanece animado por 1 minuto, até você realizar uma ação bônus para encerrar o efeito ou até você morrer ou ficar incapacitado; nesse momento, o escudo cai no chão, ou na sua mão se você tiver uma livre."
+    },
+    "base_item": {
+      "es": "Escudo",
+      "pt": "Escudo"
+    },
+    "attunement_by": null
+  },
+  "3008": {
+    "_en": "Apparatus of the Crab",
+    "names": {
+      "es": "Aparato del crustáceo",
+      "pt": "Aparato do Caranguejo"
+    },
+    "descriptions": {
+      "es": "A primera vista, este objeto parece un barril de hierro sellado que pesa 250 kg. El barril tiene un pestillo oculto, que se puede encontrar con una prueba de Inteligencia (Investigación) CD 20 exitosa. Al soltar el pestillo se abre una escotilla en un extremo del barril, por la que pueden meterse arrastrándose dos criaturas medianas o más pequeñas. Al fondo hay diez palancas en fila, todas en posición neutra, que pueden subirse o bajarse. Si se usan determinadas palancas, el aparato se transforma hasta parecer una langosta gigante.\n\nEl aparato del crustáceo es un objeto grande con las siguientes estadísticas: CA 20; PG 200; velocidad 9 m, nadar 9 m (o 0 m en ambos casos si las patas no están extendidas); inmunidad al daño de veneno y psíquico.\n\nPara usarse como vehículo, el aparato necesita un piloto. Mientras la escotilla del aparato está cerrada, el compartimento es hermético y estanco. El compartimento contiene aire suficiente para 10 horas de respiración, divididas entre la cantidad de criaturas que respiran en su interior.\n\nEl aparato flota en el agua. También puede sumergirse hasta una profundidad de 270 m. Por debajo de esa profundidad, el vehículo sufre 2d6 de daño contundente por minuto a causa de la presión.\n\nUna criatura que esté en el compartimento puede usar una acción de Usar para subir o bajar hasta dos de las palancas del aparato. Después de cada uso, la palanca vuelve a su posición neutra. Cada palanca, de izquierda a derecha, funciona como se indica en la tabla «Palancas del aparato del crustáceo».\n\n| Palanca | Arriba | Abajo |\n| --- | --- | --- |\n| 1 | Las patas se extienden, lo que permite que el aparato camine y nade. | Las patas se retraen, lo que reduce la velocidad y la velocidad de nado del aparato a 0 y le impide beneficiarse de bonificadores a la velocidad. |\n| 2 | Se abre la persiana de la ventana delantera. | Se cierra la persiana de la ventana delantera. |\n| 3 | Se abren las persianas de las ventanas laterales (dos por lado). | Se cierran las persianas de las ventanas laterales (dos por lado). |\n| 4 | Dos pinzas se extienden desde la parte delantera del aparato. | Las pinzas se retraen. |\n| 5 | Cada pinza extendida hace el siguiente ataque cuerpo a cuerpo: +8 al ataque, alcance 1,5 m. Impacto: 7 (2d6) de daño contundente. | Cada pinza extendida hace el siguiente ataque cuerpo a cuerpo: +8 al ataque, alcance 1,5 m. Impacto: el objetivo queda agarrado (CD 15 para escapar). |\n| 6 | El aparato camina o nada hacia delante, siempre que tenga las patas extendidas. | El aparato camina o nada hacia atrás, siempre que tenga las patas extendidas. |\n| 7 | El aparato gira 90 grados en sentido antihorario, siempre que tenga las patas extendidas. | El aparato gira 90 grados en sentido horario, siempre que tenga las patas extendidas. |\n| 8 | Unos dispositivos con forma de ojo emiten luz brillante en un radio de 9 m y luz tenue 9 m más allá. | La luz se apaga. |\n| 9 | El aparato se hunde hasta 6 m si está en un líquido. | El aparato asciende hasta 6 m si está en un líquido. |\n| 10 | La escotilla trasera se desbloquea y se abre. | La escotilla trasera se cierra y se sella. |",
+      "pt": "À primeira vista, este item parece um barril de ferro lacrado que pesa 250 kg. O barril tem uma trava oculta, que pode ser encontrada com um teste de Inteligência (Investigação) CD 20 bem-sucedido. Soltar a trava destranca uma escotilha em uma das extremidades do barril, permitindo que duas criaturas Médias ou menores rastejem para dentro. Dez alavancas estão dispostas em fileira no fundo, todas em posição neutra, podendo ser movidas para cima ou para baixo. Quando certas alavancas são usadas, o aparato se transforma até lembrar uma lagosta gigante.\n\nO Aparato do Caranguejo é um objeto Grande com as seguintes estatísticas: CA 20; PV 200; deslocamento 9 m, natação 9 m (ou 0 m para ambos se as pernas não estiverem estendidas); imunidade a dano de veneno e psíquico.\n\nPara ser usado como veículo, o aparato precisa de um piloto. Enquanto a escotilha do aparato estiver fechada, o compartimento é hermético e estanque. O compartimento tem ar suficiente para 10 horas de respiração, divididas pelo número de criaturas que respiram em seu interior.\n\nO aparato flutua na água. Também pode submergir até uma profundidade de 270 m. Abaixo disso, o veículo sofre 2d6 de dano contundente a cada minuto por causa da pressão.\n\nUma criatura no compartimento pode realizar uma ação de Usar para mover até duas das alavancas do aparato para cima ou para baixo. Depois de cada uso, a alavanca volta à posição neutra. Cada alavanca, da esquerda para a direita, funciona como mostra a tabela “Alavancas do Aparato do Caranguejo”.\n\n| Alavanca | Para cima | Para baixo |\n| --- | --- | --- |\n| 1 | As pernas se estendem, permitindo que o aparato ande e nade. | As pernas se recolhem, reduzindo o deslocamento e o deslocamento de natação do aparato a 0 e impedindo que ele se beneficie de bônus de deslocamento. |\n| 2 | A persiana da janela dianteira se abre. | A persiana da janela dianteira se fecha. |\n| 3 | As persianas das janelas laterais se abrem (duas de cada lado). | As persianas das janelas laterais se fecham (duas de cada lado). |\n| 4 | Duas pinças se estendem da parte dianteira do aparato. | As pinças se recolhem. |\n| 5 | Cada pinça estendida faz o seguinte ataque corpo a corpo: +8 para acertar, alcance 1,5 m. Acerto: 7 (2d6) de dano contundente. | Cada pinça estendida faz o seguinte ataque corpo a corpo: +8 para acertar, alcance 1,5 m. Acerto: o alvo fica agarrado (CD 15 para escapar). |\n| 6 | O aparato anda ou nada para a frente, desde que tenha as pernas estendidas. | O aparato anda ou nada para trás, desde que tenha as pernas estendidas. |\n| 7 | O aparato gira 90 graus no sentido anti-horário, desde que tenha as pernas estendidas. | O aparato gira 90 graus no sentido horário, desde que tenha as pernas estendidas. |\n| 8 | Dispositivos em forma de olhos emitem luz plena em um raio de 9 m e penumbra por mais 9 m. | A luz se apaga. |\n| 9 | O aparato afunda até 6 m se estiver em um líquido. | O aparato sobe até 6 m se estiver em um líquido. |\n| 10 | A escotilha traseira se destrava e se abre. | A escotilha traseira se fecha e se lacra. |"
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3009": {
+    "_en": "Armor +1/+2/+3",
+    "names": {
+      "es": "Armadura +1/+2/+3",
+      "pt": "Armadura +1/+2/+3"
+    },
+    "descriptions": {
+      "es": "Raro (+1), muy raro (+2) o legendario (+3).\n\nTenés un bonificador a la Clase de Armadura mientras llevás esta armadura. El bonificador depende de su rareza.",
+      "pt": "Raro (+1), muito raro (+2) ou lendário (+3).\n\nVocê recebe um bônus na Classe de Armadura enquanto estiver vestindo esta armadura. O bônus é determinado pela raridade dela."
+    },
+    "base_item": {
+      "es": "Cualquier armadura ligera, media o pesada",
+      "pt": "Qualquer armadura leve, média ou pesada"
+    },
+    "attunement_by": null
+  },
+  "3010": {
+    "_en": "Armor of Invulnerability",
+    "names": {
+      "es": "Armadura de invulnerabilidad",
+      "pt": "Armadura da Invulnerabilidade"
+    },
+    "descriptions": {
+      "es": "Tenés resistencia al daño contundente, perforante y cortante mientras llevás esta armadura.\n\nCaparazón de metal. Podés usar una acción de Magia para darte inmunidad al daño contundente, perforante y cortante durante 10 minutos o hasta que dejes de llevar la armadura. Una vez que se usa esta propiedad, no puede volver a usarse hasta el siguiente amanecer.",
+      "pt": "Você tem resistência a dano contundente, perfurante e cortante enquanto estiver vestindo esta armadura.\n\nCarapaça de Metal. Você pode realizar uma ação de Magia para receber imunidade a dano contundente, perfurante e cortante por 10 minutos ou até deixar de vestir a armadura. Depois de usada, esta propriedade não pode ser usada de novo até o próximo amanhecer."
+    },
+    "base_item": {
+      "es": "Armadura de placas",
+      "pt": "Armadura de Placas"
+    },
+    "attunement_by": null
+  },
+  "3011": {
+    "_en": "Armor of Resistance",
+    "names": {
+      "es": "Armadura de resistencia",
+      "pt": "Armadura de Resistência"
+    },
+    "descriptions": {
+      "es": "Tenés resistencia a un tipo de daño mientras llevás esta armadura. El DM elige el tipo o lo determina al azar tirando en la tabla siguiente.\n\n| 1d10 | Tipo de daño |\n| --- | --- |\n| 1 | Ácido |\n| 2 | Frío |\n| 3 | Fuego |\n| 4 | Fuerza |\n| 5 | Relámpago |\n| 6 | Necrótico |\n| 7 | Veneno |\n| 8 | Psíquico |\n| 9 | Radiante |\n| 10 | Trueno |",
+      "pt": "Você tem resistência a um tipo de dano enquanto estiver vestindo esta armadura. O Mestre escolhe o tipo ou o determina aleatoriamente rolando na tabela a seguir.\n\n| 1d10 | Tipo de dano |\n| --- | --- |\n| 1 | Ácido |\n| 2 | Frio |\n| 3 | Fogo |\n| 4 | Energia |\n| 5 | Elétrico |\n| 6 | Necrótico |\n| 7 | Veneno |\n| 8 | Psíquico |\n| 9 | Radiante |\n| 10 | Trovejante |"
+    },
+    "base_item": {
+      "es": "Cualquier armadura ligera, media o pesada",
+      "pt": "Qualquer armadura leve, média ou pesada"
+    },
+    "attunement_by": null
+  },
+  "3012": {
+    "_en": "Armor of Vulnerability",
+    "names": {
+      "es": "Armadura de vulnerabilidad",
+      "pt": "Armadura de Vulnerabilidade"
+    },
+    "descriptions": {
+      "es": "Mientras llevás esta armadura, tenés resistencia a uno de los siguientes tipos de daño: contundente, perforante o cortante. El DM elige el tipo o lo determina al azar.\n\nMaldición. Esta armadura está maldita, algo que solo se revela cuando se lanza el conjuro Identificar sobre ella o cuando te sintonizás con ella. Sintonizarte con la armadura te maldice hasta que seas objetivo del conjuro Levantar maldición o de una magia similar; quitarte la armadura no pone fin a la maldición. Mientras estás maldito, tenés vulnerabilidad a dos de los tres tipos de daño asociados a la armadura (no al que le otorga resistencia).",
+      "pt": "Enquanto estiver vestindo esta armadura, você tem resistência a um dos seguintes tipos de dano: contundente, perfurante ou cortante. O Mestre escolhe o tipo ou o determina aleatoriamente.\n\nMaldição. Esta armadura é amaldiçoada, algo que só é revelado quando a magia Identificação é conjurada sobre ela ou quando você se sintoniza com ela. Sintonizar-se com a armadura amaldiçoa você até você ser alvo da magia Remover Maldição ou de magia similar; remover a armadura não encerra a maldição. Enquanto estiver amaldiçoado, você tem vulnerabilidade a dois dos três tipos de dano associados à armadura (não àquele ao qual ela concede resistência)."
+    },
+    "base_item": {
+      "es": "Cualquier armadura ligera, media o pesada",
+      "pt": "Qualquer armadura leve, média ou pesada"
+    },
+    "attunement_by": null
+  },
+  "3013": {
+    "_en": "Arrow-Catching Shield",
+    "names": {
+      "es": "Escudo atrapaflechas",
+      "pt": "Escudo Apanha-Flechas"
+    },
+    "descriptions": {
+      "es": "Obtenés un bonificador de +2 a la Clase de Armadura contra tiradas de ataque a distancia mientras empuñás este escudo. Este bonificador se suma al bonificador normal del escudo a la CA.\n\nCada vez que un atacante hace una tirada de ataque a distancia contra un objetivo que esté a 1,5 m o menos de vos, podés usar una reacción para convertirte en el objetivo del ataque en su lugar.",
+      "pt": "Você recebe um bônus de +2 na Classe de Armadura contra jogadas de ataque à distância enquanto empunhar este escudo. Esse bônus se soma ao bônus normal do escudo na CA.\n\nSempre que um atacante fizer uma jogada de ataque à distância contra um alvo a até 1,5 m de você, você pode realizar uma reação para se tornar o alvo do ataque no lugar dele."
+    },
+    "base_item": {
+      "es": "Escudo",
+      "pt": "Escudo"
+    },
+    "attunement_by": null
+  },
+  "3014": {
+    "_en": "Bag of Beans",
+    "names": {
+      "es": "Bolsa de judías",
+      "pt": "Bolsa de Feijões"
+    },
+    "descriptions": {
+      "es": "Esta pesada bolsa de tela contiene 3d4 judías secas cuando se encuentra. La bolsa pesa 250 g sin importar cuántas judías contenga y se convierte en un objeto no mágico cuando ya no le queda ninguna.\n\nSi vaciás una o más judías de la bolsa, explotan en una esfera de 3 m de radio centrada en ellas. Todas las judías vaciadas se destruyen en la explosión, y cada criatura que esté en la esfera, incluido vos, hace una tirada de salvación de Destreza CD 15; si la falla, sufre 5d4 de daño de fuerza, y si la supera, la mitad.\n\nSi sacás una judía de la bolsa, la plantás en tierra o arena y luego la regás, la judía desaparece y produce un efecto 1 minuto después en el lugar donde la plantaste. El DM puede elegir un efecto de la tabla siguiente o determinarlo al azar.\n\n| 1d100 | Efecto |\n| --- | --- |\n| 01 | Brotan 5d4 hongos venenosos. Si una criatura come uno, tirá cualquier dado. Si sale impar, quien lo comió tiene que superar una tirada de salvación de Constitución CD 15 o sufre 5d6 de daño de veneno y queda envenenado durante 1 hora. Si sale par, quien lo comió obtiene 5d6 puntos de golpe temporales durante 1 hora. |\n| 02–10 | Un géiser brota y lanza agua, cerveza, mayonesa, té, vinagre, vino o aceite (a elección del DM) a 9 m de altura durante 1d4 minutos. |\n| 11–20 | Brota un ent. Tirá cualquier dado. Si sale impar, el ent es caótico malvado. Si sale par, es caótico bueno. |\n| 21–30 | Surge una estatua de piedra animada pero inmóvil con tu aspecto, que te amenaza de palabra. Si te vas y otros se acercan, te describe como el más vil de los villanos y les indica a los recién llegados que te busquen y te ataquen. Si estás en el mismo plano de existencia que la estatua, sabe dónde estás. La estatua se vuelve inanimada al cabo de 24 horas. |\n| 31–40 | Surge una fogata de llamas verdes que arde durante 24 horas o hasta que se apague. |\n| 41–50 | Brotan tres chillones. |\n| 51–60 | Salen arrastrándose 1d4 + 4 sapos de color rosa intenso. Cada vez que alguien toca un sapo, este se transforma en un monstruo grande o más pequeño a elección del DM, que actúa según su alineamiento y su naturaleza. El monstruo permanece 1 minuto y luego desaparece en una nube de humo rosa intenso. |\n| 61–70 | Un bulette hambriento sale excavando del suelo y ataca. |\n| 71–80 | Crece un árbol frutal. Tiene 1d10 + 20 frutas, 1d8 de las cuales funcionan como pociones determinadas al azar. El árbol se desvanece al cabo de 1 hora. La fruta recogida permanece y conserva su magia durante 30 días. |\n| 81–90 | Aparece un nido con 1d4 + 3 huevos de los colores del arcoíris. Cualquier criatura que coma un huevo hace una tirada de salvación de Constitución CD 20. Si la supera, la criatura aumenta permanentemente en 1 su puntuación de atributo más baja; si hay varias empatadas, se elige una al azar. Si la falla, la criatura sufre 10d6 de daño de fuerza por una explosión interna. |\n| 91–95 | Una pirámide con una base cuadrada de 18 m de lado irrumpe desde el suelo. Dentro hay una cámara funeraria que contiene una momia, un señor de las momias u otro muerto viviente a elección del DM. Su sarcófago guarda un tesoro a elección del DM. |\n| 96–00 | Brota un tallo de judías gigante que crece hasta la altura que elija el DM. La punta lleva adonde el DM decida, como a una vista espectacular, al castillo de un gigante de las nubes o a otro plano de existencia. |",
+      "pt": "Esta pesada bolsa de pano contém 3d4 feijões secos quando encontrada. A bolsa pesa 250 g independentemente de quantos feijões contenha e se torna um item não mágico quando não tem mais nenhum feijão.\n\nSe você despejar um ou mais feijões da bolsa, eles explodem em uma esfera de 3 m de raio centrada neles. Todos os feijões despejados são destruídos na explosão, e cada criatura na esfera, incluindo você, faz um teste de resistência de Destreza CD 15; se falhar, sofre 5d4 de dano de energia, e se passar, metade desse dano.\n\nSe você tirar um feijão da bolsa, plantá-lo em terra ou areia e depois regá-lo, o feijão desaparece e produz um efeito 1 minuto depois no lugar onde foi plantado. O Mestre pode escolher um efeito da tabela a seguir ou determiná-lo aleatoriamente.\n\n| 1d100 | Efeito |\n| --- | --- |\n| 01 | Brotam 5d4 cogumelos venenosos. Se uma criatura comer um cogumelo, role qualquer dado. Com um resultado ímpar, quem comeu precisa passar em um teste de resistência de Constituição CD 15 ou sofre 5d6 de dano de veneno e fica envenenado por 1 hora. Com um resultado par, quem comeu recebe 5d6 pontos de vida temporários por 1 hora. |\n| 02–10 | Um gêiser irrompe e jorra água, cerveja, maionese, chá, vinagre, vinho ou óleo (à escolha do Mestre) a 9 m de altura por 1d4 minutos. |\n| 11–20 | Brota um ente. Role qualquer dado. Com um resultado ímpar, o ente é caótico e mau. Com um resultado par, o ente é caótico e bom. |\n| 21–30 | Surge uma estátua de pedra animada, mas imóvel, com a sua aparência, que faz ameaças verbais contra você. Se você for embora e outros se aproximarem, ela descreve você como o mais hediondo dos vilões e manda os recém-chegados encontrarem e atacarem você. Se você estiver no mesmo plano de existência que a estátua, ela sabe onde você está. A estátua se torna inanimada depois de 24 horas. |\n| 31–40 | Surge uma fogueira de chamas verdes que queima por 24 horas ou até ser apagada. |\n| 41–50 | Brotam três fungos guinchadores. |\n| 51–60 | Saem rastejando 1d4 + 4 sapos rosa-choque. Sempre que um sapo é tocado, ele se transforma em um monstro Grande ou menor à escolha do Mestre, que age de acordo com sua tendência e sua natureza. O monstro permanece por 1 minuto e depois desaparece em uma nuvem de fumaça rosa-choque. |\n| 61–70 | Uma bulette faminta sai escavando da terra e ataca. |\n| 71–80 | Cresce uma árvore frutífera. Ela tem 1d10 + 20 frutas, 1d8 das quais funcionam como poções determinadas aleatoriamente. A árvore desaparece depois de 1 hora. As frutas colhidas permanecem e conservam qualquer magia por 30 dias. |\n| 81–90 | Surge um ninho com 1d4 + 3 ovos com as cores do arco-íris. Qualquer criatura que comer um ovo faz um teste de resistência de Constituição CD 20. Se passar, a criatura aumenta permanentemente em 1 seu valor de atributo mais baixo, escolhendo aleatoriamente entre valores igualmente baixos. Se falhar, a criatura sofre 10d6 de dano de energia por uma explosão interna. |\n| 91–95 | Uma pirâmide com base quadrada de 18 m de lado irrompe do chão. Dentro há uma câmara funerária com uma múmia, um senhor das múmias ou outro morto-vivo à escolha do Mestre. Seu sarcófago contém um tesouro à escolha do Mestre. |\n| 96–00 | Brota um pé de feijão gigante, que cresce até a altura que o Mestre escolher. O topo leva aonde o Mestre decidir, como a uma vista grandiosa, ao castelo de um gigante das nuvens ou a outro plano de existência. |"
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3015": {
+    "_en": "Bag of Devouring",
+    "names": {
+      "es": "Bolsa devoradora",
+      "pt": "Bolsa Devoradora"
+    },
+    "descriptions": {
+      "es": "Esta bolsa se parece a una bolsa de contención, pero es el orificio de alimentación de una gigantesca criatura extradimensional. Darle la vuelta a la bolsa cierra el orificio.\n\nLa criatura extradimensional unida a la bolsa puede percibir todo lo que se mete en ella. La materia animal o vegetal que se mete por completo en la bolsa es devorada y se pierde para siempre. Cuando se mete en la bolsa una parte de una criatura viva, como pasa cuando alguien mete la mano, hay un 50 % de probabilidad de que la criatura sea arrastrada al interior. Una criatura que esté dentro de la bolsa puede usar una acción para intentar escapar, y lo logra con una prueba de Fuerza (Atletismo) CD 15 exitosa. Otra criatura puede usar una acción para meter la mano en la bolsa y sacar a una criatura, y lo logra con una prueba de Fuerza (Atletismo) CD 20 exitosa, siempre que quien intenta sacarla no sea arrastrado antes al interior de la bolsa. Cualquier criatura que empiece su turno dentro de la bolsa es devorada, y su cuerpo, destruido.\n\nEn la bolsa se pueden guardar objetos inanimados, hasta unos 28 litros de ese material. Sin embargo, una vez al día, la bolsa se traga los objetos que tenga dentro y los escupe en otro plano de existencia. El DM decide el momento y el plano.\n\nSi la bolsa se perfora o se rasga, se destruye, y todo lo que contenga es transportado a un lugar aleatorio del Plano Astral.",
+      "pt": "Esta bolsa se parece com uma Bolsa Gulosa, mas é o orifício de alimentação de uma criatura extradimensional gigantesca. Virar a bolsa do avesso fecha o orifício.\n\nA criatura extradimensional ligada à bolsa consegue sentir tudo o que é colocado dentro dela. Matéria animal ou vegetal colocada inteiramente na bolsa é devorada e perdida para sempre. Quando parte de uma criatura viva é colocada na bolsa, como acontece quando alguém enfia a mão nela, há 50% de chance de a criatura ser puxada para dentro. Uma criatura dentro da bolsa pode realizar uma ação para tentar escapar, conseguindo com um teste de Força (Atletismo) CD 15 bem-sucedido. Outra criatura pode realizar uma ação para enfiar a mão na bolsa e puxar uma criatura para fora, conseguindo com um teste de Força (Atletismo) CD 20 bem-sucedido, desde que quem está puxando não seja puxado para dentro antes. Qualquer criatura que comece seu turno dentro da bolsa é devorada e tem o corpo destruído.\n\nObjetos inanimados podem ser guardados na bolsa, que comporta cerca de 28 litros desse material. No entanto, uma vez por dia, a bolsa engole os objetos que estiverem dentro dela e os cospe em outro plano de existência. O Mestre determina o momento e o plano.\n\nSe a bolsa for perfurada ou rasgada, ela é destruída, e tudo o que estiver dentro dela é transportado para um local aleatório no Plano Astral."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3016": {
+    "_en": "Bag of Holding",
+    "names": {
+      "es": "Bolsa de contención",
+      "pt": "Bolsa Gulosa"
+    },
+    "descriptions": {
+      "es": "Esta bolsa tiene un espacio interior considerablemente mayor que sus dimensiones exteriores: por dentro mide unos 60 cm de lado y 1,2 m de profundidad. La bolsa puede contener hasta 250 kg, sin superar un volumen de 2 m³. La bolsa pesa 2,5 kg, sin importar su contenido. Sacar un objeto de la bolsa requiere una acción de Usar.\n\nSi la bolsa se sobrecarga, se perfora o se rasga, se destruye, y su contenido se dispersa por el Plano Astral. Si se le da la vuelta a la bolsa, su contenido se vuelca sin sufrir daño, pero hay que volver a ponerla del derecho antes de poder usarla de nuevo. La bolsa contiene aire suficiente para 10 minutos de respiración, divididos entre la cantidad de criaturas que respiran en su interior.\n\nMeter una bolsa de contención dentro de un espacio extradimensional creado por un morral práctico, un agujero portátil o un objeto similar destruye al instante ambos objetos y abre un portal al Plano Astral. El portal se origina donde un objeto se metió dentro del otro. Cualquier criatura que esté en una esfera de 3 m de radio centrada en el portal es absorbida a través de él hacia un lugar aleatorio del Plano Astral. Después, el portal se cierra. El portal es de un solo sentido y no puede volver a abrirse.",
+      "pt": "Esta bolsa tem um espaço interno consideravelmente maior que suas dimensões externas: por dentro, mede cerca de 60 cm de lado e 1,2 m de profundidade. A bolsa comporta até 250 kg, sem exceder um volume de 2 m³. A bolsa pesa 2,5 kg, independentemente do conteúdo. Retirar um item da bolsa exige uma ação de Usar.\n\nSe a bolsa for sobrecarregada, perfurada ou rasgada, ela é destruída e seu conteúdo se espalha pelo Plano Astral. Se a bolsa for virada do avesso, seu conteúdo se derrama sem danos, mas a bolsa precisa ser desvirada antes de poder ser usada de novo. A bolsa tem ar suficiente para 10 minutos de respiração, divididos pelo número de criaturas que respiram em seu interior.\n\nColocar uma Bolsa Gulosa dentro de um espaço extradimensional criado por uma Mochila Útil, um Buraco Portátil ou um item similar destrói os dois itens instantaneamente e abre um portal para o Plano Astral. O portal se origina onde um item foi colocado dentro do outro. Qualquer criatura em uma esfera de 3 m de raio centrada no portal é sugada através dele para um local aleatório no Plano Astral. Então, o portal se fecha. O portal só funciona em um sentido e não pode ser reaberto."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3017": {
+    "_en": "Bag of Tricks",
+    "names": {
+      "es": "Bolsa de trucos",
+      "pt": "Bolsa de Truques"
+    },
+    "descriptions": {
+      "es": "Esta bolsa de tela gris, rojiza o parda parece vacía. Sin embargo, al meter la mano en ella se nota la presencia de un objeto pequeño y peludo.\n\nPodés usar una acción de Magia para sacar el objeto peludo de la bolsa y lanzarlo a hasta 6 m. Cuando el objeto cae, se transforma en una criatura que determinás tirando en la tabla que corresponde al color de la bolsa. Consultá «Monstruos» para ver el bloque de estadísticas de la criatura. La criatura desaparece al siguiente amanecer o cuando sus puntos de golpe se reducen a 0.\n\nLa criatura es amistosa con vos y tus aliados, y actúa justo después de vos en el orden de iniciativa. Podés usar una acción adicional para indicarle cómo se mueve y qué acción hace en su siguiente turno, como atacar a un enemigo. Si no recibe esas órdenes, actúa de forma acorde a su naturaleza.\n\nUna vez que se sacaron tres objetos peludos de la bolsa, no puede volver a usarse hasta el siguiente amanecer.\n\n| 1d8 | Bolsa de trucos gris | Bolsa de trucos rojiza | Bolsa de trucos parda |\n| --- | --- | --- | --- |\n| 1 | Comadreja | Rata | Chacal |\n| 2 | Rata gigante | Búho | Simio |\n| 3 | Tejón | Mastín | Babuino |\n| 4 | Jabalí | Cabra | Pico de hacha |\n| 5 | Pantera | Cabra gigante | Oso negro |\n| 6 | Tejón gigante | Jabalí gigante | Comadreja gigante |\n| 7 | Lobo terrible | León | Hiena gigante |\n| 8 | Alce gigante | Oso pardo | Tigre |",
+      "pt": "Esta bolsa feita de pano cinza, ferrugem ou castanho parece vazia. No entanto, ao enfiar a mão nela, percebe-se a presença de um objeto pequeno e peludo.\n\nVocê pode realizar uma ação de Magia para tirar o objeto peludo da bolsa e arremessá-lo a até 6 m. Quando o objeto cai, ele se transforma em uma criatura que você determina rolando na tabela correspondente à cor da bolsa. Consulte “Monstros” para o bloco de estatísticas da criatura. A criatura desaparece no próximo amanhecer ou quando seus pontos de vida chegam a 0.\n\nA criatura é amigável a você e aos seus aliados e age imediatamente depois de você na ordem de iniciativa. Você pode realizar uma ação bônus para determinar como a criatura se move e qual ação ela realiza no próximo turno dela, como atacar um inimigo. Na ausência dessas ordens, a criatura age de forma condizente com sua natureza.\n\nDepois que três objetos peludos forem tirados da bolsa, ela não pode ser usada de novo até o próximo amanhecer.\n\n| 1d8 | Bolsa de Truques cinza | Bolsa de Truques ferrugem | Bolsa de Truques castanha |\n| --- | --- | --- | --- |\n| 1 | Doninha | Rato | Chacal |\n| 2 | Rato Gigante | Coruja | Macaco |\n| 3 | Texugo | Mastim | Babuíno |\n| 4 | Javali | Bode | Bico de Machado |\n| 5 | Pantera | Bode Gigante | Urso Negro |\n| 6 | Texugo Gigante | Javali Gigante | Doninha Gigante |\n| 7 | Lobo Atroz | Leão | Hiena Gigante |\n| 8 | Alce Gigante | Urso Marrom | Tigre |"
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3018": {
+    "_en": "Bead of Force",
+    "names": {
+      "es": "Canica de fuerza",
+      "pt": "Conta de Energia"
+    },
+    "descriptions": {
+      "es": "Esta pequeña esfera negra mide 2 cm de diámetro y pesa 30 g. Normalmente se encuentran juntas 1d4 + 4 canicas de fuerza.\n\nPodés usar una acción de Magia para lanzar la canica a hasta 18 m. La canica explota al impactar en una esfera de 3 m de radio y se destruye. Cada criatura que esté en la esfera tiene que superar una tirada de salvación de Destreza CD 15 o sufre 5d4 de daño de fuerza. Después, una esfera de fuerza transparente encierra el área durante 1 minuto. Cualquier criatura que haya fallado la tirada de salvación y esté por completo dentro del área queda atrapada dentro de esta esfera. Las criaturas que hayan superado la tirada o que estén parcialmente dentro del área son empujadas lejos del centro de la esfera hasta que ya no estén dentro. Solo el aire respirable puede atravesar la pared de la esfera. Ningún ataque ni otro efecto puede atravesarla.\n\nUna criatura encerrada puede usar una acción de Usar para empujar la pared de la esfera y moverla hasta la mitad de la velocidad de la criatura. La esfera se puede levantar, y su magia hace que pese solo 0,5 kg, sin importar el peso de las criaturas que haya dentro.",
+      "pt": "Esta pequena esfera preta mede 2 cm de diâmetro e pesa 30 g. Normalmente, 1d4 + 4 Contas de Energia são encontradas juntas.\n\nVocê pode realizar uma ação de Magia para arremessar a conta a até 18 m. A conta explode com o impacto em uma esfera de 3 m de raio e é destruída. Cada criatura na esfera precisa passar em um teste de resistência de Destreza CD 15 ou sofre 5d4 de dano de energia. Em seguida, uma esfera de energia transparente envolve a área por 1 minuto. Qualquer criatura que tenha falhado no teste e esteja completamente dentro da área fica presa dentro dessa esfera. As criaturas que passaram no teste ou que estão parcialmente dentro da área são empurradas para longe do centro da esfera até não estarem mais dentro dela. Apenas ar respirável pode atravessar a parede da esfera. Nenhum ataque ou outro efeito pode atravessá-la.\n\nUma criatura presa pode realizar uma ação de Usar para empurrar a parede da esfera, movendo a esfera até metade do deslocamento da criatura. A esfera pode ser erguida, e sua magia faz com que ela pese apenas 0,5 kg, independentemente do peso das criaturas dentro dela."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3019": {
+    "_en": "Bead of Nourishment",
+    "names": {
+      "es": "Canica de nutrición",
+      "pt": "Conta de Nutrição"
+    },
+    "descriptions": {
+      "es": "Esta canica gelatinosa e insípida se disuelve en tu lengua y alimenta tanto como 1 día de raciones.",
+      "pt": "Esta conta gelatinosa e sem sabor se dissolve na sua língua e nutre tanto quanto 1 dia de rações."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3020": {
+    "_en": "Belt of Dwarvenkind",
+    "names": {
+      "es": "Cinturón enano",
+      "pt": "Cinto do Anão"
+    },
+    "descriptions": {
+      "es": "Mientras llevás este cinturón, obtenés los siguientes beneficios:\n\nEnano. Conocés el idioma enano.\n\nAmigo de los enanos. Tenés ventaja en las pruebas de Carisma (Persuasión) que hagas para interactuar con enanos y duergar.\n\nDureza. Tu Constitución aumenta en 2, hasta un máximo de 20.\n\nAdemás, mientras estás sintonizado con el cinturón, cada día al amanecer tenés un 50 % de probabilidad de que te crezca una barba completa si podés dejártela crecer, o una barba más tupida si ya tenés una.\n\nSi no sos enano ni duergar, obtenés los siguientes beneficios adicionales mientras llevás el cinturón:\n\nVisión en la oscuridad. Tenés visión en la oscuridad con un alcance de 18 m.\n\nResiliencia. Tenés resistencia al daño de veneno. También tenés ventaja en las tiradas de salvación que hagas para evitar o terminar la condición de envenenado.",
+      "pt": "Enquanto estiver usando este cinto, você recebe os seguintes benefícios:\n\nAnão. Você conhece o idioma Anão.\n\nAmigo dos Anões. Você tem vantagem em testes de Carisma (Persuasão) feitos para interagir com anões e duergar.\n\nRobustez. Sua Constituição aumenta em 2, até um máximo de 20.\n\nAlém disso, enquanto estiver sintonizado com o cinto, você tem 50% de chance, a cada dia ao amanhecer, de ganhar uma barba cheia se puder ter uma, ou uma barba mais espessa se já tiver uma.\n\nSe você não for um anão ou duergar, recebe os seguintes benefícios adicionais enquanto estiver usando o cinto:\n\nVisão no Escuro. Você tem visão no escuro com alcance de 18 m.\n\nResiliência. Você tem resistência a dano de veneno. Você também tem vantagem em testes de resistência feitos para evitar ou encerrar a condição envenenado."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3021": {
+    "_en": "Belt of Giant Strength",
+    "names": {
+      "es": "Cinturón de fuerza de gigante",
+      "pt": "Cinto de Força de Gigante"
+    },
+    "descriptions": {
+      "es": "Rareza variable.\n\nMientras llevás este cinturón, tu Fuerza pasa a ser la puntuación que otorga el cinturón. El tipo de gigante determina la puntuación (ver la tabla de abajo). El objeto no tiene efecto sobre vos si tu Fuerza sin el cinturón ya es igual o mayor que la puntuación del cinturón.\n\n| Cinturón | FUE | Rareza |\n| --- | --- | --- |\n| Cinturón de fuerza de gigante (de las colinas) | 21 | Raro |\n| Cinturón de fuerza de gigante (de escarcha o de piedra) | 23 | Muy raro |\n| Cinturón de fuerza de gigante (de fuego) | 25 | Muy raro |\n| Cinturón de fuerza de gigante (de las nubes) | 27 | Legendario |\n| Cinturón de fuerza de gigante (de las tormentas) | 29 | Legendario |",
+      "pt": "Raridade variável.\n\nEnquanto estiver usando este cinto, sua Força passa a ser o valor concedido pelo cinto. O tipo de gigante determina o valor (veja a tabela abaixo). O item não tem efeito sobre você se sua Força sem o cinto já for igual ou maior que o valor do cinto.\n\n| Cinto | FOR | Raridade |\n| --- | --- | --- |\n| Cinto de Força de Gigante (da colina) | 21 | Raro |\n| Cinto de Força de Gigante (do gelo ou de pedra) | 23 | Muito raro |\n| Cinto de Força de Gigante (do fogo) | 25 | Muito raro |\n| Cinto de Força de Gigante (das nuvens) | 27 | Lendário |\n| Cinto de Força de Gigante (da tempestade) | 29 | Lendário |"
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3022": {
+    "_en": "Berserker Axe",
+    "names": {
+      "es": "Hacha berserker",
+      "pt": "Machado Berserker"
+    },
+    "descriptions": {
+      "es": "Obtenés un bonificador de +1 a las tiradas de ataque y de daño que hagas con esta arma mágica. Además, mientras estás sintonizado con esta arma, tu máximo de puntos de golpe aumenta en 1 por cada nivel que hayas alcanzado.\n\nMaldición. Esta arma está maldita, y sintonizarte con ella extiende la maldición a vos. Mientras sigas maldito, no querés separarte del arma y la mantenés a tu alcance en todo momento. Además, tenés desventaja en las tiradas de ataque con armas que no sean esta.\n\nCada vez que otra criatura te hace daño mientras tenés el arma en tu poder, tenés que superar una tirada de salvación de Sabiduría CD 15 o entrás en frenesí. Este frenesí termina cuando, al empezar uno de tus turnos, no hay criaturas que puedas ver u oír a 18 m o menos de vos.\n\nMientras estás en frenesí, considerás enemiga a la criatura más cercana que puedas ver u oír. Si hay varias criaturas posibles, elegí una al azar. En cada uno de tus turnos, tenés que moverte lo más cerca posible de esa criatura y usar la acción de Ataque contra ella. Si no podés acercarte lo suficiente para atacarla con el arma, terminás el turno después de gastar todo tu movimiento disponible. Si la criatura muere o ya no podés verla ni oírla, la siguiente criatura más cercana que puedas ver u oír se convierte en tu nuevo objetivo.",
+      "pt": "Você recebe um bônus de +1 nas jogadas de ataque e de dano feitas com esta arma mágica. Além disso, enquanto estiver sintonizado com esta arma, seu máximo de pontos de vida aumenta em 1 para cada nível que você tiver alcançado.\n\nMaldição. Esta arma é amaldiçoada, e sintonizar-se com ela estende a maldição a você. Enquanto permanecer amaldiçoado, você se recusa a se separar da arma e a mantém ao seu alcance o tempo todo. Você também tem desvantagem em jogadas de ataque com armas que não sejam esta.\n\nSempre que outra criatura causar dano a você enquanto a arma estiver em sua posse, você precisa passar em um teste de resistência de Sabedoria CD 15 ou entra em frenesi. Esse frenesi termina quando você começa seu turno e não há criaturas que você possa ver ou ouvir a até 18 m de você.\n\nEnquanto estiver em frenesi, você considera a criatura mais próxima que puder ver ou ouvir como sua inimiga. Se houver várias criaturas possíveis, escolha uma aleatoriamente. Em cada um dos seus turnos, você precisa se mover o mais perto possível dessa criatura e realizar a ação de Ataque contra ela. Se não conseguir chegar perto o bastante da criatura para atacá-la com a arma, seu turno termina depois que você gastar todo o seu movimento disponível. Se a criatura morrer ou você não puder mais vê-la ou ouvi-la, a próxima criatura mais próxima que você puder ver ou ouvir se torna seu novo alvo."
+    },
+    "base_item": {
+      "es": "Hacha de guerra, hacha a dos manos o alabarda",
+      "pt": "Machado de batalha, machado grande ou alabarda"
+    },
+    "attunement_by": null
+  },
+  "3023": {
+    "_en": "Boots of Elvenkind",
+    "names": {
+      "es": "Botas élficas",
+      "pt": "Botas Élficas"
+    },
+    "descriptions": {
+      "es": "Mientras llevás estas botas, tus pasos no hacen ningún ruido, sin importar la superficie por la que te muevas. También tenés ventaja en las pruebas de Destreza (Sigilo).",
+      "pt": "Enquanto estiver calçando estas botas, seus passos não fazem nenhum som, independentemente da superfície por onde você se mova. Você também tem vantagem em testes de Destreza (Furtividade)."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3024": {
+    "_en": "Boots of Levitation",
+    "names": {
+      "es": "Botas de levitación",
+      "pt": "Botas da Levitação"
+    },
+    "descriptions": {
+      "es": "Mientras llevás estas botas, podés lanzar el conjuro Levitar sobre vos.",
+      "pt": "Enquanto estiver calçando estas botas, você pode conjurar a magia Levitação em si mesmo."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3025": {
+    "_en": "Boots of Speed",
+    "names": {
+      "es": "Botas de velocidad",
+      "pt": "Botas da Velocidade"
+    },
+    "descriptions": {
+      "es": "Mientras llevás estas botas, podés usar una acción adicional para chocar los talones. Si lo hacés, las botas duplican tu velocidad, y cualquier criatura que haga un ataque de oportunidad contra vos tiene desventaja en la tirada de ataque. Si volvés a chocar los talones, terminás el efecto.\n\nCuando hayas usado la propiedad de las botas durante un total de 10 minutos, la magia deja de funcionar para vos hasta que termines un descanso largo.",
+      "pt": "Enquanto estiver calçando estas botas, você pode realizar uma ação bônus para bater os calcanhares. Se fizer isso, as botas dobram seu deslocamento, e qualquer criatura que fizer um ataque de oportunidade contra você tem desvantagem na jogada de ataque. Se bater os calcanhares de novo, você encerra o efeito.\n\nQuando você tiver usado a propriedade das botas por um total de 10 minutos, a magia deixa de funcionar para você até você terminar um descanso longo."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3026": {
+    "_en": "Boots of Striding and Springing",
+    "names": {
+      "es": "Botas de zancadas y brincos",
+      "pt": "Botas de Caminhar e Saltar"
+    },
+    "descriptions": {
+      "es": "Mientras llevás estas botas, tu velocidad pasa a ser de 9 m, salvo que sea mayor, y tu velocidad no se reduce por cargar un peso superior a tu capacidad de carga ni por llevar armadura pesada.\n\nUna vez en cada uno de tus turnos, podés saltar hasta 9 m gastando solo 3 m de movimiento.",
+      "pt": "Enquanto estiver calçando estas botas, seu deslocamento se torna 9 m, a menos que seja maior, e seu deslocamento não é reduzido por carregar peso acima da sua capacidade de carga nem por vestir armadura pesada.\n\nUma vez em cada um dos seus turnos, você pode saltar até 9 m gastando apenas 3 m de movimento."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3027": {
+    "_en": "Boots of the Winterlands",
+    "names": {
+      "es": "Botas de las tierras invernales",
+      "pt": "Botas das Terras Invernais"
+    },
+    "descriptions": {
+      "es": "Estas botas forradas de piel son cómodas y se sienten cálidas. Mientras las llevás, obtenés los siguientes beneficios.\n\nResistencia al frío. Tenés resistencia al daño de frío y podés tolerar temperaturas de −18 °C o menos sin ninguna protección adicional.\n\nCaminante invernal. Ignorás el terreno difícil creado por hielo o nieve.",
+      "pt": "Estas botas forradas de pele são confortáveis e parecem quentes. Enquanto as estiver calçando, você recebe os seguintes benefícios.\n\nResistência ao Frio. Você tem resistência a dano de frio e consegue tolerar temperaturas de −18 °C ou menos sem nenhuma proteção adicional.\n\nAndarilho do Inverno. Você ignora terreno difícil criado por gelo ou neve."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3028": {
+    "_en": "Bowl of Commanding Water Elementals",
+    "names": {
+      "es": "Cuenco para controlar elementales de agua",
+      "pt": "Tigela de Comando de Elementais da Água"
+    },
+    "descriptions": {
+      "es": "Mientras este cuenco está lleno de agua y estás a 1,5 m o menos de él, podés usar una acción de Magia para invocar un elemental de agua. El elemental aparece en un espacio desocupado lo más cerca posible del cuenco, entiende tus idiomas, obedece tus órdenes y juega su turno justo después de vos en el orden de iniciativa. El elemental desaparece al cabo de 1 hora, cuando muere o cuando lo despedís como acción adicional. El cuenco no puede volver a usarse de esta forma hasta el siguiente amanecer.\n\nEl cuenco mide unos 30 cm de diámetro y la mitad de profundidad. Le caben unos 12 litros.",
+      "pt": "Enquanto esta tigela estiver cheia de água e você estiver a até 1,5 m dela, você pode realizar uma ação de Magia para invocar um elemental da água. O elemental aparece em um espaço desocupado o mais perto possível da tigela, entende seus idiomas, obedece aos seus comandos e age imediatamente depois de você na ordem de iniciativa. O elemental desaparece depois de 1 hora, quando morre ou quando você o dispensa como uma ação bônus. A tigela não pode ser usada dessa forma de novo até o próximo amanhecer.\n\nA tigela tem cerca de 30 cm de diâmetro e metade disso de profundidade. Ela comporta cerca de 12 litros."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3029": {
+    "_en": "Bracers of Archery",
+    "names": {
+      "es": "Brazales de arquería",
+      "pt": "Braçadeiras de Arquearia"
+    },
+    "descriptions": {
+      "es": "Mientras llevás estos brazales, tenés competencia con el arco largo y el arco corto, y obtenés un bonificador de +2 a las tiradas de daño que hagas con esas armas.",
+      "pt": "Enquanto estiver usando estas braçadeiras, você tem proficiência com o arco longo e o arco curto, e recebe um bônus de +2 nas jogadas de dano feitas com essas armas."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3030": {
+    "_en": "Bracers of Defense",
+    "names": {
+      "es": "Brazales de defensa",
+      "pt": "Braçadeiras de Defesa"
+    },
+    "descriptions": {
+      "es": "Mientras llevás estos brazales, obtenés un bonificador de +2 a la Clase de Armadura si no llevás armadura ni usás escudo.",
+      "pt": "Enquanto estiver usando estas braçadeiras, você recebe um bônus de +2 na Classe de Armadura se não estiver vestindo armadura nem usando escudo."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3031": {
+    "_en": "Brazier of Commanding Fire Elementals",
+    "names": {
+      "es": "Brasero para controlar elementales de fuego",
+      "pt": "Braseiro de Comando de Elementais do Fogo"
+    },
+    "descriptions": {
+      "es": "Mientras estás a 1,5 m o menos de este brasero, podés usar una acción de Magia para invocar un elemental de fuego. El elemental aparece en un espacio desocupado lo más cerca posible del brasero, entiende tus idiomas, obedece tus órdenes y juega su turno justo después de vos en el orden de iniciativa. El elemental desaparece al cabo de 1 hora, cuando muere o cuando lo despedís como acción adicional. El brasero no puede volver a usarse de esta forma hasta el siguiente amanecer.",
+      "pt": "Enquanto estiver a até 1,5 m deste braseiro, você pode realizar uma ação de Magia para invocar um elemental do fogo. O elemental aparece em um espaço desocupado o mais perto possível do braseiro, entende seus idiomas, obedece aos seus comandos e age imediatamente depois de você na ordem de iniciativa. O elemental desaparece depois de 1 hora, quando morre ou quando você o dispensa como uma ação bônus. O braseiro não pode ser usado dessa forma de novo até o próximo amanhecer."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3032": {
+    "_en": "Brooch of Shielding",
+    "names": {
+      "es": "Broche escudo",
+      "pt": "Broche Protetor"
+    },
+    "descriptions": {
+      "es": "Mientras llevás este broche, tenés resistencia al daño de fuerza e inmunidad al daño del conjuro Proyectil mágico.",
+      "pt": "Enquanto estiver usando este broche, você tem resistência a dano de energia e imunidade ao dano da magia Mísseis Mágicos."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3033": {
+    "_en": "Broom of Flying",
+    "names": {
+      "es": "Escoba voladora",
+      "pt": "Vassoura Voadora"
+    },
+    "descriptions": {
+      "es": "Esta escoba de madera funciona como una escoba común hasta que te subís a horcajadas sobre ella y usás una acción de Magia para hacer que flote debajo de vos; a partir de ese momento se la puede montar por el aire. Tiene una velocidad de vuelo de 15 m. Puede cargar hasta 200 kg, pero su velocidad de vuelo pasa a ser de 9 m mientras carga más de 100 kg. La escoba deja de flotar cuando aterrizás o cuando ya no la estás montando.\n\nComo acción de Magia, podés mandar la escoba a viajar sola hasta un destino que esté a 1,5 km o menos de vos, si nombrás el lugar y lo conocés. La escoba vuelve a vos cuando usás una acción de Magia y pronunciás una palabra de mando, si todavía está a 1,5 km o menos de vos.",
+      "pt": "Esta vassoura de madeira funciona como uma vassoura comum até você montar nela e realizar uma ação de Magia para fazê-la pairar embaixo de você; a partir daí, ela pode ser montada pelo ar. Ela tem deslocamento de voo de 15 m. Pode carregar até 200 kg, mas seu deslocamento de voo passa a ser 9 m enquanto carregar mais de 100 kg. A vassoura para de pairar quando você pousa ou quando deixa de montá-la.\n\nComo uma ação de Magia, você pode enviar a vassoura para viajar sozinha até um destino a até 1,5 km de você, se nomear o local e o conhecer. A vassoura volta para você quando você realiza uma ação de Magia e usa uma palavra de comando, se ela ainda estiver a até 1,5 km de você."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3034": {
+    "_en": "Candle of Invocation",
+    "names": {
+      "es": "Vela de invocación",
+      "pt": "Vela da Invocação"
+    },
+    "descriptions": {
+      "es": "La magia de esta vela se activa cuando se enciende, lo que requiere una acción de Magia. Después de arder durante 4 horas, la vela se destruye. Podés apagarla antes para usarla más adelante. Restá el tiempo que ardió, en intervalos de 1 minuto, de su tiempo total de combustión.\n\nMientras está encendida, la vela emite luz tenue en un radio de 9 m. Mientras estás dentro de esa luz, tenés ventaja en las pruebas de d20. Además, un clérigo o un druida que esté en la luz puede lanzar los conjuros de nivel 1 que tenga preparados sin gastar espacios de conjuro.\n\nComo alternativa, la primera vez que encendés la vela, podés lanzar con ella el conjuro Portal. Hacerlo destruye la vela. El portal creado por el conjuro conecta con un Plano Exterior concreto, elegido por el DM o determinado tirando en la tabla siguiente.\n\n| 1d100 | Plano Exterior |\n| --- | --- |\n| 01–05 | Abismo |\n| 06–10 | Aqueronte |\n| 11–17 | Arbórea |\n| 18–25 | Arcadia |\n| 26–33 | Tierras de las Bestias |\n| 34–41 | Bytopia |\n| 42–46 | Carceri |\n| 47–54 | Elíseo |\n| 55–59 | Gehenna |\n| 60–64 | Hades |\n| 65–69 | Limbo |\n| 70–77 | Mechanus |\n| 78–85 | Monte Celestia |\n| 86–90 | Nueve Infiernos |\n| 91–95 | Pandemónium |\n| 96–00 | Ysgard |",
+      "pt": "A magia desta vela é ativada quando ela é acesa, o que exige uma ação de Magia. Depois de queimar por 4 horas, a vela é destruída. Você pode apagá-la antes para usá-la mais tarde. Desconte o tempo em que ela queimou, em incrementos de 1 minuto, do seu tempo total de queima.\n\nEnquanto estiver acesa, a vela emite penumbra em um raio de 9 m. Enquanto você estiver dentro dessa luz, tem vantagem em testes de d20. Além disso, um clérigo ou druida dentro da luz pode conjurar magias de nível 1 que tenha preparadas sem gastar espaços de magia.\n\nComo alternativa, quando você acende a vela pela primeira vez, pode conjurar a magia Portal com ela. Fazer isso destrói a vela. O portal criado pela magia leva a um Plano Exterior específico, escolhido pelo Mestre ou determinado rolando na tabela a seguir.\n\n| 1d100 | Plano Exterior |\n| --- | --- |\n| 01–05 | Abismo |\n| 06–10 | Aqueronte |\n| 11–17 | Arbórea |\n| 18–25 | Arcádia |\n| 26–33 | Terras Bestiais |\n| 34–41 | Bytopia |\n| 42–46 | Carceri |\n| 47–54 | Elísio |\n| 55–59 | Gehenna |\n| 60–64 | Hades |\n| 65–69 | Limbo |\n| 70–77 | Mechanus |\n| 78–85 | Monte Celestia |\n| 86–90 | Nove Infernos |\n| 91–95 | Pandemônio |\n| 96–00 | Ysgard |"
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3035": {
+    "_en": "Cape of the Mountebank",
+    "names": {
+      "es": "Capa del charlatán",
+      "pt": "Capa do Charlatão"
+    },
+    "descriptions": {
+      "es": "Esta capa huele levemente a azufre. Mientras la llevás, podés usarla para lanzar el conjuro Puerta dimensional como acción de Magia. Esta propiedad no puede volver a usarse hasta el siguiente amanecer.\n\nCuando te teletransportás con ese conjuro, dejás atrás una nube de humo. El espacio que dejaste queda ligeramente oscurecido por ese humo hasta el final de tu siguiente turno.",
+      "pt": "Esta capa tem um leve cheiro de enxofre. Enquanto a estiver vestindo, você pode usá-la para conjurar a magia Porta Dimensional como uma ação de Magia. Esta propriedade não pode ser usada de novo até o próximo amanhecer.\n\nQuando você se teletransporta com essa magia, deixa para trás uma nuvem de fumaça. O espaço que você deixou fica levemente obscurecido por essa fumaça até o fim do seu próximo turno."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3036": {
+    "_en": "Carpet of Flying",
+    "names": {
+      "es": "Alfombra voladora",
+      "pt": "Tapete Voador"
+    },
+    "descriptions": {
+      "es": "Podés hacer que esta alfombra flote y vuele usando una acción de Magia y pronunciando su palabra de mando. Se mueve según tus indicaciones si estás a 9 m o menos de ella.\n\nExisten cuatro tamaños de alfombra voladora. El DM elige el tamaño de una alfombra concreta o lo determina al azar tirando en la tabla siguiente. Una alfombra puede cargar hasta el doble del peso que indica la tabla, pero su velocidad de vuelo se reduce a la mitad si carga más que su capacidad normal.\n\n| 1d100 | Tamaño | Capacidad | Velocidad de vuelo |\n| --- | --- | --- | --- |\n| 01–20 | 0,9 × 1,5 m | 100 kg | 24 m |\n| 21–55 | 1,2 × 1,8 m | 200 kg | 18 m |\n| 56–80 | 1,5 × 2,1 m | 300 kg | 12 m |\n| 81–00 | 1,8 × 2,7 m | 400 kg | 9 m |",
+      "pt": "Você pode fazer este tapete pairar e voar realizando uma ação de Magia e usando a palavra de comando do tapete. Ele se move de acordo com suas instruções se você estiver a até 9 m dele.\n\nExistem quatro tamanhos de Tapete Voador. O Mestre escolhe o tamanho de um tapete específico ou o determina aleatoriamente rolando na tabela a seguir. Um tapete pode carregar até o dobro do peso mostrado na tabela, mas seu deslocamento de voo cai pela metade se ele carregar mais que sua capacidade normal.\n\n| 1d100 | Tamanho | Capacidade | Deslocamento de voo |\n| --- | --- | --- | --- |\n| 01–20 | 0,9 × 1,5 m | 100 kg | 24 m |\n| 21–55 | 1,2 × 1,8 m | 200 kg | 18 m |\n| 56–80 | 1,5 × 2,1 m | 300 kg | 12 m |\n| 81–00 | 1,8 × 2,7 m | 400 kg | 9 m |"
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3037": {
+    "_en": "Censer of Controlling Air Elementals",
+    "names": {
+      "es": "Incensario de controlar elementales de aire",
+      "pt": "Incensário de Controle de Elementais do Ar"
+    },
+    "descriptions": {
+      "es": "Mientras balanceás suavemente este incensario, podés usar una acción de Magia para invocar un elemental de aire. El elemental aparece en un espacio desocupado lo más cerca posible del incensario, entiende tus idiomas, obedece tus órdenes y juega su turno justo después de vos en el orden de iniciativa. El elemental desaparece al cabo de 1 hora, cuando muere o cuando lo despedís como acción adicional. El incensario no puede volver a usarse de esta forma hasta el siguiente amanecer.",
+      "pt": "Enquanto balança suavemente este incensário, você pode realizar uma ação de Magia para invocar um elemental do ar. O elemental aparece em um espaço desocupado o mais perto possível do incensário, entende seus idiomas, obedece aos seus comandos e age imediatamente depois de você na ordem de iniciativa. O elemental desaparece depois de 1 hora, quando morre ou quando você o dispensa como uma ação bônus. O incensário não pode ser usado dessa forma de novo até o próximo amanhecer."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3038": {
+    "_en": "Chime of Opening",
+    "names": {
+      "es": "Carillón de apertura",
+      "pt": "Carrilhão da Abertura"
+    },
+    "descriptions": {
+      "es": "Este tubo de metal hueco mide unos 30 cm de largo y pesa 0,5 kg. Como acción de Magia, podés golpear el carillón para lanzar el conjuro Abrir. El golpeteo habitual del conjuro se reemplaza por el tañido claro y resonante del carillón, que se oye hasta a 90 m.\n\nEl carillón puede usarse 10 veces. Después de la décima, se raja y queda inservible.",
+      "pt": "Este tubo de metal oco mede cerca de 30 cm de comprimento e pesa 0,5 kg. Como uma ação de Magia, você pode golpear o carrilhão para conjurar a magia Arrombar. O som de batidas habitual da magia é substituído pelo toque claro e ressonante do carrilhão, que pode ser ouvido a até 90 m.\n\nO carrilhão pode ser usado 10 vezes. Depois da décima vez, ele racha e fica inútil."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3039": {
+    "_en": "Circlet of Blasting",
+    "names": {
+      "es": "Diadema de estallidos",
+      "pt": "Diadema de Explosões"
+    },
+    "descriptions": {
+      "es": "Mientras llevás esta diadema, podés lanzar con ella el conjuro Rayo abrasador (+5 al ataque). La diadema no puede volver a lanzar este conjuro hasta el siguiente amanecer.",
+      "pt": "Enquanto estiver usando este diadema, você pode conjurar a magia Raio Ardente com ele (+5 para acertar). O diadema não pode conjurar essa magia de novo até o próximo amanhecer."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3040": {
+    "_en": "Cloak of Arachnida",
+    "names": {
+      "es": "Capa arácnida",
+      "pt": "Manto Aracnídeo"
+    },
+    "descriptions": {
+      "es": "Esta prenda refinada está hecha de seda negra entretejida con tenues hilos plateados. Mientras la llevás, obtenés los siguientes beneficios.\n\nResistencia al veneno. Tenés resistencia al daño de veneno.\n\nTrepar como una araña. Tenés una velocidad de trepar igual a tu velocidad y podés moverte hacia arriba, hacia abajo y a lo ancho de superficies verticales y por los techos, con las manos libres.\n\nAndar entre telarañas. No podés quedar atrapado en telarañas de ningún tipo y podés moverte a través de ellas como si fueran terreno difícil.\n\nTelaraña. Podés lanzar el conjuro Telaraña (CD de salvación 13). La telaraña creada por el conjuro ocupa el doble de su área normal. Una vez usada, esta propiedad no puede volver a usarse hasta el siguiente amanecer.",
+      "pt": "Esta peça refinada é feita de seda preta entremeada com fios prateados e sutis. Enquanto a estiver vestindo, você recebe os seguintes benefícios.\n\nResistência a Veneno. Você tem resistência a dano de veneno.\n\nEscalada de Aranha. Você tem deslocamento de escalada igual ao seu deslocamento e pode se mover para cima, para baixo e ao longo de superfícies verticais e pelo teto, mantendo as mãos livres.\n\nCaminhada de Aranha. Você não pode ficar preso em teias de nenhum tipo e pode se mover através de teias como se fossem terreno difícil.\n\nTeia. Você pode conjurar a magia Teia (CD de resistência 13). A teia criada pela magia preenche o dobro da sua área normal. Depois de usada, esta propriedade não pode ser usada de novo até o próximo amanhecer."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3041": {
+    "_en": "Cloak of Displacement",
+    "names": {
+      "es": "Capa de desplazamiento",
+      "pt": "Manto do Deslocamento"
+    },
+    "descriptions": {
+      "es": "Mientras llevás esta capa, proyecta mágicamente una ilusión que te hace parecer estar en un lugar cercano a tu posición real, lo que hace que cualquier criatura tenga desventaja en las tiradas de ataque contra vos. Si sufrís daño, la propiedad deja de funcionar hasta el comienzo de tu siguiente turno. Esta propiedad queda suprimida mientras tu velocidad es 0.",
+      "pt": "Enquanto você estiver vestindo este manto, ele projeta magicamente uma ilusão que faz você parecer estar em um lugar perto da sua posição real, fazendo com que qualquer criatura tenha desvantagem em jogadas de ataque contra você. Se você sofrer dano, a propriedade deixa de funcionar até o início do seu próximo turno. Esta propriedade fica suprimida enquanto seu deslocamento for 0."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3042": {
+    "_en": "Cloak of Elvenkind",
+    "names": {
+      "es": "Capa élfica",
+      "pt": "Manto Élfico"
+    },
+    "descriptions": {
+      "es": "Mientras llevás esta capa, las pruebas de Sabiduría (Percepción) que se hagan para percibirte tienen desventaja, y vos tenés ventaja en las pruebas de Destreza (Sigilo).",
+      "pt": "Enquanto estiver vestindo este manto, testes de Sabedoria (Percepção) feitos para perceber você têm desvantagem, e você tem vantagem em testes de Destreza (Furtividade)."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3043": {
+    "_en": "Cloak of Invisibility",
+    "names": {
+      "es": "Capa de invisibilidad",
+      "pt": "Manto da Invisibilidade"
+    },
+    "descriptions": {
+      "es": "Esta capa tiene 3 cargas y recupera 1d3 cargas gastadas cada día al amanecer. Mientras llevás la capa, podés usar una acción de Magia para cubrirte la cabeza con la capucha y gastar 1 carga para quedar invisible durante 1 hora. El efecto termina antes si te bajás la capucha (no requiere acción) o si dejás de llevar la capa.",
+      "pt": "Este manto tem 3 cargas e recupera 1d3 cargas gastas diariamente ao amanhecer. Enquanto estiver vestindo o manto, você pode realizar uma ação de Magia para cobrir a cabeça com o capuz e gastar 1 carga para ficar invisível por 1 hora. O efeito termina antes se você baixar o capuz (nenhuma ação necessária) ou deixar de vestir o manto."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3044": {
+    "_en": "Cloak of Protection",
+    "names": {
+      "es": "Capa de protección",
+      "pt": "Manto de Proteção"
+    },
+    "descriptions": {
+      "es": "Obtenés un bonificador de +1 a la Clase de Armadura y a las tiradas de salvación mientras llevás esta capa.",
+      "pt": "Você recebe um bônus de +1 na Classe de Armadura e em testes de resistência enquanto estiver vestindo este manto."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3045": {
+    "_en": "Cloak of the Bat",
+    "names": {
+      "es": "Capa de murciélago",
+      "pt": "Manto do Morcego"
+    },
+    "descriptions": {
+      "es": "Mientras llevás esta capa, tenés ventaja en las pruebas de Destreza (Sigilo). En un área de luz tenue u oscuridad, podés agarrar los bordes de la capa y usarla para obtener una velocidad de vuelo de 12 m. Si en algún momento dejás de agarrar los bordes de la capa mientras volás de esta forma, o si ya no estás en luz tenue u oscuridad, perdés esta velocidad de vuelo.\n\nMientras llevás la capa en un área de luz tenue u oscuridad, podés lanzar el conjuro Polimorfar sobre vos para transformarte en un murciélago. Mientras estás en esa forma, conservás tus puntuaciones de Inteligencia, Sabiduría y Carisma. La capa no puede volver a usarse de esta forma hasta el siguiente amanecer.",
+      "pt": "Enquanto estiver vestindo este manto, você tem vantagem em testes de Destreza (Furtividade). Em uma área de penumbra ou escuridão, você pode segurar as bordas do manto e usá-lo para receber deslocamento de voo de 12 m. Se em algum momento você deixar de segurar as bordas do manto enquanto voa dessa forma, ou se não estiver mais em penumbra ou escuridão, perde esse deslocamento de voo.\n\nEnquanto estiver vestindo o manto em uma área de penumbra ou escuridão, você pode conjurar a magia Metamorfose em si mesmo, transformando-se em um morcego. Enquanto estiver nessa forma, você mantém seus valores de Inteligência, Sabedoria e Carisma. O manto não pode ser usado dessa forma de novo até o próximo amanhecer."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3046": {
+    "_en": "Cloak of the Manta Ray",
+    "names": {
+      "es": "Capa de la mantarraya",
+      "pt": "Manto da Arraia"
+    },
+    "descriptions": {
+      "es": "Mientras llevás esta capa, podés respirar bajo el agua y tenés una velocidad de nado de 18 m.",
+      "pt": "Enquanto estiver vestindo este manto, você pode respirar debaixo d'água e tem deslocamento de natação de 18 m."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3047": {
+    "_en": "Crystal Ball",
+    "names": {
+      "es": "Bola de cristal",
+      "pt": "Bola de Cristal"
+    },
+    "descriptions": {
+      "es": "Mientras tocás este orbe de cristal, podés lanzar con él el conjuro Escudriñar (CD de salvación 17).",
+      "pt": "Enquanto estiver tocando este orbe de cristal, você pode conjurar a magia Vidência (CD de resistência 17) com ele."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3048": {
+    "_en": "Crystal Ball of Mind Reading",
+    "names": {
+      "es": "Bola de cristal de leer mentes",
+      "pt": "Bola de Cristal de Leitura Mental"
+    },
+    "descriptions": {
+      "es": "Mientras tocás este orbe de cristal, podés lanzar con él el conjuro Escudriñar (CD de salvación 17). Además, podés lanzar el conjuro Detectar pensamientos (CD de salvación 17) sobre criaturas que puedas ver a 9 m o menos del sensor del conjuro. No necesitás concentrarte en este conjuro Detectar pensamientos para mantenerlo mientras dura, pero termina si termina el conjuro Escudriñar.",
+      "pt": "Enquanto estiver tocando este orbe de cristal, você pode conjurar a magia Vidência (CD de resistência 17) com ele. Além disso, você pode conjurar a magia Detectar Pensamentos (CD de resistência 17) tendo como alvo criaturas que você possa ver a até 9 m do sensor da magia. Você não precisa manter concentração nessa magia Detectar Pensamentos durante sua duração, mas ela termina se a Vidência terminar."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3049": {
+    "_en": "Crystal Ball of Telepathy",
+    "names": {
+      "es": "Bola de cristal de telepatía",
+      "pt": "Bola de Cristal de Telepatia"
+    },
+    "descriptions": {
+      "es": "Mientras tocás este orbe de cristal, podés lanzar con él el conjuro Escudriñar (CD de salvación 17). Además, podés comunicarte telepáticamente con las criaturas que puedas ver a 9 m o menos del sensor del conjuro. También podés lanzar el conjuro Sugestión (CD de salvación 17) a través del sensor sobre una de esas criaturas. No necesitás concentrarte en este conjuro Sugestión para mantenerla mientras dura, pero termina si termina el conjuro Escudriñar. No podés volver a lanzar el conjuro Sugestión de esta forma hasta el siguiente amanecer.",
+      "pt": "Enquanto estiver tocando este orbe de cristal, você pode conjurar a magia Vidência (CD de resistência 17) com ele. Além disso, você pode se comunicar telepaticamente com criaturas que possa ver a até 9 m do sensor da magia. Você também pode conjurar a magia Sugestão (CD de resistência 17) através do sensor em uma dessas criaturas. Você não precisa manter concentração nessa Sugestão durante sua duração, mas ela termina se a Vidência terminar. Você não pode conjurar Sugestão dessa forma de novo até o próximo amanhecer."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3050": {
+    "_en": "Crystal Ball of True Seeing",
+    "names": {
+      "es": "Bola de cristal de visión veraz",
+      "pt": "Bola de Cristal da Visão Verdadeira"
+    },
+    "descriptions": {
+      "es": "Mientras tocás este orbe de cristal, podés lanzar con él el conjuro Escudriñar (CD de salvación 17). Además, tenés visión verdadera con un alcance de 36 m centrada en el sensor del conjuro.",
+      "pt": "Enquanto estiver tocando este orbe de cristal, você pode conjurar a magia Vidência (CD de resistência 17) com ele. Além disso, você tem visão verdadeira com alcance de 36 m centrada no sensor da magia."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3051": {
+    "_en": "Cube of Force",
+    "names": {
+      "es": "Cubo de fuerza",
+      "pt": "Cubo de Energia"
+    },
+    "descriptions": {
+      "es": "Este cubo mide unos 2,5 cm de lado. Cada cara tiene una marca distinta. Podés presionar una de esas caras, gastar la cantidad de cargas que requiere y así lanzar el conjuro asociado a ella (CD de salvación 17), como se muestra en la tabla «Caras del cubo de fuerza».\n\nEl cubo empieza con 10 cargas y recupera 1d6 cargas gastadas cada día al amanecer.\n\n| Conjuro | Costo en cargas |\n| --- | --- |\n| Armadura de mago | 1 |\n| Escudo | 1 |\n| Pequeña choza | 3 |\n| Sanctasanctórum privado | 4 |\n| Esfera elástica | 4 |\n| Muro de fuerza | 5 |",
+      "pt": "Este cubo mede cerca de 2,5 cm de lado. Cada face tem uma marca distinta. Você pode pressionar uma dessas faces, gastar o número de cargas exigido por ela e, assim, conjurar a magia associada a ela (CD de resistência 17), como mostra a tabela “Faces do Cubo de Energia”.\n\nO cubo começa com 10 cargas e recupera 1d6 cargas gastas diariamente ao amanhecer.\n\n| Magia | Custo em cargas |\n| --- | --- |\n| Armadura Arcana | 1 |\n| Escudo Arcano | 1 |\n| Pequena Cabana | 3 |\n| Santuário Particular | 4 |\n| Esfera Resiliente | 4 |\n| Muralha de Energia | 5 |"
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3052": {
+    "_en": "Cubic Gate",
+    "names": {
+      "es": "Portal cúbico",
+      "pt": "Portal Cúbico"
+    },
+    "descriptions": {
+      "es": "Este cubo mide 7,5 cm de lado e irradia una energía mágica palpable. Cada una de las seis caras del cubo está vinculada a un plano de existencia distinto, y uno de ellos es el Plano Material. Las demás caras están vinculadas a planos que determina el DM.\n\nEl cubo tiene 3 cargas y recupera 1d3 cargas gastadas cada día al amanecer. Como acción de Magia, podés gastar 1 de las cargas del cubo para lanzar con él uno de los siguientes conjuros.\n\nPortal. Al presionar una de las caras del cubo, lanzás el conjuro Portal y abrís un portal al plano de existencia vinculado a esa cara.\n\nDesplazamiento entre planos. Al presionar dos veces una de las caras del cubo, lanzás el conjuro Desplazamiento entre planos y transportás a los objetivos al plano de existencia vinculado a esa cara.",
+      "pt": "Este cubo mede 7,5 cm de lado e irradia uma energia mágica palpável. Cada um dos seis lados do cubo está ligado a um plano de existência diferente, e um deles é o Plano Material. Os outros lados estão ligados a planos determinados pelo Mestre.\n\nO cubo tem 3 cargas e recupera 1d3 cargas gastas diariamente ao amanhecer. Como uma ação de Magia, você pode gastar 1 das cargas do cubo para conjurar uma das seguintes magias usando o cubo.\n\nPortal. Pressionando um dos lados do cubo, você conjura a magia Portal, abrindo um portal para o plano de existência ligado a esse lado.\n\nViagem Planar. Pressionando um dos lados do cubo duas vezes, você conjura a magia Viagem Planar, transportando os alvos para o plano de existência ligado a esse lado."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3053": {
+    "_en": "Dagger of Venom",
+    "names": {
+      "es": "Daga de la ponzoña",
+      "pt": "Adaga da Peçonha"
+    },
+    "descriptions": {
+      "es": "Obtenés un bonificador de +1 a las tiradas de ataque y de daño que hagas con esta arma mágica.\n\nPodés usar una acción adicional para cubrir mágicamente la hoja con veneno. El veneno dura 1 minuto o hasta que un ataque con esta arma impacte a una criatura. Esa criatura tiene que superar una tirada de salvación de Constitución CD 15 o sufre 2d10 de daño de veneno y queda envenenada durante 1 minuto. El arma no puede volver a usarse de esta forma hasta el siguiente amanecer.",
+      "pt": "Você recebe um bônus de +1 nas jogadas de ataque e de dano feitas com esta arma mágica.\n\nVocê pode realizar uma ação bônus para cobrir magicamente a lâmina com veneno. O veneno dura 1 minuto ou até que um ataque com esta arma atinja uma criatura. Essa criatura precisa passar em um teste de resistência de Constituição CD 15 ou sofre 2d10 de dano de veneno e fica envenenada por 1 minuto. A arma não pode ser usada dessa forma de novo até o próximo amanhecer."
+    },
+    "base_item": {
+      "es": "Daga",
+      "pt": "Adaga"
+    },
+    "attunement_by": null
+  },
+  "3054": {
+    "_en": "Dancing Sword",
+    "names": {
+      "es": "Espada danzarina",
+      "pt": "Espada Dançante"
+    },
+    "descriptions": {
+      "es": "Podés usar una acción adicional para lanzar esta arma mágica al aire. Cuando lo hacés, el arma empieza a flotar, vuela hasta 9 m y ataca a una criatura de tu elección que esté a 1,5 m o menos de ella. El arma usa tu tirada de ataque y suma tu modificador de atributo a las tiradas de daño.\n\nMientras el arma flota, podés usar una acción adicional para hacer que vuele hasta 9 m hacia otro punto que esté a 9 m o menos de vos. Como parte de la misma acción adicional, podés hacer que el arma ataque a una criatura que esté a 1,5 m o menos de ella.\n\nDespués de que el arma flotante ataque por cuarta vez, vuelve volando hacia vos e intenta regresar a tu mano. Si no tenés una mano libre, el arma cae al suelo en tu espacio. Si el arma no tiene un camino despejado hasta vos, se acerca todo lo que puede y luego cae al suelo. También deja de flotar si la agarrás o si estás a más de 9 m de ella.",
+      "pt": "Você pode realizar uma ação bônus para lançar esta arma mágica no ar. Quando faz isso, a arma começa a pairar, voa até 9 m e ataca uma criatura à sua escolha a até 1,5 m dela. A arma usa a sua jogada de ataque e adiciona seu modificador de atributo às jogadas de dano.\n\nEnquanto a arma pairar, você pode realizar uma ação bônus para fazê-la voar até 9 m para outro ponto a até 9 m de você. Como parte da mesma ação bônus, você pode fazer a arma atacar uma criatura a até 1,5 m dela.\n\nDepois que a arma pairando atacar pela quarta vez, ela volta voando até você e tenta retornar à sua mão. Se você não tiver uma mão livre, a arma cai no chão no seu espaço. Se a arma não tiver um caminho desobstruído até você, ela se aproxima o máximo que puder e então cai no chão. Ela também para de pairar se você a agarrar ou estiver a mais de 9 m dela."
+    },
+    "base_item": {
+      "es": "Espadón, espada larga, estoque, cimitarra o espada corta",
+      "pt": "Espada grande, espada longa, rapieira, cimitarra ou espada curta"
+    },
+    "attunement_by": null
+  },
+  "3055": {
+    "_en": "Decanter of Endless Water",
+    "names": {
+      "es": "Decantador de agua interminable",
+      "pt": "Garrafa de Água Infinita"
+    },
+    "descriptions": {
+      "es": "Este frasco con tapón chapotea al agitarlo, como si tuviera agua dentro. El decantador pesa 1 kg.\n\nPodés usar una acción de Magia para quitar el tapón y pronunciar una de tres palabras de mando; entonces, del frasco sale cierta cantidad de agua dulce o salada (a tu elección). El agua deja de salir al comienzo de tu siguiente turno. Elegí entre las siguientes palabras de mando:\n\nChorro. El decantador produce 4 litros de agua.\n\nFuente. El decantador produce 20 litros de agua.\n\nGéiser. El decantador produce 120 litros de agua, que salen disparados en una línea de 9 m de largo y 30 cm de ancho. Si sostenés el decantador, podés apuntar el géiser en una dirección (no requiere acción). Una criatura de tu elección que esté en la línea tiene que superar una tirada de salvación de Fuerza CD 13 o sufre 1d4 de daño contundente y queda derribada. En lugar de a una criatura, podés apuntar a un objeto de la línea que nadie lleve puesto ni cargue y que no pese más de 100 kg. El géiser vuelca el objeto.",
+      "pt": "Este frasco com rolha faz barulho de líquido ao ser sacudido, como se contivesse água. A garrafa pesa 1 kg.\n\nVocê pode realizar uma ação de Magia para tirar a rolha e dizer uma de três palavras de comando; então, uma quantidade de água doce ou salgada (à sua escolha) jorra do frasco. A água para de sair no início do seu próximo turno. Escolha entre as seguintes palavras de comando:\n\nRespingo. A garrafa produz 4 litros de água.\n\nFonte. A garrafa produz 20 litros de água.\n\nGêiser. A garrafa produz 120 litros de água, que jorram em uma linha de 9 m de comprimento e 30 cm de largura. Se você estiver segurando a garrafa, pode apontar o gêiser em uma direção (nenhuma ação necessária). Uma criatura à sua escolha na linha precisa passar em um teste de resistência de Força CD 13 ou sofre 1d4 de dano contundente e fica derrubada. Em vez de uma criatura, você pode mirar um objeto na linha que não esteja sendo vestido nem carregado e que não pese mais que 100 kg. O objeto é derrubado pelo gêiser."
+    },
+    "base_item": null,
+    "attunement_by": null
+  },
+  "3056": {
+    "_en": "Deck of Illusions",
+    "names": {
+      "es": "Baraja de ilusiones",
+      "pt": "Baralho de Ilusões"
+    },
+    "descriptions": {
+      "es": "Esta caja contiene un juego de cartas. Una baraja completa tiene 34 cartas: 32 representan criaturas concretas y dos tienen una superficie espejada. A una baraja encontrada como tesoro suelen faltarle 1d20 − 1 cartas.\n\nLa magia de la baraja solo funciona si sus cartas se roban al azar. Podés usar una acción de Magia para robar una carta al azar de la baraja y tirarla al suelo en un punto que esté a 9 m o menos de vos. Sobre la carta tirada se forma la ilusión de una criatura, determinada tirando en la tabla «Baraja de ilusiones», que permanece hasta que se disipe. La criatura ilusoria creada por la carta se ve y se comporta como una criatura real de su tipo, salvo que no puede hacer daño. Mientras estés a 36 m o menos de la criatura ilusoria y puedas verla, podés usar una acción de Magia para moverla a cualquier lugar que esté a 9 m o menos de su carta.\n\nCualquier interacción física con la criatura ilusoria revela que es falsa, porque los objetos la atraviesan. Una criatura que use una acción de Estudiar para examinar visualmente a la criatura ilusoria la identifica como una ilusión si supera una prueba de Inteligencia (Investigación) CD 15. La ilusión dura hasta que se mueva su carta o se disipe la ilusión (con el conjuro Disipar magia o un efecto similar). Cuando la ilusión termina, la imagen de su carta desaparece, y esa carta no puede volver a usarse.\n\n| 1d100 | Ilusión* |\n| --- | --- |\n| 01–03 | Dragón rojo adulto |\n| 04–06 | Archimago |\n| 07–09 | Asesino |\n| 10–12 | Capitán bandido |\n| 13–15 | Basilisco |\n| 16–18 | Berserker |\n| 19–21 | Guerrero osgo |\n| 22–24 | Gigante de las nubes |\n| 25–27 | Druida |\n| 28–30 | Erinia |\n| 31–33 | Ettin |\n| 34–36 | Gigante de fuego |\n| 37–39 | Gigante de escarcha |\n| 40–42 | Guerrero gnoll |\n| 43–45 | Guerrero goblin |\n| 46–48 | Naga guardiana |\n| 49–51 | Gigante de las colinas |\n| 52–54 | Guerrero hobgoblin |\n| 55–57 | Íncubo |\n| 58–60 | Gólem de hierro |\n| 61–63 | Caballero |\n| 64–66 | Guerrero kobold |\n| 67–69 | Liche |\n| 70–72 | Medusa |\n| 73–75 | Saga de la noche |\n| 76–78 | Ogro |\n| 79–81 | Oni |\n| 82–84 | Sacerdote |\n| 85–87 | Súcubo |\n| 88–90 | Troll |\n| 91–93 | Guerrero veterano |\n| 94–96 | Guiverno |\n| 97–00 | Quien robó la carta |\n\n*Los bloques de estadísticas de estas criaturas (salvo el de quien robó la carta) aparecen en «Monstruos».",
+      "pt": "Esta caixa contém um conjunto de cartas. Um baralho completo tem 34 cartas: 32 retratam criaturas específicas e duas têm uma superfície espelhada. Um baralho encontrado como tesouro geralmente está sem 1d20 − 1 cartas.\n\nA magia do baralho só funciona se as cartas forem tiradas aleatoriamente. Você pode realizar uma ação de Magia para tirar uma carta aleatória do baralho e jogá-la no chão em um ponto a até 9 m de você. A ilusão de uma criatura, determinada rolando na tabela “Baralho de Ilusões”, se forma sobre a carta jogada e permanece até ser dissipada. A criatura ilusória criada pela carta tem a aparência e o comportamento de uma criatura real do seu tipo, exceto que não pode causar nenhum dano. Enquanto estiver a até 36 m da criatura ilusória e puder vê-la, você pode realizar uma ação de Magia para movê-la para qualquer lugar a até 9 m da carta dela.\n\nQualquer interação física com a criatura ilusória revela que ela é falsa, porque os objetos a atravessam. Uma criatura que realize uma ação de Estudar para inspecionar visualmente a criatura ilusória a identifica como uma ilusão com um teste de Inteligência (Investigação) CD 15 bem-sucedido. A ilusão dura até a carta ser movida ou a ilusão ser dissipada (com a magia Dissipar Magia ou um efeito similar). Quando a ilusão termina, a imagem da carta desaparece, e essa carta não pode ser usada de novo.\n\n| 1d100 | Ilusão* |\n| --- | --- |\n| 01–03 | Dragão Vermelho Adulto |\n| 04–06 | Arquimago |\n| 07–09 | Assassino |\n| 10–12 | Capitão Bandido |\n| 13–15 | Basilisco |\n| 16–18 | Berserker |\n| 19–21 | Guerreiro Bugbear |\n| 22–24 | Gigante das Nuvens |\n| 25–27 | Druida |\n| 28–30 | Erínia |\n| 31–33 | Ettin |\n| 34–36 | Gigante do Fogo |\n| 37–39 | Gigante do Gelo |\n| 40–42 | Guerreiro Gnoll |\n| 43–45 | Guerreiro Goblin |\n| 46–48 | Naga Guardiã |\n| 49–51 | Gigante da Colina |\n| 52–54 | Guerreiro Hobgoblin |\n| 55–57 | Íncubo |\n| 58–60 | Golem de Ferro |\n| 61–63 | Cavaleiro |\n| 64–66 | Guerreiro Kobold |\n| 67–69 | Lich |\n| 70–72 | Medusa |\n| 73–75 | Bruxa da Noite |\n| 76–78 | Ogro |\n| 79–81 | Oni |\n| 82–84 | Sacerdote |\n| 85–87 | Súcubo |\n| 88–90 | Troll |\n| 91–93 | Guerreiro Veterano |\n| 94–96 | Serpe |\n| 97–00 | Quem tirou a carta |\n\n*Os blocos de estatísticas dessas criaturas (exceto o de quem tirou a carta) aparecem em “Monstros”."
+    },
+    "base_item": null,
+    "attunement_by": null
+  }
+}

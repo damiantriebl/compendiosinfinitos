@@ -1,0 +1,284 @@
+id	lot	category	section	en	cost	weight	srd	data	rules_id
+1001	weapons-armor-tools	weapon	simple_melee	Club	1 SP	2 lb.		1d4 Bludgeoning | Light | Slow	club
+1002	weapons-armor-tools	weapon	simple_melee	Dagger	2 GP	1 lb.		1d4 Piercing | Finesse, Light, Thrown (Range 20/60) | Nick	dagger
+1003	weapons-armor-tools	weapon	simple_melee	Greatclub	2 SP	10 lb.		1d8 Bludgeoning | Two-Handed | Push	greatclub
+1004	weapons-armor-tools	weapon	simple_melee	Handaxe	5 GP	2 lb.		1d6 Slashing | Light, Thrown (Range 20/60) | Vex	handaxe
+1005	weapons-armor-tools	weapon	simple_melee	Javelin	5 SP	2 lb.		1d6 Piercing | Thrown (Range 30/120) | Slow	javelin
+1006	weapons-armor-tools	weapon	simple_melee	Light Hammer	2 GP	2 lb.		1d4 Bludgeoning | Light, Thrown (Range 20/60) | Nick	light_hammer
+1007	weapons-armor-tools	weapon	simple_melee	Mace	5 GP	4 lb.		1d6 Bludgeoning | — | Sap	mace
+1008	weapons-armor-tools	weapon	simple_melee	Quarterstaff	2 SP	4 lb.		1d6 Bludgeoning | Versatile (1d8) | Topple	quarterstaff
+1009	weapons-armor-tools	weapon	simple_melee	Sickle	1 GP	2 lb.		1d4 Slashing | Light | Nick	sickle
+1010	weapons-armor-tools	weapon	simple_melee	Spear	1 GP	3 lb.		1d6 Piercing | Thrown (Range 20/60), Versatile (1d8) | Sap	spear
+1011	weapons-armor-tools	weapon	simple_ranged	Dart	5 CP	1/4 lb.		1d4 Piercing | Finesse, Thrown (Range 20/60) | Vex	dart
+1012	weapons-armor-tools	weapon	simple_ranged	Light Crossbow	25 GP	5 lb.		1d8 Piercing | Ammunition (Range 80/320; Bolt), Loading, Two-Handed | Slow	light_crossbow
+1013	weapons-armor-tools	weapon	simple_ranged	Shortbow	25 GP	2 lb.		1d6 Piercing | Ammunition (Range 80/320; Arrow), Two-Handed | Vex	shortbow
+1014	weapons-armor-tools	weapon	simple_ranged	Sling	1 SP	—		1d4 Bludgeoning | Ammunition (Range 30/120; Bullet) | Slow	sling
+1015	weapons-armor-tools	weapon	martial_melee	Battleaxe	10 GP	4 lb.		1d8 Slashing | Versatile (1d10) | Topple	battleaxe
+1016	weapons-armor-tools	weapon	martial_melee	Flail	10 GP	2 lb.		1d8 Bludgeoning | — | Sap	flail
+1017	weapons-armor-tools	weapon	martial_melee	Glaive	20 GP	6 lb.		1d10 Slashing | Heavy, Reach, Two-Handed | Graze
+1018	weapons-armor-tools	weapon	martial_melee	Greataxe	30 GP	7 lb.		1d12 Slashing | Heavy, Two-Handed | Cleave	greataxe
+1019	weapons-armor-tools	weapon	martial_melee	Greatsword	50 GP	6 lb.		2d6 Slashing | Heavy, Two-Handed | Graze	greatsword
+1020	weapons-armor-tools	weapon	martial_melee	Halberd	20 GP	6 lb.		1d10 Slashing | Heavy, Reach, Two-Handed | Cleave	halberd
+1021	weapons-armor-tools	weapon	martial_melee	Lance	10 GP	6 lb.		1d10 Piercing | Heavy, Reach, Two-Handed (unless mounted) | Topple
+1022	weapons-armor-tools	weapon	martial_melee	Longsword	15 GP	3 lb.		1d8 Slashing | Versatile (1d10) | Sap	longsword
+1023	weapons-armor-tools	weapon	martial_melee	Maul	10 GP	10 lb.		2d6 Bludgeoning | Heavy, Two-Handed | Topple
+1024	weapons-armor-tools	weapon	martial_melee	Morningstar	15 GP	4 lb.		1d8 Piercing | — | Sap
+1025	weapons-armor-tools	weapon	martial_melee	Pike	5 GP	18 lb.		1d10 Piercing | Heavy, Reach, Two-Handed | Push
+1026	weapons-armor-tools	weapon	martial_melee	Rapier	25 GP	2 lb.		1d8 Piercing | Finesse | Vex	rapier
+1027	weapons-armor-tools	weapon	martial_melee	Scimitar	25 GP	3 lb.		1d6 Slashing | Finesse, Light | Nick	scimitar
+1028	weapons-armor-tools	weapon	martial_melee	Shortsword	10 GP	2 lb.		1d6 Piercing | Finesse, Light | Vex	shortsword
+1029	weapons-armor-tools	weapon	martial_melee	Trident	5 GP	4 lb.		1d8 Piercing | Thrown (Range 20/60), Versatile (1d10) | Topple
+1030	weapons-armor-tools	weapon	martial_melee	Warhammer	15 GP	5 lb.		1d8 Bludgeoning | Versatile (1d10) | Push	warhammer
+1031	weapons-armor-tools	weapon	martial_melee	War Pick	5 GP	2 lb.		1d8 Piercing | Versatile (1d10) | Sap
+1032	weapons-armor-tools	weapon	martial_melee	Whip	2 GP	3 lb.		1d4 Slashing | Finesse, Reach | Slow	whip
+1033	weapons-armor-tools	weapon	martial_ranged	Blowgun	10 GP	1 lb.		1 Piercing | Ammunition (Range 25/100; Needle), Loading | Vex
+1034	weapons-armor-tools	weapon	martial_ranged	Hand Crossbow	75 GP	3 lb.		1d6 Piercing | Ammunition (Range 30/120; Bolt), Light, Loading | Vex
+1035	weapons-armor-tools	weapon	martial_ranged	Heavy Crossbow	50 GP	18 lb.		1d10 Piercing | Ammunition (Range 100/400; Bolt), Heavy, Loading, Two-Handed | Push
+1036	weapons-armor-tools	weapon	martial_ranged	Longbow	50 GP	2 lb.		1d8 Piercing | Ammunition (Range 150/600; Arrow), Heavy, Two-Handed | Slow	longbow
+1037	weapons-armor-tools	weapon	martial_ranged	Musket	500 GP	10 lb.		1d12 Piercing | Ammunition (Range 40/120; Bullet), Loading, Two-Handed | Slow
+1038	weapons-armor-tools	weapon	martial_ranged	Pistol	250 GP	3 lb.		1d10 Piercing | Ammunition (Range 30/90; Bullet), Loading | Vex
+2001	weapons-armor-tools	armor	light	Padded Armor	5 GP	8 lb.		11 + Dex modifier | — | Disadvantage	padded
+2002	weapons-armor-tools	armor	light	Leather Armor	10 GP	10 lb.		11 + Dex modifier | — | —	leather
+2003	weapons-armor-tools	armor	light	Studded Leather Armor	45 GP	13 lb.		12 + Dex modifier | — | —	studded_leather
+2004	weapons-armor-tools	armor	medium	Hide Armor	10 GP	12 lb.		12 + Dex modifier (max 2) | — | —	hide
+2005	weapons-armor-tools	armor	medium	Chain Shirt	50 GP	20 lb.		13 + Dex modifier (max 2) | — | —	chain_shirt
+2006	weapons-armor-tools	armor	medium	Scale Mail	50 GP	45 lb.		14 + Dex modifier (max 2) | — | Disadvantage	scale_mail
+2007	weapons-armor-tools	armor	medium	Breastplate	400 GP	20 lb.		14 + Dex modifier (max 2) | — | —	breastplate
+2008	weapons-armor-tools	armor	medium	Half Plate Armor	750 GP	40 lb.		15 + Dex modifier (max 2) | — | Disadvantage	half_plate
+2009	weapons-armor-tools	armor	heavy	Ring Mail	30 GP	40 lb.		14 | — | Disadvantage	ring_mail
+2010	weapons-armor-tools	armor	heavy	Chain Mail	75 GP	55 lb.		16 | Str 13 | Disadvantage	chain_mail
+2011	weapons-armor-tools	armor	heavy	Splint Armor	200 GP	60 lb.		17 | Str 15 | Disadvantage	splint
+2012	weapons-armor-tools	armor	heavy	Plate Armor	1,500 GP	65 lb.		18 | Str 15 | Disadvantage	plate
+2013	weapons-armor-tools	armor	shield	Shield	10 GP	6 lb.		+2 | — | —
+4001	trinkets	trinket	trinket	Mummified Goblin Hand			A mummified goblin hand
+4002	trinkets	trinket	trinket	Moonlit Crystal			A crystal that faintly glows in moonlight
+4003	trinkets	trinket	trinket	Foreign Gold Coin			A gold coin minted in an unknown land
+4004	trinkets	trinket	trinket	Unreadable Diary			A diary written in a language you don't know
+4005	trinkets	trinket	trinket	Untarnished Brass Ring			A brass ring that never tarnishes
+4006	trinkets	trinket	trinket	Glass Chess Piece			An old chess piece made from glass
+4007	trinkets	trinket	trinket	Skull Knucklebone Dice			A pair of knucklebone dice, each with a skull symbol on the side that would normally show six pips
+4008	trinkets	trinket	trinket	Nightmare Idol			A small idol depicting a nightmarish creature that gives you unsettling dreams when you sleep near it
+4009	trinkets	trinket	trinket	Lock of Hair			A lock of someone's hair
+4010	trinkets	trinket	trinket	Deed to Unknown Land			The deed for a parcel of land in a realm unknown to you
+4011	trinkets	trinket	trinket	Block of Unknown Material			A 1-ounce block made from an unknown material
+4012	trinkets	trinket	trinket	Needle-Skewered Doll			A small cloth doll skewered with needles
+4013	trinkets	trinket	trinket	Unknown Beast's Tooth			A tooth from an unknown beast
+4014	trinkets	trinket	trinket	Enormous Scale			An enormous scale, perhaps from a dragon
+4015	trinkets	trinket	trinket	Bright-Green Feather			A bright-green feather
+4016	trinkets	trinket	trinket	Divination Card Portrait			An old divination card bearing your likeness
+4017	trinkets	trinket	trinket	Smoke-Filled Glass Orb			A glass orb filled with moving smoke
+4018	trinkets	trinket	trinket	Bright-Red Egg			A 1-pound egg with a bright-red shell
+4019	trinkets	trinket	trinket	Bubble Pipe			A pipe that blows bubbles
+4020	trinkets	trinket	trinket	Jar of Pickled Flesh			A glass jar containing a bit of flesh floating in pickling fluid
+4021	trinkets	trinket	trinket	Gnomish Music Box			A gnome-crafted music box that plays a song you dimly remember from your childhood
+4022	trinkets	trinket	trinket	Smug Halfling Statuette			A wooden statuette of a smug halfling
+4023	trinkets	trinket	trinket	Rune-Etched Brass Orb			A brass orb etched with strange runes
+4024	trinkets	trinket	trinket	Multicolored Stone Disk			A multicolored stone disk
+4025	trinkets	trinket	trinket	Silver Raven Icon			A silver icon of a raven
+4026	trinkets	trinket	trinket	Bag of Forty-Seven Teeth			A bag containing forty-seven teeth, one of which is rotten
+4027	trinkets	trinket	trinket	Warm Obsidian Shard			A shard of obsidian that always feels warm to the touch
+4028	trinkets	trinket	trinket	Dragon Talon Necklace			A dragon's talon strung on a leather necklace
+4029	trinkets	trinket	trinket	Pair of Old Socks			A pair of old socks
+4030	trinkets	trinket	trinket	Unwritable Blank Book			A blank book whose pages refuse to hold ink, chalk, graphite, or any other marking
+4031	trinkets	trinket	trinket	Silver Star Badge			A silver badge that is a five-pointed star
+4032	trinkets	trinket	trinket	Family Knife			A knife that belonged to a relative
+4033	trinkets	trinket	trinket	Vial of Nail Clippings			A glass vial filled with nail clippings
+4034	trinkets	trinket	trinket	Sparking Metal Device			A rectangular metal device with two tiny metal cups on one end that throws sparks when wet
+4035	trinkets	trinket	trinket	Sequined White Glove			A white, sequined glove sized for a human
+4036	trinkets	trinket	trinket	Hundred-Pocket Vest			A vest with one hundred tiny pockets
+4037	trinkets	trinket	trinket	Weightless Stone			A weightless stone
+4038	trinkets	trinket	trinket	Goblin Sketch			A sketch of a goblin
+4039	trinkets	trinket	trinket	Perfumed Empty Vial			An empty glass vial that smells of perfume
+4040	trinkets	trinket	trinket	Coal-Like Gemstone			A gemstone that looks like a lump of coal when examined by anyone but you
+4041	trinkets	trinket	trinket	Old Banner Scrap			A scrap of cloth from an old banner
+4042	trinkets	trinket	trinket	Lost Legionnaire's Insignia			A rank insignia from a lost legionnaire
+4043	trinkets	trinket	trinket	Clapperless Silver Bell			A silver bell without a clapper
+4044	trinkets	trinket	trinket	Mechanical Canary Lamp			A mechanical canary inside a lamp
+4045	trinkets	trinket	trinket	Many-Footed Miniature Chest			A miniature chest carved to look like it has numerous feet on the bottom
+4046	trinkets	trinket	trinket	Bottled Dead Sprite			A dead sprite inside a clear glass bottle
+4047	trinkets	trinket	trinket	Sealed Rattling Can			A metal can that has no opening but sounds as if it is filled with liquid, sand, spiders, or broken glass (your choice)
+4048	trinkets	trinket	trinket	Clockwork Goldfish Orb			A glass orb filled with water, in which swims a clockwork goldfish
+4049	trinkets	trinket	trinket	M-Engraved Silver Spoon			A silver spoon with an M engraved on the handle
+4050	trinkets	trinket	trinket	Gold-Colored Wooden Whistle			A whistle made from gold-colored wood
+4051	trinkets	trinket	trinket	Hand-Sized Dead Scarab			A dead scarab beetle the size of your hand
+4052	trinkets	trinket	trinket	Two Toy Soldiers			Two toy soldiers, one missing a head
+4053	trinkets	trinket	trinket	Box of Buttons			A small box filled with different-sized buttons
+4054	trinkets	trinket	trinket	Unlightable Candle			A candle that can't be lit
+4055	trinkets	trinket	trinket	Doorless Miniature Cage			A miniature cage with no door
+4056	trinkets	trinket	trinket	Old Key			An old key
+4057	trinkets	trinket	trinket	Indecipherable Treasure Map			An indecipherable treasure map
+4058	trinkets	trinket	trinket	Broken Sword Hilt			A hilt from a broken sword
+4059	trinkets	trinket	trinket	Rabbit's Foot			A rabbit's foot
+4060	trinkets	trinket	trinket	Glass Eye			A glass eye
+4061	trinkets	trinket	trinket	Hideous Cameo			A cameo of a hideous person
+4062	trinkets	trinket	trinket	Coin-Sized Silver Skull			A silver skull the size of a coin
+4063	trinkets	trinket	trinket	Alabaster Mask			An alabaster mask
+4064	trinkets	trinket	trinket	Stinking Black Incense			A cone of sticky black incense that stinks
+4065	trinkets	trinket	trinket	Pleasant Dreams Nightcap			A nightcap that gives you pleasant dreams when you wear it
+4066	trinkets	trinket	trinket	Bone Caltrop			A single caltrop made from bone
+4067	trinkets	trinket	trinket	Lensless Gold Monocle			A gold monocle frame without the lens
+4068	trinkets	trinket	trinket	Multicolored Cube			A 1-inch cube, each side a different color
+4069	trinkets	trinket	trinket	Crystal Doorknob			A crystal doorknob
+4070	trinkets	trinket	trinket	Packet of Pink Dust			A packet filled with pink dust
+4071	trinkets	trinket	trinket	Song Fragment			A fragment of a beautiful song, written as musical notes on two pieces of parchment
+4072	trinkets	trinket	trinket	Silver Teardrop Earring			A silver teardrop earring containing a real teardrop
+4073	trinkets	trinket	trinket	Painted Eggshell			An eggshell painted with scenes of misery in disturbing detail
+4074	trinkets	trinket	trinket	Sleepy Cat Fan			A fan that, when unfolded, shows a sleepy cat
+4075	trinkets	trinket	trinket	Bone Pipes			A set of bone pipes
+4076	trinkets	trinket	trinket	Pressed Four-Leaf Clover			A four-leaf clover pressed inside a book discussing manners and etiquette
+4077	trinkets	trinket	trinket	Contraption Drawing			A sheet of parchment upon which is drawn a mechanical contraption
+4078	trinkets	trinket	trinket	Ornate Empty Scabbard			An ornate scabbard that fits no blade you have found
+4079	trinkets	trinket	trinket	Murder Party Invitation			An invitation to a party where a murder happened
+4080	trinkets	trinket	trinket	Rat-Head Bronze Pentacle			A bronze pentacle with an etching of a rat's head in its center
+4081	trinkets	trinket	trinket	Archmage's Handkerchief			A purple handkerchief embroidered with the name of an archmage
+4082	trinkets	trinket	trinket	Half a Floor Plan			Half a floor plan for a temple, a castle, or another structure
+4083	trinkets	trinket	trinket	Stylish Folding Cap			A bit of folded cloth that, when unfolded, turns into a stylish cap
+4084	trinkets	trinket	trinket	Distant Bank Receipt			A receipt of deposit at a bank in a far-off city
+4085	trinkets	trinket	trinket	Diary with Missing Pages			A diary with seven missing pages
+4086	trinkets	trinket	trinket	Silver Dreams Snuffbox			An empty silver snuffbox bearing the inscription “dreams” on its lid
+4087	trinkets	trinket	trinket	Unknown God's Symbol			An iron holy symbol devoted to an unknown god
+4088	trinkets	trinket	trinket	Unfinished Hero's Tale			A book about a legendary hero's rise and fall, with the last chapter missing
+4089	trinkets	trinket	trinket	Vial of Dragon Blood			A vial of dragon blood
+4090	trinkets	trinket	trinket	Ancient Elven Arrow			An ancient arrow of elven design
+4091	trinkets	trinket	trinket	Unbendable Needle			A needle that never bends
+4092	trinkets	trinket	trinket	Ornate Dwarven Brooch			An ornate brooch of dwarven design
+4093	trinkets	trinket	trinket	Empty Wine Bottle			An empty wine bottle bearing a pretty label that says, “The Wizard of Wines Winery, Red Dragon Crush, 331422-W”
+4094	trinkets	trinket	trinket	Glazed Mosaic Tile			A mosaic tile with a multicolored, glazed surface
+4095	trinkets	trinket	trinket	Petrified Mouse			A petrified mouse
+4096	trinkets	trinket	trinket	Dragon Skull Pirate Flag			A black pirate flag adorned with a dragon's skull and crossbones
+4097	trinkets	trinket	trinket	Tiny Mechanical Crawler			A tiny mechanical crab or spider that moves about when it's not being observed
+4098	trinkets	trinket	trinket	Jar of Griffon Grease			A glass jar containing lard with a label that reads, “Griffon Grease”
+4099	trinkets	trinket	trinket	Two-Headed Worm Box			A wooden box with a ceramic bottom that holds a living worm with a head on each end of its body
+4100	trinkets	trinket	trinket	Hero's Ashes Urn			A metal urn containing the ashes of a hero
+5001	gear	gear	adventuring_gear	Acid	25 GP	1 lb.
+5002	gear	gear	adventuring_gear	Alchemist's Fire	50 GP	1 lb.
+5003	gear	gear	adventuring_gear	Backpack	2 GP	5 lb.
+5004	gear	gear	adventuring_gear	Ball Bearings	1 GP	2 lb.
+5005	gear	gear	adventuring_gear	Barrel	2 GP	70 lb.
+5006	gear	gear	adventuring_gear	Basket	4 SP	2 lb.
+5007	gear	gear	adventuring_gear	Bedroll	1 GP	7 lb.
+5008	gear	gear	adventuring_gear	Bell	1 GP	—
+5009	gear	gear	adventuring_gear	Blanket	5 SP	3 lb.
+5010	gear	gear	adventuring_gear	Block and Tackle	1 GP	5 lb.
+5011	gear	gear	adventuring_gear	Book	25 GP	5 lb.
+5012	gear	gear	adventuring_gear	Glass Bottle	2 GP	2 lb.	Bottle, Glass
+5013	gear	gear	adventuring_gear	Bucket	5 CP	2 lb.
+5014	gear	gear	adventuring_gear	Caltrops	1 GP	2 lb.
+5015	gear	gear	adventuring_gear	Candle	1 CP	—
+5016	gear	gear	adventuring_gear	Crossbow Bolt Case	1 GP	1 lb.	Case, Crossbow Bolt
+5017	gear	gear	adventuring_gear	Map or Scroll Case	1 GP	1 lb.	Case, Map or Scroll
+5018	gear	gear	adventuring_gear	Chain	5 GP	10 lb.
+5019	gear	gear	adventuring_gear	Chest	5 GP	25 lb.
+5020	gear	gear	adventuring_gear	Climber's Kit	25 GP	12 lb.
+5021	gear	gear	adventuring_gear	Fine Clothes	15 GP	6 lb.	Clothes, Fine
+5022	gear	gear	adventuring_gear	Traveler's Clothes	2 GP	4 lb.	Clothes, Traveler's
+5023	gear	gear	adventuring_gear	Costume	5 GP	4 lb.
+5024	gear	gear	adventuring_gear	Crowbar	2 GP	5 lb.
+5025	gear	gear	adventuring_gear	Flask	2 CP	1 lb.
+5026	gear	gear	adventuring_gear	Grappling Hook	2 GP	4 lb.
+5027	gear	gear	adventuring_gear	Healer's Kit	5 GP	3 lb.
+5028	gear	gear	adventuring_gear	Holy Water	25 GP	1 lb.
+5029	gear	gear	adventuring_gear	Hunting Trap	5 GP	25 lb.
+5030	gear	gear	adventuring_gear	Ink	10 GP	—
+5031	gear	gear	adventuring_gear	Ink Pen	2 CP	—
+5032	gear	gear	adventuring_gear	Jug	2 CP	4 lb.
+5033	gear	gear	adventuring_gear	Ladder	1 SP	25 lb.
+5034	gear	gear	adventuring_gear	Lamp	5 SP	1 lb.
+5035	gear	gear	adventuring_gear	Bullseye Lantern	10 GP	2 lb.	Lantern, Bullseye
+5036	gear	gear	adventuring_gear	Hooded Lantern	5 GP	2 lb.	Lantern, Hooded
+5037	gear	gear	adventuring_gear	Lock	10 GP	1 lb.
+5038	gear	gear	adventuring_gear	Magnifying Glass	100 GP	—
+5039	gear	gear	adventuring_gear	Manacles	2 GP	6 lb.
+5040	gear	gear	adventuring_gear	Map	1 GP	—
+5041	gear	gear	adventuring_gear	Mirror	5 GP	1/2 lb.
+5042	gear	gear	adventuring_gear	Net	1 GP	3 lb.
+5043	gear	gear	adventuring_gear	Oil	1 SP	1 lb.
+5044	gear	gear	adventuring_gear	Paper	2 SP	—
+5045	gear	gear	adventuring_gear	Parchment	1 SP	—
+5046	gear	gear	adventuring_gear	Perfume	5 GP	—
+5047	gear	gear	adventuring_gear	Pole	5 CP	7 lb.
+5048	gear	gear	adventuring_gear	Iron Pot	2 GP	10 lb.	Pot, Iron
+5049	gear	gear	adventuring_gear	Pouch	5 SP	1 lb.
+5050	gear	gear	adventuring_gear	Quiver	1 GP	1 lb.
+5051	gear	gear	adventuring_gear	Portable Ram	4 GP	35 lb.	Ram, Portable
+5052	gear	gear	adventuring_gear	Rations	5 SP	2 lb.
+5053	gear	gear	adventuring_gear	Robe	1 GP	4 lb.
+5054	gear	gear	adventuring_gear	Rope	1 GP	5 lb.
+5055	gear	gear	adventuring_gear	Sack	1 CP	1/2 lb.
+5056	gear	gear	adventuring_gear	Shovel	2 GP	5 lb.
+5057	gear	gear	adventuring_gear	Signal Whistle	5 CP	—
+5058	gear	gear	adventuring_gear	Iron Spikes	1 GP	5 lb.	Spikes, Iron
+5059	gear	gear	adventuring_gear	Spyglass	1,000 GP	1 lb.
+5060	gear	gear	adventuring_gear	String	1 SP	—
+5061	gear	gear	adventuring_gear	Tent	2 GP	20 lb.
+5062	gear	gear	adventuring_gear	Tinderbox	5 SP	1 lb.
+5063	gear	gear	adventuring_gear	Torch	1 CP	1 lb.
+5064	gear	gear	adventuring_gear	Vial	1 GP	—
+5065	gear	gear	adventuring_gear	Waterskin	2 SP	5 lb. (full)
+5201	gear	gear	ammunition	Arrows	1 GP	1 lb.
+5202	gear	gear	ammunition	Bolts	1 GP	1½ lb.
+5203	gear	gear	ammunition	Firearm Bullets	3 GP	2 lb.	Bullets, Firearm
+5204	gear	gear	ammunition	Sling Bullets	4 CP	1½ lb.	Bullets, Sling
+5205	gear	gear	ammunition	Needles	1 GP	1 lb.
+5251	gear	gear	focus	Arcane Focus	Varies	Varies
+5252	gear	gear	focus	Component Pouch	25 GP	2 lb.
+5253	gear	gear	focus	Druidic Focus	Varies	Varies
+5254	gear	gear	focus	Holy Symbol	Varies	Varies
+5301	gear	gear	pack	Burglar's Pack	16 GP	42 lb.
+5302	gear	gear	pack	Diplomat's Pack	39 GP	39 lb.
+5303	gear	gear	pack	Dungeoneer's Pack	12 GP	55 lb.
+5304	gear	gear	pack	Entertainer's Pack	40 GP	58½ lb.
+5305	gear	gear	pack	Explorer's Pack	10 GP	55 lb.
+5306	gear	gear	pack	Priest's Pack	33 GP	29 lb.
+5307	gear	gear	pack	Scholar's Pack	40 GP	22 lb.
+5401	weapons-armor-tools	gear	tool	Alchemist's Supplies	50 GP	8 lb.
+5402	weapons-armor-tools	gear	tool	Brewer's Supplies	20 GP	9 lb.
+5403	weapons-armor-tools	gear	tool	Calligrapher's Supplies	10 GP	5 lb.
+5404	weapons-armor-tools	gear	tool	Carpenter's Tools	8 GP	6 lb.
+5405	weapons-armor-tools	gear	tool	Cartographer's Tools	15 GP	6 lb.
+5406	weapons-armor-tools	gear	tool	Cobbler's Tools	5 GP	5 lb.
+5407	weapons-armor-tools	gear	tool	Cook's Utensils	1 GP	8 lb.
+5408	weapons-armor-tools	gear	tool	Glassblower's Tools	30 GP	5 lb.
+5409	weapons-armor-tools	gear	tool	Jeweler's Tools	25 GP	2 lb.
+5410	weapons-armor-tools	gear	tool	Leatherworker's Tools	5 GP	5 lb.
+5411	weapons-armor-tools	gear	tool	Mason's Tools	10 GP	8 lb.
+5412	weapons-armor-tools	gear	tool	Painter's Supplies	10 GP	5 lb.
+5413	weapons-armor-tools	gear	tool	Potter's Tools	10 GP	3 lb.
+5414	weapons-armor-tools	gear	tool	Smith's Tools	20 GP	8 lb.
+5415	weapons-armor-tools	gear	tool	Tinker's Tools	50 GP	10 lb.
+5416	weapons-armor-tools	gear	tool	Weaver's Tools	1 GP	5 lb.
+5417	weapons-armor-tools	gear	tool	Woodcarver's Tools	1 GP	5 lb.
+5418	weapons-armor-tools	gear	tool	Disguise Kit	25 GP	3 lb.
+5419	weapons-armor-tools	gear	tool	Forgery Kit	15 GP	5 lb.
+5420	weapons-armor-tools	gear	tool	Gaming Set	Varies	—
+5421	weapons-armor-tools	gear	tool	Herbalism Kit	5 GP	3 lb.
+5422	weapons-armor-tools	gear	tool	Musical Instrument	Varies	Varies
+5423	weapons-armor-tools	gear	tool	Navigator's Tools	25 GP	2 lb.
+5424	weapons-armor-tools	gear	tool	Poisoner's Kit	50 GP	2 lb.
+5425	weapons-armor-tools	gear	tool	Thieves' Tools	25 GP	1 lb.
+5601	gear	gear	mount	Camel	50 GP	—		450 lb.
+5602	gear	gear	mount	Elephant	200 GP	—		1,320 lb.
+5603	gear	gear	mount	Draft Horse	50 GP	—	Horse, Draft	540 lb.
+5604	gear	gear	mount	Riding Horse	75 GP	—	Horse, Riding	480 lb.
+5605	gear	gear	mount	Mastiff	25 GP	—		195 lb.
+5606	gear	gear	mount	Mule	8 GP	—		420 lb.
+5607	gear	gear	mount	Pony	30 GP	—		225 lb.
+5608	gear	gear	mount	Warhorse	400 GP	—		540 lb.
+5701	gear	gear	vehicle	Carriage	100 GP	600 lb.
+5702	gear	gear	vehicle	Cart	15 GP	200 lb.
+5703	gear	gear	vehicle	Chariot	250 GP	100 lb.
+5704	gear	gear	vehicle	Feed (per day)	5 CP	10 lb.	Feed per day
+5705	gear	gear	vehicle	Exotic Saddle	60 GP	40 lb.	Exotic
+5706	gear	gear	vehicle	Military Saddle	20 GP	30 lb.	Military
+5707	gear	gear	vehicle	Riding Saddle	10 GP	25 lb.	Riding
+5708	gear	gear	vehicle	Sled	20 GP	300 lb.
+5709	gear	gear	vehicle	Stabling (per day)	5 SP	—	Stabling per day
+5710	gear	gear	vehicle	Wagon	35 GP	400 lb.
+5711	gear	gear	vehicle	Barding	Varies	Varies
+5801	gear	gear	ship	Airship	40,000 GP	—		8 mph | 10 | 20 | 1 | 13 | 300 | —
+5802	gear	gear	ship	Galley	30,000 GP	—		4 mph | 80 | — | 150 | 15 | 500 | 20
+5803	gear	gear	ship	Keelboat	3,000 GP	—		1 mph | 1 | 6 | 1/2 | 15 | 100 | 10
+5804	gear	gear	ship	Longship	10,000 GP	—		3 mph | 40 | 150 | 10 | 15 | 300 | 15
+5805	gear	gear	ship	Rowboat	50 GP	100 lb.		1½ mph | 1 | 3 | — | 11 | 50 | —
+5806	gear	gear	ship	Sailing Ship	10,000 GP	—		2 mph | 20 | 20 | 100 | 15 | 300 | 15
+5807	gear	gear	ship	Warship	25,000 GP	—		2½ mph | 60 | 60 | 200 | 15 | 500 | 20

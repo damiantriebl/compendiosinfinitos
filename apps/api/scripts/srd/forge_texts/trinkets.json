@@ -1,0 +1,1102 @@
+{
+  "4001": {
+    "_en": "Mummified Goblin Hand",
+    "names": {
+      "es": "Mano de goblin momificada",
+      "pt": "Mão de Goblin Mumificada"
+    },
+    "descriptions": {
+      "es": "Una mano de goblin momificada",
+      "pt": "Uma mão de goblin mumificada"
+    }
+  },
+  "4002": {
+    "_en": "Moonlit Crystal",
+    "names": {
+      "es": "Cristal de luz lunar",
+      "pt": "Cristal do Luar"
+    },
+    "descriptions": {
+      "es": "Un cristal que brilla débilmente a la luz de la luna",
+      "pt": "Um cristal que brilha fracamente sob o luar"
+    }
+  },
+  "4003": {
+    "_en": "Foreign Gold Coin",
+    "names": {
+      "es": "Moneda de oro extranjera",
+      "pt": "Moeda de Ouro Estrangeira"
+    },
+    "descriptions": {
+      "es": "Una moneda de oro acuñada en una tierra desconocida",
+      "pt": "Uma moeda de ouro cunhada em uma terra desconhecida"
+    }
+  },
+  "4004": {
+    "_en": "Unreadable Diary",
+    "names": {
+      "es": "Diario ilegible",
+      "pt": "Diário Ilegível"
+    },
+    "descriptions": {
+      "es": "Un diario escrito en un idioma que no conocés",
+      "pt": "Um diário escrito em um idioma que você não conhece"
+    }
+  },
+  "4005": {
+    "_en": "Untarnished Brass Ring",
+    "names": {
+      "es": "Anillo de latón reluciente",
+      "pt": "Anel de Latão Reluzente"
+    },
+    "descriptions": {
+      "es": "Un anillo de latón que nunca pierde el brillo",
+      "pt": "Um anel de latão que nunca perde o brilho"
+    }
+  },
+  "4006": {
+    "_en": "Glass Chess Piece",
+    "names": {
+      "es": "Pieza de ajedrez de vidrio",
+      "pt": "Peça de Xadrez de Vidro"
+    },
+    "descriptions": {
+      "es": "Una vieja pieza de ajedrez hecha de vidrio",
+      "pt": "Uma velha peça de xadrez feita de vidro"
+    }
+  },
+  "4007": {
+    "_en": "Skull Knucklebone Dice",
+    "names": {
+      "es": "Dados de hueso con calavera",
+      "pt": "Dados de Osso com Caveira"
+    },
+    "descriptions": {
+      "es": "Un par de dados de hueso, cada uno con una calavera en la cara que normalmente tendría seis puntos",
+      "pt": "Um par de dados de osso, cada um com o símbolo de uma caveira na face que normalmente mostraria seis pontos"
+    }
+  },
+  "4008": {
+    "_en": "Nightmare Idol",
+    "names": {
+      "es": "Ídolo de pesadilla",
+      "pt": "Ídolo do Pesadelo"
+    },
+    "descriptions": {
+      "es": "Un pequeño ídolo que representa una criatura de pesadilla y que te da sueños inquietantes cuando dormís cerca de él",
+      "pt": "Um pequeno ídolo que retrata uma criatura de pesadelo e que faz você ter sonhos perturbadores quando dorme perto dele"
+    }
+  },
+  "4009": {
+    "_en": "Lock of Hair",
+    "names": {
+      "es": "Mechón de pelo",
+      "pt": "Mecha de Cabelo"
+    },
+    "descriptions": {
+      "es": "Un mechón de pelo de alguien",
+      "pt": "Uma mecha de cabelo de alguém"
+    }
+  },
+  "4010": {
+    "_en": "Deed to Unknown Land",
+    "names": {
+      "es": "Escritura de tierras ignotas",
+      "pt": "Escritura de Terras Ignotas"
+    },
+    "descriptions": {
+      "es": "La escritura de una parcela de tierra en un reino que no conocés",
+      "pt": "A escritura de um lote de terra em um reino que você não conhece"
+    }
+  },
+  "4011": {
+    "_en": "Block of Unknown Material",
+    "names": {
+      "es": "Bloque de material desconocido",
+      "pt": "Bloco de Material Desconhecido"
+    },
+    "descriptions": {
+      "es": "Un bloque de 30 gramos hecho de un material desconocido",
+      "pt": "Um bloco de 30 gramas feito de um material desconhecido"
+    }
+  },
+  "4012": {
+    "_en": "Needle-Skewered Doll",
+    "names": {
+      "es": "Muñeca atravesada por agujas",
+      "pt": "Boneca Espetada com Agulhas"
+    },
+    "descriptions": {
+      "es": "Una pequeña muñeca de trapo atravesada por agujas",
+      "pt": "Uma pequena boneca de pano espetada com agulhas"
+    }
+  },
+  "4013": {
+    "_en": "Unknown Beast's Tooth",
+    "names": {
+      "es": "Diente de bestia desconocida",
+      "pt": "Dente de Fera Desconhecida"
+    },
+    "descriptions": {
+      "es": "Un diente de una bestia desconocida",
+      "pt": "Um dente de uma fera desconhecida"
+    }
+  },
+  "4014": {
+    "_en": "Enormous Scale",
+    "names": {
+      "es": "Escama enorme",
+      "pt": "Escama Enorme"
+    },
+    "descriptions": {
+      "es": "Una escama enorme, quizá de un dragón",
+      "pt": "Uma escama enorme, talvez de um dragão"
+    }
+  },
+  "4015": {
+    "_en": "Bright-Green Feather",
+    "names": {
+      "es": "Pluma verde brillante",
+      "pt": "Pena Verde Brilhante"
+    },
+    "descriptions": {
+      "es": "Una pluma de un verde brillante",
+      "pt": "Uma pena de um verde brilhante"
+    }
+  },
+  "4016": {
+    "_en": "Divination Card Portrait",
+    "names": {
+      "es": "Carta adivinatoria con tu rostro",
+      "pt": "Carta Adivinhatória com Seu Rosto"
+    },
+    "descriptions": {
+      "es": "Una vieja carta de adivinación que muestra tu rostro",
+      "pt": "Uma velha carta de adivinhação que mostra o seu rosto"
+    }
+  },
+  "4017": {
+    "_en": "Smoke-Filled Glass Orb",
+    "names": {
+      "es": "Orbe de vidrio con humo",
+      "pt": "Orbe de Vidro Enfumaçado"
+    },
+    "descriptions": {
+      "es": "Un orbe de vidrio lleno de humo que se mueve",
+      "pt": "Um orbe de vidro cheio de fumaça em movimento"
+    }
+  },
+  "4018": {
+    "_en": "Bright-Red Egg",
+    "names": {
+      "es": "Huevo rojo brillante",
+      "pt": "Ovo Vermelho Vivo"
+    },
+    "descriptions": {
+      "es": "Un huevo de medio kilo con la cáscara de un rojo brillante",
+      "pt": "Um ovo de meio quilo com a casca de um vermelho vivo"
+    }
+  },
+  "4019": {
+    "_en": "Bubble Pipe",
+    "names": {
+      "es": "Pipa de burbujas",
+      "pt": "Cachimbo de Bolhas"
+    },
+    "descriptions": {
+      "es": "Una pipa que hace burbujas",
+      "pt": "Um cachimbo que solta bolhas"
+    }
+  },
+  "4020": {
+    "_en": "Jar of Pickled Flesh",
+    "names": {
+      "es": "Frasco de carne en salmuera",
+      "pt": "Pote de Carne em Conserva"
+    },
+    "descriptions": {
+      "es": "Un frasco de vidrio con un trozo de carne flotando en salmuera",
+      "pt": "Um pote de vidro com um pedaço de carne boiando em salmoura"
+    }
+  },
+  "4021": {
+    "_en": "Gnomish Music Box",
+    "names": {
+      "es": "Caja de música gnoma",
+      "pt": "Caixa de Música Gnômica"
+    },
+    "descriptions": {
+      "es": "Una caja de música de fabricación gnoma que toca una canción que recordás vagamente de tu infancia",
+      "pt": "Uma caixa de música feita por gnomos que toca uma canção de que você se lembra vagamente da infância"
+    }
+  },
+  "4022": {
+    "_en": "Smug Halfling Statuette",
+    "names": {
+      "es": "Estatuilla de mediano engreído",
+      "pt": "Estatueta de Halfling Presunçoso"
+    },
+    "descriptions": {
+      "es": "Una estatuilla de madera de un mediano engreído",
+      "pt": "Uma estatueta de madeira de um halfling presunçoso"
+    }
+  },
+  "4023": {
+    "_en": "Rune-Etched Brass Orb",
+    "names": {
+      "es": "Orbe de latón con runas",
+      "pt": "Orbe de Latão Rúnico"
+    },
+    "descriptions": {
+      "es": "Un orbe de latón grabado con runas extrañas",
+      "pt": "Um orbe de latão gravado com runas estranhas"
+    }
+  },
+  "4024": {
+    "_en": "Multicolored Stone Disk",
+    "names": {
+      "es": "Disco de piedra multicolor",
+      "pt": "Disco de Pedra Multicolorido"
+    },
+    "descriptions": {
+      "es": "Un disco de piedra multicolor",
+      "pt": "Um disco de pedra multicolorido"
+    }
+  },
+  "4025": {
+    "_en": "Silver Raven Icon",
+    "names": {
+      "es": "Ícono de cuervo de plata",
+      "pt": "Ícone de Corvo de Prata"
+    },
+    "descriptions": {
+      "es": "Un ícono de plata que representa un cuervo",
+      "pt": "Um ícone de prata que representa um corvo"
+    }
+  },
+  "4026": {
+    "_en": "Bag of Forty-Seven Teeth",
+    "names": {
+      "es": "Bolsa de 47 dientes",
+      "pt": "Saco de 47 Dentes"
+    },
+    "descriptions": {
+      "es": "Una bolsa con cuarenta y siete dientes, uno de ellos podrido",
+      "pt": "Um saco com quarenta e sete dentes, um dos quais está podre"
+    }
+  },
+  "4027": {
+    "_en": "Warm Obsidian Shard",
+    "names": {
+      "es": "Esquirla de obsidiana tibia",
+      "pt": "Lasca de Obsidiana Morna"
+    },
+    "descriptions": {
+      "es": "Una esquirla de obsidiana que siempre se siente tibia al tacto",
+      "pt": "Uma lasca de obsidiana que está sempre morna ao toque"
+    }
+  },
+  "4028": {
+    "_en": "Dragon Talon Necklace",
+    "names": {
+      "es": "Collar de garra de dragón",
+      "pt": "Colar de Garra de Dragão"
+    },
+    "descriptions": {
+      "es": "Una garra de dragón ensartada en un collar de cuero",
+      "pt": "Uma garra de dragão presa a um colar de couro"
+    }
+  },
+  "4029": {
+    "_en": "Pair of Old Socks",
+    "names": {
+      "es": "Par de medias viejas",
+      "pt": "Par de Meias Velhas"
+    },
+    "descriptions": {
+      "es": "Un par de medias viejas",
+      "pt": "Um par de meias velhas"
+    }
+  },
+  "4030": {
+    "_en": "Unwritable Blank Book",
+    "names": {
+      "es": "Libro siempre en blanco",
+      "pt": "Livro Sempre em Branco"
+    },
+    "descriptions": {
+      "es": "Un libro en blanco cuyas páginas no retienen tinta, tiza, grafito ni ninguna otra marca",
+      "pt": "Um livro em branco cujas páginas não retêm tinta, giz, grafite nem qualquer outra marca"
+    }
+  },
+  "4031": {
+    "_en": "Silver Star Badge",
+    "names": {
+      "es": "Insignia de estrella de plata",
+      "pt": "Distintivo de Estrela de Prata"
+    },
+    "descriptions": {
+      "es": "Una insignia de plata con forma de estrella de cinco puntas",
+      "pt": "Um distintivo de prata em forma de estrela de cinco pontas"
+    }
+  },
+  "4032": {
+    "_en": "Family Knife",
+    "names": {
+      "es": "Cuchillo de familia",
+      "pt": "Faca de Família"
+    },
+    "descriptions": {
+      "es": "Un cuchillo que perteneció a un pariente",
+      "pt": "Uma faca que pertenceu a um parente"
+    }
+  },
+  "4033": {
+    "_en": "Vial of Nail Clippings",
+    "names": {
+      "es": "Vial de recortes de uñas",
+      "pt": "Frasco de Aparas de Unha"
+    },
+    "descriptions": {
+      "es": "Un vial de vidrio lleno de recortes de uñas",
+      "pt": "Um frasco de vidro cheio de aparas de unha"
+    }
+  },
+  "4034": {
+    "_en": "Sparking Metal Device",
+    "names": {
+      "es": "Artilugio metálico chispeante",
+      "pt": "Dispositivo de Metal Faiscante"
+    },
+    "descriptions": {
+      "es": "Un dispositivo rectangular de metal, con dos diminutas copas metálicas en un extremo, que lanza chispas cuando se moja",
+      "pt": "Um dispositivo retangular de metal, com dois copinhos metálicos minúsculos em uma das pontas, que solta faíscas quando molhado"
+    }
+  },
+  "4035": {
+    "_en": "Sequined White Glove",
+    "names": {
+      "es": "Guante blanco de lentejuelas",
+      "pt": "Luva Branca de Lantejoulas"
+    },
+    "descriptions": {
+      "es": "Un guante blanco de lentejuelas, del tamaño de la mano de un humano",
+      "pt": "Uma luva branca de lantejoulas, do tamanho da mão de um humano"
+    }
+  },
+  "4036": {
+    "_en": "Hundred-Pocket Vest",
+    "names": {
+      "es": "Chaleco de cien bolsillos",
+      "pt": "Colete de Cem Bolsos"
+    },
+    "descriptions": {
+      "es": "Un chaleco con cien bolsillos diminutos",
+      "pt": "Um colete com cem bolsinhos minúsculos"
+    }
+  },
+  "4037": {
+    "_en": "Weightless Stone",
+    "names": {
+      "es": "Piedra ingrávida",
+      "pt": "Pedra sem Peso"
+    },
+    "descriptions": {
+      "es": "Una piedra que no pesa nada",
+      "pt": "Uma pedra que não pesa nada"
+    }
+  },
+  "4038": {
+    "_en": "Goblin Sketch",
+    "names": {
+      "es": "Boceto de goblin",
+      "pt": "Esboço de Goblin"
+    },
+    "descriptions": {
+      "es": "Un boceto de un goblin",
+      "pt": "Um esboço de um goblin"
+    }
+  },
+  "4039": {
+    "_en": "Perfumed Empty Vial",
+    "names": {
+      "es": "Vial vacío perfumado",
+      "pt": "Frasco Vazio Perfumado"
+    },
+    "descriptions": {
+      "es": "Un vial de vidrio vacío que huele a perfume",
+      "pt": "Um frasco de vidro vazio que cheira a perfume"
+    }
+  },
+  "4040": {
+    "_en": "Coal-Like Gemstone",
+    "names": {
+      "es": "Gema con aspecto de carbón",
+      "pt": "Gema com Aspecto de Carvão"
+    },
+    "descriptions": {
+      "es": "Una gema que parece un trozo de carbón cuando la examina cualquiera que no seas vos",
+      "pt": "Uma gema que parece um pedaço de carvão quando examinada por qualquer pessoa que não seja você"
+    }
+  },
+  "4041": {
+    "_en": "Old Banner Scrap",
+    "names": {
+      "es": "Jirón de estandarte viejo",
+      "pt": "Retalho de Estandarte Antigo"
+    },
+    "descriptions": {
+      "es": "Un jirón de tela de un viejo estandarte",
+      "pt": "Um retalho de tecido de um velho estandarte"
+    }
+  },
+  "4042": {
+    "_en": "Lost Legionnaire's Insignia",
+    "names": {
+      "es": "Insignia de legionario perdido",
+      "pt": "Insígnia de Legionário Perdido"
+    },
+    "descriptions": {
+      "es": "Una insignia de rango de un legionario perdido",
+      "pt": "Uma insígnia de patente de um legionário perdido"
+    }
+  },
+  "4043": {
+    "_en": "Clapperless Silver Bell",
+    "names": {
+      "es": "Campana de plata sin badajo",
+      "pt": "Sino de Prata sem Badalo"
+    },
+    "descriptions": {
+      "es": "Una campana de plata sin badajo",
+      "pt": "Um sino de prata sem badalo"
+    }
+  },
+  "4044": {
+    "_en": "Mechanical Canary Lamp",
+    "names": {
+      "es": "Lámpara con canario mecánico",
+      "pt": "Lamparina com Canário Mecânico"
+    },
+    "descriptions": {
+      "es": "Un canario mecánico dentro de una lámpara",
+      "pt": "Um canário mecânico dentro de uma lamparina"
+    }
+  },
+  "4045": {
+    "_en": "Many-Footed Miniature Chest",
+    "names": {
+      "es": "Cofrecito de muchas patas",
+      "pt": "Bauzinho de Muitas Patas"
+    },
+    "descriptions": {
+      "es": "Un cofre en miniatura tallado para que parezca tener muchas patas en la base",
+      "pt": "Um baú em miniatura entalhado para parecer que tem muitas patas embaixo"
+    }
+  },
+  "4046": {
+    "_en": "Bottled Dead Sprite",
+    "names": {
+      "es": "Hada muerta embotellada",
+      "pt": "Fada Morta Engarrafada"
+    },
+    "descriptions": {
+      "es": "Un hada muerta dentro de una botella de vidrio transparente",
+      "pt": "Uma fada morta dentro de uma garrafa de vidro transparente"
+    }
+  },
+  "4047": {
+    "_en": "Sealed Rattling Can",
+    "names": {
+      "es": "Lata sellada que suena",
+      "pt": "Lata Lacrada Chocalhante"
+    },
+    "descriptions": {
+      "es": "Una lata de metal sin ninguna abertura que suena como si estuviera llena de líquido, arena, arañas o vidrio roto (a tu elección)",
+      "pt": "Uma lata de metal sem nenhuma abertura, mas que soa como se estivesse cheia de líquido, areia, aranhas ou vidro quebrado (à sua escolha)"
+    }
+  },
+  "4048": {
+    "_en": "Clockwork Goldfish Orb",
+    "names": {
+      "es": "Orbe con pez de cuerda",
+      "pt": "Orbe com Peixinho de Corda"
+    },
+    "descriptions": {
+      "es": "Un orbe de vidrio lleno de agua, en el que nada un pececito dorado de cuerda",
+      "pt": "Um orbe de vidro cheio de água, no qual nada um peixinho-dourado de corda"
+    }
+  },
+  "4049": {
+    "_en": "M-Engraved Silver Spoon",
+    "names": {
+      "es": "Cuchara de plata marcada",
+      "pt": "Colher de Prata Marcada"
+    },
+    "descriptions": {
+      "es": "Una cuchara de plata con una M grabada en el mango",
+      "pt": "Uma colher de prata com um M gravado no cabo"
+    }
+  },
+  "4050": {
+    "_en": "Gold-Colored Wooden Whistle",
+    "names": {
+      "es": "Silbato de madera dorada",
+      "pt": "Apito de Madeira Dourada"
+    },
+    "descriptions": {
+      "es": "Un silbato hecho de madera de color dorado",
+      "pt": "Um apito feito de madeira cor de ouro"
+    }
+  },
+  "4051": {
+    "_en": "Hand-Sized Dead Scarab",
+    "names": {
+      "es": "Gran escarabajo muerto",
+      "pt": "Grande Escaravelho Morto"
+    },
+    "descriptions": {
+      "es": "Un escarabajo muerto del tamaño de tu mano",
+      "pt": "Um escaravelho morto do tamanho da sua mão"
+    }
+  },
+  "4052": {
+    "_en": "Two Toy Soldiers",
+    "names": {
+      "es": "Dos soldaditos de juguete",
+      "pt": "Dois Soldadinhos de Brinquedo"
+    },
+    "descriptions": {
+      "es": "Dos soldaditos de juguete, uno de ellos sin cabeza",
+      "pt": "Dois soldadinhos de brinquedo, um deles sem cabeça"
+    }
+  },
+  "4053": {
+    "_en": "Box of Buttons",
+    "names": {
+      "es": "Caja de botones",
+      "pt": "Caixa de Botões"
+    },
+    "descriptions": {
+      "es": "Una cajita llena de botones de distintos tamaños",
+      "pt": "Uma caixinha cheia de botões de tamanhos variados"
+    }
+  },
+  "4054": {
+    "_en": "Unlightable Candle",
+    "names": {
+      "es": "Vela que nunca se enciende",
+      "pt": "Vela que Nunca Acende"
+    },
+    "descriptions": {
+      "es": "Una vela que no se puede encender",
+      "pt": "Uma vela que não pode ser acesa"
+    }
+  },
+  "4055": {
+    "_en": "Doorless Miniature Cage",
+    "names": {
+      "es": "Jaula en miniatura sin puerta",
+      "pt": "Gaiola em Miniatura sem Porta"
+    },
+    "descriptions": {
+      "es": "Una jaula en miniatura sin puerta",
+      "pt": "Uma gaiola em miniatura sem porta"
+    }
+  },
+  "4056": {
+    "_en": "Old Key",
+    "names": {
+      "es": "Llave vieja",
+      "pt": "Chave Velha"
+    },
+    "descriptions": {
+      "es": "Una llave vieja",
+      "pt": "Uma chave velha"
+    }
+  },
+  "4057": {
+    "_en": "Indecipherable Treasure Map",
+    "names": {
+      "es": "Mapa del tesoro indescifrable",
+      "pt": "Mapa do Tesouro Indecifrável"
+    },
+    "descriptions": {
+      "es": "Un mapa del tesoro indescifrable",
+      "pt": "Um mapa do tesouro indecifrável"
+    }
+  },
+  "4058": {
+    "_en": "Broken Sword Hilt",
+    "names": {
+      "es": "Empuñadura de espada rota",
+      "pt": "Punho de Espada Quebrada"
+    },
+    "descriptions": {
+      "es": "La empuñadura de una espada rota",
+      "pt": "O punho de uma espada quebrada"
+    }
+  },
+  "4059": {
+    "_en": "Rabbit's Foot",
+    "names": {
+      "es": "Pata de conejo",
+      "pt": "Pé de Coelho"
+    },
+    "descriptions": {
+      "es": "Una pata de conejo",
+      "pt": "Um pé de coelho"
+    }
+  },
+  "4060": {
+    "_en": "Glass Eye",
+    "names": {
+      "es": "Ojo de vidrio",
+      "pt": "Olho de Vidro"
+    },
+    "descriptions": {
+      "es": "Un ojo de vidrio",
+      "pt": "Um olho de vidro"
+    }
+  },
+  "4061": {
+    "_en": "Hideous Cameo",
+    "names": {
+      "es": "Camafeo horrendo",
+      "pt": "Camafeu Hediondo"
+    },
+    "descriptions": {
+      "es": "Un camafeo con el retrato de una persona horrenda",
+      "pt": "Um camafeu com o retrato de uma pessoa hedionda"
+    }
+  },
+  "4062": {
+    "_en": "Coin-Sized Silver Skull",
+    "names": {
+      "es": "Calavera de plata diminuta",
+      "pt": "Caveirinha de Prata"
+    },
+    "descriptions": {
+      "es": "Una calavera de plata del tamaño de una moneda",
+      "pt": "Uma caveira de prata do tamanho de uma moeda"
+    }
+  },
+  "4063": {
+    "_en": "Alabaster Mask",
+    "names": {
+      "es": "Máscara de alabastro",
+      "pt": "Máscara de Alabastro"
+    },
+    "descriptions": {
+      "es": "Una máscara de alabastro",
+      "pt": "Uma máscara de alabastro"
+    }
+  },
+  "4064": {
+    "_en": "Stinking Black Incense",
+    "names": {
+      "es": "Incienso negro apestoso",
+      "pt": "Incenso Negro Fedorento"
+    },
+    "descriptions": {
+      "es": "Un cono de incienso negro y pegajoso que apesta",
+      "pt": "Um cone de incenso preto e pegajoso que fede"
+    }
+  },
+  "4065": {
+    "_en": "Pleasant Dreams Nightcap",
+    "names": {
+      "es": "Gorro de dulces sueños",
+      "pt": "Touca dos Bons Sonhos"
+    },
+    "descriptions": {
+      "es": "Un gorro de dormir que te da sueños agradables cuando lo usás",
+      "pt": "Uma touca de dormir que faz você ter sonhos agradáveis quando a usa"
+    }
+  },
+  "4066": {
+    "_en": "Bone Caltrop",
+    "names": {
+      "es": "Abrojo de hueso",
+      "pt": "Estrepe de Osso"
+    },
+    "descriptions": {
+      "es": "Un único abrojo hecho de hueso",
+      "pt": "Um único estrepe feito de osso"
+    }
+  },
+  "4067": {
+    "_en": "Lensless Gold Monocle",
+    "names": {
+      "es": "Monóculo de oro sin lente",
+      "pt": "Monóculo de Ouro sem Lente"
+    },
+    "descriptions": {
+      "es": "Una montura de monóculo de oro sin la lente",
+      "pt": "Uma armação de monóculo de ouro sem a lente"
+    }
+  },
+  "4068": {
+    "_en": "Multicolored Cube",
+    "names": {
+      "es": "Cubo multicolor",
+      "pt": "Cubo Multicolorido"
+    },
+    "descriptions": {
+      "es": "Un cubo de 2,5 cm de lado, con cada cara de un color distinto",
+      "pt": "Um cubo de 2,5 cm de lado, com cada face de uma cor diferente"
+    }
+  },
+  "4069": {
+    "_en": "Crystal Doorknob",
+    "names": {
+      "es": "Pomo de cristal",
+      "pt": "Maçaneta de Cristal"
+    },
+    "descriptions": {
+      "es": "Un pomo de puerta de cristal",
+      "pt": "Uma maçaneta de cristal"
+    }
+  },
+  "4070": {
+    "_en": "Packet of Pink Dust",
+    "names": {
+      "es": "Sobre de polvo rosa",
+      "pt": "Pacote de Pó Rosa"
+    },
+    "descriptions": {
+      "es": "Un sobrecito lleno de polvo rosa",
+      "pt": "Um pacotinho cheio de pó cor-de-rosa"
+    }
+  },
+  "4071": {
+    "_en": "Song Fragment",
+    "names": {
+      "es": "Fragmento de canción",
+      "pt": "Fragmento de Canção"
+    },
+    "descriptions": {
+      "es": "Un fragmento de una canción hermosa, escrito en notas musicales en dos trozos de pergamino",
+      "pt": "Um fragmento de uma bela canção, escrito em notas musicais em dois pedaços de pergaminho"
+    }
+  },
+  "4072": {
+    "_en": "Silver Teardrop Earring",
+    "names": {
+      "es": "Pendiente de lágrima de plata",
+      "pt": "Brinco de Lágrima de Prata"
+    },
+    "descriptions": {
+      "es": "Un pendiente de plata con forma de lágrima que contiene una lágrima de verdad",
+      "pt": "Um brinco de prata em forma de gota que contém uma lágrima de verdade"
+    }
+  },
+  "4073": {
+    "_en": "Painted Eggshell",
+    "names": {
+      "es": "Cáscara de huevo pintada",
+      "pt": "Casca de Ovo Pintada"
+    },
+    "descriptions": {
+      "es": "Una cáscara de huevo pintada con escenas de desdicha de un detalle perturbador",
+      "pt": "Uma casca de ovo pintada com cenas de sofrimento em detalhes perturbadores"
+    }
+  },
+  "4074": {
+    "_en": "Sleepy Cat Fan",
+    "names": {
+      "es": "Abanico del gato dormilón",
+      "pt": "Leque do Gato Sonolento"
+    },
+    "descriptions": {
+      "es": "Un abanico que, al desplegarse, muestra un gato somnoliento",
+      "pt": "Um leque que, quando aberto, mostra um gato sonolento"
+    }
+  },
+  "4075": {
+    "_en": "Bone Pipes",
+    "names": {
+      "es": "Flautas de hueso",
+      "pt": "Flautas de Osso"
+    },
+    "descriptions": {
+      "es": "Un juego de flautas de hueso",
+      "pt": "Um conjunto de flautas de osso"
+    }
+  },
+  "4076": {
+    "_en": "Pressed Four-Leaf Clover",
+    "names": {
+      "es": "Trébol de cuatro hojas prensado",
+      "pt": "Trevo de Quatro Folhas Prensado"
+    },
+    "descriptions": {
+      "es": "Un trébol de cuatro hojas prensado dentro de un libro sobre buenos modales y etiqueta",
+      "pt": "Um trevo de quatro folhas prensado dentro de um livro sobre boas maneiras e etiqueta"
+    }
+  },
+  "4077": {
+    "_en": "Contraption Drawing",
+    "names": {
+      "es": "Dibujo de artilugio",
+      "pt": "Desenho de Engenhoca"
+    },
+    "descriptions": {
+      "es": "Una hoja de pergamino con el dibujo de un artilugio mecánico",
+      "pt": "Uma folha de pergaminho na qual está desenhada uma engenhoca mecânica"
+    }
+  },
+  "4078": {
+    "_en": "Ornate Empty Scabbard",
+    "names": {
+      "es": "Vaina ornamentada vacía",
+      "pt": "Bainha Ornamentada Vazia"
+    },
+    "descriptions": {
+      "es": "Una vaina ornamentada en la que no entra ninguna hoja que hayas encontrado",
+      "pt": "Uma bainha ornamentada na qual não cabe nenhuma lâmina que você tenha encontrado"
+    }
+  },
+  "4079": {
+    "_en": "Murder Party Invitation",
+    "names": {
+      "es": "Invitación a una fiesta mortal",
+      "pt": "Convite para uma Festa Fatal"
+    },
+    "descriptions": {
+      "es": "Una invitación a una fiesta en la que hubo un asesinato",
+      "pt": "Um convite para uma festa onde aconteceu um assassinato"
+    }
+  },
+  "4080": {
+    "_en": "Rat-Head Bronze Pentacle",
+    "names": {
+      "es": "Pentáculo de bronce con rata",
+      "pt": "Pentáculo de Bronze do Rato"
+    },
+    "descriptions": {
+      "es": "Un pentáculo de bronce con una cabeza de rata grabada en el centro",
+      "pt": "Um pentáculo de bronze com a cabeça de um rato gravada no centro"
+    }
+  },
+  "4081": {
+    "_en": "Archmage's Handkerchief",
+    "names": {
+      "es": "Pañuelo del archimago",
+      "pt": "Lenço do Arquimago"
+    },
+    "descriptions": {
+      "es": "Un pañuelo morado con el nombre de un archimago bordado",
+      "pt": "Um lenço roxo bordado com o nome de um arquimago"
+    }
+  },
+  "4082": {
+    "_en": "Half a Floor Plan",
+    "names": {
+      "es": "Mitad de un plano",
+      "pt": "Metade de uma Planta Baixa"
+    },
+    "descriptions": {
+      "es": "La mitad del plano de un templo, un castillo u otra estructura",
+      "pt": "Metade da planta baixa de um templo, de um castelo ou de outra construção"
+    }
+  },
+  "4083": {
+    "_en": "Stylish Folding Cap",
+    "names": {
+      "es": "Gorro plegable elegante",
+      "pt": "Gorro Dobrável Elegante"
+    },
+    "descriptions": {
+      "es": "Un trozo de tela doblada que, al desplegarse, se convierte en un gorro elegante",
+      "pt": "Um pedaço de pano dobrado que, ao ser aberto, vira um gorro elegante"
+    }
+  },
+  "4084": {
+    "_en": "Distant Bank Receipt",
+    "names": {
+      "es": "Recibo de un banco lejano",
+      "pt": "Recibo de um Banco Distante"
+    },
+    "descriptions": {
+      "es": "Un recibo de depósito en un banco de una ciudad lejana",
+      "pt": "Um recibo de depósito em um banco de uma cidade distante"
+    }
+  },
+  "4085": {
+    "_en": "Diary with Missing Pages",
+    "names": {
+      "es": "Diario con páginas faltantes",
+      "pt": "Diário com Páginas Faltando"
+    },
+    "descriptions": {
+      "es": "Un diario al que le faltan siete páginas",
+      "pt": "Um diário do qual faltam sete páginas"
+    }
+  },
+  "4086": {
+    "_en": "Silver Dreams Snuffbox",
+    "names": {
+      "es": "Tabaquera de los sueños",
+      "pt": "Caixa de Rapé dos Sonhos"
+    },
+    "descriptions": {
+      "es": "Una tabaquera de plata vacía con la inscripción «sueños» en la tapa",
+      "pt": "Uma caixa de rapé de prata vazia com a inscrição “sonhos” na tampa"
+    }
+  },
+  "4087": {
+    "_en": "Unknown God's Symbol",
+    "names": {
+      "es": "Símbolo de un dios desconocido",
+      "pt": "Símbolo de um Deus Desconhecido"
+    },
+    "descriptions": {
+      "es": "Un símbolo sagrado de hierro consagrado a un dios desconocido",
+      "pt": "Um símbolo sagrado de ferro dedicado a um deus desconhecido"
+    }
+  },
+  "4088": {
+    "_en": "Unfinished Hero's Tale",
+    "names": {
+      "es": "Gesta heroica inconclusa",
+      "pt": "Gesta Heroica Inacabada"
+    },
+    "descriptions": {
+      "es": "Un libro sobre el ascenso y la caída de un héroe legendario, al que le falta el último capítulo",
+      "pt": "Um livro sobre a ascensão e a queda de um herói lendário, sem o último capítulo"
+    }
+  },
+  "4089": {
+    "_en": "Vial of Dragon Blood",
+    "names": {
+      "es": "Vial de sangre de dragón",
+      "pt": "Frasco de Sangue de Dragão"
+    },
+    "descriptions": {
+      "es": "Un vial de sangre de dragón",
+      "pt": "Um frasco de sangue de dragão"
+    }
+  },
+  "4090": {
+    "_en": "Ancient Elven Arrow",
+    "names": {
+      "es": "Flecha élfica antigua",
+      "pt": "Flecha Élfica Antiga"
+    },
+    "descriptions": {
+      "es": "Una antigua flecha de diseño élfico",
+      "pt": "Uma antiga flecha de feitio élfico"
+    }
+  },
+  "4091": {
+    "_en": "Unbendable Needle",
+    "names": {
+      "es": "Aguja inflexible",
+      "pt": "Agulha Inflexível"
+    },
+    "descriptions": {
+      "es": "Una aguja que nunca se dobla",
+      "pt": "Uma agulha que nunca entorta"
+    }
+  },
+  "4092": {
+    "_en": "Ornate Dwarven Brooch",
+    "names": {
+      "es": "Broche enano ornamentado",
+      "pt": "Broche Anão Ornamentado"
+    },
+    "descriptions": {
+      "es": "Un broche ornamentado de diseño enano",
+      "pt": "Um broche ornamentado de feitio anão"
+    }
+  },
+  "4093": {
+    "_en": "Empty Wine Bottle",
+    "names": {
+      "es": "Botella de vino vacía",
+      "pt": "Garrafa de Vinho Vazia"
+    },
+    "descriptions": {
+      "es": "Una botella de vino vacía con una bonita etiqueta que dice «Bodega El Mago de los Vinos, Prensado de Dragón Rojo, 331422-W»",
+      "pt": "Uma garrafa de vinho vazia com um belo rótulo que diz “Vinícola O Mago dos Vinhos, Prensado de Dragão Vermelho, 331422-W”"
+    }
+  },
+  "4094": {
+    "_en": "Glazed Mosaic Tile",
+    "names": {
+      "es": "Tesela de mosaico vidriada",
+      "pt": "Ladrilho de Mosaico Esmaltado"
+    },
+    "descriptions": {
+      "es": "Una tesela de mosaico con la superficie vidriada y multicolor",
+      "pt": "Um ladrilho de mosaico com a superfície esmaltada e multicolorida"
+    }
+  },
+  "4095": {
+    "_en": "Petrified Mouse",
+    "names": {
+      "es": "Ratón petrificado",
+      "pt": "Camundongo Petrificado"
+    },
+    "descriptions": {
+      "es": "Un ratón petrificado",
+      "pt": "Um camundongo petrificado"
+    }
+  },
+  "4096": {
+    "_en": "Dragon Skull Pirate Flag",
+    "names": {
+      "es": "Bandera pirata del dragón",
+      "pt": "Bandeira Pirata do Dragão"
+    },
+    "descriptions": {
+      "es": "Una bandera pirata negra adornada con un cráneo de dragón y tibias cruzadas",
+      "pt": "Uma bandeira pirata preta adornada com um crânio de dragão e ossos cruzados"
+    }
+  },
+  "4097": {
+    "_en": "Tiny Mechanical Crawler",
+    "names": {
+      "es": "Bichito mecánico",
+      "pt": "Bichinho Mecânico"
+    },
+    "descriptions": {
+      "es": "Un diminuto bicho mecánico, con forma de cangrejo o de araña, que se mueve cuando nadie lo está mirando",
+      "pt": "Um minúsculo bicho mecânico, em forma de caranguejo ou de aranha, que se move quando ninguém está olhando"
+    }
+  },
+  "4098": {
+    "_en": "Jar of Griffon Grease",
+    "names": {
+      "es": "Frasco de grasa de grifo",
+      "pt": "Pote de Banha de Grifo"
+    },
+    "descriptions": {
+      "es": "Un frasco de vidrio con grasa de cerdo y una etiqueta que dice «Grasa de grifo»",
+      "pt": "Um pote de vidro com banha e um rótulo que diz “Banha de Grifo”"
+    }
+  },
+  "4099": {
+    "_en": "Two-Headed Worm Box",
+    "names": {
+      "es": "Caja del gusano bicéfalo",
+      "pt": "Caixa do Verme Bicéfalo"
+    },
+    "descriptions": {
+      "es": "Una caja de madera con fondo de cerámica que guarda un gusano vivo con una cabeza en cada extremo del cuerpo",
+      "pt": "Uma caixa de madeira com fundo de cerâmica que abriga um verme vivo com uma cabeça em cada ponta do corpo"
+    }
+  },
+  "4100": {
+    "_en": "Hero's Ashes Urn",
+    "names": {
+      "es": "Urna con cenizas de héroe",
+      "pt": "Urna com Cinzas de Herói"
+    },
+    "descriptions": {
+      "es": "Una urna de metal que contiene las cenizas de un héroe",
+      "pt": "Uma urna de metal que contém as cinzas de um herói"
+    }
+  }
+}

@@ -14,9 +14,11 @@ from payloads import load_schema
 UNSUPPORTED_KEYS = ("minimum", "maximum", "pattern", "maxItems")
 # Campos de una clase que solo valen para una homebrew.
 HOMEBREW_CLASS_FIELDS = ("hd", "saves", "cast")
-# Listas que aceptan texto o referencias a tarjetas (`gear`: `{"herb": 3}`). El modelo escribe solo texto: no conoce
-# los ids del herbolario (`docs/specs/herbarium.md`).
-TEXT_ONLY_LISTS = ("gear",)
+# Campos que aceptan referencias a tarjetas (`{"herb": 3}` en `gear`; `{"forge": 7}` en `gear`, `weapons` y `armor`). El
+# modelo no las ve: no conoce los ids del herbolario ni de la Forja (`docs/specs/herbarium.md`, `docs/specs/forge.md`).
+CARD_REF_FIELDS = ("gear", "weapons", "armor")
+# Las claves de una referencia a tarjeta: un objeto cuyo único requerido es una de estas.
+CARD_REF_KEYS = ("herb", "forge")
 
 
 def _to_strict(node: object) -> object:
@@ -35,6 +37,18 @@ def _to_strict(node: object) -> object:
         result["required"] = list(properties)
         result["additionalProperties"] = False
     return result
+
+
+def _is_card_ref(option: dict) -> bool:
+    return option.get("type") == "object" and len(option.get("required", [])) == 1 and option["required"][0] in CARD_REF_KEYS
+
+
+def _without_card_refs(node: dict) -> dict:
+    """De un `anyOf` saca las opciones de referencia a tarjeta. Si queda una sola, la desenvuelve: `armor` vuelve a ser
+    el `enum` de la tabla y `gear`, texto."""
+    options = [option for option in node["anyOf"] if not _is_card_ref(option)]
+    rest = {key: value for key, value in node.items() if key != "anyOf"}
+    return {**rest, **options[0]} if len(options) == 1 else {**rest, "anyOf": options}
 
 
 def _only_table_ids(node: object) -> object:
@@ -82,10 +96,14 @@ def llm_schema(
         for option in cls["anyOf"]:
             for field in HOMEBREW_CLASS_FIELDS:
                 option.get("items", {}).get("properties", {}).pop(field, None)
-    for field in TEXT_ONLY_LISTS:
-        if field in properties:
-            items = properties[field]["items"]
-            properties[field]["items"] = next(option for option in items["anyOf"] if option.get("type") == "string")
+    for field in CARD_REF_FIELDS:
+        if field not in properties:
+            continue
+        # En una lista, las opciones están en los ítems; en `armor`, en el campo.
+        if "items" in properties[field]:
+            properties[field]["items"] = _without_card_refs(properties[field]["items"])
+        else:
+            properties[field] = _without_card_refs(properties[field])
     # Nombre simple a propósito: los nombres largos en snake_case disparan más el bug del mensaje extra.
     schema["title"] = name.capitalize()
     return _to_strict(schema)
