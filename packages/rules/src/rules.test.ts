@@ -873,9 +873,12 @@ describe("Weapons from the forge", () => {
     ]);
   });
 
-  it("renaming a row that pointed to the forge drops the reference", () => {
+  it("renaming a row that pointed to the forge drops the reference and keeps the row as a custom weapon", () => {
     const sheet = { ...character({ weapons: [{ forge: 1035 }] }).toSheetValues({ catalog }), "weapons_and_cantrips.1.name": "Ballesta vieja" };
-    expect(Character.fromSheetValues(sheet, "es", catalog).toJSON().weapons).toEqual(["Ballesta vieja"]);
+    // El alcance entre paréntesis («munición (30/120 m)») no le impide leer la propiedad.
+    expect(Character.fromSheetValues(sheet, "es", catalog).toJSON().weapons).toEqual([
+      { name: "Ballesta vieja", dice: "1d10", dmg: "piercing", props: ["ammunition", "heavy", "loading", "two_handed"] },
+    ]);
   });
 
   it("without the catalog: no computed attack, a note, and the reference survives the sheet", () => {
@@ -974,5 +977,25 @@ describe("Forge seed vs. the rules tables", () => {
       sameNames(row.names, armor.name);
       expect({ ac: row.stats.ac, type: row.section }).toEqual({ ac: armor.ac, type: armor.type });
     }
+  });
+});
+
+describe("Weapons: out-of-table weapons survive the sheet", () => {
+  // La hoja solo guarda el nombre, el daño («1d4+2 perforante») y las propiedades en notas. Antes de este arreglo, un
+  // arma fuera de tabla volvía como texto suelto y la API la rechazaba (422): el esquema solo acepta un id o el arma
+  // entera.
+  const knife = { name: "Cuchillo de cocina", dice: "1d4", dmg: "piercing", props: ["finesse", "light"] } as const;
+
+  it("an out-of-table weapon comes back whole, in any locale", () => {
+    for (const locale of ["es", "en", "pt"] as const) {
+      const sheet = character({ weapons: ["light_hammer", { ...knife, props: [...knife.props] }] }).toSheetValues({ locale });
+      expect(Character.fromSheetValues(sheet, locale).toJSON().weapons).toEqual(["light_hammer", knife]);
+    }
+  });
+
+  it("a negative modifier and no properties also read back", () => {
+    const sheet = character({ abilities: withAb({ STR: 6, DEX: 6 }), weapons: [{ name: "Pala de herrero", dice: "1d6", dmg: "bludgeoning" }] }).toSheetValues();
+    expect(sheet["weapons_and_cantrips.1.damage_type"]).toBe("1d6-2 contundente");
+    expect(Character.fromSheetValues(sheet, "es").toJSON().weapons).toEqual([{ name: "Pala de herrero", dice: "1d6", dmg: "bludgeoning" }]);
   });
 });

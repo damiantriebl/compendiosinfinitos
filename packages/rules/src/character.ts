@@ -291,6 +291,20 @@ function classEntry(c: ClassLevel): ClassEntry {
   };
 }
 
+/**
+ * El arma propia de una fila de la hoja: el dado y el tipo de daño salen de la columna de daño, que escribe
+ * `toSheetValues` como «1d4+2 perforante» (el modificador se ignora: se recalcula), y las propiedades, de las notas.
+ * `undefined` si el daño no se puede leer.
+ */
+function customWeaponFromRow(name: string, damage: string | undefined, notes: string | undefined, locale: Locale): CustomWeaponPayload | undefined {
+  const m = /^\s*(\d{1,2}\s*d\s*\d{1,3})\s*(?:[+\-−]\s*\d+)?\s+(.+?)\s*$/i.exec(damage ?? "");
+  const dmg = m && findId(DAMAGE_TYPES, m[2], locale);
+  if (!m || !dmg) return undefined;
+  // «munición (30/120 m)»: el dato entre paréntesis (alcance, dado de versátil) no es parte del nombre.
+  const props = (notes ?? "").split(",").flatMap((p) => findId(WEAPON_PROPERTIES, p.replace(/\(.*\)/, "").trim(), locale) ?? []);
+  return { name, dice: m[1]!.replace(/\s+/g, ""), dmg, ...(props.length ? { props } : {}) };
+}
+
 export class Character extends Creature {
   readonly name: string;
   /** Id de `SPECIES`, o el texto tal cual si la especie no está en la tabla. */
@@ -583,18 +597,22 @@ export class Character extends Creature {
       : { cls: entries[0]?.id, lvl: entries[0]?.lvl ?? level, sub: s("subclass") && subclassIdOf(s("subclass"), locale) };
 
     // Armas, por fila: la referencia de la fila si el nombre sigue siendo el suyo; si no, `WEAPONS` por nombre; si no,
-    // un arma de la Forja con ese nombre exacto; si no, texto (`docs/specs/forge.md`, «Armas»).
+    // un arma de la Forja con ese nombre exacto (`docs/specs/forge.md`, «Armas»). Una fuera de tabla se rearma con lo
+    // que la hoja muestra en su fila: el daño («1d4+2 perforante») y las propiedades en notas. Como texto suelto, la
+    // API la rechazaría (el esquema pide el arma entera); solo queda como texto si la fila no trae un daño legible.
     const weaponRefs = readSheetCardRefs(s(SHEET_WEAPON_REFS_KEY));
     const forgeWeaponId = idByName(Object.fromEntries(Object.entries(catalog.forge ?? {}).filter(([, f]) => f.category === "weapon")));
-    const weapons = Array.from({ length: WEAPON_ROWS }, (_, i) => i + 1).flatMap((row): (string | ForgeRef)[] => {
-      const weaponName = s(`weapons_and_cantrips.${row}.name`)?.trim();
+    const weapons = Array.from({ length: WEAPON_ROWS }, (_, i) => i + 1).flatMap((row): (string | CustomWeaponPayload | ForgeRef)[] => {
+      const key = `weapons_and_cantrips.${row}`;
+      const weaponName = s(`${key}.name`)?.trim();
       if (!weaponName) return [];
       const ref = weaponRefs[String(row)]?.find((r): r is ForgeRef => refKind(r) === "forge");
       if (ref && refMatchesName(catalog, ref, weaponName)) return [{ forge: ref.forge }];
       const id = findId(WEAPONS, weaponName, locale);
       if (id) return [id];
       const forge = forgeWeaponId(weaponName);
-      return [forge === undefined ? weaponName : { forge }];
+      if (forge !== undefined) return [{ forge }];
+      return [customWeaponFromRow(weaponName, s(`${key}.damage_type`), s(`${key}.notes`), locale) ?? weaponName];
     });
     // La armadura: un id de `ARMOR` o la referencia en JSON. `fromPayload` avisa si no es ninguna de las dos.
     const armorText = s(SHEET_ARMOR_KEY)?.trim();
