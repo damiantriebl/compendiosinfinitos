@@ -1,16 +1,18 @@
 "use client";
 
 /**
- * Campos que buscan en el catálogo (`docs/specs/user-cards.md`, `docs/specs/herbarium.md`): el nombre de cada
- * conjuro de la página 2, el botón «Agregar dote» junto a las dotes de la página 1 y «Agregar del herbolario» en el
- * equipo de la página 2. Buscan en la SRD y en las tarjetas del usuario con el
- * `CatalogPicker` que pasa quien monta la hoja; al final de la lista siempre está «+ Crear …» con lo escrito.
+ * Campos que buscan en el catálogo (`docs/specs/user-cards.md`, `docs/specs/herbarium.md`, `docs/specs/forge.md`):
+ * el nombre de cada conjuro de la página 2, el botón «Agregar dote» junto a las dotes de la página 1, y «Agregar del
+ * herbolario» y «Agregar de la forja» en el equipo de la página 2. Buscan en la SRD y en las tarjetas del usuario con
+ * el `CatalogPicker` que pasa quien monta la hoja; al final de la lista siempre está «+ Crear …» con lo escrito.
  *
  * Elegir un resultado llena la fila (o agrega la línea de la dote o del equipo) y anota a qué id apunta en
- * `extra.spell_refs`, `extra.feat_refs` o `extra.gear_refs`. Escribir a mano sigue funcionando: sin referencia, al guardar es homebrew en línea.
+ * `extra.spell_refs`, `extra.feat_refs` o `extra.gear_refs`. Escribir a mano sigue funcionando: sin referencia, al
+ * guardar es homebrew en línea. El panel de búsqueda (`CatalogPopover`) lo usan también las armas y la armadura de la
+ * Forja (`forge-fields.tsx`).
  */
 import { translate, type Locale, type Localized } from "@repo/i18n";
-import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import {
   FEAT_REFS_KEY,
   GEAR_REFS_KEY,
@@ -18,10 +20,14 @@ import {
   appendFeatLine,
   appendGearItem,
   asSpellInfo,
+  countGearItem,
+  matchesFilter,
   orderHits,
   readRef,
   spellRowValues,
+  withListRef,
   withRef,
+  type CatalogFilter,
   type CatalogHit,
   type CatalogInfo,
   type CatalogKind,
@@ -46,6 +52,9 @@ const TEXT = {
   createHerb: { es: "+ Crear entrada «{name}»", en: "+ Create entry “{name}”", pt: "+ Criar entrada «{name}»" },
   addHerb: { es: "Agregar del herbolario", en: "Add from the herbarium", pt: "Adicionar do herbário" },
   searchHerb: { es: "Buscar en el herbolario", en: "Search the herbarium", pt: "Buscar no herbário" },
+  createForge: { es: "+ Crear objeto «{name}»", en: "+ Create item “{name}”", pt: "+ Criar item «{name}»" },
+  addForge: { es: "Agregar de la forja", en: "Add from the forge", pt: "Adicionar da forja" },
+  searchForge: { es: "Buscar en la forja", en: "Search the forge", pt: "Buscar na forja" },
   mine: { es: "Mi tarjeta", en: "My card", pt: "Minha carta" },
   cantrip: { es: "Truco", en: "Cantrip", pt: "Truque" },
   level: { es: "Nivel {n}", en: "Level {n}", pt: "Nível {n}" },
@@ -68,13 +77,66 @@ const HERB_CATEGORIES: Record<string, Localized> = {
   plasm: { es: "Plasma", en: "Plasm", pt: "Plasma" },
 };
 
-const CREATE_TEXT: Record<CatalogKind, Localized> = { spell: TEXT.createSpell, feat: TEXT.createFeat, herb: TEXT.createHerb };
+/** Las secciones de la Forja (`docs/glossary.md`, «Forja: categorías y secciones»), por `categoría.sección`. */
+const FORGE_SECTIONS: Record<string, Localized> = {
+  "weapon.simple_melee": { es: "Cuerpo a cuerpo sencillas", en: "Simple melee", pt: "Corpo a corpo simples" },
+  "weapon.simple_ranged": { es: "A distancia sencillas", en: "Simple ranged", pt: "À distância simples" },
+  "weapon.martial_melee": { es: "Cuerpo a cuerpo marciales", en: "Martial melee", pt: "Corpo a corpo marciais" },
+  "weapon.martial_ranged": { es: "A distancia marciales", en: "Martial ranged", pt: "À distância marciais" },
+  "armor.light": { es: "Armaduras ligeras", en: "Light armor", pt: "Armaduras leves" },
+  "armor.medium": { es: "Armaduras medias", en: "Medium armor", pt: "Armaduras médias" },
+  "armor.heavy": { es: "Armaduras pesadas", en: "Heavy armor", pt: "Armaduras pesadas" },
+  "armor.shield": { es: "Escudos", en: "Shields", pt: "Escudos" },
+  "magic.armor": { es: "Armaduras mágicas", en: "Magic armor", pt: "Armaduras mágicas" },
+  "magic.weapon": { es: "Armas mágicas", en: "Magic weapons", pt: "Armas mágicas" },
+  "magic.ring": { es: "Anillos", en: "Rings", pt: "Anéis" },
+  "magic.rod": { es: "Varas", en: "Rods", pt: "Bastões" },
+  "magic.scroll": { es: "Pergaminos", en: "Scrolls", pt: "Pergaminhos" },
+  "magic.staff": { es: "Bastones", en: "Staffs", pt: "Cajados" },
+  "magic.wand": { es: "Varitas", en: "Wands", pt: "Varinhas" },
+  "magic.wondrous": { es: "Objetos maravillosos", en: "Wondrous items", pt: "Itens maravilhosos" },
+  "trinket.trinket": { es: "Baratijas", en: "Trinkets", pt: "Bugigangas" },
+  "gear.adventuring_gear": { es: "Equipo de aventurero", en: "Adventuring gear", pt: "Equipamento de aventura" },
+  "gear.ammunition": { es: "Munición", en: "Ammunition", pt: "Munição" },
+  "gear.focus": { es: "Canalizadores", en: "Spellcasting focuses", pt: "Focos de conjuração" },
+  "gear.pack": { es: "Paquetes de equipo", en: "Equipment packs", pt: "Pacotes de equipamento" },
+  "gear.tool": { es: "Herramientas", en: "Tools", pt: "Ferramentas" },
+  "gear.mount": { es: "Monturas", en: "Mounts", pt: "Montarias" },
+  "gear.vehicle": { es: "Arreos y vehículos", en: "Tack and vehicles", pt: "Arreios e veículos" },
+  "gear.ship": { es: "Barcos", en: "Ships", pt: "Navios" },
+};
+
+/** Las pestañas de la Forja, para un resultado con una sección que la hoja no conoce. */
+const FORGE_CATEGORIES: Record<string, Localized> = {
+  weapon: { es: "Armas", en: "Weapons", pt: "Armas" },
+  armor: { es: "Armaduras", en: "Armor", pt: "Armaduras" },
+  magic: { es: "Objetos mágicos", en: "Magic items", pt: "Itens mágicos" },
+  trinket: { es: "Baratijas", en: "Trinkets", pt: "Bugigangas" },
+  gear: { es: "Objetos no mágicos", en: "Mundane items", pt: "Itens comuns" },
+};
+
+const RARITIES: Record<string, Localized> = {
+  common: { es: "común", en: "common", pt: "comum" },
+  uncommon: { es: "infrecuente", en: "uncommon", pt: "incomum" },
+  rare: { es: "raro", en: "rare", pt: "raro" },
+  very_rare: { es: "muy raro", en: "very rare", pt: "muito raro" },
+  legendary: { es: "legendario", en: "legendary", pt: "lendário" },
+  artifact: { es: "artefacto", en: "artifact", pt: "artefato" },
+  varies: { es: "rareza variable", en: "rarity varies", pt: "raridade variável" },
+};
+
+const CREATE_TEXT: Record<CatalogKind, Localized> = {
+  spell: TEXT.createSpell,
+  feat: TEXT.createFeat,
+  herb: TEXT.createHerb,
+  forge: TEXT.createForge,
+};
 
 /** Una opción de la lista: un resultado, o crear una tarjeta con lo escrito. */
 type Entry = { hit: CatalogHit } | { create: string };
 
 /** El valor del último render, para leerlo después de un `await` (los valores de la hoja pueden haber cambiado). */
-function useLatest<T>(value: T) {
+export function useLatest<T>(value: T) {
   const ref = useRef(value);
   useEffect(() => {
     ref.current = value;
@@ -90,6 +152,7 @@ function useCatalogCombobox(
   kind: CatalogKind,
   picker: CatalogPicker,
   onChoose: (id: number, info: CatalogInfo) => void,
+  filter?: CatalogFilter,
 ) {
   const [results, setResults] = useState<{ query: string; hits: CatalogHit[] } | null>(null);
   const [open, setOpen] = useState(false);
@@ -125,13 +188,13 @@ function useCatalogCombobox(
     }
     const mine = ticket.current;
     timer.current = setTimeout(() => {
-      picker
-        .search(kind, query)
+      // El filtro solo viaja si lo hay: así un picker sin filtros sigue recibiendo lo de siempre.
+      (filter ? picker.search(kind, query, filter) : picker.search(kind, query))
         // Sin resultados igual se puede crear: el error de red no corta la carga de la hoja.
         .catch((): CatalogHit[] => [])
         .then((hits) => {
           if (mine !== ticket.current) return;
-          setResults({ query, hits: orderHits(hits) });
+          setResults({ query, hits: orderHits(hits.filter((hit) => matchesFilter(hit, filter))) });
           setActive(activeOnOpen);
           setOpen(true);
         });
@@ -146,7 +209,7 @@ function useCatalogCombobox(
         const info = await picker.pick(kind, entry.hit.id);
         if (info) chosen.current(entry.hit.id, info);
       } else {
-        const made = await picker.create(kind, entry.create);
+        const made = await (filter ? picker.create(kind, entry.create, filter) : picker.create(kind, entry.create));
         if (made) chosen.current(made.id, made.info);
       }
     } catch {
@@ -188,17 +251,17 @@ function useCatalogCombobox(
   return { entries, expanded, active, setActive, listId, search, choose, close, onKeyDown, inputProps };
 }
 
+/** El detalle de un resultado, según el tipo: nivel, categoría, o sección y rareza; y si es de la SRD o propio. */
 function hitDetail(hit: CatalogHit, kind: CatalogKind, locale: Locale): string {
-  const t = (text: Localized) => translate(text, locale);
-  const categories = kind === "herb" ? HERB_CATEGORIES : FEAT_CATEGORIES;
-  const detail =
-    hit.level !== undefined
-      ? hit.level === 0
-        ? t(TEXT.cantrip)
-        : t(TEXT.level).replace("{n}", String(hit.level))
-      : hit.category && categories[hit.category]
-        ? t(categories[hit.category]!)
-        : "";
+  const t = (text: Localized | undefined) => (text ? translate(text, locale) : "");
+  const of = (labels: Record<string, Localized>, key: string | undefined) => t(key === undefined ? undefined : labels[key]);
+  const details: Record<CatalogKind, () => string[]> = {
+    spell: () => [hit.level === undefined ? "" : hit.level === 0 ? t(TEXT.cantrip) : t(TEXT.level).replace("{n}", String(hit.level))],
+    feat: () => [of(FEAT_CATEGORIES, hit.category)],
+    herb: () => [of(HERB_CATEGORIES, hit.category), of(RARITIES, hit.rarity)],
+    forge: () => [of(FORGE_SECTIONS, `${hit.category}.${hit.section}`) || of(FORGE_CATEGORIES, hit.category), of(RARITIES, hit.rarity)],
+  };
+  const detail = details[kind]().filter(Boolean).join(", ");
   return [detail, hit.mine ? t(TEXT.mine) : "SRD"].filter(Boolean).join(" · ");
 }
 
@@ -206,13 +269,16 @@ function CatalogList({
   combo,
   kind,
   label,
+  create,
 }: {
   combo: ReturnType<typeof useCatalogCombobox>;
   kind: CatalogKind;
   label: string;
+  /** «+ Crear …» propio (p. ej. «+ Crear arma …»); sin esto, el del tipo. */
+  create?: Localized;
 }) {
   const locale = useSheetLocale();
-  const createText = translate(CREATE_TEXT[kind], locale);
+  const createText = translate(create ?? CREATE_TEXT[kind], locale);
   return (
     <ul id={combo.listId} role="listbox" aria-label={label} className="sheet-combo__list sheet-catalog__list" hidden={!combo.expanded}>
       {combo.entries.map((entry, i) => {
@@ -373,17 +439,31 @@ function SpellSearch({
 
 /* ------------------------------------------- dotes y equipo: «Agregar …» */
 
-/** Qué busca el botón de un área de texto y cómo cambia la hoja al elegir. */
-interface AddConfig {
+/** Qué busca un panel: el tipo, el filtro (solo en la Forja) y sus textos. */
+export interface SearchConfig {
   kind: CatalogKind;
+  /** Rótulo del botón y título del panel. */
   label: Localized;
+  /** Nombre del campo de búsqueda. */
   searchLabel: Localized;
+  filter?: CatalogFilter;
+  /** «+ Crear …» propio; sin esto, el del tipo. */
+  create?: Localized;
+}
+
+/** El dibujo de un botón «Agregar …»: el «+» de siempre, una hoja (herbolario) o un yunque (Forja). */
+export type AddIcon = "plus" | "herb" | "forge";
+
+/** Un botón «Agregar …» de un área de texto: qué busca, su dibujo y cómo cambia la hoja al elegir. */
+interface AddConfig extends SearchConfig {
+  icon: AddIcon;
   /** Los valores a escribir: la línea nueva y la referencia. */
   apply(values: SheetValues, field: Field, id: number, info: CatalogInfo): SheetValues;
 }
 
 const ADD_FEAT: AddConfig = {
   kind: "feat",
+  icon: "plus",
   label: TEXT.addFeat,
   searchLabel: TEXT.searchFeat,
   apply: (values, field, id, info) => ({
@@ -392,21 +472,39 @@ const ADD_FEAT: AddConfig = {
   }),
 };
 
+/**
+ * Agrega al equipo el nombre de una tarjeta y su referencia con tipo. Si el nombre ya estaba (una «Cuerda» de la otra
+ * tabla), la referencia se suma a una lista en el orden del texto.
+ */
+const appendGearRef = (values: SheetValues, field: Field, ref: { herb: number } | { forge: number }, name: string): SheetValues => {
+  const text = asText(values[field.key]);
+  return {
+    [field.key]: appendGearItem(text, name),
+    [GEAR_REFS_KEY]: withListRef(values[GEAR_REFS_KEY], name, ref, countGearItem(text, name)),
+  };
+};
+
 const ADD_HERB: AddConfig = {
   kind: "herb",
+  icon: "herb",
   label: TEXT.addHerb,
   searchLabel: TEXT.searchHerb,
-  apply: (values, field, id, info) => ({
-    [field.key]: appendGearItem(asText(values[field.key]), info.name),
-    [GEAR_REFS_KEY]: withRef(values[GEAR_REFS_KEY], info.name, id),
-  }),
+  apply: (values, field, id, info) => appendGearRef(values, field, { herb: id }, info.name),
+};
+
+const ADD_FORGE: AddConfig = {
+  kind: "forge",
+  icon: "forge",
+  label: TEXT.addForge,
+  searchLabel: TEXT.searchForge,
+  apply: (values, field, id, info) => appendGearRef(values, field, { forge: id }, info.name),
 };
 
 /**
- * Un área de texto con, si hay picker y la hoja es editable, un botón en la esquina que abre un panel de búsqueda.
- * Elegir agrega la línea al final y recuerda el id por nombre.
+ * Un área de texto con, si hay picker y la hoja es editable, un botón por configuración en la esquina de arriba a la
+ * derecha, uno al lado del otro. Cada uno abre su panel de búsqueda; elegir agrega la línea al final y recuerda el id.
  */
-function CatalogArea({ field, ariaLabel, size, config }: { field: Field; ariaLabel?: string; size: number; config: AddConfig }) {
+function CatalogArea({ field, ariaLabel, size, configs }: { field: Field; ariaLabel?: string; size: number; configs: readonly AddConfig[] }) {
   const picker = useCatalogPicker();
   const readOnly = useSheetReadOnly();
   const area = <TextArea field={field} ariaLabel={ariaLabel} size={size} />;
@@ -414,25 +512,70 @@ function CatalogArea({ field, ariaLabel, size, config }: { field: Field; ariaLab
   return (
     <>
       {area}
-      <AddFromCatalog field={field} picker={picker} config={config} />
+      {configs.map((config, i) => (
+        <AddFromCatalog key={config.kind} field={field} picker={picker} config={config} slot={configs.length - 1 - i} />
+      ))}
     </>
   );
 }
 
 /** Las dotes: el botón «Agregar dote» agrega la línea «Nombre: descripción». */
 export function FeatsField({ field, ariaLabel, size = 7 }: { field: Field; ariaLabel?: string; size?: number }) {
-  return <CatalogArea field={field} ariaLabel={ariaLabel} size={size} config={ADD_FEAT} />;
+  return <CatalogArea field={field} ariaLabel={ariaLabel} size={size} configs={[ADD_FEAT]} />;
 }
 
-/** El equipo: «Agregar del herbolario» suma el nombre al final, separado por «, ». */
+/** El equipo: «Agregar del herbolario» y «Agregar de la forja» suman el nombre al final, separado por «, ». */
 export function EquipmentField({ field, ariaLabel, size = 7 }: { field: Field; ariaLabel?: string; size?: number }) {
-  return <CatalogArea field={field} ariaLabel={ariaLabel} size={size} config={ADD_HERB} />;
+  return <CatalogArea field={field} ariaLabel={ariaLabel} size={size} configs={[ADD_HERB, ADD_FORGE]} />;
 }
 
 /** Lado del botón «Agregar …», en pt de la hoja. */
-const ADD_BUTTON = 9;
+export const ADD_BUTTON = 9;
+/** Separación entre dos botones «Agregar …» de la misma esquina. */
+const ADD_GAP = 1.5;
 
-function AddFromCatalog({ field, picker, config }: { field: Field; picker: CatalogPicker; config: AddConfig }) {
+/** El botón redondo «Agregar …» con su dibujo, en `left`/`top` (pt de la hoja). */
+export function AddButton({
+  label,
+  icon,
+  left,
+  top,
+  open,
+  disabled = false,
+  title,
+  onClick,
+  buttonRef,
+}: {
+  label: string;
+  icon: AddIcon;
+  left: number;
+  top: number;
+  open: boolean;
+  disabled?: boolean;
+  /** Lo que dice al pasar el mouse; sin esto, `label`. */
+  title?: string;
+  onClick: () => void;
+  buttonRef?: Ref<HTMLButtonElement>;
+}) {
+  return (
+    <button
+      ref={buttonRef}
+      type="button"
+      aria-label={label}
+      title={title ?? label}
+      aria-haspopup="dialog"
+      aria-expanded={open}
+      disabled={disabled}
+      className={joinClasses("sheet-control sheet-combo__button sheet-combo__add sheet-catalog__add", icon !== "plus" && `sheet-catalog__add--${icon}`)}
+      style={{ position: "absolute", left: pt(left), top: pt(top), width: pt(ADD_BUTTON), height: pt(ADD_BUTTON) }}
+      onClick={onClick}
+    />
+  );
+}
+
+/** `slot` 0 es el botón de la esquina; 1, el de su izquierda. */
+function AddFromCatalog({ field, picker, config, slot }: { field: Field; picker: CatalogPicker; config: AddConfig; slot: number }) {
+  const { setValue } = useSheet();
   const locale = useSheetLocale();
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
@@ -449,54 +592,97 @@ function AddFromCatalog({ field, picker, config }: { field: Field; picker: Catal
 
   return (
     <>
-      <button
-        ref={button}
-        type="button"
-        aria-label={label}
-        title={label}
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        className="sheet-control sheet-combo__button sheet-combo__add sheet-catalog__add"
-        style={{ position: "absolute", left: pt(x + w - ADD_BUTTON - 1), top: pt(y + 1), width: pt(ADD_BUTTON), height: pt(ADD_BUTTON) }}
+      <AddButton
+        buttonRef={button}
+        label={label}
+        icon={config.icon}
+        left={x + w - ADD_BUTTON - 1 - slot * (ADD_BUTTON + ADD_GAP)}
+        top={y + 1}
+        open={open}
         onClick={() => setOpen((o) => !o)}
       />
       {open && (
         // Alineado al borde derecho del área.
-        <div className="sheet-catalog-popover" style={{ right: pt(PAGE_WIDTH - x - w), width: pt(w), ...place }}>
-          <CatalogDialog field={field} picker={picker} config={config} label={label} anchor={button.current} onClose={close} />
-        </div>
+        <CatalogPopover
+          picker={picker}
+          config={config}
+          anchor={button.current}
+          style={{ right: pt(PAGE_WIDTH - x - w), width: pt(w), ...place }}
+          onChoose={(id, info, values) => {
+            for (const [key, value] of Object.entries(config.apply(values, field, id, info))) setValue(key, value);
+          }}
+          onClose={close}
+        />
       )}
     </>
   );
 }
 
-function CatalogDialog({
-  field,
+/**
+ * El panel de búsqueda de un botón, ubicado en la página (`style`: `top` o `bottom`, `left` o `right` y `width`, en
+ * pt). Elegir llama a `onChoose` con los valores de la hoja en ese momento y cierra el panel. `children` va debajo
+ * de la búsqueda (p. ej. «Sin armadura»).
+ */
+export function CatalogPopover({
   picker,
   config,
-  label,
   anchor,
+  style,
+  onChoose,
   onClose,
+  children,
 }: {
-  field: Field;
   picker: CatalogPicker;
-  config: AddConfig;
-  label: string;
+  config: SearchConfig;
+  /** El botón que lo abrió: un clic ahí no cuenta como «afuera». */
   anchor: HTMLElement | null;
+  style: CSSProperties;
+  onChoose: (id: number, info: CatalogInfo, values: SheetValues) => void;
   onClose: () => void;
+  children?: ReactNode;
 }) {
-  const { values, setValue } = useSheet();
+  return (
+    <div className="sheet-catalog-popover" style={style}>
+      <CatalogDialog picker={picker} config={config} anchor={anchor} onChoose={onChoose} onClose={onClose}>
+        {children}
+      </CatalogDialog>
+    </div>
+  );
+}
+
+function CatalogDialog({
+  picker,
+  config,
+  anchor,
+  onChoose,
+  onClose,
+  children,
+}: {
+  picker: CatalogPicker;
+  config: SearchConfig;
+  anchor: HTMLElement | null;
+  onChoose: (id: number, info: CatalogInfo, values: SheetValues) => void;
+  onClose: () => void;
+  children?: ReactNode;
+}) {
+  const { values } = useSheet();
   const locale = useSheetLocale();
   const latest = useLatest(values);
   const [query, setQuery] = useState("");
   const dialog = useRef<HTMLDivElement>(null);
   const titleId = useId();
+  const label = translate(config.label, locale);
   const searchLabel = translate(config.searchLabel, locale);
 
-  const combo = useCatalogCombobox(config.kind, picker, (id, info) => {
-    for (const [key, value] of Object.entries(config.apply(latest.current, field, id, info))) setValue(key, value);
-    onClose();
-  });
+  const combo = useCatalogCombobox(
+    config.kind,
+    picker,
+    (id, info) => {
+      onChoose(id, info, latest.current);
+      onClose();
+    },
+    config.filter,
+  );
 
   // Un clic fuera del panel (y fuera del botón) lo cierra.
   useEffect(() => {
@@ -544,8 +730,9 @@ function CatalogDialog({
           spellCheck
           className="sheet-control sheet-field sheet-field--line sheet-combo__input"
         />
-        <CatalogList combo={combo} kind={config.kind} label={searchLabel} />
+        <CatalogList combo={combo} kind={config.kind} label={searchLabel} create={config.create} />
       </div>
+      {children}
     </div>
   );
 }

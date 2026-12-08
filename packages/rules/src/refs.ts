@@ -3,6 +3,7 @@
  * En el payload viaja el id entero de la base (`spells: [3, 18]`) para no gastar tokens; si es homebrew y no está
  * en la base, viaja la información mínima en línea. Los ids se resuelven con un `Catalog` que arma la app desde la DB.
  */
+import { DEFAULT_LOCALE, LOCALES, type Locale, type Localized } from "@repo/i18n";
 import { asList, asText } from "./normalize";
 
 /** Conjuro homebrew (o ya resuelto desde la base). `lvl` 0 es truco. */
@@ -24,20 +25,64 @@ export interface FeatInfo { name: string; desc?: string }
 /** Entrada del herbolario: en el equipo solo se muestra el nombre. */
 export interface HerbInfo { name: string }
 
+/**
+ * Datos de un arma de la Forja (`WeaponStats` de `apps/api/catalog/models.py`). El alcance va en pies, como en la SRD.
+ */
+export interface ForgeWeaponStats {
+  /** «1d8», «2d6» o un número fijo («1»). */
+  damage: string;
+  damage_type: string;
+  mastery?: string;
+  properties?: { id: string; range?: [number, number]; ammo?: string; dice?: string; unless_mounted?: boolean }[];
+  /** Clave equivalente en `WEAPONS`, si la hay. */
+  rules_id?: string;
+}
+
+/** Datos de una armadura de la Forja (`ArmorStats`). En un escudo, `ac` es el bono. */
+export interface ForgeArmorStats {
+  ac: number;
+  strength?: number;
+  stealth_disadvantage?: boolean;
+  /** Clave equivalente en `ARMOR`, si la hay. */
+  rules_id?: string;
+}
+
+/**
+ * Objeto de la Forja (`docs/specs/forge.md`), como lo trae `catalog_for`: el nombre para el equipo, y la categoría,
+ * la sección y los `stats` para calcular el ataque de un arma o la CA de una armadura.
+ */
+export interface ForgeInfo {
+  name: string;
+  /** `weapon`, `armor`, `magic`, `trinket` o `gear`. */
+  category?: string;
+  /** Por ejemplo `martial_melee` o `heavy`. */
+  section?: string;
+  stats?: ForgeWeaponStats | ForgeArmorStats | Record<string, never>;
+}
+
 /** Id entero de la base, o la información en línea si no está en la base. */
 export type SpellRef = number | SpellInfo;
 export type FeatRef = number | FeatInfo;
+
+/** Las tablas de tarjetas a las que apunta una referencia con tipo. Cada una tiene sus ids: se repiten entre tablas. */
+export const CARD_KINDS = ["herb", "forge"] as const;
+export type CardKind = (typeof CARD_KINDS)[number];
+/** Referencia a un objeto de la Forja: un arma, una armadura o cualquier objeto del equipo. */
+export interface ForgeRef { forge: number }
+/** Referencia con tipo a una tarjeta: `{ herb: 3 }` o `{ forge: 7 }`. */
+export type CardRef = { herb: number } | ForgeRef;
 /**
- * Un elemento del equipo: texto, o una referencia con tipo a una tarjeta (`{ herb: 3 }`). El tipo va en la
- * referencia porque cada tabla tiene sus ids y el equipo mezcla tablas (`docs/specs/herbarium.md`, decisión 10).
+ * Un elemento del equipo: texto, o una referencia con tipo a una tarjeta (`{ herb: 3 }`, `{ forge: 7 }`). El tipo va
+ * en la referencia porque cada tabla tiene sus ids y el equipo mezcla tablas (`docs/specs/herbarium.md`, decisión 10).
  */
-export type GearRef = string | { herb: number };
+export type GearRef = string | CardRef;
 
 /** Lo que la app trae de la base para los ids de una ficha. */
 export interface Catalog {
   spells?: Readonly<Record<number, SpellInfo>>;
   feats?: Readonly<Record<number, FeatInfo>>;
   herbs?: Readonly<Record<number, HerbInfo>>;
+  forge?: Readonly<Record<number, ForgeInfo>>;
 }
 
 /** Rasgo con nombre: de clase, de oficio, de monstruo. */
@@ -103,26 +148,87 @@ export function readFeatRefs(raw: unknown, warnings: string[]): FeatRef[] {
   });
 }
 
+/** Una referencia con tipo a partir de su tipo y su id. */
+export const cardRef = (kind: CardKind, id: number): CardRef => (kind === "herb" ? { herb: id } : { forge: id });
+/** De qué tabla es una referencia. */
+export const refKind = (ref: CardRef): CardKind => ("herb" in ref ? "herb" : "forge");
+/** El id de una referencia, dentro de su tabla. */
+export const refId = (ref: CardRef): number => ("herb" in ref ? ref.herb : ref.forge);
+/** Clave única de una referencia: `herb:7` y `forge:7` son distintas. */
+export const refKey = (ref: CardRef) => `${refKind(ref)}:${refId(ref)}`;
+
 /**
- * El equipo: `{ herb: id }` queda como referencia; el texto se parte por `,`, `;` y salto de línea, como siempre
- * (`asList`). Sin repetidos. Una referencia rota (sin id válido) se descarta con aviso.
+ * Lee una referencia con tipo (`{ herb: 3 }`, `{ forge: 7 }`). `undefined` si no tiene exactamente uno de los tipos
+ * conocidos con un id válido: `{ herb: 3, forge: 7 }` es ambigua y no se adivina.
+ */
+export function readCardRef(raw: unknown): CardRef | undefined {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return undefined;
+  const o = raw as Record<string, unknown>;
+  const kinds = CARD_KINDS.filter((k) => o[k] !== undefined);
+  if (kinds.length !== 1) return undefined;
+  const id = asId(o[kinds[0]!]);
+  return id === undefined ? undefined : cardRef(kinds[0]!, id);
+}
+
+/** Lee `{ forge: id }`: un arma o una armadura de la Forja. */
+export function readForgeRef(raw: unknown): ForgeRef | undefined {
+  const ref = readCardRef(raw);
+  return ref && "forge" in ref ? ref : undefined;
+}
+
+/**
+ * El equipo: `{ herb: id }` y `{ forge: id }` quedan como referencias; el texto se parte por `,`, `;` y salto de
+ * línea, como siempre (`asList`). Sin repetidos: el texto por texto y las referencias por tipo e id, así
+ * `{ herb: 7 }` y `{ forge: 7 }` conviven. Una referencia rota (sin tipo o sin id válido) se descarta con aviso.
  */
 export function readGearRefs(raw: unknown, warnings: string[]): GearRef[] {
   const seenText = new Set<string>();
-  const seenHerbs = new Set<number>();
+  const seenRefs = new Set<string>();
   return items(raw).flatMap((x): GearRef[] => {
     if (x && typeof x === "object" && !Array.isArray(x)) {
-      const id = asId((x as Record<string, unknown>).herb);
-      if (id === undefined) {
-        warnings.push("gear: referencia sin id del herbolario; se descarta.");
+      const ref = readCardRef(x);
+      if (!ref) {
+        warnings.push("gear: referencia sin tipo (herb o forge) o sin id válido; se descarta.");
         return [];
       }
-      if (seenHerbs.has(id)) return [];
-      seenHerbs.add(id);
-      return [{ herb: id }];
+      if (seenRefs.has(refKey(ref))) return [];
+      seenRefs.add(refKey(ref));
+      return [ref];
     }
     return asList(x).filter((t) => !seenText.has(t) && seenText.add(t));
   });
+}
+
+/**
+ * Cómo se muestra una referencia que no está en el catálogo: «forja #7», «herbolario #7». Con el tipo a la vista,
+ * `{ herb: 7 }` y `{ forge: 7 }` no se pisan en la hoja (`docs/specs/forge.md`, decisión 14).
+ */
+export const UNRESOLVED_REF: Readonly<Record<CardKind, Localized>> = {
+  herb: { es: "herbolario #{id}", en: "herbarium #{id}", pt: "herbário #{id}" },
+  forge: { es: "forja #{id}", en: "forge #{id}", pt: "forja #{id}" },
+};
+
+/** «forja #7» en el idioma pedido. */
+export const unresolvedName = (ref: CardRef, locale: Locale = DEFAULT_LOCALE) =>
+  UNRESOLVED_REF[refKind(ref)][locale].replace("{id}", String(refId(ref)));
+
+/** El nombre de una referencia en el catálogo de su tabla, o `undefined` si no está. */
+export function refName(catalog: Catalog, ref: CardRef): string | undefined {
+  return "herb" in ref ? catalog.herbs?.[ref.herb]?.name : catalog.forge?.[ref.forge]?.name;
+}
+
+/** Lo que muestra la hoja: el nombre del catálogo o, si no está, «forja #7». */
+export const displayName = (catalog: Catalog, ref: CardRef, locale: Locale = DEFAULT_LOCALE) =>
+  refName(catalog, ref) ?? unresolvedName(ref, locale);
+
+/**
+ * Si `name` sigue siendo el de `ref`: el del catálogo o, si no está, el que muestra una referencia sin resolver en
+ * cualquier idioma (o el id pelado, como se mostraba antes de la Forja).
+ */
+export function refMatchesName(catalog: Catalog, ref: CardRef, name: string): boolean {
+  const known = refName(catalog, ref);
+  if (known !== undefined) return sameName(known, name);
+  return name.trim() === String(refId(ref)) || LOCALES.some((l) => sameName(unresolvedName(ref, l), name));
 }
 
 /** "Nombre: descripción" → `{ name, desc }`; sin ": " es solo el nombre. */
@@ -152,7 +258,7 @@ export const traitsAsText = (traits: readonly TraitPayload[]) =>
   traits.map((t) => (t.desc ? `${t.name}: ${t.desc}` : t.name)).join("\n");
 
 /** Nombre comparable: sin mayúsculas ni espacios de más. "  Bola  de Fuego " y "bola de fuego" son el mismo. */
-const nameKey = (name: string) => name.normalize("NFC").trim().replace(/\s+/g, " ").toLocaleLowerCase();
+export const nameKey = (name: string) => name.normalize("NFC").trim().replace(/\s+/g, " ").toLocaleLowerCase();
 
 /** Si dos nombres son el mismo para la hoja (sin mayúsculas ni espacios de más). `undefined` no coincide con nada. */
 export const sameName = (a: string | undefined, b: string) => a !== undefined && nameKey(a) === nameKey(b);
@@ -175,6 +281,47 @@ export function readSheetRefs(raw: string | undefined): Record<string, number> {
   } catch {
     return {};
   }
+}
+
+/**
+ * Lee un JSON de referencias con tipo de la hoja (`extra.gear_refs`, `extra.weapon_refs`):
+ * `{ "<nombre o fila>": { "forge": 7 } }`. Un número pelado es del herbolario (el formato de antes de la Forja). Una
+ * lista guarda varias referencias con el mismo nombre (una «Cuerda» del herbolario y otra de la Forja), en el orden
+ * en que aparecen. Lo que no se entiende se descarta, y un JSON roto es como no tener referencias.
+ */
+export function readSheetCardRefs(raw: string | undefined): Record<string, CardRef[]> {
+  if (!raw) return {};
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return {};
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+  const one = (v: unknown): CardRef | undefined => {
+    if (typeof v === "number" || typeof v === "string") {
+      const id = asId(v);
+      return id === undefined ? undefined : { herb: id };
+    }
+    return readCardRef(v);
+  };
+  return Object.fromEntries(
+    Object.entries(parsed).flatMap(([k, v]) => {
+      const refs = (Array.isArray(v) ? v : [v]).flatMap((x) => one(x) ?? []);
+      return refs.length ? [[k, refs]] : [];
+    }),
+  );
+}
+
+/**
+ * Al revés de `readSheetCardRefs`: el JSON con las referencias por clave. Una clave con una sola referencia la guarda
+ * sola; con varias (el mismo nombre en dos tablas), una lista. `undefined` si no hay ninguna.
+ */
+export function sheetCardRefs(entries: readonly (readonly [string, CardRef])[]): string | undefined {
+  const byKey = new Map<string, CardRef[]>();
+  for (const [key, ref] of entries) byKey.set(key, [...(byKey.get(key) ?? []), ref]);
+  if (!byKey.size) return undefined;
+  return JSON.stringify(Object.fromEntries([...byKey].map(([k, refs]) => [k, refs.length === 1 ? refs[0] : refs])));
 }
 
 /**

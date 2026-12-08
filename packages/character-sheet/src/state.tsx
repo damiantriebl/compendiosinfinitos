@@ -147,6 +147,11 @@ export function useField(key: string): [FieldValue | undefined, (v: FieldValue) 
   return [ctx.values[key], (v) => ctx.setValue(key, v)];
 }
 
+/** Como `useSheet`, pero `null` fuera de un SheetProvider (controles que también se usan en demos). */
+export function useOptionalSheet(): SheetContextValue | null {
+  return useContext(SheetContext);
+}
+
 export function useSheet(): SheetContextValue {
   const ctx = useContext(SheetContext);
   if (!ctx) throw new Error("useSheet necesita un <SheetProvider>");

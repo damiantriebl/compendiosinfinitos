@@ -250,7 +250,7 @@ describe("feats with a catalog picker", () => {
   });
 });
 
-describe("equipment with the herbarium", () => {
+describe("equipment with the herbarium and the forge", () => {
   const EQUIPMENT = FIELDS_BY_KEY.equipment!;
   const HERB_HITS: CatalogHit[] = [{ id: 10, name: "Ponzoña de serpiente", category: "poison", mine: false }];
   const herbPicker = (): CatalogPicker =>
@@ -276,7 +276,7 @@ describe("equipment with the herbarium", () => {
     fireEvent.click(await within(dialog).findByRole("option", { name: /Ponzoña de serpiente.*Veneno/ }));
     await waitFor(() => expect(readState().equipment).toBe("Cuerda, Antorcha, Ponzoña de serpiente"));
     expect(picker.search).toHaveBeenCalledWith("herb", "ponz");
-    expect(readState()[GEAR_REFS_KEY]).toBe(JSON.stringify({ "Ponzoña de serpiente": 10 }));
+    expect(readState()[GEAR_REFS_KEY]).toBe(JSON.stringify({ "Ponzoña de serpiente": { herb: 10 } }));
   });
 
   it("creating an entry offers the herbarium text and appends its name", async () => {
@@ -285,14 +285,73 @@ describe("equipment with the herbarium", () => {
     fireEvent.change(screen.getByRole("combobox", { name: "Buscar en el herbolario" }), { target: { value: "Mandrágora" } });
     fireEvent.click(await screen.findByRole("option", { name: "+ Crear entrada «Mandrágora»" }));
     await waitFor(() => expect(readState().equipment).toBe("Mandrágora"));
-    expect(readState()[GEAR_REFS_KEY]).toBe(JSON.stringify({ Mandrágora: 1000006 }));
+    expect(readState()[GEAR_REFS_KEY]).toBe(JSON.stringify({ Mandrágora: { herb: 1000006 } }));
   });
 
-  it("no add button without a picker or when read-only", () => {
-    renderEquipment(undefined);
-    expect(screen.queryByRole("button", { name: "Agregar del herbolario" })).toBeNull();
-    cleanup();
-    renderEquipment(herbPicker(), {}, true);
-    expect(screen.queryByRole("button", { name: "Agregar del herbolario" })).toBeNull();
+  it("no add buttons without a picker or when read-only", () => {
+    for (const [picker, readOnly] of [[undefined, false], [herbPicker(), true]] as const) {
+      renderEquipment(picker, {}, readOnly);
+      expect(screen.queryByRole("button", { name: "Agregar del herbolario" })).toBeNull();
+      expect(screen.queryByRole("button", { name: "Agregar de la forja" })).toBeNull();
+      cleanup();
+    }
+  });
+
+  const FORGE_HITS: CatalogHit[] = [
+    { id: 5061, name: "Cuerda", category: "gear", section: "adventuring_gear", mine: false },
+    { id: 3012, name: "Bolsa de contención", category: "magic", section: "wondrous", rarity: "uncommon", mine: false },
+  ];
+  const forgePicker = (): CatalogPicker =>
+    fakePicker({
+      search: vi.fn(async (kind) => (kind === "forge" ? FORGE_HITS : HERB_HITS)),
+      pick: vi.fn(async (kind, id) => (kind === "forge" ? { name: FORGE_HITS.find((h) => h.id === id)!.name } : { name: "Ponzoña de serpiente" })),
+    });
+
+  it("the herbarium and forge buttons sit side by side in the corner, with different icons", () => {
+    renderEquipment(forgePicker());
+    const herb = screen.getByRole("button", { name: "Agregar del herbolario" });
+    const forge = screen.getByRole("button", { name: "Agregar de la forja" });
+    expect(herb.className).toContain("sheet-catalog__add--herb");
+    expect(forge.className).toContain("sheet-catalog__add--forge");
+    expect(herb.style.top).toBe(forge.style.top);
+    // `left` va en calc(N * var(--sheet-pt)): el de la forja, en la esquina; el del herbolario, un botón más a la izquierda.
+    const left = (b: HTMLElement) => Number(/calc\(([\d.]+) \*/.exec(b.style.left)?.[1]);
+    expect(left(forge) - left(herb)).toBeGreaterThanOrEqual(9);
+  });
+
+  it("the forge button appends the item and remembers a typed reference; the list shows section and rarity", async () => {
+    const picker = forgePicker();
+    renderEquipment(picker, { equipment: "Antorcha" });
+    fireEvent.click(screen.getByRole("button", { name: "Agregar de la forja" }));
+    const dialog = screen.getByRole("dialog", { name: "Agregar de la forja" });
+    fireEvent.change(within(dialog).getByRole("combobox", { name: "Buscar en la forja" }), { target: { value: "cu" } });
+    const options = await within(dialog).findAllByRole("option");
+    expect(picker.search).toHaveBeenCalledWith("forge", "cu");
+    expect(options.map((o) => o.textContent)).toEqual([
+      "Cuerda Equipo de aventurero · SRD",
+      "Bolsa de contención Objetos maravillosos, infrecuente · SRD",
+      "+ Crear objeto «cu»",
+    ]);
+    fireEvent.click(options[0]!);
+    await waitFor(() => expect(readState().equipment).toBe("Antorcha, Cuerda"));
+    expect(picker.pick).toHaveBeenCalledWith("forge", 5061);
+    expect(readState()[GEAR_REFS_KEY]).toBe(JSON.stringify({ Cuerda: { forge: 5061 } }));
+  });
+
+  it("the same name from both tables keeps both references, in the order of the text", async () => {
+    renderEquipment(forgePicker(), { equipment: "Cuerda", [GEAR_REFS_KEY]: JSON.stringify({ Cuerda: 10 }) });
+    fireEvent.click(screen.getByRole("button", { name: "Agregar de la forja" }));
+    fireEvent.change(screen.getByRole("combobox", { name: "Buscar en la forja" }), { target: { value: "cu" } });
+    fireEvent.click(await screen.findByRole("option", { name: /^Cuerda/ }));
+    await waitFor(() => expect(readState().equipment).toBe("Cuerda, Cuerda"));
+    expect(readState()[GEAR_REFS_KEY]).toBe(JSON.stringify({ Cuerda: [{ herb: 10 }, { forge: 5061 }] }));
+  });
+
+  it("a stale reference of a line erased by hand is dropped", async () => {
+    renderEquipment(forgePicker(), { equipment: "Antorcha", [GEAR_REFS_KEY]: JSON.stringify({ Cuerda: { herb: 10 } }) });
+    fireEvent.click(screen.getByRole("button", { name: "Agregar de la forja" }));
+    fireEvent.change(screen.getByRole("combobox", { name: "Buscar en la forja" }), { target: { value: "cu" } });
+    fireEvent.click(await screen.findByRole("option", { name: /^Cuerda/ }));
+    await waitFor(() => expect(readState()[GEAR_REFS_KEY]).toBe(JSON.stringify({ Cuerda: { forge: 5061 } })));
   });
 });

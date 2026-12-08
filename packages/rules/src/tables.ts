@@ -88,6 +88,10 @@ export const DAMAGE_TYPES = {
 } as const satisfies Record<string, { name: Localized }>;
 export type DamageType = keyof typeof DAMAGE_TYPES;
 
+/**
+ * Propiedades de arma, con los nombres del glosario. `ranged` no es de la SRD: marca un arma a distancia (ataca con
+ * DES); en la Forja lo dice la sección (`simple_ranged`, `martial_ranged`).
+ */
 export const WEAPON_PROPERTIES = {
   finesse: { name: t("sutil", "Finesse", "acuidade") },
   light: { name: t("ligera", "Light", "leve") },
@@ -95,8 +99,10 @@ export const WEAPON_PROPERTIES = {
   versatile: { name: t("versátil", "Versatile", "versátil") },
   two_handed: { name: t("a dos manos", "Two-Handed", "duas mãos") },
   ranged: { name: t("distancia", "Ranged", "distância") },
-  reach: { name: t("alcance", "Reach", "alcance") },
+  reach: { name: t("gran alcance", "Reach", "alcance") },
   heavy: { name: t("pesada", "Heavy", "pesada") },
+  ammunition: { name: t("munición", "Ammunition", "munição") },
+  loading: { name: t("recarga", "Loading", "recarga") },
 } as const satisfies Record<string, { name: Localized }>;
 export type WeaponProperty = keyof typeof WEAPON_PROPERTIES;
 
@@ -118,12 +124,15 @@ export interface WeaponData {
 const w = (name: Localized, category: WeaponCategory, die: string, damageType: DamageType, ...properties: WeaponProperty[]): WeaponData =>
   ({ name, category, die, damageType, properties });
 
-/** Armas del reglamento 2024 (subconjunto). Lo que no esté acá viaja como arma propia. */
+/**
+ * Armas del reglamento 2024 (subconjunto). Lo que no esté acá viaja como arma propia o como arma de la Forja.
+ * Los nombres son los del glosario (`docs/glossary.md`): en español, los oficiales de la SRD 5.1.
+ */
 export const WEAPONS = {
   quarterstaff: w(t("Bastón", "Quarterstaff", "Bordão"), "simple", "1d6", "bludgeoning", "versatile"),
   dagger: w(t("Daga", "Dagger", "Adaga"), "simple", "1d4", "piercing", "finesse", "light", "thrown"),
   club: w(t("Garrote", "Club", "Clava"), "simple", "1d4", "bludgeoning", "light"),
-  greatclub: w(t("Gran clava", "Greatclub", "Clava Grande"), "simple", "1d8", "bludgeoning", "two_handed"),
+  greatclub: w(t("Garrote grande", "Greatclub", "Clava Grande"), "simple", "1d8", "bludgeoning", "two_handed"),
   handaxe: w(t("Hacha de mano", "Handaxe", "Machadinha"), "simple", "1d6", "slashing", "light", "thrown"),
   sickle: w(t("Hoz", "Sickle", "Foice Curta"), "simple", "1d4", "slashing", "light"),
   javelin: w(t("Jabalina", "Javelin", "Azagaia"), "simple", "1d6", "piercing", "thrown"),
@@ -140,29 +149,31 @@ export const WEAPONS = {
   shortsword: w(t("Espada corta", "Shortsword", "Espada Curta"), "martial", "1d6", "piercing", "finesse", "light"),
   longsword: w(t("Espada larga", "Longsword", "Espada Longa"), "martial", "1d8", "slashing", "versatile"),
   rapier: w(t("Estoque", "Rapier", "Rapieira"), "martial", "1d8", "piercing", "finesse"),
-  greataxe: w(t("Gran hacha", "Greataxe", "Machado Grande"), "martial", "1d12", "slashing", "heavy", "two_handed"),
-  battleaxe: w(t("Hacha de batalla", "Battleaxe", "Machado de Batalha"), "martial", "1d8", "slashing", "versatile"),
+  greataxe: w(t("Hacha a dos manos", "Greataxe", "Machado Grande"), "martial", "1d12", "slashing", "heavy", "two_handed"),
+  battleaxe: w(t("Hacha de guerra", "Battleaxe", "Machado de Batalha"), "martial", "1d8", "slashing", "versatile"),
   whip: w(t("Látigo", "Whip", "Chicote"), "martial", "1d4", "slashing", "finesse", "reach"),
-  greatsword: w(t("Mandoble", "Greatsword", "Espada Grande"), "martial", "2d6", "slashing", "heavy", "two_handed"),
+  greatsword: w(t("Espadón", "Greatsword", "Espada Grande"), "martial", "2d6", "slashing", "heavy", "two_handed"),
   flail: w(t("Mangual", "Flail", "Mangual"), "martial", "1d8", "bludgeoning"),
   warhammer: w(t("Martillo de guerra", "Warhammer", "Martelo de Guerra"), "martial", "1d8", "bludgeoning", "versatile"),
 } as const satisfies Record<string, WeaponData>;
 export type WeaponId = keyof typeof WEAPONS;
 
 export type ArmorType = "light" | "medium" | "heavy";
+export const ARMOR_TYPES: readonly ArmorType[] = ["light", "medium", "heavy"];
+/** Armaduras de la SRD sin el escudo, con los nombres del glosario. */
 export const ARMOR = {
-  padded: { name: t("Acolchada", "Padded Armor", "Acolchoada"), type: "light", ac: 11 },
-  leather: { name: t("Cuero", "Leather Armor", "Couro"), type: "light", ac: 11 },
-  studded_leather: { name: t("Cuero tachonado", "Studded Leather Armor", "Couro Batido"), type: "light", ac: 12 },
-  hide: { name: t("Pieles", "Hide Armor", "Gibão de Peles"), type: "medium", ac: 12 },
-  chain_shirt: { name: t("Camisote de mallas", "Chain Shirt", "Camisão de Malha"), type: "medium", ac: 13 },
+  padded: { name: t("Armadura acolchada", "Padded Armor", "Armadura Acolchoada"), type: "light", ac: 11 },
+  leather: { name: t("Armadura de cuero", "Leather Armor", "Armadura de Couro"), type: "light", ac: 11 },
+  studded_leather: { name: t("Armadura de cuero tachonado", "Studded Leather Armor", "Armadura de Couro Batido"), type: "light", ac: 12 },
+  hide: { name: t("Armadura de pieles", "Hide Armor", "Gibão de Peles"), type: "medium", ac: 12 },
+  chain_shirt: { name: t("Camisa de malla", "Chain Shirt", "Camisão de Malha"), type: "medium", ac: 13 },
   scale_mail: { name: t("Cota de escamas", "Scale Mail", "Brunea"), type: "medium", ac: 14 },
   breastplate: { name: t("Coraza", "Breastplate", "Peitoral"), type: "medium", ac: 14 },
   half_plate: { name: t("Media armadura", "Half Plate Armor", "Meia-Armadura"), type: "medium", ac: 15 },
-  ring_mail: { name: t("Cota de anillas", "Ring Mail", "Cota de Anéis"), type: "heavy", ac: 14 },
-  chain_mail: { name: t("Cota de mallas", "Chain Mail", "Cota de Malha"), type: "heavy", ac: 16 },
-  splint: { name: t("Bandas", "Splint Armor", "Cota de Talas"), type: "heavy", ac: 17 },
-  plate: { name: t("Placas", "Plate Armor", "Armadura de Placas"), type: "heavy", ac: 18 },
+  ring_mail: { name: t("Cota guarnecida", "Ring Mail", "Cota de Anéis"), type: "heavy", ac: 14 },
+  chain_mail: { name: t("Cota de malla", "Chain Mail", "Cota de Malha"), type: "heavy", ac: 16 },
+  splint: { name: t("Armadura de bandas", "Splint Armor", "Cota de Talas"), type: "heavy", ac: 17 },
+  plate: { name: t("Armadura de placas", "Plate Armor", "Armadura de Placas"), type: "heavy", ac: 18 },
 } as const satisfies Record<string, { name: Localized; type: ArmorType; ac: number }>;
 export type ArmorId = keyof typeof ARMOR;
 

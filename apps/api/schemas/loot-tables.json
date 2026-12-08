@@ -33,7 +33,7 @@
           "from": 13,
           "to": 18,
           "name": {
-            "es": "Gafas de visión nocturna",
+            "es": "Anteojos de la noche",
             "en": "Goggles of Night",
             "pt": "Óculos da Noite"
           }
@@ -60,7 +60,7 @@
           "from": 31,
           "to": 36,
           "name": {
-            "es": "Jarra de agua inagotable",
+            "es": "Decantador de agua interminable",
             "en": "Decanter of Endless Water",
             "pt": "Garrafa de Água Infinita"
           }
@@ -69,7 +69,7 @@
           "from": 37,
           "to": 42,
           "name": {
-            "es": "Yelmo de comprender idiomas",
+            "es": "Yelmo de entender idiomas",
             "en": "Helm of Comprehending Languages",
             "pt": "Elmo de Compreender Idiomas"
           }
@@ -87,7 +87,7 @@
           "from": 49,
           "to": 54,
           "name": {
-            "es": "Varita de detectar magia",
+            "es": "Varita de detección mágica",
             "en": "Wand of Magic Detection",
             "pt": "Varinha de Detecção de Magia"
           }
@@ -114,7 +114,7 @@
           "from": 67,
           "to": 72,
           "name": {
-            "es": "Guantes de nadar y trepar",
+            "es": "Guantes de natación y escalada",
             "en": "Gloves of Swimming and Climbing",
             "pt": "Luvas de Natação e Escalada"
           }
@@ -132,7 +132,7 @@
           "from": 79,
           "to": 84,
           "name": {
-            "es": "Zapatillas de trepar como una araña",
+            "es": "Babuchas de trepar cual arácnido",
             "en": "Slippers of Spider Climbing",
             "pt": "Sapatilhas de Escalada Aranha"
           }
@@ -141,7 +141,7 @@
           "from": 85,
           "to": 90,
           "name": {
-            "es": "Lentes de visión minuciosa",
+            "es": "Anteojos de visión minuciosa",
             "en": "Eyes of Minute Seeing",
             "pt": "Olhos de Visão Minuciosa"
           }
@@ -242,7 +242,7 @@
           "from": 61,
           "to": 66,
           "name": {
-            "es": "Periapto de cerrar heridas",
+            "es": "Talismán de cerrar heridas",
             "en": "Periapt of Wound Closure",
             "pt": "Periapto de Fechar Ferimentos"
           }
@@ -251,7 +251,7 @@
           "from": 67,
           "to": 72,
           "name": {
-            "es": "Piedra de la buena suerte",
+            "es": "Piedra de la buena fortuna",
             "en": "Stone of Good Luck",
             "pt": "Pedra da Sorte"
           }
@@ -278,7 +278,7 @@
           "from": 85,
           "to": 90,
           "name": {
-            "es": "Jabalina relámpago",
+            "es": "Jabalina del relámpago",
             "en": "Javelin of Lightning",
             "pt": "Azagaia do Relâmpago"
           }
@@ -361,7 +361,7 @@
           "from": 49,
           "to": 54,
           "name": {
-            "es": "Anillo de almacenar conjuros",
+            "es": "Anillo de almacenamiento de conjuros",
             "en": "Ring of Spell Storing",
             "pt": "Anel de Armazenar Magias"
           }
@@ -406,7 +406,7 @@
           "from": 79,
           "to": 84,
           "name": {
-            "es": "Maza del castigo",
+            "es": "Maza castigadora",
             "en": "Mace of Smiting",
             "pt": "Maça da Destruição"
           }
@@ -462,7 +462,7 @@
           "from": 25,
           "to": 30,
           "name": {
-            "es": "Marca de escarcha",
+            "es": "Hierro de escarcha",
             "en": "Frost Brand",
             "pt": "Marca Gélida"
           }
@@ -471,7 +471,7 @@
           "from": 31,
           "to": 36,
           "name": {
-            "es": "Espada danzante (a elección)",
+            "es": "Espada danzarina (a elección)",
             "en": "Dancing Sword (your choice)",
             "pt": "Espada Dançante (à escolha)"
           }
@@ -498,7 +498,7 @@
           "from": 49,
           "to": 54,
           "name": {
-            "es": "Manual de salud corporal",
+            "es": "Manual de la salud corporal",
             "en": "Manual of Bodily Health",
             "pt": "Manual da Saúde Corporal"
           }
@@ -534,7 +534,7 @@
           "from": 73,
           "to": 78,
           "name": {
-            "es": "Vara de absorción",
+            "es": "Vara de la absorción",
             "en": "Rod of Absorption",
             "pt": "Bastão da Absorção"
           }
@@ -563,7 +563,7 @@
           "from": 1,
           "to": 6,
           "name": {
-            "es": "Vengador sagrado",
+            "es": "Vengadora sagrada",
             "en": "Holy Avenger",
             "pt": "Vingador Sagrado"
           }
@@ -572,7 +572,7 @@
           "from": 7,
           "to": 12,
           "name": {
-            "es": "Espada vorpalina (a elección)",
+            "es": "Espada vorpal (a elección)",
             "en": "Vorpal Sword (your choice)",
             "pt": "Espada Vorpal (à escolha)"
           }
@@ -581,7 +581,7 @@
           "from": 13,
           "to": 18,
           "name": {
-            "es": "Hoja de la suerte",
+            "es": "Filo de la fortuna",
             "en": "Luck Blade",
             "pt": "Lâmina da Sorte"
           }
@@ -599,7 +599,7 @@
           "from": 25,
           "to": 30,
           "name": {
-            "es": "Martillo de los truenos",
+            "es": "Martillo de rayos",
             "en": "Hammer of Thunderbolts",
             "pt": "Martelo dos Trovões"
           }
@@ -617,7 +617,7 @@
           "from": 37,
           "to": 42,
           "name": {
-            "es": "Anillo de reflejar conjuros",
+            "es": "Anillo de retorno de conjuros",
             "en": "Ring of Spell Turning",
             "pt": "Anel de Refletir Magia"
           }
@@ -662,7 +662,7 @@
           "from": 67,
           "to": 72,
           "name": {
-            "es": "Vara de poderío señorial",
+            "es": "Cetro de poder señorial",
             "en": "Rod of Lordly Might",
             "pt": "Bastão do Poder Senhorial"
           }
@@ -680,7 +680,7 @@
           "from": 79,
           "to": 84,
           "name": {
-            "es": "Escarabajo de protección",
+            "es": "Escarabajo protector",
             "en": "Scarab of Protection",
             "pt": "Escaravelho de Proteção"
           }
@@ -785,7 +785,7 @@
           "from": 74,
           "to": 80,
           "name": {
-            "es": "Aceite resbaladizo",
+            "es": "Aceite escurridizo",
             "en": "Oil of Slipperiness",
             "pt": "Óleo Escorregadio"
           }
@@ -852,7 +852,7 @@
           "name": {
             "es": "Elixir de salud",
             "en": "Elixir of Health",
-            "pt": "Elixir da Saúde"
+            "pt": "Elixir de Saúde"
           }
         },
         {
@@ -868,7 +868,7 @@
           "from": 59,
           "to": 64,
           "name": {
-            "es": "Poción de reducción",
+            "es": "Poción de encoger",
             "en": "Potion of Diminution",
             "pt": "Poção de Diminuição"
           }
@@ -888,7 +888,7 @@
           "name": {
             "es": "Aceite de etereidad",
             "en": "Oil of Etherealness",
-            "pt": "Óleo da Etereidade"
+            "pt": "Óleo de Etereidade"
           }
         },
         {

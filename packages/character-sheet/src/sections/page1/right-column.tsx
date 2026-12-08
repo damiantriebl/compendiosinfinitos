@@ -19,6 +19,7 @@ import { TextArea } from "../../primitives/text-area";
 import { TextField } from "../../primitives/text-field";
 import { typedControl } from "../typed-control";
 import { FeatsField } from "../catalog-fields";
+import { WeaponsForgeButton } from "../forge-fields";
 import { Box, Caption, captionWidth, Heading } from "../../primitives/decoration";
 import { Grid } from "../../primitives/grid";
 import { decorative, diamondPath, lineFill, r2, softStroke } from "../../primitives/svg-common";
@@ -189,7 +190,10 @@ export function RightColumnDecoration() {
 
 const SECTION_SET: ReadonlySet<string> = new Set(RIGHT_COLUMN_SECTIONS);
 
-/** Stats: número grande. Armas: texto sobre línea. Rasgos, especie y dotes: área de texto. */
+/**
+ * Stats: número grande. Armas: texto sobre línea, con «Agregar de la forja» en la esquina. Rasgos, especie y dotes:
+ * área de texto.
+ */
 export function renderRightColumn(field: Field, locale: Locale = DEFAULT_LOCALE): ReactNode | undefined {
   if (!SECTION_SET.has(field.section)) return undefined;
   const aria = accessibleName(field, locale);
@@ -199,7 +203,15 @@ export function renderRightColumn(field: Field, locale: Locale = DEFAULT_LOCALE)
   }
   if (field.section === "weapons_and_cantrips") {
     const centered = field.key.endsWith(".attack_bonus_dc");
-    return <TextField field={field} ariaLabel={aria} line size={7} align={centered ? "center" : "left"} />;
+    const control = <TextField field={field} ariaLabel={aria} line size={7} align={centered ? "center" : "left"} />;
+    // «Agregar de la forja» va una sola vez, en la esquina de la tabla (si hay picker y la hoja es editable).
+    if (field.key !== "weapons_and_cantrips.1.name") return control;
+    return (
+      <>
+        {control}
+        <WeaponsForgeButton />
+      </>
+    );
   }
   // Las dotes suman el botón «Agregar dote» si quien monta la hoja pasó un `catalogPicker`.
   if (field.key === "feats") return <FeatsField field={field} ariaLabel={aria} size={7} />;
