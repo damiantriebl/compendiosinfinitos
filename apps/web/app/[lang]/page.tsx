@@ -5,7 +5,7 @@ import { Separator } from "@repo/ui/components/separator";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Waves } from "./_compendium/decorations";
+import { Ground, Waves } from "./_compendium/decorations";
 import { FeaturedTomeCard, TomeIndex } from "./_compendium/frame";
 import { TOMES } from "./_compendium/tomes";
 import { getDictionary, getLocale, pageMetadata } from "./dictionaries";
@@ -153,7 +153,8 @@ export default async function Home() {
 
         <article className="ci-container mt-7">
           <Card surface="wash">
-            <Waves style={{ bottom: 0, height: 110, opacity: 0.7 }} />
+            {/* Camino de tierra: ondas marcadas que se aplanan hacia adelante. */}
+            <Ground seed={7} style={{ bottom: 0, height: 110, opacity: 0.7 }} />
             <div className="ci-entry ci-entry--portrait pb-28">
               <div className="flex min-w-0 flex-col gap-4">
                 <h3 className="display ci-h3-large">{t.lamplighter.name}</h3>
@@ -163,9 +164,9 @@ export default async function Home() {
                   ))}
                 </ul>
               </div>
-              {/* La lámina va entre los rasgos y el texto; el webp ya trae el fondo transparente. */}
+              {/* La lámina va entre los rasgos y el texto, sin fondo: se sale de la aguada por arriba (ver `.ci-entry__portrait`). */}
               <figure className="ci-entry__portrait">
-                <Image src="/lamplighter.webp" width={512} height={768} sizes="(max-width: 860px) 220px, 260px" alt={t.lamplighter.portraitAlt} />
+                <Image src="/farolera.webp" width={451} height={755} sizes="(max-width: 860px) 240px, 320px" alt={t.lamplighter.portraitAlt} />
               </figure>
               <div className="flex min-w-0 flex-col items-start gap-5">
                 <p className="ci-entry__lead">{t.lamplighter.description}</p>
@@ -185,7 +186,9 @@ export default async function Home() {
             <span className="typed-label mb-2 text-ink-medium">{t.ashwalker.tag}</span>
           </div>
           <Card surface="wash">
-            <div className="ci-entry ci-entry--art">
+            {/* Salar: más líneas, casi planas y con crestas largas. */}
+            <Ground seed={23} lines={11} amplitude={9} wavelength={420} perspective={1.18} flatten={0.4} dashEvery={2} style={{ bottom: 0, height: 120, opacity: 0.7 }} />
+            <div className="ci-entry ci-entry--art pb-24">
               <div className="flex min-w-0 flex-col items-start gap-5">
                 <p className="ci-entry__lead">{t.ashwalker.description}</p>
                 <p className="ci-entry__note">{t.ashwalker.note}</p>
@@ -193,48 +196,13 @@ export default async function Home() {
                   {t.openEntry}
                 </Link>
               </div>
-              <div aria-hidden="true" className="w-full max-w-130 justify-self-end">
-                <SaltFlats />
-              </div>
+              <figure className="ci-entry__creature">
+                <Image src="/cenizo.webp" width={512} height={455} sizes="(max-width: 860px) 90vw, 560px" alt={t.ashwalker.portraitAlt} />
+              </figure>
             </div>
           </Card>
         </article>
       </section>
     </main>
-  );
-}
-
-function SaltFlats() {
-  const veins = [
-    "M30 400C22 320 66 276 48 200S76 96 40 24",
-    "M58 400C70 330 34 282 62 214S110 128 98 52",
-    "M92 400C76 336 132 292 114 226S86 134 142 70",
-    "M128 400C146 338 100 300 130 236S186 150 168 36",
-    "M170 400C152 344 208 296 190 222S162 118 216 58",
-    "M206 400C224 332 180 290 212 220S262 132 246 84",
-    "M246 400C232 340 284 300 268 232S242 140 300 44",
-    "M286 400C300 346 262 304 290 240S340 160 326 96",
-    "M326 400C310 338 362 296 346 226S318 124 372 62",
-    "M364 400C380 342 340 298 370 232S420 146 404 30",
-    "M404 400C390 348 440 306 424 240S398 150 452 88",
-    "M442 400C456 340 418 300 446 236S494 156 482 72",
-    "M480 400C468 346 508 310 496 250S478 170 512 110",
-  ];
-  return (
-    <svg aria-hidden="true" viewBox="0 0 520 400" fill="none" stroke="var(--sepia)" strokeWidth={1} className="block h-auto w-full">
-      {veins.map((d) => (
-        <path key={d} d={d} />
-      ))}
-      <path d="M0 392C80 372 150 398 240 380S400 366 520 388" />
-      <path d="M0 378C90 356 170 384 250 364S410 350 520 372" strokeDasharray="30 8" />
-      <circle cx="40" cy="24" r="3.5" />
-      <circle cx="168" cy="36" r="3.5" />
-      <circle cx="300" cy="44" r="3.5" />
-      <circle cx="404" cy="30" r="3.5" />
-      <circle cx="98" cy="52" r="2.5" fill="var(--sepia)" />
-      <circle cx="216" cy="58" r="2.5" fill="var(--sepia)" />
-      <circle cx="372" cy="62" r="2.5" fill="var(--sepia)" />
-      <circle cx="482" cy="72" r="2.5" fill="var(--sepia)" />
-    </svg>
   );
 }
