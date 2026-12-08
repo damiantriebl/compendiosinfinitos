@@ -18,8 +18,6 @@
     "notAffiliated": "Not affiliated with Wizards of the Coast; Dungeons & Dragons is their trademark."
   },
   "tomes": {
-    "openTome": "Open tome",
-    "featured": "Main tome",
     "generateWithAi": "Generate with AI",
     "blankSheet": "Blank sheet",
     "characters": {
@@ -54,18 +52,15 @@
     }
   },
   "home": {
-    "eyebrow": "General index",
     "titleTop": "Compendios",
     "titleBottom": "Infinitos",
     "lede": "Create your character and look up the tomes during play.",
     "createCharacter": "Create character",
     "openTomes": "Explore the tomes",
     "tomesTitle": "The tomes",
-    "tomesEyebrow": "Five tomes, one compendium",
     "bestiaryTitle": "From the bestiary",
     "allCreatures": "See all creatures",
     "openEntry": "Open entry",
-    "plate": "Creature illustration",
     "lamplighter": {
       "name": "Lamplighter",
       "tags": [
@@ -74,19 +69,19 @@
         "Active at dusk"
       ],
       "description": "She lights the lanterns at crossroads no one remembers anymore. Whoever follows her light always arrives, though not always where they meant to go.",
-      "note": "She won't attack if greeted by her trade. She'll take oil, a wick or a story in exchange for pointing the way; she lies once to every traveler, and never says when."
+      "note": "She won't attack if greeted by her trade. She'll take oil, a wick or a story in exchange for pointing the way; she lies once to every traveler, and never says when.",
+      "portraitAlt": "The Lamplighter: a woman in a tattered cloak holding a lit lantern aloft"
     },
     "ashwalker": {
       "name": "Ashwalker",
-      "tag": "Greater beast · Salt flats",
+      "tag": "Greater beast, salt flats",
       "description": "It walks across the salt without leaving a trace. Caravans leave fresh water at the cairns so it won't follow them.",
       "note": "It sees through the trembling of the ground, not with its eyes. To it, whoever stands still is part of the landscape."
     },
     "sample": {
       "caption": "Character sheet",
-      "portrait": "Portrait",
       "name": "Elia of the Ash",
-      "subtitle": "Ranger · Level 3",
+      "subtitle": "Ranger, level 3",
       "abilities": [
         "STR",
         "DEX",
@@ -95,7 +90,6 @@
         "WIS",
         "CHA"
       ],
-      "traits": "Traits",
       "gear": "Equipment",
       "items": [
         "Longbow",
@@ -105,7 +99,6 @@
     }
   },
   "tome": {
-    "eyebrow": "Tome",
     "comingSoon": "Coming soon",
     "comingSoonText": "This tome is still being written. Here you'll be able to create and save:",
     "back": "Back to the tomes"
@@ -134,7 +127,6 @@
   "characters": {
     "title": "Characters",
     "description": "Generate characters for your tabletop game, each with a complete character sheet.",
-    "eyebrow": "Main tome",
     "lede": "Characters of any class for your table: describe who you need and the compendium fills in their sheet. You can also fill it in by hand.",
     "blankSheet": "Blank sheet",
     "save": "Save",
@@ -143,7 +135,6 @@
     "viewInLibrary": "View in your library",
     "generateWithAi": "Generate with AI",
     "drawer": {
-      "eyebrow": "Generator",
       "title": "New character",
       "description": "Tell us who you are looking for. Anything left on “Let the AI decide” gets made up.",
       "keepTitle": "Whatever is already on the sheet stays.",
@@ -221,7 +212,6 @@
   "library": {
     "title": "Library",
     "description": "Everything you saved in the compendium, ready to open, edit or share.",
-    "eyebrow": "Your collection",
     "lede": "What you saved in the compendium: open it to keep editing, or share a link with your table.",
     "emptyTitle": "Nothing saved yet",
     "emptyText": "Create a character and press “Save”: it will show up here.",
@@ -253,7 +243,6 @@
     "retry": "Try again"
   },
   "shared": {
-    "eyebrow": "Shared sheet",
     "description": "A character sheet shared from Compendios Infinitos.",
     "readOnly": "Read only: this sheet belongs to someone else.",
     "cta": "Create your own character"
@@ -361,7 +350,6 @@
   },
   "spells": {
     "title": "Spells",
-    "countOne": "1 spell",
     "description": "Every spell in the compendium, by level, with search and class and level filters.",
     "eyebrow": "The grimoire",
     "lede": "SRD spells, the ones the community published and yours. Filter them by source, class or level; star your favorites.",
@@ -374,6 +362,7 @@
     "apply": "Filter",
     "clear": "Clear",
     "count": "{n} spells",
+    "countOne": "1 spell",
     "cantrips": "Cantrips",
     "emptyTitle": "No spell matches",
     "emptyText": "Try another name or remove a filter.",
@@ -392,7 +381,6 @@
     "star": "Add «{name}» to favorites",
     "unstar": "Remove «{name}» from favorites",
     "starCount": "{n} favorites",
-    "countOne": "1 feat",
     "starFailed": "The star couldn’t be saved. Try again.",
     "signInForOrigin": "Your favorites and your spells are saved to your account: sign in to see them."
   },
@@ -405,6 +393,7 @@
     "apply": "Filter",
     "clear": "Clear",
     "count": "{n} feats",
+    "countOne": "1 feat",
     "emptyTitle": "No feat matches",
     "emptyText": "Try another name or remove a filter.",
     "mine": "Yours",
@@ -422,7 +411,6 @@
     "star": "Add «{name}» to favorites",
     "unstar": "Remove «{name}» from favorites",
     "starCount": "{n} favorites",
-    "countOne": "1 entry",
     "starFailed": "The star couldn’t be saved. Try again.",
     "signInForOrigin": "Your favorites and your feats are saved to your account: sign in to see them."
   },
@@ -435,6 +423,7 @@
     "apply": "Filter",
     "clear": "Clear",
     "count": "{n} entries",
+    "countOne": "1 entry",
     "emptyTitle": "No entry matches",
     "emptyText": "Try another name or remove a filter.",
     "mine": "Yours",
@@ -503,7 +492,6 @@
     },
     "search": "Search by name",
     "sectionLabel": "Section",
-    "countOne": "1 item",
     "anySection": "All sections",
     "rarityLabel": "Rarity",
     "anyRarity": "All rarities",
@@ -516,6 +504,7 @@
     "apply": "Filter",
     "clear": "Clear",
     "count": "{n} items",
+    "countOne": "1 item",
     "emptyTitle": "No item matches",
     "emptyText": "Try another name or remove a filter.",
     "mine": "Yours",

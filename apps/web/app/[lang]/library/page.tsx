@@ -86,9 +86,9 @@ function ItemCard({ item, locale, dict: fullDict }: { item: LibraryItem; locale:
           <div className="flex w-full items-center justify-between gap-3">
             <span className="flex items-center gap-2.5">
               <span className="block size-9 text-ink">{kindIcon(item.kind)}</span>
-              <span className="eyebrow text-ink-soft">{dict.kinds[item.kind]}</span>
+              <span className="typed-label text-ink-soft">{dict.kinds[item.kind]}</span>
             </span>
-            {item.shared && <span className="eyebrow text-oxblood">{dict.shared}</span>}
+            {item.shared && <span className="typed-label text-oxblood">{dict.shared}</span>}
           </div>
           <CardTitle className="text-[28px]">
             <Link href={openHref} className="text-ink no-underline hover:text-oxblood">
@@ -96,7 +96,7 @@ function ItemCard({ item, locale, dict: fullDict }: { item: LibraryItem; locale:
             </Link>
           </CardTitle>
           <CardDescription>{describeItem(item, locale, fullDict)}</CardDescription>
-          <p className="mono-caps m-0 text-ink-soft">{dict.updated.replace("{date}", updated)}</p>
+          <p className="typed-label m-0 font-normal text-ink-soft">{dict.updated.replace("{date}", updated)}</p>
         </CardHeader>
         <CardFooter className="pt-4">
           <ItemActions
@@ -133,7 +133,6 @@ export default async function LibraryPage({ searchParams }: PageProps<"/[lang]/l
   return (
     <main className="ci-container pt-12">
       <div className="flex max-w-[60ch] flex-col items-start gap-3 pb-8">
-        <span className="eyebrow text-ink-soft">{dict.eyebrow}</span>
         <h1 className="display ci-h2">{dict.title}</h1>
         <p className="m-0 text-[19px] leading-snug text-pretty">{dict.lede}</p>
       </div>

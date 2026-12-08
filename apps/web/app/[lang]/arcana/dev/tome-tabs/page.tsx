@@ -71,7 +71,7 @@ export default async function TomeTabsDevPage({ searchParams }: PageProps<"/[lan
         below={<TomeTabs variant="row" label={translate(LABEL, locale)} sections={sections} current={FORGE_TAB_PATH[current]} locale={locale} />}
       />
       <section className="ci-container mt-9 flex flex-col items-start gap-4">
-        <h2 className="eyebrow m-0 text-ink-soft">{translate(ASIDE_TITLE, locale)}</h2>
+        <h2 className="typed-label m-0 text-ink-soft">{translate(ASIDE_TITLE, locale)}</h2>
         <ArcanaTabs current="spells" />
       </section>
     </main>

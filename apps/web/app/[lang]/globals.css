@@ -11,10 +11,11 @@
 }
 
 @layer base {
+  /* `clip` y no `hidden`: recorta el desborde horizontal sin crear un contenedor de scroll, que rompería los
+     `position: sticky` (la columna fija de las tablas de la Forja). */
   html,
   body {
-    max-width: 100vw;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 
@@ -59,7 +60,7 @@
     margin: 6px 4px 12px;
     padding: 16px 20px 18px;
     rotate: -1.2deg;
-    color: #3a2a17;
+    color: var(--papyrus-ink);
     font-size: 21px;
     font-weight: 500;
     line-height: 1.15;
@@ -78,10 +79,10 @@
   /* Papiro: fibras horizontales y verticales cruzadas sobre un tono más dorado que el pergamino. */
   .ci-papyrus__paper::before {
     background:
-      repeating-linear-gradient(0deg, rgba(120, 88, 40, 0.1) 0 1px, transparent 1px 5px),
-      repeating-linear-gradient(90deg, rgba(120, 88, 40, 0.035) 0 2px, transparent 2px 17px),
-      radial-gradient(ellipse at 30% 40%, #efdcab 0%, #e3c98f 70%, #d6b97a 100%);
-    box-shadow: inset 0 0 18px rgba(120, 80, 30, 0.45);
+      repeating-linear-gradient(0deg, color-mix(in srgb, var(--papyrus-fiber) 10%, transparent) 0 1px, transparent 1px 5px),
+      repeating-linear-gradient(90deg, color-mix(in srgb, var(--papyrus-fiber) 4%, transparent) 0 2px, transparent 2px 17px),
+      radial-gradient(ellipse at 30% 40%, var(--papyrus-light) 0%, var(--papyrus) 70%, var(--papyrus-dark) 100%);
+    box-shadow: inset 0 0 18px color-mix(in srgb, var(--papyrus-fiber) 45%, transparent);
   }
 
   /* ── Chips de tono del generador ────────────────────────── */
@@ -137,9 +138,14 @@
   }
   /* Tilde antes del texto en los elegidos: se distinguen también sin depender del color. */
   .ci-chip[aria-pressed="true"]::before {
-    /* Texto alternativo vacío: el lector de pantalla ya anuncia aria-pressed. */
-    content: "✓" / "";
-    font-size: 13px;
+    /* Un tilde dibujado (máscara SVG), no un glifo: toma el color del texto. El lector de pantalla ya anuncia
+       aria-pressed. */
+    content: "";
+    width: 12px;
+    height: 12px;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+      center / contain no-repeat;
   }
   .ci-chip:disabled {
     cursor: not-allowed;
@@ -162,7 +168,11 @@
     text-transform: uppercase;
   }
   .ci-h3-large {
-    font-size: clamp(44px, 5.4vw, 76px);
+    min-width: 0;
+    /* El mínimo deja entrar un nombre de once letras («Lamplighter») en un móvil de 360px
+       sin partirlo; overflow-wrap queda de red para nombres todavía más largos. */
+    font-size: clamp(36px, 5.4vw, 76px);
+    overflow-wrap: break-word;
     line-height: 1;
     letter-spacing: -0.01em;
     text-transform: uppercase;
@@ -176,9 +186,10 @@
     grid-template-columns: auto 1fr auto;
     grid-template-areas: "brand nav actions";
     align-items: center;
-    gap: 6px 22px;
+    gap: 4px 32px;
     min-height: 72px;
-    padding: 10px 26px;
+    /* Sin relleno a los costados: la cabecera cae sobre los mismos bordes que el contenido de la página. */
+    padding: 10px 0;
   }
   .ci-header__bar .ci-brand {
     grid-area: brand;
@@ -190,7 +201,9 @@
   .ci-header__actions {
     grid-area: actions;
     display: flex;
-    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 16px;
   }
   /* `HeaderBar` mide si el menú entra (depende del idioma) y pone data-layout="stacked" si no entra.
      Antes de hidratar no hay data-layout: se usa el ancho de la ventana como aproximación. */
@@ -201,10 +214,13 @@
   .ci-header__bar[data-layout="stacked"] .ci-header__actions {
     justify-self: end;
   }
+  /* En su propia fila el menú arranca debajo de la marca, no debajo del sello (que cuelga a la izquierda). */
   .ci-header__bar[data-layout="stacked"] .ci-nav {
     justify-content: flex-start;
+    margin-left: var(--seal-clearance);
   }
-  @media (max-width: 1240px) {
+  /* 1480px: el ancho al que marca + menú + botones dejan de entrar en una fila (en español). */
+  @media (max-width: 1480px) {
     .ci-header__bar:not([data-layout]) {
       grid-template-columns: auto 1fr;
       grid-template-areas: "brand actions" "nav nav";
@@ -214,17 +230,23 @@
     }
     .ci-header__bar:not([data-layout]) .ci-nav {
       justify-content: flex-start;
+      margin-left: var(--seal-clearance);
     }
   }
+  /* Teléfono: una columna. El sello es más chico y cuelga debajo de todo: la fila deja ese lugar libre abajo. */
   @media (max-width: 620px) {
     .ci-header__bar,
     .ci-header__bar[data-layout] {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       grid-template-areas: "brand" "actions" "nav";
     }
     .ci-header__bar .ci-header__actions,
     .ci-header__bar[data-layout] .ci-header__actions {
       justify-self: start;
+    }
+    .ci-header__bar .ci-nav,
+    .ci-header__bar[data-layout] .ci-nav {
+      margin-left: 0;
     }
   }
   /* Cabecera sobre la banda marrón: se invierten los tokens para que todo lo de adentro
@@ -234,13 +256,15 @@
     --paper: transparent;
     --background: transparent;
     --foreground: var(--cream);
-    --border: rgba(248, 241, 223, 0.7);
-    --input: rgba(248, 241, 223, 0.7);
+    --border: color-mix(in srgb, var(--cream) 70%, transparent);
+    --input: color-mix(in srgb, var(--cream) 70%, transparent);
     --ring: var(--cream);
     --primary: var(--oxblood);
     --primary-foreground: var(--cream);
-    --accent: rgba(248, 241, 223, 0.12);
+    --accent: color-mix(in srgb, var(--cream) 12%, transparent);
     --accent-foreground: var(--cream);
+    /* El oxblood no se lee sobre el marrón: el hover del menú va en crema, con subrayado. */
+    --link-hover: var(--cream);
   }
   .ci-header--dark .ci-brand img {
     filter: invert(94%) sepia(12%) saturate(300%);
@@ -278,9 +302,14 @@
     gap: 22px;
   }
   .ci-hero__title {
+    min-width: 0;
     font-size: clamp(40px, 5.4vw, 84px);
-    line-height: 0.94;
+    /* 1 como mínimo: en mayúsculas, con menos interlineado los renglones se tocan cuando el título se parte. */
+    line-height: 1;
     letter-spacing: -0.012em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    overflow-wrap: break-word;
   }
   .ci-hero__lede {
     max-width: 44ch;
@@ -291,9 +320,9 @@
   /* Columna derecha: la hoja de muestra encima de la rosa de los vientos, que asoma detrás. */
   .ci-hero__art {
     position: relative;
-    flex: 1 1 520px;
+    flex: 1 1 420px;
     min-width: 0;
-    max-width: 780px;
+    max-width: 560px;
     margin: 0 auto;
   }
   .ci-hero__compass {
@@ -308,23 +337,25 @@
   .ci-sample {
     position: relative;
     isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     margin: 0;
-    padding: 22px 28px 28px;
+    padding: 24px 32px 32px;
     transform: rotate(-1deg);
   }
   /* Sombra más honda que el resto de los papeles: es el que más "levanta". */
   .ci-sample__paper {
     z-index: -1;
-    filter: drop-shadow(0 18px 22px rgba(58, 40, 16, 0.32)) drop-shadow(0 3px 5px rgba(58, 40, 16, 0.22));
+    filter: drop-shadow(0 18px 22px color-mix(in srgb, var(--shade) 32%, transparent))
+      drop-shadow(0 3px 5px color-mix(in srgb, var(--shade) 22%, transparent));
   }
   .ci-sample__caption {
     display: flex;
     align-items: center;
     gap: 14px;
-    margin-bottom: 16px;
+    margin-bottom: 8px;
     color: var(--ink-medium);
-    font-size: 11px;
-    letter-spacing: 0.3em;
   }
   .ci-sample__caption::before,
   .ci-sample__caption::after {
@@ -332,44 +363,25 @@
     flex: 1;
     border-top: 1px solid var(--ink-soft);
   }
-  .ci-sample__top {
-    display: flex;
-    gap: 18px;
-  }
-  .ci-sample__portrait {
-    flex: 0 0 38%;
-    aspect-ratio: 4 / 5;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    padding-bottom: 12px;
-    color: var(--ink-soft);
-    font-size: 10px;
-  }
-  .ci-sample__identity {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
   .ci-sample__name {
+    margin: 0;
     padding-bottom: 6px;
     border-bottom: 1px solid var(--ink-soft);
     font-family: var(--font-display);
     font-style: italic;
-    font-size: clamp(24px, 2.6vw, 34px);
+    font-size: clamp(28px, 3vw, 40px);
     line-height: 1.1;
   }
   .ci-sample__subtitle {
+    margin: 0;
     font-style: italic;
-    font-size: 17px;
+    font-size: 19px;
     color: var(--ink-medium);
   }
   .ci-sample__scores {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    margin-top: auto;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin: 12px 0 0;
     border: 1px solid var(--ink-soft);
   }
   .ci-sample__scores > div {
@@ -383,54 +395,33 @@
     padding: 4px 0;
     border-bottom: 1px solid var(--ink-soft);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
   }
   .ci-sample__scores dd {
     margin: 0;
-    padding: 6px 0;
+    padding: 8px 0;
     font-family: var(--font-display);
     font-style: italic;
-    font-size: 20px;
+    font-size: clamp(20px, 2vw, 26px);
   }
-  .ci-sample__bottom {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin-top: 18px;
-    padding-top: 10px;
-    border-top: 1px solid var(--ink-soft);
+  .ci-sample__gear {
+    margin-top: 12px;
   }
-  .ci-sample__bottom .eyebrow {
-    font-size: 10px;
-    letter-spacing: 0.24em;
-    margin-bottom: 8px;
+  .ci-sample__gear > p {
+    margin: 0 0 4px;
+    color: var(--ink-medium);
   }
-  .ci-sample__scribbles,
   .ci-sample__list {
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  /* Renglones a mano alzada: líneas onduladas en lugar de texto. */
-  .ci-sample__scribbles li {
-    height: 22px;
-    border-bottom: 1px solid rgba(92, 74, 51, 0.4);
-    background: radial-gradient(circle at 4px 12px, var(--ink-soft) 2px, transparent 2.5px),
-      repeating-linear-gradient(90deg, transparent 0 14px, rgba(92, 74, 51, 0.45) 14px 30px, transparent 30px 34px);
-    background-size: auto, 100% 1px;
-    background-position: 0 0, 16px 12px;
-    background-repeat: no-repeat;
-  }
   .ci-sample__list li {
-    padding: 2px 0;
-    border-bottom: 1px solid rgba(92, 74, 51, 0.4);
+    padding: 4px 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink-soft) 40%, transparent);
     font-family: var(--font-display);
     font-style: italic;
-    font-size: 16px;
-  }
-  .ci-sample__list li::before {
-    content: "·";
-    margin-right: 8px;
+    font-size: 17px;
   }
 
   /* ── Sello del logo sobre el borde roto de la cabecera ─────────── */
@@ -445,27 +436,42 @@
     height: 128px;
     border-radius: 50%;
     background: var(--parchment);
-    border: 1px solid #5c4a33;
-    outline: 1px solid #5c4a33;
+    border: 1px solid var(--ink-soft);
+    outline: 1px solid var(--ink-soft);
     outline-offset: -8px;
-    box-shadow: 0 8px 14px rgba(30, 20, 8, 0.35), 0 2px 4px rgba(30, 20, 8, 0.25);
+    box-shadow:
+      0 8px 14px color-mix(in srgb, var(--shade-deep) 35%, transparent),
+      0 2px 4px color-mix(in srgb, var(--shade-deep) 25%, transparent);
   }
   /* El sello cuelga debajo de la marca: le deja aire para que no la tape. */
   .ci-header--dark .ci-header__bar {
     padding-bottom: 18px;
   }
-  /* El nombre arranca a la derecha del sello. */
+  /* El nombre (y el menú, cuando baja a su fila) arrancan a la derecha del sello: su ancho más 18px de aire. */
+  .ci-header--dark {
+    --seal-clearance: 146px;
+  }
   .ci-header--dark .ci-brand {
-    margin-left: 120px;
+    margin-left: var(--seal-clearance);
   }
-  .ci-palette {
-    display: flex;
-    width: 110px;
-    height: 34px;
-    border: 1px solid var(--ink);
-  }
-  .ci-palette > span {
-    flex: 1;
+  @media (max-width: 620px) {
+    .ci-seal {
+      bottom: -64px;
+      width: 96px;
+      height: 96px;
+      outline-offset: -6px;
+    }
+    .ci-seal img {
+      width: 64px;
+      height: auto;
+    }
+    .ci-header--dark .ci-brand {
+      margin-left: 0;
+    }
+    /* El sello tapa los 32px de abajo de la fila: el menú termina antes. */
+    .ci-header--dark .ci-header__bar {
+      padding-bottom: 44px;
+    }
   }
 
   /* ── Encabezado de sección ─────────────────────────────────── */
@@ -480,118 +486,191 @@
   }
 
   /* ── Tomos ─────────────────────────────────────────── */
-  /* El tomo principal ocupa la columna izquierda y los otros cuatro van en 2×2 a su lado. */
+  /* El tomo principal a la izquierda, en su hoja de papel; los demás, a la derecha, como el índice de un libro. */
   .ci-tomes {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) repeat(2, minmax(0, 1fr));
-    gap: 28px;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: 36px clamp(32px, 4.5vw, 72px);
     margin-top: 36px;
   }
-  .ci-tomes__featured {
-    grid-row: span 2;
-  }
-  @media (max-width: 1000px) {
+  @media (max-width: 900px) {
     .ci-tomes {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .ci-tomes__featured {
-      grid-column: 1 / -1;
-      grid-row: auto;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
-  @media (max-width: 620px) {
-    .ci-tomes {
-      grid-template-columns: 1fr;
+  /* El tomo principal se levanta del pergamino más que el resto de los papeles. */
+  .ci-tome-featured [data-slot="card-surface"] {
+    filter: drop-shadow(0 12px 16px color-mix(in srgb, var(--shade) 30%, transparent))
+      drop-shadow(0 2px 4px color-mix(in srgb, var(--shade) 20%, transparent));
+  }
+
+  /* Índice: ícono, nombre, línea de puntos y de qué trata. Toda la fila es el link. */
+  .ci-index {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ci-index__row {
+    display: grid;
+    grid-template-columns: 40px auto minmax(24px, 1fr) auto;
+    align-items: baseline;
+    column-gap: 16px;
+    padding: 20px 8px;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink-soft) 45%, transparent);
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease;
+  }
+  .ci-index li:first-child .ci-index__row {
+    padding-top: 8px;
+  }
+  .ci-index__icon {
+    align-self: center;
+    width: 40px;
+    height: 40px;
+    transition: translate 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .ci-index__name {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(24px, 2.3vw, 34px);
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  /* Vacío: en una grilla alineada a la línea base, su borde de abajo cae justo sobre el renglón. */
+  .ci-index__leader {
+    border-bottom: 1px dotted var(--ink-soft);
+  }
+  .ci-index__about {
+    max-width: 34ch;
+    color: var(--ink-medium);
+    font-size: 19px;
+    line-height: 1.3;
+    text-align: right;
+    text-wrap: pretty;
+  }
+  .ci-index__row:hover {
+    background-color: color-mix(in srgb, var(--paper) 55%, transparent);
+    color: var(--oxblood);
+  }
+  .ci-index__row:hover .ci-index__icon {
+    translate: 4px 0;
+  }
+  .ci-index__row:active {
+    background-color: color-mix(in srgb, var(--paper) 85%, transparent);
+  }
+  @media (max-width: 700px) {
+    .ci-index__row {
+      grid-template-columns: 40px minmax(0, 1fr);
+      row-gap: 2px;
+      padding-inline: 0;
     }
-  }
-  .ci-tome__arrow {
-    font-family: var(--font-serif);
-    font-size: 0.8em;
-    transition: transform 160ms ease;
-  }
-  .ci-tome:hover .ci-tome__arrow {
-    transform: translateX(4px);
-  }
-  /* El tomo principal también se levanta del pergamino. */
-  .ci-tome-featured[data-slot="card-surface"],
-  .ci-tomes__featured [data-slot="card-surface"] {
-    filter: drop-shadow(0 12px 16px rgba(58, 40, 16, 0.3)) drop-shadow(0 2px 4px rgba(58, 40, 16, 0.2));
-  }
-  /* Cada tarjeta de tomo va levemente girada (--tilt) y se endereza al pasar el mouse. */
-  .ci-tome [data-slot="card-surface"] {
-    transform: rotate(var(--tilt, 0deg));
-    filter: drop-shadow(0 7px 10px rgba(58, 40, 16, 0.26));
-    transition: transform 160ms ease;
-  }
-  .ci-tome [data-slot="card-surface"]::before {
-    box-shadow: inset 0 0 26px rgba(133, 100, 48, 0.34);
-  }
-  .ci-tome:hover [data-slot="card-surface"] {
-    transform: rotate(0deg) translateY(-3px);
+    .ci-index__icon {
+      grid-row: span 2;
+    }
+    .ci-index__leader {
+      display: none;
+    }
+    .ci-index__about {
+      grid-column: 2;
+      max-width: none;
+      text-align: left;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
-    .ci-tome [data-slot="card-surface"] {
+    .ci-index__row,
+    .ci-index__icon,
+    .ci-chip {
       transition: none;
     }
   }
 
   /* ── Fichas del bestiario ─────────────────────────────────── */
-  .ci-entry__row {
+  /* Dos columnas sobre la aguada: a la izquierda quién es, a la derecha qué hace. */
+  .ci-entry {
     position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 32px 48px;
-    padding: 48px clamp(20px, 4.5vw, 56px) 32px;
+    display: grid;
+    /* La columna del nombre mide lo mismo que la del tomo principal (5 de 12), salvo que el nombre sea más largo
+       («Lamplighter» en inglés): ahí crece hasta que entre, en vez de encimarse con el texto. */
+    grid-template-columns: minmax(41.6%, max-content) minmax(0, 1fr);
+    align-items: start;
+    gap: 28px clamp(32px, 4.5vw, 72px);
+    padding: 48px clamp(20px, 4.5vw, 56px) 56px;
   }
-  .ci-entry__footer {
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;
+  .ci-entry--art {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: center;
-    gap: 20px 28px;
-    padding: 0 clamp(20px, 4.5vw, 56px) 44px;
+  }
+  /* Ficha con lámina: la ilustración va en el medio, entre quién es y qué hace, como en el viejo marco de la lámina.
+     Entre 861 y 1099px no entran tres columnas sin apretar el texto: la lámina baja debajo del nombre. */
+  .ci-entry--portrait {
+    grid-template-columns: max-content minmax(200px, 260px) minmax(0, 1fr);
+  }
+  @media (max-width: 1099px) {
+    .ci-entry--portrait {
+      grid-template-columns: minmax(41.6%, max-content) minmax(0, 1fr);
+    }
+    .ci-entry--portrait > .ci-entry__portrait {
+      grid-column: 1;
+      grid-row: 2;
+      width: min(240px, 100%);
+    }
+    /* El texto ocupa las dos filas: si no, la primera fila crece hasta su alto y la lámina arranca recién debajo. */
+    .ci-entry--portrait > :last-child {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+  }
+  .ci-entry__portrait {
+    margin: 0;
+    align-self: end;
+  }
+  .ci-entry__portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  @media (max-width: 860px) {
+    .ci-entry,
+    .ci-entry--art,
+    .ci-entry--portrait {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ci-entry--portrait > .ci-entry__portrait {
+      grid-row: auto;
+      justify-self: center;
+      width: min(220px, 60vw);
+    }
+    .ci-entry--portrait > :last-child {
+      grid-column: auto;
+      grid-row: auto;
+    }
+  }
+  .ci-entry__tags {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--ink-medium);
+  }
+  .ci-entry__lead {
+    max-width: 40ch;
+    margin: 0;
+    font-size: clamp(22px, 1.8vw, 26px);
+    line-height: 1.35;
+    text-wrap: pretty;
   }
   .ci-entry__note {
-    flex: 1 1 320px;
-    max-width: 60ch;
+    max-width: 58ch;
+    margin: 0;
+    color: var(--ink-medium);
     font-size: 19px;
     line-height: 1.5;
     text-wrap: pretty;
-  }
-  .ci-hatched {
-    border: 1px solid var(--ink);
-    background-color: rgba(247, 241, 225, 0.84);
-    background-image: repeating-linear-gradient(135deg, rgba(92, 74, 51, 0.13) 0 1px, rgba(92, 74, 51, 0) 1px 10px);
-  }
-  .ci-plate {
-    flex: 0 0 auto;
-    margin: 0 auto;
-    width: 250px;
-    max-width: 100%;
-    height: 380px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    padding: 0 18px 22px;
-    border-style: dashed;
-    border-color: var(--ink-soft);
-    border-radius: 125px 125px 3px 3px;
-  }
-  .ci-plate figcaption {
-    padding: 4px 8px;
-    background: var(--paper);
-    color: var(--ink-soft);
-    text-align: center;
-    font-size: 11px;
-    letter-spacing: 0.14em;
-  }
-  .ci-thumbnails {
-    display: flex;
-    gap: 12px;
-  }
-  .ci-thumbnails > span {
-    width: 84px;
-    height: 84px;
   }
 
   /* ── Pie ─────────────────────────────────────────── */

@@ -18,8 +18,6 @@
     "notAffiliated": "Sem afiliação com a Wizards of the Coast; Dungeons & Dragons é marca registrada dela."
   },
   "tomes": {
-    "openTome": "Abrir tomo",
-    "featured": "Tomo principal",
     "generateWithAi": "Gerar com IA",
     "blankSheet": "Ficha em branco",
     "characters": {
@@ -54,18 +52,15 @@
     }
   },
   "home": {
-    "eyebrow": "Índice geral",
     "titleTop": "Compendios",
     "titleBottom": "Infinitos",
     "lede": "Crie o seu personagem e consulte os tomos durante a partida.",
     "createCharacter": "Criar personagem",
     "openTomes": "Explorar os tomos",
     "tomesTitle": "Os tomos",
-    "tomesEyebrow": "Cinco tomos, um compêndio",
     "bestiaryTitle": "Do bestiário",
     "allCreatures": "Ver todas as criaturas",
     "openEntry": "Abrir ficha",
-    "plate": "Ilustração da criatura",
     "lamplighter": {
       "name": "Faroleira",
       "tags": [
@@ -74,19 +69,19 @@
         "Ativa ao anoitecer"
       ],
       "description": "Acende os lampiões das encruzilhadas de que ninguém mais se lembra. Quem segue a sua luz sempre chega, ainda que não aonde queria.",
-      "note": "Não ataca se for cumprimentada pelo seu ofício. Aceita óleo, pavio ou uma história em troca de apontar o caminho; mente uma vez para cada viajante, e nunca avisa quando."
+      "note": "Não ataca se for cumprimentada pelo seu ofício. Aceita óleo, pavio ou uma história em troca de apontar o caminho; mente uma vez para cada viajante, e nunca avisa quando.",
+      "portraitAlt": "A Faroleira: mulher de capa esfarrapada que ergue uma lanterna acesa"
     },
     "ashwalker": {
       "name": "Cinzento",
-      "tag": "Fera maior · Salinas",
+      "tag": "Fera maior, salinas",
       "description": "Caminha sobre o sal sem deixar rastro. As caravanas deixam água doce nos marcos de pedra para que ele não as siga.",
       "note": "Enxerga pelo tremor do chão, não pelos olhos. Para ele, quem fica parado é parte da paisagem."
     },
     "sample": {
       "caption": "Ficha de personagem",
-      "portrait": "Retrato",
       "name": "Elia do Freixo",
-      "subtitle": "Patrulheira · Nível 3",
+      "subtitle": "Patrulheira, nível 3",
       "abilities": [
         "FOR",
         "DES",
@@ -95,7 +90,6 @@
         "SAB",
         "CAR"
       ],
-      "traits": "Traços",
       "gear": "Equipamento",
       "items": [
         "Arco longo",
@@ -105,7 +99,6 @@
     }
   },
   "tome": {
-    "eyebrow": "Tomo",
     "comingSoon": "Em preparação",
     "comingSoonText": "Este tomo ainda está sendo escrito. Aqui você vai poder criar e guardar:",
     "back": "Voltar aos tomos"
@@ -134,7 +127,6 @@
   "characters": {
     "title": "Personagens",
     "description": "Gere personagens para a sua mesa de RPG, com a ficha de personagem completa.",
-    "eyebrow": "Tomo principal",
     "lede": "Personagens de qualquer classe para a sua mesa: descreva quem você precisa e o compêndio completa a ficha. Você também pode preenchê-la à mão.",
     "blankSheet": "Ficha em branco",
     "save": "Salvar",
@@ -143,7 +135,6 @@
     "viewInLibrary": "Ver na sua biblioteca",
     "generateWithAi": "Gerar com IA",
     "drawer": {
-      "eyebrow": "Gerador",
       "title": "Novo personagem",
       "description": "Conte quem você procura. O que ficar em “A IA decide” é inventado.",
       "keepTitle": "O que já está na ficha fica.",
@@ -221,7 +212,6 @@
   "library": {
     "title": "Biblioteca",
     "description": "Tudo o que você salvou no compêndio, pronto para abrir, editar ou compartilhar.",
-    "eyebrow": "Sua coleção",
     "lede": "O que você salvou no compêndio: abra para continuar editando ou compartilhe um link com a sua mesa.",
     "emptyTitle": "Você ainda não salvou nada",
     "emptyText": "Crie um personagem e aperte «Salvar»: ele vai aparecer aqui.",
@@ -253,7 +243,6 @@
     "retry": "Tentar de novo"
   },
   "shared": {
-    "eyebrow": "Ficha compartilhada",
     "description": "Uma ficha de personagem compartilhada do Compendios Infinitos.",
     "readOnly": "Somente leitura: esta ficha é de outra pessoa.",
     "cta": "Crie seu próprio personagem"
@@ -361,7 +350,6 @@
   },
   "spells": {
     "title": "Magias",
-    "countOne": "1 magia",
     "description": "Todas as magias do compêndio, por nível, com busca e filtros por classe e nível.",
     "eyebrow": "O grimório",
     "lede": "As magias da SRD, as que a comunidade publicou e as suas. Filtre por origem, classe ou nível; marque suas favoritas com a estrela.",
@@ -374,6 +362,7 @@
     "apply": "Filtrar",
     "clear": "Limpar",
     "count": "{n} magias",
+    "countOne": "1 magia",
     "cantrips": "Truques",
     "emptyTitle": "Nenhuma magia corresponde",
     "emptyText": "Tente outro nome ou tire algum filtro.",
@@ -392,7 +381,6 @@
     "star": "Marcar «{name}» como favorita",
     "unstar": "Tirar «{name}» das favoritas",
     "starCount": "{n} favoritos",
-    "countOne": "1 talento",
     "starFailed": "Não foi possível salvar a estrela. Tente de novo.",
     "signInForOrigin": "Suas favoritas e suas magias ficam na sua conta: entre para vê-las."
   },
@@ -405,6 +393,7 @@
     "apply": "Filtrar",
     "clear": "Limpar",
     "count": "{n} talentos",
+    "countOne": "1 talento",
     "emptyTitle": "Nenhum talento corresponde",
     "emptyText": "Tente outro nome ou tire algum filtro.",
     "mine": "Seu",
@@ -422,7 +411,6 @@
     "star": "Marcar «{name}» como favorito",
     "unstar": "Tirar «{name}» dos favoritos",
     "starCount": "{n} favoritos",
-    "countOne": "1 entrada",
     "starFailed": "Não foi possível salvar a estrela. Tente de novo.",
     "signInForOrigin": "Seus favoritos e seus talentos ficam na sua conta: entre para vê-los."
   },
@@ -435,6 +423,7 @@
     "apply": "Filtrar",
     "clear": "Limpar",
     "count": "{n} entradas",
+    "countOne": "1 entrada",
     "emptyTitle": "Nenhuma entrada corresponde",
     "emptyText": "Tente outro nome ou tire algum filtro.",
     "mine": "Sua",
@@ -503,7 +492,6 @@
     },
     "search": "Buscar por nome",
     "sectionLabel": "Seção",
-    "countOne": "1 item",
     "anySection": "Todas as seções",
     "rarityLabel": "Raridade",
     "anyRarity": "Todas as raridades",
@@ -516,6 +504,7 @@
     "apply": "Filtrar",
     "clear": "Limpar",
     "count": "{n} itens",
+    "countOne": "1 item",
     "emptyTitle": "Nenhum item corresponde",
     "emptyText": "Tente outro nome ou tire algum filtro.",
     "mine": "Seu",

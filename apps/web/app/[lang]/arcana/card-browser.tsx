@@ -253,11 +253,11 @@ function CardTable({
         </colgroup>
         <thead>
           <tr className="border-b border-ink/40">
-            <th scope="col" className={`eyebrow py-2 pr-4 text-[11px] font-normal ${pinned}`}>
+            <th scope="col" className={`typed-label py-2 pr-4 text-left font-normal ${pinned}`}>
               {columns.name}
             </th>
             {columns.cells.map((label) => (
-              <th key={label} scope="col" className="eyebrow py-2 pr-4 text-[11px] font-normal">
+              <th key={label} scope="col" className="typed-label py-2 pr-4 text-left font-normal">
                 {label}
               </th>
             ))}
@@ -310,8 +310,8 @@ function CardName({ row, labels, onOpen }: { row: CardRow; labels: BrowserLabels
       className="flex min-w-0 flex-1 items-baseline gap-2 py-2 text-left hover:text-oxblood focus-visible:text-oxblood"
     >
       <span className="text-[19px]">{row.name}</span>
-      {row.mine && <span className="eyebrow text-[11px] text-oxblood">{labels.mine}</span>}
-      {!row.mine && row.published && <span className="eyebrow text-[11px] text-sepia">{labels.community}</span>}
+      {row.mine && <span className="typed-label text-[12px] text-oxblood">{labels.mine}</span>}
+      {!row.mine && row.published && <span className="typed-label text-[12px] text-sepia">{labels.community}</span>}
       {row.detail && !row.cells && <span className="ml-auto shrink-0 text-[14px] text-ink-soft">{row.detail}</span>}
     </button>
   );

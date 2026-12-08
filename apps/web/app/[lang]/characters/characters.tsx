@@ -381,11 +381,10 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
     <>
       <div className="ci-container flex flex-wrap items-end justify-between gap-x-8 gap-y-5 pt-12 pb-8">
         <div className="flex max-w-[60ch] flex-col items-start gap-3">
-          <span className="eyebrow text-ink-soft">{dict.eyebrow}</span>
           <h1 className="display ci-h2">{dict.title}</h1>
           <p className="m-0 text-[19px] leading-snug text-pretty">{dict.lede}</p>
           {/* Mientras genera, en qué anda; después, el resumen del personaje. */}
-          <p role="status" className="eyebrow m-0 min-h-[1lh] text-oxblood">
+          <p role="status" className="typed-label m-0 min-h-[1lh] text-oxblood">
             {stage ? dict.drawer.stages[stage] : summary}
           </p>
           <div className="flex min-h-[1lh] flex-wrap items-baseline gap-x-2">
@@ -458,7 +457,6 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="right">
           <SheetHeader>
-            <span className="eyebrow text-ink-soft">{dict.drawer.eyebrow}</span>
             <SheetTitle>{dict.drawer.title}</SheetTitle>
             <SheetDescription>{dict.drawer.description}</SheetDescription>
           </SheetHeader>
@@ -532,7 +530,7 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, signe
 
             <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
               {/* Mismo estilo que <Label>, pero como leyenda del grupo de botones. */}
-              <legend className="mb-2 p-0 font-mono text-[12px] leading-none font-bold tracking-[0.16em] text-ink-medium uppercase">
+              <legend className="typed-label mb-2 p-0 leading-none text-ink-medium">
                 {dict.drawer.tone}
               </legend>
               <p className="m-0 text-[15px] text-ink-soft">{dict.drawer.toneHint}</p>

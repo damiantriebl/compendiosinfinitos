@@ -9,8 +9,6 @@ export type TomeId = "characters" | "forge" | "herbarium" | "arcana" | "feats" |
  */
 export interface Tome {
   id: TomeId;
-  /** Leve giro de la tarjeta, para que no parezcan alineadas a máquina. */
-  tilt: string;
   icon: ReactNode;
   /** El tomo principal del compendio: va primero y con más presencia. */
   featured?: boolean;
@@ -36,7 +34,6 @@ export const ICON_STROKE = {
 export const TOMES: Tome[] = [
   {
     id: "characters",
-    tilt: "-0.5deg",
     featured: true,
     hasOwnPage: true,
     icon: (
@@ -49,7 +46,6 @@ export const TOMES: Tome[] = [
   },
   {
     id: "forge",
-    tilt: "-0.7deg",
     // Cinco pestañas, una por categoría (`docs/specs/forge.md`): `app/[lang]/forge/forge-page.tsx`.
     hasOwnPage: true,
     icon: (
@@ -62,7 +58,6 @@ export const TOMES: Tome[] = [
   },
   {
     id: "herbarium",
-    tilt: "0.5deg",
     // Es una pestaña de Arcana: su página redirige ahí (`docs/specs/herbarium.md`).
     hasOwnPage: true,
     icon: (
@@ -76,7 +71,6 @@ export const TOMES: Tome[] = [
   },
   {
     id: "arcana",
-    tilt: "-0.4deg",
     // Tarjetas de conjuros del usuario (`docs/specs/user-cards.md`).
     hasOwnPage: true,
     icon: (
@@ -89,7 +83,6 @@ export const TOMES: Tome[] = [
   },
   {
     id: "feats",
-    tilt: "0.6deg",
     // Tarjetas de dotes del usuario (`docs/specs/user-cards.md`).
     hasOwnPage: true,
     icon: (
@@ -101,7 +94,6 @@ export const TOMES: Tome[] = [
   },
   {
     id: "bestiary",
-    tilt: "0.8deg",
     icon: (
       <svg aria-hidden="true" {...ICON_STROKE}>
         <path d="M3 26C11 14 37 14 45 26C37 38 11 38 3 26Z" />

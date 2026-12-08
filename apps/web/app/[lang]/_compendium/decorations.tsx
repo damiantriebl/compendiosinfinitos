@@ -9,7 +9,7 @@ export function Texture({ layer }: { layer: "stains" | "grain" }) {
     <svg aria-hidden="true" className={`ci-layer ${stains ? "ci-layer--back" : "ci-layer--grain"}`}>
       <defs>
         <pattern id={id} width={size} height={size} patternUnits="userSpaceOnUse">
-          <rect width={size} height={size} fill="#3d2b17" fillOpacity={0.001} filter={`url(#${stains ? "ci-stain" : "ci-grain"})`} />
+          <rect width={size} height={size} fill="var(--ink-medium)" fillOpacity={0.001} filter={`url(#${stains ? "ci-stain" : "ci-grain"})`} />
         </pattern>
       </defs>
       <rect width="100%" height="100%" fill={`url(#${id})`} opacity={stains ? 0.55 : 1} />
@@ -45,7 +45,7 @@ export function WavyRule({ className }: { className?: string }) {
       viewBox="0 0 400 16"
       preserveAspectRatio="none"
       fill="none"
-      stroke="#6b5a3e"
+      stroke="var(--sepia)"
       strokeWidth={1}
       className={`block h-3.5 w-full shrink-0 opacity-70 ${className ?? ""}`}
     >
@@ -64,7 +64,7 @@ export function Waves({ style, className }: { style?: CSSProperties; className?:
       viewBox="0 0 1440 240"
       preserveAspectRatio="none"
       fill="none"
-      stroke="#6b5a3e"
+      stroke="var(--sepia)"
       strokeWidth={1}
       className={className ?? "ci-waves"}
       style={style}

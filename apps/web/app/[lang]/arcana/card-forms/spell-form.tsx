@@ -158,7 +158,7 @@ function SpellFields({ id, draft, setDraft, dict, locale }: CardFieldsProps<Spel
 
       <div className="flex flex-col gap-2">
         <Label htmlFor={`${id}-higher`}>
-          {dict.higherLevels} <span className="font-normal tracking-normal normal-case">({dict.optional})</span>
+          {dict.higherLevels} <span className="font-normal">({dict.optional})</span>
         </Label>
         <Textarea
           id={`${id}-higher`}
@@ -171,8 +171,8 @@ function SpellFields({ id, draft, setDraft, dict, locale }: CardFieldsProps<Spel
       </div>
 
       <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
-        <legend className="mb-2 p-0 font-mono text-[12px] leading-none font-bold tracking-[0.16em] text-ink-medium uppercase">
-          {dict.classes} <span className="font-normal tracking-normal normal-case">({dict.optional})</span>
+        <legend className="typed-label mb-2 p-0 leading-none text-ink-medium">
+          {dict.classes} <span className="font-normal">({dict.optional})</span>
         </legend>
         <div className="ci-chips">
           {SPELLCASTING_CLASSES.map((c) => (

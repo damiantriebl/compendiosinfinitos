@@ -559,7 +559,8 @@ Tokens: `--pergamino` → `--parchment` · `--papel` → `--paper` · `--aguada`
 `--tinta-media` → `--ink-medium` · `--tinta-suave` → `--ink-soft` · `--sepia` igual · `--acento` → `--oxblood` ·
 `--acento-hover` → `--oxblood-hover` · `--crema` → `--cream` (utilidades: `bg-paper`, `text-ink`, `text-oxblood`…).
 Fuentes de next/font: `--fuente-bodoni/garamond/courier` → `--typeface-bodoni/garamond/courier`.
-Utilidades propias: `rotulo` → `eyebrow` · `ficha-texto` → `mono-caps` · `display` igual.
+Utilidades propias: `rotulo` → `eyebrow` → `typed-label` · `ficha-texto` → `mono-caps` → `typed` · `display` igual. (Las dos primeras dejaron
+de ir en mayúsculas espaciadas: hoy son Courier en minúsculas, y ya no van como rótulo suelto arriba de un título.)
 `--container-compendio` → `--container-compendium`.
 
 `Card`: prop `superficie` → `surface` (`"torn" | "wash" | "plain"`), clases `superficie-rasgado/aguada` →

@@ -90,8 +90,9 @@ export function CardViewDialog({ target, load, onEdit, onDelete, onClose, locale
         {shown && (
           <article className="flex flex-col gap-5 px-[clamp(20px,4vw,36px)] pt-7 pb-6">
             <header className="flex flex-col gap-2 pr-10">
-              <p className="eyebrow m-0 text-[13px] text-oxblood">{loaded ? eyebrow(loaded, dict) : KIND_LABEL[shown.kind](dict)}</p>
               <DialogTitle className="text-[clamp(28px,5vw,40px)]">{title}</DialogTitle>
+              {/* La línea de tipo va debajo del nombre, como en el libro («Evocación de nivel 3»). */}
+              <p className="typed-label m-0 text-oxblood">{loaded ? typeLine(loaded, dict) : KIND_LABEL[shown.kind](dict)}</p>
             </header>
             <WavyRule />
             {body}
@@ -224,7 +225,7 @@ export function herbKindText(card: Pick<HerbCard, "category" | "poison_type">, d
  * «Nivel 3 · Evocación», «Truco · Ilusión», «Dote · General», «Herbolario · Veneno ingerido» o «Forja · Objeto
  * maravilloso, raro».
  */
-function eyebrow(viewed: ViewedCard, dict: CardsDict): string {
+function typeLine(viewed: ViewedCard, dict: CardsDict): string {
   switch (viewed.kind) {
     case "spell": {
       const { level, school } = viewed.card;

@@ -122,7 +122,7 @@ function CardForm<K extends CardKind>({ request, preset, locale, dict, onSaved, 
 
   return (
     <form action={() => submit({ input: spec.toInput(draft), invalid: spec.validate?.(draft, dict) ?? null })} className="flex flex-col gap-5 px-[clamp(20px,4vw,36px)] pt-7 pb-6">
-      <DialogTitle className="eyebrow m-0 pr-10 text-[13px] text-oxblood">{spec.title(dict, editing)}</DialogTitle>
+      <DialogTitle className="typed-label m-0 pr-10 font-mono text-[15px] normal-case text-oxblood">{spec.title(dict, editing)}</DialogTitle>
 
       <div className="flex flex-col gap-2">
         <Label htmlFor={`${id}-name`}>{dict.name}</Label>

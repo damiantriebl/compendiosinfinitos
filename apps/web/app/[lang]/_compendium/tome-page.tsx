@@ -44,10 +44,9 @@ export async function TomeHero({ id, lede, aside, below }: { id: Tome["id"]; led
   const text = dict.tomes[tome.id];
   const intro = (
     <>
-      <span className="eyebrow text-ink-soft">{dict.tome.eyebrow}</span>
-      <div className="flex flex-wrap items-center gap-5">
-        <span className="block size-18">{tome.icon}</span>
-        <h1 className="display ci-hero__title uppercase">{text.name}</h1>
+      <div className="flex min-w-0 flex-wrap items-center gap-5">
+        <span className="block size-18 shrink-0">{tome.icon}</span>
+        <h1 className="display ci-hero__title">{text.name}</h1>
       </div>
       <Separator className="max-w-140" />
       <p className="ci-hero__lede">{lede ?? text.description}</p>
@@ -55,18 +54,18 @@ export async function TomeHero({ id, lede, aside, below }: { id: Tome["id"]; led
   );
   return (
     <section className="relative z-1 mt-6">
+      {/* Las olas ocupan los 140px de abajo; el relleno inferior del contenido (pb-38) las deja libres de texto. */}
       <Waves style={{ bottom: 0, height: 160 }} />
       {aside ? (
-        <div className="ci-container grid items-center gap-x-12 gap-y-8 pt-14 pb-27.5 lg:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="ci-container grid items-center gap-x-12 gap-y-8 pt-14 pb-38 lg:grid-cols-[minmax(0,1fr)_auto]">
           <div className="flex min-w-0 flex-col items-start gap-4.5">{intro}</div>
           {aside}
-          {below && <div className="mb-8 min-w-0 lg:col-span-2">{below}</div>}
+          {below && <div className="min-w-0 lg:col-span-2">{below}</div>}
         </div>
       ) : (
-        <div className="ci-container flex flex-col items-start gap-4.5 pt-14 pb-27.5">
+        <div className="ci-container flex flex-col items-start gap-4.5 pt-14 pb-38">
           {intro}
-          {/* El margen de abajo la deja sobre las olas, no encima: las tarjetas son de papel a medias. */}
-          {below && <div className="mt-3.5 mb-8 w-full min-w-0">{below}</div>}
+          {below && <div className="mt-3.5 w-full min-w-0">{below}</div>}
         </div>
       )}
     </section>
@@ -86,7 +85,7 @@ export async function TomePage({ id }: { id: Tome["id"] }) {
         <Card surface="wash" className="mt-9">
           <CardContent className="px-[clamp(20px,4.5vw,56px)] py-12">
             <h2 className="display ci-h2">{dict.tome.comingSoon}</h2>
-            <p className="mono-caps max-w-[52ch]">
+            <p className="typed max-w-[52ch]">
               {dict.tome.comingSoonText} {text.contents.charAt(0).toLocaleLowerCase(locale) + text.contents.slice(1)}
             </p>
             <Link href={`${href(locale)}#tomes`} className={buttonVariants({ variant: "outline" })}>

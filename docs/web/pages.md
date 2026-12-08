@@ -41,11 +41,11 @@ Server Component. Exporta `generateMetadata` (sin `title`, así se usa el títul
 
 | Sección | Contenido |
 | --- | --- |
-| Hero | Paleta de colores decorativa, antetítulo, título "Compendios / Infinitos", `Separator`, bajada y dos botones: "Crear un personaje" (link a `href(locale, "/characters")` + `?generar` / `?generate` / `?gerar`, abre el generador) y "Abrir los tomos" (ancla `#tomes`). A la derecha, la rosa de los vientos (`CompassRose`, SVG en línea) y las líneas topográficas `Waves` |
-| Los tomos (`#tomes`) | `FeaturedTomeCard` con el tomo destacado (Personajes) y una grilla `ci-tomes` de `TomeCard` con los otros cuatro (`TOMES` de `_compendium/tomes.tsx`) |
-| Del bestiario | Dos fichas de muestra escritas en el diccionario (`home.lamplighter`, la Farolera, y `home.ashwalker`, el Cenizo) con láminas vacías (`Plate`, rayado `ci-hatched`), miniaturas y el SVG `SaltFlats`. Los links van a la página del Bestiario, que todavía está en preparación |
+| Hero | Título "Compendios / Infinitos" (dos renglones en redonda, sin rótulo arriba), `Separator`, bajada y dos acciones: "Crear personaje" (link a `href(locale, "/characters")` + `?generar` / `?generate` / `?gerar`, abre el generador) y "Explorar los tomos" (ancla `#tomes`). A la derecha, la hoja de muestra (`SampleSheet`: un personaje ya escrito, con sus puntajes y su equipo) sobre la rosa de los vientos (`CompassRose`, SVG en línea) y las líneas topográficas `Waves` |
+| Los tomos (`#tomes`) | A la izquierda, `FeaturedTomeCard` con el tomo destacado (Personajes); a la derecha, `TomeIndex` con los demás (`TOMES` de `_compendium/tomes.tsx`) como el índice de un libro: ícono, nombre, línea de puntos y descripción, con toda la fila como link. En pantallas angostas el índice baja debajo de la tarjeta |
+| Del bestiario | Dos fichas de muestra escritas en el diccionario (`home.lamplighter`, la Farolera, y `home.ashwalker`, el Cenizo) en dos columnas sobre la aguada: nombre y rasgos de un lado, descripción, nota y link del otro. La Farolera lleva su lámina (`public/lamplighter.webp`) entre los rasgos y el texto, con el fondo ya recortado (transparente) para que la figura quede dibujada sobre la aguada; entre 861 y 1099px baja debajo del nombre. El Cenizo lleva el dibujo `SaltFlats`. Los links van a la página del Bestiario, que todavía está en preparación |
 
-Componentes locales del archivo (no se exportan): `CompassRose`, `Palette`, `Thumbnails`, `Plate`, `SaltFlats`. Son decorativos y llevan `aria-hidden`.
+Componentes locales del archivo (no se exportan): `CompassRose`, `SampleSheet` y `SaltFlats`. Son decorativos y llevan `aria-hidden`.
 
 :::note Contenido de muestra
 Las dos criaturas de la portada son texto fijo del diccionario: todavía no hay datos de bestiario.
@@ -91,7 +91,7 @@ El buscador de conjuros ([spec](../specs/user-cards.md#comunidad-y-favoritos)). 
   «+ Nuevo conjuro» abre el `CardDialog`, que sin sesión invita a ingresar.
 - `?ver=spell-21` abre un conjuro para leerlo; `?editar=spell-1000003`, uno propio en el editor. Al cerrar se sacan
   de la URL y quedan los filtros. Un `?ver=feat-…` o `?editar=feat-…` (link viejo) redirige al tomo de Dotes.
-- El header tiene un link a esta página («Conjuros»), junto a «Biblioteca».
+- El header tiene un link a esta página («Conjuros»), junto a «Biblioteca», antes del selector de idioma.
 
 ## Dotes: `app/[lang]/feats/`
 
