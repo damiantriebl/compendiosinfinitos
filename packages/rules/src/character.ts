@@ -207,6 +207,19 @@ function classEntry(c: ClassLevel): ClassEntry {
   };
 }
 
+/**
+ * El arma propia de una fila de la hoja: el dado y el tipo de daño salen de la columna de daño, que escribe
+ * `toSheetValues` como «1d4+2 perforante» (el modificador se ignora: se recalcula), y las propiedades, de las notas.
+ * `undefined` si el daño no se puede leer.
+ */
+function customWeaponFromRow(name: string, damage: string | undefined, notes: string | undefined, locale: Locale): CustomWeaponPayload | undefined {
+  const m = /^\s*(\d{1,2}\s*d\s*\d{1,3})\s*(?:[+\-−]\s*\d+)?\s+(.+?)\s*$/i.exec(damage ?? "");
+  const dmg = m && findId(DAMAGE_TYPES, m[2], locale);
+  if (!m || !dmg) return undefined;
+  const props = (notes ?? "").split(",").flatMap((p) => findId(WEAPON_PROPERTIES, p.trim(), locale) ?? []);
+  return { name, dice: m[1]!.replace(/\s+/g, ""), dmg, ...(props.length ? { props } : {}) };
+}
+
 export class Character extends Creature {
   readonly name: string;
   /** Id de `SPECIES`, o el texto tal cual si la especie no está en la tabla. */
@@ -484,9 +497,14 @@ export class Character extends Creature {
       ? { cls: entries }
       : { cls: entries[0]?.id, lvl: entries[0]?.lvl ?? level, sub: s("subclass") && subclassIdOf(s("subclass"), locale) };
 
-    const weapons = Array.from({ length: WEAPON_ROWS }, (_, i) => s(`weapons_and_cantrips.${i + 1}.name`))
-      .filter((n): n is string => Boolean(n))
-      .map((n) => findId(WEAPONS, n, locale) ?? n);
+    // Un arma de la tabla vuelve como id. Una fuera de tabla se rearma con lo que la hoja muestra en su fila: el daño
+    // («1d4+2 perforante») y las propiedades en notas. Como texto suelto, la API la rechazaría (el esquema pide el arma
+    // entera); solo queda como texto si la fila no trae un daño que se pueda leer.
+    const weapons = Array.from({ length: WEAPON_ROWS }, (_, i) => `weapons_and_cantrips.${i + 1}`).flatMap((row) => {
+      const weaponName = s(`${row}.name`);
+      if (!weaponName) return [];
+      return [findId(WEAPONS, weaponName, locale) ?? customWeaponFromRow(weaponName, s(`${row}.damage_type`), s(`${row}.notes`), locale) ?? weaponName];
+    });
     const species = s("species");
     const split = (k: string) => asList(s(k));
     const featByName = idByName(catalog.feats);
