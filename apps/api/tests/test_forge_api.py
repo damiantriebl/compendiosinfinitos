@@ -487,6 +487,36 @@ def test_deleting_an_armor_card_moves_it_to_the_gear(client, seeded, valid_paylo
     assert _payload_after(client, other) == {**valid_payload, "armor": "chain_mail", "gear": [{"herb": card["id"]}]}
 
 
+def test_a_card_that_changes_category_moves_to_the_gear_as_a_ref(client, seeded, valid_payload):
+    armor, weapon = _create(client, "/forja", _armor()), _create(client, "/forja", _weapon())
+    created = _character(client, valid_payload, armor={"forge": armor["id"]}, weapons=[{"forge": weapon["id"]}], gear=["Cuerda"])
+    # Las dos pasan a ser objetos maravillosos: ya no dan CA ni ataque, pero siguen siendo las mismas tarjetas.
+    for card in (armor, weapon):
+        body = _magic(name=f"Maravilla {card['id']}", section="wondrous", attunement=False, attunement_by=None)
+        assert client.put(f"/forja/{card['id']}", json=body).status_code == 200
+
+    payload = _payload_after(client, created)
+    assert "armor" not in payload and "weapons" not in payload
+    assert payload["gear"] == ["Cuerda", {"forge": armor["id"]}, {"forge": weapon["id"]}]
+
+
+def test_an_armor_card_turned_into_a_shield_moves_to_the_gear(client, seeded, valid_payload):
+    armor = _create(client, "/forja", _armor())
+    created = _character(client, valid_payload, armor={"forge": armor["id"]})
+    shield = {**_armor(), "section": "shield", "stats": {"ac": 2, "stealth_disadvantage": False}}
+    assert client.put(f"/forja/{armor['id']}", json=shield).status_code == 200
+    payload = _payload_after(client, created)
+    assert "armor" not in payload
+    assert payload["gear"] == [{"forge": armor["id"]}]
+
+
+def test_editing_a_card_that_is_still_worn_leaves_it_in_place(client, seeded, valid_payload):
+    armor = _create(client, "/forja", _armor())
+    created = _character(client, valid_payload, armor={"forge": armor["id"]})
+    assert client.put(f"/forja/{armor['id']}", json={**_armor(), "section": "heavy"}).status_code == 200
+    assert _payload_after(client, created)["armor"] == {"forge": armor["id"]}
+
+
 def test_deleting_a_herb_card_does_not_touch_forge_refs(client, seeded, valid_payload):
     from test_herbarium_api import _herb
 

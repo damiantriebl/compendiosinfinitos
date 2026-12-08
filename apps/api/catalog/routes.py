@@ -711,6 +711,10 @@ def _forge_columns(body: ForgeCardIn) -> dict[str, Any]:
     }
 
 
+# Las secciones de armadura que van puestas (`armor` del personaje); el escudo va aparte (`shield`).
+WORN_ARMOR_SECTIONS = ("light", "medium", "heavy")
+
+
 def _forge_weapon_inline(item: ForgeItem, name: str) -> dict[str, Any] | None:
     """La tarjeta como arma propia del payload (`{name, dice, dmg, props}`), para que siga con ataque calculado.
 
@@ -730,9 +734,10 @@ def _forge_weapon_inline(item: ForgeItem, name: str) -> dict[str, Any] | None:
     return inline
 
 
-def _move_to_gear_in_characters(session: Session, owner_id: uuid.UUID, field: str, ref: dict, name: str) -> None:
-    """Antes de borrar una tarjeta: en los personajes del dueño, `ref` sale de `field` y su nombre va al final del
-    equipo, como texto. `field` es una lista (`weapons`) o un valor solo (`armor`). No toca `updated_at`."""
+def _move_to_gear_in_characters(session: Session, owner_id: uuid.UUID, field: str, ref: dict, moved_as: str | dict) -> None:
+    """En los personajes del dueño, `ref` sale de `field` y va al final del equipo como `moved_as`: el nombre como texto
+    antes de borrar la tarjeta, o la misma referencia si la tarjeta sigue pero dejó de ser arma o armadura. `field` es
+    una lista (`weapons`) o un valor solo (`armor`). No toca `updated_at`."""
     payload = col(Character.payload)
     query = select(Character).where(
         Character.owner_id == owner_id, or_(payload[field].contains([ref]), payload.contains({field: ref}))
@@ -749,7 +754,7 @@ def _move_to_gear_in_characters(session: Session, owner_id: uuid.UUID, field: st
             moved = 1
         gear = character.payload.get("gear")
         # Un dict nuevo: SQLAlchemy no ve los cambios adentro de un JSONB.
-        character.payload = {**rest, "gear": [*(gear if isinstance(gear, list) else []), *[name] * moved]}
+        character.payload = {**rest, "gear": [*(gear if isinstance(gear, list) else []), *[moved_as] * moved]}
         session.add(character)
 
 
@@ -821,6 +826,13 @@ def replace_forge_item(item_id: int, body: ForgeCardIn, user: CurrentUser, sessi
     item.sqlmodel_update(
         {**_forge_columns(body), "published_at": _published_at(body.published, item.published_at), "updated_at": utc_now()}
     )
+    # Si dejó de ser arma, o armadura que se viste, en los personajes del dueño pasa al equipo: si no, el ataque o la
+    # CA se perderían sin aviso. Sigue siendo la misma tarjeta, así que va la referencia y no el nombre.
+    ref = {"forge": item_id}
+    if item.category != ForgeCategory.weapon:
+        _move_to_gear_in_characters(session, user.id, "weapons", ref, ref)
+    if item.category != ForgeCategory.armor or item.section not in WORN_ARMOR_SECTIONS:
+        _move_to_gear_in_characters(session, user.id, "armor", ref, ref)
     session.add(item)
     session.commit()
     session.refresh(item)

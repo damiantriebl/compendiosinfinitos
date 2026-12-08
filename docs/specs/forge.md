@@ -328,6 +328,10 @@ Las mismas formas que `/herbolario`, con la ruta `/forja`:
   - en `armor`, la armadura se saca y su nombre va al final de `gear` como texto.
 
   No se toca ningún `{ "herb": id }`, aunque tenga el mismo número.
+- **Editar una tarjeta en uso** que deja de ser arma (otra categoría) o armadura que se viste (otra categoría, o la
+  sección pasa a escudo): en los personajes del dueño, su `{ "forge": id }` sale de `weapons` o de `armor` y va al
+  final de `gear`. Sigue siendo la misma tarjeta, así que va la referencia y no el nombre. Sin esto, el ataque o la CA
+  se perderían sin aviso.
 - **El catálogo de un personaje:** `catalog_for` (`apps/api/catalog/lookup.py`) suma
   `forge: {id: {name, category, section, stats}}`.
   - Junta las referencias `{ "forge": id }` de `gear`, `weapons` y `armor`, vistas por el dueño.
@@ -491,6 +495,7 @@ En `characters.tsx`:
   - `stats` inválido por categoría (422);
   - borrar en uso: `gear` pasa a texto, `weapons` a un arma propia y `armor` sale al equipo, sin tocar un
     `{ "herb": id }` con el mismo número;
+  - editar en uso: lo que deja de ser arma o armadura puesta va al equipo como referencia;
   - `catalog_for` con `weapons` y `armor`.
 - **Reglas (Vitest):**
   - el equipo con `{ herb }` y `{ forge }` mezclados, con el mismo número y con el mismo nombre;
