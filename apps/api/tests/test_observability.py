@@ -17,7 +17,7 @@ import observability
 from agents import character as character_module
 from agents import routes as routes_module
 from agents.character import CharacterRequest, build_character_agent, ignore_events
-from characters.embeddings import OpenAIEmbedder
+from embedder import OpenAIEmbedder
 from observability import ai_trace, strip_binary
 from portraits.provider import GeminiProvider, gemini_usage
 from settings import Settings, settings

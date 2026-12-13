@@ -15,11 +15,8 @@ from sqlalchemy import DateTime, Index, String
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlmodel import Field, SQLModel
 
+from embedder import EMBEDDING_DIMENSIONS
 from payloads import validation_errors
-
-# Dimensiones del vector de cada personaje. Fijas: cambiarlas pide una migración (la columna es `vector(1536)`).
-# `text-embedding-3-small` da 1536; un modelo más grande se pide con `dimensions=1536`.
-EMBEDDING_DIMENSIONS = 1536
 
 
 class Locale(StrEnum):

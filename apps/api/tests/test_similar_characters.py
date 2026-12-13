@@ -6,7 +6,8 @@ especie, clase e historia quedan más cerca que uno distinto. Sin `TEST_DATABASE
 
 from sqlmodel import select
 
-from characters.embeddings import content_hash, embedding_text
+from characters.embeddings import embedding_text
+from embedder import content_hash
 from characters.models import CharacterEmbedding
 
 STARGAZER = "Estudia las estrellas en una torre del bosque y escribe mapas del cielo."

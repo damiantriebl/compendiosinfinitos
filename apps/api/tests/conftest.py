@@ -114,7 +114,7 @@ class FakeEmbedder:
         self.calls: list[str] = []
 
     def embed(self, texts: list[str]) -> list[list[float]]:
-        from characters.models import EMBEDDING_DIMENSIONS
+        from embedder import EMBEDDING_DIMENSIONS
 
         self.calls.extend(texts)
         vectors = []
@@ -139,8 +139,9 @@ def client(session: Session, current_user: dict, embedder: FakeEmbedder) -> Iter
     OpenAI y abriría una conexión propia a la base de `DATABASE_URL`."""
     from app import app
     from auth import get_current_user, get_optional_user
-    from characters.embeddings import get_embedder, get_session_factory
+    from characters.embeddings import get_session_factory
     from db import get_session
+    from embedder import get_embedder
 
     app.dependency_overrides[get_session] = lambda: session
     app.dependency_overrides[get_current_user] = lambda: current_user["user"]

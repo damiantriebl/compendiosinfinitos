@@ -17,11 +17,12 @@ from accounts.quota import ensure_account
 from auth import CurrentUser
 from catalog.lookup import CatalogOut, catalog_for
 from db import SessionDep, like_pattern
+from embedder import EmbedderDep
 from portraits.deps import StorageDep
 from portraits.models import CharacterPortrait, PortraitRead, to_read
 from portraits.service import discard
 
-from .embeddings import EmbedderDep, SessionFactoryDep, refresh_embedding_task
+from .embeddings import SessionFactoryDep, refresh_embedding_task
 from .models import Character, CharacterCreate, CharacterRead, CharacterSummary, Locale, ShareLink, utc_now
 from .similar import SimilarCharacter, similar_characters
 from .summary import summarize

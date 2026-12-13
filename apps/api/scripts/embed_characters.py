@@ -17,9 +17,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from sqlmodel import Session, col, select  # noqa: E402
 
-from characters.embeddings import get_embedder, refresh_embeddings  # noqa: E402
+from characters.embeddings import refresh_embeddings  # noqa: E402
 from characters.models import Character  # noqa: E402
 from db import engine  # noqa: E402
+from embedder import get_embedder  # noqa: E402
 
 
 def main() -> int:
