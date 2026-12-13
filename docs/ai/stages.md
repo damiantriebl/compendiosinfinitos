@@ -44,7 +44,8 @@ flowchart TD
     CL --> SL["build_slots: candidatos por casillero<br/>(trucos, conjuros, dotes)"]
     SL --> Q{"¿Queda algo por elegir?"}
     Q -->|"no"| ADD["payload con lo ya decidido"]
-    Q -->|"sí"| P2["Paso 2: una llamada<br/>un array con enum por casillero"]
+    Q -->|"sí"| RAG["related_spells: embeber la historia<br/>y ordenar cada casillero por cercanía"]
+    RAG -->|"afines o, si falla, nada"| P2["Paso 2: una llamada<br/>un array con enum por casillero"]
     P2 -->|"ok"| ADD
     P2 -->|"falla o se acaba el tiempo"| DONE["Personaje sin conjuros ni dotes<br/>(se cobra la planilla)"]
     ADD --> CAT["catalog_for: respuesta { payload, catalog }"]
@@ -67,6 +68,31 @@ Reglas del paso:
 - **`civilian`** no recibe conjuros ni dotes.
 - **Lo que trae la hoja:** si ya hay conjuros o dotes escritos, esa parte no se genera.
 - **Multiclase:** un casillero de conjuros por clase lanzadora.
+
+### Conjuros afines a la historia (RAG)
+
+Sin ayuda, un mago de nivel alto ve hasta ~200 nombres sin descripción y elige los famosos. Antes de preguntar,
+`related_spells` embebe el texto del personaje (`embedding_text`, el mismo de «personajes parecidos»), con **una sola**
+llamada a OpenAI aunque haya varias clases lanzadoras. Después ordena las opciones de cada casillero por distancia
+coseno contra `spell_embeddings` (`rank_spells`). En el mensaje, cada casillero muestra primero sus afines (20 en
+conjuros, 5 en trucos) con la primera oración de la descripción en el idioma del pedido, y después «Otros», solo con
+el nombre:
+
+```text
+spells_wizard — Conjuros de mago (elegí 9):
+Afines a la historia:
+117:Guiding Bolt(1) — Un haz de luz golpea a una criatura.
+…
+Otros: 103:Alarm(1) 108:Burning Hands(1) …
+```
+
+- **No se recorta la lista:** el `enum` es el mismo de siempre. La búsqueda por significado no sabe de táctica, y un
+  mago astrónomo no tiene que quedarse sin *Shield* ni *Misty Step*. Los afines son una sugerencia, no un filtro.
+- **Casilleros cortos** (menos opciones que afines) y dotes no se ordenan.
+- **Si falla** (sin `OPENAI_API_KEY`, OpenAI caído o lento, error en la base), el mensaje sale **idéntico** al de sin
+  RAG y el paso sigue. Solo se espera a OpenAI `RELATED_TIMEOUT_SECONDS` (5 s); la consulta a la base va después y
+  aparte, para que un hilo que se quedó esperando a OpenAI nunca use la sesión del pedido.
+- **Conjuros sin vector** (sembrados y sin correr `db:embed`): no salen como afines, pero siguen en «Otros».
 
 ### Por qué no una tool de búsqueda
 
