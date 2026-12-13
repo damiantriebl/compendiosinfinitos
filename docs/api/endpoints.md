@@ -356,7 +356,8 @@ usuarios. Lo usa la tira «Personajes parecidos» de la ficha guardada.
 `text-embedding-3-small` (`EMBEDDING_MODEL`) a 1536 dimensiones. Se embebe especie, clases y subclases, trasfondo,
 alineamiento, nombres de rasgos, aspecto e historia (hasta 6.000 caracteres); **no** el nombre, los números ni el
 equipo. Si el texto no cambió (hash en `character_embeddings.content_hash`), no se vuelve a pedir. Sin
-`OPENAI_API_KEY` no se calcula. Para lo guardado antes o tras cambiar de modelo: `pnpm --filter @repo/api db:embed`.
+`OPENAI_API_KEY` no se calcula. Para lo guardado antes o tras cambiar de modelo: `pnpm --filter @repo/api db:embed`
+(embebe también los conjuros de la SRD).
 
 ## `POST` y `DELETE /personajes/{character_id}/publicar`
 

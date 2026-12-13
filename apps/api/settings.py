@@ -45,9 +45,9 @@ class Settings(BaseSettings):
     # No se apaga el razonamiento: con `none` aparece más seguido el mensaje extra (ver `agents/models.py`).
     llm_effort: Literal["low", "medium", "high", "xhigh", "max"] = "low"
     llm_max_tokens: int = 16_000
-    # Vectores para «personajes parecidos» (`embedder.py`), con la misma clave de OpenAI. Siempre de
+    # Vectores para «personajes parecidos» y conjuros afines (`embedder.py`), con la misma clave de OpenAI. Siempre de
     # 1536 dimensiones (`EMBEDDING_DIMENSIONS`): cambiar de modelo no pide migración, pero sí reembeber todo
-    # (`scripts/embed_characters.py`). Sin clave, guardar no calcula el vector y no hay sugerencias.
+    # (`scripts/embed.py`). Sin clave, guardar no calcula el vector y no hay sugerencias.
     embedding_model: str = "text-embedding-3-small"
 
     # Trazas de IA en LangSmith (`observability.py`): qué se le pide a cada modelo, qué responde, tokens y costo, por

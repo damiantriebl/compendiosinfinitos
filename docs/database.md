@@ -85,7 +85,8 @@ Columnas:
   `model` y `updated_at`. Un vector por conjuro de la SRD (nombre, escuela, nivel y descripción en inglés), para
   mostrarle al generador de personajes los conjuros más cercanos a la historia. **Sin índice HNSW**: se ordenan pocas
   filas ya filtradas por clase y nivel, y un escaneo exacto alcanza. Las tarjetas de usuario no tienen vector. Se llena
-  con `pnpm db:embed`.
+  con `pnpm db:embed`, que hay que correr después de `pnpm db:seed` (los conjuros nuevos o con texto cambiado quedan
+  sin vector hasta entonces y el generador los muestra igual, solo que no como afines).
 
 La búsqueda por nombre (`GET /conjuros?q=`) usa la extensión **`unaccent`**, que crea la migración `231f32cdfade`.
 

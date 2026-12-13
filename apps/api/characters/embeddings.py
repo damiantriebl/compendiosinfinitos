@@ -6,7 +6,7 @@ equipo: así los cambios de equipo, incluidos los que `catalog/routes.py` hace e
 cambian el vector.
 
 El vector se calcula después de guardar, en una tarea de fondo (`refresh_embedding_task`), y para lo que ya estaba
-guardado con `scripts/embed_characters.py`. Si OpenAI falla, el personaje queda guardado igual, sin vector: no tiene
+guardado con `scripts/embed.py`. Si OpenAI falla, el personaje queda guardado igual, sin vector: no tiene
 sugerencias hasta el próximo guardado o el próximo backfill.
 """
 

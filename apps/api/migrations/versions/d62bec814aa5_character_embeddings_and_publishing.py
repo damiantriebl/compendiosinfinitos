@@ -3,7 +3,7 @@
 - La extensión `vector` (pgvector 0.8 en Neon).
 - `character_embeddings`: un vector de 1536 dimensiones por personaje (`characters/embeddings.py`), con el hash del
   texto embebido y el modelo. Índice HNSW con distancia coseno. Se llena al guardar y con
-  `scripts/embed_characters.py` para lo que ya estaba.
+  `scripts/embed.py` para lo que ya estaba.
 - `characters.published_at`: el personaje aparece en las sugerencias de otros usuarios (vacío = privado).
 
 downgrade: borra los vectores (se recalculan con el script) y **despublica todos los personajes**: los links
