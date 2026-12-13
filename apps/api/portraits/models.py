@@ -15,9 +15,9 @@ from characters.models import utc_now
 
 
 class PortraitStatus(StrEnum):
-    # Reservado: todavía no hay id de Replicate.
+    # Reservado: el cupo está tomado y todavía no empezó a dibujar.
     pending = "pending"
-    # Replicate aceptó el trabajo: `prediction_id` está guardado y se puede consultar.
+    # El grafo está corriendo: `prediction_id` tiene el id de esta generación.
     processing = "processing"
     # La imagen está en el almacenamiento (`storage_path`).
     ready = "ready"
@@ -36,6 +36,8 @@ class CharacterPortrait(SQLModel, table=True):
     status: PortraitStatus = Field(sa_type=String(12))
     # Sube en cada reintento. Los cambios de estado la comparan: un pedido viejo no pisa un intento nuevo.
     attempt: int = 1
+    # El id de esta generación (uno por intento): nombra el archivo y distingue un intento del siguiente. Se llama así
+    # porque el primer proveedor (Replicate) devolvía un id de predicción; MAI responde en el mismo pedido.
     prediction_id: str | None = Field(default=None, sa_type=String(64))
     model: str
     # Mes al que se cobró la reserva: si falla después de cambiar de mes, se devuelve al mes correcto.
@@ -75,11 +77,11 @@ class PortraitRead(SQLModel):
 
 
 class PortraitQuota(SQLModel):
-    """Cupo mensual de retratos, para mostrar "te quedan 97 de 100" antes del clic."""
+    """Cupo mensual de retratos, para mostrar "te quedan 97 de 100" antes del clic. `None` = sin tope (`root`)."""
 
-    limit: int
+    limit: int | None
     used: int
-    remaining: int
+    remaining: int | None
     resets_at: datetime
 
 

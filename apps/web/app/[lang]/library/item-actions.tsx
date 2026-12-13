@@ -6,7 +6,7 @@ import { Input } from "@repo/ui/components/input";
 import Link from "next/link";
 import { useId, useState, useTransition } from "react";
 import type { Dictionary } from "../dictionaries";
-import { deleteItem, shareItem, unshareItem } from "./actions";
+import { deleteItem, publishItem, shareItem, unpublishItem, unshareItem } from "./actions";
 import type { LibraryKind } from "../../../lib/library";
 
 interface ItemActionsProps {
@@ -16,6 +16,11 @@ interface ItemActionsProps {
   shared: boolean;
   /** Se puede compartir por link (los personajes; las tarjetas sueltas, todavía no). */
   shareable?: boolean;
+  /**
+   * Solo personajes: si aparece en los «personajes parecidos» de otros usuarios. `undefined` = no se puede publicar
+   * (las tarjetas se publican desde su tomo).
+   */
+  published?: boolean;
   /** Página para abrir la creación, ya con el idioma: `/es/personajes/{id}`. */
   openHref: string;
   locale: Locale;
@@ -26,7 +31,7 @@ interface ItemActionsProps {
  * Abrir, compartir, dejar de compartir y eliminar. Después de cada acción la Server Action llama a `refresh()` y la
  * lista se vuelve a leer en el servidor: el estado de "Compartido" sale de la base, no de acá.
  */
-export function ItemActions({ kind, id, title, shared, shareable = true, openHref, locale, dict }: ItemActionsProps) {
+export function ItemActions({ kind, id, title, shared, shareable = true, published, openHref, locale, dict }: ItemActionsProps) {
   const [pending, startTransition] = useTransition();
   const [confirming, setConfirming] = useState(false);
   const [link, setLink] = useState<string | null>(null);
@@ -104,6 +109,18 @@ export function ItemActions({ kind, id, title, shared, shareable = true, openHre
             {dict.unshare}
           </Button>
         )}
+        {/* Publicar crea el link si no había; despublicar lo deja andando. Dejar de compartir también despublica. */}
+        {published !== undefined && (
+          <Button
+            variant={published ? "ghost" : "outline"}
+            size="sm"
+            disabled={pending}
+            aria-pressed={published}
+            onClick={() => run(() => (published ? unpublishItem : publishItem)(kind, id, locale))}
+          >
+            {published ? dict.unpublish : dict.publish}
+          </Button>
+        )}
         <Button variant="ghost" size="sm" disabled={pending} onClick={() => setConfirming(true)}>
           {dict.delete}
         </Button>
@@ -117,6 +134,7 @@ export function ItemActions({ kind, id, title, shared, shareable = true, openHre
           <p className="m-0 text-[15px] text-ink-soft">{dict.shareHint}</p>
         </div>
       )}
+      {published && <p className="m-0 text-[15px] text-ink-soft">{dict.publishHint}</p>}
       <p role="status" className="m-0 min-h-[1lh] text-[15px] text-ink-soft">
         {pending ? dict.working : status}
       </p>

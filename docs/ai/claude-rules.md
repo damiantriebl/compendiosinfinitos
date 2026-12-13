@@ -74,7 +74,7 @@ pone.
 **Por qué importa para el proyecto.** El contrato tiene `seed` ("semilla para reproducir un resultado") y el mock lo
 cumple. Con Claude, la reproducibilidad se arma en código:
 
-- **Lo que se tira, se tira en código:** las puntuaciones con `random.Random(seed)` (3d6 o 4d6 descartando el menor).
+- **Lo que se tira, se tira en código:** las puntuaciones con `random.Random(seed)` (3d6, 4d6 descartando el menor o el método heroico; la compra de puntos reparte un arreglo fijo).
   El modelo propone el orden; el código pone los números ([el endpoint](generation-endpoint.md#5-las-tiradas-en-código)).
 - **El texto narrativo** solo se repite exacto con una **caché por pedido**: `hash(pedido normalizado + seed)` →
   respuesta guardada. Hoy no está en el plan; se suma si alguien la necesita.

@@ -35,6 +35,7 @@ def _character_item(character: Character, portrait: CharacterPortrait | None = N
         details={"species": character.species, "class_ids": character.class_ids, "level": character.level},
         locale=character.locale,
         shared=character.shared,
+        published=character.published,
         portrait=to_read(portrait),
         created_at=character.created_at,
         updated_at=character.updated_at,

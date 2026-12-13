@@ -17,7 +17,7 @@ test("generate → save creates the character, saving again replaces it", async 
   await expect(drawer).toBeHidden();
 
   await page.locator('[name="name"]').fill(name);
-  await page.getByRole("button", { name: "Guardar" }).click();
+  await page.getByRole("button", { name: "Guardar" }).first().click();
   await expect(page.getByRole("status").filter({ hasText: "Guardado en el compendio." })).toBeVisible({ timeout: 20_000 });
 
   // Segundo guardado: mismo personaje (PUT), no uno nuevo.

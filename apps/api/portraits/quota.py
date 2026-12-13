@@ -12,6 +12,8 @@ from sqlalchemy import update
 from sqlalchemy.dialects.postgresql import insert
 from sqlmodel import Session, col
 
+from accounts.models import Plan
+from accounts.quota import remaining
 from settings import settings
 
 from .models import PortraitQuota, PortraitUsage
@@ -29,13 +31,19 @@ def next_portrait_reset(now: datetime) -> datetime:
     return datetime(year, month, 1, tzinfo=UTC)
 
 
-def monthly_limit() -> int:
-    return settings.monthly_portraits
+def monthly_limit(plan: Plan) -> int | None:
+    """Retratos por mes del plan; `None` = sin tope (`root`)."""
+    return None if plan == Plan.root else settings.monthly_portraits
 
 
-def reserve_portrait(session: Session, user_id: uuid.UUID, period: date, limit: int, now: datetime) -> int | None:
-    """Suma un retrato si queda cupo y devuelve cuántos lleva en el mes; `None` si ya llegó al límite."""
-    if limit <= 0:
+def reserve_portrait(
+    session: Session, user_id: uuid.UUID, period: date, limit: int | None, now: datetime
+) -> int | None:
+    """Suma un retrato si queda cupo y devuelve cuántos lleva en el mes; `None` si ya llegó al límite.
+
+    Con `limit=None` (plan sin tope) suma siempre.
+    """
+    if limit is not None and limit <= 0:
         return None
     statement = (
         insert(PortraitUsage)
@@ -43,29 +51,27 @@ def reserve_portrait(session: Session, user_id: uuid.UUID, period: date, limit: 
         .on_conflict_do_update(
             index_elements=["user_id", "period"],
             set_={"count": col(PortraitUsage.count) + 1, "updated_at": now},
-            where=col(PortraitUsage.count) < limit,
+            where=None if limit is None else col(PortraitUsage.count) < limit,
         )
         .returning(col(PortraitUsage.count))
     )
     return session.execute(statement).scalar_one_or_none()
 
 
-def release_portrait(session: Session, user_id: uuid.UUID, period: date, max_releases: int) -> bool:
-    """Devuelve un retrato que falló, si ese mes todavía no se devolvieron `max_releases`. Devuelve si lo devolvió.
+def release_portrait(session: Session, user_id: uuid.UUID, period: date, max_releases: int | None) -> bool:
+    """Devuelve un retrato que falló. Devuelve si lo devolvió.
+
+    Con `max_releases`, solo si ese mes todavía no se devolvieron tantos, y la devolución cuenta para el tope. Con
+    `None` (una falla del servicio, no del usuario), se devuelve siempre y no cuenta.
 
     Recibe el `period` de la reserva y no la fecha actual: si la generación cruzó de mes, se devuelve al mes correcto.
     """
-    statement = (
-        update(PortraitUsage)
-        .where(
-            col(PortraitUsage.user_id) == user_id,
-            col(PortraitUsage.period) == period,
-            col(PortraitUsage.count) > 0,
-            col(PortraitUsage.released) < max_releases,
-        )
-        .values(count=col(PortraitUsage.count) - 1, released=col(PortraitUsage.released) + 1)
-        .returning(col(PortraitUsage.count))
-    )
+    conditions = [col(PortraitUsage.user_id) == user_id, col(PortraitUsage.period) == period, col(PortraitUsage.count) > 0]
+    values: dict = {"count": col(PortraitUsage.count) - 1}
+    if max_releases is not None:
+        conditions.append(col(PortraitUsage.released) < max_releases)
+        values["released"] = col(PortraitUsage.released) + 1
+    statement = update(PortraitUsage).where(*conditions).values(**values).returning(col(PortraitUsage.count))
     return session.execute(statement).scalar_one_or_none() is not None
 
 
@@ -74,7 +80,7 @@ def portraits_used(session: Session, user_id: uuid.UUID, period: date) -> int:
     return usage.count if usage else 0
 
 
-def quota_for(session: Session, user_id: uuid.UUID, now: datetime) -> PortraitQuota:
-    limit = monthly_limit()
+def quota_for(session: Session, user_id: uuid.UUID, plan: Plan, now: datetime) -> PortraitQuota:
+    limit = monthly_limit(plan)
     used = portraits_used(session, user_id, portrait_period(now))
-    return PortraitQuota(limit=limit, used=used, remaining=max(limit - used, 0), resets_at=next_portrait_reset(now))
+    return PortraitQuota(limit=limit, used=used, remaining=remaining(limit, used), resets_at=next_portrait_reset(now))

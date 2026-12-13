@@ -1,5 +1,4 @@
 import { GENERATE_PARAM, HTML_LANG, VIEW_PARAM, href, type Locale } from "@repo/i18n";
-import { CLASSES, SPECIES } from "@repo/rules";
 import { buttonVariants } from "@repo/ui/components/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@repo/ui/components/card";
 import type { Metadata } from "next";
@@ -8,11 +7,12 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { cardParam, unknownKind } from "../../../lib/cards";
 import { forgeTabPath } from "../../../lib/forge";
-import { KIND_ROUTES, listLibrary, type CharacterDetails, type LibraryItem, type LibraryKind } from "../../../lib/library";
-import { portraitUrl } from "../../../lib/portraits";
+import { KIND_ROUTES, listLibrary, type LibraryItem, type LibraryKind } from "../../../lib/library";
+import { portraitBustUrl } from "../../../lib/portraits";
 import { TOMES, type TomeId } from "../_compendium/tomes";
 import { getDictionary, getLocale, pageMetadata, type Dictionary } from "../dictionaries";
 import { itemKind } from "../forge/forge-format";
+import { describeCharacter } from "./describe";
 import { ItemActions } from "./item-actions";
 
 /** De a cuántas se muestran. "Ver más" suma otra tanda (`?n=`), hasta el máximo de la API (100). */
@@ -23,13 +23,6 @@ export async function generateMetadata(): Promise<Metadata> {
   const { library } = await getDictionary();
   // Es privada: cada usuario ve la suya.
   return { ...(await pageMetadata("/library", { title: library.title, description: library.description })), robots: { index: false } };
-}
-
-/** "Enana · Guerrera, nivel 3" o "Elfo · Mago / Pícaro, nivel 7", con los nombres en el idioma de la página. */
-function describeCharacter({ species, class_ids, level }: CharacterDetails, locale: Locale, dict: Dictionary["library"]) {
-  const speciesName = SPECIES[species as keyof typeof SPECIES]?.name[locale] ?? species;
-  const classNames = class_ids.map((c) => CLASSES[c as keyof typeof CLASSES]?.name[locale] ?? c).join(" / ");
-  return `${speciesName} · ${classNames}, ${dict.level.replace("{n}", String(level))}`;
 }
 
 /**
@@ -88,22 +81,26 @@ function ItemCard({ item, locale, dict: fullDict }: { item: LibraryItem; locale:
           <div className="flex w-full items-center justify-between gap-3">
             <span className="flex items-center gap-2.5">
               {item.kind === "character" && item.portrait?.status === "ready" ? (
-                // El retrato en lugar del ícono: la mitad de arriba de la lámina, que es de cuerpo entero. Sin
-                // optimizar: la ruta pide la sesión del visitante (ver `PortraitFigure`).
+                // El busto en lugar del ícono: la cabeza, que la API recorta de la lámina de cuerpo entero. Sin
+                // optimizar: la ruta pide la sesión del visitante (ver `SheetPortrait`).
                 <Image
-                  src={portraitUrl(item.id, item.portrait.version)}
+                  src={portraitBustUrl(item.id, item.portrait.version)}
                   alt=""
-                  width={48}
-                  height={64}
+                  width={72}
+                  height={72}
                   unoptimized
-                  className="block h-16 w-12 border border-ink/15 bg-paper object-cover object-top"
+                  className="block size-18 border border-ink/20 bg-paper p-0.5"
                 />
               ) : (
                 <span className="block size-9 text-ink">{kindIcon(item.kind)}</span>
               )}
               <span className="typed-label text-ink-soft">{dict.kinds[item.kind]}</span>
             </span>
-            {item.shared && <span className="typed-label text-oxblood">{dict.shared}</span>}
+            {item.shared && (
+              <span className="typed-label text-oxblood">
+                {item.kind === "character" && item.published ? dict.published : dict.shared}
+              </span>
+            )}
           </div>
           <CardTitle className="text-[28px]">
             <Link href={openHref} className="text-ink no-underline hover:text-oxblood">
@@ -119,8 +116,9 @@ function ItemCard({ item, locale, dict: fullDict }: { item: LibraryItem; locale:
             id={String(item.id)}
             title={item.title}
             shared={item.shared}
-            // Una tarjeta suelta no se comparte por link (todavía).
+            // Una tarjeta suelta no se comparte por link (todavía). Publicar es solo de personajes.
             shareable={item.kind === "character"}
+            published={item.kind === "character" ? item.published : undefined}
             openHref={openHref}
             locale={locale}
             dict={dict}

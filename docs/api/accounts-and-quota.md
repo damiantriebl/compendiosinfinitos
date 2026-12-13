@@ -54,7 +54,7 @@ una migración.
 | Columna | Tipo | Notas |
 | --- | --- | --- |
 | `user_id` | `uuid` PK | El `sub` del JWT. Sin FK a `neon_auth`: ese esquema no es nuestro y Alembic no lo administra |
-| `plan` | `varchar(10)` | Por defecto `free` |
+| `plan` | `varchar(10)` | `free` (por defecto), `pro` o `root`. `root` no tiene tope de planillas ni de retratos y solo se asigna a mano con un `UPDATE accounts SET plan = 'root' …` |
 | `plan_expires_at` | `timestamptz` null | Hasta cuándo vale `pro`. Null = sin vencimiento (asignado a mano). El comentario dice que lo actualizarán los webhooks de pago, que **todavía no existen** |
 | `created_at`, `updated_at` | `timestamptz` | `utc_now()` al crear. Ningún código actualiza `updated_at` después |
 
@@ -71,7 +71,8 @@ Una fila por usuario y día UTC. PK compuesta `(user_id, day)`; `user_id` con FK
 ### `AccountRead`
 
 Respuesta de `GET /cuenta`: `user_id`, `email`, `plan`, `plan_expires_at`, `daily_limit`, `used_today`,
-`remaining_today`, `resets_at`. Sirve para que la web muestre "te quedan 2 de 3". Ejemplo JSON en la
+`remaining_today`, `resets_at`. Sirve para que la web muestre "te quedan 2 de 3". Con plan `root`, `daily_limit`,
+`remaining_today`, `monthly_portrait_limit` y `portraits_remaining` vienen en `null` (sin tope) y la web no muestra el cupo. Ejemplo JSON en la
 [referencia de endpoints](./endpoints.md#get-cuenta).
 
 ## Funciones (`accounts/quota.py`)
@@ -82,11 +83,12 @@ propia memoria, y un contador en proceso se reinicia o se duplica.
 | Función | Qué hace | ¿Commit? |
 | --- | --- | --- |
 | `ensure_account(session, user_id, now)` | `INSERT INTO accounts … ON CONFLICT (user_id) DO NOTHING` con plan `free`, y después `session.get`. Idempotente: si ya existía, **no** pisa el plan | Sí |
-| `effective_plan(account, now)` | `pro` solo si `plan == pro` y (`plan_expires_at` es null o > `now`); si no, `free` | — |
-| `daily_limit(plan)` | `settings.pro_daily_generations` (50) o `settings.free_daily_generations` (3) | — |
+| `effective_plan(account, now)` | `pro` o `root` solo si (`plan_expires_at` es null o > `now`); si no, `free` | — |
+| `plan_of(session, user_id, now)` | El plan efectivo de un usuario, `free` si no tiene cuenta. No la crea (lo usa el cupo de retratos) | — |
+| `daily_limit(plan)` | `settings.pro_daily_generations` (50), `settings.free_daily_generations` (3) o `None` para `root` | — |
 | `usage_day(now)` | `now.astimezone(UTC).date()`: el día **UTC** | — |
 | `next_reset(now)` | Medianoche UTC del día siguiente a `usage_day(now)` | — |
-| `consume_generation(session, user_id, day, limit, now)` | Suma 1 si queda cupo y devuelve el total del día; `None` si ya llegó al límite (o si `limit <= 0`) | Sí |
+| `consume_generation(session, user_id, day, limit, now)` | Suma 1 si queda cupo y devuelve el total del día; `None` si ya llegó al límite (o si `limit <= 0`). Con `limit=None` suma siempre, sin el `WHERE` del `ON CONFLICT` | Sí |
 | `refund_generation(session, user_id, day, max_refunds)` | Resta 1 si hay algo consumido y ese día no se devolvieron `max_refunds`; devuelve si lo hizo | Sí |
 | `used_on(session, user_id, day)` | `count` del día o 0 | — |
 

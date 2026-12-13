@@ -77,6 +77,7 @@ Todas `readonly`. Las listas se exponen como `readonly` y las clases normalizada
 | `chronicle` | `string \| undefined` | `chronicle` |
 | `magicItems`, `potions`, `scrolls` | `readonly string[]` | `items`, `potions`, `scrolls` |
 | `alignment` | `Alignment \| undefined` | `align` |
+| `scoring` | `AbilityMethod \| undefined` | `scoring`: cómo se generaron las puntuaciones (`standard`, `heroic`, `points`). Lo pone el código, nunca el modelo |
 | `coins` | `Readonly<Record<Coin, number>>` | `coins` (las cinco monedas, en 0 si faltan) |
 
 Heredadas de `Creature`: `abilities`, `proficiencies`, `expertise`, `extraSaves`, `overrides`, `warnings`.
@@ -206,6 +207,7 @@ Cómo lee cada cosa:
 | Tesoro | `magic_items`, `potions`, `scrolls` | Un ítem por línea |
 | Alineamiento | `alignment` | `readAlignment(…, locale)` |
 | Monedas | `cp`, `sp`, `ep`, `gp`, `pp` | Número |
+| Método de puntuaciones | `extra.scoring` (`SHEET_SCORING_KEY`) | `asAbilityMethod`: con `points`, la web muestra el rótulo y el editor de compra de puntos |
 
 Lo que no se reconstruye:
 
@@ -219,6 +221,12 @@ Las claves ocultas `extra.spell_refs` (`SHEET_SPELL_REFS_KEY`, `{ "<fila>": id }
 Sirven para que una tarjeta del usuario que se llama igual que un conjuro de la SRD conserve su id. Si la persona
 renombra la fila, la referencia deja de valer y la fila se guarda en línea (ver
 [tarjetas del usuario](../specs/user-cards.md#hoja)).
+
+`withAbilityScores(values, scores, { locale, catalog })` (`sheet-scores.ts`) cambia las puntuaciones de una hoja y
+recalcula lo que depende de ellas: arma la hoja con las puntuaciones de antes y con las nuevas y aplica solo las claves
+que cambian, y de esas solo las que seguían con el valor calculado (lo escrito a mano se respeta). Lo usa el editor
+de compra de puntos. Las reglas del point buy (`POINT_BUY_COSTS`, `pointBuyCost`, `isPointBuy`, `POINT_BUY_ARRAY`)
+están en `scoring.ts`, y `Dice.heroicScore()` / `rollAbilityScores("heroic")` en `dice.ts`.
 
 ```ts
 const c = Character.fromSheetValues(

@@ -1,4 +1,7 @@
-"""El prompt del retrato, armado con una plantilla a partir de la ficha guardada. Funciones puras: no tocan la base.
+"""Las piezas del prompt del retrato, armadas a partir de la ficha guardada. Funciones puras: no tocan la base.
+
+Cada nodo del grafo (`graph.py`) arma una pieza con lo suyo de la planilla: quién es (especie, clase, género), cómo se
+ve (`portrait` o `look`) y qué lleva (armadura, escudo, armas). `compose` las junta con el encuadre y el estilo.
 
 Entra solo lo que se ve. Los ids de la ficha ya están en inglés (`studded_leather`, `longsword`), así que especie,
 clase, armadura y armas salen sin traducir nada. El único texto libre es `look` (el aspecto), que llega ya traducido.
@@ -12,11 +15,10 @@ from typing import Any
 
 from characters.summary import FALLBACK_CLASS, summarize
 
-from .style import COMPOSITION, STYLE
+from .style import COMPOSITION, REFERENCE_GUIDE, STYLE
 
-# El aspecto ocupa la parte del prompt que más importa. Más largo que esto empuja el estilo fuera de lo que el
-# modelo lee.
-MAX_LOOK_CHARS = 450
+# MAI lee hasta 32.000 tokens, pero un aspecto muy largo diluye el encuadre y el estilo, que van después.
+MAX_LOOK_CHARS = 900
 MAX_WEAPONS = 2
 # Armaduras cuyo id no alcanza para entenderlas sin la palabra "armor" (`leather`, `plate`).
 BARE_ARMOR = {"padded", "leather", "studded_leather", "hide", "splint", "plate", "half_plate"}
@@ -84,10 +86,10 @@ def fix_article(article: str, next_letter: str) -> str:
 
 
 def subject(payload: dict[str, Any]) -> str:
-    """`A dwarf fighter`. En multiclase cuenta la clase inicial; sin clase de aventurero, solo la especie."""
-    species = humanize(str(payload.get("species") or "human"))
-    role = summarize(payload)["class_ids"][0]
-    return with_article(species if role == FALLBACK_CLASS else f"{species} {humanize(role)}")
+    """`A female dwarf fighter`. En multiclase cuenta la clase inicial; sin clase de aventurero, solo la especie; sin
+    género, sin adjetivo."""
+    values = template_values(payload)
+    return with_article(" ".join(value for value in (values["gender"], values["species"], values["class"]) if value))
 
 
 def _named(item: Any, forge_names: dict[int, str], free_text: bool) -> str | None:
@@ -130,30 +132,24 @@ def equipment(payload: dict[str, Any], forge_names: dict[int, str], *, free_text
     return sentence[0].upper() + sentence[1:] + "."
 
 
-def build_prompt(
-    payload: dict[str, Any],
-    *,
-    look: str | None,
-    forge_names: dict[int, str],
-    free_text: bool,
-    description: str | None = None,
-) -> str:
-    """Sujeto, aspecto, equipo, encuadre y estilo, en ese orden: lo propio del personaje va primero.
+def sentence(text: str | None) -> str | None:
+    """Recorta, y termina en punto si no tenía signo final. `None` si queda vacío."""
+    if not text or not text.strip():
+        return None
+    text = clip(text, MAX_LOOK_CHARS)
+    return text if text.endswith((".", "!", "?")) else text + "."
 
-    `description` es el `portrait` de la ficha ya resuelto: trae sujeto y aspecto juntos, así que reemplaza a
-    ambos. Sin él, `look` es el aspecto ya en inglés (o `None`). Una ficha vieja, sin aspecto ni equipo, da igual un
-    prompt válido con la especie y la clase.
+
+def compose(*, identity: str, description: str | None, look: str | None, gear: str | None, references: bool) -> str:
+    """Quién es, cómo se ve, qué lleva, encuadre y estilo, en ese orden: lo propio del personaje va primero.
+
+    `description` es el `portrait` de la ficha ya resuelto: trae quién es y cómo se ve, así que reemplaza a `identity`
+    y a `look`. Sin él, `look` es el aspecto ya en inglés (o `None`). Una ficha vieja, sin aspecto ni equipo, da igual
+    un prompt válido con la especie y la clase. Con `references`, se agrega qué tomar de las láminas adjuntas.
     """
-    if description and description.strip():
-        text = clip(description, MAX_LOOK_CHARS)
-        parts = [text if text.endswith((".", "!", "?")) else text + "."]
-    else:
-        parts = [subject(payload) + "."]
-    if not description and look and look.strip():
-        text = clip(look, MAX_LOOK_CHARS)
-        parts.append(text if text.endswith((".", "!", "?")) else text + ".")
-    gear = equipment(payload, forge_names, free_text=free_text)
-    if gear:
-        parts.append(gear)
-    parts += [COMPOSITION, STYLE]
-    return " ".join(parts)
+    described = sentence(description)
+    parts = [described] if described else [identity + ".", sentence(look)]
+    parts += [gear, COMPOSITION, STYLE]
+    if references:
+        parts.append(REFERENCE_GUIDE)
+    return " ".join(part for part in parts if part)

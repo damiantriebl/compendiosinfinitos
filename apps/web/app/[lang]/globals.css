@@ -179,95 +179,114 @@
   }
 
   /* ── Cabecera ─────────────────────────────────────────── */
-  /* Marca | menú | botones en una línea; si no entra, el menú baja a su propia fila
-     y la marca y los botones siguen juntos arriba. */
-  .ci-header__bar {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    grid-template-areas: "brand nav actions";
-    align-items: center;
-    gap: 4px 32px;
-    min-height: 72px;
-    /* Sin relleno a los costados: la cabecera cae sobre los mismos bordes que el contenido de la página. */
-    padding: 10px 0;
+  /* Papel claro: marca a la izquierda, botones a la derecha; debajo, el menú entre dos reglas dobles que cruzan la
+     página de borde a borde. */
+  .ci-masthead {
+    padding-top: 20px;
+    background: var(--paper);
+    box-shadow: 0 6px 14px -10px color-mix(in srgb, var(--shade) 40%, transparent);
   }
-  .ci-header__bar .ci-brand {
-    grid-area: brand;
-  }
-  .ci-header__bar .ci-nav {
-    grid-area: nav;
-    justify-content: flex-end;
-  }
-  .ci-header__actions {
-    grid-area: actions;
+  .ci-masthead__top {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px 16px;
+    justify-content: space-between;
+    gap: 16px 32px;
+    padding-bottom: 16px;
   }
-  /* `HeaderBar` mide si el menú entra (depende del idioma) y pone data-layout="stacked" si no entra.
-     Antes de hidratar no hay data-layout: se usa el ancho de la ventana como aproximación. */
-  .ci-header__bar[data-layout="stacked"] {
-    grid-template-columns: auto 1fr;
-    grid-template-areas: "brand actions" "nav nav";
+  .ci-masthead__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(14px, 2vw, 28px);
+    color: var(--ink);
+    text-decoration: none;
   }
-  .ci-header__bar[data-layout="stacked"] .ci-header__actions {
-    justify-self: end;
+  .ci-masthead__logo {
+    width: clamp(110px, 13vw, 180px);
+    height: auto;
   }
-  /* En su propia fila el menú arranca debajo de la marca, no debajo del sello (que cuelga a la izquierda). */
-  .ci-header__bar[data-layout="stacked"] .ci-nav {
-    justify-content: flex-start;
-    margin-left: var(--seal-clearance);
+  .ci-masthead__rule {
+    align-self: stretch;
+    width: 1px;
+    background: var(--ink);
   }
-  /* 1480px: el ancho al que marca + menú + botones dejan de entrar en una fila (en español). */
-  @media (max-width: 1480px) {
-    .ci-header__bar:not([data-layout]) {
-      grid-template-columns: auto 1fr;
-      grid-template-areas: "brand actions" "nav nav";
-    }
-    .ci-header__bar:not([data-layout]) .ci-header__actions {
-      justify-self: end;
-    }
-    .ci-header__bar:not([data-layout]) .ci-nav {
+  .ci-masthead__name {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .ci-masthead__kicker {
+    font-size: clamp(13px, 1.4vw, 20px);
+    font-weight: 600;
+    letter-spacing: 0.5em;
+  }
+  .ci-masthead__title {
+    font-size: clamp(32px, 4.4vw, 60px);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+  .ci-header__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+  }
+  .ci-nav {
+    border-top: 4px double var(--ink);
+    border-bottom: 4px double var(--ink);
+  }
+  .ci-nav__links {
+    display: flex;
+    justify-content: space-evenly;
+    gap: 8px 24px;
+  }
+  .ci-nav__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 6px;
+    font-family: var(--font-display);
+    font-size: clamp(17px, 1.6vw, 22px);
+    color: var(--ink);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .ci-nav__link:hover {
+    color: var(--oxblood);
+  }
+  .ci-nav__link[aria-current="page"] {
+    color: var(--oxblood);
+    font-weight: 600;
+  }
+  /* La cinta de marcapáginas que cuelga debajo de la regla inferior. */
+  .ci-nav__link[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -14px;
+    width: 14px;
+    height: 18px;
+    translate: -50% 0;
+    background: var(--oxblood);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+  }
+  /* Con scroll horizontal la cinta se cortaría: en angosto alcanza con el color. */
+  @media (max-width: 760px) {
+    .ci-nav__links {
       justify-content: flex-start;
-      margin-left: var(--seal-clearance);
+      overflow-x: auto;
+      scrollbar-width: none;
     }
-  }
-  /* Teléfono: una columna. El sello es más chico y cuelga debajo de todo: la fila deja ese lugar libre abajo. */
-  @media (max-width: 620px) {
-    .ci-header__bar,
-    .ci-header__bar[data-layout] {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "brand" "actions" "nav";
+    .ci-nav__link[aria-current="page"]::after {
+      display: none;
     }
-    .ci-header__bar .ci-header__actions,
-    .ci-header__bar[data-layout] .ci-header__actions {
-      justify-self: start;
+    .ci-nav__link[aria-current="page"] {
+      text-decoration: underline;
+      text-underline-offset: 6px;
     }
-    .ci-header__bar .ci-nav,
-    .ci-header__bar[data-layout] .ci-nav {
-      margin-left: 0;
-    }
-  }
-  /* Cabecera sobre la banda marrón: se invierten los tokens para que todo lo de adentro
-     (marca, menú, botones) se lea en crema sin tocar cada componente. */
-  .ci-header--dark {
-    --ink: var(--cream);
-    --paper: transparent;
-    --background: transparent;
-    --foreground: var(--cream);
-    --border: color-mix(in srgb, var(--cream) 70%, transparent);
-    --input: color-mix(in srgb, var(--cream) 70%, transparent);
-    --ring: var(--cream);
-    --primary: var(--oxblood);
-    --primary-foreground: var(--cream);
-    --accent: color-mix(in srgb, var(--cream) 12%, transparent);
-    --accent-foreground: var(--cream);
-    /* El oxblood no se lee sobre el marrón: el hover del menú va en crema, con subrayado. */
-    --link-hover: var(--cream);
-  }
-  .ci-header--dark .ci-brand img {
-    filter: invert(94%) sepia(12%) saturate(300%);
   }
   .ci-brand__name {
     font-family: var(--font-display);
@@ -276,12 +295,6 @@
     letter-spacing: 0.14em;
     text-transform: uppercase;
     white-space: nowrap;
-  }
-  @media (max-width: 420px) {
-    .ci-brand__name {
-      font-size: 14px;
-      letter-spacing: 0.08em;
-    }
   }
 
   /* ── Portada ─────────────────────────────────────────── */
@@ -422,56 +435,6 @@
     font-family: var(--font-display);
     font-style: italic;
     font-size: 17px;
-  }
-
-  /* ── Sello del logo sobre el borde roto de la cabecera ─────────── */
-  .ci-seal {
-    position: absolute;
-    left: clamp(20px, 3vw, 48px);
-    bottom: -88px;
-    z-index: 3;
-    display: grid;
-    place-items: center;
-    width: 128px;
-    height: 128px;
-    border-radius: 50%;
-    background: var(--parchment);
-    border: 1px solid var(--ink-soft);
-    outline: 1px solid var(--ink-soft);
-    outline-offset: -8px;
-    box-shadow:
-      0 8px 14px color-mix(in srgb, var(--shade-deep) 35%, transparent),
-      0 2px 4px color-mix(in srgb, var(--shade-deep) 25%, transparent);
-  }
-  /* El sello cuelga debajo de la marca: le deja aire para que no la tape. */
-  .ci-header--dark .ci-header__bar {
-    padding-bottom: 18px;
-  }
-  /* El nombre (y el menú, cuando baja a su fila) arrancan a la derecha del sello: su ancho más 18px de aire. */
-  .ci-header--dark {
-    --seal-clearance: 146px;
-  }
-  .ci-header--dark .ci-brand {
-    margin-left: var(--seal-clearance);
-  }
-  @media (max-width: 620px) {
-    .ci-seal {
-      bottom: -64px;
-      width: 96px;
-      height: 96px;
-      outline-offset: -6px;
-    }
-    .ci-seal img {
-      width: 64px;
-      height: auto;
-    }
-    .ci-header--dark .ci-brand {
-      margin-left: 0;
-    }
-    /* El sello tapa los 32px de abajo de la fila: el menú termina antes. */
-    .ci-header--dark .ci-header__bar {
-      padding-bottom: 44px;
-    }
   }
 
   /* ── Encabezado de sección ─────────────────────────────────── */
@@ -701,6 +664,126 @@
     text-wrap: pretty;
   }
 
+  /* ── Retrato en la hoja ─────────────────────────────────────────── */
+  /* El retrato del personaje, dentro de la hoja: llena el recuadro de la historia completa (página 3). `multiply`
+     funde el fondo marfil de la lámina con el pergamino, así la figura queda dibujada sobre la página. Al tocarlo
+     se abre en grande. */
+  .ci-sheet-portrait {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid var(--sheet-line);
+    background: transparent;
+    cursor: zoom-in;
+  }
+  .ci-sheet-portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: multiply;
+  }
+  .ci-sheet-portrait:hover {
+    border-color: var(--sheet-ink);
+  }
+  .ci-sheet-portrait:focus-visible {
+    outline: 2px solid var(--oxblood);
+    outline-offset: 2px;
+  }
+  .ci-sheet-portrait__watermark {
+    position: absolute;
+    right: 6%;
+    bottom: 4%;
+    display: none;
+    color: color-mix(in srgb, var(--ink) 60%, transparent);
+  }
+  @media print {
+    .ci-sheet-portrait__watermark {
+      display: block;
+    }
+  }
+
+  /* ── Visor del retrato ─────────────────────────────────────────── */
+  /* La lámina entera, tan grande como entre en la pantalla. Un clic la acerca al doble de su tamaño real y la deja
+     desplazar; otro vuelve a la lámina entera. */
+  .ci-lightbox {
+    max-width: calc(100vw - 2rem - 2px);
+    max-height: calc(100dvh - 2rem - 2px);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .ci-lightbox__image {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+  }
+  .ci-lightbox__image img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: calc(100vw - 2rem - 2px);
+    max-height: calc(100dvh - 2rem - 2px);
+  }
+  .ci-lightbox[data-zoomed] .ci-lightbox__image {
+    cursor: zoom-out;
+  }
+  .ci-lightbox[data-zoomed] .ci-lightbox__image img {
+    width: 1664px;
+    max-width: none;
+    max-height: none;
+  }
+  .ci-lightbox__image:focus-visible {
+    outline: 2px solid var(--oxblood);
+    outline-offset: -2px;
+  }
+
+  /* ── Aviso del retrato ─────────────────────────────────────────── */
+  /* Antes de la lámina: invita a guardar, ofrece ilustrar o cuenta que se está dibujando. Una banda de aguada con el
+     pincel, el texto y la acción en una fila. */
+  .ci-plate-note {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 14px 22px;
+    margin-bottom: 44px;
+    padding: 22px clamp(20px, 3vw, 40px) 24px;
+  }
+  .ci-plate-note__icon {
+    width: 34px;
+    height: 34px;
+    color: var(--oxblood);
+  }
+  .ci-plate-note__text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .ci-plate-note__title {
+    margin: 0;
+    font-size: 26px;
+    line-height: 1.15;
+  }
+  .ci-plate-note__text p {
+    max-width: 70ch;
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .ci-plate-note__action {
+    grid-column: 2;
+    justify-self: start;
+  }
+  @media (min-width: 900px) {
+    .ci-plate-note {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+    .ci-plate-note__action {
+      grid-column: 3;
+      justify-self: end;
+    }
+  }
+
   /* ── Pie ─────────────────────────────────────────── */
   .ci-footer__row {
     display: flex;
@@ -714,7 +797,18 @@
 }
 
 /* ── Hoja de personaje apoyada sobre el pergamino ─────────────── */
+/* La página de la hoja trae su propio margen (el del PDF): los marcos dibujados empiezan a un 1,5 % de cada borde. En
+   pantalla la hoja se ensancha ese tanto, así los marcos (y no el papel, que no se ve) quedan alineados con la cabecera
+   y con el resto del contenido. Los rombos de las esquinas cuelgan apenas afuera, como un signo de puntuación volado.
+   1,5464 = 1,5 / (100 − 2 × 1,5) × 100. */
+.ci-sheet-stage {
+  container-type: inline-size;
+}
 @media screen {
+  .ci-sheet-stage > .sheet {
+    margin-inline: -1.5464cqw;
+  }
+
   .ci-sheet-on-parchment .sheet {
     /* Rellena máscaras de rótulos y marcadores: con el tono del pergamino no se ven las líneas de atrás. */
     --sheet-paper: var(--parchment);

@@ -2,19 +2,18 @@
 
 import { HTML_LANG, translate, type Locale } from "@repo/i18n";
 import { Button } from "@repo/ui/components/button";
+import { Card } from "@repo/ui/components/card";
 import { Paintbrush } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState, type ReactNode } from "react";
 import {
   isDrawing,
   portraitPath,
   portraitStatusPath,
-  portraitUrl,
   type Portrait,
   type PortraitQuota,
   type PortraitState,
 } from "../../../lib/portraits";
 import { fill } from "../_compendium/fill";
-import { PortraitFigure } from "../_compendium/portrait-figure";
 import type { Dictionary } from "../dictionaries";
 import { API_DOWN, PORTRAIT_FAILED } from "./api-errors";
 
@@ -27,12 +26,13 @@ interface CharacterPortraitProps {
   characterId: string;
   /** Lo que ya trajo la página (`GET /personajes/{id}`); sin esto (recién guardado), se pregunta al montar. */
   initial?: Portrait | null;
-  /** Para el texto alternativo de la imagen. */
-  name?: string;
   locale: Locale;
   dict: Dictionary["characters"]["portrait"];
-  /** El nombre del sitio: la marca de agua de la lámina impresa. */
-  watermark: string;
+  /**
+   * El retrato está listo: la página lo pone en la hoja, junto a la historia completa. `fresh` dice que se terminó
+   * de dibujar recién, con la ficha abierta (y no que ya estaba al abrirla).
+   */
+  onReady: (version: number, fresh: boolean) => void;
 }
 
 /** El estado del retrato y el cupo, o null si no se pudo leer (sin red, sin sesión, la API caída). */
@@ -46,13 +46,34 @@ async function readState(characterId: string, signal?: AbortSignal): Promise<Por
 }
 
 /**
- * El retrato de un personaje guardado: el botón «Ilustrar personaje» (con lo que cuesta y lo que queda del cupo), el
- * aviso mientras se dibuja y la lámina cuando está. Es opcional y se dibuja una sola vez.
+ * El aviso que va antes de la hoja mientras no hay retrato: el pincel, un título, el texto y, a la derecha, la
+ * acción. Al imprimir la ficha no sale: es una invitación, no parte del personaje.
+ */
+export function PortraitNote({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
+  return (
+    <section aria-label={title} className="ci-container print:hidden">
+      {/* `grid` va como utilidad: le tiene que ganar al `flex` que trae la tarjeta. */}
+      <Card surface="wash" className="grid ci-plate-note">
+        <Paintbrush aria-hidden="true" strokeWidth={1.25} className="ci-plate-note__icon" />
+        <div className="ci-plate-note__text">
+          <h2 className="display ci-plate-note__title">{title}</h2>
+          {children}
+        </div>
+        {action && <div className="ci-plate-note__action">{action}</div>}
+      </Card>
+    </section>
+  );
+}
+
+/**
+ * El retrato de un personaje guardado, hasta que está: el botón «Ilustrar personaje» (con lo que cuesta y lo que
+ * queda del cupo) y el aviso mientras se dibuja. Es opcional y se dibuja una sola vez. Cuando está listo no dibuja
+ * nada: avisa con `onReady` y la imagen va dentro de la hoja (`SheetPortrait`).
  *
  * El progreso vive en la API, no acá: cerrar la pestaña, recargar o abrir la ficha en otra pestaña encuentra la misma
  * generación. Este componente solo pregunta cómo va.
  */
-export function CharacterPortrait({ characterId, initial, name, locale, dict, watermark }: CharacterPortraitProps) {
+export function CharacterPortrait({ characterId, initial, locale, dict, onReady }: CharacterPortraitProps) {
   const [portrait, setPortrait] = useState<Portrait | null>(initial ?? null);
   const [quota, setQuota] = useState<PortraitQuota | null>(null);
   // Ya se sabe cómo está el retrato (lo trajo la página o respondió la API): hasta entonces no se ofrece el botón.
@@ -61,6 +82,15 @@ export function CharacterPortrait({ characterId, initial, name, locale, dict, wa
   const [error, setError] = useState<string | null>(null);
   const drawing = starting || isDrawing(portrait);
 
+  /** Guarda el estado que respondió la API y, si la lámina ya está, lo avisa. */
+  function apply(state: PortraitState, fresh: boolean) {
+    setPortrait(state.portrait);
+    setQuota(state.quota);
+    if (state.portrait?.status === "ready") onReady(state.portrait.version, fresh);
+  }
+  // Lo mismo, para los efectos: `onReady` puede cambiar en cada render de la página y no tiene que reiniciarlos.
+  const applyInEffect = useEffectEvent(apply);
+
   // Al montar: el cupo (hay que mostrarlo antes del clic) y el estado, que pudo cambiar desde que se armó la página.
   // Con la lámina lista no hay nada que preguntar.
   useEffect(() => {
@@ -68,12 +98,9 @@ export function CharacterPortrait({ characterId, initial, name, locale, dict, wa
     const controller = new AbortController();
     void readState(characterId, controller.signal).then((state) => {
       if (controller.signal.aborted) return;
-      if (state) {
-        setPortrait(state.portrait);
-        setQuota(state.quota);
-      } else {
-        setError(translate(API_DOWN, locale));
-      }
+      // Lista al abrir la ficha: la dibujaron en otra pestaña, o antes de que la página se armara.
+      if (state) applyInEffect(state, false);
+      else setError(translate(API_DOWN, locale));
       setLoaded(true);
     });
     return () => controller.abort();
@@ -96,10 +123,7 @@ export function CharacterPortrait({ characterId, initial, name, locale, dict, wa
       const state = await readState(characterId, controller.signal);
       busy = false;
       if (controller.signal.aborted) return;
-      if (state) {
-        setPortrait(state.portrait);
-        setQuota(state.quota);
-      }
+      if (state) applyInEffect(state, true);
       delay = Math.min(delay + 1000, POLL_MAX_MS);
       timer = window.setTimeout(tick, delay);
     }
@@ -128,8 +152,7 @@ export function CharacterPortrait({ characterId, initial, name, locale, dict, wa
       });
       const body = (await res.json().catch(() => null)) as (Partial<PortraitState> & { error?: string }) | null;
       if (res.ok && body?.quota) {
-        setPortrait(body.portrait ?? null);
-        setQuota(body.quota);
+        apply({ portrait: body.portrait ?? null, quota: body.quota }, true);
       } else {
         failure = body?.error ?? translate(PORTRAIT_FAILED, locale);
       }
@@ -140,67 +163,58 @@ export function CharacterPortrait({ characterId, initial, name, locale, dict, wa
       // El pedido pudo cortarse con la generación ya en marcha: si es así, se sigue esperando y no hay error que
       // mostrar. Si no, el estado trae el cupo al día (por ejemplo, agotado).
       const state = await readState(characterId);
-      if (state) {
-        setPortrait(state.portrait);
-        setQuota(state.quota);
-      }
+      if (state) apply(state, true);
       if (!isDrawing(state?.portrait) && state?.portrait?.status !== "ready") setError(failure);
     }
     setStarting(false);
   }
 
-  if (portrait?.status === "ready") {
+  // Lista: va dentro de la hoja.
+  if (portrait?.status === "ready") return null;
+
+  if (drawing) {
     return (
-      <section aria-label={dict.title} className="ci-container pb-8">
-        <PortraitFigure
-          src={portraitUrl(characterId, portrait.version)}
-          alt={name ? fill(dict.alt, { name }) : dict.title}
-          watermark={watermark}
-        />
-      </section>
+      <PortraitNote title={dict.title}>
+        <p role="status">{dict.drawing}</p>
+      </PortraitNote>
     );
   }
 
   const failed = portrait?.status === "failed";
-  const exhausted = quota !== null && quota.remaining <= 0;
+  const exhausted = quota !== null && quota.remaining !== null && quota.remaining <= 0;
   const renews =
     quota && new Intl.DateTimeFormat(HTML_LANG[locale], { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(quota.resets_at));
 
   return (
-    // Al imprimir la ficha, un botón no pinta nada.
-    <section aria-label={dict.title} className="ci-container flex flex-col items-start gap-2 pb-8 print:hidden">
-      <p className="typed-label m-0 text-ink-soft">{dict.title}</p>
-      {drawing ? (
-        <p role="status" className="m-0 max-w-[60ch] text-[17px]">
-          {dict.drawing}
+    <PortraitNote
+      title={dict.title}
+      action={
+        <Button onClick={illustrate} disabled={!loaded || quota === null || exhausted}>
+          <Paintbrush aria-hidden="true" />
+          {failed ? dict.retry : dict.illustrate}
+        </Button>
+      }
+    >
+      {/* El último intento falló: por qué, antes de ofrecer otro. */}
+      {failed && !error && (
+        <p role="alert" className="text-oxblood">
+          {portrait.error_code === "content_rejected" ? dict.rejected : dict.failed}
         </p>
-      ) : (
-        <>
-          {/* El último intento falló: por qué, antes de ofrecer otro. */}
-          {failed && !error && (
-            <p role="alert" className="m-0 max-w-[60ch] text-oxblood">
-              {portrait.error_code === "content_rejected" ? dict.rejected : dict.failed}
-            </p>
-          )}
-          {error && (
-            <p role="alert" className="m-0 max-w-[60ch] text-oxblood">
-              {error}
-            </p>
-          )}
-          <Button variant="outline" onClick={illustrate} disabled={!loaded || quota === null || exhausted}>
-            <Paintbrush aria-hidden="true" />
-            {failed ? dict.retry : dict.illustrate}
-          </Button>
-          {/* Lo que cuesta, antes del clic. */}
-          {quota && (
-            <p className="m-0 max-w-[60ch] text-ink-soft">
-              {exhausted
-                ? fill(dict.noQuota, { limit: quota.limit, date: renews ?? "" })
-                : `${fill(dict.cost, { remaining: quota.remaining, limit: quota.limit })} ${dict.fromSaved}`}
-            </p>
-          )}
-        </>
       )}
-    </section>
+      {error && (
+        <p role="alert" className="text-oxblood">
+          {error}
+        </p>
+      )}
+      {/* Lo que cuesta, antes del clic. */}
+      <p className="min-h-[1lh] text-ink-medium">
+        {quota &&
+          (quota.remaining === null || quota.limit === null
+            ? dict.fromSaved
+            : exhausted
+              ? fill(dict.noQuota, { limit: quota.limit, date: renews ?? "" })
+              : `${fill(dict.cost, { remaining: quota.remaining, limit: quota.limit })} ${dict.fromSaved}`)}
+      </p>
+    </PortraitNote>
   );
 }

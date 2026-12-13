@@ -3,11 +3,12 @@ import { expect, test } from "@playwright/test";
 // Sin la sesión que deja `auth.setup.ts`: lo que ve alguien que no ingresó.
 test.use({ storageState: { cookies: [], origins: [] } });
 
-test("without a session, generating asks to sign in", async ({ page }) => {
+test("without a session, the generator asks to sign in", async ({ page }) => {
   await page.goto("/es/personajes?generar");
   const drawer = page.getByRole("dialog", { name: "Nuevo personaje" });
-  await drawer.getByRole("button", { name: "Generar personaje" }).click();
-  await expect(drawer.getByRole("alert")).toHaveText("Iniciá sesión para guardar y generar personajes.");
+  // No muestra el formulario: generar daría 401 y se perdería lo elegido.
+  await expect(drawer.getByRole("link", { name: "Iniciar sesión" })).toHaveAttribute("href", "/es/ingresar");
+  await expect(drawer.getByRole("button", { name: "Generar personaje" })).toHaveCount(0);
 });
 
 test("the header offers to sign in", async ({ page }) => {

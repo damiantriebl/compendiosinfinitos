@@ -8,7 +8,7 @@ from db import SessionDep
 from portraits.quota import quota_for
 
 from .models import AccountRead
-from .quota import daily_limit, effective_plan, ensure_account, next_reset, usage_day, used_on
+from .quota import daily_limit, effective_plan, ensure_account, next_reset, remaining, usage_day, used_on
 
 router = APIRouter(prefix="/cuenta", tags=["accounts"])
 
@@ -20,7 +20,7 @@ def read_account(user: CurrentUser, session: SessionDep) -> AccountRead:
     plan = effective_plan(account, now)
     limit = daily_limit(plan)
     used = used_on(session, user.id, usage_day(now))
-    portraits = quota_for(session, user.id, now)
+    portraits = quota_for(session, user.id, plan, now)
     return AccountRead(
         user_id=user.id,
         email=user.email,
@@ -28,7 +28,7 @@ def read_account(user: CurrentUser, session: SessionDep) -> AccountRead:
         plan_expires_at=account.plan_expires_at,
         daily_limit=limit,
         used_today=used,
-        remaining_today=max(limit - used, 0),
+        remaining_today=remaining(limit, used),
         resets_at=next_reset(now),
         monthly_portrait_limit=portraits.limit,
         portraits_used=portraits.used,

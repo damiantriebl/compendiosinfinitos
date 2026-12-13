@@ -19,6 +19,9 @@ ejemplos salen de los modelos de SQLModel y de los datos de `seeds/*.json`.
 | `GET` | `/personajes/{character_id}` | Sí | 200 `CharacterRead` | 401, 403, 404, 422, 503 | `characters/routes.py` |
 | `PUT` | `/personajes/{character_id}` | Sí | 200 `CharacterRead` | 401, 403, 404, 422, 503 | `characters/routes.py` |
 | `DELETE` | `/personajes/{character_id}` | Sí | 204 sin cuerpo | 401, 403, 404, 422, 503 | `characters/routes.py` |
+| `GET` | `/personajes/{character_id}/parecidos` | Sí | 200 `SimilarCharacter[]` | 401, 403, 404, 422, 503 | `characters/routes.py` |
+| `POST` | `/personajes/{character_id}/publicar` | Sí | 200 `ShareLink` | 401, 403, 404, 422, 503 | `characters/routes.py` |
+| `DELETE` | `/personajes/{character_id}/publicar` | Sí | 204 sin cuerpo | 401, 403, 404, 422, 503 | `characters/routes.py` |
 | `POST` | `/personajes/{character_id}/retrato` | Sí | 200 `PortraitState` | 401, 403, 404, 422, 429, 503 | `portraits/routes.py` |
 | `GET` | `/personajes/{character_id}/retrato/estado` | Sí | 200 `PortraitState` | 401, 403, 404, 422, 503 | `portraits/routes.py` |
 | `GET` | `/personajes/{character_id}/retrato` | Sí | 200 `image/webp` | 401, 403, 404, 422, 503 | `portraits/routes.py` |
@@ -333,6 +336,37 @@ Borra el personaje.
 - **Errores:** 401, 403, 503, 422, 404 (no existe, ya se borró o es ajeno).
 
 Borra también su retrato, si tenía: la fila y el archivo.
+
+## `GET /personajes/{character_id}/parecidos`
+
+Los personajes más parecidos a uno mío, por vector (pgvector, distancia coseno): míos o **publicados** por otros
+usuarios. Lo usa la tira «Personajes parecidos» de la ficha guardada.
+
+- **Sesión:** sí. El personaje tiene que ser mío (404 si es ajeno).
+- **Query:** `limite` (1–12, por defecto 6).
+- **Respuesta:** 200 `SimilarCharacter[]`, del más parecido al menos, sin el propio:
+  - mío (`mine: true`): trae `id`; se abre en `/personajes/{id}`;
+  - ajeno (`mine: false`): **sin `id` ni dueño**, con `share_token`; se abre en `/compartidos/{token}`;
+  - además `name`, `species`, `class_ids`, `level`, `locale`, `similarity` (1 − distancia; 1 = igual) y `portrait`
+    (solo si está listo).
+- Si el personaje todavía no tiene vector (guardado antes de esta función, o falló OpenAI), responde `[]` y lo pide en
+  segundo plano: aparece en la próxima visita.
+
+**Cómo se calcula el vector** (`characters/embeddings.py`): al guardar (`POST`/`PUT`), en una tarea de fondo, con
+`text-embedding-3-small` (`EMBEDDING_MODEL`) a 1536 dimensiones. Se embebe especie, clases y subclases, trasfondo,
+alineamiento, nombres de rasgos, aspecto e historia (hasta 6.000 caracteres); **no** el nombre, los números ni el
+equipo. Si el texto no cambió (hash en `character_embeddings.content_hash`), no se vuelve a pedir. Sin
+`OPENAI_API_KEY` no se calcula. Para lo guardado antes o tras cambiar de modelo: `pnpm --filter @repo/api db:embed`.
+
+## `POST` y `DELETE /personajes/{character_id}/publicar`
+
+Publicar hace que el personaje aparezca en los «parecidos» de otros usuarios.
+
+- **`POST`:** crea el link compartido si no había y marca `published_at` (si ya estaba publicado, conserva la fecha).
+  Responde 200 `{ "share_token": "…" }`.
+- **`DELETE`:** despublica. **El link sigue andando**: se corta aparte con `DELETE /personajes/{id}/compartir`.
+- `DELETE /personajes/{id}/compartir` **también despublica**: sin link, la sugerencia no tendría a dónde llevar.
+- `CharacterSummary`, `CharacterRead` y los personajes de `GET /biblioteca` traen `published`.
 
 ## Retratos: `/personajes/{character_id}/retrato`
 

@@ -74,7 +74,7 @@ valida**.
 
 | Decide el modelo | Decide el código |
 | --- | --- |
-| Clase y nivel cuando la hoja no los trae (igual que `resolveClass` y `resolveLevel` del mock) | Las **tiradas** de puntuaciones (3d6 para `civilian`, 4d6 descartando el menor para aventureros) con un RNG con semilla |
+| Clase y nivel cuando la hoja no los trae (igual que `resolveClass` y `resolveLevel` del mock) | Las **tiradas** de puntuaciones con el método del pedido (estándar: 3d6 para `civilian` y 4d6 descartando el menor para aventureros; heroico; compra de puntos) con un RNG con semilla |
 | El orden de prioridad de las abilities (cuál va más alta) | Reemplazar las puntuaciones del modelo por las tiradas, respetando ese orden |
 | Nombre, trasfondo, pericias, armas y armadura por id, rasgos, aspecto, historia, alineamiento, monedas | `v` (versión del payload) y todo lo calculable: modificadores, CA, PG, CD, bonificadores (los calcula `@repo/rules` o el motor en Python) |
 | Qué conjuros y dotes, **eligiendo ids de una lista** | La lista de candidatos (desde la base, por clase y nivel) y el `enum` del esquema |
@@ -110,6 +110,7 @@ flowchart LR
 | [Reglas de Claude con LangChain](claude-rules.md) | Las trampas que rompen código que "parece bien", con el porqué de cada una |
 | [Etapas futuras](stages.md) | Conjuros y dotes por id, "generá un pueblo" con LangGraph y el asistente con memoria, y cómo cada una usa el cupo |
 | [Tests y evals](testing-and-evals.md) | Modelo falso, guarda del pedido real, evals y cómo medir costo y latencia |
+| [Trazas y Studio](observability.md) | LangSmith: qué se le pide a cada modelo, tokens y costo por usuario; LangGraph Studio para correr los grafos en local |
 
 Relacionadas: [cuentas y cupo diario](../specs/auth-and-limits.md), [conjuros y dotes en la
 base](../specs/spells-and-feats.md), [la web contra la API](../specs/characters-web-api.md), [motor de reglas en

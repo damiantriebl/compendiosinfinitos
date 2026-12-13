@@ -61,8 +61,11 @@ interface CardDetailsMap {
 /** Una tarjeta de la biblioteca: id entero y los `details` de su tipo. */
 type CardItem = { [K in CardKind]: { kind: K; id: number; details: CardDetailsMap[K] } }[CardKind];
 
-/** Un personaje de la biblioteca. `portrait` es el estado de su retrato, o null si no tiene. */
-type CharacterItem = { kind: "character"; id: string; details: CharacterDetails; portrait: Portrait | null };
+/**
+ * Un personaje de la biblioteca. `portrait` es el estado de su retrato, o null si no tiene. `published`: aparece en
+ * los «personajes parecidos» de otros usuarios.
+ */
+type CharacterItem = { kind: "character"; id: string; details: CharacterDetails; portrait: Portrait | null; published: boolean };
 
 export type LibraryItem = LibraryItemBase & (CharacterItem | CardItem);
 
@@ -142,3 +145,18 @@ export const getSharedItem = cache((token: string, locale: Locale) =>
 export const getSavedCharacter = cache((id: string, locale: Locale) =>
   read<SavedCharacter>(`/personajes/${encodeURIComponent(id)}?locale=${locale}`),
 );
+
+/**
+ * Un personaje parecido (`GET /personajes/{id}/parecidos`, `apps/api/characters/similar.py`). Si es mío trae `id`;
+ * si es de otro usuario (publicado), solo `share_token`. `portrait` solo viene si el retrato está listo.
+ */
+export type SimilarCharacter = CharacterDetails & {
+  name: string;
+  locale: Locale;
+  similarity: number;
+  portrait: Portrait | null;
+} & ({ mine: true; id: string; share_token: null } | { mine: false; id: null; share_token: string });
+
+/** Los personajes más parecidos a uno mío: míos o publicados por otros. Vacío si todavía no tiene vector. */
+export const getSimilarCharacters = (id: string, limit = 6) =>
+  read<SimilarCharacter[]>(`/personajes/${encodeURIComponent(id)}/parecidos?limite=${limit}`);

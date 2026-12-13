@@ -12,23 +12,28 @@ import {
 } from "@repo/character-sheet";
 import { href, type Locale } from "@repo/i18n";
 import {
+  ABILITIES,
   Character,
   GENDERS,
   SHEET_GENDER_KEY,
+  SHEET_SCORING_KEY,
   idByName,
+  sheetAbilityScores,
+  withAbilityScores,
   sheetOptions,
   spellRowId,
   type Catalog,
+  type Ability,
   type FeatInfo,
   type ForgeInfo,
   type SpellInfo,
 } from "@repo/rules";
-import { Button } from "@repo/ui/components/button";
+import { Button, buttonVariants } from "@repo/ui/components/button";
 import { Label } from "@repo/ui/components/label";
 import { NativeSelect, NativeSelectOption } from "@repo/ui/components/native-select";
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@repo/ui/components/sheet";
 import { Textarea } from "@repo/ui/components/textarea";
-import { Sparkles } from "lucide-react";
+import { CircleHelp, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { startTransition as startQuietTransition, useEffect, useId, useMemo, useRef, useState, useTransition, type SubmitEvent } from "react";
 import { unknownKind } from "../../../lib/cards";
@@ -39,14 +44,18 @@ import { CardDialog, type CardRequest, type SavedCard } from "../arcana/card-edi
 import type { CardPreset } from "../arcana/card-forms/shared";
 import { CardViewDialog, type CardLoader, type CardTarget } from "../arcana/card-view";
 import type { Dictionary } from "../dictionaries";
-import type { Portrait } from "../../../lib/portraits";
-import { CharacterPortrait } from "./character-portrait";
+import { portraitUrl, type Portrait } from "../../../lib/portraits";
+import { SheetPortrait } from "../_compendium/sheet-portrait";
+import { AbilityMethodsDialog } from "./ability-methods-dialog";
+import { CharacterPortrait, PortraitNote } from "./character-portrait";
 import {
+  ABILITY_METHODS,
   AGES,
   BACKSTORY_LENGTHS,
   DISPOSITIONS,
   EQUIPMENT_LEVELS,
   filledValues,
+  isBlankSheet,
   MAX_TONES,
   SETTINGS,
   TONES,
@@ -55,6 +64,7 @@ import {
   type Tone,
 } from "./contract";
 import { handwriting } from "./fonts";
+import { PointBuy } from "./point-buy-dialog";
 import { saveCharacter } from "./actions";
 import { fetchQuota, type Quota } from "./generate";
 import { streamCharacter } from "./stream";
@@ -77,6 +87,19 @@ const OUTFIT = [
   { name: "equipment", options: EQUIPMENT_LEVELS, defaultValue: "basic" },
   { name: "backstory", options: BACKSTORY_LENGTHS, defaultValue: "medium" },
 ] as const;
+
+/**
+ * Las puntuaciones de la hoja como texto («15,14,13,12,10,8»), o `null` si no se armó con compra de puntos. Es texto
+ * para que guardarlo en el estado en cada tecla no vuelva a dibujar la página si no cambió nada.
+ */
+function pointBuyKey(values: SheetValues): string | null {
+  if (values[SHEET_SCORING_KEY] !== "points") return null;
+  const scores = sheetAbilityScores(values);
+  return ABILITIES.map((a) => scores[a]).join(",");
+}
+
+const scoresOf = (key: string) =>
+  Object.fromEntries(key.split(",").map((n, i) => [ABILITIES[i], Number(n)])) as Record<Ability, number>;
 
 interface CharactersProps {
   initialOpen?: boolean;
@@ -124,7 +147,9 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, siteN
   // Cambiar la key remonta la hoja con los valores nuevos como estado inicial.
   const [version, setVersion] = useState(0);
   const [summary, setSummary] = useState<string | null>(saved?.summary ?? null);
-  const [error, setError] = useState<string | null>(null);
+  // El error del último intento; `signIn` si fue por falta de sesión (venció mientras se llenaba el drawer): junto
+  // al mensaje va el link para ingresar.
+  const [error, setError] = useState<{ message: string; signIn: boolean } | null>(null);
   // En qué anda el generador; `null` si no está generando. Mientras genera, la hoja es de solo lectura.
   const [stage, setStage] = useState<GenerationStage | null>(null);
   const generating = stage !== null;
@@ -137,9 +162,25 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, siteN
   const [tones, setTones] = useState<Tone[]>([]);
   // Lo que hay escrito en la hoja ahora mismo. Es un ref: leerlo solo hace falta al generar.
   const sheetRef = useRef<SheetValues>(saved?.values ?? {});
+  // Sin nada escrito no se guarda: deshabilita los dos «Guardar». Es estado (no sale del ref) para que se re-rendericen.
+  const [blank, setBlank] = useState(() => isBlankSheet(saved?.values ?? {}));
+  // Con compra de puntos, las puntuaciones de la hoja: el rótulo de arriba de los atributos y el editor las usan.
+  const [pointBuy, setPointBuy] = useState(() => pointBuyKey(saved?.values ?? {}));
+  // «¿Cómo funciona?» de las puntuaciones, en el drawer.
+  const [methodsOpen, setMethodsOpen] = useState(false);
   const formId = useId();
+  const blankHintId = `${formId}-blank`;
   // Id en la base del personaje abierto: sin id, "Guardar" crea; con id, reemplaza.
   const [savedId, setSavedId] = useState<string | null>(saved?.id ?? null);
+  // El nombre con el que quedó guardado: va en el texto alternativo del retrato.
+  const [savedName, setSavedName] = useState<string | null>(saved?.name ?? null);
+  // El retrato listo y de qué personaje es: va en la hoja mientras ese personaje siga abierto.
+  const [plate, setPlate] = useState<{ id: string; version: number } | null>(
+    saved?.portrait?.status === "ready" ? { id: saved.id, version: saved.portrait.version } : null,
+  );
+  const sheetPlate = plate && plate.id === savedId ? plate : null;
+  // Se terminó de dibujar recién: la hoja lo trae a la vista una vez.
+  const [revealPlate, setRevealPlate] = useState(false);
   // Conjuros, dotes, entradas del herbolario y objetos de la Forja que la hoja conoce: los del personaje guardado y
   // los que se eligen en el buscador. Solo crece (también con una hoja nueva): al guardar, las filas que apuntan a uno
   // de estos van como id; si se vaciara, una fila ya elegida pasaría a copia en línea. Las entradas de más no hacen
@@ -252,6 +293,8 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, siteN
   function remount(next: SheetValues) {
     cancelPreview();
     sheetRef.current = next;
+    setBlank(isBlankSheet(next));
+    setPointBuy(pointBuyKey(next));
     setValues(next);
     setLiveValues(undefined);
     setVersion((n) => n + 1);
@@ -267,6 +310,7 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, siteN
   }
 
   function save() {
+    if (isBlankSheet(sheetRef.current)) return;
     setSaveStatus(null);
     setJustSaved(false);
     startSaving(async () => {
@@ -276,6 +320,8 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, siteN
         return;
       }
       setSavedId(result.id);
+      const name = sheetRef.current.name;
+      setSavedName(typeof name === "string" && name.trim() ? name.trim() : null);
       setSaveStatus(dict.saved);
       setJustSaved(true);
     });
@@ -345,15 +391,16 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, siteN
    * (`before`) y el drawer se reabre con el error.
    */
   async function generate(data: Record<string, unknown>, before: SheetValues, filled: SheetValues, signal: AbortSignal) {
-    let failure: string | null = null;
+    let failure: { message: string; signIn: boolean } | null = null;
     for await (const event of streamCharacter(data, locale, signal)) {
       if (event.type === "stage") setStage(event.stage);
       else if (event.type === "partial") showPreview(event.payload, filled);
       else {
         // Lo último que llega: una vista previa pendiente ya no vale.
         cancelPreview();
-        if (event.type === "done") failure = showCharacter(event.character, filled) ? null : dict.drawer.invalidSheet;
-        else failure = event.error;
+        if (event.type === "done") {
+          failure = showCharacter(event.character, filled) ? null : { message: dict.drawer.invalidSheet, signIn: false };
+        } else failure = { message: event.error, signIn: event.status === 401 };
       }
     }
     if (signal.aborted) return;
@@ -397,6 +444,12 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, siteN
             <p role="status" className="m-0 text-ink-soft">
               {saveStatus}
             </p>
+            {/* Por qué «Guardar» está apagado; los dos botones lo apuntan con aria-describedby. */}
+            {blank && !generating && (
+              <p id={blankHintId} className="m-0 text-ink-soft">
+                {dict.blankCantSave}
+              </p>
+            )}
             {justSaved && (
               <Link href={href(locale, "/library")} className="text-oxblood">
                 {dict.viewInLibrary}
@@ -432,7 +485,12 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, siteN
               {dict.blankSheet}
             </Button>
           )}
-          <Button variant="outline" onClick={save} disabled={saving || generating}>
+          <Button
+            variant="outline"
+            onClick={save}
+            disabled={saving || generating || blank}
+            aria-describedby={blank && !generating ? blankHintId : undefined}
+          >
             {saving ? dict.saving : dict.save}
           </Button>
           <Button size="lg" onClick={() => setOpen(true)} disabled={generating}>
@@ -442,18 +500,38 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, siteN
         </div>
       </div>
 
-      {/* El retrato es de un personaje guardado, y va fuera de la hoja (que es solo vectores). `key`: otro personaje,
-          otro estado. Lo que trajo la página solo vale para el personaje con el que se abrió. */}
-      {savedId && (
+      {/* El retrato es de un personaje guardado. Hasta que está, acá va el aviso: guardar para poder ilustrarlo,
+          el botón «Ilustrar personaje» o que se está dibujando. Cuando está, va dentro de la hoja, junto a la historia
+          completa (más abajo). `key`: otro personaje, otro estado. Lo que trajo la página solo vale para el personaje
+          con el que se abrió. */}
+      {savedId ? (
         <CharacterPortrait
           key={savedId}
           characterId={savedId}
           initial={savedId === saved?.id ? saved.portrait : undefined}
-          name={savedId === saved?.id ? saved.name : undefined}
           locale={locale}
           dict={dict.portrait}
-          watermark={siteName}
+          onReady={(portraitVersion, fresh) => {
+            setPlate({ id: savedId, version: portraitVersion });
+            setRevealPlate(fresh);
+          }}
         />
+      ) : (
+        <PortraitNote
+          title={dict.portrait.inviteTitle}
+          action={
+            <Button
+              variant="outline"
+              onClick={save}
+              disabled={saving || generating || blank}
+              aria-describedby={blank && !generating ? blankHintId : undefined}
+            >
+              {saving ? dict.saving : dict.save}
+            </Button>
+          }
+        >
+          <p>{dict.portrait.inviteBody}</p>
+        </PortraitNote>
       )}
 
       {/* Pestaña fija en el borde derecho: el generador queda a mano aunque se baje por la hoja. */}
@@ -467,7 +545,8 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, siteN
         {dict.generateWithAi}
       </Button>
 
-      <main className="mx-auto max-w-[1500px] px-4 pb-6">
+      <main className="ci-container pb-6">
+        <div className="ci-sheet-stage">
         <Dnd2024Sheet
           key={version}
           initial={values}
@@ -478,11 +557,43 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, siteN
           options={options}
           catalogPicker={picker}
           catalogViewer={viewer}
+          portrait={
+            sheetPlate && (
+              <SheetPortrait
+                src={portraitUrl(sheetPlate.id, sheetPlate.version)}
+                alt={savedName ? fill(dict.portrait.alt, { name: savedName }) : dict.portrait.title}
+                labels={{
+                  open: dict.portrait.zoom,
+                  zoomIn: dict.portrait.zoomIn,
+                  zoomOut: dict.portrait.zoomOut,
+                  close: dict.portrait.close,
+                }}
+                watermark={siteName}
+                reveal={revealPlate}
+                onRevealed={() => setRevealPlate(false)}
+              />
+            )
+          }
+          abilitiesAction={
+            pointBuy && (
+              <PointBuy
+                scores={scoresOf(pointBuy)}
+                locale={locale}
+                readOnly={generating}
+                dict={dict.pointBuy}
+                // Las puntuaciones nuevas y lo que depende de ellas (modificadores, salvaciones, skills, PG…).
+                onApply={(scores) => remount(withAbilityScores(sheetRef.current, scores, { locale, catalog: catalogRef.current }))}
+              />
+            )
+          }
           onValuesChange={(next) => {
             sheetRef.current = next;
+            setBlank(isBlankSheet(next));
+            setPointBuy(pointBuyKey(next));
           }}
           style={{ display: "flex", flexDirection: "column", gap: 32 }}
         />
+        </div>
       </main>
 
       <CardDialog
@@ -494,129 +605,167 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, siteN
         onSaved={finishCard}
         onClose={() => finishCard(null)}
       />
+      <AbilityMethodsDialog open={methodsOpen} onOpenChange={setMethodsOpen} dict={dict} />
       <CardViewDialog target={viewing} load={loadCard} onClose={() => setViewing(null)} locale={locale} dict={cardsDict} />
 
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="right">
           <SheetHeader>
             <SheetTitle>{dict.drawer.title}</SheetTitle>
-            <SheetDescription>{dict.drawer.description}</SheetDescription>
+            <SheetDescription>{signedIn ? dict.drawer.description : dict.drawer.signInTitle}</SheetDescription>
           </SheetHeader>
           <div className="px-6 pt-3">
             <WavyRule />
           </div>
 
-          <form id={formId} onSubmit={submit} className="flex flex-col gap-5 px-6 py-4">
-            {/* Trozo de papiro rasgado: la capa .surface-torn pone el papel y el borde roto, el texto va encima. */}
-            <aside className={`ci-papyrus ${handwriting.className}`}>
-              <span aria-hidden="true" className="surface-torn ci-papyrus__paper" />
-              <strong>{dict.drawer.keepTitle}</strong> {dict.drawer.keepBody}
-            </aside>
+          {signedIn ? (
+            <>
+              <form id={formId} onSubmit={submit} className="flex flex-col gap-5 px-6 py-4">
+                {/* Trozo de papiro rasgado: la capa .surface-torn pone el papel y el borde roto, el texto va encima. */}
+                <aside className={`ci-papyrus ${handwriting.className}`}>
+                  <span aria-hidden="true" className="surface-torn ci-papyrus__paper" />
+                  <strong>{dict.drawer.keepTitle}</strong> {dict.drawer.keepBody}
+                </aside>
 
-            <div className="flex flex-col gap-2">
-              <Label htmlFor={`${formId}-description`}>{dict.drawer.descriptionLabel}</Label>
-              <Textarea
-                id={`${formId}-description`}
-                name="description"
-                maxLength={500}
-                rows={5}
-                className="min-h-40 px-5 py-4 text-[18px] leading-relaxed"
-                placeholder={dict.drawer.descriptionPlaceholder}
-              />
-            </div>
+                <div className="flex flex-col gap-2">
+                  <Label htmlFor={`${formId}-description`}>{dict.drawer.descriptionLabel}</Label>
+                  <Textarea
+                    id={`${formId}-description`}
+                    name="description"
+                    maxLength={500}
+                    rows={5}
+                    className="min-h-40 px-5 py-4 text-[18px] leading-relaxed"
+                    placeholder={dict.drawer.descriptionPlaceholder}
+                  />
+                </div>
 
-            <WavyRule />
+                <WavyRule />
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {PARAMETERS.map((p) => (
-                <div key={p.name} className="flex flex-col gap-2">
-                  <Label htmlFor={`${formId}-${p.name}`}>{dict.drawer[p.name]}</Label>
-                  <NativeSelect id={`${formId}-${p.name}`} name={p.name} defaultValue="">
-                    <NativeSelectOption value="">{dict.drawer.letAiDecide}</NativeSelectOption>
-                    {p.options.map((id) => (
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {PARAMETERS.map((p) => (
+                    <div key={p.name} className="flex flex-col gap-2">
+                      <Label htmlFor={`${formId}-${p.name}`}>{dict.drawer[p.name]}</Label>
+                      <NativeSelect id={`${formId}-${p.name}`} name={p.name} defaultValue="">
+                        <NativeSelectOption value="">{dict.drawer.letAiDecide}</NativeSelectOption>
+                        {p.options.map((id) => (
+                          <NativeSelectOption key={id} value={id}>
+                            {(dict.options[p.name] as Record<string, string>)[id]}
+                          </NativeSelectOption>
+                        ))}
+                      </NativeSelect>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    {OUTFIT.map((p) => (
+                      <div key={p.name} className="flex flex-col gap-2">
+                        <Label htmlFor={`${formId}-${p.name}`}>{dict.drawer[p.name]}</Label>
+                        <NativeSelect
+                          id={`${formId}-${p.name}`}
+                          name={p.name}
+                          defaultValue={p.defaultValue}
+                          aria-describedby={`${formId}-extended`}
+                        >
+                          {p.options.map((id) => (
+                            <NativeSelectOption key={id} value={id}>
+                              {(dict.options[p.name] as Record<string, string>)[id]}
+                            </NativeSelectOption>
+                          ))}
+                        </NativeSelect>
+                      </div>
+                    ))}
+                  </div>
+                  <p id={`${formId}-extended`} className="m-0 text-[15px] text-ink-soft">
+                    {dict.drawer.extendedHint}
+                  </p>
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <div className="flex items-center justify-between gap-3">
+                    <Label htmlFor={`${formId}-scoring`}>{dict.drawer.scoring}</Label>
+                    <Button type="button" variant="ghost" size="sm" onClick={() => setMethodsOpen(true)}>
+                      <CircleHelp aria-hidden="true" />
+                      {dict.drawer.scoringHelp}
+                    </Button>
+                  </div>
+                  <NativeSelect id={`${formId}-scoring`} name="scoring" defaultValue="standard" aria-describedby={`${formId}-scoring-hint`}>
+                    {ABILITY_METHODS.map((id) => (
                       <NativeSelectOption key={id} value={id}>
-                        {(dict.options[p.name] as Record<string, string>)[id]}
+                        {dict.options.scoring[id]}
                       </NativeSelectOption>
                     ))}
                   </NativeSelect>
+                  <p id={`${formId}-scoring-hint`} className="m-0 text-[15px] text-ink-soft">
+                    {dict.drawer.scoringHint}
+                  </p>
                 </div>
-              ))}
-            </div>
 
-            <div className="flex flex-col gap-2">
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {OUTFIT.map((p) => (
-                  <div key={p.name} className="flex flex-col gap-2">
-                    <Label htmlFor={`${formId}-${p.name}`}>{dict.drawer[p.name]}</Label>
-                    <NativeSelect
-                      id={`${formId}-${p.name}`}
-                      name={p.name}
-                      defaultValue={p.defaultValue}
-                      aria-describedby={`${formId}-extended`}
-                    >
-                      {p.options.map((id) => (
-                        <NativeSelectOption key={id} value={id}>
-                          {(dict.options[p.name] as Record<string, string>)[id]}
-                        </NativeSelectOption>
-                      ))}
-                    </NativeSelect>
+                <WavyRule />
+
+                <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
+                  {/* Mismo estilo que <Label>, pero como leyenda del grupo de botones. */}
+                  <legend className="typed-label mb-2 p-0 leading-none text-ink-medium">
+                    {dict.drawer.tone}
+                  </legend>
+                  <p className="m-0 text-[15px] text-ink-soft">{dict.drawer.toneHint}</p>
+                  {/* Estilos en globals.css (.ci-chip): los estados salen de aria-pressed y :disabled. */}
+                  <div className="ci-chips">
+                    {TONES.map((tone) => {
+                      const selected = tones.includes(tone);
+                      return (
+                        <button
+                          key={tone}
+                          type="button"
+                          aria-pressed={selected}
+                          disabled={!selected && tones.length >= MAX_TONES}
+                          onClick={() => toggleTone(tone)}
+                          className="ci-chip"
+                        >
+                          {dict.options.tone[tone]}
+                        </button>
+                      );
+                    })}
                   </div>
-                ))}
-              </div>
-              <p id={`${formId}-extended`} className="m-0 text-[15px] text-ink-soft">
-                {dict.drawer.extendedHint}
-              </p>
+                </fieldset>
+              </form>
+
+              {/* Sin el borde recto del pie: el filete ondulado queda montado sobre el borde de arriba. */}
+              <SheetFooter className="border-t-0">
+                <WavyRule className="absolute inset-x-0 top-0 -translate-y-1/2" />
+                {/* En el pie y no al final del formulario: el drawer se reabre arriba y el error quedaría fuera de la vista. */}
+                {error && (
+                  <p role="alert" className="m-0 text-center text-oxblood">
+                    {error.message}{" "}
+                    {error.signIn && (
+                      <Link href={href(locale, "/sign-in")} className="font-semibold underline">
+                        {dict.drawer.signIn}
+                      </Link>
+                    )}
+                  </p>
+                )}
+                <Button type="submit" form={formId} size="lg" disabled={generating}>
+                  <Sparkles aria-hidden="true" />
+                  {generating ? dict.drawer.generating : dict.drawer.submit}
+                </Button>
+                {quota && (
+                  <p aria-live="polite" className="m-0 text-center text-[15px] text-ink-medium">
+                    {fill(dict.drawer.quota, quota)}
+                  </p>
+                )}
+                <p className="m-0 text-center text-[15px] text-ink-soft">{dict.drawer.trialNotice}</p>
+              </SheetFooter>
+            </>
+          ) : (
+            // Sin sesión no se muestra el formulario: generar daría 401 y se perdería lo elegido. La hoja anda igual.
+            <div className="flex flex-col items-start gap-4 px-6 py-4">
+              <p className="m-0 text-[17px] leading-relaxed">{dict.drawer.signInText}</p>
+              <Link href={href(locale, "/sign-in")} className={buttonVariants({ size: "lg" })}>
+                {dict.drawer.signIn}
+              </Link>
             </div>
-
-            <WavyRule />
-
-            <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
-              {/* Mismo estilo que <Label>, pero como leyenda del grupo de botones. */}
-              <legend className="typed-label mb-2 p-0 leading-none text-ink-medium">
-                {dict.drawer.tone}
-              </legend>
-              <p className="m-0 text-[15px] text-ink-soft">{dict.drawer.toneHint}</p>
-              {/* Estilos en globals.css (.ci-chip): los estados salen de aria-pressed y :disabled. */}
-              <div className="ci-chips">
-                {TONES.map((tone) => {
-                  const selected = tones.includes(tone);
-                  return (
-                    <button
-                      key={tone}
-                      type="button"
-                      aria-pressed={selected}
-                      disabled={!selected && tones.length >= MAX_TONES}
-                      onClick={() => toggleTone(tone)}
-                      className="ci-chip"
-                    >
-                      {dict.options.tone[tone]}
-                    </button>
-                  );
-                })}
-              </div>
-            </fieldset>
-
-            {error && (
-              <p role="alert" className="m-0 text-oxblood">
-                {error}
-              </p>
-            )}
-          </form>
-
-          {/* Sin el borde recto del pie: el filete ondulado queda montado sobre el borde de arriba. */}
-          <SheetFooter className="border-t-0">
-            <WavyRule className="absolute inset-x-0 top-0 -translate-y-1/2" />
-            <Button type="submit" form={formId} size="lg" disabled={generating}>
-              <Sparkles aria-hidden="true" />
-              {generating ? dict.drawer.generating : dict.drawer.submit}
-            </Button>
-            {quota && (
-              <p aria-live="polite" className="m-0 text-center text-[15px] text-ink-medium">
-                {fill(dict.drawer.quota, quota)}
-              </p>
-            )}
-            <p className="m-0 text-center text-[15px] text-ink-soft">{dict.drawer.trialNotice}</p>
-          </SheetFooter>
+          )}
         </SheetContent>
       </Sheet>
     </>

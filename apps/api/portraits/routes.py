@@ -1,8 +1,10 @@
 """Retratos de personajes: pedirlo, seguir su estado y ver la imagen.
 
-- `POST /personajes/{id}/retrato`: el dueño lo pide. Gasta un retrato del cupo mensual, una sola vez por personaje.
-- `GET /personajes/{id}/retrato/estado`: cómo va, y el cupo. La web lo consulta mientras se genera.
+- `POST /personajes/{id}/retrato`: el dueño lo pide y se dibuja en el mismo pedido (MAI tarda unos segundos). Gasta
+  un retrato del cupo mensual, una sola vez por personaje.
+- `GET /personajes/{id}/retrato/estado`: cómo va, y el cupo. La web lo consulta si el pedido de arriba se cortó.
 - `GET /personajes/{id}/retrato`: la imagen, para el dueño.
+- `GET /personajes/{id}/retrato/busto`: la cabeza recortada de la lámina, para la tarjeta de la biblioteca.
 - `GET /compartidos/{token}/retrato`: la imagen, para quien tiene el link. Pública como el link, y deja de responder
   cuando se deja de compartir.
 
@@ -17,16 +19,20 @@ from typing import Annotated
 from fastapi import APIRouter, Header, HTTPException, Path, Response, status
 from sqlmodel import Session, select
 
+from accounts.quota import plan_of
 from auth import CurrentUser
 from characters.models import Character, utc_now
 from characters.routes import get_owned_or_404
 from db import SessionDep
+from settings import settings
 
 from .deps import ProviderDep, StorageDep
+from .image import ImageError, to_bust
 from .models import CharacterPortrait, PortraitState, PortraitStatus, to_read
-from .quota import monthly_limit, next_portrait_reset, quota_for
+from .quota import next_portrait_reset, quota_for
 from .service import PortraitLimitReached, reconcile, start
 from .storage import PortraitStorage, StorageError
+from .style import CONTENT_TYPE
 
 router = APIRouter(prefix="/personajes", tags=["portraits"])
 shared_router = APIRouter(prefix="/compartidos", tags=["portraits"])
@@ -39,7 +45,8 @@ SHARED_CACHE = "private, no-cache"
 
 
 def limit_reached(now: datetime) -> HTTPException:
-    limit = monthly_limit()
+    # Solo se llega acá con un plan con tope, y todos los planes con tope comparten el mismo.
+    limit = settings.monthly_portraits
     resets_at = next_portrait_reset(now)
     retry_after = max(math.ceil((resets_at - now).total_seconds()), 1)
     return HTTPException(
@@ -57,20 +64,22 @@ def limit_reached(now: datetime) -> HTTPException:
 
 def portrait_state(session: Session, user_id: uuid.UUID, character_id: uuid.UUID) -> PortraitState:
     portrait = session.get(CharacterPortrait, character_id)
-    return PortraitState(portrait=to_read(portrait), quota=quota_for(session, user_id, utc_now()))
+    now = utc_now()
+    quota = quota_for(session, user_id, plan_of(session, user_id, now), now)
+    return PortraitState(portrait=to_read(portrait), quota=quota)
 
 
 @router.post("/{character_id}/retrato", response_model=PortraitState)
 def illustrate_character(
     character_id: uuid.UUID, user: CurrentUser, session: SessionDep, provider: ProviderDep, storage: StorageDep
 ) -> PortraitState:
-    """Pide el retrato y espera unos segundos a que esté. Si tarda más, responde `processing` y sigue en curso.
+    """Pide el retrato y lo dibuja antes de responder. Si ya había uno en curso, responde su estado sin esperar.
 
     Pedirlo dos veces no genera dos: con uno en curso o listo, responde el estado de ese. 404 si el personaje no es
     del usuario, 429 sin cupo, 503 sin proveedor o sin almacenamiento (en los tres casos, sin reservar nada).
     """
     if provider is None:
-        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, detail="Falta REPLICATE_API_TOKEN.")
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, detail="Falta configurar el proveedor de imágenes (GEMINI_API_KEY, o las MAI_* con PORTRAITS_BACKEND=mai).")
     if not storage.configured:
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, detail="Falta configurar el almacenamiento de retratos.")
     character = get_owned_or_404(session, character_id, user)
@@ -82,28 +91,31 @@ def illustrate_character(
 
 
 @router.get("/{character_id}/retrato/estado", response_model=PortraitState)
-def read_portrait_state(
-    character_id: uuid.UUID, user: CurrentUser, session: SessionDep, provider: ProviderDep, storage: StorageDep
-) -> PortraitState:
-    """El estado del retrato y el cupo del mes. Si hay uno en curso, antes lo empuja un paso: es lo que termina una
-    generación cuyo pedido original se cortó."""
+def read_portrait_state(character_id: uuid.UUID, user: CurrentUser, session: SessionDep) -> PortraitState:
+    """El estado del retrato y el cupo del mes. Si hay una generación abandonada (el pedido que la corría murió), la
+    da por fallida y devuelve la reserva."""
     get_owned_or_404(session, character_id, user)
-    if provider is not None:
-        reconcile(session, character_id, provider, storage)
+    reconcile(session, character_id)
     return portrait_state(session, user.id, character_id)
 
 
 def image_response(
-    session: Session, storage: PortraitStorage, character_id: uuid.UUID, cache_control: str, if_none_match: str | None
+    session: Session,
+    storage: PortraitStorage,
+    character_id: uuid.UUID,
+    cache_control: str,
+    if_none_match: str | None,
+    *,
+    bust: bool = False,
 ) -> Response:
-    """La imagen guardada. 404 si no hay retrato listo."""
+    """La imagen guardada, o su busto (`bust`). 404 si no hay retrato listo."""
     portrait = session.get(CharacterPortrait, character_id)
     if portrait is None or portrait.status != PortraitStatus.ready or portrait.storage_path is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, detail="El personaje no tiene retrato.")
     path, content_type = portrait.storage_path, portrait.content_type or "image/webp"
     headers = {
         "Cache-Control": cache_control,
-        "ETag": f'"{portrait.attempt}-{portrait.prediction_id}"',
+        "ETag": f'"{portrait.attempt}-{portrait.prediction_id}{"-bust" if bust else ""}"',
         "X-Content-Type-Options": "nosniff",
     }
     # Fin de la lectura: bajar la imagen del almacenamiento no tiene que retener una transacción.
@@ -116,6 +128,13 @@ def image_response(
         raise HTTPException(status.HTTP_502_BAD_GATEWAY, detail="No se pudo leer el retrato.") from error
     if body is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, detail="El personaje no tiene retrato.")
+    if bust:
+        # Se recorta en cada pedido (son milisegundos) y no se guarda: la URL lleva la versión, así que cada navegador
+        # lo pide una sola vez.
+        try:
+            body, content_type = to_bust(body), CONTENT_TYPE
+        except ImageError as error:
+            raise HTTPException(status.HTTP_502_BAD_GATEWAY, detail="No se pudo leer el retrato.") from error
     return Response(content=body, media_type=content_type, headers=headers)
 
 
@@ -129,6 +148,19 @@ def read_portrait(
 ) -> Response:
     get_owned_or_404(session, character_id, user)
     return image_response(session, storage, character_id, OWNER_CACHE, if_none_match)
+
+
+@router.get("/{character_id}/retrato/busto", response_class=Response)
+def read_portrait_bust(
+    character_id: uuid.UUID,
+    user: CurrentUser,
+    session: SessionDep,
+    storage: StorageDep,
+    if_none_match: Annotated[str | None, Header()] = None,
+) -> Response:
+    """La cabeza del retrato en un cuadrado chico: la miniatura de la tarjeta en la biblioteca."""
+    get_owned_or_404(session, character_id, user)
+    return image_response(session, storage, character_id, OWNER_CACHE, if_none_match, bust=True)
 
 
 @shared_router.get("/{token}/retrato", response_class=Response)

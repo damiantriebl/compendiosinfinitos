@@ -673,6 +673,15 @@
       ],
       "description": "Género, para el retrato."
     },
+    "scoring": {
+      "type": "string",
+      "enum": [
+        "standard",
+        "heroic",
+        "points"
+      ],
+      "description": "Cómo se generaron las puntuaciones. Lo pone el sistema."
+    },
     "look": {
       "type": "string",
       "description": "Aspecto."

@@ -37,6 +37,8 @@ def test_effective_plan():
     assert effective_plan(Account(user_id=user_id, plan=Plan.pro, plan_expires_at=NOW + timedelta(days=3)), NOW) == Plan.pro
     # Si el pago no se renovó, vuelve sola a free.
     assert effective_plan(Account(user_id=user_id, plan=Plan.pro, plan_expires_at=NOW - timedelta(seconds=1)), NOW) == Plan.free
+    assert effective_plan(Account(user_id=user_id, plan=Plan.root), NOW) == Plan.root
+    assert effective_plan(Account(user_id=user_id, plan=Plan.root, plan_expires_at=NOW - timedelta(seconds=1)), NOW) == Plan.free
 
 
 def test_daily_limit_comes_from_settings(monkeypatch):
@@ -46,6 +48,7 @@ def test_daily_limit_comes_from_settings(monkeypatch):
     monkeypatch.setattr(settings, "pro_daily_generations", 50)
     assert daily_limit(Plan.free) == 3
     assert daily_limit(Plan.pro) == 50
+    assert daily_limit(Plan.root) is None
 
 
 def test_day_and_reset_are_utc():
@@ -107,6 +110,14 @@ def test_refunds_stop_at_the_daily_cap(session):
     tomorrow = day + timedelta(days=1)
     consume_generation(session, user_id, tomorrow, 5, NOW)
     assert refund_generation(session, user_id, tomorrow, 2) is True
+
+
+def test_no_limit_always_consumes_and_keeps_counting(session):
+    user_id = uuid.uuid4()
+    ensure_account(session, user_id, NOW)
+    day = usage_day(NOW)
+    assert [consume_generation(session, user_id, day, None, NOW) for _ in range(5)] == [1, 2, 3, 4, 5]
+    assert used_on(session, user_id, day) == 5
 
 
 def test_zero_limit_blocks_everything(session):
@@ -202,6 +213,43 @@ def test_quota_dependency_returns_429_when_exhausted(session, monkeypatch):
     assert int(response.headers["Retry-After"]) > 0
     assert response.headers["RateLimit-Limit"] == "2"
     assert response.headers["RateLimit-Remaining"] == "0"
+
+
+def test_root_account_has_no_limits(client, session, current_user):
+    user = current_user["user"]
+    account = ensure_account(session, user.id, datetime.now(UTC))
+    account.plan = Plan.root
+    session.add(account)
+    session.commit()
+
+    now = datetime.now(UTC)
+    consume_generation(session, user.id, usage_day(now), None, now)
+    body = client.get("/cuenta").json()
+    assert body["plan"] == "root"
+    assert (body["daily_limit"], body["remaining_today"], body["used_today"]) == (None, None, 1)
+    assert (body["monthly_portrait_limit"], body["portraits_remaining"]) == (None, None)
+
+
+def test_quota_dependency_never_429_for_root(session, monkeypatch):
+    from settings import settings
+
+    monkeypatch.setattr(settings, "free_daily_generations", 1)
+    app = FastAPI()
+
+    @app.post("/generar")
+    def generate(quota: GenerationQuotaDep):
+        return {"used": quota.used, "remaining": quota.remaining}
+
+    user = AuthUser(id=uuid.uuid4())
+    account = ensure_account(session, user.id, NOW)
+    account.plan = Plan.root
+    session.add(account)
+    session.commit()
+    app.dependency_overrides[get_session] = lambda: session
+    app.dependency_overrides[get_current_user] = lambda: user
+    http = TestClient(app)
+
+    assert [http.post("/generar").json() for _ in range(3)] == [{"used": n, "remaining": None} for n in (1, 2, 3)]
 
 
 def test_quota_dependency_without_session_is_401(session):

@@ -226,7 +226,9 @@ async def add_choices(
     if slots:
         agent = agent or build_choices_agent(choices_schema(slots), model)
         message = {"role": "user", "content": build_choices_message(payload, slots)}
-        response = (await agent.ainvoke({"messages": [message]})).get("structured_response")
+        response = (await agent.ainvoke({"messages": [message]}, config={"run_name": "choices"})).get(
+            "structured_response"
+        )
         if not isinstance(response, dict):
             raise RuntimeError("El agente terminó sin devolver conjuros ni dotes.")
         for slot in slots:

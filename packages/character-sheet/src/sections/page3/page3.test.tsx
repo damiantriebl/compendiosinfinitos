@@ -64,3 +64,10 @@ test("read-only without page 3 content shows neither the page nor the button", (
   expect(page3Region()).toBeNull();
   expect(screen.queryByRole("button", { name: "Agregar hoja de historia y tesoro" })).toBeNull();
 });
+
+test("a portrait opens page 3 on its own and sits beside the full story, also read-only", () => {
+  render(<Dnd2024Sheet initial={{ name: "Dagna" }} readOnly portrait={<img alt="Retrato de Dagna" />} />);
+  const page = page3Region();
+  expect(page).toBeTruthy();
+  expect(page!.querySelector(".sheet-markdown__inset img")?.getAttribute("alt")).toBe("Retrato de Dagna");
+});

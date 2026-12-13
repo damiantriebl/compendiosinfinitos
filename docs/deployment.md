@@ -41,8 +41,9 @@ Vercel:
   `NEON_AUTH_BASE_URL`, la URL de Neon Auth **del mismo branch que su base** (production → `main`, preview → `dev`).
 - `compendios-api`: `OPENAI_API_KEY`, marcada como sensitive. Sin ella, generar responde 503. Las previews de la web
   llaman a la API de producción: generar desde una preview gasta tokens y cupo reales.
-- `compendios-api`: `REPLICATE_API_TOKEN`, marcada como sensitive, y un **store privado de Vercel Blob** conectado al
-  proyecto (deja `BLOB_STORE_ID` y usa OIDC; no hace falta cargar un token a mano). Sin el token o sin el store,
+- `compendios-api`: `MAI_ENDPOINT`, `MAI_API_KEY` (sensitive) y `MAI_DEPLOYMENT`, de un deployment de
+  MAI-Image-2.7-Flash en Microsoft Foundry, y un **store privado de Vercel Blob** conectado al proyecto (deja
+  `BLOB_STORE_ID` y usa OIDC; no hace falta cargar un token a mano). Sin las tres variables o sin el store,
   «Ilustrar personaje» responde 503 sin gastar cupo. Opcionales: `MONTHLY_PORTRAITS` (100) y
   `MONTHLY_PORTRAIT_REFUNDS` (10). Como con generar, ilustrar desde una preview gasta saldo y cupo reales. Detalle en
   [api/portraits.md](api/portraits.md).

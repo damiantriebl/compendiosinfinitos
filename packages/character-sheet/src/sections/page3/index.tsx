@@ -1,8 +1,9 @@
 "use client";
 
 /**
- * Página 3, propia (no está en el PDF oficial): la historia completa en Markdown arriba y el tesoro abajo, en tres
- * columnas (objetos mágicos, pociones y pergaminos). Solo aparece cuando hace falta (`CharacterSheet`).
+ * Página 3, propia (no está en el PDF oficial): la historia completa en Markdown arriba (con el retrato del
+ * personaje a la derecha, si tiene) y el tesoro abajo, en tres columnas (objetos mágicos, pociones y pergaminos). Solo
+ * aparece cuando hace falta (`CharacterSheet`).
  *
  * Mismo lenguaje que la columna derecha de la página 2: marco doble biselado, título arriba y la grilla de puntos
  * detrás del texto. Los marcos envuelven los bbox del mapa con el mismo margen.
@@ -17,7 +18,7 @@ import { Grid } from "../../primitives/grid";
 import { MarkdownArea } from "../../primitives/markdown-area";
 import { decorative } from "../../primitives/svg-common";
 import { TextArea } from "../../primitives/text-area";
-import { useSheetLocale } from "../../state";
+import { useSheetLocale, useSheetPortrait } from "../../state";
 import type { Field } from "../../types";
 
 /** Claves de la página 3 (`dnd-2024-sheet.map.json`). */
@@ -60,12 +61,20 @@ export function Page3Decoration() {
 
 const LOOT_SET: ReadonlySet<string> = new Set(LOOT_KEYS);
 
+/**
+ * La historia completa. Si el personaje tiene retrato, va en el recuadro de arriba a la derecha y el texto lo rodea.
+ * 8 pt en una caja de 570 × 568 pt: entran unas 600 palabras con sus títulos, o unas 480 con el retrato (el prompt
+ * pide 350–450).
+ */
+function Chronicle({ field, ariaLabel }: { field: Field; ariaLabel: string }) {
+  return <MarkdownArea field={field} ariaLabel={ariaLabel} size={8} inset={useSheetPortrait()} />;
+}
+
 /** Control de cada campo de la página 3; `undefined` para los de otras páginas. */
 export function renderPage3(field: Field, locale: Locale = DEFAULT_LOCALE): ReactNode | undefined {
   if (field.page !== 3) return undefined;
   const aria = accessibleName(field, locale);
-  // 8 pt en una caja de 570 × 568 pt: entran unas 600 palabras con sus títulos (el prompt pide 350–450).
-  if (field.key === "chronicle") return <MarkdownArea field={field} ariaLabel={aria} size={8} />;
+  if (field.key === "chronicle") return <Chronicle field={field} ariaLabel={aria} />;
   // Tesoro: una línea por ítem. Con full equipado son 4 como mucho; la caja deja lugar para unas 11.
   if (LOOT_SET.has(field.key)) return <TextArea field={field} ariaLabel={aria} size={7.5} />;
   return undefined;

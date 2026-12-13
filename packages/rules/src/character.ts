@@ -2,6 +2,7 @@ import { DEFAULT_LOCALE, type Locale, type Localized } from "@repo/i18n";
 import { Creature, type CreatureBase, type CreaturePayload } from "./creature";
 import { distanceUnit, distanceValue, formatDistance } from "./format";
 import { SENSES } from "./monster";
+import { asAbilityMethod, type AbilityMethod } from "./scoring";
 import { asInt, asList, asObject, asText, findId, readAbility, readAlignment, readDice, withSign } from "./normalize";
 import {
   displayName, idByName, idsOf, nameKey, readFeatRefs, readForgeRef, readGearRefs, readSheetCardRefs, readSheetRefs,
@@ -76,6 +77,8 @@ export const SHEET_SHIELD_KEY = "extra.shield";
 export const SHEET_GENDER_KEY = "extra.gender";
 /** Descripción en inglés para el retrato, con `{gender}`, `{species}` y `{class}`. Viaja sin mostrarse. */
 export const SHEET_PORTRAIT_KEY = "extra.portrait";
+/** Cómo se generaron las puntuaciones (`ABILITY_METHODS`): con `points`, la web ofrece el editor de compra de puntos. */
+export const SHEET_SCORING_KEY = "extra.scoring";
 export const GENDERS = ["male", "female", "nonbinary"] as const;
 export type Gender = (typeof GENDERS)[number];
 
@@ -174,6 +177,8 @@ export interface CharacterPayload extends CreaturePayload {
   /** Conjuros y trucos: id de la base, o los datos mínimos si es homebrew. */
   spells?: SpellRef[];
   gender?: Gender;
+  /** Cómo se generaron las puntuaciones. Lo pone el código (el generador o la hoja), nunca el modelo. */
+  scoring?: AbilityMethod;
   look?: string;
   /** Descripción en inglés para el retrato, con `{gender}`, `{species}` y `{class}`: el backend las resuelve. */
   portrait?: string;
@@ -221,6 +226,7 @@ interface CharacterData extends CreatureBase {
   feats: FeatRef[];
   spells: SpellRef[];
   gender?: Gender;
+  scoring?: AbilityMethod;
   appearance?: string;
   portrait?: string;
   backstory?: string;
@@ -341,6 +347,8 @@ export class Character extends Creature {
   /** Id de la base o conjuro en línea. */
   readonly spells: readonly SpellRef[];
   readonly gender?: Gender;
+  /** Cómo se generaron las puntuaciones (`ABILITY_METHODS`). */
+  readonly scoring?: AbilityMethod;
   readonly appearance?: string;
   readonly portrait?: string;
   readonly backstory?: string;
@@ -369,6 +377,7 @@ export class Character extends Creature {
     this.feats = d.feats;
     this.spells = d.spells;
     this.gender = d.gender;
+    this.scoring = d.scoring;
     this.appearance = d.appearance;
     this.portrait = d.portrait;
     this.backstory = d.backstory;
@@ -458,6 +467,7 @@ export class Character extends Creature {
         feats: readFeatRefs(o.feats, warnings),
         spells: readSpellRefs(o.spells, warnings),
         gender: asGender(o.gender),
+        scoring: asAbilityMethod(o.scoring),
         appearance: asText(o.look),
         portrait: asText(o.portrait),
         backstory: asText(o.story),
@@ -676,7 +686,7 @@ export class Character extends Creature {
       tools: split("tools"), langs: split("languages"),
       gear, traits: lines("class_features_col1").map(traitFromLine),
       feats: lines("feats").map(traitFromLine).map((f): FeatRef => featId(f.name) ?? f), spells,
-      gender: s(SHEET_GENDER_KEY), portrait: s(SHEET_PORTRAIT_KEY),
+      gender: s(SHEET_GENDER_KEY), scoring: s(SHEET_SCORING_KEY), portrait: s(SHEET_PORTRAIT_KEY),
       look: s("appearance"), story: s("backstory_personality"), chronicle: s("chronicle"),
       items: lines("magic_items"), potions: lines("potions"), scrolls: lines("scrolls"),
       align: readAlignment(s("alignment"), locale),
@@ -939,6 +949,7 @@ export class Character extends Creature {
     if (extra.length) payload.saves = extra;
     else delete payload.saves;
     if (this.gender) payload.gender = this.gender;
+    if (this.scoring) payload.scoring = this.scoring;
     if (this.appearance) payload.look = this.appearance;
     if (this.portrait) payload.portrait = this.portrait;
     if (this.backstory) payload.story = this.backstory;
@@ -989,6 +1000,7 @@ export class Character extends Creature {
     put(SHEET_ARMOR_NAME_KEY, this.armorName(locale, catalog));
     put(SHEET_SHIELD_KEY, this.shield);
     put(SHEET_GENDER_KEY, this.gender);
+    put(SHEET_SCORING_KEY, this.scoring);
     put(SHEET_PORTRAIT_KEY, this.portrait);
     put("hp_max", this.hpMax);
     put("hp_current", this.hpMax);

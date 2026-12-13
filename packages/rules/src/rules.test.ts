@@ -7,6 +7,8 @@ import {
 } from "./character";
 import { Creature } from "./creature";
 import { Dice, mulberry32 } from "./dice";
+import { POINT_BUY_ARRAY, isPointBuy, pointBuyCost } from "./scoring";
+import { sheetAbilityScores, withAbilityScores } from "./sheet-scores";
 import { Monster, type MonsterPayload } from "./monster";
 import { PayloadError, readSize } from "./normalize";
 import { spellRowId, type Catalog, type ForgeInfo } from "./refs";
@@ -692,6 +694,19 @@ describe("Dice: the tool", () => {
     expect(new Dice(mulberry32(7)).rollAbilityScores()).toEqual(new Dice(mulberry32(7)).rollAbilityScores());
   });
 
+  it("heroic rolls six scores between 6 and 18, dropping the lowest of seven", () => {
+    const dice = new Dice(mulberry32(3));
+    const singles = Array.from({ length: 2000 }, () => dice.heroicScore());
+    expect(Math.min(...singles)).toBeGreaterThanOrEqual(6);
+    expect(Math.max(...singles)).toBeLessThanOrEqual(18);
+    const rolls = new Dice(mulberry32(9)).rollAbilityScores("heroic");
+    expect(rolls).toHaveLength(6);
+    expect(rolls).toEqual([...rolls].sort((p, q) => q - p));
+    // Mismos números que siete grupos sueltos: se descarta el peor.
+    const seven = Array.from({ length: 7 }, ((d) => () => d.heroicScore())(new Dice(mulberry32(9)))).sort((p, q) => q - p);
+    expect(rolls).toEqual(seven.slice(0, 6));
+  });
+
   it("assign follows the class priority", () => {
     const ab = Dice.assign([8, 15, 12, 14, 10, 13], CLASSES.wizard.priority);
     expect(ab).toEqual({ INT: 15, CON: 14, DEX: 13, WIS: 12, CHA: 10, STR: 8 });
@@ -1016,5 +1031,63 @@ describe("Character: portrait", () => {
   it("drops an unknown gender", () => {
     const c = Character.fromPayload({ v: 1, name: "X", species: "elf", cls: "wizard", abilities, gender: "robot" });
     expect(c.toJSON().gender).toBeUndefined();
+  });
+});
+
+describe("Point buy", () => {
+  const scores = (values: readonly number[]) =>
+    Object.fromEntries(["STR", "DEX", "CON", "INT", "WIS", "CHA"].map((a, i) => [a, values[i]!]));
+
+  it("the generator's array costs exactly 27", () => {
+    expect(pointBuyCost(scores(POINT_BUY_ARRAY))).toBe(27);
+    expect(isPointBuy(scores(POINT_BUY_ARRAY))).toBe(true);
+  });
+
+  it("rejects scores out of 8–15 and more than 27 points", () => {
+    expect(isPointBuy(scores([16, 14, 13, 12, 10, 8]))).toBe(false);
+    expect(isPointBuy(scores([15, 14, 13, 12, 10, 7]))).toBe(false);
+    expect(isPointBuy(scores([15, 15, 13, 12, 10, 8]))).toBe(false);
+    expect(isPointBuy(scores([8, 8, 8, 8, 8, 8]))).toBe(true);
+  });
+
+  it("keeps the method through the sheet and back, and drops an unknown one", () => {
+    const abilities = scores(POINT_BUY_ARRAY);
+    const c = Character.fromPayload({ v: 1, name: "Iria", species: "elf", cls: "wizard", abilities, scoring: "points" });
+    expect(c.toSheetValues()["extra.scoring"]).toBe("points");
+    expect(Character.fromSheetValues(c.toSheetValues()).toJSON().scoring).toBe("points");
+    const odd = Character.fromPayload({ v: 1, name: "X", species: "elf", cls: "wizard", abilities, scoring: "dice" });
+    expect(odd.toJSON().scoring).toBeUndefined();
+  });
+});
+
+describe("withAbilityScores", () => {
+  const abilities = { STR: 15, DEX: 14, CON: 13, INT: 12, WIS: 10, CHA: 8 };
+  const sheet = (): Record<string, string | boolean> => ({
+    ...Character.fromPayload({ v: 1, name: "Brokk", species: "dwarf", cls: "fighter", lvl: 1, abilities }).toSheetValues(),
+    // Lo que el payload no guarda y no depende de las puntuaciones: no se toca.
+    hp_current: "3",
+  });
+
+  it("reads the scores back from the sheet", () => {
+    expect(sheetAbilityScores(sheet())).toEqual(abilities);
+    expect(sheetAbilityScores({ "str.score": "", "dex.score": "x" }).STR).toBe(10);
+  });
+
+  it("recomputes what depends on the scores and keeps everything else", () => {
+    const before = sheet();
+    const after = withAbilityScores(before, { ...abilities, DEX: 8, CON: 15 }, { locale: "es" });
+    expect(after["dex.score"]).toBe("8");
+    expect(after["dex.mod"]).toBe("-1");
+    expect(after.initiative).toBe("-1");
+    expect(after["con.mod"]).toBe("+2");
+    expect(Number(after.hp_max)).toBeGreaterThan(Number(before.hp_max));
+    expect(after.hp_current).toBe("3");
+    expect(after.name).toBe("Brokk");
+  });
+
+  it("moves the current hit points along when they were still full", () => {
+    const full = { ...sheet(), hp_current: sheet().hp_max! };
+    const after = withAbilityScores(full, { ...abilities, CON: 15 }, { locale: "es" });
+    expect(after.hp_current).toBe(after.hp_max);
   });
 });

@@ -8,7 +8,7 @@ import { notFound } from "next/navigation";
 import { getSharedItem } from "../../../../lib/library";
 import { sharedPortraitUrl } from "../../../../lib/portraits";
 import { fill } from "../../_compendium/fill";
-import { PortraitFigure } from "../../_compendium/portrait-figure";
+import { SheetPortrait } from "../../_compendium/sheet-portrait";
 import { getDictionary, getLocale } from "../../dictionaries";
 import { SharedSheet } from "./shared-sheet";
 
@@ -60,24 +60,30 @@ export default async function SharedPage({ params }: PageProps<"/[lang]/shared/[
           {dict.shared.cta}
         </Link>
       </div>
-      {/* El retrato, si el dueño lo pidió: quien visita lo ve, pero no puede generar uno. */}
-      {result.data.portrait?.status === "ready" && (
-        <div className="ci-container pb-8">
-          <PortraitFigure
-            src={sharedPortraitUrl(token)}
-            alt={fill(dict.characters.portrait.alt, { name: result.data.title })}
-            watermark={dict.site.name}
-            preload
-          />
-        </div>
-      )}
-      <main className="mx-auto max-w-[1500px] px-4 pb-6">
+      <main className="ci-container ci-sheet-stage pb-6">
         <SharedSheet
           token={token}
           values={character.toSheetValues({ catalog: result.data.catalog, locale })}
           catalog={result.data.catalog}
           locale={locale}
           dict={dict.cards}
+          pointBuyDict={dict.characters.pointBuy}
+          // El retrato, si el dueño lo pidió: quien visita lo ve en la hoja, pero no puede generar uno.
+          portrait={
+            result.data.portrait?.status === "ready" && (
+              <SheetPortrait
+                src={sharedPortraitUrl(token)}
+                alt={fill(dict.characters.portrait.alt, { name: result.data.title })}
+                labels={{
+                  open: dict.characters.portrait.zoom,
+                  zoomIn: dict.characters.portrait.zoomIn,
+                  zoomOut: dict.characters.portrait.zoomOut,
+                  close: dict.characters.portrait.close,
+                }}
+                watermark={dict.site.name}
+              />
+            )
+          }
         />
       </main>
     </>

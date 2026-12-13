@@ -1,7 +1,8 @@
 import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, expect, test } from "vitest";
+import { afterEach, describe, expect, it, test } from "vitest";
 import { FIELDS, FIELDS_BY_KEY } from "../../generated/fields.gen";
 import { WithSheet } from "../../primitives/test-utils";
+import { Dnd2024Sheet } from "../Dnd2024Sheet";
 import { ABILITY_SECTIONS, AbilitiesDecoration, renderAbilities } from "./abilities";
 
 afterEach(cleanup);
@@ -59,4 +60,20 @@ test("the decoration has the 8 cards and the skill names in Spanish", () => {
   }
   expect(texts).toContain("FUERZA");
   expect(texts.filter((t) => t === "Tirada de salvación")).toHaveLength(6);
+});
+
+describe("abilitiesAction slot", () => {
+  const page1 = () => screen.getByRole("region", { name: "Hoja de personaje, página 1" });
+
+  it("draws what it gets above the ability columns of page 1", () => {
+    render(<Dnd2024Sheet initial={{ name: "Iria" }} abilitiesAction={<button type="button">Compra de puntos</button>} />);
+    const button = screen.getByRole("button", { name: "Compra de puntos" });
+    expect(page1().contains(button)).toBe(true);
+    expect(button.closest(".sheet-abilities-action")).toBeTruthy();
+  });
+
+  it("leaves no box when there is nothing to draw", () => {
+    const { container } = render(<Dnd2024Sheet initial={{ name: "Iria" }} />);
+    expect(container.querySelector(".sheet-abilities-action")).toBeNull();
+  });
 });

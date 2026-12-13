@@ -40,7 +40,7 @@ que cumplir exactamente lo mismo que hoy cumple el mock.
 
 | | Qué es |
 | --- | --- |
-| Entrada | `CharacterRequest`: todo opcional menos `locale`. `description` (500 caracteres como mucho), `species`, `profession`, `age`, `setting`, `disposition`, `tones` (3 como mucho), `equipment` (`basic`, `intermediate` o `full`; sin él, `basic`), `backstory` (`short`, `medium` o `long`; sin él, `medium`), `sheet` (campos ya cargados en la hoja, clave → texto o casilla), `locale` (`es`, `en` o `pt`) y `seed` |
+| Entrada | `CharacterRequest`: todo opcional menos `locale`. `description` (500 caracteres como mucho), `species`, `profession`, `age`, `setting`, `disposition`, `tones` (3 como mucho), `equipment` (`basic`, `intermediate` o `full`; sin él, `basic`), `backstory` (`short`, `medium` o `long`; sin él, `medium`), `scoring` (`standard`, `heroic` o `points`; sin él, `standard`: cómo se tiran las puntuaciones, ver [§ 5](#5-las-tiradas-en-código)), `sheet` (campos ya cargados en la hoja, clave → texto o casilla), `locale` (`es`, `en` o `pt`) y `seed` |
 | Salida (200) | `{ "payload": CharacterPayload, "catalog": Catalog }`, que es `GeneratedCharacter`. `catalog` trae los nombres de los conjuros y dotes por id ([etapa 2](stages.md#etapa-2-conjuros-y-dotes-por-id)). Con SSE, el mismo objeto llega en el evento `done`; la ruta de la web lo reenvía sin tocarlo y `stream.ts` lo entrega como `{ type: "done", character }` |
 | `CharacterPayload` | Solo lo que no se puede calcular: puntuaciones, pericias, clase y nivel, armas por id, narrativa. Nada de modificadores, CA ni PG. El tesoro (`items`, `potions`, `scrolls`, o al final de `gear`) lo tira el código ([tablas de tesoro](loot-tables.md)); `chronicle`, la historia completa de la hoja 3, solo viene con `backstory: "long"` |
 | Ids | En inglés (`dwarf`, `civilian`, `light_hammer`, `LN`); los garantizan los `enum` del esquema |
@@ -208,7 +208,8 @@ sequenceDiagram
 | `apps/api/agents/context.py` | `GenerationContext(locale)`: el `context_schema` del agente |
 | `apps/api/agents/models.py` | `build_chat_model()`: `ChatAnthropic` desde `settings`, con `effort`, `max_tokens` y fallbacks del servidor; `TRANSIENT_ERRORS` |
 | `apps/api/agents/schemas.py` | `llm_schema()` y `schema_complexity()`. Lee el esquema con `payloads.load_schema` (no lo duplica) |
-| `apps/api/agents/character.py` | `CharacterRequest`, el prompt por idioma, `roll_scores`, `assign_rolls`, `build_request_message`, `apply_request`, el agente y `generate_character` |
+| `apps/api/agents/character.py` | `CharacterRequest`, el prompt por idioma, `apply_scores`, `build_request_message`, `apply_request`, el agente y `generate_character` |
+| `apps/api/agents/abilities.py` | `AbilityMethod`, `roll_scores` (estándar, heroico y compra de puntos) y `assign_rolls`. Espejo de `dice.ts` y `scoring.ts` de `@repo/rules` |
 | `apps/api/agents/loot.py` | El tesoro tirado en las tablas A–E ([tablas de tesoro](loot-tables.md)) |
 | `apps/api/agents/routes.py` | `POST /personajes/generar` con `GenerationQuotaDep` y la devolución del cupo |
 | `apps/api/app.py` | `app.include_router(generation_router)` |
@@ -375,8 +376,19 @@ class CharacterRequest(BaseModel):
 Claude **no tiene `seed`** (ni `temperature`). La parte que en la mesa se tira con dados se tira en Python, con
 `random.Random`, igual que el mock la tira con `mulberry32`:
 
-- **`civilian`** (gente común): 3d6 por ability.
-- **Aventureros** (cualquier otra clase): 4d6 descartando el dado menor.
+El método lo elige el usuario en el drawer (`scoring` del pedido) y queda en el payload (`scoring`), así la hoja
+sabe cómo se armó el personaje:
+
+- **`standard`** (el de siempre): 4d6 descartando el dado menor; la gente común (`civilian`), 3d6.
+- **`heroic`**: 7 grupos de 4d6 volviendo a tirar los 1 y descartando el dado menor (6–18 cada uno); se descarta el
+  grupo más bajo. Volver a tirar un 1 es lo mismo que tirar 1d5+1, y así cada grupo usa siempre cuatro números.
+- **`points`**: compra de puntos de la 2024 (27 puntos, de 8 a 15). El código reparte `[15, 14, 13, 12, 10, 8]`, que
+  cuesta justo 27; en la hoja, el rótulo «Compra de puntos» abre un editor para redistribuirlos sin salir de las
+  reglas (`point-buy-dialog.tsx`, que recalcula con `withAbilityScores` de `@repo/rules`).
+
+Heroico y por puntos valen también para la gente común: quien los elige los pide para todos.
+
+El código de abajo es el del primer diseño, con el método estándar solo; el de hoy está en `agents/abilities.py`.
 
 Las tiradas se hacen **después** de que el modelo eligió la clase, porque el método depende de ella. Después
 reemplazan las puntuaciones del modelo **respetando su orden**: la ability que el modelo puso más alta recibe la

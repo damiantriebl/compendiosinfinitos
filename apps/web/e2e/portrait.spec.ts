@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const API_URL = process.env.API_URL ?? "http://127.0.0.1:8000";
 
-// Dibuja un retrato de punta a punta con el proveedor falso de la API: no llama a Replicate ni gasta saldo. Hace falta
+// Dibuja un retrato de punta a punta con el proveedor falso de la API: no llama a Microsoft ni gasta saldo. Hace falta
 // la API levantada con `PORTRAITS_BACKEND=mock` y `PORTRAIT_STORAGE_DIR=.portraits`; si no, se saltea (con el
 // proveedor real, cada corrida costaría una imagen).
 test.beforeEach(async ({ request }) => {
@@ -31,7 +31,7 @@ test("illustrate once: the portrait shows in the sheet, the library and the shar
   await expect(page.getByRole("button", { name: "Ilustrar personaje" })).toHaveCount(0);
 
   await page.locator('[name="name"]').fill(name);
-  await page.getByRole("button", { name: "Guardar" }).click();
+  await page.getByRole("button", { name: "Guardar" }).first().click();
   await expect(page.getByRole("status").filter({ hasText: "Guardado en el compendio." })).toBeVisible({ timeout: 20_000 });
   expect(starts).toEqual([]);
 
@@ -50,8 +50,16 @@ test("illustrate once: the portrait shows in the sheet, the library and the shar
   await expect.poll(() => portrait.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   await expect(illustrate).toHaveCount(0);
   expect(starts).toHaveLength(1);
-  // La lámina va fuera de la hoja, que es solo vectores.
-  await expect(page.locator(".sheet img")).toHaveCount(0);
+  // Va dentro de la hoja, junto a la historia completa (página 3), y se abre en grande al tocarlo.
+  const inSheet = page.locator('.sheet-page[data-page="3"]').getByRole("button", { name: /Retrato.*Ver en grande/ });
+  await expect(inSheet).toBeVisible();
+  await inSheet.click();
+  const viewer = page.getByRole("dialog");
+  await expect(viewer.getByRole("button", { name: "Acercar" })).toBeVisible();
+  await viewer.getByRole("button", { name: "Acercar" }).click();
+  await expect(viewer.getByRole("button", { name: "Alejar" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(viewer).toBeHidden();
 
   // Reabrir la ficha reutiliza el archivo: mismo retrato, sin botón y sin otro pedido de generación.
   const { token } = (await (await page.request.get("/api/auth/token")).json()) as { token: string };

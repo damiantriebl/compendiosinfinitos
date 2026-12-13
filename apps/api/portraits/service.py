@@ -1,18 +1,22 @@
 """El estado de cada retrato: quién lo genera, cuándo está listo y cuándo se devuelve el cupo.
 
-La API corre en funciones de Vercel: nada sigue trabajando después de responder. Por eso el progreso no vive en una
-tarea de fondo sino en la fila de `character_portraits`, y avanza cada vez que alguien pregunta (`reconcile`):
+MAI devuelve la imagen en el mismo pedido, así que la generación entera corre dentro de `POST …/retrato` (el grafo de
+`graph.py`). Lo que vive en la fila de `character_portraits` es quién la tiene tomada:
 
-    pending ──(Replicate aceptó: se guarda su id)──▶ processing ──(imagen guardada)──▶ ready
-       └──────────────(falla definitiva: se libera la reserva, una sola vez)──────────▶ failed ──(reintento)──▶ pending
+    pending ──(arranca el grafo)──▶ processing ──(imagen guardada)──▶ ready
+       └──────────(falla, o el pedido murió: se libera la reserva, una sola vez)──────────▶ failed ──(reintento)──▶ pending
 
-Cada cambio de estado es **una sentencia con su condición** (`WHERE status = … AND attempt = …`), como el cupo en
-`accounts/quota.py`: si dos pedidos llegan a la vez, uno la cumple y el otro no toca nada. Y cada tramo con la base
-termina en `commit` o `rollback` antes de llamar a Replicate, para no dejar una transacción abierta mientras se espera.
+`prediction_id` guarda el id de esta generación (uno nuevo por intento): nombra el archivo y distingue un intento del
+siguiente. Cada cambio de estado es **una sentencia con su condición** (`WHERE status = … AND attempt = …`), como el
+cupo en `accounts/quota.py`: si dos pedidos llegan a la vez, uno la cumple y el otro no toca nada. Y cada tramo con la
+base termina en `commit` o `rollback` antes de llamar a Microsoft, para no dejar una transacción abierta mientras se
+espera.
+
+Si la función muere a mitad de camino (timeout, despliegue), la fila queda en curso sin nadie que la termine.
+`reconcile`, que corre en cada consulta de estado, la da por fallida pasado un rato y devuelve la reserva.
 """
 
 import logging
-import time
 import uuid
 from dataclasses import dataclass
 from datetime import datetime, timedelta
@@ -22,32 +26,30 @@ from sqlalchemy import update
 from sqlalchemy.dialects.postgresql import insert
 from sqlmodel import Session, col
 
-from catalog.lookup import catalog_for
+from accounts.quota import plan_of
 from characters.models import Character, Locale, utc_now
+from observability import ai_trace, flush_traces
 from settings import settings
 
+from .deps import model_name, reference_count
+from .graph import PortraitContext, PortraitFailure, portrait_graph
 from .models import CharacterPortrait, PortraitStatus
-from .prompt import build_prompt, resolve_template
-from .provider import PortraitProvider, Prediction, ProviderError
+from .provider import PortraitProvider
 from .quota import monthly_limit, portrait_period, release_portrait, reserve_portrait
 from .storage import PortraitStorage, StorageError
-from .style import CONTENT_TYPE, MODEL
-from .translation import translate_look
+from .style import CONTENT_TYPE
 
 logger = logging.getLogger(__name__)
 
-# Cuánto espera el pedido que inicia la generación antes de responder "sigue en curso". `flux-schnell` tarda un par
-# de segundos; si tarda más, la web sigue preguntando.
-WAIT_SECONDS = 12.0
-POLL_SECONDS = 1.0
-# Una reserva sin id de Replicate pasado este tiempo: el pedido que la inició murió antes de guardarlo.
+# Una reserva que nunca arrancó: el pedido murió entre reservar y empezar a dibujar.
 ORPHAN_AFTER = timedelta(seconds=120)
-# Un trabajo que Replicate no termina en este tiempo se da por perdido.
-STUCK_AFTER = timedelta(minutes=10)
-# La salida de Replicate deja de estar disponible alrededor de una hora después. Hasta entonces se reintenta bajarla.
-DOWNLOAD_DEADLINE = timedelta(minutes=55)
+# Una generación en curso que nadie termina: más que lo que puede durar el pedido que la corre.
+STUCK_AFTER = timedelta(minutes=6)
 
 IN_PROGRESS = (PortraitStatus.pending, PortraitStatus.processing)
+# Fallas que puede provocar el usuario (lo que escribió en la ficha): se devuelven con tope por mes. Las demás son
+# del servicio y se devuelven siempre.
+USER_FAILURES = {"content_rejected", "generation_failed"}
 
 
 class PortraitLimitReached(Exception):
@@ -64,10 +66,9 @@ class Sheet:
     locale: Locale
 
 
-def storage_path(character_id: uuid.UUID, prediction_id: str) -> str:
-    """La ruta sale del id del trabajo: dos pedidos que lo terminan a la vez escriben el mismo archivo, y un
-    reintento escribe otro."""
-    return f"portraits/{character_id}/{prediction_id}.webp"
+def storage_path(character_id: uuid.UUID, generation_id: str) -> str:
+    """Un archivo por intento: un reintento no pisa la imagen de otro."""
+    return f"portraits/{character_id}/{generation_id}.webp"
 
 
 def claim(session: Session, sheet: Sheet, now: datetime) -> int | None:
@@ -79,7 +80,7 @@ def claim(session: Session, sheet: Sheet, now: datetime) -> int | None:
     fresh = {
         "status": PortraitStatus.pending.value,
         "prediction_id": None,
-        "model": MODEL,
+        "model": model_name(),
         "period": portrait_period(now),
         "refunded": False,
         "storage_path": None,
@@ -108,12 +109,13 @@ def start(
     provider: PortraitProvider,
     storage: PortraitStorage,
     *,
-    wait: float | None = None,
+    references: int | None = None,
 ) -> None:
-    """Pide el retrato del personaje, o empuja el que ya está en curso. Tira `PortraitLimitReached` sin cupo.
+    """Pide el retrato y lo dibuja en este mismo pedido. Tira `PortraitLimitReached` sin cupo.
 
     El dueño ya está verificado por quien llama. Reclamo y reserva van en la misma transacción: si no hay cupo, el
-    `rollback` deshace también el reclamo.
+    `rollback` deshace también el reclamo. Con una generación ya en curso o terminada, no hace nada: doble clic, otra
+    pestaña o una recarga ven esa misma.
     """
     assert character.owner_id is not None  # Sin dueño no llega acá: `get_owned_or_404` responde 404.
     sheet = Sheet(character.id, character.owner_id, dict(character.payload), Locale(character.locale))
@@ -121,59 +123,62 @@ def start(
 
     attempt = claim(session, sheet, now)
     if attempt is None:
-        # Doble clic, otra pestaña, una recarga: es la misma generación. No se cobra ni se pide otra imagen.
         session.rollback()
-        reconcile(session, sheet.character_id, provider, storage)
+        reconcile(session, sheet.character_id)
         return
-    if reserve_portrait(session, sheet.owner_id, portrait_period(now), monthly_limit(), now) is None:
+    limit = monthly_limit(plan_of(session, sheet.owner_id, now))
+    if reserve_portrait(session, sheet.owner_id, portrait_period(now), limit, now) is None:
         session.rollback()
         raise PortraitLimitReached
     session.commit()
 
-    prompt = prompt_for(session, sheet)
+    generation_id = uuid.uuid4().hex
+    if not mark_processing(session, sheet.character_id, attempt, generation_id):
+        return
+    path = storage_path(sheet.character_id, generation_id)
+    context = PortraitContext(
+        session=session,
+        provider=provider,
+        storage=storage,
+        references=reference_count() if references is None else references,
+    )
     try:
-        prediction = provider.create(prompt)
-    except ProviderError:
-        logger.warning("Replicate no aceptó el retrato de %s", sheet.character_id, exc_info=True)
-        fail(session, sheet.character_id, attempt, None, "provider_error")
+        with ai_trace(
+            "portrait",
+            user_id=sheet.owner_id,
+            character_id=sheet.character_id,
+            backend=settings.portraits_backend,
+            references=context.references,
+        ):
+            portrait_graph.invoke(
+                {
+                    "character_id": sheet.character_id,
+                    "owner_id": sheet.owner_id,
+                    "payload": sheet.payload,
+                    "locale": sheet.locale,
+                    "path": path,
+                },
+                context=context,
+                # El nombre con el que aparece en LangSmith (ver `observability.py`).
+                config={"run_name": "portrait"},
+            )
+    except PortraitFailure as failure:
+        session.rollback()
+        fail(session, sheet.character_id, attempt, generation_id, failure.code)
         return
-    # Lo primero, guardar el id: con él, cualquier pedido posterior puede consultar este mismo trabajo.
-    if not mark_processing(session, sheet.character_id, attempt, prediction.id):
-        return
-
-    deadline = time.monotonic() + (WAIT_SECONDS if wait is None else wait)
-    # La respuesta de `create` solo sirve si ya terminó (el reemplazo de desarrollo); si no, se consulta el trabajo
-    # al menos una vez antes de responder.
-    known: Prediction | None = prediction if prediction.finished else None
-    while True:
-        reconcile(session, sheet.character_id, provider, storage, known=known)
-        known = None
-        if status_of(session, sheet.character_id) not in IN_PROGRESS or time.monotonic() >= deadline:
-            return
-        time.sleep(POLL_SECONDS)
+    except Exception:
+        # Un error inesperado no puede dejar la reserva tomada: se libera y se vuelve a tirar para el log.
+        session.rollback()
+        fail(session, sheet.character_id, attempt, generation_id, "generation_failed")
+        raise
+    finally:
+        # En Vercel la función se puede congelar al responder: las trazas salen antes.
+        flush_traces()
+    finish(session, storage, sheet.character_id, attempt, generation_id, path)
 
 
-def prompt_for(session: Session, sheet: Sheet) -> str:
-    """El prompt de la ficha: resuelve los objetos de la Forja en inglés y traduce el aspecto si hace falta."""
-    catalog = catalog_for(session, sheet.payload, Locale.en, sheet.owner_id)
-    forge_names = {item_id: info.name for item_id, info in catalog.forge.items()}
-    # Fin de la lectura: lo que sigue (la traducción) llama afuera.
-    session.rollback()
-    template = sheet.payload.get("portrait")
-    if isinstance(template, str) and template.strip():
-        # La descripción que escribió el agente ya está en inglés: no hace falta traducir. Las variables se resuelven
-        # ahora, con la ficha guardada, así que un cambio de género, especie o clase ya está incluido.
-        description = resolve_template(template, sheet.payload)
-        return build_prompt(
-            sheet.payload, look=None, forge_names=forge_names, free_text=sheet.locale == Locale.en, description=description
-        )
-    look = sheet.payload.get("look")
-    look_en = translate_look(look, sheet.locale) if isinstance(look, str) and look.strip() else None
-    return build_prompt(sheet.payload, look=look_en, forge_names=forge_names, free_text=sheet.locale == Locale.en)
-
-
-def mark_processing(session: Session, character_id: uuid.UUID, attempt: int, prediction_id: str) -> bool:
-    """Guarda el id de Replicate. Devuelve False si la fila ya no espera este intento (el personaje se borró)."""
+def mark_processing(session: Session, character_id: uuid.UUID, attempt: int, generation_id: str) -> bool:
+    """Anota que este intento empezó a dibujar. False si la fila ya no lo espera (el personaje se borró)."""
     statement = (
         update(CharacterPortrait)
         .where(
@@ -181,7 +186,7 @@ def mark_processing(session: Session, character_id: uuid.UUID, attempt: int, pre
             col(CharacterPortrait.attempt) == attempt,
             col(CharacterPortrait.status) == PortraitStatus.pending.value,
         )
-        .values(status=PortraitStatus.processing.value, prediction_id=prediction_id, updated_at=utc_now())
+        .values(status=PortraitStatus.processing.value, prediction_id=generation_id, updated_at=utc_now())
         .returning(col(CharacterPortrait.character_id))
     )
     marked = session.execute(statement).scalar_one_or_none() is not None
@@ -189,80 +194,29 @@ def mark_processing(session: Session, character_id: uuid.UUID, attempt: int, pre
     return marked
 
 
-def status_of(session: Session, character_id: uuid.UUID) -> PortraitStatus | None:
-    portrait = session.get(CharacterPortrait, character_id)
-    status = PortraitStatus(portrait.status) if portrait else None
-    session.rollback()
-    return status
+def reconcile(session: Session, character_id: uuid.UUID) -> None:
+    """Da por fallida una generación abandonada: la reserva sin arrancar o el pedido que la corría murió.
 
-
-def failure_code(prediction: Prediction) -> str:
-    if prediction.status == "canceled":
-        return "canceled"
-    error = (prediction.error or "").lower()
-    # El filtro de contenido de Replicate. La web lo distingue para explicar que conviene cambiar el aspecto.
-    if any(word in error for word in ("nsfw", "safety", "sensitive")):
-        return "content_rejected"
-    return "generation_failed"
-
-
-def reconcile(
-    session: Session,
-    character_id: uuid.UUID,
-    provider: PortraitProvider,
-    storage: PortraitStorage,
-    *,
-    known: Prediction | None = None,
-) -> None:
-    """Empuja una generación en curso un paso: consulta el trabajo, guarda la imagen o la da por fallida.
-
-    Se puede llamar las veces que haga falta y desde varios pedidos a la vez: todo lo que hace se puede repetir.
-    `known` es una respuesta de Replicate recién recibida, para no consultar de nuevo.
+    Una generación viva no se toca: el pedido que la corre la termina. Se puede llamar desde varios pedidos a la vez.
     """
     portrait = session.get(CharacterPortrait, character_id)
     if portrait is None or portrait.status not in IN_PROGRESS:
         session.rollback()
         return
-    status, attempt, prediction_id = PortraitStatus(portrait.status), portrait.attempt, portrait.prediction_id
+    status, attempt, generation_id = PortraitStatus(portrait.status), portrait.attempt, portrait.prediction_id
     age = utc_now() - portrait.started_at
     session.rollback()
 
-    if status == PortraitStatus.pending or prediction_id is None:
-        # Todavía no hay id. Si pasó demasiado, el pedido que lo inició murió antes de guardarlo: no hay forma de
-        # recuperar ese trabajo (Replicate no acepta una clave de idempotencia), así que se libera la reserva.
-        if age > ORPHAN_AFTER:
-            fail(session, character_id, attempt, None, "start_timeout")
-        return
-
-    try:
-        prediction = known if known is not None and known.id == prediction_id else provider.get(prediction_id)
-    except ProviderError:
-        logger.warning("No se pudo consultar el retrato %s", prediction_id, exc_info=True)
-        if age > STUCK_AFTER:
-            fail(session, character_id, attempt, prediction_id, "provider_timeout")
-        return
-
-    if prediction.status == "succeeded" and prediction.output_url:
-        path = storage_path(character_id, prediction_id)
-        try:
-            storage.put(path, provider.download(prediction.output_url), CONTENT_TYPE)
-        except (ProviderError, StorageError):
-            # Se reintenta con la misma salida en la próxima consulta, mientras Replicate la conserve.
-            logger.warning("No se pudo guardar el retrato %s", prediction_id, exc_info=True)
-            if age > DOWNLOAD_DEADLINE:
-                fail(session, character_id, attempt, prediction_id, "download_failed")
-            return
-        finish(session, storage, character_id, attempt, prediction_id, path)
-    elif prediction.finished:
-        fail(session, character_id, attempt, prediction_id, failure_code(prediction))
-    elif age > STUCK_AFTER:
-        fail(session, character_id, attempt, prediction_id, "provider_timeout")
+    if status == PortraitStatus.pending and age > ORPHAN_AFTER:
+        fail(session, character_id, attempt, generation_id, "start_timeout")
+    elif status == PortraitStatus.processing and age > STUCK_AFTER:
+        fail(session, character_id, attempt, generation_id, "provider_timeout")
 
 
 def finish(
-    session: Session, storage: PortraitStorage, character_id: uuid.UUID, attempt: int, prediction_id: str, path: str
+    session: Session, storage: PortraitStorage, character_id: uuid.UUID, attempt: int, generation_id: str, path: str
 ) -> None:
-    """Marca el retrato como listo. Si dos pedidos llegan acá a la vez, uno gana y el otro no cambia nada."""
+    """Marca el retrato como listo. Si la fila ya no es de este intento, la imagen recién guardada sobra."""
     now = utc_now()
     statement = (
         update(CharacterPortrait)
@@ -270,7 +224,7 @@ def finish(
             col(CharacterPortrait.character_id) == character_id,
             col(CharacterPortrait.attempt) == attempt,
             col(CharacterPortrait.status) == PortraitStatus.processing.value,
-            col(CharacterPortrait.prediction_id) == prediction_id,
+            col(CharacterPortrait.prediction_id) == generation_id,
         )
         .values(
             status=PortraitStatus.ready.value,
@@ -284,22 +238,17 @@ def finish(
     )
     won = session.execute(statement).scalar_one_or_none() is not None
     session.commit()
-    if won:
-        return
-    # Otro pedido ya lo terminó (mismo archivo: no hay nada que hacer), o la fila ya no es de este trabajo porque el
-    # personaje se borró mientras se generaba. En ese caso la imagen recién guardada quedó sin dueño.
-    current = session.get(CharacterPortrait, character_id)
-    orphaned = current is None or current.prediction_id != prediction_id
-    session.rollback()
-    if orphaned:
+    if not won:
+        # El personaje se borró mientras se dibujaba, o `reconcile` dio el intento por perdido: nadie va a pedir este
+        # archivo.
         discard(storage, path)
 
 
-def fail(session: Session, character_id: uuid.UUID, attempt: int, prediction_id: str | None, code: str) -> bool:
+def fail(session: Session, character_id: uuid.UUID, attempt: int, generation_id: str | None, code: str) -> bool:
     """Da por fallido este intento y libera su reserva. Devuelve si lo hizo este pedido.
 
     La condición es la que garantiza que la reserva se libera una sola vez: solo un pedido encuentra la fila todavía
-    en curso. `prediction_id` y `attempt` evitan que un pedido atrasado tumbe un reintento posterior.
+    en curso. `generation_id` y `attempt` evitan que un pedido atrasado tumbe un reintento posterior.
     """
     now = utc_now()
     statement = (
@@ -308,7 +257,7 @@ def fail(session: Session, character_id: uuid.UUID, attempt: int, prediction_id:
             col(CharacterPortrait.character_id) == character_id,
             col(CharacterPortrait.attempt) == attempt,
             col(CharacterPortrait.status).in_([status.value for status in IN_PROGRESS]),
-            col(CharacterPortrait.prediction_id).is_not_distinct_from(prediction_id),
+            col(CharacterPortrait.prediction_id).is_not_distinct_from(generation_id),
         )
         .values(status=PortraitStatus.failed.value, error_code=code, completed_at=now, updated_at=now)
         .returning(col(CharacterPortrait.owner_id), col(CharacterPortrait.period))
@@ -317,8 +266,10 @@ def fail(session: Session, character_id: uuid.UUID, attempt: int, prediction_id:
     if failed is None:
         session.rollback()
         return False
-    # Con tope por mes: una falla que el usuario puede provocar no sale gratis siempre.
-    released = release_portrait(session, failed.owner_id, failed.period, settings.monthly_portrait_refunds)
+    # Lo que puede provocar el usuario (un aspecto que dispara el filtro) se devuelve con tope por mes; lo que es del
+    # servicio (Microsoft caído, sin respuesta, el almacenamiento), siempre.
+    cap = settings.monthly_portrait_refunds if code in USER_FAILURES else None
+    released = release_portrait(session, failed.owner_id, failed.period, cap)
     session.execute(
         update(CharacterPortrait).where(col(CharacterPortrait.character_id) == character_id).values(refunded=released)
     )

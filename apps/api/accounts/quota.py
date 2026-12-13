@@ -32,14 +32,27 @@ def ensure_account(session: Session, user_id: uuid.UUID, now: datetime) -> Accou
 
 
 def effective_plan(account: Account, now: datetime) -> Plan:
-    """`pro` solo mientras no venció. Si el pago no se renovó, la cuenta vuelve sola a `free`."""
-    if account.plan == Plan.pro and (account.plan_expires_at is None or account.plan_expires_at > now):
-        return Plan.pro
+    """`pro` y `root` solo mientras no vencieron. Si el pago no se renovó, la cuenta vuelve sola a `free`."""
+    if account.plan in (Plan.pro, Plan.root) and (account.plan_expires_at is None or account.plan_expires_at > now):
+        return Plan(account.plan)
     return Plan.free
 
 
-def daily_limit(plan: Plan) -> int:
+def plan_of(session: Session, user_id: uuid.UUID, now: datetime) -> Plan:
+    """El plan efectivo de un usuario; `free` si todavía no tiene cuenta. No crea la cuenta."""
+    account = session.get(Account, user_id)
+    return effective_plan(account, now) if account else Plan.free
+
+
+def daily_limit(plan: Plan) -> int | None:
+    """Planillas por día del plan; `None` = sin tope."""
+    if plan == Plan.root:
+        return None
     return settings.pro_daily_generations if plan == Plan.pro else settings.free_daily_generations
+
+
+def remaining(limit: int | None, used: int) -> int | None:
+    return None if limit is None else max(limit - used, 0)
 
 
 def usage_day(now: datetime) -> date:
@@ -52,13 +65,17 @@ def next_reset(now: datetime) -> datetime:
     return datetime.combine(usage_day(now) + timedelta(days=1), time.min, tzinfo=UTC)
 
 
-def consume_generation(session: Session, user_id: uuid.UUID, day: date, limit: int, now: datetime) -> int | None:
+def consume_generation(
+    session: Session, user_id: uuid.UUID, day: date, limit: int | None, now: datetime
+) -> int | None:
     """Suma una generación si queda cupo y devuelve cuántas lleva hoy; `None` si ya llegó al límite. Hace commit.
+
+    Con `limit=None` (plan sin tope) suma siempre: el uso se sigue contando aunque no se corte.
 
     Hay que llamarla **antes** de llamar al modelo: el commit hace visible el consumo para los pedidos que llegan
     en paralelo. La cuenta (`ensure_account`) tiene que existir antes, por la FK.
     """
-    if limit <= 0:
+    if limit is not None and limit <= 0:
         return None
     statement = (
         insert(GenerationUsage)
@@ -67,7 +84,7 @@ def consume_generation(session: Session, user_id: uuid.UUID, day: date, limit: i
             index_elements=["user_id", "day"],
             # `generation_usage.count` es la fila que ya existe; Postgres la bloquea mientras la actualiza.
             set_={"count": col(GenerationUsage.count) + 1, "updated_at": now},
-            where=col(GenerationUsage.count) < limit,
+            where=None if limit is None else col(GenerationUsage.count) < limit,
         )
         .returning(col(GenerationUsage.count))
     )

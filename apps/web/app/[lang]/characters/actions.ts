@@ -4,6 +4,7 @@ import { isLocale, translate, type Locale, type Localized } from "@repo/i18n";
 import { Character, type Catalog } from "@repo/rules";
 import { ApiUnreachable, apiFetch } from "../../../lib/api";
 import { API_DOWN, apiErrorMessage } from "./api-errors";
+import { isBlankSheet } from "./contract";
 
 export type SaveResult = { ok: true; id: string } | { ok: false; error: string };
 
@@ -11,6 +12,12 @@ const SAVE_FAILED: Localized = {
   es: "No se pudo guardar el personaje. Revisá la hoja y probá de nuevo.",
   en: "The character couldn't be saved. Check the sheet and try again.",
   pt: "Não foi possível salvar o personagem. Revise a ficha e tente de novo.",
+};
+
+const BLANK_SHEET: Localized = {
+  es: "Escribí algo en la hoja para poder guardarla.",
+  en: "Write something on the sheet to save it.",
+  pt: "Escreva algo na ficha para poder salvá-la.",
 };
 
 /**
@@ -33,6 +40,8 @@ export async function saveCharacter(
   catalog?: Catalog,
 ): Promise<SaveResult> {
   const lang = isLocale(locale) ? locale : "es";
+  // La UI ya deshabilita «Guardar» con la hoja en blanco, pero la Server Action se puede llamar sin ella.
+  if (isBlankSheet(sheet)) return { ok: false, error: translate(BLANK_SHEET, lang) };
   let payload: unknown;
   try {
     payload = Character.fromSheetValues(sheet, lang, catalog).toJSON();

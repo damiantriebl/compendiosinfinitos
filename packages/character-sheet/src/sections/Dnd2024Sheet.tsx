@@ -1,7 +1,7 @@
 "use client";
 
 import type { Locale } from "@repo/i18n";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { CatalogPicker, CatalogViewer } from "../catalog";
 import { CharacterSheet } from "../page/CharacterSheet";
 import type { Field, FieldOptions, SheetValues } from "../types";
@@ -26,6 +26,8 @@ export function Dnd2024Sheet({
   options,
   catalogPicker,
   catalogViewer,
+  portrait,
+  abilitiesAction,
 }: {
   initial?: SheetValues;
   /** Lo que manda el generador mientras escribe: cada objeto nuevo reemplaza la hoja (ver `SheetProvider`). */
@@ -48,6 +50,13 @@ export function Dnd2024Sheet({
    * solo lectura. Como el buscador, solo se pasa desde un client component.
    */
   catalogViewer?: CatalogViewer;
+  /**
+   * El retrato del personaje, ya armado (la imagen y lo que pase al tocarla): va arriba a la derecha de la historia
+   * completa, en un recuadro de 2:3, y hace aparecer la página 3 aunque no tenga texto.
+   */
+  portrait?: ReactNode;
+  /** Va arriba de las columnas de atributos, en la página 1 (p. ej. el botón de la compra de puntos). */
+  abilitiesAction?: ReactNode;
 }) {
   return (
     <CharacterSheet
@@ -58,6 +67,8 @@ export function Dnd2024Sheet({
       options={options}
       catalogPicker={catalogPicker}
       catalogViewer={catalogViewer}
+      portrait={portrait}
+      abilitiesAction={abilitiesAction}
       locale={locale}
       style={style}
       decoration={{ 1: <Page1Decoration />, 2: <Page2Decoration />, 3: <Page3Decoration /> }}

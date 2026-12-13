@@ -14,11 +14,11 @@ export interface Portrait {
   error_code: string | null;
 }
 
-/** Cupo mensual de retratos de la cuenta. */
+/** Cupo mensual de retratos de la cuenta. `limit` y `remaining` son `null` sin tope (plan `root`). */
 export interface PortraitQuota {
-  limit: number;
+  limit: number | null;
   used: number;
-  remaining: number;
+  remaining: number | null;
   /** Día 1 del mes siguiente, 00:00 UTC. */
   resets_at: string;
 }
@@ -37,6 +37,9 @@ export const portraitPath = (characterId: string): string => `/api/characters/${
 
 /** La imagen para su dueño, con la versión en la URL. */
 export const portraitUrl = (characterId: string, version: number): string => `${portraitPath(characterId)}?v=${version}`;
+
+/** La cabeza recortada de la lámina, en un cuadrado chico: la miniatura de la biblioteca. Para su dueño. */
+export const portraitBustUrl = (characterId: string, version: number): string => `${portraitPath(characterId)}/bust?v=${version}`;
 
 /** Cómo va el retrato y cuánto cupo queda (`PortraitState`). */
 export const portraitStatusPath = (characterId: string): string => `${portraitPath(characterId)}/status`;

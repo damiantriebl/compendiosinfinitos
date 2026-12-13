@@ -7,6 +7,8 @@
     "db:migrate": "uv run alembic upgrade head",
     "db:revision": "uv run alembic revision --autogenerate -m",
     "db:rehearse": "uv run python scripts/rehearse_migration.py",
-    "db:seed": "uv run python scripts/seed.py"
+    "db:seed": "uv run python scripts/seed.py",
+    "db:embed": "uv run python scripts/embed_characters.py",
+    "studio": "uv run langgraph dev --no-browser"
   }
 }

@@ -45,7 +45,9 @@ def translate_look(look: str, locale: Locale) -> str:
         return look
     try:
         model = build_chat_model(max_tokens=MAX_OUTPUT_TOKENS, timeout=TIMEOUT_SECONDS)
-        answer = model.invoke([("system", INSTRUCTIONS), ("human", look[:MAX_INPUT_CHARS])])
+        answer = model.invoke(
+            [("system", INSTRUCTIONS), ("human", look[:MAX_INPUT_CHARS])], config={"run_name": "look_translation"}
+        )
         translated = " ".join(_text(answer).split())
     except Exception:
         # Sin clave, sin red, un rechazo: nada de eso tiene que impedir el retrato.

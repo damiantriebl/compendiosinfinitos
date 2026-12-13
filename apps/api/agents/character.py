@@ -21,6 +21,7 @@ from pydantic import BaseModel, Field
 
 from payloads import validation_errors
 
+from .abilities import AbilityMethod, assign_rolls, roll_scores
 from .loot import BackstoryLength, EquipmentLevel, is_extended, place_loot, roll_loot
 from .models import TRANSIENT_ERRORS, build_chat_model
 from .partial import PartialJson
@@ -29,15 +30,14 @@ from .schemas import drop_nulls, llm_schema
 logger = logging.getLogger(__name__)
 
 PAYLOAD_VERSION = 1
-ABILITIES = ("STR", "DEX", "CON", "INT", "WIS", "CHA")
 # Un intento más si el JSON no parsea o no valida.
 MAX_ATTEMPTS = 2
 # Por debajo del corte de la web (90 s): así el que corta es la API, y devuelve el cupo.
 GENERATION_TIMEOUT_SECONDS = 80
 
-# Lo que el modelo no completa: `v` lo pone el código, `over` es para valores fijados a mano, conjuros y dotes los
-# elige el segundo paso (`choices.py`), de una lista de ids, y el tesoro lo tira el código (`loot.py`).
-LLM_OMIT = ("v", "over", "feats", "spells", "items", "potions", "scrolls")
+# Lo que el modelo no completa: `v` y `scoring` los pone el código, `over` es para valores fijados a mano, conjuros y
+# dotes los elige el segundo paso (`choices.py`), de una lista de ids, y el tesoro lo tira el código (`loot.py`).
+LLM_OMIT = ("v", "scoring", "over", "feats", "spells", "items", "potions", "scrolls")
 LLM_REQUIRE = (
     "bg", "prof", "weapons", "tools", "langs", "gear", "traits", "gender", "look", "portrait", "story", "align", "coins",
 )
@@ -75,6 +75,8 @@ class CharacterRequest(BaseModel):
     tones: list[Tone] | None = Field(default=None, max_length=3)
     equipment: EquipmentLevel = "basic"
     backstory: BackstoryLength = "medium"
+    # Cómo se tiran las puntuaciones (ver `abilities.py`).
+    scoring: AbilityMethod = "standard"
     sheet: dict[Annotated[str, Field(max_length=100)], SheetValue] | None = Field(default=None, max_length=300)
     locale: Locale
     seed: float | None = None
@@ -125,11 +127,14 @@ compacta del esquema: elecciones y narrativa, nunca valores que se calculan (mod
 - Escribí en {language} todo el texto narrativo: bg homebrew, look, story, chronicle, traits, tools, langs y gear.
 - gender: el del personaje (male, female o nonbinary), coherente con el pedido y el nombre.
 - portrait es la descripción para el generador de imágenes y va SIEMPRE en inglés, de 40 a 60 palabras, aunque el
-  resto esté en {language}. Solo lo que se ve: complexión, rostro, piel, pelo, ojos, edad aparente, ropa y marcas.
-  Sin nombre, historia, personalidad, armas ni armadura (el equipo lo agrega el sistema). No escribas el género, la
-  especie ni la clase: usá literalmente {{gender}}, {{species}} y {{class}}, que se completan con la ficha. Ejemplo:
-  "A weathered {{gender}} {{species}} {{class}} with a braided red beard, a scar across the left eyebrow and a
-  travel-stained wool cloak."
+  resto esté en {language}. Solo lo que se ve, y marcado para que el personaje no se confunda con otro: una
+  complexión rotunda (enorme y musculoso, panzón, enjuto, contrahecho), rasgos de la cara exagerados, la expresión
+  que pone (la personalidad se nota ahí y en nada más), piel, pelo, ojos, edad aparente, ropa, marcas y un detalle
+  distintivo que no sea un arma (un tatuaje, una joya, un amuleto, un objeto que siempre lleva encima). Sin nombre,
+  historia, armas ni armadura (el equipo lo agrega el sistema). No escribas el género, la especie ni la clase: usá
+  literalmente {{gender}}, {{species}} y {{class}}, que se completan con la ficha. Ejemplo: "A hulking, barrel-chested
+  {{gender}} {{species}} {{class}} with a crooked broken nose, a braided red beard, a scar splitting the left
+  eyebrow and a lopsided, gap-toothed grin, wearing a travel-stained wool cloak and a string of carved bone charms."
 """
 
 
@@ -162,18 +167,11 @@ def build_request_message(request: CharacterRequest) -> str:
     return "\n".join(lines)
 
 
-def roll_scores(seed: float | None, class_id: str) -> list[int]:
-    """`civilian` tira 3d6; un aventurero, 4d6 descartando el menor. Misma semilla y clase, mismas tiradas."""
-    rng = random.Random(seed)
-    if class_id == "civilian":
-        return [sum(rng.randint(1, 6) for _ in range(3)) for _ in range(6)]
-    return [sum(sorted(rng.randint(1, 6) for _ in range(4))[1:]) for _ in range(6)]
-
-
-def assign_rolls(rolls: list[int], abilities: dict[str, int]) -> dict[str, int]:
-    """La puntuación más alta del modelo recibe la tirada más alta, y así hacia abajo."""
-    ranked = sorted(ABILITIES, key=lambda ability: -abilities.get(ability, 0))
-    return dict(zip(ranked, sorted(rolls, reverse=True)))
+def apply_scores(payload: dict, seed: float | None, request: CharacterRequest | None) -> dict:
+    """Las puntuaciones tiradas con el método del pedido, en el orden que eligió el modelo, y el método en el payload."""
+    method: AbilityMethod = request.scoring if request else "standard"
+    rolls = roll_scores(seed, first_class(payload), method)
+    return {**payload, "abilities": assign_rolls(rolls, payload["abilities"]), "scoring": method}
 
 
 def first_class(payload: dict) -> str:
@@ -219,7 +217,7 @@ def build_payload(structured: dict, seed: float | None, request: CharacterReques
     # Primero se valida lo que mandó el modelo: las tiradas taparían puntuaciones fuera de rango o ausentes.
     if errors := validation_errors("character", payload):
         raise CharacterGenerationError("; ".join(errors[:5]))
-    payload["abilities"] = assign_rolls(roll_scores(seed, first_class(payload)), payload["abilities"])
+    payload = apply_scores(payload, seed, request)
     if seed is None:
         return payload
     return apply_request(payload, structured, seed, request)
@@ -234,7 +232,7 @@ def preview_payload(snapshot: dict, seed: float, request: CharacterRequest | Non
     """
     payload = {"v": PAYLOAD_VERSION, **drop_nulls(snapshot)}
     if isinstance(payload.get("abilities"), dict) and "cls" in payload:
-        payload["abilities"] = assign_rolls(roll_scores(seed, first_class(payload)), payload["abilities"])
+        payload = apply_scores(payload, seed, request)
     return apply_request(payload, snapshot, seed, request)
 
 
@@ -305,6 +303,8 @@ async def generate_character(request: CharacterRequest, *, agent=None, on_event:
             {"messages": [message]},
             context=GenerationContext(locale=request.locale),
             stream_mode=["messages", "values"],
+            # El nombre con el que aparece en LangSmith (ver `observability.py`).
+            config={"run_name": "character"},
         ):
             if mode == "values":
                 state = data

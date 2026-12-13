@@ -38,6 +38,8 @@ class LibraryItem(SQLModel):
     details: dict[str, Any]
     locale: Locale
     shared: bool
+    # Solo en personajes: si aparece en los «personajes parecidos» de otros usuarios. Las tarjetas se publican aparte.
+    published: bool = False
     # Solo en personajes: el estado de su retrato, o null si no tiene.
     portrait: PortraitRead | None = None
     created_at: datetime

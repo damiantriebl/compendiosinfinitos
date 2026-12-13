@@ -11,7 +11,8 @@ import { TOMES } from "./_compendium/tomes";
 import { getDictionary, getLocale, pageMetadata } from "./dictionaries";
 
 const featured = TOMES.find((t) => t.featured);
-const rest = TOMES.filter((t) => !t.featured);
+// Herbolario vive dentro de Arcana: no tiene entrada propia en el índice.
+const rest = TOMES.filter((t) => !t.featured && t.id !== "herbarium");
 
 function CompassRose() {
   return (
