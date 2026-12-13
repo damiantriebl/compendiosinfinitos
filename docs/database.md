@@ -81,6 +81,12 @@ Columnas:
   `descriptions`, `prerequisite`, `repeatable` (`boolean`, default `false`), `locale`, `source`, `created_at`,
   `updated_at`.
 
+- `spell_embeddings`: `(spell_id → spells.id ON DELETE CASCADE)` PK, `embedding` (`vector(1536)`), `content_hash`,
+  `model` y `updated_at`. Un vector por conjuro de la SRD (nombre, escuela, nivel y descripción en inglés), para
+  mostrarle al generador de personajes los conjuros más cercanos a la historia. **Sin índice HNSW**: se ordenan pocas
+  filas ya filtradas por clase y nivel, y un escaneo exacto alcanza. Las tarjetas de usuario no tienen vector. Se llena
+  con `pnpm db:embed`.
+
 La búsqueda por nombre (`GET /conjuros?q=`) usa la extensión **`unaccent`**, que crea la migración `231f32cdfade`.
 
 `pnpm db:seed` carga los archivos con un upsert por id (idempotente): solo toca ids de la SRD, nunca las tarjetas, y
