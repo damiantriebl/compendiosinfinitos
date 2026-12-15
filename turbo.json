@@ -1,6 +1,8 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
   "ui": "tui",
+  // Cambia el comportamiento de todas las apps (Next, Vite, Docusaurus): un build con otro NODE_ENV no comparte caché.
+  "globalEnv": ["NODE_ENV"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
