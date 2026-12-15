@@ -3,11 +3,11 @@
 import type { Locale } from "@repo/i18n";
 import { CLASSES } from "@repo/rules";
 import { Button } from "@repo/ui/components/button";
-import { Dialog, DialogContent, DialogTitle } from "@repo/ui/components/dialog";
+import { Dialog, DialogClose, DialogContent, DialogTitle } from "@repo/ui/components/dialog";
+import { XIcon } from "lucide-react";
 import { useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import { unknownKind, type AnyCard, type CardKind, type CardOf, type FeatCard, type HerbCard, type SpellCard } from "../../../lib/cards";
 import { isArmorStats, isWeaponStats, type ForgeCard } from "../../../lib/forge";
-import { WavyRule } from "../_compendium/decorations";
 import type { Dictionary } from "../dictionaries";
 import {
   acText,
@@ -20,7 +20,7 @@ import {
   weightText,
   type ForgeDict,
 } from "../forge/forge-format";
-import { Cell, machineLabel } from "./card-parts";
+import { machineLabel } from "./card-parts";
 import { RichText } from "./rich-text";
 
 type CardsDict = Dictionary["cards"];
@@ -50,6 +50,11 @@ interface CardViewDialogProps {
   onEdit?: (viewed: ViewedCard) => void;
   /** Con `onDelete`, una tarjeta propia muestra «Eliminar», con confirmación. Devuelve el error, o `null` si se borró. */
   onDelete?: (viewed: ViewedCard) => Promise<string | null>;
+  /**
+   * La clase del personaje que tiene la tarjeta, si se abrió desde una hoja: va al pie de la carta, donde las cartas
+   * de conjuro del libro dicen «Explorador». Sin ella, el pie lleva las clases del conjuro, o el tomo.
+   */
+  ownerClass?: string;
   onClose: () => void;
   locale: Locale;
   dict: CardsDict;
@@ -57,66 +62,121 @@ interface CardViewDialogProps {
 
 /**
  * La tarjeta completa de un conjuro, una dote, una entrada del herbolario o un objeto de la Forja, para leerla
- * (`docs/specs/user-cards.md`, «Ver una tarjeta»). Se ve
- * como el editor: el nombre como título, rótulos de máquina y las mismas casillas, pero con el texto en lugar de los
- * campos.
+ * (`docs/specs/user-cards.md`, «Ver una tarjeta»). Se ve como una carta de conjuro de D&D 2024: marco del color del
+ * tipo, el nombre en una cápsula, las casillas en una grilla de dos, una banda con el material (o el requisito, o la
+ * sintonización), el texto en el panel de papel y, en el pie, quién la usa y qué es.
  */
-export function CardViewDialog({ target, load, onEdit, onDelete, onClose, locale, dict }: CardViewDialogProps) {
+export function CardViewDialog({ target, load, onEdit, onDelete, ownerClass, onClose, locale, dict }: CardViewDialogProps) {
   // Lo último que se abrió sigue a la vista mientras el modal se cierra (la animación de salida).
   const [shown, setShown] = useState(target);
   if (target && target !== shown) setShown(target);
   const loaded = useLoadedCard(shown, load);
 
   let title = shown?.name ?? dict.working;
-  let body: ReactNode = (
-    <p role="status" className="m-0 text-ink-soft">
-      {dict.working}
-    </p>
-  );
-  if (loaded === null) {
-    body = (
-      <p role="alert" className="m-0 text-oxblood">
-        {dict.loadFailed}
+  let parts: CardParts = {
+    stats: [],
+    body: (
+      <p role="status" className="m-0 text-ink-soft">
+        {dict.working}
       </p>
-    );
+    ),
+  };
+  if (loaded === null) {
+    parts = {
+      stats: [],
+      body: (
+        <p role="alert" className="m-0 text-oxblood">
+          {dict.loadFailed}
+        </p>
+      ),
+    };
   } else if (loaded) {
     title = loaded.card.name;
-    body = cardBody(loaded, locale, dict);
+    parts = cardParts(loaded, locale, dict, ownerClass);
   }
+
+  const [kindLabel, detail] = loaded ? typeParts(loaded, dict) : [KIND_LABEL[shown?.kind ?? "spell"](dict), ""];
+  const source = loaded ? origin(loaded, dict) : null;
+  const actions = loaded && loaded.card.mine && (onEdit || onDelete);
 
   return (
     <Dialog open={target !== null} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent closeLabel={dict.close} className="max-w-2xl gap-0 p-0">
+      {/* El modal no tiene papel propio: la carta es la superficie, con su marco y su sombra. */}
+      <DialogContent className="max-w-[460px] gap-0 border-0 bg-transparent p-0 shadow-none [scrollbar-color:var(--sepia)_transparent] [scrollbar-width:thin]">
         {shown && (
-          <article className="flex flex-col gap-5 px-[clamp(20px,4vw,36px)] pt-7 pb-6">
-            <header className="flex flex-col gap-2 pr-10">
-              <DialogTitle className="text-[clamp(28px,5vw,40px)]">{title}</DialogTitle>
-              {/* La línea de tipo va debajo del nombre, como en el libro («Evocación de nivel 3»). */}
-              <p className="typed-label m-0 text-oxblood">{loaded ? typeLine(loaded, dict) : KIND_LABEL[shown.kind](dict)}</p>
+          <article className="ci-card" data-kind={shown.kind}>
+            <header className="ci-card__title">
+              <div className="min-w-0 flex-1 px-11 text-center">
+                <DialogTitle className="m-0 pr-0 text-[clamp(21px,5.2vw,27px)] leading-[1.05]">{title}</DialogTitle>
+                {parts.titleMark && <p className="ci-card__title-mark">{parts.titleMark}</p>}
+              </div>
+              <DialogClose render={<Button variant="ghost" size="icon" className="absolute top-1/2 right-2 size-8 -translate-y-1/2" />}>
+                <XIcon />
+                <span className="sr-only">{dict.close}</span>
+              </DialogClose>
             </header>
-            <WavyRule />
-            {body}
-            {loaded && (origin(loaded, dict) || (onEdit && loaded.card.mine)) && (
-              <footer className="flex flex-wrap items-center gap-3 pt-1">
-                <span className={machineLabel}>{origin(loaded, dict)}</span>
-                {loaded.card.mine && (onEdit || onDelete) && (
-                  <div className="ml-auto flex flex-wrap items-center gap-2">
-                    {/* La clave reinicia la confirmación al pasar a otra tarjeta. */}
-                    {onDelete && <DeleteButton key={`${loaded.kind}-${loaded.card.id}`} onDelete={() => onDelete(loaded)} dict={dict} />}
-                    {onEdit && (
-                      <Button type="button" onClick={() => onEdit(loaded)}>
-                        {dict.edit}
-                      </Button>
-                    )}
+
+            {parts.stats.length > 0 && (
+              <dl className="ci-card__stats">
+                {withSpans(parts.stats).map(({ stat, wide }) => (
+                  <div key={stat.label} className={wide ? "ci-card__stat col-span-2" : "ci-card__stat"}>
+                    <dt>{stat.label}</dt>
+                    <dd>
+                      {stat.text}
+                      {stat.mark && <Mark small>{stat.mark}</Mark>}
+                    </dd>
                   </div>
-                )}
-              </footer>
+                ))}
+              </dl>
             )}
+
+            {parts.band && <p className="ci-card__band">{parts.band}</p>}
+
+            <div className="ci-card__body">
+              {parts.marks && parts.marks.length > 0 && (
+                <div className="flex flex-wrap gap-x-5 gap-y-1.5">
+                  {parts.marks.map((mark) => (
+                    <Mark key={mark}>{mark}</Mark>
+                  ))}
+                </div>
+              )}
+              {parts.body}
+              {(source || actions) && (
+                <div className="ci-card__actions">
+                  {source && <span className={machineLabel}>{source}</span>}
+                  {actions && (
+                    <div className="ml-auto flex flex-wrap items-center gap-2">
+                      {/* La clave reinicia la confirmación al pasar a otra tarjeta. */}
+                      {onDelete && <DeleteButton key={`${loaded.kind}-${loaded.card.id}`} onDelete={() => onDelete(loaded)} dict={dict} />}
+                      {onEdit && (
+                        <Button type="button" onClick={() => onEdit(loaded)}>
+                          {dict.edit}
+                        </Button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <footer className="ci-card__foot">
+              <span className="min-w-0 truncate">{parts.owner ?? ownerClass ?? kindLabel}</span>
+              {detail && <span className="shrink-0 text-right">{detail}</span>}
+            </footer>
           </article>
         )}
       </DialogContent>
     </Dialog>
   );
+}
+
+/**
+ * La clase escrita en la hoja (el campo `class`, ya en el idioma de la página), para el pie de la carta. `undefined`
+ * si está vacía.
+ */
+export function sheetClass(values: Readonly<Record<string, unknown>>): string | undefined {
+  const text = values.class;
+  return typeof text === "string" && text.trim() ? text.trim() : undefined;
 }
 
 /** «Eliminar», y en el lugar la confirmación. */
@@ -198,22 +258,6 @@ const KIND_LABEL: Record<CardKind, (dict: CardsDict) => string> = {
   forge: (d) => d.forge.kind,
 };
 
-/** El cuerpo de la tarjeta, según su tipo. */
-function cardBody(viewed: ViewedCard, locale: Locale, dict: CardsDict): ReactNode {
-  switch (viewed.kind) {
-    case "spell":
-      return <SpellBody card={viewed.card} locale={locale} dict={dict} />;
-    case "feat":
-      return <FeatBody card={viewed.card} dict={dict} />;
-    case "herb":
-      return <HerbBody card={viewed.card} locale={locale} dict={dict} />;
-    case "forge":
-      return <ForgeBody card={viewed.card} locale={locale} t={dict.forge} />;
-    default:
-      return unknownKind(viewed);
-  }
-}
-
 /** «Veneno ingerido» o «Poción»: la categoría, con el tipo si es un veneno. */
 export function herbKindText(card: Pick<HerbCard, "category" | "poison_type">, dict: CardsDict): string {
   const type = card.poison_type && dict.poisonTypes[card.poison_type as keyof CardsDict["poisonTypes"]];
@@ -222,27 +266,29 @@ export function herbKindText(card: Pick<HerbCard, "category" | "poison_type">, d
 }
 
 /**
- * «Nivel 3 · Evocación», «Truco · Ilusión», «Dote · General», «Herbolario · Veneno ingerido» o «Forja · Objeto
- * maravilloso, raro».
+ * El tomo y lo que es dentro de él, para los dos lados del pie: «Conjuro» y «Nivel 3 · Evocación» (o «Truco ·
+ * Ilusión»), «Dote» y «General», «Herbolario» y «Veneno ingerido», «Forja» y «Objeto maravilloso, raro».
  */
-function typeLine(viewed: ViewedCard, dict: CardsDict): string {
+function typeParts(viewed: ViewedCard, dict: CardsDict): [string, string] {
   switch (viewed.kind) {
-    case "spell": {
-      const { level, school } = viewed.card;
-      const levelText = level === 0 ? dict.cantrip : dict.levelN.replace("{n}", String(level));
-      return `${levelText} · ${dict.schools[school as keyof CardsDict["schools"]] ?? school}`;
-    }
-    case "feat": {
-      const category = dict.categories[viewed.card.category as keyof CardsDict["categories"]] ?? viewed.card.category;
-      return `${dict.feat} · ${category}`;
-    }
+    case "spell":
+      return [dict.spell, spellDetail(viewed.card, dict)];
+    case "feat":
+      return [dict.feat, dict.categories[viewed.card.category as keyof CardsDict["categories"]] ?? viewed.card.category];
     case "herb":
-      return `${dict.herb} · ${herbKindText(viewed.card, dict)}`;
+      return [dict.herb, herbKindText(viewed.card, dict)];
     case "forge":
-      return `${dict.forge.kind} · ${kindLine(viewed.card, dict.forge)}`;
+      return [dict.forge.kind, kindLine(viewed.card, dict.forge)];
     default:
       return unknownKind(viewed);
   }
+}
+
+/** «Nivel 3 · Evocación» o «Truco · Ilusión». Sin escuela (un conjuro escrito a mano en la hoja), solo el nivel. */
+export function spellDetail({ level, school }: Pick<SpellCard, "level" | "school">, dict: CardsDict): string {
+  const levelText = level === 0 ? dict.cantrip : dict.levelN.replace("{n}", String(level));
+  if (!school) return levelText;
+  return `${levelText} · ${dict.schools[school as keyof CardsDict["schools"]] ?? school}`;
 }
 
 /**
@@ -256,114 +302,148 @@ function origin(viewed: ViewedCard, dict: CardsDict): string | null {
   return viewed.card.source === "homebrew" ? null : "SRD";
 }
 
+/** Una casilla de la grilla. `wide` cruza las dos columnas; `mark`, un rombo debajo del valor (concentración). */
+export interface Stat {
+  label: string;
+  text: string;
+  wide?: boolean;
+  mark?: string;
+}
+
+/**
+ * Qué casillas cruzan las dos columnas: las `wide`, y la que quedaría sola en su fila (antes de una ancha o al final),
+ * así la grilla nunca deja un hueco del color del marco.
+ */
+export function withSpans(stats: Stat[]): { stat: Stat; wide: boolean }[] {
+  let column = 0;
+  return stats.map((stat, i) => {
+    const next = stats[i + 1];
+    const wide = Boolean(stat.wide) || (column === 0 && (!next || Boolean(next.wide)));
+    column = wide ? 0 : (column + 1) % 2;
+    return { stat, wide };
+  });
+}
+
+/**
+ * Lo que va en cada lugar de la carta. Cada tipo arma sus partes y el marco las acomoda: así las cuatro cartas
+ * comparten la misma forma.
+ */
+export interface CardParts {
+  /** Junto al título, fuera de `DialogTitle` (el nombre del diálogo sigue siendo el de la tarjeta): «Ritual». */
+  titleMark?: string;
+  stats: Stat[];
+  /** La banda entre las casillas y el texto: el material, el requisito o la sintonización. */
+  band?: string;
+  /** Rombos arriba del texto: «Se puede elegir más de una vez», «Desventaja en Sigilo». */
+  marks?: string[];
+  body: ReactNode;
+  /** El lado izquierdo del pie, si no es la clase del personaje ni el tomo: las clases de un conjuro. */
+  owner?: string;
+}
+
+/** Las partes de la carta, según su tipo. */
+function cardParts(viewed: ViewedCard, locale: Locale, dict: CardsDict, ownerClass: string | undefined): CardParts {
+  switch (viewed.kind) {
+    case "spell":
+      return spellParts(viewed.card, locale, dict, ownerClass);
+    case "feat":
+      return featParts(viewed.card, dict);
+    case "herb":
+      return herbParts(viewed.card, locale, dict);
+    case "forge":
+      return forgeParts(viewed.card, locale, dict.forge);
+    default:
+      return unknownKind(viewed);
+  }
+}
+
 /** Lo que la SRD todavía no trae (`null`) se ve como una raya, no como "no tiene". */
 const NOT_LOADED = "—";
 
 /**
- * «V, S, M (una pizca de azufre)». Si la SRD no trae V o S (`null`), la raya: «M» solo diría que no lleva los otros,
- * y Bola de fuego es V, S, M.
+ * «V, S, M». El material va aparte, en la banda. Si la SRD no trae V o S (`null`), la raya: «M» solo diría que no
+ * lleva los otros, y Bola de fuego es V, S, M.
  */
 function components(card: SpellCard): string {
   if (card.verbal === null || card.somatic === null) return NOT_LOADED;
-  const letters = [card.verbal && "V", card.somatic && "S", card.material && "M"].filter(Boolean).join(", ");
-  if (!letters) return NOT_LOADED;
-  return card.material && card.material_text ? `${letters} (${card.material_text})` : letters;
+  return [card.verbal && "V", card.somatic && "S", card.material && "M"].filter(Boolean).join(", ") || NOT_LOADED;
 }
 
-/** Un rombo lleno con su rótulo: concentración, ritual, «se puede elegir más de una vez». */
-function Mark({ children }: { children: ReactNode }) {
+/** Si `text` ya nombra `word`, sin distinguir mayúsculas ni acentos. */
+const mentions = (text: string | null, word: string) => {
+  const plain = (value: string) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+  return text !== null && plain(text).includes(plain(word));
+};
+
+/** Un rombo lleno, del color del marco, con su rótulo: concentración, ritual, «se puede elegir más de una vez». */
+export function Mark({ children, small = false }: { children: ReactNode; small?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-2 text-[16px] text-ink">
-      <span aria-hidden="true" className="size-2.5 shrink-0 rotate-45 bg-oxblood" />
+    <span className={`inline-flex items-center gap-2 text-ink ${small ? "mt-0.5 flex justify-center text-[14px] italic" : "text-[15px]"}`}>
+      <span aria-hidden="true" className={`shrink-0 rotate-45 bg-(--frame) ${small ? "size-1.5" : "size-2"}`} />
       {children}
     </span>
   );
 }
 
-/** Un bloque de texto con su rótulo arriba (descripción, a niveles superiores). */
-function Section({ label, children }: { label?: string; children: ReactNode }) {
-  return (
-    <section className="flex flex-col gap-2">
-      {label && <h3 className={`${machineLabel} m-0 text-[12px]`}>{label}</h3>}
-      <p className="m-0 text-[17px] leading-relaxed whitespace-pre-line text-pretty">{children}</p>
-    </section>
-  );
+/** Un párrafo suelto del texto (a niveles superiores), que respeta los saltos de línea de la tarjeta. */
+const Prose = ({ children }: { children: ReactNode }) => <p className="m-0 whitespace-pre-line text-pretty">{children}</p>;
+
+/** Las partes de la carta de un conjuro (también las usa el mazo para imprimir, `characters/spell-deck.tsx`). */
+export function spellParts(card: SpellCard, locale: Locale, dict: CardsDict, ownerClass: string | undefined): CardParts {
+  const classes = card.classes.map((c) => CLASSES[c as keyof typeof CLASSES]?.name[locale] ?? c).join(" · ");
+  return {
+    titleMark: card.ritual ? dict.ritual : undefined,
+    stats: [
+      { label: dict.castingTime, text: card.casting_time || NOT_LOADED },
+      { label: dict.range, text: card.range || NOT_LOADED },
+      { label: dict.components, text: components(card) },
+      {
+        label: dict.duration,
+        text: card.duration || NOT_LOADED,
+        // La duración de la SRD ya dice «Concentración, hasta 1 minuto»: el rombo va solo si no lo dice.
+        mark: card.concentration && !mentions(card.duration, dict.concentration) ? dict.concentration : undefined,
+      },
+    ],
+    band: card.material && card.material_text ? card.material_text : undefined,
+    owner: ownerClass ?? (classes || undefined),
+    body: (
+      <>
+        <RichText text={card.description} />
+        {card.higher_levels && (
+          <Prose>
+            {/* Como en el libro: el encabezado corrido, en negrita itálica, abre el párrafo. */}
+            <strong className="italic">{dict.higherLevels}.</strong> {card.higher_levels}
+          </Prose>
+        )}
+        {/* Si el pie lleva la clase del personaje, las del conjuro quedan acá. */}
+        {ownerClass && classes && (
+          <p className="m-0 text-[14px] text-ink-soft">
+            <span className={machineLabel}>{dict.classes}</span> {classes}
+          </p>
+        )}
+      </>
+    ),
+  };
 }
 
-const cellText = "m-0 font-serif text-[17px] text-ink";
-
-function SpellBody({ card, locale, dict }: { card: SpellCard; locale: Locale; dict: CardsDict }) {
-  const classes = card.classes.map((c) => CLASSES[c as keyof typeof CLASSES]?.name[locale] ?? c);
-  return (
-    <>
-      {/* Las cuatro casillas de la tarjeta, como en el libro y en el editor. */}
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-        <Cell label={dict.castingTime}>
-          <p className={cellText}>{card.casting_time || NOT_LOADED}</p>
-        </Cell>
-        <Cell label={dict.range}>
-          <p className={cellText}>{card.range || NOT_LOADED}</p>
-        </Cell>
-        <Cell label={dict.components}>
-          <p className={cellText}>{components(card)}</p>
-        </Cell>
-        <Cell label={dict.duration}>
-          <p className={cellText}>{card.duration || NOT_LOADED}</p>
-        </Cell>
-      </div>
-
-      {(card.concentration || card.ritual) && (
-        <div className="flex flex-wrap gap-x-6 gap-y-2">
-          {card.concentration && <Mark>{dict.concentration}</Mark>}
-          {card.ritual && <Mark>{dict.ritual}</Mark>}
-        </div>
-      )}
-
-      <Section>{card.description}</Section>
-      {card.higher_levels && <Section label={dict.higherLevels}>{card.higher_levels}</Section>}
-      {classes.length > 0 && <Section label={dict.classes}>{classes.join(" · ")}</Section>}
-    </>
-  );
-}
-
-function FeatBody({ card, dict }: { card: FeatCard; dict: CardsDict }) {
-  return (
-    <>
-      {card.prerequisite && (
-        <Cell label={dict.prerequisite}>
-          <p className={cellText}>{card.prerequisite}</p>
-        </Cell>
-      )}
-      {card.repeatable && <Mark>{dict.repeatable}</Mark>}
-      <Section>{card.description}</Section>
-    </>
-  );
+function featParts(card: FeatCard, dict: CardsDict): CardParts {
+  return {
+    stats: [],
+    band: card.prerequisite ? `${dict.prerequisite}: ${card.prerequisite}` : undefined,
+    marks: card.repeatable ? [dict.repeatable] : [],
+    body: <RichText text={card.description} />,
+  };
 }
 
 /** «150 po», con los miles como se escriben en cada idioma. */
 export const costText = (cost: number, locale: Locale, dict: CardsDict) => dict.costValue.replace("{n}", cost.toLocaleString(locale));
 
-function HerbBody({ card, locale, dict }: { card: HerbCard; locale: Locale; dict: CardsDict }) {
+function herbParts(card: HerbCard, locale: Locale, dict: CardsDict): CardParts {
   const rarity = card.rarity && (dict.rarities[card.rarity as keyof CardsDict["rarities"]] ?? card.rarity);
-  return (
-    <>
-      {(card.cost_gp !== null || rarity) && (
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {card.cost_gp !== null && (
-            <Cell label={dict.cost}>
-              <p className={cellText}>{costText(card.cost_gp, locale, dict)}</p>
-            </Cell>
-          )}
-          {rarity && (
-            <Cell label={dict.rarity}>
-              <p className={cellText}>{rarity}</p>
-            </Cell>
-          )}
-        </div>
-      )}
-      <Section>{card.description}</Section>
-    </>
-  );
+  const stats: Stat[] = [];
+  if (card.cost_gp !== null) stats.push({ label: dict.cost, text: costText(card.cost_gp, locale, dict) });
+  if (rarity) stats.push({ label: dict.rarity, text: rarity });
+  return { stats, body: <RichText text={card.description} /> };
 }
 
 /**
@@ -372,50 +452,34 @@ function HerbBody({ card, locale, dict }: { card: HerbCard; locale: Locale; dict
  *
  * - Arma: daño y tipo, dominio, propiedades (con alcance, munición y daño a dos manos), precio y peso.
  * - Armadura: CA, Fuerza, lo que tarda ponerse y quitarse (sale de la sección), sigilo con desventaja, precio y peso.
- * - Mágico: la rareza va arriba (`kindLine`); acá, la sintonización, el objeto base, y precio y peso si los tiene.
+ * - Mágico: la rareza va en el pie (`kindLine`); la sintonización, en la banda; acá, el objeto base, y precio y peso
+ *   si los tiene.
  * - Baratija y objeto no mágico: precio, peso y descripción.
  */
-function ForgeBody({ card, locale, t }: { card: ForgeCard; locale: Locale; t: ForgeDict }) {
+function forgeParts(card: ForgeCard, locale: Locale, t: ForgeDict): CardParts {
   const weapon = card.category === "weapon" && isWeaponStats(card.stats) ? card.stats : undefined;
   const armor = card.category === "armor" && isArmorStats(card.stats) ? card.stats : undefined;
   const mastery = weapon && masteryText(weapon, t);
   const donDoff = armor && donDoffText(card.section, t);
-  const cells: { label: string; text: string; wide?: boolean }[] = [];
+  const stats: Stat[] = [];
   if (weapon) {
-    cells.push({ label: t.damage, text: damageText(weapon, locale, t) });
-    if (mastery) cells.push({ label: t.mastery, text: mastery });
-    cells.push({ label: t.properties, text: propertiesText(weapon, locale, t), wide: true });
+    stats.push({ label: t.damage, text: damageText(weapon, locale, t) });
+    if (mastery) stats.push({ label: t.mastery, text: mastery });
+    stats.push({ label: t.properties, text: propertiesText(weapon, locale, t), wide: true });
   }
   if (armor) {
-    cells.push({ label: card.section === "shield" ? t.acShield : t.ac, text: acText(card.section, armor.ac, t) });
-    if (armor.strength) cells.push({ label: t.strength, text: String(armor.strength) });
-    if (donDoff) cells.push({ label: t.donDoff, text: donDoff });
+    stats.push({ label: card.section === "shield" ? t.acShield : t.ac, text: acText(card.section, armor.ac, t) });
+    if (armor.strength) stats.push({ label: t.strength, text: String(armor.strength) });
+    if (donDoff) stats.push({ label: t.donDoff, text: donDoff });
   }
-  if (card.base_item) cells.push({ label: t.baseItem, text: card.base_item });
-  if (card.cost_cp !== null) cells.push({ label: t.cost, text: forgeCostText(card.cost_cp, locale, t) });
-  if (card.weight_lb !== null) cells.push({ label: t.weight, text: weightText(card.weight_lb, locale, t) });
-  const attunement = card.attunement && (card.attunement_by ? `${t.attunement} ${card.attunement_by}` : t.attunement);
+  if (card.base_item) stats.push({ label: t.baseItem, text: card.base_item });
+  if (card.cost_cp !== null) stats.push({ label: t.cost, text: forgeCostText(card.cost_cp, locale, t) });
+  if (card.weight_lb !== null) stats.push({ label: t.weight, text: weightText(card.weight_lb, locale, t) });
 
-  return (
-    <>
-      {cells.length > 0 && (
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {cells.map((c) => (
-            <div key={c.label} className={c.wide ? "sm:col-span-2" : undefined}>
-              <Cell label={c.label}>
-                <p className={cellText}>{c.text}</p>
-              </Cell>
-            </div>
-          ))}
-        </div>
-      )}
-      {(attunement || armor?.stealth_disadvantage) && (
-        <div className="flex flex-wrap gap-x-6 gap-y-2">
-          {attunement && <Mark>{attunement}</Mark>}
-          {armor?.stealth_disadvantage && <Mark>{t.stealthDisadvantage}</Mark>}
-        </div>
-      )}
-      {card.description && <RichText text={card.description} />}
-    </>
-  );
+  return {
+    stats,
+    band: card.attunement ? (card.attunement_by ? `${t.attunement} ${card.attunement_by}` : t.attunement) : undefined,
+    marks: armor?.stealth_disadvantage ? [t.stealthDisadvantage] : [],
+    body: card.description ? <RichText text={card.description} /> : null,
+  };
 }

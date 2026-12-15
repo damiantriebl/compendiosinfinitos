@@ -1,10 +1,10 @@
 /**
  * Generador de personajes de mentira. Simula el pipeline real en dos pasos:
- *   1. la "tool" de dados tira los atributos y los reparte (acá: `Dice` de @repo/rules);
+ *   1. el código tira los atributos con semilla y los reparte (acá: `Dice` de @repo/rules);
  *   2. el "modelo" elige clase, competencias, equipo y narrativa (acá: tablas por oficio y por clase), en el
  *      idioma pedido.
- * La clase sale de la hoja, o de la descripción ("una exploradora de la frontera"), o es `civilian`. Los conjuros
- * todavía no: van por id cuando exista la base.
+ * La clase sale de la hoja, o de la descripción ("una exploradora de la frontera"), o es `civilian`. No elige
+ * conjuros ni dotes: en la API salen por id del catálogo de la base, en un segundo paso del modelo.
  * Devuelve el JSON compacto (`CharacterPayload`): nada calculado. Lo calculado lo pone `Character.toSheetValues()`.
  * Es determinístico para una misma entrada + semilla (el idioma no cambia las tiradas ni las elecciones).
  *

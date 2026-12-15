@@ -22,17 +22,17 @@ async function Brand({ size }: { size: "large" | "small" }) {
   );
 }
 
-/** Marca grande de la cabecera: el infinito con la pluma, una regla vertical y el nombre en dos líneas. */
+/**
+ * Marca grande de la cabecera: el infinito con la pluma, una regla vertical y el título dibujado (`compendioTItulo.webp`,
+ * «Compendios» chico entre rombos e «Infinitos» grande). El nombre accesible va en el link.
+ */
 async function HeaderBrand() {
   const [locale, dict] = await Promise.all([getLocale(), getDictionary()]);
   return (
     <Link href={href(locale)} aria-label={dict.site.name} className="ci-masthead__brand">
       <Image src="/logo-infinito.svg" alt="" width={180} height={79} preload className="ci-masthead__logo" />
       <span aria-hidden="true" className="ci-masthead__rule" />
-      <span aria-hidden="true" className="ci-masthead__name">
-        <span className="ci-masthead__kicker">Compendios</span>
-        <span className="ci-masthead__title">Infinitos</span>
-      </span>
+      <Image src="/compendioTItulo.webp" alt="" width={2172} height={724} preload className="ci-masthead__name" />
     </Link>
   );
 }

@@ -15,7 +15,10 @@ export function mulberry32(seed: number): Rng {
   };
 }
 
-/** Lo que va a hacer la tool del agente antes de llamar al modelo. */
+/**
+ * Tiradas de atributos y dados sueltos. Lo usa el generador falso de la web (`mock.ts`); en la API las tiradas
+ * reales salen de Python (`apps/api/agents/abilities.py`).
+ */
 export class Dice {
   constructor(private readonly rng: Rng = Math.random) {}
 

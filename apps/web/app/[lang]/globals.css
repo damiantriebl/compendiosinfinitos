@@ -210,22 +210,11 @@
     width: 1px;
     background: var(--ink);
   }
+  /* El título dibujado viene sobre blanco: `multiply` deja solo la tinta sobre el pergamino. */
   .ci-masthead__name {
-    display: flex;
-    flex-direction: column;
-    font-family: var(--font-display);
-    text-transform: uppercase;
-    line-height: 1;
-  }
-  .ci-masthead__kicker {
-    font-size: clamp(13px, 1.4vw, 20px);
-    font-weight: 600;
-    letter-spacing: 0.5em;
-  }
-  .ci-masthead__title {
-    font-size: clamp(32px, 4.4vw, 60px);
-    font-weight: 600;
-    letter-spacing: 0.06em;
+    width: clamp(200px, 26vw, 360px);
+    height: auto;
+    mix-blend-mode: multiply;
   }
   .ci-header__actions {
     display: flex;
@@ -664,6 +653,147 @@
     text-wrap: pretty;
   }
 
+  /* ── Carta de una tarjeta ─────────────────────────────────────────── */
+  /* La tarjeta abierta (`card-view.tsx`) como una carta de conjuro de D&D 2024: un marco del color del tipo con
+     piezas de papel encima (el nombre en su cápsula, las casillas, el texto), la banda del material sobre el marco y
+     el pie en crema. Tiene proporción de naipe como mínimo: si el texto es largo, la carta crece. */
+  .ci-card {
+    --frame: var(--oxblood);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    aspect-ratio: 63 / 88;
+    padding: 10px 10px 8px;
+    border-radius: 16px;
+    background: var(--frame);
+    box-shadow: var(--shadow-lifted);
+    color: var(--ink);
+  }
+  .ci-card[data-kind="feat"] {
+    --frame: var(--sepia);
+  }
+  .ci-card[data-kind="herb"] {
+    --frame: var(--moss);
+  }
+  .ci-card[data-kind="forge"] {
+    --frame: var(--bronze);
+  }
+  .ci-card__title {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 8px 0;
+    border-radius: 10px;
+    background: var(--paper);
+  }
+  .ci-card__title-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 2px 0 0;
+    color: var(--frame);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .ci-card__title-mark::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    rotate: 45deg;
+    background: currentColor;
+  }
+  /* Las casillas, separadas por filetes del color del marco: el hueco de la grilla deja ver el fondo. */
+  .ci-card__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--frame);
+  }
+  .ci-card__stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    padding: 6px 10px 7px;
+    background: var(--paper);
+    text-align: center;
+  }
+  .ci-card__stat dt {
+    color: var(--frame);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 11px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .ci-card__stat dd {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .ci-card__band {
+    margin: 0;
+    padding: 0 6px;
+    color: var(--cream);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.3;
+    text-wrap: pretty;
+  }
+  .ci-card__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px 12px;
+    border-radius: 10px;
+    background: var(--paper);
+    /* Sin serifa: el texto de reglas se lee de corrido y a tamaño chico. El título, los rótulos y la franja de
+       color siguen con las fuentes del libro. */
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  /* Las tablas de la Forja entran justas en el ancho de la carta. */
+  .ci-card__body table {
+    font-size: 14px;
+  }
+  .ci-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid color-mix(in srgb, var(--frame) 30%, transparent);
+  }
+  .ci-card__foot {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 6px;
+    color: var(--cream);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  @media print {
+    .ci-card {
+      box-shadow: none;
+    }
+  }
+
   /* ── Retrato en la hoja ─────────────────────────────────────────── */
   /* El retrato del personaje, dentro de la hoja: llena el recuadro de la historia completa (página 3). `multiply`
      funde el fondo marfil de la lámina con el pergamino, así la figura queda dibujada sobre la página. Al tocarlo
@@ -801,8 +931,272 @@
    pantalla la hoja se ensancha ese tanto, así los marcos (y no el papel, que no se ve) quedan alineados con la cabecera
    y con el resto del contenido. Los rombos de las esquinas cuelgan apenas afuera, como un signo de puntuación volado.
    1,5464 = 1,5 / (100 − 2 × 1,5) × 100. */
+:root {
+  /* La hoja de personaje usa la misma letra que el sitio. */
+  --sheet-font: var(--typeface-site);
+}
+
 .ci-sheet-stage {
   container-type: inline-size;
+}
+
+/* Exportar a PDF: en una página con hoja solo se imprime la hoja. Quedan sus ancestros (sin márgenes ni relleno), la
+   hoja y lo de adentro. Todo lo demás (cabecera, pie, barra de acciones, avisos, la pestaña fija, los diálogos) se va.
+   El tamaño de página y los saltos los pone `@repo/character-sheet`. */
+@media print {
+  body:has(.ci-sheet-stage) {
+    background: #fff;
+  }
+  html:not([data-print]) body:has(.ci-sheet-stage) *:not(:has(.ci-sheet-stage)):not(.ci-sheet-stage, .ci-sheet-stage *) {
+    display: none !important;
+  }
+  html:not([data-print]) body:has(.ci-sheet-stage) *:has(.ci-sheet-stage),
+  html:not([data-print]) .ci-sheet-stage {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  .ci-sheet-stage {
+    container-type: normal;
+  }
+}
+
+/* ── Mazo de conjuros para imprimir ───────────────────────────── */
+/* «Imprimir conjuros» (`characters/spell-deck.tsx`): hojas A4 con 3 × 3 cartas de 63 × 88 mm. Una hoja de frentes y
+   después la de dorsos, espejada, para imprimir a doble faz (volteo por el borde largo). En pantalla el mazo queda
+   fuera de la vista, pero con su tamaño real: ahí se mide el texto de cada carta. Mientras se imprime, `<html>` lleva
+   `data-print="spells"` y solo sale el mazo. Todo en la letra del sitio (Manrope). El `@page` A4 lo agrega el componente mientras dura la impresión: así le
+   gana al de la hoja (603,12 × 774 pt) sin depender de las páginas con nombre. */
+.ci-deck {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  width: 210mm;
+  pointer-events: none;
+}
+.ci-deck__page {
+  display: grid;
+  grid-template-columns: repeat(3, 63mm);
+  grid-template-rows: repeat(3, 88mm);
+  place-content: center;
+  width: 210mm;
+  height: 297mm;
+  background: #fff;
+}
+.ci-deck-card,
+.ci-deck-back {
+  --frame: var(--oxblood);
+  position: relative;
+  overflow: hidden;
+  width: 63mm;
+  height: 88mm;
+  background: var(--frame);
+  /* Línea de corte: gris claro, igual en el frente y en el dorso. */
+  outline: 0.1mm solid #bbb;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.ci-deck-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1mm;
+  padding: 2.4mm 2.4mm 1.6mm;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 7pt;
+  line-height: 1.2;
+}
+.ci-deck-card__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.3mm 2mm;
+  border-radius: 1.6mm;
+  background: var(--paper);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5pt;
+  line-height: 1.1;
+  text-align: center;
+  text-wrap: balance;
+}
+.ci-deck-card__title-mark {
+  margin-top: 0.4mm;
+  color: var(--frame);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 5.5pt;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ci-deck-card__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5mm;
+  margin: 0;
+}
+.ci-deck-card__stat {
+  padding: 0.7mm 1mm;
+  border-radius: 1mm;
+  background: var(--paper);
+  text-align: center;
+}
+.ci-deck-card__stat--wide {
+  grid-column: span 2;
+}
+.ci-deck-card__stat dt {
+  color: var(--frame);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 4.8pt;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ci-deck-card__stat dd {
+  margin: 0;
+  font-size: 6.4pt;
+  line-height: 1.15;
+}
+.ci-deck-card__band {
+  margin: 0;
+  padding: 0.4mm 1.4mm;
+  color: var(--paper);
+  font-family: var(--font-sans);
+  font-style: italic;
+  font-size: 6pt;
+  line-height: 1.15;
+}
+.ci-deck-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.35em;
+  min-height: 0;
+  overflow: hidden;
+  padding: 1.4mm 1.8mm;
+  border-radius: 1.6mm;
+  background: var(--paper);
+  font-family: var(--font-sans);
+  hyphens: auto;
+}
+/* El texto viene de `spellParts`, con los tamaños del modal: en la carta impresa todo sigue al de `fitText`. */
+.ci-deck-card__body *,
+.ci-deck-card__stat dd * {
+  font-size: inherit !important;
+}
+.ci-deck-card__body table {
+  border-collapse: collapse;
+}
+.ci-deck-card__body :is(td, th) {
+  padding: 0 0.8mm;
+}
+.ci-deck-card__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 2mm;
+  padding: 0 0.6mm;
+  color: var(--paper);
+  font-size: 5.6pt;
+}
+.ci-deck-back {
+  padding: 2.4mm;
+}
+.ci-deck-back__inner {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border: 0.35mm solid var(--frame);
+  border-radius: 2mm;
+  background: var(--paper);
+  color: var(--frame);
+}
+.ci-deck-back__diamond {
+  position: absolute;
+  inset: 6mm 5mm;
+  width: calc(100% - 10mm);
+  height: calc(100% - 12mm);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.9;
+}
+.ci-deck-back__diamond path:first-child {
+  stroke-width: 1.6;
+}
+.ci-deck-back__center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1mm;
+  text-align: center;
+}
+.ci-deck-back__eyebrow,
+.ci-deck-back__school {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 5.5pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.ci-deck-back__level {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 32pt;
+  line-height: 1;
+}
+.ci-deck-back__level--word {
+  font-size: 15pt;
+}
+.ci-deck-back__corner {
+  position: absolute;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 11pt;
+  line-height: 1;
+}
+.ci-deck-back__corner--top {
+  top: 2mm;
+  right: 2.4mm;
+}
+.ci-deck-back__corner--bottom {
+  bottom: 2mm;
+  left: 2.4mm;
+  rotate: 180deg;
+}
+.ci-deck-back__site {
+  position: absolute;
+  bottom: 2.4mm;
+  font-family: var(--font-sans);
+  font-size: 4.4pt;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+@media print {
+  html[data-print="spells"] body {
+    background: #fff;
+  }
+  html[data-print="spells"] body *:not(:has(.ci-deck)):not(.ci-deck, .ci-deck *) {
+    display: none !important;
+  }
+  html[data-print="spells"] body *:has(.ci-deck) {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .ci-deck {
+    position: static;
+    width: auto;
+  }
+  .ci-deck__page {
+    break-after: page;
+  }
+  .ci-deck > div:last-child > .ci-deck__page:last-child {
+    break-after: auto;
+  }
 }
 @media screen {
   .ci-sheet-stage > .sheet {

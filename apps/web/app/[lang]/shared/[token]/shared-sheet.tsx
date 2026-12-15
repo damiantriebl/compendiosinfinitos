@@ -5,7 +5,7 @@ import type { Locale } from "@repo/i18n";
 import { SHEET_SCORING_KEY, idByName, sheetAbilityScores, spellRowId, type Catalog } from "@repo/rules";
 import { useMemo, useState, type ReactNode } from "react";
 import { readSharedSpell } from "../../arcana/actions";
-import { CardViewDialog, type CardLoader, type CardTarget } from "../../arcana/card-view";
+import { CardViewDialog, sheetClass, type CardLoader, type CardTarget } from "../../arcana/card-view";
 import { PointBuy } from "../../characters/point-buy-dialog";
 import type { Dictionary } from "../../dictionaries";
 
@@ -61,7 +61,14 @@ export function SharedSheet({ token, values, catalog, locale, dict, pointBuyDict
         }
         style={{ display: "flex", flexDirection: "column", gap: 32 }}
       />
-      <CardViewDialog target={viewing} load={load} onClose={() => setViewing(null)} locale={locale} dict={dict} />
+      <CardViewDialog
+        target={viewing}
+        load={load}
+        ownerClass={sheetClass(values)}
+        onClose={() => setViewing(null)}
+        locale={locale}
+        dict={dict}
+      />
     </>
   );
 }

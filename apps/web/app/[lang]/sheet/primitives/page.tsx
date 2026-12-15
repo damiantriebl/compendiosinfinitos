@@ -1,5 +1,5 @@
 /**
- * Muestrario de las primitivas de la hoja (T4). Reproduce un fragmento de la página 1 con campos de ejemplo
+ * Muestrario de las primitivas de la hoja. Reproduce un fragmento de la página 1 con campos de ejemplo
  * hechos a mano, más una fila de variantes. Solo para revisar el diseño; la hoja real la arma `src/page/`.
  */
 import type { Bbox, Field, Shape } from "@repo/character-sheet";

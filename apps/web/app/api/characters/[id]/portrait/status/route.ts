@@ -1,8 +1,9 @@
 /**
  * `GET /api/characters/{id}/portrait/status`: cómo va el retrato y cuánto cupo queda (`PortraitState`).
  *
- * La ficha lo consulta mientras el retrato se dibuja. Cada consulta hace avanzar la generación en la API, así que
- * también es lo que la termina si el pedido original se cortó (se cerró la pestaña, se recargó la página).
+ * La ficha lo consulta mientras el retrato se dibuja. Solo consulta: la generación corre dentro del `POST` de
+ * `../route.ts`. Si ese pedido murió a mitad de camino (timeout, despliegue), la API da por fallida la
+ * generación abandonada en una consulta, pasado un rato, y devuelve el cupo.
  */
 import { ApiUnreachable, apiFetch } from "../../../../../../lib/api";
 import { UUID } from "../../../../../../lib/portrait-proxy";

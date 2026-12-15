@@ -1,15 +1,9 @@
-import { Montserrat } from "next/font/google";
 import "@repo/character-sheet/styles.css";
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--sheet-font",
-});
-
+// La letra de la hoja (`--sheet-font`) es la del sitio (Manrope): la define `globals.css`.
 export default function SheetLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`${montserrat.variable} ci-sheet-on-parchment`} style={{ position: "relative", zIndex: 1 }}>
+    <div className="ci-sheet-on-parchment" style={{ position: "relative", zIndex: 1 }}>
       {children}
     </div>
   );

@@ -1,5 +1,5 @@
 /**
- * Página de desarrollo de T5 (atributos): la hoja con solo la decoración y los controles de las columnas
+ * Página de desarrollo de los atributos: la hoja con solo la decoración y los controles de las columnas
  * izquierda y media de la página 1, para compararla con ov-1.png sin depender del resto de las secciones.
  */
 import { CharacterSheet } from "../../../../../../../packages/character-sheet/src/page/CharacterSheet";

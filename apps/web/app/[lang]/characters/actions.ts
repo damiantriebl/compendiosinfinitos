@@ -23,8 +23,8 @@ const BLANK_SHEET: Localized = {
 /**
  * Guarda la hoja en la base vía FastAPI. Sin `id` crea (`POST /personajes`); con `id` reemplaza (`PUT`).
  *
- * La hoja se convierte al payload compacto acá, en el servidor; cuando exista el motor en Python, esta conversión
- * pasa a `POST /personajes/hoja` (spec characters-web-api). La URL de la API nunca llega al navegador.
+ * La hoja se convierte al payload compacto acá, en el servidor, con `@repo/rules`. La URL de la API nunca llega al
+ * navegador.
  *
  * Pide sesión: `apiFetch` manda el JWT de Neon Auth y la API guarda el personaje a nombre de ese usuario.
  *

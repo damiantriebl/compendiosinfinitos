@@ -133,6 +133,14 @@
     "lede": "Personajes de cualquier clase para tu mesa: describí a quién necesitás y el compendio completa su hoja. También podés llenarla a mano.",
     "blankSheet": "Hoja en blanco",
     "save": "Guardar",
+    "exportPdf": "Exportar PDF",
+    "spellDeck": {
+      "print": "Imprimir conjuros",
+      "preparing": "Preparando cartas…",
+      "none": "La hoja no tiene conjuros para imprimir.",
+      "loadFailed": "No se pudieron leer los conjuros. Probá de nuevo.",
+      "fileName": "Conjuros de {name}"
+    },
     "saving": "Guardando…",
     "saved": "Guardado en el compendio.",
     "viewInLibrary": "Ver en tu biblioteca",

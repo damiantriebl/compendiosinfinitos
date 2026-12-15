@@ -42,12 +42,14 @@ import { fill } from "../_compendium/fill";
 import { readCard, readCatalogEntry, searchCatalog } from "../arcana/actions";
 import { CardDialog, type CardRequest, type SavedCard } from "../arcana/card-editor";
 import type { CardPreset } from "../arcana/card-forms/shared";
-import { CardViewDialog, type CardLoader, type CardTarget } from "../arcana/card-view";
+import { CardViewDialog, sheetClass, type CardLoader, type CardTarget } from "../arcana/card-view";
 import type { Dictionary } from "../dictionaries";
 import { portraitUrl, type Portrait } from "../../../lib/portraits";
 import { SheetPortrait } from "../_compendium/sheet-portrait";
 import { AbilityMethodsDialog } from "./ability-methods-dialog";
 import { CharacterPortrait, PortraitNote } from "./character-portrait";
+import { ExportPdfButton } from "./export-pdf-button";
+import { hasSpellRows, PrintSpellsButton } from "./spell-deck";
 import {
   ABILITY_METHODS,
   AGES,
@@ -63,7 +65,6 @@ import {
   type GenerationStage,
   type Tone,
 } from "./contract";
-import { handwriting } from "./fonts";
 import { PointBuy } from "./point-buy-dialog";
 import { saveCharacter } from "./actions";
 import { fetchQuota, type Quota } from "./generate";
@@ -166,6 +167,8 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, siteN
   const [blank, setBlank] = useState(() => isBlankSheet(saved?.values ?? {}));
   // Con compra de puntos, las puntuaciones de la hoja: el rótulo de arriba de los atributos y el editor las usan.
   const [pointBuy, setPointBuy] = useState(() => pointBuyKey(saved?.values ?? {}));
+  // Si la hoja tiene conjuros: sin ninguno, «Imprimir conjuros» queda deshabilitado.
+  const [spellRows, setSpellRows] = useState(() => hasSpellRows(saved?.values ?? {}));
   // «¿Cómo funciona?» de las puntuaciones, en el drawer.
   const [methodsOpen, setMethodsOpen] = useState(false);
   const formId = useId();
@@ -247,6 +250,9 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, siteN
 
   // La tarjeta que se está leyendo (el «Ver» de una fila de conjuros).
   const [viewing, setViewing] = useState<CardTarget | null>(null);
+  // La clase escrita en la hoja al abrirla, para el pie de la carta. Se lee de `sheetRef` (lo que hay en la hoja
+  // ahora), no de `values`, que solo cambia al montarla.
+  const [viewingClass, setViewingClass] = useState<string | undefined>(undefined);
   // La fila apunta al mismo id con el que se guardaría: su referencia si el nombre sigue siendo ese, o el nombre.
   const viewer = useMemo<CatalogViewer>(() => {
     const byName = idByName(catalog.spells);
@@ -258,7 +264,10 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, siteN
     };
     return {
       spellId: (name, ref) => spellRowId(catalog.spells, ref, name, byName),
-      open: (kind, id) => setViewing({ kind, id, name: named[kind]?.[id]?.name }),
+      open: (kind, id) => {
+        setViewingClass(sheetClass(sheetRef.current));
+        setViewing({ kind, id, name: named[kind]?.[id]?.name });
+      },
     };
   }, [catalog]);
   const loadCard: CardLoader = (kind, id) => readCard(kind, id, locale);
@@ -295,18 +304,28 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, siteN
     sheetRef.current = next;
     setBlank(isBlankSheet(next));
     setPointBuy(pointBuyKey(next));
+    setSpellRows(hasSpellRows(next));
     setValues(next);
     setLiveValues(undefined);
     setVersion((n) => n + 1);
   }
 
-  function load(next: SheetValues, text: string | null) {
+  /**
+   * Pone `next` en la hoja, con su resumen. Sigue siendo el mismo personaje: si estaba guardado, conserva el id (y con
+   * él su retrato) y «Guardar» lo reemplaza. Lo que cambia es que la hoja ya no es lo guardado, así que el aviso de
+   * guardado se va.
+   */
+  function show(next: SheetValues, text: string | null) {
     remount(next);
     setSummary(text);
-    // Una hoja nueva es otro personaje (el catálogo se queda: ver arriba).
-    setSavedId(null);
     setSaveStatus(null);
     setJustSaved(false);
+  }
+
+  /** «Hoja en blanco»: otro personaje. Sin id, «Guardar» crea uno nuevo (el catálogo se queda: ver arriba). */
+  function startBlank() {
+    show({}, null);
+    setSavedId(null);
   }
 
   function save() {
@@ -378,7 +397,8 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, siteN
         herbs: { ...c.herbs, ...generated.catalog?.herbs },
         forge: { ...c.forge, ...generated.catalog?.forge },
       });
-      load({ ...character.toSheetValues({ catalog: grow(catalog), locale }), ...filled }, character.summary(locale));
+      // Generar sobre un personaje abierto es modificarlo, no crear otro: lo ya escrito gana y el id se queda.
+      show({ ...character.toSheetValues({ catalog: grow(catalog), locale }), ...filled }, character.summary(locale));
       setCatalog(grow);
       return true;
     } catch {
@@ -481,7 +501,7 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, siteN
             ))}
           </NativeSelect>
           {Object.keys(values).length > 0 && (
-            <Button variant="outline" onClick={() => load({}, null)} disabled={generating}>
+            <Button variant="outline" onClick={startBlank} disabled={generating}>
               {dict.blankSheet}
             </Button>
           )}
@@ -493,6 +513,31 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, siteN
           >
             {saving ? dict.saving : dict.save}
           </Button>
+          <ExportPdfButton
+            // El nombre escrito en la hoja al tocar el botón, aunque todavía no esté guardado.
+            name={() => {
+              const name = sheetRef.current.name;
+              return typeof name === "string" && name.trim() ? name : savedName;
+            }}
+            disabled={generating || blank}
+          >
+            {dict.exportPdf}
+          </ExportPdfButton>
+          <PrintSpellsButton
+            // Los conjuros de la hoja de ahora, como se guardarían: id del catálogo o la fila escrita a mano.
+            spells={() => Character.fromSheetValues(sheetRef.current, locale, catalogRef.current).spells}
+            load={(id) => readCard("spell", id, locale)}
+            ownerClass={() => sheetClass(sheetRef.current)}
+            name={() => {
+              const name = sheetRef.current.name;
+              return typeof name === "string" && name.trim() ? name : savedName;
+            }}
+            disabled={generating || !spellRows}
+            locale={locale}
+            dict={dict.spellDeck}
+            cardsDict={cardsDict}
+            siteName={siteName}
+          />
           <Button size="lg" onClick={() => setOpen(true)} disabled={generating}>
             <Sparkles aria-hidden="true" />
             {dict.generateWithAi}
@@ -590,6 +635,7 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, siteN
             sheetRef.current = next;
             setBlank(isBlankSheet(next));
             setPointBuy(pointBuyKey(next));
+            setSpellRows(hasSpellRows(next));
           }}
           style={{ display: "flex", flexDirection: "column", gap: 32 }}
         />
@@ -606,7 +652,14 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, siteN
         onClose={() => finishCard(null)}
       />
       <AbilityMethodsDialog open={methodsOpen} onOpenChange={setMethodsOpen} dict={dict} />
-      <CardViewDialog target={viewing} load={loadCard} onClose={() => setViewing(null)} locale={locale} dict={cardsDict} />
+      <CardViewDialog
+        target={viewing}
+        load={loadCard}
+        ownerClass={viewingClass}
+        onClose={() => setViewing(null)}
+        locale={locale}
+        dict={cardsDict}
+      />
 
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="right">
@@ -622,7 +675,7 @@ export function Characters({ initialOpen = false, locale, dict, cardsDict, siteN
             <>
               <form id={formId} onSubmit={submit} className="flex flex-col gap-5 px-6 py-4">
                 {/* Trozo de papiro rasgado: la capa .surface-torn pone el papel y el borde roto, el texto va encima. */}
-                <aside className={`ci-papyrus ${handwriting.className}`}>
+                <aside className="ci-papyrus">
                   <span aria-hidden="true" className="surface-torn ci-papyrus__paper" />
                   <strong>{dict.drawer.keepTitle}</strong> {dict.drawer.keepBody}
                 </aside>

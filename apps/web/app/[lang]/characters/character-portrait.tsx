@@ -106,8 +106,8 @@ export function CharacterPortrait({ characterId, initial, locale, dict, onReady 
     return () => controller.abort();
   }, [characterId, initial?.status, locale]);
 
-  // Mientras se dibuja, se pregunta cada tanto. Cada consulta hace avanzar la generación en la API. Con la pestaña
-  // oculta no se pregunta: al volver se retoma enseguida.
+  // Mientras se dibuja, se pregunta cada tanto. Solo consulta: la generación corre en el pedido que la arrancó. Con la
+  // pestaña oculta no se pregunta: al volver se retoma enseguida.
   const polling = !starting && isDrawing(portrait);
   useEffect(() => {
     if (!polling) return;

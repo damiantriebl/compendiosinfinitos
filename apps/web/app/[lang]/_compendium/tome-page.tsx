@@ -12,7 +12,7 @@ import { TOMES, TOMES_WITH_GENERIC_PAGE, type Tome } from "./tomes";
 
 /*
  * Página "en preparación" de los tomos que todavía no tienen contenido propio. Cada tomo tiene su carpeta
- * estática (`app/[lang]/forge/page.tsx`…) que reexporta esto con su id. No se usa un segmento dinámico
+ * estática (`app/[lang]/bestiary/page.tsx`…) que reexporta esto con su id. No se usa un segmento dinámico
  * `[tome]` a propósito: con rutas traducidas, el router de Next confunde `/es/ingresar` con `/es/[tome]`
  * al precargar (la URL no coincide con la carpeta, la reescribe el proxy) y pide un tomo que no existe.
  */

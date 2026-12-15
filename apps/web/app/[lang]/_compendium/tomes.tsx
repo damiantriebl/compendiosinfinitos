@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { ArcanaIcon, BestiaryIcon, CharactersIcon, FeatsIcon, ForgeIcon, HerbariumIcon } from "./tome-icons";
 
-/** Id canónico del tomo: es su segmento de ruta (carpeta o valor de `[tome]`) y su clave en el diccionario. */
+/** Id canónico del tomo: es su segmento de ruta (su carpeta estática en `app/[lang]/`) y su clave en el diccionario. */
 export type TomeId = "characters" | "forge" | "herbarium" | "arcana" | "feats" | "bestiary";
 
 /**
@@ -14,7 +14,7 @@ export interface Tome {
   icon: ReactNode;
   /** El tomo principal del compendio: va primero y con más presencia. */
   featured?: boolean;
-  /** Tiene su propia página en `app/[lang]/` en vez de la genérica `/[tome]`. */
+  /** Tiene página propia en vez de la genérica «en preparación» (`TomePage` de `tome-page.tsx`). */
   hasOwnPage?: boolean;
 }
 
@@ -70,5 +70,5 @@ export const TOMES: Tome[] = [
   },
 ];
 
-/** Tomos que todavía no tienen contenido propio y usan la página genérica /[tome]. */
+/** Tomos que todavía no tienen contenido propio y usan la página genérica (`TomePage`). */
 export const TOMES_WITH_GENERIC_PAGE = TOMES.filter((t) => !t.hasOwnPage);

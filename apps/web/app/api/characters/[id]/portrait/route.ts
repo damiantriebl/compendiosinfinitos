@@ -16,8 +16,9 @@ import { UUID, proxyPortrait } from "../../../../../lib/portrait-proxy";
 import { isSameOriginJson } from "../../../../../lib/same-origin";
 
 /**
- * La API dibuja el retrato antes de responder (MAI tarda unos segundos, más con cola). Si se pasa de esto, el cliente
- * sigue preguntando el estado: la generación no se corta porque este pedido se canse de esperar.
+ * La API dibuja el retrato antes de responder (el proveedor, Gemini por defecto, tarda unos segundos, más con cola).
+ * Si se pasa de esto, el cliente sigue preguntando el estado: la generación no se corta porque este pedido se canse
+ * de esperar.
  */
 const START_TIMEOUT_MS = 120_000;
 

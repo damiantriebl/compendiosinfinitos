@@ -1,5 +1,5 @@
 @import "./primitives/primitives.css";
-/* Tokens y base de la hoja. Monocromo, Montserrat. La fuente la carga la app (next/font) en --sheet-font. */
+/* Tokens y base de la hoja. Monocromo. La fuente la define la app en --sheet-font (en apps/web, Manrope con next/font). */
 .sheet {
   --sheet-paper: #fbfaf7;
   --sheet-ink: #1a1a1a;
@@ -22,10 +22,32 @@
   --sheet-pt: calc(100cqw / 603.12);
 }
 
+/* Exportar a PDF (imprimir desde el navegador): una página del PDF por `.sheet-page`, al tamaño exacto de la hoja.
+   Salen 2 o 3 según el personaje, porque la página 3 solo se monta cuando hace falta (`ExtraPage`). */
+@page {
+  size: 603.12pt 774pt;
+  margin: 0;
+}
+
 @media print {
+  .sheet {
+    display: block !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
   .sheet-page {
+    width: 603.12pt;
+    height: 774pt;
     background: #fff;
+    break-inside: avoid;
     break-after: page;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  /* Sin hoja en blanco al final. */
+  .sheet-page:last-of-type {
+    break-after: auto;
   }
 }
 

@@ -12,7 +12,7 @@
  * Forja (`forge-fields.tsx`).
  */
 import { translate, type Locale, type Localized } from "@repo/i18n";
-import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode, type Ref } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode, type Ref, type RefObject } from "react";
 import {
   FEAT_REFS_KEY,
   GEAR_REFS_KEY,
@@ -606,7 +606,7 @@ function AddFromCatalog({ field, picker, config, slot }: { field: Field; picker:
         <CatalogPopover
           picker={picker}
           config={config}
-          anchor={button.current}
+          anchor={button}
           style={{ right: pt(PAGE_WIDTH - x - w), width: pt(w), ...place }}
           onChoose={(id, info, values) => {
             for (const [key, value] of Object.entries(config.apply(values, field, id, info))) setValue(key, value);
@@ -634,8 +634,8 @@ export function CatalogPopover({
 }: {
   picker: CatalogPicker;
   config: SearchConfig;
-  /** El botón que lo abrió: un clic ahí no cuenta como «afuera». */
-  anchor: HTMLElement | null;
+  /** El botón que lo abrió: un clic ahí no cuenta como «afuera». Va la ref, no el nodo: se lee al hacer clic. */
+  anchor: RefObject<HTMLElement | null>;
   style: CSSProperties;
   onChoose: (id: number, info: CatalogInfo, values: SheetValues) => void;
   onClose: () => void;
@@ -660,7 +660,7 @@ function CatalogDialog({
 }: {
   picker: CatalogPicker;
   config: SearchConfig;
-  anchor: HTMLElement | null;
+  anchor: RefObject<HTMLElement | null>;
   onChoose: (id: number, info: CatalogInfo, values: SheetValues) => void;
   onClose: () => void;
   children?: ReactNode;
@@ -688,7 +688,7 @@ function CatalogDialog({
   useEffect(() => {
     const onDown = (e: MouseEvent) => {
       const target = e.target as Node;
-      if (dialog.current?.contains(target) || anchor?.contains(target)) return;
+      if (dialog.current?.contains(target) || anchor.current?.contains(target)) return;
       onClose();
     };
     document.addEventListener("mousedown", onDown);

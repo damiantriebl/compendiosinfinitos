@@ -1,6 +1,6 @@
 /**
  * Llamadas del servidor de Next a FastAPI. La URL de la API y el JWT nunca llegan al navegador: esto solo se usa
- * desde Server Actions y Server Components.
+ * desde Server Actions, Server Components y Route Handlers.
  */
 import { AuthUnreachable, getApiToken } from "./auth/server";
 

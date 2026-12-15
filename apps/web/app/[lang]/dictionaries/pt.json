@@ -133,6 +133,14 @@
     "lede": "Personagens de qualquer classe para a sua mesa: descreva quem você precisa e o compêndio completa a ficha. Você também pode preenchê-la à mão.",
     "blankSheet": "Ficha em branco",
     "save": "Salvar",
+    "exportPdf": "Exportar PDF",
+    "spellDeck": {
+      "print": "Imprimir magias",
+      "preparing": "Preparando cartas…",
+      "none": "A ficha não tem magias para imprimir.",
+      "loadFailed": "Não foi possível ler as magias. Tente de novo.",
+      "fileName": "Magias de {name}"
+    },
     "saving": "Salvando…",
     "saved": "Salvo no compêndio.",
     "viewInLibrary": "Ver na sua biblioteca",

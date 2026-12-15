@@ -133,6 +133,14 @@
     "lede": "Characters of any class for your table: describe who you need and the compendium fills in their sheet. You can also fill it in by hand.",
     "blankSheet": "Blank sheet",
     "save": "Save",
+    "exportPdf": "Export PDF",
+    "spellDeck": {
+      "print": "Print spells",
+      "preparing": "Preparing cards…",
+      "none": "This sheet has no spells to print.",
+      "loadFailed": "Couldn’t load the spells. Try again.",
+      "fileName": "{name}’s spells"
+    },
     "saving": "Saving…",
     "saved": "Saved to the compendium.",
     "viewInLibrary": "View in your library",

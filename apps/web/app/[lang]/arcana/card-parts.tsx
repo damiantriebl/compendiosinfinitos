@@ -2,8 +2,8 @@ import { Label } from "@repo/ui/components/label";
 import type { ReactNode } from "react";
 
 /**
- * Piezas de la tarjeta que comparten el editor (`card-editor.tsx`) y la vista (`card-view.tsx`), para que escribir y
- * leer una tarjeta se vean igual.
+ * Piezas del editor de tarjetas (`card-editor.tsx`). La vista (`card-view.tsx`) es una carta con su propio marco y
+ * de acá toma solo el rótulo de máquina.
  */
 
 /** El rótulo de máquina: mono, en mayúsculas y espaciado, como `<Label>` pero sin campo. */

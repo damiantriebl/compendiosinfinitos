@@ -10,7 +10,9 @@ import { sharedPortraitUrl } from "../../../../lib/portraits";
 import { fill } from "../../_compendium/fill";
 import { SheetPortrait } from "../../_compendium/sheet-portrait";
 import { getDictionary, getLocale } from "../../dictionaries";
+import { ExportPdfButton } from "../../characters/export-pdf-button";
 import { SharedSheet } from "./shared-sheet";
+import { SharedSpellsButton } from "./shared-spells-button";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/shared/[token]">): Promise<Metadata> {
   const [{ token }, locale, { shared }] = await Promise.all([params, getLocale(), getDictionary()]);
@@ -48,6 +50,7 @@ export default async function SharedPage({ params }: PageProps<"/[lang]/shared/[
   }
 
   const character = Character.fromPayload(result.data.payload);
+  const values = character.toSheetValues({ catalog: result.data.catalog, locale });
   return (
     <>
       <div className="ci-container flex flex-wrap items-end justify-between gap-x-8 gap-y-5 pt-12 pb-8">
@@ -56,14 +59,28 @@ export default async function SharedPage({ params }: PageProps<"/[lang]/shared/[
           <p className="typed-label m-0 text-oxblood">{character.summary(locale)}</p>
           <p className="m-0 text-ink-soft">{dict.shared.readOnly}</p>
         </div>
-        <Link href={`${href(locale, "/characters")}?${GENERATE_PARAM[locale]}`} className={buttonVariants({ size: "lg" })}>
-          {dict.shared.cta}
-        </Link>
+        <div className="flex flex-wrap items-center gap-3">
+          <ExportPdfButton name={result.data.title}>{dict.characters.exportPdf}</ExportPdfButton>
+          <SharedSpellsButton
+            token={token}
+            spells={character.spells}
+            // La clase de la hoja, para el pie de las cartas (como `sheetClass`, que es de un módulo de cliente).
+            ownerClass={typeof values.class === "string" ? values.class.trim() || undefined : undefined}
+            name={result.data.title}
+            locale={locale}
+            dict={dict.characters.spellDeck}
+            cardsDict={dict.cards}
+            siteName={dict.site.name}
+          />
+          <Link href={`${href(locale, "/characters")}?${GENERATE_PARAM[locale]}`} className={buttonVariants({ size: "lg" })}>
+            {dict.shared.cta}
+          </Link>
+        </div>
       </div>
       <main className="ci-container ci-sheet-stage pb-6">
         <SharedSheet
           token={token}
-          values={character.toSheetValues({ catalog: result.data.catalog, locale })}
+          values={values}
           catalog={result.data.catalog}
           locale={locale}
           dict={dict.cards}

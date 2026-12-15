@@ -1,4 +1,5 @@
-/** Tipos compartidos de la hoja. Contrato entre codegen (T2), página (T3), primitivas (T4) y secciones (T5). */
+/** Tipos compartidos de la hoja. Contrato entre el codegen (`generated/`), la página (`page/`), las primitivas
+ * (`primitives/`) y las secciones (`sections/`). */
 
 /** [x, y, ancho, alto] en pt, origen arriba a la izquierda (igual que el mapa). */
 export type Bbox = readonly [number, number, number, number];

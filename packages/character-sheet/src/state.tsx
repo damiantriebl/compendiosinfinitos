@@ -37,7 +37,10 @@ const CatalogViewerContext = createContext<CatalogViewer | undefined>(undefined)
 const SheetPortraitContext = createContext<ReactNode>(null);
 export const SheetPortraitProvider = SheetPortraitContext.Provider;
 
-/** Estado mínimo de la hoja. T8 suma derivados y overrides manuales sobre esto. */
+/**
+ * Estado de la hoja: valores planos por clave. Acá no se calcula nada: lo derivado (CA, PV, CD) llega ya escrito en
+ * los valores (`Character.toSheetValues()` de @repo/rules).
+ */
 export function SheetProvider({
   initial = {},
   liveValues,

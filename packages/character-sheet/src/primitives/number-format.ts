@@ -69,7 +69,7 @@ export function parse(format: NumberFormat, text: string, locale: Locale): numbe
   const t = text.trim();
   if (!t) return undefined;
   if (format.kind === "cantrip" && t.toUpperCase() === CANTRIP_MARK[locale]) return 0;
-  const match = /^[+\-]?\d+(?:[.,]\d+)?/.exec(t.replace(MINUS, "-"));
+  const match = /^[+-]?\d+(?:[.,]\d+)?/.exec(t.replace(MINUS, "-"));
   if (!match) return undefined;
   const n = Number(match[0].replace(",", "."));
   return Number.isFinite(n) ? n : undefined;

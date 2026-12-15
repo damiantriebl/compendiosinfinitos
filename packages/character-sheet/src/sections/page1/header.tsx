@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Cabecera de la página 1 (T5): identidad, nivel/PX, clase de armadura, puntos de golpe, dados de golpe,
+ * Cabecera de la página 1: identidad, nivel/PX, clase de armadura, puntos de golpe, dados de golpe,
  * tiradas de salvación contra muerte y la banda divisoria.
  *
  * - `HeaderDecoration`: fragmento SVG en pt para el `<svg>` de la página 1 (sin `SheetDefs`).

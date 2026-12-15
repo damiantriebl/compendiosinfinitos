@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const API_URL = process.env.API_URL ?? "http://127.0.0.1:8000";
 
-// Dibuja un retrato de punta a punta con el proveedor falso de la API: no llama a Microsoft ni gasta saldo. Hace falta
+// Dibuja un retrato de punta a punta con el proveedor falso de la API: no llama a ningún proveedor ni gasta saldo. Hace falta
 // la API levantada con `PORTRAITS_BACKEND=mock` y `PORTRAIT_STORAGE_DIR=.portraits`; si no, se saltea (con el
 // proveedor real, cada corrida costaría una imagen).
 test.beforeEach(async ({ request }) => {

@@ -1,6 +1,7 @@
 /**
- * Contrato del generador de personajes. Hoy lo cumple un mock (`mock.ts`); más adelante lo va a cumplir el
- * servicio de FastAPI + LangChain (`POST {API_URL}/personajes/generar`) con este mismo JSON de entrada y salida.
+ * Contrato del generador de personajes. Lo cumple el servicio de FastAPI + LangChain
+ * (`POST {API_URL}/personajes/generar`) y, con `GENERATOR=mock`, el generador falso (`mock.ts`), con el mismo JSON
+ * de entrada y salida.
  *
  * Cada lista de opciones guarda solo `id`s en inglés (lo que viaja en el JSON y en el `<select>`). Lo que se
  * muestra sale del diccionario de la página (`dict.characters.options`).
