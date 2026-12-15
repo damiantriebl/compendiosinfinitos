@@ -48,6 +48,7 @@ Funciones de `@repo/i18n` que se usan acá: `parsePath`, `canonicalizePath`, `lo
 | `/spells` | `/es/conjuros` | `/en/spells` | `/pt/magias` |
 | `/feats` | `/es/dotes` | `/en/feats` | `/pt/talentos` |
 | `/bestiary` | `/es/bestiario` | `/en/bestiary` | `/pt/bestiario` |
+| `/bestiary/ashwalker` | `/es/bestiario/cenizo` | `/en/bestiary/ashwalker` | `/pt/bestiario/cinzento` |
 
 Las cuatro pestañas de la Forja que no son Armas son subcarpetas de `forge/`: `/forja` es la de armas. `/herbolario` y
 `/conjuros` solo redirigen, con los mismos parámetros, a `/arcana/herbolario` y a `/arcana`. El segmento `herbarium`
@@ -153,7 +154,7 @@ La cookie se escribe en cualquier respuesta con prefijo, no solo cuando se usa e
 
 ### Por qué no hay segmento dinámico `[tome]`
 
-Los tomos son carpetas estáticas (`characters/`, `forge/`, `herbarium/`, `arcana/`, `feats/`, `bestiary/`). Hoy solo el Bestiario usa la página genérica `TomePage` de `_compendium/tome-page.tsx`; los demás tienen su propia página (la Forja, una por pestaña; el Herbolario, como pestaña de Arcana). Arcana, Herbolario, Dotes y la Forja usan de ese archivo solo el encabezado, `TomeHero`.
+Los tomos son carpetas estáticas (`characters/`, `forge/`, `herbarium/`, `arcana/`, `feats/`, `bestiary/`). Todos tienen su propia página (la Forja, una por pestaña; el Herbolario, como pestaña de Arcana; el Bestiario, una por criatura en `bestiary/[creature]`, un dinámico bajo un segmento estático). De `_compendium/tome-page.tsx` usan solo el encabezado, `TomeHero`; la página genérica `TomePage` quedó sin uso.
 
 - **Por qué:** con un `app/[lang]/[tome]` al lado de `sign-in`, el router de Next, al precargar, veía `/es/ingresar` (una URL traducida que no coincide con ninguna carpeta: el proxy la reescribe a `/es/sign-in` en el servidor), la hacía coincidir con `/es/[tome]` y pedía un tomo `ingresar` que no existe: 404 en la precarga (lo explica el comentario de `_compendium/tome-page.tsx`). Las URLs traducidas del primer nivel solo funcionan si ahí no hay un segmento dinámico que las atrape.
 - **Qué se descartó:** la página genérica `/[tome]` que reexportaba `TomePage` según el parámetro.
@@ -222,7 +223,7 @@ Los tres archivos tienen exactamente las mismas claves (722 hojas) y entre 925 y
 | `footer` | "Volver arriba", la atribución de la SRD (`srd`) y el aviso de que no hay afiliación con Wizards of the Coast (`notAffiliated`) | `Footer` |
 | `tomes` | Rótulos comunes y, por id de tomo, `name`, `description` y `contents` | Menú, tarjetas de tomo, `tome-page.tsx`, metadata del Herbolario |
 | `home` | Textos de la portada, incluidas las dos criaturas de muestra (`lamplighter`, `ashwalker`) | `page.tsx` |
-| `tome` | Página "En preparación" | `TomePage` de `tome-page.tsx` (hoy solo el Bestiario) |
+| `tome` | Página "En preparación" | `TomePage` de `tome-page.tsx` (hoy no la usa ningún tomo) |
 | `signIn` | Formulario de ingreso, y con sesión el plan y el cupo | `sign-in/page.tsx` y `sign-in-form.tsx` |
 | `library` | La biblioteca: títulos, vacío, tipos (`kinds`), compartir, publicar, borrar, "Reintentar" | `library/page.tsx`, `item-actions.tsx`, `characters/[id]/page.tsx`, `shared/[token]/page.tsx`, `similar-characters.tsx` |
 | `shared` | La hoja compartida: descripción, aviso de solo lectura y botón al generador | `shared/[token]/page.tsx` |

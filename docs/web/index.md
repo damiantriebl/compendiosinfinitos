@@ -70,7 +70,7 @@ apps/web/
 │       ├── feats/                # tomo: dotes
 │       ├── forge/                # tomo: la Forja, cinco pestañas
 │       ├── herbarium/ spells/    # redirigen a /arcana/herbarium y a /arcana
-│       └── bestiary/             # el único tomo "en preparación"
+│       └── bestiary/             # tomo: una criatura por doble página
 ├── e2e/                          # tests de Playwright
 └── public/                       # logo, láminas de la portada y restos del template
 ```
@@ -288,7 +288,7 @@ Todos los archivos que `git ls-files apps/web` lista (141).
 | `apps/web/app/[lang]/arcana/herbarium/page.tsx` | [Páginas y rutas](./pages.md#herbolario-applangarcanaherbarium) |
 | `apps/web/app/[lang]/arcana/page.tsx` | [Páginas y rutas](./pages.md#arcana-applangarcana) |
 | `apps/web/app/[lang]/arcana/rich-text.tsx` | [Páginas y rutas](./pages.md#lo-que-comparten-arcana-y-dotes) |
-| `apps/web/app/[lang]/bestiary/page.tsx` | [Páginas y rutas](./pages.md#tomo-en-preparación-bestiary) |
+| `apps/web/app/[lang]/bestiary/` | [Páginas y rutas](./pages.md#bestiario-applangbestiary) |
 | `apps/web/app/[lang]/characters/[id]/page.tsx` | [Páginas y rutas](./pages.md#personaje-guardado-applangcharactersid) y [Biblioteca y links compartidos](./library-and-sharing.md) |
 | `apps/web/app/[lang]/characters/ability-methods-dialog.tsx` | [Generador de personajes](./characters-generator.md) |
 | `apps/web/app/[lang]/characters/actions.ts` | [Generador de personajes](./characters-generator.md) |

@@ -128,11 +128,11 @@ llega como `?generar=`, que `hasGenerateParam` lee igual (solo mira si la clave 
 | `/api/auth/get-session`, `/_next/static/…`, `/logo-infinito.svg` | — | — | El proxy no corre |
 
 :::warning Sin segmentos dinámicos en el primer nivel
-Los tomos (`characters`, `forge`, `herbarium`, `arcana`, `feats`, `bestiary`) son carpetas estáticas; solo el
-Bestiario usa la página genérica de `_compendium/tome-page.tsx`. Con un `[tome]` al lado de `sign-in`, la precarga de
+Los tomos (`characters`, `forge`, `herbarium`, `arcana`, `feats`, `bestiary`) son carpetas estáticas, cada una con
+su página propia. Con un `[tome]` al lado de `sign-in`, la precarga de
 `/es/ingresar` caería en `[tome]` (la URL traducida no coincide con la carpeta) y daría 404. Los dinámicos que hay
-cuelgan de un segmento estático: `/es/personajes/{id}` (`characters/[id]`) y `/es/compartido/{token}`
-(`shared/[token]`). Detalle en [Rutas e idiomas](../web/routing-and-i18n.md#por-qué-no-hay-segmento-dinámico-tome).
+cuelgan de un segmento estático: `/es/personajes/{id}` (`characters/[id]`), `/es/compartido/{token}`
+(`shared/[token]`) y `/es/bestiario/{criatura}` (`bestiary/[creature]`). Detalle en [Rutas e idiomas](../web/routing-and-i18n.md#por-qué-no-hay-segmento-dinámico-tome).
 :::
 
 ## 2. `app/[lang]/layout.tsx`: el layout raíz

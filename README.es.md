@@ -32,7 +32,7 @@ El compendio se organiza en seis tomos:
 | **Dotes**      | Dotes de origen, generales, estilos de combate y dones épicos                                 | Funciona: las 17 dotes de la SRD, tarjetas propias y de la comunidad                                                       |
 | **Forja**      | Armas, armaduras, objetos mágicos, objetos no mágicos y baratijas                             | Funciona: los 517 objetos de la SRD, tarjetas propias y de la comunidad. Se pueden cargar en la hoja                       |
 | **Herbolario** | Pociones, venenos y ungüentos                                                                 | Funciona: las 40 entradas de la SRD, como pestaña de Arcana, tarjetas propias y de la comunidad. Se pueden usar en la hoja |
-| **Bestiario**  | Criaturas, espíritus y bestias, con su ficha y su lámina                                      | En preparación                                                                                                             |
+| **Bestiario**  | Criaturas, espíritus y bestias, con su ficha y su lámina                                      | Diseño listo, con dos criaturas de muestra: una por doble página, con lámina, tablas y la ficha del motor                  |
 
 ---
 
@@ -609,7 +609,7 @@ Otros trabajos pendientes:
   TypeScript ([`docs/specs/rules-engine-python.md`](docs/specs/rules-engine-python.md)).
 - Generar monstruos, con el mismo patrón y su propio esquema.
 - Cobros del plan Pro.
-- El tomo que falta: el Bestiario.
+- Las criaturas del Bestiario: hoy son dos de muestra, escritas a mano en el código y los diccionarios.
 - Decidir si el RAG de conjuros sigue prendido, porque la medición no mostró mejoras
   ([`docs/ai/embeddings-and-rag.md`](docs/ai/embeddings-and-rag.md)).
 

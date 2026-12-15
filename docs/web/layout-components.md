@@ -19,7 +19,7 @@ Los componentes base (botones, tarjetas, separador, menú desplegable, drawer, d
 | `account-link.tsx` | Client Component | `AccountLink` | `Header` |
 | `decorations.tsx` | Componentes sin estado (sirven en servidor y cliente) | `Texture`, `WavyRule`, `Waves`, `Ground`, `GroundProps` | `layout.tsx`, `page.tsx`, `frame.tsx`, `tome-page.tsx`, `characters.tsx` y sus diálogos y los `card-forms/*` |
 | `foreign-service-worker.tsx` | Client Component | `ForeignServiceWorkerCleanup` | `layout.tsx`. Compendios no usa service workers: si aparece uno en el origen (de otra app que corrió en `localhost:3000`), lo desregistra, borra Cache Storage y recarga una vez. Sin esto, un service worker ajeno con cache-first sobre `/_next/static` servía CSS de otra versión |
-| `tome-page.tsx` | Server Component | `TomePage`, `TomeHero`, `tomeMetadata` | `bestiary` (`TomePage`); Arcana, Herbolario, Dotes, la Forja y la página dev de pestañas (`TomeHero`) |
+| `tome-page.tsx` | Server Component | `TomePage`, `TomeHero`, `tomeMetadata` | Arcana, Herbolario, Dotes, la Forja, el Bestiario y la página dev de pestañas (`TomeHero`); `TomePage` no la usa ningún tomo |
 | `tome-tabs.tsx` | Componente sin estado (Server Component) | `TomeTabs`, `TomeSection`, `TomeTabsProps` | Arcana (`arcana-tabs.tsx`, forma `aside`) y la Forja (`forge-page.tsx`, forma `row`) |
 | `tome-icons.tsx` | Componentes SVG | `CharactersIcon`, `ForgeIcon`, `HerbariumIcon`, `ArcanaIcon`, `FeatsIcon`, `BestiaryIcon` | `tomes.tsx` (el `icon` de cada tomo) |
 | `forge-icons.tsx` | Datos | `FORGE_ICONS` | Las pestañas de la Forja: un ícono de línea por categoría |
@@ -104,12 +104,12 @@ SVG decorativos, todos con `aria-hidden`:
 
 ## `tome-page.tsx`
 
-La página "en preparación" de los tomos que todavía no tienen contenido propio (hoy solo el Bestiario) y el encabezado que usan todos los tomos.
+El encabezado que usan todos los tomos y la página "en preparación" para un tomo sin contenido propio. Hoy todos los tomos tienen página propia, así que `TomePage` no la usa ninguno.
 
 | Export | Qué hace |
 | --- | --- |
 | `tomeMetadata(id)` | Devuelve una función `generateMetadata` que arma `pageMetadata("/" + id, { title, description })` con los textos del tomo |
-| `TomeHero({ id, lede?, aside?, below? })` | Server Component: el encabezado del tomo, con ícono, nombre y descripción (o `lede`, si viene). `aside` va a la derecha en pantallas anchas (el selector de Arcana); `below`, debajo de todo, a todo el ancho y antes de las olas (la fila de pestañas de la Forja). Lo usan `TomePage`, Arcana, Herbolario, Dotes, la Forja y la página dev de pestañas |
+| `TomeHero({ id, lede?, aside?, below? })` | Server Component: el encabezado del tomo, con ícono, nombre y descripción (o `lede`, si viene). `aside` va a la derecha en pantallas anchas (el selector de Arcana); `below`, debajo de todo, a todo el ancho y antes de las olas (la fila de pestañas de la Forja). Lo usan Arcana, Herbolario, Dotes, la Forja, el Bestiario (con el índice de criaturas en `below`) y la página dev de pestañas |
 | `TomePage({ id })` | Server Component: `TomeHero`, tarjeta "En preparación" y link de vuelta a `/{lang}#tomes` |
 | `findTome(id)` (local) | Busca el tomo en `TOMES_WITH_GENERIC_PAGE`; si no está (por ejemplo `characters`), `notFound()` |
 
@@ -150,8 +150,8 @@ Las ilustraciones de los tomos: una silueta rellena por tomo (`CharactersIcon`, 
 | --- | --- |
 | `TomeId` | `"characters"`, `"forge"`, `"herbarium"`, `"arcana"`, `"feats"` o `"bestiary"`: seis tomos. Es el segmento canónico de la ruta y la clave en `dict.tomes` |
 | `Tome` | `{ id, icon, featured?, hasOwnPage? }`. `icon` es un componente de `tome-icons.tsx`, `featured` marca el tomo principal y `hasOwnPage` el que tiene página propia |
-| `TOMES` | Los tomos en orden. Solo `characters` tiene `featured`; todos menos `bestiary` tienen `hasOwnPage` (la Forja con sus cinco pestañas; el Herbolario redirige a su pestaña de Arcana) |
-| `TOMES_WITH_GENERIC_PAGE` | `TOMES` sin los que tienen página propia: hoy solo `bestiary`, que usa `TomePage` |
+| `TOMES` | Los tomos en orden. Solo `characters` tiene `featured`; todos tienen `hasOwnPage` (la Forja con sus cinco pestañas; el Herbolario redirige a su pestaña de Arcana; el Bestiario, una criatura por página) |
+| `TOMES_WITH_GENERIC_PAGE` | `TOMES` sin los que tienen página propia: hoy ninguno |
 | `ICON_STROKE` | Los atributos comunes de los íconos de línea de las secciones (`forge-icons.tsx`): trazo de 1,5 sobre 48 × 48 |
 
 El Herbolario está en `TOMES` (tiene nombre, ícono y URL propia) pero el menú de la cabecera (`NAV_TOMES` en `frame.tsx`) y el índice de la portada lo filtran: vive dentro de Arcana.
