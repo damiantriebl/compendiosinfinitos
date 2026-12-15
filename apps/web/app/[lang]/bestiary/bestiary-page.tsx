@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Waves } from "../_compendium/decorations";
 import { TomeHero } from "../_compendium/tome-page";
 import { TomeTabs } from "../_compendium/tome-tabs";
 import { getDictionary, getLocale, pageMetadata } from "../dictionaries";
@@ -68,7 +69,7 @@ export async function BestiaryPage({ id }: { id: CreatureId }) {
       <div className="ci-container">
         <Card surface="torn" className="mt-9">
           <article aria-labelledby="creature-name" className="ci-spread">
-            <span aria-hidden="true" className="ci-spread__gutter" />
+            <Waves orientation="vertical" className="ci-spread__gutter" />
 
             <div className="ci-spread__page">
               <div className="ci-spread__body">

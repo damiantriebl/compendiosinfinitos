@@ -917,7 +917,7 @@
   /* ── Doble página del bestiario ─────────────────────────── */
   /* Una criatura por doble página, como un manual abierto: a la izquierda quién es (lámina, relato, primera tabla y
      cita); a la derecha cómo se juega (encuentro, segunda tabla y ficha). La hoja es una `Card` rasgada y el pliegue del
-     medio, una sombra. Debajo de 1100px no entran dos páginas legibles: van una debajo de la otra. */
+     medio, las ondas topográficas (`Waves`) en vertical. Debajo de 1100px no entran dos páginas legibles: van una debajo de la otra. */
   .ci-spread {
     position: relative;
     display: grid;
@@ -928,17 +928,11 @@
     top: 14px;
     bottom: 14px;
     left: 50%;
-    width: 64px;
+    width: 72px;
+    height: calc(100% - 28px);
     translate: -50% 0;
     pointer-events: none;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      color-mix(in srgb, var(--shade) 14%, transparent) 44%,
-      color-mix(in srgb, var(--shade) 26%, transparent) 50%,
-      color-mix(in srgb, var(--shade) 14%, transparent) 56%,
-      transparent
-    );
+    opacity: 0.7;
   }
   .ci-spread__page {
     display: flex;
