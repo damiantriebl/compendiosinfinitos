@@ -37,7 +37,8 @@ sequenceDiagram
   D-->>L: es.json
   L->>Pg: children
   Pg->>D: getLocale(), getDictionary(), searchParams
-  Pg-->>L: Characters con locale y dict.characters
+  Pg->>Pg: getSessionUser() lee la cookie de sesión (solo esta página)
+  Pg-->>L: Characters con locale, dict.characters, dict.cards, siteName y signedIn
   L-->>B: HTML con html lang=es, Header, página y Footer
   B->>B: hidratación de los Client Components
   AL->>AR: GET /api/auth/get-session (lo hace useSession)
@@ -127,9 +128,11 @@ llega como `?generar=`, que `hasGenerateParam` lee igual (solo mira si la clave 
 | `/api/auth/get-session`, `/_next/static/…`, `/logo-infinito.svg` | — | — | El proxy no corre |
 
 :::warning Sin segmentos dinámicos en el primer nivel
-Los tomos (`forge`, `herbarium`, `arcana`, `bestiary`) son carpetas estáticas. Con un `[tome]` al lado de `sign-in`,
-la precarga de `/es/ingresar` caería en `[tome]` (la URL traducida no coincide con la carpeta) y daría 404. Detalle en
-[Internacionalización](../i18n.md).
+Los tomos (`characters`, `forge`, `herbarium`, `arcana`, `feats`, `bestiary`) son carpetas estáticas; solo el
+Bestiario usa la página genérica de `_compendium/tome-page.tsx`. Con un `[tome]` al lado de `sign-in`, la precarga de
+`/es/ingresar` caería en `[tome]` (la URL traducida no coincide con la carpeta) y daría 404. Los dinámicos que hay
+cuelgan de un segmento estático: `/es/personajes/{id}` (`characters/[id]`) y `/es/compartido/{token}`
+(`shared/[token]`). Detalle en [Rutas e idiomas](../web/routing-and-i18n.md#por-qué-no-hay-segmento-dinámico-tome).
 :::
 
 ## 2. `app/[lang]/layout.tsx`: el layout raíz
@@ -143,8 +146,9 @@ raíz: no hay `app/layout.tsx`.
    y la descripción del sitio.
 3. **`RootLayout`**:
    - `const locale = await getLocale()`;
-   - `<html lang={HTML_LANG[locale]}>` (`pt` → `pt-BR`), con las variables de las tres fuentes de `next/font/google`
-     (`Bodoni_Moda`, `EB_Garamond`, `Courier_Prime`);
+   - `<html lang={HTML_LANG[locale]}>` (`pt` → `pt-BR`), con la variable de la única fuente del sitio, `Manrope`
+     de `next/font/google` (`--typeface-site`);
+   - en el `<body>`, antes del marco, `ForeignServiceWorkerCleanup` (`_compendium/foreign-service-worker.tsx`);
    - dentro de `.ci-frame`: `ParchmentFilters` (filtros SVG de `@repo/ui`), `Texture layer="stains"`, `Header`, la
      página (`children`), `Footer` y `Texture layer="grain"`.
 
@@ -173,8 +177,11 @@ argumento, `authenticate` lo lee de un `<input type="hidden" name="locale">` y l
 `Header` (`_compendium/frame.tsx`) es un Server Component async que vuelve a llamar a `getLocale()` y
 `getDictionary()` (las dos son baratas: el import del JSON queda cacheado). Arma:
 
-- `Brand`: logo y nombre, con link a `href(locale)`.
-- La navegación de tomos: `TOMES.map(t => href(locale, "/" + t.id))`, con el nombre de `dict.tomes[t.id]`.
+- `HeaderBrand`: logo, regla y nombre en dos líneas, con link a `href(locale)`.
+- La navegación de tomos: un ítem por tomo menos el Herbolario (`NAV_TOMES`, que vive dentro de Arcana),
+  `href(locale, "/" + t.id)` con el nombre de `dict.tomes[t.id].name`, y al final «Biblioteca» (`/library`) marcada
+  `signedInOnly`. Los pinta `NavLinks` (cliente): marca el activo con `aria-current="page"` comparando con
+  `usePathname()` y muestra «Biblioteca» solo si `useSignedIn()` da `true`.
 - `LanguageSwitcher` (cliente): con `usePathname()` y `parsePath(pathname).canonical` arma `alternates(canonical)`,
   la misma página en los tres idiomas. Cada opción es un `<Link>` con `hrefLang`. Al navegar, la rama 2 del proxy
   deja la cookie `NEXT_LOCALE` con el idioma elegido.
@@ -182,8 +189,9 @@ argumento, `authenticate` lo lee de un `<input type="hidden" name="locale">` y l
   `?generate`, `?gerar`).
 - `AccountLink` (cliente): ver el paso 6.
 
-`HeaderBar` mide si el menú entra en una fila y, si no, pone `data-layout="stacked"`: el largo de los textos cambia
-con el idioma.
+Como el largo de los textos cambia con el idioma, el menú va en su propia fila, entre dos reglas dobles, debajo de la
+marca y las acciones; hasta 760 px se desplaza en horizontal. Ver
+[Layout y componentes](../web/layout-components.md#nav-linkstsx).
 
 ## 5. La página
 
@@ -191,12 +199,16 @@ Ejemplo con `/es/personajes` → `app/[lang]/characters/page.tsx`:
 
 1. `generateMetadata()` → `pageMetadata("/characters", { title, description })` con los textos de
    `dict.characters`.
-2. `CharactersPage({ searchParams })` espera en paralelo `searchParams`, `getLocale()` y `getDictionary()`.
-3. Devuelve `<Characters initialOpen={hasGenerateParam(search)} locale={locale} dict={dict.characters} />`.
-   `Characters` (`characters.tsx`) es un Client Component: recibe solo su parte del diccionario y el idioma por props.
-   Si la URL trae `?generar`, `?generate` o `?gerar`, el drawer del generador arranca abierto.
-4. `characters/layout.tsx` reexporta `sheet/layout.tsx`, que suma la fuente Montserrat y los estilos de
-   `@repo/character-sheet`.
+2. `CharactersPage({ searchParams })` espera en paralelo `searchParams`, `getLocale()`, `getDictionary()` y la sesión
+   (`getSessionUser()`, con un `.catch` que la trata como «sin sesión» si Neon Auth no responde). Leer la sesión acá
+   vuelve dinámica a esta página, no al layout.
+3. Devuelve `<Characters initialOpen={hasGenerateParam(search)} locale={locale} dict={dict.characters}
+   cardsDict={dict.cards} siteName={dict.site.name} signedIn={user !== null} />`. `Characters` (`characters.tsx`) es un
+   Client Component: recibe solo sus partes del diccionario (`characters` y `cards`), el nombre del sitio (la marca de
+   agua del retrato) y el idioma por props. Si la URL trae `?generar`, `?generate` o `?gerar`, el drawer del generador
+   arranca abierto; `signedIn` decide si muestra el formulario o la invitación a ingresar.
+4. `characters/layout.tsx` reexporta `sheet/layout.tsx`, que suma los estilos de `@repo/character-sheet`. La letra
+   de la hoja (`--sheet-font`) es Manrope, como la del sitio (`globals.css`).
 
 ## 6. Hidratación y botón de cuenta
 

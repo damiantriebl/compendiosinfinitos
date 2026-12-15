@@ -1,5 +1,17 @@
 # Spec: Herbolario dentro de Arcana, y en el equipo de la hoja
 
+:::info Estado
+**Implementada.** La API (tablas `herbs` y `herb_favorites`, migración `2b4c389683dc`, seed de 40 entradas, rutas
+`/herbolario`) entró el 2026-12-07 (`ca3dd6a`); la carga en el equipo por id (`33842d0`) y la pestaña en Arcana
+(`c8d2ce9`), el mismo día. Llegó a `main` con el PR #22 el 2026-12-08.
+
+**Cómo funciona hoy:** [Catálogo de la API](../api/catalog.md).
+
+**Qué cambió respecto del plan:** se hizo como está escrito. Después, la [Forja](forge.md) amplió `extra.gear_refs`
+con referencias con tipo (`{ "<nombre>": { "forge": 7 } }`); un número pelado sigue siendo del Herbolario. Lo de
+«Después» sigue pendiente.
+:::
+
 **Estado:** implementado · **Fecha:** 2026-12-07 · **Relacionada:** [user-cards](user-cards.md),
 [spells-and-feats](spells-and-feats.md)
 

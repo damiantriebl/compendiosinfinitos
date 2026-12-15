@@ -139,7 +139,7 @@ def encode(state: PortraitState) -> dict[str, Any]:
     try:
         return {"portrait": to_portrait(state["image"])}
     except ImageError as error:
-        logger.warning("La salida de MAI para %s no es una imagen: %s", state["character_id"], error)
+        logger.warning("La salida del proveedor para %s no es una imagen: %s", state["character_id"], error)
         raise PortraitFailure("generation_failed") from error
 
 

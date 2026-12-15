@@ -25,8 +25,10 @@ def _test_database_url() -> str | None:
     return "postgresql+psycopg://" + url.split("://", 1)[1]
 
 
-# `settings` exige DATABASE_URL al importarse, y casi todo el código lo importa. En CI no hay base: una URL de
-# relleno alcanza para importar (SQLAlchemy no se conecta hasta el primer pedido) y los tests con base se saltean.
+# `settings` exige DATABASE_URL al importarse, y casi todo el código lo importa. Si el entorno no la trae, se fija a
+# TEST_DATABASE_URL cuando la hay (así `db.engine` también apunta al branch `test`, no a la base de `.env`); en CI no
+# hay base: una URL de relleno alcanza para importar (SQLAlchemy no se conecta hasta el primer pedido) y los tests con
+# base se saltean.
 os.environ.setdefault("DATABASE_URL", _test_database_url() or "postgresql+psycopg://ci@localhost/ci")
 
 

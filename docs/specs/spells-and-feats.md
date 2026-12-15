@@ -1,6 +1,26 @@
 # Spec: conjuros y dotes en la base (ids enteros)
 
-**Estado:** hecha, incluida la integración con el generador (ver [Pendiente](#pendiente)) · **Fecha:** 2026-11-30 ·
+:::info Estado
+**Implementada.** El catálogo con ids enteros (migración `1bb82d9b330c`, rutas `/conjuros` y `/dotes`) entró el
+2026-12-01 (`99de77f`). La elección por id en el paso 2 del generador, el 2026-12-06 con el PR #15 (`e16bf3c`). La SRD
+completa (338 conjuros con duración, componentes y «a niveles superiores», y 17 dotes, incluidas las 7 `epic_boon`),
+el 2026-12-07 con el PR #21 (`b0c4ac8`).
+
+**Cómo funciona hoy:** [Catálogo de la API](../api/catalog.md) y
+[Generar un personaje](../architecture/flow-generate-character.md).
+
+**Qué cambió respecto del plan:** del «Pendiente» de abajo, la importación de la SRD ya está hecha, salvo un punto:
+`apps/api/agents/progression.py` todavía usa ids fijos del seed (`BACKGROUND_FEATS`, `FEAT_ABILITY_PREREQUISITES`,
+`EXCLUDED_FEATS`). Los textos en portugués siguen siendo solo los de los 23 conjuros originales. La fixture golden
+sigue esperando al motor en Python. La decisión 2 («embeddings solo si se busca por descripción») cambió: hay
+vectores de conjuros (`spell_embeddings`, migración `92598f385d14`, 2026-12-13) para elegir conjuros afines a la
+historia. Desde `f8b845e` (2026-12-13) el paso 2 los usa: embebe el texto del personaje y en cada casillero pone
+primero los 20 conjuros más cercanos (5 en los trucos), con la primera oración de su descripción; el `enum` no cambia
+y, si OpenAI tarda más de 5 s o falla, el mensaje sale como antes (ver
+[el diseño](../superpowers/specs/2026-12-13-spell-choices-rag-design.md)).
+:::
+
+**Estado:** hecha, incluidas la integración con el generador y la SRD completa (ver [Pendiente](#pendiente)) · **Fecha:** 2026-11-30 ·
 **Actualizada:** 2026-12-06 · **Relacionada:** [characters-web-api](characters-web-api.md),
 [rules-engine-python](rules-engine-python.md), [auth-and-limits](auth-and-limits.md)
 

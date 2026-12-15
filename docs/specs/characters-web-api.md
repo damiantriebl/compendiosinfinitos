@@ -1,6 +1,28 @@
 # Spec: la web contra la API de personajes (BFF)
 
-**Estado:** propuesta · **Fecha:** 2026-11-30 · **Depende de:** [rules-engine-python](rules-engine-python.md)
+:::info Estado
+**Reemplazada.** Se planteó el 2026-11-30 y no se construyó así. La web guarda, abre y lista personajes contra la API
+desde el 2026-12-01 (`aa8001a`, guardar) y el 2026-12-03 (PR #12, `f4f535f`, biblioteca y links compartidos), pero con
+otras decisiones:
+
+- **La web sí importa `@repo/rules`.** La hoja editable (`characters/characters.tsx`) lo usa en el navegador para
+  recalcular mientras se edita y para llenar la hoja en vivo al generar.
+- **La hoja guardada se calcula en Next, no en FastAPI.** `characters/[id]/page.tsx` es un Server Component que pide
+  el payload y corre `Character.fromPayload(…).toSheetValues(…)`. La Server Action `saveCharacter`
+  (`characters/actions.ts`) convierte la hoja en payload en el servidor de Next. FastAPI no hace de BFF ni existe
+  `POST /personajes/hoja`, porque el motor en Python ([rules-engine-python](rules-engine-python.md)) sigue sin hacerse.
+- **La lista está en la Biblioteca** (`GET /biblioteca`, `app/[lang]/library/`), junto con las tarjetas propias.
+- **Generar va por un Route Handler con SSE** (`app/api/characters/generate/route.ts`), no por una Server Action:
+  una acción devuelve un solo valor al final y el stream necesita ir mandando snapshots.
+- **No se usa `server-only`.** La URL de la API y el JWT no llegan al navegador porque solo el servidor de Next
+  (Server Components, Server Actions y Route Handlers) llama a `apiFetch` (`lib/api.ts`), y `API_URL` no lleva el
+  prefijo `NEXT_PUBLIC_`.
+
+**Cómo funciona hoy:** [Guardar un personaje](../architecture/flow-save-character.md) y
+[El generador en la web](../web/characters-generator.md).
+:::
+
+**Estado:** reemplazada (ver arriba) · **Fecha:** 2026-11-30 · **Depende de:** [rules-engine-python](rules-engine-python.md)
 (y de [spells-and-feats](spells-and-feats.md) para mostrar conjuros y dotes)
 
 ## Contexto

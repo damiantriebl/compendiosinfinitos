@@ -38,7 +38,10 @@ llevarlos a pantalla:
 - Importa `primitives/primitives.css`.
 - `.sheet` define los tokens de color: `--sheet-paper` (`#fbfaf7`), `--sheet-ink` (`#1a1a1a`), `--sheet-line` (`#8c8c8c`), `--sheet-line-soft` (`#c9c9c9`), `--sheet-grid` (`#d9d9d9`) y `--sheet-focus` (`#fff1b8`), y la fuente: `var(--sheet-font, "Montserrat"), Arial, sans-serif`. La fuente **la carga la app** (en `apps/web`, `next/font` en la variable `--sheet-font`).
 - `.sheet-page` es `position: relative`, ancho 100 %, `aspect-ratio: 603.12 / 774`, `container-type: inline-size` y define `--sheet-pt: calc(100cqw / 603.12)`: 1 pt es una fracción del ancho real del contenedor, así la hoja escala sin JavaScript.
-- `@media print`: fondo blanco y salto de página después de cada `.sheet-page`.
+- Exportar a PDF (imprimir desde el navegador): `@page` mide 603,12 × 774 pt y no tiene margen. En `@media print`, cada
+  `.sheet-page` mide eso exacto, con fondo blanco y `print-color-adjust: exact`, y lleva un salto de página después,
+  salvo la última (así no queda una hoja en blanco). `.sheet` pierde `gap` y relleno. El PDF tiene 2 páginas, o 3 si
+  `ExtraPage` montó la página 3. Ver [Exportar a PDF](../web/pages.md#exportar-a-pdf).
 
 :::note Constante repetida
 `603.12` aparece en `measurements.ts` y dos veces en `styles.css` (el CSS no puede importar la constante). Si
@@ -87,21 +90,26 @@ para usos parciales como las páginas de desarrollo.
 
 ### `CharacterSheet.tsx`
 
-`CharacterSheet({ initial?, liveValues?, locale?, decoration?, render?, style?, onValuesChange?, readOnly?, options?, catalogPicker?, catalogViewer? })` (`"use client"`) es la hoja
+`CharacterSheet({ initial?, liveValues?, locale?, decoration?, render?, style?, onValuesChange?, readOnly?, options?, catalogPicker?, catalogViewer?, portrait?, abilitiesAction? })` (`"use client"`) es la hoja
 completa sin diseño propio:
 
 ```text
 div.sheet (style)
 └─ SheetProvider (initial, liveValues, locale, onValuesChange, readOnly, options, catalogPicker, catalogViewer)
-   ├─ Page 1 (decoration[1]) → ControlLayer page=1 (render)
+   ├─ Page 1 (decoration[1]) → ControlLayer page=1 (render) + div.sheet-abilities-action (abilitiesAction)
    ├─ Page 2 (decoration[2]) → ControlLayer page=2 (render)
-   └─ ExtraPage → Page 3 (decoration[3]) → ControlLayer page=3 (render), o el botón para abrirla
+   └─ SheetPortraitProvider (portrait)
+      └─ ExtraPage → Page 3 (decoration[3]) → ControlLayer page=3 (render), o el botón para abrirla
 ```
+
+`abilitiesAction` es algo que quien monta la hoja quiere arriba de las columnas de atributos (en `/personajes`, el
+botón que abre la compra de puntos): la hoja solo lo ubica en `ABILITIES_ACTION_BOX = [11.5, 97, 198, 12]` pt, entre
+la cabecera y las tarjetas. `portrait` es el retrato ya armado (imagen y lo que pase al tocarla); va a la página 3.
 
 `decoration` es `{ 1?: ReactNode; 2?: ReactNode; 3?: ReactNode }`.
 
 `ExtraPage` decide la página 3 (propia, no está en el PDF): se muestra si alguno de sus campos (`chronicle`,
-`magic_items`, `potions`, `scrolls`) tiene texto, y una vez visible no se esconde aunque se borre todo (se vuelve a
+`magic_items`, `potions`, `scrolls`) tiene texto o si hay retrato, y una vez visible no se esconde aunque se borre todo (se vuelve a
 decidir al remontar la hoja). Sin texto, en una hoja editable, deja el botón «Agregar hoja de historia y tesoro»
 (`.sheet-add-page`, oculto al imprimir) para abrirla a mano; en solo lectura no muestra nada. Las páginas de desarrollo de `apps/web` la usan con la
 decoración y el `render` de una sola sección.
@@ -126,7 +134,7 @@ se resuelven con `translate()` de `@repo/i18n`.
 
 ### `Dnd2024Sheet.tsx`
 
-`Dnd2024Sheet({ initial?, liveValues?, locale?, style?, onValuesChange?, readOnly?, options?, catalogPicker?, catalogViewer? })`: la hoja con el diseño completo. Llama a
+`Dnd2024Sheet({ initial?, liveValues?, locale?, style?, onValuesChange?, readOnly?, options?, catalogPicker?, catalogViewer?, portrait?, abilitiesAction? })`: la hoja con el diseño completo. Llama a
 `CharacterSheet` con `decoration={{ 1: <Page1Decoration />, 2: <Page2Decoration />, 3: <Page3Decoration /> }}` y un
 `render` que delega en `renderPage1`, `renderPage2` o `renderPage3` según `field.page`. Es lo que usa `/personajes`.
 
@@ -136,22 +144,45 @@ La hoja no importa `@repo/rules` (sería un ciclo: `rules` usa la hoja en sus te
 `sheetOptions(locale)`: `class`, `subclass`, `subclass@<clase>`, `species`, `background` (listas con texto libre) y
 `size`, `alignment`, `spellcasting_ability` (cerradas).
 
-`catalogPicker` (`CatalogPicker` de `src/catalog.ts`) es el buscador de conjuros y dotes: `search`, `pick` y
-`create`. La hoja no conoce la red; la web lo arma con Server Actions. Los controles lo leen con `useCatalogPicker()`.
-Sin picker, el nombre del conjuro y las dotes son texto, como antes. Ver
-[Buscador de conjuros y dotes](#buscador-de-conjuros-y-dotes-sectionscatalog-fieldstsx).
+`catalogPicker` (`CatalogPicker` de `src/catalog.ts`) es el buscador del catálogo: conjuros, dotes, entradas del
+herbolario y objetos de la Forja, con `search`, `pick`, `create` y, opcional, `recompute`. La hoja no conoce la red ni
+las reglas; la web lo arma con Server Actions y calcula `recompute` con `@repo/rules`. Los controles lo leen con
+`useCatalogPicker()`. Sin picker, el nombre del conjuro, las dotes, el equipo, las armas y la armadura son texto,
+como antes. Ver [Buscador de conjuros y dotes](#buscador-de-conjuros-y-dotes-sectionscatalog-fieldstsx),
+[Equipo](#equipo-herbolario-y-forja-sectionscatalog-fieldstsx) y
+[La Forja en la página 1](#la-forja-en-la-página-1-sectionsforge-fieldstsx). El contrato completo está en
+[Estado, tipos e idiomas](./character-sheet-state.md#catálogo-srccatalogts).
 
 `catalogViewer` (`CatalogViewer` de `src/catalog.ts`) abre la tarjeta completa de un conjuro: `spellId(name, ref)`
 dice a qué id apunta una fila (o `undefined` si es texto a mano) y `open(kind, id)` la muestra. Quien monta la hoja
 conoce el catálogo: la web resuelve con `spellRowId` de `@repo/rules`, la misma regla que al guardar. Anda también en
 solo lectura (el link compartido). Los controles lo leen con `useCatalogViewer()`.
 
-**Qué acepta cada campo:** `src/sections/field-formats.ts` (`fieldFormat(key)`) es la única tabla de formatos; las
-secciones la usan con `typedControl(field, aria, locale, opciones)`. Números (`NumberField`): nivel 1–20, PX, CA,
-PG, puntuaciones 1–30, monedas, espacios de conjuro (tope = casillas de su fila), CD; con signo («+3»):
-modificadores, salvaciones, pericias, iniciativa, ataque de conjuro, bonificador de competencia; distancia: velocidad;
-nivel de conjuro 0–9 (0 = marca de truco). Listas cerradas (`SelectField`): tamaño, alineamiento, atributo de
-lanzamiento. Con texto libre (`ComboField`): especie, trasfondo, subclase. Dados de golpe: solo cifras, «d» y «+».
+### Campos tipados: `field-formats.ts` y `typed-control.tsx`
+
+`src/sections/field-formats.ts` (`fieldFormat(key)`) es la única tabla de formatos de la hoja: dice qué control lleva
+cada campo de texto, o `undefined` si es texto libre (nombres, notas, rasgos). `src/sections/typed-control.tsx`
+(`typedControl(field, aria, locale, { size, line, align })`) traduce ese formato a un control:
+
+| Formato | Control | Campos |
+|---|---|---|
+| `number` / `int` | `NumberField` | nivel 1–20, PX 0–355 000, CA 0–30, PG 0–999, dados gastados 0–20, puntuaciones 1–30, percepción pasiva, CD de conjuros, monedas, total de espacios de conjuro (tope = casillas de «gastado» de su fila: 4, 3, 3, 3, 3, 2, 2, 1, 1). |
+| `number` / `signed` | `NumberField` | Bonificador de competencia (0–9) y, de −10 a 30: modificadores, salvaciones, skills, iniciativa, modificador y ataque de conjuros. |
+| `number` / `distance` | `NumberField` | Velocidad («9 m» de a 1,5; «30 ft» de a 5). |
+| `number` / `cantrip` | `NumberField` | Nivel de cada fila de conjuros, 0–9 (0 = marca de truco). |
+| `select` | `SelectField` | Tamaño, alineamiento, atributo de lanzamiento. |
+| `combo` | `ComboField` | Especie, trasfondo, subclase. |
+| `dice` | `TextField` con `accept={DICE_TEXT}` | Dados de golpe máximos: solo cifras, «d», «+» y espacios. |
+
+Las secciones llaman `typedControl(...) ?? <TextField … />`: si el campo no tiene formato, cada una decide su control
+de texto.
+
+- **Por qué:** «la hoja deja de aceptar texto libre donde no corresponde» (commit `c1379f2`): lo que se escribe
+  vuelve a las reglas al guardar, y un número tiene que ser un número. Con una sola tabla, el tope de PX o de una moneda se cambia en un lugar, y los
+  espacios de conjuro salen de contar las casillas de `FIELDS` en vez de repetir los números.
+- **Qué se descartó:** `type="number"` en los inputs: no admite «+3» y sus flechas nativas se salen del recuadro.
+- **Consecuencia o costo:** un campo nuevo con números tiene que sumarse a `FIXED` o a una de las reglas por patrón;
+  si no, queda como texto libre.
 
 ### `page1/index.tsx` y `page2/index.tsx`
 
@@ -172,8 +203,18 @@ Arriba, la historia completa (`chronicle`, a todo el ancho); abajo, tres columna
 (`magic_items`), Pociones (`potions`) y Pergaminos (`scrolls`). Mismo lenguaje que la columna derecha de la página 2:
 cada caja es un `Frame` con `Box` doble biselado, `Heading` arriba y la grilla de puntos detrás del texto, y envuelve
 el bbox del mapa con un margen fijo (`PAD_X`, `PAD_TOP`, `PAD_BOTTOM`). Controles: `chronicle` → `MarkdownArea`
-8 pt (entran unas 600 palabras con cuatro títulos); el tesoro → `TextArea` 7,5 pt, un ítem por línea (lugar para unas
-11; con full equipado son 4 como mucho).
+8 pt en una caja de 570 × 568 pt (entran unas 600 palabras con sus títulos, o unas 480 con el retrato; el prompt pide
+350–450), con el retrato como `inset` si lo hay (`useSheetPortrait()`): un recuadro de 2:3 arriba a la derecha que el
+texto rodea. El tesoro → `TextArea` 7,5 pt, un ítem por línea (lugar para unas 11; con full equipado son 4 como
+mucho).
+
+- **Por qué una página propia:** la historia larga y el tesoro del modo «full equipado» no entran en los recuadros
+  del PDF (commit `ea438eb`). En el mapa la página lleva `pdf: false` y sus campos `pdf_id` sintéticos, así comparten
+  todo el circuito (codegen, nombres accesibles, e2e de bbox) sin ir a `fields.py`.
+- **Qué se descartó:** forzar todo en los recuadros del PDF, que es lo que pasa sin página 3: el tesoro va al final
+  del Equipo.
+- **Consecuencia o costo:** la página aparece sola cuando hace falta (`ExtraPage`) y, una vez visible, no se esconde
+  hasta remontar la hoja, para que no parpadee al vaciar un campo.
 
 ### Qué dibuja cada sección
 
@@ -209,11 +250,12 @@ Controles (`renderHeader`):
 | `subclass` | `SubclassField`: sin clase, solo lectura («Elegí una clase primero»); con clase, `ComboField` con las subclases de esa clase (una homebrew no tiene lista: texto libre); solo lectura en multiclase |
 | `species`, `background` | `ComboField` 8,5 pt con la lista de la SRD |
 | `name` | `TextField` 9,5 pt |
-| resto (`level`, `xp`, `ac`, puntos y dados de golpe) | `TextField number` (9 pt por defecto; `level` 12, `xp` 7,5, `ac` 17, `hp_current` 18) |
-| `ac` | además, `ShieldMarker` |
+| resto (`xp`, `ac`, puntos y dados de golpe) | `typedControl` (`NumberField`, o `TextField` con `accept` en los dados), con `TextField number` de respaldo (9 pt por defecto; `level` 12, `xp` 7,5, `ac` 17, `hp_current` 18) |
+| `ac` | además, `ArmorControl` (ver [La Forja en la página 1](#la-forja-en-la-página-1-sectionsforge-fieldstsx)) y `ShieldMarker` |
 
 `ShieldMarker` es una casilla real **sin** `data-pdf-id` (el PDF no tiene campo para el escudo, ver la `note` de
-`defense` en el mapa), guardada en `extra.shield`. Usa las clases de `Marker` pero es un `<span>`, no un `<label>`, así
+`defense` en el mapa), guardada en `extra.shield`. Si el picker trae `recompute` y la hoja es editable, tildarlo
+recalcula la CA (`recomputeArmorClass`). Usa las clases de `Marker` pero es un `<span>`, no un `<label>`, así
 que no tiene el área de clic ampliada de `Marker`.
 
 #### `page1/abilities.tsx`
@@ -252,9 +294,11 @@ Decoración:
 - `WeaponsTable`: caja con título y los cuatro encabezados de columna ubicados sobre el bbox de la celda de la fila 1 (con `maxWidth` hasta la columna siguiente), más un filete con rombos. En portugués el encabezado "Bônus de Ataque/CD" se abrevia a "Bônus Atq./CD" porque no entra.
 - `AreaBox` para Rasgos de clase (dos áreas, una por columna), Atributos de especie y Dotes, cada área con retícula fina (`Grid pattern="lines"`) y contorno.
 
-Controles (`renderRightColumn`): `quick_stats` → `TextField number` 12 pt; celdas de armas → `TextField line` 7 pt
-(centrado en `attack_bonus_dc`); rasgos y especie → `TextArea` 7 pt; dotes → `FeatsField` (el `TextArea` de 7 pt más
-el botón «+» del buscador, si hay picker).
+Controles (`renderRightColumn`): `quick_stats` → `typedControl` 12 pt (iniciativa con signo, velocidad con unidad,
+tamaño de una lista, percepción pasiva entera); celdas de armas → `TextField line` 7 pt (centrado en
+`attack_bonus_dc`), y la celda `weapons_and_cantrips.1.name` suma una sola vez `WeaponsForgeButton` («Agregar arma de
+la forja», en la esquina de la tabla); rasgos y especie → `TextArea` 7 pt; dotes → `FeatsField` (el `TextArea` de
+7 pt más el botón «+» del buscador, si hay picker).
 
 #### `page1/training.tsx`
 
@@ -286,18 +330,21 @@ Cinco cajas apiladas (`FRAMES`: aspecto, historia y personalidad, idiomas, equip
 + `Heading`) y áreas de puntos (`DotsArea`). Historia lleva el rótulo "Alineamiento" bajo su línea; Equipo, un
 divisor y el rótulo "Sintonización"; Monedas, una caja por moneda con la abreviatura arriba (PC, PP, PE, PO, PPT en
 español; CP, SP, EP, GP, PP en inglés; PC, PP, PE, PO, PL en portugués) y el nombre del metal abajo. Controles:
-casillas de sintonización → `Marker` rombo; historia y personalidad → `MarkdownArea` 7 pt; las otras áreas
-multilínea → `TextArea` 7 pt; monedas → `TextField number` 8 pt;
-el resto (alineamiento, sintonización) → `TextField line` 7,5 pt.
+casillas de sintonización → `Marker` rombo; historia y personalidad → `MarkdownArea` 7 pt; equipo → `EquipmentField`
+(el `TextArea` de 7 pt con «Agregar del herbolario» y «Agregar de la forja», ver
+[Equipo](#equipo-herbolario-y-forja-sectionscatalog-fieldstsx)); las otras áreas multilínea → `TextArea` 7 pt;
+monedas → `typedControl` 8 pt (enteros); alineamiento → `SelectField`; el resto (sintonización) → `TextField line`
+7,5 pt.
 
 ## `src/primitives/`: piezas reutilizables
 
-`primitives/index.ts` reexporta todo `decoration`, `grid`, `text-field`, `text-area` y `marker`, más `beveledPath`,
-`diamondPath` y `spindlePath` de `svg-common` y el tipo `Align` de `controls-common`.
+`primitives/index.ts` reexporta todo `decoration`, `grid`, `text-field`, `combo-field`, `number-field`,
+`number-format`, `select-field`, `text-area`, `markdown-area` y `marker`, más `beveledPath`, `diamondPath` y
+`spindlePath` de `svg-common` y el tipo `Align` de `controls-common`.
 
 ### Controles HTML
 
-Los tres controles comparten estas reglas:
+Los controles comparten estas reglas:
 
 - **Posición**: por defecto aplican `position(field.bbox)`: `left`, `top`, `width` y `height` en `calc(n * var(--sheet-pt))`. Con `positioned={false}` no se posicionan (los ubica un contenedor).
 - **Atributos**: `name = field.key`, `data-pdf-id = field.pdfId`, `aria-label = ariaLabel ?? field.label`. Las secciones siempre pasan `ariaLabel` con el nombre accesible traducido.
@@ -316,6 +363,7 @@ Los tres controles comparten estas reglas:
 | `number` | `boolean` | `false` | Variante numérica: centrada, cifras tabulares, peso 600 (`sheet-field--number`), sin corrector ortográfico. |
 | `align` | `"left"`, `"center"` o `"right"` | izquierda (centro con `number`) | Alineación. |
 | `size` | `number` (pt) | 8; con `number`, 62 % del alto del bbox entre 8 y 18 | Cuerpo de letra. |
+| `accept` | `RegExp` | — | Si está, un cambio que no la cumple se ignora (los dados de golpe usan `DICE_TEXT`). |
 | `placeholder`, `readOnly`, `className`, `style` | | | Pasan al input (`style` se aplica al final). |
 | `positioned` | `boolean` | `true` | Ver arriba. |
 
@@ -347,6 +395,7 @@ y `chronicle` (página 3), que el generador escribe en Markdown.
 |---|---|---|
 | `field`, `ariaLabel`, `readOnly`, `className`, `style` | como `TextArea` | |
 | `size` | 7 pt | |
+| `inset` | — | Un recuadro de 2:3 arriba a la derecha (el retrato) que el texto formateado rodea; mientras se edita, el textarea se angosta a su izquierda. Se dibuja una sola vez, fuera de la vista, para no remontarlo al pasar de leer a editar. |
 
 - **El `<textarea>` no se va nunca del DOM**, con su `name` y su `data-pdf-id`: guardar, el e2e y el volcado al PDF
   lo siguen leyendo. Mientras se ve el formato queda transparente (`sheet-markdown__source--hidden`) debajo de la
@@ -410,6 +459,68 @@ va con `catalogViewer`, también en solo lectura. Spec:
   `sheet-combo__button sheet-catalog__view`), y el nombre deja lugar con `padding-right`. Abre la tarjeta con
   `viewer.open("spell", id)`. Escribir otro nombre encima lo saca. No sale al imprimir.
 - Los textos son `Localized` del módulo (`TEXT`); los estilos, el bloque «Catálogo» de `primitives.css`.
+
+#### Equipo: herbolario y Forja (`sections/catalog-fields.tsx`)
+
+`EquipmentField` (`equipment`, página 2) es el `TextArea` del Equipo con dos botones en la esquina de arriba a la
+derecha, uno al lado del otro: «Agregar del herbolario» (dibujo de una hoja, `kind: "herb"`) y «Agregar de la forja»
+(un yunque, `kind: "forge"`). Specs: [herbolario](../specs/herbarium.md) y [Forja](../specs/forge.md).
+
+1. Con picker y hoja editable, `CatalogArea` dibuja un `AddFromCatalog` por configuración (`ADD_HERB`, `ADD_FORGE`);
+   sin picker o en solo lectura, solo el `TextArea`.
+2. Cada botón abre un `CatalogPopover` con su buscador. Como el Equipo está en la mitad de abajo de la página, el
+   panel abre hacia arriba (`up = y + h / 2 > PAGE_HEIGHT / 2`), alineado al borde derecho del área.
+3. La lista muestra el detalle de cada resultado (`hitDetail`): en el herbolario la categoría y la rareza, en la
+   Forja la sección (o la categoría) y la rareza, y si es de la SRD o una tarjeta propia.
+4. Elegir llama a `appendGearRef`: agrega el nombre al final del texto separado por «, » (`appendGearItem`) y anota
+   la referencia con tipo en `extra.gear_refs` (`withListRef`): `{ "Cuerda": { "forge": 5061 } }`.
+5. Si el mismo nombre ya estaba (una «Cuerda» del herbolario y otra de la Forja), la clave pasa a una lista en el
+   orden del texto; `countGearItem` cuenta cuántas veces aparece el nombre y descarta las referencias de líneas que
+   se borraron a mano.
+
+- **Por qué:** el equipo sigue siendo texto libre, como en el PDF, pero al guardar las reglas convierten el nombre
+  exacto de una línea en referencia (`{ herb: id }` o `{ forge: id }`) y usan `extra.gear_refs` para desempatar entre
+  dos entradas que se llaman igual (commits `33842d0` y `c5726a4`). Los dos botones comparten el botón y el panel con
+  «Agregar dote» (`CatalogArea`), sin copiarlos.
+- **Qué se descartó:** referencias sin tipo, que confundirían el id 7 del herbolario con el 7 de la Forja.
+- **Consecuencia o costo:** la referencia vale mientras el nombre de la línea siga igual; una cantidad («×2») o un
+  nombre editado quedan como texto.
+
+#### La Forja en la página 1 (`sections/forge-fields.tsx`)
+
+Dos controles que eligen objetos de la Forja y, si el picker trae `recompute`, piden a quien monta la hoja el
+cálculo con las reglas. Spec: [Forja](../specs/forge.md), sección «Hoja».
+
+**`WeaponsForgeButton`** («Agregar arma de la forja»): un botón con el yunque en la esquina de arriba a la derecha de
+la tabla de armas (lo agrega `renderRightColumn` junto a `weapons_and_cantrips.1.name`).
+
+1. Busca con `filter: { category: "weapon" }`; la hoja igual descarta resultados de otra categoría (`matchesFilter`).
+2. Elegir llena el nombre en la primera fila sin nada escrito (`firstEmptyWeaponRow`) y guarda
+   `extra.weapon_refs` = `{ "<fila>": { "forge": id } }`.
+3. Con `recompute`, le pasa la hoja con el cambio y lo elegido, y copia **solo** el ataque, el daño y las notas de esa
+   fila. Como las reglas reescriben las filas con nombre sin huecos, la fila calculada es la que queda después de las
+   que tienen nombre arriba.
+4. Con las 6 filas ocupadas el botón queda deshabilitado («La tabla de armas está llena»). Sin picker o en solo
+   lectura no hay botón.
+
+**`ArmorControl`** («Armadura»): un botón chico dentro del escudo de la CA, entre la caja del número y el rombo
+«Escudo» (`ARMOR_BOX = [318, 57.6, 41, 5.6]` pt), que no tapa ningún campo.
+
+1. Muestra el nombre de la armadura (`extra.armor_name`) o «Armadura».
+2. Abre un buscador de armaduras ligeras, medias y pesadas, con «Sin armadura» debajo. El filtro es
+   `{ category: "armor", sections: ["light", "medium", "heavy"] }`.
+3. Elegir escribe `extra.armor` = `{"forge":id}` (JSON) y `extra.armor_name`; «Sin armadura» los vacía. Después
+   `recomputeArmorClass` llama a `recompute` y escribe **solo** `ac`.
+4. Sin picker o en solo lectura es un texto con el nombre (nada si no hay armadura).
+
+`recompute` puede fallar o no estar: `recomputed()` devuelve `undefined` y la hoja queda con lo escrito.
+
+- **Por qué:** la CA y el ataque dependen de las reglas (`stats` de la Forja, atributos, competencias), que la hoja no
+  conoce; la web calcula con `picker.recompute` (commit `c5726a4`). Aplicar solo lo que cambia la elección respeta lo
+  escrito a mano en el resto de la hoja.
+- **Qué se descartó:** que la hoja importe `@repo/rules` (sería un ciclo) o que reemplace toda la hoja con el
+  resultado de `recompute`.
+- **Consecuencia o costo:** sin `recompute` se guarda la referencia, pero la CA y el ataque de la fila no se tocan.
 
 #### `ComboField` (`combo-field.tsx`)
 
@@ -513,6 +624,9 @@ Estilos de los controles HTML (las piezas SVG no dependen de este archivo). Usa 
 | `:hover` / `:focus` de campos | Tinte tenue de `--sheet-focus`; en campos de una línea, un degradado que se desvanece en las puntas; en áreas, tinte plano. Sin contorno. |
 | `.sheet-area`, `__text`, `__text--ruled`, `__overflow` | `TextArea`: textarea al 100 %, renglones con `linear-gradient` cada 1,35em, triángulo de desborde. |
 | `.sheet-markdown__source--hidden`, `.sheet-markdown__view`, `__view--locked` | `MarkdownArea`: el textarea transparente debajo y la vista formateada encima, con márgenes chicos entre párrafos y títulos en versalitas; `--locked` (solo lectura) sin cursor de texto. |
+| `.sheet-markdown--inset`, `.sheet-markdown__inset` | `MarkdownArea` con recuadro: el retrato arriba a la derecha y el textarea angostado mientras se edita. |
 | `.sheet-marker`, `__input`, `__drawing` | `Marker`: el input ocupa exactamente el bbox (lo mide el e2e) y es invisible; `::before` amplía el área de clic a 16 px como mínimo sin mover el dibujo; el rombo es un cuadrado girado 45° con `inset: 14.645%` (lado = 1/√2 del bbox); tildado rellena con tinta; `data-state="2"` agrega un anillo exterior. |
 | `.sheet-catalog__detail`, `__create`, `__add`, `.sheet-catalog-popover`, `.sheet-catalog-dialog` | Buscador de conjuros y dotes: el detalle de cada resultado («Nivel 3 · SRD»), la opción «+ Crear» con un separador, el botón «+» de dotes y su panel (z-index 30; adentro la lista no flota). `.sheet-catalog[data-up]` abre la lista hacia arriba. |
+| `.sheet-catalog__add--herb`, `.sheet-catalog__add--forge` | Dibujo de la hoja (herbolario) y del yunque (Forja) en los botones «Agregar …». |
+| `.sheet-armor`, `button.sheet-armor`, `.sheet-armor--empty` | El control «Armadura» bajo la CA: texto de 4,4 pt (sin el mínimo de 11 px de los demás controles), botón con tinte en hover y foco, y «Armadura» en cursiva gris cuando no hay ninguna (oculto al imprimir). |
 | `@media print` | Sin tintes ni sombras, placeholders transparentes, sin marca de desborde, sin el «+» de dotes ni su panel. |

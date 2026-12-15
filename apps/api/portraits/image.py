@@ -1,9 +1,9 @@
 """De la salida del modelo a la lámina que se guarda: 832×1248 en WebP.
 
-MAI devuelve PNG, que a este tamaño pesa 1-2 MB; en WebP calidad 85 queda en 100-200 KB. Si la imagen llega con otra
-proporción (el endpoint de edición no documenta el tamaño de salida), se encaja en 2:3 **sin recortar**: un recorte
-podría cortar la cabeza o los pies de una figura de cuerpo entero. El relleno toma el color del fondo de la propia
-imagen, que la dirección de arte pide liso.
+MAI devuelve PNG y Gemini JPEG o PNG; un PNG a este tamaño pesa 1-2 MB, y en WebP calidad 85 queda en 100-200 KB.
+Si la imagen llega con otra proporción (el endpoint de edición no documenta el tamaño de salida), se encaja en 2:3
+**sin recortar**: un recorte podría cortar la cabeza o los pies de una figura de cuerpo entero. El relleno toma el
+color del fondo de la propia imagen, que la dirección de arte pide liso.
 
 De la lámina sale también el busto: el recorte cuadrado de la cabeza que la biblioteca usa de miniatura. No hay modelo
 de caras: la figura es de cuerpo entero sobre un fondo liso, así que la cabeza es lo más alto de la figura sobre el eje

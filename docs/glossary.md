@@ -419,6 +419,31 @@ Caminar va sin texto.
 | `truesight` | Visión verdadera | Truesight | Visão Verdadeira |
 | `tremorsense` | Sentido sísmico | Tremorsense | Sentido Sísmico |
 
+## Términos de la app
+
+Conceptos propios de Compendios Infinitos (no de la SRD). La columna «En el código» dice cómo se llaman en tablas,
+rutas y tipos.
+
+| Español | En el código | Qué es |
+|---|---|---|
+| método de puntuaciones | `scoring` · `AbilityMethod` (`packages/rules/src/scoring.ts`, espejo en `apps/api/agents/abilities.py`) | Cómo salen las seis puntuaciones. Lo fija el código, nunca el modelo |
+| estándar | `standard` | 4d6 descartando el dado más bajo; la gente común (`civilian`) tira 3d6. **No** es el _standard array_ de la SRD |
+| heroico | `heroic` | 7 grupos de 4d6, volviendo a tirar los 1 y descartando el dado más bajo; se descarta el grupo más bajo |
+| compra de puntos | `points` · point buy (`POINT_BUY_COSTS`, `POINT_BUY_BUDGET`) | 27 puntos, puntuaciones de 8 a 15. El generador reparte `POINT_BUY_ARRAY` (15, 14, 13, 12, 10, 8, que cuesta justo 27 y coincide con el _standard array_ de la SRD) y la hoja ofrece el editor para redistribuir |
+| Forja | `forge` · tabla `forge_items` · `/forja` · `{ forge: id }` | El tomo de armas, armaduras, objetos mágicos, baratijas y objetos no mágicos de la SRD, más las cartas propias. Ver [Forja: categorías y secciones](#forja-categorías-y-secciones) |
+| Herbolario | `herbarium` (web) · `herbs` (tabla) · `/herbolario` · `{ herb: id }` | Plantas y venenos de la SRD. En la web es una pestaña de Arcana |
+| carta (o tarjeta) de usuario | `owner_id` no nulo · id ≥ `FIRST_CARD_ID` (1 000 000) | Un conjuro, dote, entrada del Herbolario u objeto de la Forja que crea un usuario. Hasta 500 por tipo (`MAX_CARDS_PER_KIND`) |
+| publicar | `published_at` · `POST /personajes/{id}/publicar` · `published` en el body de una carta | Hacer visible algo propio para otros usuarios: una carta aparece en la comunidad; un personaje, en los «personajes parecidos» de otros |
+| comunidad | `?origen=comunidad` | Las cartas publicadas por cualquier usuario |
+| favorito | tablas `spell_favorites`, `feat_favorites`, `herb_favorites`, `forge_favorites` · `PUT`/`DELETE …/favorito` · `?origen=favoritos` | La estrella que un usuario le pone a una carta |
+| link compartido | `share_token` · `POST /personajes/{id}/compartir` · API: `GET /compartidos/{token}` · web: `/es/compartido/{token}` (`/en/shared`, `/pt/compartilhado`; carpeta `app/[lang]/shared/[token]`) | Un link secreto (22 caracteres URL-safe) para ver un personaje sin cuenta. Cortarlo también despublica |
+| retrato | tabla `character_portraits` · `POST /personajes/{id}/retrato` | La lámina de cuerpo entero del personaje (832×1248, WebP), dibujada por Gemini, MAI o `mock` |
+| busto | `GET /personajes/{id}/retrato/busto` · `to_bust` (`portraits/image.py`) | El recorte cuadrado de la cabeza que sale del retrato; la biblioteca lo usa de miniatura |
+| embedding (vector) | `embedder.py` · tablas `character_embeddings`, `spell_embeddings` | La representación numérica de un texto: 1536 dimensiones con `text-embedding-3-small` de OpenAI, en pgvector. Sirve para los personajes parecidos y para los conjuros afines |
+| conjuros afines | `rank_spells` (`catalog/embeddings.py`) · `RELATED_SPELLS` (`agents/choices.py`) | En el paso 2 de la generación, los 20 conjuros (5 trucos) más cercanos al texto del personaje van primero en cada casillero, con una línea de descripción. El `enum` de ids no cambia |
+| personajes parecidos | `GET /personajes/{id}/parecidos` · `characters/similar.py` | Los personajes más cercanos por vector (1 − distancia coseno) entre los propios y los publicados |
+| snapshot parcial | evento SSE `partial` · `agents/partial.py` | Una instantánea completa (no un delta) del JSON que el modelo va escribiendo, solo con las claves terminadas, para llenar la hoja en vivo |
+
 ## Claves de la hoja de personaje (`map.json` → `fields.gen.ts` → `fields.py`)
 
 Las claves son datos: se renombran en `source/dnd-2024-sheet.map.json` y se regeneran con `pnpm --filter
@@ -456,6 +481,19 @@ Las claves son datos: se renombran en `source/dnd-2024-sheet.map.json` y se rege
 **Claves propias de la app (sin campo en el PDF):** `extra.shield` (escudo) · `extra.expertise.<clave>` (maestría
 de una pericia) · `extra.class_data` (JSON con los datos de las clases propias, por nombre:
 `{ "Artificiero": { "hd": 8, "saves": ["INT", "CON"], "cast": "INT" } }`; `SHEET_CLASS_DATA_KEY` en `@repo/rules`).
+Las demás también tienen su constante `SHEET_*_KEY` en `packages/rules/src/character.ts`:
+
+| Clave | Constante | Qué guarda |
+|---|---|---|
+| `extra.spell_refs` | `SHEET_SPELL_REFS_KEY` | JSON `{ "<fila>": id }`: a qué conjuro de la base apunta cada fila, para no confundir una carta del usuario con uno de la SRD del mismo nombre |
+| `extra.feat_refs` | `SHEET_FEAT_REFS_KEY` | JSON `{ "<nombre>": id }`, igual para las dotes |
+| `extra.gear_refs` | `SHEET_GEAR_REFS_KEY` | JSON del equipo con el tipo: `{ "<nombre>": { "forge": 7 } }`. Un número pelado es del Herbolario (el formato de antes de la Forja) y una lista guarda varias referencias con el mismo nombre |
+| `extra.weapon_refs` | `SHEET_WEAPON_REFS_KEY` | JSON `{ "<fila>": { "forge": 1019 } }`: armas de la Forja en la tabla de armas |
+| `extra.armor` | `SHEET_ARMOR_KEY` | La armadura puesta: un id de `ARMOR` (`chain_mail`) o `{"forge":2010}` |
+| `extra.armor_name` | `SHEET_ARMOR_NAME_KEY` | El nombre de la armadura en el idioma de la hoja, solo para mostrar: al guardar no se lee |
+| `extra.gender` | `SHEET_GENDER_KEY` | `male`, `female` o `nonbinary`. No está en la hoja impresa; lo usa el retrato |
+| `extra.portrait` | `SHEET_PORTRAIT_KEY` | Descripción en inglés para el retrato, con `{gender}`, `{species}` y `{class}`. Viaja sin mostrarse |
+| `extra.scoring` | `SHEET_SCORING_KEY` | Cómo se generaron las puntuaciones (`standard`, `heroic` o `points`); con `points`, la web ofrece el editor de compra de puntos |
 
 **Tablas:** `armas_y_trucos.N.*` → `weapons_and_cantrips.N.*` y `trucos_y_conjuros.N.*` → `cantrips_and_spells.N.*`.
 Celdas: `nombre` → `name` · `bonif_atq_cd` → `attack_bonus_dc` · `dano_tipo` → `damage_type` · `notas` → `notes` ·
@@ -469,6 +507,10 @@ weapons_and_cantrips · `rasgos_de_clase` class_features · `atributos_de_especi
 `entrenamiento_equipo` equipment_training · `aptitud_magica` spellcasting · `espacios_de_conjuro` spell_slots ·
 `trucos_y_conjuros` cantrips_and_spells · `aspecto` appearance · `historia_personalidad` backstory_personality ·
 `idiomas` languages · `equipo` equipment · `monedas` coins.
+
+**Página 3** (se agregó después del renombre, así que no tiene nombre anterior; campo y sección se llaman igual):
+`chronicle` (historia completa, cuando la historia es larga) · `magic_items` (objetos mágicos) · `potions` (pociones) ·
+`scrolls` (pergaminos). En el payload son `chronicle`, `items`, `potions` y `scrolls`.
 
 ## API de `@repo/character-sheet` (lo que consumen otros paquetes)
 
@@ -530,22 +572,29 @@ character (antes civilian) · `ficha-bestia.ts` monster · `reglas.test.ts` rule
 
 Regla: viaja solo lo que no se puede calcular. Si un valor calculable viene igual (en `over`, `hit` o `dc`),
 gana sobre el cálculo. El esquema para Python y para el modelo se genera desde las tablas:
-`pnpm --filter @repo/rules schema` escribe `apps/api/schemas/{character,monster}.schema.json`.
+`pnpm --filter @repo/rules schema` escribe `apps/api/schemas/{character,monster}.schema.json` (y, desde
+`loot.test.ts`, `loot-tables.json`).
 
 **Común:** `v` (versión, hoy 1) · `abilities` (puntuaciones `{STR…CHA}`) · `prof` (skills con competencia) ·
 `expertise` (skills con maestría) · `saves` (salvaciones con competencia: en monstruos todas, en personajes solo las
 que se suman a las de la clase) · `over` `{ ac, hp, init, pp, speed }` (valores fijados a mano).
 
-**Referencias a la base:** conjuros y dotes viajan como `uid` (string). Si es homebrew y no está en la base, viaja
-el dato mínimo en línea: conjuro `{ name, lvl, time?, range?, conc?, ritual?, mat?, notes? }`, dote `{ name, desc? }`.
-La app trae de la base los `spellUids` / `featUids` y se los pasa a `toSheetValues(catalog)`.
+**Referencias a la base:** conjuros y dotes viajan como el **id entero** de la base (`spells: [3, 18]`), para no
+gastar tokens y para que el modelo elija de un `enum` cerrado. Si es homebrew y no está en la base, viaja el dato
+mínimo en línea: conjuro `{ name, lvl, time?, range?, conc?, ritual?, mat?, notes? }` (`SpellInfo`), dote
+`{ name, desc? }` (`FeatInfo`). Las entradas del Herbolario y de la Forja viajan como `{ herb: id }` y
+`{ forge: id }` (`CardRef` en `refs.ts`). La app trae de la base los `spellIds`, `featIds`, `herbIds` y `forgeIds` de
+`Character` y se los pasa a `toSheetValues({ catalog })`. Los ids de la SRD son fijos (debajo de `FIRST_CARD_ID`,
+1 000 000) y los de las cartas de usuario salen de una secuencia desde ahí.
 
 **Character:** `name` · `species` · `bg` (id de `BACKGROUNDS` o texto) · `cls` (id de clase o nombre de una
 homebrew, con `sub` y `lvl` en la raíz; o lista `[{ id, lvl, sub?, hd?, saves?, cast? }, …]`, la primera es la clase
 inicial; `hd`/`saves`/`cast` solo en una homebrew, que con ellos viaja siempre en forma de lista) · `sub` (id de
-`SUBCLASSES` o texto) · `lvl` · `weapons` (id de tabla o arma propia
-`{ name, dice, dmg, props? }`) · `armor` · `shield` · `tools` · `langs` · `gear` · `traits` `[{ name, desc? }]` ·
-`feats` · `spells` · `look` · `story` · `align` · `coins` `{ cp, sp, ep, gp, pp }`.
+`SUBCLASSES` o texto) · `lvl` · `weapons` (id de tabla, arma propia `{ name, dice, dmg, props? }` o
+`{ forge: id }`) · `armor` (id de `ARMOR` o `{ forge: id }`) · `shield` · `tools` · `langs` · `gear` (texto,
+`{ herb: id }` o `{ forge: id }`) · `traits` `[{ name, desc? }]` · `feats` · `spells` · `gender` · `scoring` (lo pone el
+código, nunca el modelo) · `look` · `portrait` · `story` · `chronicle` · `items` · `potions` · `scrolls` · `align` ·
+`coins` `{ cp, sp, ep, gp, pp }`.
 
 **Monster:** `name` · `size` · `type` (id de tipo de criatura, o texto si es homebrew) · `tag` (texto entre
 paréntesis después del tipo) · `align` · `cr` · `ac` · `ac_note` · `hd` · `speed` `{ walk, fly, swim, climb,

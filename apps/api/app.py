@@ -27,5 +27,6 @@ app.include_router(shared_portraits_router)
 
 @app.get("/health")
 def health():
-    # `portraits` dice si los retratos salen de MAI o del reemplazo (`mock`): los tests e2e solo corren con este.
+    # `portraits` dice de qué backend salen los retratos (`gemini`, `mai` o el reemplazo `mock`): los tests e2e solo
+    # corren con `mock`.
     return {"status": "ok", "portraits": settings.portraits_backend}

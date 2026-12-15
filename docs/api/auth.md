@@ -9,13 +9,13 @@ El paquete `apps/api/auth/` decide **quién** hace cada pedido. La web (solo des
 `Authorization: Bearer <jwt>` con el JWT que entrega Neon Auth (Managed Better Auth); la API lo verifica contra las
 claves públicas de esa instancia y obtiene un `AuthUser`. No hay usuarios propios en la base: viven en el esquema
 `neon_auth`, que administra Neon. El flujo completo navegador → web → API está en la spec
-[auth-and-limits](../specs/auth-and-limits.md).
+[auth-and-limits](../specs/auth-and-limits.md) y, paso a paso, en [el flujo de autenticación](../architecture/flow-auth.md).
 
 ## Archivos
 
 | Archivo | Exporta | Lo usan |
 | --- | --- | --- |
-| `auth/__init__.py` | Reexporta `AuthUnavailable`, `AuthUser`, `CurrentUser`, `OptionalUser`, `InvalidToken`, `TokenVerifier`, `get_current_user`, `get_optional_user`, `get_token_verifier` | `accounts/routes.py`, `accounts/deps.py`, `characters/routes.py`, `catalog/routes.py`, `tests/*` |
+| `auth/__init__.py` | Reexporta `AuthUnavailable`, `AuthUser`, `CurrentUser`, `OptionalUser`, `InvalidToken`, `TokenVerifier`, `get_current_user`, `get_optional_user`, `get_token_verifier` | `accounts/routes.py`, `accounts/deps.py`, `agents/routes.py`, `characters/routes.py`, `catalog/routes.py`, `library/routes.py`, `portraits/routes.py`, `tests/*` |
 | `auth/tokens.py` | `TokenVerifier`, `AuthUser`, `InvalidToken`, `AuthUnavailable`, `auth_origin`, `jwks_url`, `CLOCK_LEEWAY_SECONDS`, protocolos `KeySource` y `SigningKey` | `auth/deps.py`, `tests/test_auth.py` |
 | `auth/deps.py` | `get_token_verifier`, `get_current_user`, `CurrentUser`, `get_optional_user`, `OptionalUser` | Rutas y tests |
 
@@ -145,7 +145,7 @@ sequenceDiagram
 | `get_current_user(credentials, verifier)` | Convierte las excepciones en respuestas HTTP (tabla abajo) |
 | `CurrentUser` | `Annotated[AuthUser, Depends(get_current_user)]` |
 | `get_optional_user(credentials)` | Sin header devuelve `None` **sin pedir el verificador**; con header, llama a `get_current_user(credentials, get_token_verifier())` y responde lo mismo (401, 403, 503) |
-| `OptionalUser` | `Annotated[AuthUser \| None, Depends(get_optional_user)]`. Lo usan las lecturas de `/conjuros` y `/dotes`: públicas, pero con sesión suman las tarjetas propias |
+| `OptionalUser` | `Annotated[AuthUser \| None, Depends(get_optional_user)]`. Lo usan las lecturas de `/conjuros`, `/dotes`, `/herbolario` y `/forja`: públicas, pero con sesión suman las tarjetas propias, `mine` y `favorite` |
 
 ### Respuestas
 
@@ -171,8 +171,18 @@ def algo(user: CurrentUser):
     ...  # user.id es el sub de Neon Auth (UUID)
 ```
 
-Hoy lo usan `GET /cuenta`, las cinco rutas de `/personajes` y, indirectamente, `require_generation_quota`. El
-catálogo (`/conjuros`, `/dotes`) y `/health` son públicos.
+Hoy piden `CurrentUser`:
+
+- `GET /cuenta` (`accounts/routes.py`);
+- todas las rutas de `/personajes` (`characters/routes.py`): CRUD, `parecidos`, `compartir` y `publicar`;
+- `POST /personajes/generar` (`agents/routes.py`), que además pasa el usuario a `require_generation_quota`;
+- las rutas `/personajes/{id}/retrato…` (`portraits/routes.py`);
+- `GET /biblioteca` (`library/routes.py`);
+- la escritura y los favoritos del catálogo (`POST`, `PUT`, `DELETE` y `…/favorito` en `catalog/routes.py`).
+
+Las lecturas del catálogo (`GET` de `/conjuros`, `/dotes`, `/herbolario` y `/forja`) usan `OptionalUser`. Son
+públicos, sin ninguna dependencia de auth: `/health` y todo `/compartidos/{token}…` (`GET /compartidos/{token}`, su
+retrato y sus conjuros), donde el token largo y aleatorio es la llave.
 
 ## Cómo se testea
 
@@ -202,7 +212,8 @@ función que devuelve el usuario del fixture `current_user`.
   tiene sus propios usuarios. Ver [deployment](../deployment.md).
 - **503 antes que 401.** Como `get_token_verifier` se resuelve antes de mirar el header, con la variable sin
   configurar hasta un pedido sin token recibe 503. `OptionalUser` no tiene este problema: sin token no pide el
-  verificador, así `GET /conjuros` sigue andando sin auth configurada.
+  verificador, así `GET /conjuros` (y las otras lecturas del catálogo) sigue andando sin auth configurada. Las rutas de
+`/compartidos/{token}` ni siquiera lo consultan.
 - **`get_optional_user` llama a `get_token_verifier()` directo**, no por `Depends`: reemplazar `get_token_verifier` en
   `dependency_overrides` no lo alcanza. Los tests reemplazan `get_optional_user` entero (`tests/conftest.py`).
 - **El verificador se crea una vez.** Si se cambia `NEON_AUTH_BASE_URL` en caliente (por ejemplo con `monkeypatch`),

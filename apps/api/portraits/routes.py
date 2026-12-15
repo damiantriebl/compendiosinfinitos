@@ -1,7 +1,7 @@
 """Retratos de personajes: pedirlo, seguir su estado y ver la imagen.
 
-- `POST /personajes/{id}/retrato`: el dueño lo pide y se dibuja en el mismo pedido (MAI tarda unos segundos). Gasta
-  un retrato del cupo mensual, una sola vez por personaje.
+- `POST /personajes/{id}/retrato`: el dueño lo pide y se dibuja en el mismo pedido (el proveedor tarda unos
+  segundos). Gasta un retrato del cupo mensual, una sola vez por personaje.
 - `GET /personajes/{id}/retrato/estado`: cómo va, y el cupo. La web lo consulta si el pedido de arriba se cortó.
 - `GET /personajes/{id}/retrato`: la imagen, para el dueño.
 - `GET /personajes/{id}/retrato/busto`: la cabeza recortada de la lámina, para la tarjeta de la biblioteca.

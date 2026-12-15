@@ -19,7 +19,8 @@ HEIGHT = 1248
 ASPECT_RATIO = "2:3"
 IMAGE_SIZE = "1K"
 
-# MAI devuelve PNG (1-2 MB a este tamaño). Se guarda en WebP: la biblioteca carga una miniatura por tarjeta.
+# MAI devuelve PNG (1-2 MB a este tamaño) y Gemini JPEG o PNG. Se guarda en WebP: la biblioteca carga una miniatura
+# por tarjeta.
 CONTENT_TYPE = "image/webp"
 WEBP_QUALITY = 85
 # El busto (la cabeza recortada de la lámina) que la biblioteca muestra en cada tarjeta. 256 cubre una miniatura de

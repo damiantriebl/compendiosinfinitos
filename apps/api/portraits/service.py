@@ -1,16 +1,17 @@
 """El estado de cada retrato: quién lo genera, cuándo está listo y cuándo se devuelve el cupo.
 
-MAI devuelve la imagen en el mismo pedido, así que la generación entera corre dentro de `POST …/retrato` (el grafo de
-`graph.py`). Lo que vive en la fila de `character_portraits` es quién la tiene tomada:
+El proveedor (Gemini por defecto, MAI o `mock`) devuelve la imagen en el mismo pedido, así que la generación entera
+corre dentro de `POST …/retrato` (el grafo de `graph.py`); la consulta de estado no la hace avanzar. Lo que vive en la
+fila de `character_portraits` es quién la tiene tomada:
 
     pending ──(arranca el grafo)──▶ processing ──(imagen guardada)──▶ ready
        └──────────(falla, o el pedido murió: se libera la reserva, una sola vez)──────────▶ failed ──(reintento)──▶ pending
 
-`prediction_id` guarda el id de esta generación (uno nuevo por intento): nombra el archivo y distingue un intento del
-siguiente. Cada cambio de estado es **una sentencia con su condición** (`WHERE status = … AND attempt = …`), como el
-cupo en `accounts/quota.py`: si dos pedidos llegan a la vez, uno la cumple y el otro no toca nada. Y cada tramo con la
-base termina en `commit` o `rollback` antes de llamar a Microsoft, para no dejar una transacción abierta mientras se
-espera.
+`prediction_id` (nombre heredado de Replicate, el primer proveedor) guarda el id de esta generación (uno nuevo por
+intento): nombra el archivo y distingue un intento del siguiente. Cada cambio de estado es **una sentencia con su
+condición** (`WHERE status = … AND attempt = …`), como el cupo en `accounts/quota.py`: si dos pedidos llegan a la vez,
+uno la cumple y el otro no toca nada. Y cada tramo con la base termina en `commit` o `rollback` antes de llamar al
+proveedor, para no dejar una transacción abierta mientras se espera.
 
 Si la función muere a mitad de camino (timeout, despliegue), la fila queda en curso sin nadie que la termine.
 `reconcile`, que corre en cada consulta de estado, la da por fallida pasado un rato y devuelve la reserva.
@@ -267,7 +268,7 @@ def fail(session: Session, character_id: uuid.UUID, attempt: int, generation_id:
         session.rollback()
         return False
     # Lo que puede provocar el usuario (un aspecto que dispara el filtro) se devuelve con tope por mes; lo que es del
-    # servicio (Microsoft caído, sin respuesta, el almacenamiento), siempre.
+    # servicio (el proveedor caído o sin respuesta, el almacenamiento), siempre.
     cap = settings.monthly_portrait_refunds if code in USER_FAILURES else None
     released = release_portrait(session, failed.owner_id, failed.period, cap)
     session.execute(

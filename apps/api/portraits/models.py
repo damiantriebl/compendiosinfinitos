@@ -37,7 +37,8 @@ class CharacterPortrait(SQLModel, table=True):
     # Sube en cada reintento. Los cambios de estado la comparan: un pedido viejo no pisa un intento nuevo.
     attempt: int = 1
     # El id de esta generación (uno por intento): nombra el archivo y distingue un intento del siguiente. Se llama así
-    # porque el primer proveedor (Replicate) devolvía un id de predicción; MAI responde en el mismo pedido.
+    # porque el primer proveedor (Replicate) devolvía un id de predicción; los de ahora (Gemini, MAI) responden en el
+    # mismo pedido.
     prediction_id: str | None = Field(default=None, sa_type=String(64))
     model: str
     # Mes al que se cobró la reserva: si falla después de cambiar de mes, se devuelve al mes correcto.

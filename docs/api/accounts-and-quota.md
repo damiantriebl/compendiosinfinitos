@@ -5,9 +5,10 @@ sidebar_position: 4
 description: Modelos Account y GenerationUsage, plan efectivo, el contador atómico de planillas generadas, la devolución y GET /cuenta.
 ---
 
-`apps/api/accounts/` guarda lo que la API sabe de cada usuario más allá de Neon Auth: su **plan** (`free` o `pro`) y
+`apps/api/accounts/` guarda lo que la API sabe de cada usuario más allá de Neon Auth: su **plan** (`free`, `pro` o `root`) y
 cuántas planillas generó con el LLM cada día. Los usuarios en sí viven en el esquema `neon_auth`; acá la clave es el
-`sub` del JWT. La motivación y el flujo web están en la spec [auth-and-limits](../specs/auth-and-limits.md).
+`sub` del JWT. La motivación y el flujo web están en la spec [auth-and-limits](../specs/auth-and-limits.md); el
+recorrido completo de un cobro, de la web al modelo y la devolución, en [el flujo del cupo](../architecture/flow-quota.md).
 
 ## Archivos
 
@@ -15,8 +16,8 @@ cuántas planillas generó con el LLM cada día. Los usuarios en sí viven en el
 | --- | --- | --- |
 | `accounts/__init__.py` | Nada (solo el docstring del paquete) | — |
 | `accounts/models.py` | `Plan`, `Account`, `GenerationUsage`, `AccountRead` | `quota.py`, `deps.py`, `routes.py`, `migrations/env.py`, tests |
-| `accounts/quota.py` | `ensure_account`, `effective_plan`, `daily_limit`, `usage_day`, `next_reset`, `consume_generation`, `refund_generation`, `used_on` | `routes.py`, `deps.py`, `characters/routes.py` (`ensure_account`), tests |
-| `accounts/deps.py` | `GenerationQuota`, `limit_reached`, `require_generation_quota`, `GenerationQuotaDep` | Solo `tests/test_quota.py` por ahora |
+| `accounts/quota.py` | `ensure_account`, `effective_plan`, `plan_of`, `daily_limit`, `remaining`, `usage_day`, `next_reset`, `consume_generation`, `refund_generation`, `used_on` | `routes.py`, `deps.py`, `characters/routes.py` y `catalog/routes.py` (`ensure_account`), `portraits/` (`plan_of`), tests |
+| `accounts/deps.py` | `GenerationQuota`, `limit_reached`, `require_generation_quota`, `GenerationQuotaDep` | `agents/routes.py` (`require_generation_quota`, como función), `tests/test_quota.py` |
 | `accounts/routes.py` | `router` (`GET /cuenta`) | `app.py` |
 
 ## Modelos (`accounts/models.py`)
@@ -27,7 +28,7 @@ erDiagram
   ACCOUNTS ||--o{ CHARACTERS : "owner_id"
   ACCOUNTS {
     uuid user_id PK "sub de Neon Auth, sin FK a neon_auth"
-    varchar10 plan "free o pro"
+    varchar10 plan "free, pro o root"
     timestamptz plan_expires_at "null es sin vencimiento"
     timestamptz created_at
     timestamptz updated_at
@@ -46,7 +47,7 @@ erDiagram
 
 ### `Plan`
 
-`StrEnum` con `free` y `pro`. En la base es `String(10)`, **no** un `ENUM` de Postgres: sumar un plan no debería pedir
+`StrEnum` con `free`, `pro` y `root`. En la base es `String(10)`, **no** un `ENUM` de Postgres: sumar un plan no debería pedir
 una migración.
 
 ### `Account` (tabla `accounts`)
@@ -183,7 +184,8 @@ RETURNING count;
 `refund(session) -> bool`, que llama a `refund_generation` con el `day` guardado y el tope
 `settings.daily_generation_refunds`.
 
-`GenerationQuotaDep = Annotated[GenerationQuota, Depends(require_generation_quota)]`.
+`GenerationQuotaDep = Annotated[GenerationQuota, Depends(require_generation_quota)]` existe para rutas que gasten
+tokens sin body que validar; hoy ninguna ruta la usa.
 
 ### `limit_reached` y el 429
 
@@ -199,23 +201,29 @@ RETURNING count;
 
 Los headers `RateLimit-*` solo van en el 429; las respuestas exitosas no los llevan.
 
-### Cómo se va a enganchar en el generador
+### Cómo se engancha en el generador
 
-`POST /personajes/generar` **no existe todavía**. El docstring de `accounts/deps.py` deja el patrón:
+`POST /personajes/generar` (`agents/routes.py` → `generate_character_route`) llama a `require_generation_quota`
+**como función**, dentro del handler y en el threadpool:
 
 ```python
-@router.post("/generar")
-def generate(body: CharacterRequest, quota: GenerationQuotaDep, session: SessionDep):
-    try:
-        payload = generate_character(body)
-    except GenerationFailed:
-        quota.refund(session)   # el usuario no pierde cupo por un error nuestro
-        raise HTTPException(502, ...)
-    return {"payload": payload}
+if settings.openai_api_key is None:
+    raise HTTPException(503, detail="Falta OPENAI_API_KEY.")
+quota = await run_in_threadpool(require_generation_quota, user, session)
 ```
 
-`CharacterRequest`, `generate_character` y `GenerationFailed` son nombres del ejemplo, no existen en el código.
-Como FastAPI cachea las dependencias por pedido, `quota` y la ruta comparten la misma `session`.
+- **Por qué en el handler y no como dependencia:** FastAPI resuelve las dependencias **antes** de validar el body. Con
+  `GenerationQuotaDep`, un pedido con body inválido (422) o sin clave configurada (503) ya habría gastado una planilla.
+- **Qué se descartó:** colgar `GenerationQuotaDep` de la ruta, como mostraba el ejemplo del docstring de
+  `accounts/deps.py` (que todavía está, como patrón para rutas sin body).
+- **Consecuencia o costo:** la sesión es síncrona y la ruta `async`, por eso `run_in_threadpool`. Como FastAPI cachea
+  las dependencias por pedido, el cupo y la ruta comparten la misma `session`.
+
+Después del cobro, `generate_steps` corre el paso 1. Si falla con `CharacterGenerationError` (rechazo o JSON
+inválido) o con cualquier otra excepción, llama a `quota.refund(session)` y relanza: en modo JSON sale un 502, en SSE
+un evento `error`. **Una desconexión del cliente** (`CancelledError`) no entra en esos `except`: el modelo ya gastó y
+la planilla se cobra. Si falla solo el paso 2 (conjuros y dotes), el personaje sale sin ellos y la planilla también se
+cobra. Detalle en [el endpoint de generación](../ai/generation-endpoint.md).
 
 ### Secuencia del cupo
 
@@ -240,9 +248,9 @@ sequenceDiagram
     Dep->>LLM: generar planilla
     alt el modelo falla
       LLM-->>Dep: error
-      Dep->>DB: UPDATE count = greatest(count - 1, 0)
+      Dep->>DB: UPDATE count = count - 1, refunded = refunded + 1 WHERE refunded menor que el tope
       Dep->>DB: COMMIT
-      Dep-->>Web: 502
+      Dep-->>Web: 502 o evento error
     else ok
       LLM-->>Dep: payload
       Dep-->>Web: 200 con el payload
@@ -250,8 +258,8 @@ sequenceDiagram
   end
 ```
 
-Las llamadas al modelo y el 502 de este diagrama son del endpoint futuro; lo que existe hoy termina en el 429 o en el
-`GenerationQuota` devuelto.
+En el diagrama, «Dep» representa a `require_generation_quota` y a la ruta que lo llama (`agents/routes.py`): el cobro
+lo hace la función y la devolución, `GenerationQuota.refund` desde `generate_steps`.
 
 ## `GET /cuenta` (`accounts/routes.py`)
 

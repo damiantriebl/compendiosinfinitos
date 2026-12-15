@@ -1,7 +1,7 @@
 """Retratos de personajes: el grafo de nodos, una generación por personaje, cupo mensual y recuperación de fallas.
 
-MAI, el almacenamiento y el traductor están reemplazados en todos los tests: nada de acá gasta saldo ni sube archivos.
-El cliente HTTP de MAI se prueba con un transporte simulado de httpx.
+El proveedor, el almacenamiento y el traductor están reemplazados en todos los tests: nada de acá gasta saldo ni
+sube archivos. Los clientes HTTP de Gemini y MAI se prueban con un transporte simulado de httpx.
 """
 
 import base64
@@ -62,7 +62,7 @@ def webp_size(body: bytes) -> tuple[int, int]:
 
 
 class FakeProvider:
-    """MAI de mentira: anota cada llamada y responde lo que el test le diga."""
+    """Proveedor de mentira: anota cada llamada y responde lo que el test le diga."""
 
     def __init__(self) -> None:
         self.calls: list[tuple[str, int]] = []
@@ -124,8 +124,8 @@ def storage() -> MemoryStorage:
 
 @pytest.fixture(autouse=True)
 def no_real_services(monkeypatch, provider, storage):
-    """Ni MAI, ni Vercel Blob, ni el modelo que traduce: los tests leen `apps/api/.env`, que puede tener las claves
-    de verdad."""
+    """Ni el proveedor, ni Vercel Blob, ni el modelo que traduce: los tests leen `apps/api/.env`, que puede tener las
+    claves de verdad."""
     from app import app
 
     app.dependency_overrides[get_provider] = lambda: provider
@@ -166,7 +166,7 @@ def row(session: Session, character_id: str) -> CharacterPortrait:
     return portrait
 
 
-# --- Sin base: prompt, imagen y cliente de MAI ----------------------------------------------------------------------
+# --- Sin base: prompt, imagen y clientes de Gemini y MAI -----------------------------------------------------------
 
 
 def test_period_and_reset_are_calendar_months_in_utc():
@@ -664,7 +664,7 @@ def test_account_without_quota_cannot_start(client, valid_payload, provider, mon
     detail = response.json()["detail"]
     assert (detail["code"], detail["limit"]) == ("monthly_portrait_limit_reached", 1)
     assert int(response.headers["retry-after"]) > 0
-    # Ni una llamada más a MAI, y el reclamo se deshizo: cuando haya cupo se puede pedir.
+    # Ni una llamada más al proveedor, y el reclamo se deshizo: cuando haya cupo se puede pedir.
     assert len(provider.calls) == 1
     assert state(client, second)["portrait"] is None
     assert state(client, second)["quota"]["remaining"] == 0
@@ -754,7 +754,7 @@ def test_rejected_content_releases_once_and_allows_retry(client, session, valid_
 
 
 def test_refunds_stop_at_the_monthly_cap_only_for_user_failures(client, session, valid_payload, provider, monkeypatch):
-    """Un aspecto que dispara el filtro lo escribe el usuario: pasado el tope, la falla se cobra. Microsoft caído, no."""
+    """Un aspecto que dispara el filtro lo escribe el usuario: pasado el tope, la falla se cobra. Proveedor caído, no."""
     monkeypatch.setattr(settings, "monthly_portrait_refunds", 1)
     character_id = create(client, valid_payload)
 
@@ -950,7 +950,7 @@ def run_together(count: int, work) -> None:
 
 
 def test_simultaneous_requests_make_one_generation(engine, saved_character, provider, storage):
-    """Ocho pedidos a la vez para el mismo personaje: una reserva, una llamada a MAI, un archivo."""
+    """Ocho pedidos a la vez para el mismo personaje: una reserva, una llamada al proveedor, un archivo."""
     user_id, character_id = saved_character
     # Que el primero todavía esté dibujando cuando llegan los otros.
     provider.delay = 0.3

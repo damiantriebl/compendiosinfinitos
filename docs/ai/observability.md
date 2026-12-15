@@ -18,9 +18,11 @@ Sin `LANGSMITH_TRACING=true` y `LANGSMITH_API_KEY` no se manda nada a LangSmith.
 
 | Operación (`operation`) | Dónde empieza | Qué cuelga adentro |
 | --- | --- | --- |
-| `character_generation` | `agents/routes.py` `run_generation` | `character` (el agente de la ficha, con streaming), `choices` (conjuros y dotes), y cada `ChatOpenAI` con sus tokens |
+| `character_generation` | `agents/routes.py` `run_generation` | `character` (el agente de la ficha, con streaming), `embeddings` (los conjuros afines a la historia, si hay casilleros que ordenar), `choices` (conjuros y dotes), y cada `ChatOpenAI` con sus tokens |
 | `portrait` | `portraits/service.py` `start` | El grafo `portrait` con sus nodos, `look_translation` (si traduce el aspecto) y `gemini_image` o `mai_image` |
 | `embedding` | `characters/embeddings.py` `refresh_embedding_task` | `embeddings`, con los textos y la cantidad de vectores |
+
+`db:embed` (`scripts/embed.py`) no abre ningún `ai_trace`: el backfill no se traza.
 
 Todas las corridas llevan esta metadata, que sirve para filtrar en LangSmith:
 
@@ -51,7 +53,11 @@ prompt.
   tokens de salida de imagen tienen otro precio que los de texto: cargá el modelo en Model pricing con el precio
   de salida de imagen.
 - **MAI:** cobra por imagen, no por token. La corrida lleva el deployment pero no tokens.
-- **Embeddings:** `embed_documents` no devuelve tokens. Se ven los textos, pero no el costo.
+- **Embeddings:** `embed_documents` no devuelve el uso, así que `OpenAIEmbedder.embed` (`embedder.py`) cuenta los
+  tokens con `tiktoken`, con el tokenizador del modelo (o `cl100k_base`, el de los `text-embedding-3`, si `tiktoken` no
+  lo conoce), y los carga en la corrida `embeddings` como `usage_metadata`, con `ls_provider=openai` y
+  `ls_model_name`. Así LangSmith calcula el costo igual que si OpenAI lo hubiera informado. Lo prueba
+  `test_embeddings_record_the_tokens_they_bill`.
 
 ## Configuración
 
@@ -90,6 +96,12 @@ Para encontrar una traza: LangSmith → el agente → el entorno, y filtrar por 
 LangSmith manda las trazas por lotes desde un hilo aparte, y en Vercel la función se puede congelar apenas
 responde. Por eso cada operación termina con `flush_traces()`, también cuando el usuario corta el SSE a mitad: lo
 que el modelo alcanzó a gastar queda registrado.
+
+- **Por qué:** sin el flush, las trazas que todavía no salieron del hilo se pierden cuando Vercel congela la función
+  al responder. `run_generation` lo llama en un `finally`, y `refresh_embedding_task` también.
+- **Qué se descartó:** confiar en que el hilo de LangSmith alcance a mandar todo solo.
+- **Consecuencia o costo:** `flush_traces()` bloquea hasta que salen las trazas; desde código async va con
+  `run_in_threadpool`. Si LangSmith falla, se loguea y el pedido sigue.
 
 ## Cómo se arma (para sumar una llamada nueva)
 

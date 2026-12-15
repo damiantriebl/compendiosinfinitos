@@ -172,6 +172,11 @@ def test_spell_summary():
 
 ### Task 5: Verificación y medición
 
-- [ ] **Step 1:** `cd apps/api && uv run pytest -q`. Esperado: todo PASS (antes de este plan: 390).
-- [ ] **Step 2:** Medición con el modelo real. Script descartable en el scratchpad, sin commitear: tres historias para la misma maga humana de nivel 9 (astrónoma que cartografía el cielo, nigromante que habla con los muertos de su familia, curandera de pueblo). Llamar a `add_choices` con la sesión de dev, primero con `agents.choices.get_embedder = lambda: None` y después con el embedder real; imprimir los nombres de los conjuros elegidos de cada corrida y el mensaje con afines de la astrónoma.
-- [ ] **Step 3:** Mostrarle al usuario la tabla antes/después. Juzgar con él si las elecciones son más temáticas y siguen siendo jugables, y si hay que ajustar `RELATED_SPELLS`.
+- [x] **Step 1:** `cd apps/api && uv run pytest -q`. Esperado: todo PASS (antes de este plan: 390).
+- [x] **Step 2:** Medición con el modelo real. Script descartable en el scratchpad, sin commitear: tres historias para la misma maga humana de nivel 9 (astrónoma que cartografía el cielo, nigromante que habla con los muertos de su familia, curandera de pueblo). Llamar a `add_choices` con la sesión de dev, primero con `agents.choices.get_embedder = lambda: None` y después con el embedder real; imprimir los nombres de los conjuros elegidos de cada corrida y el mensaje con afines de la astrónoma.
+- [x] **Step 3:** Mostrarle al usuario la tabla antes/después. Juzgar con él si las elecciones son más temáticas y siguen siendo jugables, y si hay que ajustar `RELATED_SPELLS`.
+
+> **Resultado (2026-12-14):** 426 tests pasan. La medición se hizo con seis personajes (las tres magas, más un
+> clérigo, una druida y un brujo): la búsqueda trae buenos afines, pero el modelo no los prefiere, porque
+> `CHOICES_PROMPT` no explica la sección «Afines a la historia». `RELATED_SPELLS` no se tocó. La tabla y la lectura
+> están en `docs/ai/embeddings-and-rag.md` → «Medición (Tarea 5, 2026-12-14)».

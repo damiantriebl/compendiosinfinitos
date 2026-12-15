@@ -100,10 +100,10 @@ como `SheetTranslation` en `scripts/gen.d.mts`:
 |---|---|---|
 | `row` | La palabra "fila" para los nombres accesibles de tablas. | `"row"` (`pt`: `"linha"`) |
 | `tables` | Nombre corto de cada tabla para el nombre accesible. | `{ "weapons_and_cantrips": "Weapons", "cantrips_and_spells": "Spells" }` |
-| `sections` | Título de las 27 secciones. | `"death_saves": "Death Saves"` |
+| `sections` | Título de las 31 secciones. | `"death_saves": "Death Saves"` |
 | `columns` | Encabezados de cada tabla, en orden (tantos como en el mapa). | `["Name", "Atk Bonus/DC", "Damage & Type", "Notes"]` |
 | `cells` | Label de cada celda, igual en todas las filas. | `"concentration": "C"` |
-| `labels` | Label de los 146 campos fuera de tablas. | `"hp_max": "Max"` |
+| `labels` | Label de los 150 campos fuera de tablas. | `"hp_max": "Max"` |
 
 Los términos siguen las hojas oficiales de cada idioma (por ejemplo `Deslocamento` para *speed* y `PL (platina)`
 para *platinum* en portugués). Cómo se usan en tiempo de ejecución está en
@@ -147,7 +147,7 @@ Reglas que aplica (documentadas en la cabecera del script):
 - **Claves**: las del mapa; en tablas, `<sección>.<fila>.<celda>`.
 - **Orden**: el del mapa (página → sección → fila → celda). `FIELDS` sale en ese orden y `ControlLayer` lo respeta, así el orden de tabulación sigue al de la hoja.
 - **Validaciones**: `type` tiene que ser `text` o `checkbox`; `shape`, `diamond` o `circle`; la `page` de cada sección tiene que coincidir; `key`, `pdfId` y `accessibleName` tienen que ser únicos; el total tiene que coincidir con `stats.fields_total`.
-- **Multilínea**: un campo es multilínea si su `pdf_id` empieza con `textarea_` **y** el alto del bbox es mayor a 24 pt (más de ~2 líneas de 12 pt). Así quedan de una línea las notas de armas (11 pt), las notas de conjuros (16 pt) y "Herramientas" (21 pt), aunque en el PDF sean `textarea_`. Un campo `text_` nunca es multilínea. Resultado: 9 campos multilínea.
+- **Multilínea**: un campo es multilínea si su `pdf_id` empieza con `textarea_` **y** el alto del bbox es mayor a 24 pt (más de ~2 líneas de 12 pt). Así quedan de una línea las notas de armas (11 pt), las notas de conjuros (16 pt) y "Herramientas" (21 pt), aunque en el PDF sean `textarea_`. Un campo `text_` nunca es multilínea. Resultado: 13 campos multilínea, 9 del PDF y los 4 de la página 3.
 - **Nombre accesible** (`accessibleName`, único en toda la hoja y en cada idioma): en tablas `"<tabla corta>, <fila> N, <columna>"` (`"Armas, fila 3, Daño y tipo"`); fuera de tablas el label, o `"<título de sección>: <label>"` si ese label se repite en la hoja (`"Fuerza: Competencia en salvación"`, `"Hit Points: Max"`). Los nombres cortos de tabla en español están fijos en el script (`Armas`, `Conjuros`) y la palabra `fila` también.
 - **Traducciones**: `checkTranslations` exige que cada traducción tenga exactamente las claves del mapa (`labels`, `sections`, `tables`, `cells` por tabla, `columns` con la misma cantidad), sin textos vacíos ni claves sobrantes. Si falta o sobra algo, `generate` lanza `traducción <idioma> incompleta: …`. Si un nombre accesible se repite en un idioma, lanza `accessibleName repetido en <idioma>: …`.
 - **Casillas del PDF** (`pyText`): cada campo tiene que existir en el PDF, con el tipo esperado (`/Btn` para casillas, `/Tx` para texto); cada casilla tiene que tener estado "on"; y no puede quedar ningún campo del PDF sin mapear.
@@ -191,7 +191,7 @@ Lee los campos de formulario del PDF con `pypdf` y los vuelca como JSON por stdo
 
 ### `src/generated/fields.gen.ts`
 
-Código generado (3016 líneas). No se edita a mano. Exports:
+Código generado (3056 líneas). No se edita a mano. Exports:
 
 | Export | Tipo | Contenido |
 |---|---|---|
@@ -200,7 +200,7 @@ Código generado (3016 líneas). No se edita a mano. Exports:
 | `FIELDS_BY_KEY` | `Record<FieldKey, Field>` | Índice por clave. Las secciones lo usan para sacar los bbox. |
 | `ACCESSIBLE_NAME` | `Record<FieldKey, string>` | Nombre accesible en español. |
 | `SectionInfo` | interfaz | `{ title, page, table?, columns?, rows? }`. |
-| `SECTIONS` | `Record<string, SectionInfo>` | Las 27 secciones en orden, con su título en español. |
+| `SECTIONS` | `Record<string, SectionInfo>` | Las 31 secciones en orden, con su título en español. |
 | `SectionText` | interfaz | `{ title, columns? }`: textos de una sección en un idioma. |
 | `FIELD_LABELS` | `Localized<Record<FieldKey, string>>` | Label de cada campo por idioma (`es` se calcula desde `FIELDS`). |
 | `ACCESSIBLE_NAMES` | `Localized<Record<FieldKey, string>>` | Nombre accesible por idioma (`es` es `ACCESSIBLE_NAME`). |
@@ -216,7 +216,8 @@ propiedad de `values` es `boolean` (casillas) o `string` (texto) y lleva como `t
 español. `$id` es `https://repo.local/character-sheet/sheet.schema.json` (un dominio ficticio).
 
 :::note
-Hoy nadie lo importa: el `package.json` no lo exporta y ningún archivo del monorepo lo lee. Además, como
+Hoy nadie lo importa: el `package.json` no lo exporta y ningún archivo del monorepo lo lee (fuera de `docs/`, `git grep
+sheet.schema.json` solo encuentra el propio archivo y `gen.mjs`). Además, como
 `values` no admite propiedades adicionales, un documento con las claves extra de la app (`extra.shield`,
 `extra.expertise.*`) no validaría contra este esquema.
 :::
@@ -226,7 +227,53 @@ Hoy nadie lo importa: el `package.json` no lo exporta y ningún archivo del mono
 `FIELDS: dict[str, Field]` con, por clave, `pdf_id`, `type` (`"text"` o `"checkbox"`) y `on` (estado activado de la
 casilla, `None` en texto), pensado para volcar valores al PDF original con `pypdf` (`NameObject("/" + on)`). Solo
 trae los 410 campos del PDF: la página 3 queda afuera.
-`__init__.py` reexporta `FIELDS`. Hoy ningún módulo de `apps/api` los importa.
+`__init__.py` reexporta `FIELDS`. Hoy ningún módulo de `apps/api` los importa: `git grep character_sheet -- apps/api`
+fuera de la carpeta no encuentra nada, y ningún código de la API usa `pypdf` ni el PDF (`pypdf` está en el
+grupo `dev` de `pyproject.toml` y solo lo usa este codegen). El volcado al PDF todavía no existe.
+
+## Por qué así
+
+### El mapa a mano es la fuente de verdad
+
+- **Por qué:** los nombres de los campos del PDF oficial no tienen semántica (`text_1weyj`, `checkbox_199etan`), así
+  que alguien tuvo que mirar la hoja y decir qué es cada uno. Ese trabajo vive en un solo JSON con clave, label, bbox
+  e id del PDF, y todo lo demás (TypeScript, JSON Schema, Python) se deriva de ahí. `generate()` es pura para que el
+  test regenere en memoria y compare con lo commiteado.
+- **Qué se descartó:** leer los campos del PDF en tiempo de ejecución o escribir `fields.gen.ts` a mano.
+- **Consecuencia o costo:** cambiar un campo es editar el mapa y correr `gen`; olvidarse rompe
+  `src/generated/fields.test.ts`. El PDF se sigue leyendo, pero solo en el codegen, para validar que cada campo
+  existe con su tipo y sacar el estado «on» de cada casilla.
+
+### La regla de multilínea: `textarea_` y alto mayor a 24 pt
+
+- **Por qué:** el PDF marca como `textarea_` campos que en la hoja son una sola línea (las notas de armas miden
+  11 pt, las de conjuros 16 pt, «Herramientas» 21 pt, que el brief describe como línea). Usar solo el prefijo daría
+  `<textarea>` donde no entran dos renglones; usar solo el alto, convertiría en área un campo `text_` alto. Con las
+  dos condiciones (`isMultiline`), 24 pt es «más de unas dos líneas de 12 pt».
+- **Qué se descartó:** una lista a mano de campos multilínea en el mapa.
+- **Consecuencia o costo:** un campo nuevo que tenga que ser área necesita un `pdf_id` que empiece con `textarea_` y
+  más de 24 pt de alto; por eso los de la página 3 llevan ids sintéticos `textarea_p3_<clave>`.
+
+### La página 3 con `pdf: false` e ids sintéticos
+
+- **Por qué:** la historia completa y el tesoro no están en el PDF, pero tenían que pasar por el mismo circuito que
+  el resto: `FIELDS`, nombres accesibles por idioma, `ControlLayer`, e2e de bbox. Una página con `pdf: false` en el
+  mapa entra en todo eso y `gen.mjs` la deja afuera de `fields.py` (marca cada campo con `inPdf`, que no se escribe en
+  `fields.gen.ts`). El test `page 3 is our own` lo verifica.
+- **Qué se descartó:** campos `extra.*` con controles propios fuera del mapa, que no tendrían bbox, label ni
+  traducción generados.
+- **Consecuencia o costo:** `stats.fields_total` (414) deja de coincidir con `fields_mapped` (410); el codegen valida
+  contra el total.
+
+### Traducciones validadas en estricto
+
+- **Por qué:** una clave que falta en `en.json` haría que un control quede con el label en español en una hoja en
+  inglés, y nadie lo notaría. `checkTranslations` exige exactamente las claves del mapa, sin textos vacíos ni claves de
+  más, y `generate` lanza `traducción <idioma> incompleta: …`. Además los nombres accesibles tienen que ser únicos en
+  cada idioma, porque son lo que leen los lectores de pantalla y lo que buscan los tests.
+- **Qué se descartó:** caer al español cuando falta una traducción (eso hace `localization.ts` solo para claves que no
+  están en el mapa).
+- **Consecuencia o costo:** agregar un campo al mapa obliga a traducirlo en todos los idiomas en el mismo cambio.
 
 ## Cómo y cuándo regenerar
 

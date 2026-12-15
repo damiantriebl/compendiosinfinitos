@@ -10,9 +10,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Generador de personajes de D&D 2024 con IA. Monorepo Turborepo + pnpm: `apps/api` (FastAPI, Python 3.13 con uv; es
 donde está el trabajo principal), `apps/web` (Next.js 16 + React 19 + Tailwind 4), `apps/docs` (Docusaurus que sirve
-`docs/`) y paquetes compartidos en `packages/` (`rules`, `character-sheet`, `i18n`, `ui`). La documentación de
-diseño (en español) está en `docs/`: `docs/ai/` para el pipeline LLM, `docs/specs/` para specs, `docs/api/endpoints.md`
-para la referencia de la API.
+`docs/`) y paquetes compartidos en `packages/` (`rules`, `character-sheet`, `i18n`, `ui`, `eslint-config`). La
+documentación (en español) está en `docs/`: `architecture/` (flujos de punta a punta), `api/` (módulos y
+`endpoints.md`, la referencia de la API), `ai/` (pipeline LLM, reglas del modelo, vectores y RAG), `web/`,
+`packages/`, `operations/` (CI/CD, entornos, migraciones) y `specs/`. El build de docs (`pnpm --filter docs build`)
+falla con un enlace o un ancla rotos.
 
 ## Comandos
 
@@ -22,10 +24,11 @@ Requisitos: Node 24+, pnpm 11 (`corepack enable`), Python 3.13 + uv. Dev local e
 | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | `pnpm dev:all`                                                                         | Libera :3000/:8000, crea `apps/web/.env.local` si falta y levanta web + API (`scripts/dev.ps1`)          |
 | `pnpm dev` / `pnpm dev --filter web` / `pnpm --filter @repo/api dev`                   | Todo, solo web, solo API (uvicorn :8000, `/docs` = Swagger)                                              |
-| `pnpm lint` · `pnpm check-types` · `pnpm test` · `pnpm build`                          | Vía turbo. Lint con `--max-warnings 0`. `test` = Vitest en paquetes + pytest en la API                   |
+| `pnpm lint` · `pnpm check-types` · `pnpm test` · `pnpm build`                          | Vía turbo. Lint (JS y TS, typescript-eslint sin tipos) con `--max-warnings 0`. `test` = Vitest + pytest  |
 | `pnpm --filter @repo/api test`                                                         | pytest. Los tests con base se saltean sin `TEST_DATABASE_URL`                                            |
 | `pnpm --filter web e2e`                                                                | Playwright (levanta `next dev` en :3100 con `GENERATOR=mock`; necesita la API corriendo y Neon Auth)     |
 | `pnpm --filter @repo/api db:migrate` · `db:revision "msg"` · `db:rehearse` · `db:seed` | Alembic upgrade, autogenerar (revisar a mano), ensayar en un branch efímero de Neon, cargar catálogo SRD |
+| `pnpm --filter @repo/api db:embed`                                                     | Vectores de personajes y conjuros SRD que faltan o quedaron viejos (idempotente; después de `db:seed`)   |
 | `pnpm --filter @repo/api studio`                                                       | LangGraph Studio con los grafos `character` y `portrait` (`langgraph.json` → `studio.py`)                |
 | `pnpm --filter @repo/rules schema`                                                     | Regenera `apps/api/schemas/*.json` desde TypeScript (ver abajo)                                          |
 | `pnpm --filter @repo/character-sheet gen`                                              | Regenera los campos de la hoja (TS, JSON Schema y `apps/api/character_sheet/fields.py`)                  |
@@ -76,7 +79,10 @@ Un test suelto:
    tablas d100 con su propio stream de RNG (`loot.py`).
 4. Paso 2 (`choices.py`): conjuros y dotes **por id entero**, de un `enum` armado desde la base con las tablas de
    clase SRD (`progression.py`). Si no hay nada que elegir, no se llama al modelo; si falla, se devuelve el personaje
-   sin conjuros.
+   sin conjuros. Antes de preguntar, `related_spells` embebe la historia (una llamada, tope 5 s) y lista primero los
+   conjuros más cercanos de cada casillero según `spell_embeddings`, con una línea de descripción; el `enum` no
+   cambia y cualquier falla deja el mensaje como sin RAG. Medido en 45 corridas: no hace las elecciones más temáticas
+   y alarga el mensaje ~65 %; apagarlo está pendiente de decisión (`docs/ai/embeddings-and-rag.md`).
 
 - `partial.py` emite snapshots completos (no deltas) solo con claves terminadas.
 - Política de reintentos: errores temporales una vez (middleware), JSON inválido un intento más, **rechazos nunca**;
@@ -90,8 +96,11 @@ Un test suelto:
 
 - `catalog/`: SRD (338 conjuros, 17 dotes), Forja y Herbolario desde `seeds/*.json`, cartas de usuario (tope 500 por
   tipo), comunidad y favoritos. Ids estables entre rebuilds del seed. El pipeline PDF SRD → seed está en
-  `scripts/srd/` (ver su README).
-- `characters/`: CRUD, links para compartir y «personajes parecidos» con embeddings (pgvector, 1536 dims).
+  `scripts/srd/` (ver su README). `catalog/embeddings.py`: vectores de los conjuros de la SRD (`spell_embeddings`,
+  sin índice HNSW; las cartas de usuario no se embeben).
+- `characters/`: CRUD, links para compartir y «personajes parecidos» con embeddings (`character_embeddings`, HNSW).
+- `embedder.py`: embedder común (`text-embedding-3-small`, siempre 1536 dims, misma `OPENAI_API_KEY`). Cada vector
+  guarda hash del texto y modelo: cambiar `EMBEDDING_MODEL` pide correr `db:embed`, no una migración.
 - `portraits/`: retratos con un grafo LangGraph (`graph.py`); backend `gemini` | `mai` | `mock` (`PORTRAITS_BACKEND`),
   cupo mensual aparte, imágenes en disco (`PORTRAIT_STORAGE_DIR`, solo dev) o Vercel Blob.
 - `observability.py`: trazas en LangSmith, apagadas salvo `LANGSMITH_TRACING` + clave.
@@ -118,7 +127,8 @@ Un test suelto:
 
 - `ci.yml`: turbo `lint check-types test build` sin la API + `uv run pytest` (sin base). `neon-preview.yml`: en PRs
   que tocan `apps/api/**`, branch `preview/pr-N`, migra y corre pytest contra él. `migrate-production.yml`: al
-  mergear migraciones o seeds, `alembic upgrade head` + seed en Neon `main`.
+  mergear migraciones, seeds o el código de embeddings, `alembic upgrade head` + seed + `scripts/embed.py` en Neon
+  `main` (el último paso se saltea si el environment `production` no tiene `OPENAI_API_KEY`).
 - Deploy por la integración de Git de Vercel (`compendios-web`, `compendios-api`), en paralelo con la migración:
   **toda migración tiene que ser expand/contract**. Las previews de la web llaman a la API de producción.
 - `main` protegida: solo PR con squash y checks verdes.

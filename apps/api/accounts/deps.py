@@ -1,12 +1,14 @@
 """Dependencia que cobra una generación del cupo diario antes de llamar al modelo.
 
-`POST /personajes/generar` la llama como función (`agents/routes.py`) para no cobrar un pedido con body inválido.
-Como dependencia sirve en rutas que gasten tokens sin body que validar:
+`POST /personajes/generar` **no** usa `GenerationQuotaDep`: llama a `require_generation_quota` como función en el
+handler (`agents/routes.py`), porque FastAPI resuelve las dependencias antes de validar el body y un 422 costaría una
+planilla. Como dependencia solo sirve en rutas que gasten tokens sin body que validar; hoy no la usa ninguna ruta,
+solo los tests de `tests/test_quota.py`. Un ejemplo (ruta hipotética):
 
-    @router.post("/generar")
-    def generate(body: CharacterRequest, quota: GenerationQuotaDep, session: SessionDep):
+    @router.post("/algo")
+    def generate(quota: GenerationQuotaDep, session: SessionDep):
         try:
-            payload = generate_character(body)
+            payload = generate_something()
         except GenerationFailed:
             quota.refund(session)   # el usuario no pierde cupo por un error nuestro
             raise HTTPException(502, ...)
