@@ -33,6 +33,8 @@ export const SEGMENTS = {
   arcana: { es: "arcana", en: "arcana", pt: "arcana" },
   feats: { es: "dotes", en: "feats", pt: "talentos" },
   bestiary: { es: "bestiario", en: "bestiary", pt: "bestiario" },
+  // Las criaturas del Bestiario después de la primera, que es la portada del tomo: `/bestiary/ashwalker`.
+  ashwalker: { es: "cenizo", en: "ashwalker", pt: "cinzento" },
   library: { es: "biblioteca", en: "library", pt: "biblioteca" },
   spells: { es: "conjuros", en: "spells", pt: "magias" },
   shared: { es: "compartido", en: "shared", pt: "compartilhado" },

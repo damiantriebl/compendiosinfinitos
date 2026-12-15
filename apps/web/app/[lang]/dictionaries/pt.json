@@ -104,6 +104,222 @@
     "comingSoonText": "Este tomo ainda está sendo escrito. Aqui você vai poder criar e guardar:",
     "back": "Voltar aos tomos"
   },
+  "bestiary": {
+    "lede": "Criaturas, espíritos e feras: uma por página, com sua prancha, suas tabelas e sua ficha.",
+    "indexLabel": "Criaturas do bestiário",
+    "pagerLabel": "Páginas do bestiário",
+    "previous": "Página anterior",
+    "next": "Próxima página",
+    "habitat": "Habitat",
+    "treasure": "Tesouro",
+    "statBlock": "Ficha de {name}",
+    "labels": {
+      "ac": "CA",
+      "hp": "PV",
+      "initiative": "Iniciativa",
+      "speed": "Deslocamento",
+      "abilities": "Atributos",
+      "mod": "mod",
+      "save": "salv",
+      "skills": "Perícias",
+      "resistances": "Resistências",
+      "immunities": "Imunidades",
+      "vulnerabilities": "Vulnerabilidades",
+      "senses": "Sentidos",
+      "languages": "Idiomas",
+      "cr": "ND",
+      "traits": "Traços",
+      "actions": "Ações",
+      "reactions": "Reações",
+      "legendary": "Ações Lendárias"
+    },
+    "creatures": {
+      "lamplighter": {
+        "name": "Faroleira",
+        "epithet": "Espírito que ilumina as encruzilhadas esquecidas",
+        "kind": "Espírito menor",
+        "habitat": "Caminhos, encruzilhadas",
+        "treasure": "Qualquer",
+        "plateAlt": "A Faroleira: mulher de capa esfarrapada que ergue uma lanterna acesa",
+        "lore": [
+          "Acende os lampiões das encruzilhadas de que ninguém mais se lembra. Quem segue a sua luz sempre chega, ainda que não aonde queria. Leva consigo o que o ofício pede: óleo, pavio, corda e uma capa que já atravessou invernos demais.",
+          "Ninguém as viu chegar nem partir. Quando uma encruzilhada deixa de ser usada, a sua faroleira fica: toda tarde acende um lampião que já não espera ninguém.",
+          "Não há duas com a mesma luz. Role na tabela Lampiões da faroleira, ou escolha um resultado, para decidir o que ela leva na mão."
+        ],
+        "tables": [
+          {
+            "title": "Lampiões da faroleira",
+            "die": "1d6",
+            "heading": "A faroleira leva…",
+            "rows": [
+              "Um lampião de lata amassado, com vidro verde.",
+              "Uma vela dentro de um crânio de pássaro.",
+              "Uma lanterna de navio que goteja água salgada.",
+              "Um frasco com vaga-lumes que nunca morrem.",
+              "Um lampião sem chama que ilumina mesmo assim.",
+              "Uma brasa na palma da mão."
+            ]
+          },
+          {
+            "title": "Preço do caminho",
+            "die": "1d8",
+            "heading": "Em troca de apontar o caminho ela pede…",
+            "rows": [
+              "Um frasco de óleo de lamparina.",
+              "Um pavio trançado por quem o entrega.",
+              "Uma história que ninguém mais ouviu.",
+              "O nome de uma encruzilhada esquecida.",
+              "Uma moeda mais velha que o viajante.",
+              "Um segredo dito em voz alta.",
+              "O último fósforo do grupo.",
+              "Nada: desta vez a mentira já foi dita."
+            ]
+          }
+        ],
+        "encounter": {
+          "title": "Tratos com a faroleira",
+          "text": "Não ataca se for cumprimentada pelo seu ofício. Aponta o caminho em troca de algo pequeno e nunca regateia; mente uma vez para cada viajante, e nunca avisa quando. Role na tabela Preço do caminho, ou escolha um resultado, para saber o que ela pede desta vez."
+        },
+        "quote": {
+          "text": "Não pergunte se o caminho é o certo. Pergunte a quem convém que você chegue.",
+          "source": "ditado de tropeiros"
+        },
+        "stat": {
+          "languages": [
+            "Comum",
+            "Silvestre"
+          ],
+          "resistances": [
+            "Fogo"
+          ],
+          "immunities": [],
+          "conditionImmunities": [
+            "Enfeitiçado"
+          ],
+          "traits": [
+            {
+              "name": "Luz que guia",
+              "desc": "O lampião emite luz plena em um raio de 6 m e penumbra por mais 6 m. Quem caminha dentro dessa luz não pode se perder por meios não mágicos."
+            },
+            {
+              "name": "Uma mentira por viajante",
+              "desc": "Na primeira vez que a faroleira mente para uma criatura, essa criatura tem Desvantagem no teste de Sabedoria (Intuição) para perceber."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Brasa do lampião",
+              "reach": "",
+              "desc": ""
+            },
+            {
+              "name": "Caminho torto (Recarga 5–6)",
+              "reach": "uma criatura a até 18 m",
+              "desc": "O alvo fica Enfeitiçado até o final do seu próximo turno e gasta o seu deslocamento seguindo a luz."
+            },
+            {
+              "name": "Apagar a luz (Ação Bônus)",
+              "reach": "",
+              "desc": "A faroleira apaga o seu lampião e fica Invisível até acendê-lo de novo, atacar ou terminar o seu próximo turno."
+            }
+          ]
+        }
+      },
+      "ashwalker": {
+        "name": "Cinzento",
+        "epithet": "Fera maior que atravessa as salinas sem deixar rastro",
+        "kind": "Fera maior",
+        "habitat": "Salinas, deserto",
+        "treasure": "Nenhum",
+        "plateAlt": "O Cinzento: fera enorme e sem olhos, de couro rachado, que fareja uma tigela de água junto a um marco de pedras",
+        "lore": [
+          "Caminha sobre o sal sem deixar rastro. Enxerga pelo tremor do chão, não pelos olhos: para ele, quem fica parado é parte da paisagem.",
+          "As caravanas deixam água doce nos marcos de pedra para que ele não as siga, e contam os marcos vazios como quem conta os dias.",
+          "Role na tabela Oferendas no marco, ou escolha um resultado, para saber o que o grupo encontra antes de vê-lo."
+        ],
+        "tables": [
+          {
+            "title": "Oferendas no marco",
+            "die": "1d6",
+            "heading": "Junto ao marco ficou…",
+            "rows": [
+              "Um odre de água doce, ainda cheio.",
+              "Um cântaro quebrado e pegadas que se afastam correndo.",
+              "Um animal esculpido em um bloco de sal.",
+              "Um mapa de poços desenhado com cinza.",
+              "Os arreios de uma mula, sem a mula.",
+              "Nada: alguém levou a água."
+            ]
+          },
+          {
+            "title": "Sinais no sal",
+            "die": "1d6",
+            "heading": "O grupo percebe…",
+            "rows": [
+              "O sal estala embora ninguém caminhe.",
+              "A água dos odres treme em círculos.",
+              "Um marco derrubado, sem marcas ao redor.",
+              "Pássaros que se recusam a pousar.",
+              "Um sulco largo que começa e termina no nada.",
+              "Silêncio: até o vento ficou parado."
+            ]
+          }
+        ],
+        "encounter": {
+          "title": "Antes de vê-lo",
+          "text": "O cinzento se anuncia muito antes de aparecer. Role na tabela Sinais no sal, ou escolha um resultado, quando o grupo entra no seu território. Se ninguém deixar água no próximo marco, o sinal se repete mais perto."
+        },
+        "quote": {
+          "text": "Deixe a água para ele. O que você poupa no odre, paga em mulas.",
+          "source": "ditado de caravaneiros"
+        },
+        "stat": {
+          "languages": [],
+          "resistances": [],
+          "immunities": [],
+          "conditionImmunities": [
+            "Cego"
+          ],
+          "traits": [
+            {
+              "name": "Passo sem rastro",
+              "desc": "O cinzento não deixa rastro sobre sal, areia nem cinza. Os testes para rastreá-lo têm Desvantagem."
+            },
+            {
+              "name": "Vê pelo tremor",
+              "desc": "O Sentido Sísmico do cinzento não detecta uma criatura que não tenha se movido desde o final do último turno dessa criatura."
+            },
+            {
+              "name": "Sede de água doce",
+              "desc": "Se houver pelo menos um odre de água doce à vista a até 18 m, o cinzento o bebe antes de atacar e perde a sua próxima ação."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Ataques Múltiplos",
+              "reach": "",
+              "desc": "O cinzento faz um ataque de Investida e um de Pisão."
+            },
+            {
+              "name": "Investida",
+              "reach": "alcance 3 m",
+              "desc": ""
+            },
+            {
+              "name": "Pisão",
+              "reach": "",
+              "desc": "Se o alvo for Grande ou menor, fica Caído."
+            },
+            {
+              "name": "Nuvem de sal (Recarga 5–6)",
+              "reach": "emanação de 6 m",
+              "desc": "Em uma falha, o alvo também fica Cego até o final do seu próximo turno."
+            }
+          ]
+        }
+      }
+    }
+  },
   "signIn": {
     "title": "Entrar",
     "description": "Entre na sua conta do compêndio para salvar e gerar personagens.",

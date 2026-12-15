@@ -66,6 +66,8 @@ export const TOMES: Tome[] = [
   },
   {
     id: "bestiary",
+    // Una criatura por página: `app/[lang]/bestiary/bestiary-page.tsx`.
+    hasOwnPage: true,
     icon: <BestiaryIcon />,
   },
 ];

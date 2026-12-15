@@ -104,6 +104,222 @@
     "comingSoonText": "This tome is still being written. Here you'll be able to create and save:",
     "back": "Back to the tomes"
   },
+  "bestiary": {
+    "lede": "Creatures, spirits and beasts: one per page, each with its plate, its tables and its stat block.",
+    "indexLabel": "Bestiary creatures",
+    "pagerLabel": "Bestiary pages",
+    "previous": "Previous page",
+    "next": "Next page",
+    "habitat": "Habitat",
+    "treasure": "Treasure",
+    "statBlock": "{name} stat block",
+    "labels": {
+      "ac": "AC",
+      "hp": "HP",
+      "initiative": "Initiative",
+      "speed": "Speed",
+      "abilities": "Abilities",
+      "mod": "mod",
+      "save": "save",
+      "skills": "Skills",
+      "resistances": "Resistances",
+      "immunities": "Immunities",
+      "vulnerabilities": "Vulnerabilities",
+      "senses": "Senses",
+      "languages": "Languages",
+      "cr": "CR",
+      "traits": "Traits",
+      "actions": "Actions",
+      "reactions": "Reactions",
+      "legendary": "Legendary Actions"
+    },
+    "creatures": {
+      "lamplighter": {
+        "name": "Lamplighter",
+        "epithet": "A spirit that lights the forgotten crossroads",
+        "kind": "Lesser spirit",
+        "habitat": "Roads, crossroads",
+        "treasure": "Any",
+        "plateAlt": "The Lamplighter: a woman in a tattered cloak holding a lit lantern aloft",
+        "lore": [
+          "She lights the lanterns at crossroads no one remembers anymore. Whoever follows her light always arrives, though not always where they meant to go. She carries what the trade asks for: oil, wick, rope and a cloak that has crossed too many winters.",
+          "No one has seen one arrive or leave. When a crossroads falls out of use, its lamplighter stays: every dusk she lights a lantern that waits for no one.",
+          "No two share the same light. Roll on the Lamplighter's Lanterns table, or choose a result, to decide what she holds."
+        ],
+        "tables": [
+          {
+            "title": "Lamplighter's Lanterns",
+            "die": "1d6",
+            "heading": "The lamplighter carries…",
+            "rows": [
+              "A dented tin lantern with green glass.",
+              "A candle inside a bird's skull.",
+              "A ship's lantern that drips salt water.",
+              "A jar of fireflies that never die.",
+              "A lantern with no flame that shines all the same.",
+              "An ember in the palm of her hand."
+            ]
+          },
+          {
+            "title": "Price of the Road",
+            "die": "1d8",
+            "heading": "In exchange for pointing the way she asks for…",
+            "rows": [
+              "A flask of lamp oil.",
+              "A wick braided by whoever hands it over.",
+              "A story no one else has heard.",
+              "The name of a forgotten crossroads.",
+              "A coin older than the traveler.",
+              "A secret spoken aloud.",
+              "The party's last match.",
+              "Nothing: this time the lie has already been told."
+            ]
+          }
+        ],
+        "encounter": {
+          "title": "Dealing with the Lamplighter",
+          "text": "She won't attack if greeted by her trade. She points the way in exchange for something small and never haggles; she lies once to every traveler, and never says when. Roll on the Price of the Road table, or choose a result, to learn what she asks for this time."
+        },
+        "quote": {
+          "text": "Don't ask whether the road is the right one. Ask who gains from your arriving.",
+          "source": "muleteers' saying"
+        },
+        "stat": {
+          "languages": [
+            "Common",
+            "Sylvan"
+          ],
+          "resistances": [
+            "Fire"
+          ],
+          "immunities": [],
+          "conditionImmunities": [
+            "Charmed"
+          ],
+          "traits": [
+            {
+              "name": "Guiding Light",
+              "desc": "The lantern sheds Bright Light in a 20-foot radius and Dim Light for an additional 20 feet. A creature walking within that light can't become lost by nonmagical means."
+            },
+            {
+              "name": "One Lie per Traveler",
+              "desc": "The first time the lamplighter lies to a creature, that creature has Disadvantage on the Wisdom (Insight) check to notice it."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Lantern Ember",
+              "reach": "",
+              "desc": ""
+            },
+            {
+              "name": "Crooked Road (Recharge 5–6)",
+              "reach": "one creature within 60 feet",
+              "desc": "The target has the Charmed condition until the end of its next turn and spends its movement following the light."
+            },
+            {
+              "name": "Snuff the Light (Bonus Action)",
+              "reach": "",
+              "desc": "The lamplighter snuffs her lantern and has the Invisible condition until she lights it again, attacks or ends her next turn."
+            }
+          ]
+        }
+      },
+      "ashwalker": {
+        "name": "Ashwalker",
+        "epithet": "A greater beast that crosses the salt flats without a trace",
+        "kind": "Greater beast",
+        "habitat": "Salt flats, desert",
+        "treasure": "None",
+        "plateAlt": "The Ashwalker: a huge eyeless beast with cracked hide sniffing at a bowl of water beside a cairn",
+        "lore": [
+          "It walks across the salt without leaving a trace. It sees through the trembling of the ground, not with its eyes: to it, whoever stands still is part of the landscape.",
+          "Caravans leave fresh water at the cairns so it won't follow them, and count the empty cairns the way one counts days.",
+          "Roll on the Offerings at the Cairn table, or choose a result, to learn what the party finds before they see it."
+        ],
+        "tables": [
+          {
+            "title": "Offerings at the Cairn",
+            "die": "1d6",
+            "heading": "Beside the cairn there is…",
+            "rows": [
+              "A skin of fresh water, still full.",
+              "A broken jug and tracks running away.",
+              "An animal carved from a block of salt.",
+              "A map of wells drawn in ash.",
+              "A mule's harness, without the mule.",
+              "Nothing: someone took the water."
+            ]
+          },
+          {
+            "title": "Signs in the Salt",
+            "die": "1d6",
+            "heading": "The party notices…",
+            "rows": [
+              "The salt crunches though no one is walking.",
+              "The water in the skins trembles in rings.",
+              "A toppled cairn with no marks around it.",
+              "Birds that refuse to land.",
+              "A wide furrow that begins and ends in nothing.",
+              "Silence: even the wind has gone still."
+            ]
+          }
+        ],
+        "encounter": {
+          "title": "Before You See It",
+          "text": "The ashwalker announces itself long before it appears. Roll on the Signs in the Salt table, or choose a result, when the party enters its territory. If no one leaves water at the next cairn, the sign repeats, closer."
+        },
+        "quote": {
+          "text": "Leave it the water. What you save in the skin you pay for in mules.",
+          "source": "caravan drivers' saying"
+        },
+        "stat": {
+          "languages": [],
+          "resistances": [],
+          "immunities": [],
+          "conditionImmunities": [
+            "Blinded"
+          ],
+          "traits": [
+            {
+              "name": "Traceless Step",
+              "desc": "The ashwalker leaves no tracks on salt, sand or ash. Checks made to track it have Disadvantage."
+            },
+            {
+              "name": "Sees by the Tremor",
+              "desc": "The ashwalker's Tremorsense can't detect a creature that hasn't moved since the end of that creature's last turn."
+            },
+            {
+              "name": "Thirst for Fresh Water",
+              "desc": "If at least one skin of fresh water is in sight within 60 feet, the ashwalker drinks it before attacking and loses its next action."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Multiattack",
+              "reach": "",
+              "desc": "The ashwalker makes one Ram attack and one Stomp attack."
+            },
+            {
+              "name": "Ram",
+              "reach": "reach 10 ft.",
+              "desc": ""
+            },
+            {
+              "name": "Stomp",
+              "reach": "",
+              "desc": "If the target is Large or smaller, it has the Prone condition."
+            },
+            {
+              "name": "Salt Cloud (Recharge 5–6)",
+              "reach": "20-foot Emanation",
+              "desc": "On a failed save, the target also has the Blinded condition until the end of its next turn."
+            }
+          ]
+        }
+      }
+    }
+  },
   "signIn": {
     "title": "Sign in",
     "description": "Sign in to your compendium account to save and generate characters.",
