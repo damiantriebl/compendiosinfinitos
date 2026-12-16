@@ -76,7 +76,8 @@
       "name": "Cenizo",
       "tag": "Bestia mayor, salinas",
       "description": "Camina sobre la sal sin dejar huella. Las caravanas le dejan agua dulce en los mojones para que no las siga.",
-      "note": "Ve por el temblor del suelo, no por los ojos. Quien se queda quieto es, para él, parte del paisaje."
+      "note": "Ve por el temblor del suelo, no por los ojos. Quien se queda quieto es, para él, parte del paisaje.",
+      "portraitAlt": "El Cenizo: una bestia enorme de piel agrietada como la sal, junto a un cuenco de agua y una pila de piedras"
     },
     "sample": {
       "caption": "Hoja de personaje",
@@ -117,9 +118,11 @@
     "plan": "Plan",
     "planNames": {
       "free": "gratuito",
-      "pro": "Pro"
+      "pro": "Pro",
+      "root": "sin límites"
     },
     "quota": "Planillas generadas hoy: {used} de {limit}. Te quedan {remaining}; el cupo se renueva en {hours} h.",
+    "quotaUnlimited": "Planillas generadas hoy: {used}. Tu cuenta no tiene tope de planillas ni de retratos.",
     "signedInAs": "Sesión iniciada como",
     "signOut": "Cerrar sesión",
     "back": "Volver al compendio"
@@ -130,10 +133,50 @@
     "lede": "Personajes de cualquier clase para tu mesa: describí a quién necesitás y el compendio completa su hoja. También podés llenarla a mano.",
     "blankSheet": "Hoja en blanco",
     "save": "Guardar",
+    "exportPdf": "Exportar PDF",
+    "spellDeck": {
+      "print": "Imprimir conjuros",
+      "preparing": "Preparando cartas…",
+      "none": "La hoja no tiene conjuros para imprimir.",
+      "loadFailed": "No se pudieron leer los conjuros. Probá de nuevo.",
+      "fileName": "Conjuros de {name}"
+    },
     "saving": "Guardando…",
     "saved": "Guardado en el compendio.",
     "viewInLibrary": "Ver en tu biblioteca",
+    "blankCantSave": "Escribí algo en la hoja para poder guardarla.",
+    "gender": {
+      "label": "Género",
+      "unset": "Sin definir",
+      "male": "Masculino",
+      "female": "Femenino",
+      "nonbinary": "No binario"
+    },
     "generateWithAi": "Generar con IA",
+    "portrait": {
+      "title": "Retrato",
+      "inviteTitle": "Tu personaje puede tener retrato",
+      "inviteBody": "Guardalo en tu biblioteca y vas a poder pedir una lámina ilustrada de cuerpo entero, dibujada a partir de su ficha.",
+      "illustrate": "Ilustrar personaje",
+      "cost": "Usa 1 retrato de tu cupo. Te quedan {remaining} de {limit} este mes.",
+      "fromSaved": "Se dibuja con la ficha guardada: guardá antes los cambios.",
+      "noQuota": "Ya usaste los {limit} retratos de este mes. El cupo se renueva el {date}.",
+      "drawing": "Dibujando el retrato… Tarda unos segundos. Podés salir de la ficha: al volver va a estar.",
+      "failed": "No se pudo dibujar el retrato. Podés probar de nuevo.",
+      "rejected": "El ilustrador rechazó la descripción. Cambiá la apariencia del personaje, guardá y probá de nuevo.",
+      "retry": "Probar de nuevo",
+      "alt": "Retrato de {name}",
+      "zoom": "Ver en grande",
+      "zoomIn": "Acercar",
+      "zoomOut": "Alejar",
+      "close": "Cerrar"
+    },
+    "similar": {
+      "title": "Personajes parecidos",
+      "lede": "Tus personajes y los que publicaron otros jugadores, del más parecido al menos.",
+      "mine": "Tuyo",
+      "published": "Publicado"
+    },
     "drawer": {
       "title": "Nuevo personaje",
       "description": "Contá a quién buscás. Lo que dejes en «Que lo decida la IA» se inventa.",
@@ -148,6 +191,36 @@
       "equipment": "Equipo",
       "backstory": "Historia",
       "extendedHint": "Con más equipo se tiran objetos mágicos, pociones y pergaminos. «Full equipado» o una historia «Larga» suman una tercera hoja.",
+      "scoring": "Puntuaciones",
+      "scoringHint": "Cómo se tiran las seis puntuaciones. La IA solo decide cuál va más alta, según la clase.",
+      "scoringHelp": "¿Cómo funciona?",
+      "scoringGuide": {
+        "title": "Cómo se generan las puntuaciones",
+        "description": "Los dados los tira el sistema, nunca la IA. La IA reparte los resultados según la clase: el más alto va a lo que más usa.",
+        "close": "Cerrar",
+        "rangeLabel": "Rango",
+        "whenLabel": "Conviene",
+        "methods": {
+          "standard": {
+            "how": "Se tiran 4d6 seis veces y en cada tirada se descarta el dado más bajo. La gente común (un herrero, una posadera) tira 3d6 sin descartar.",
+            "range": "De 3 a 18, con buena y mala suerte.",
+            "when": "El método clásico del libro, con todo el azar."
+          },
+          "heroic": {
+            "how": "Se tiran 7 grupos de 4d6. Cada 1 se vuelve a tirar y en cada grupo se descarta el dado más bajo. Al final se descarta el grupo más bajo y quedan seis.",
+            "range": "De 6 a 18, casi siempre por encima de lo común.",
+            "when": "Campañas épicas o mesas que quieren héroes desde el nivel 1."
+          },
+          "points": {
+            "how": "Cada puntuación arranca en 8 y hay 27 puntos para subirlas hasta 15; cuanto más alta, más cuesta subirla. La IA los reparte según la clase y después los podés redistribuir desde la hoja.",
+            "range": "De 8 a 15, sin azar.",
+            "when": "Mesas que prefieren personajes parejos entre sí."
+          }
+        },
+        "costTitle": "Costo de cada puntuación",
+        "costScore": "Puntuación",
+        "costPoints": "Puntos"
+      },
       "tone": "Tono",
       "toneHint": "Elegí hasta 3 tonos para combinarlos, o ninguno y que lo decida la IA.",
       "submit": "Generar personaje",
@@ -159,7 +232,10 @@
       },
       "trialNotice": "Cada personaje generado usa una planilla de tu cupo diario.",
       "quota": "Te quedan {remaining} de {limit} planillas hoy.",
-      "invalidSheet": "La ficha generada no es válida. Probá de nuevo."
+      "invalidSheet": "La ficha generada no es válida. Probá de nuevo.",
+      "signInTitle": "Iniciá sesión para generar personajes",
+      "signInText": "Cada personaje generado usa una planilla de tu cupo diario, y el cupo va con tu cuenta. La hoja se puede llenar a mano sin ingresar.",
+      "signIn": "Iniciar sesión"
     },
     "options": {
       "setting": {
@@ -193,6 +269,11 @@
         "medium": "Mediana",
         "long": "Larga"
       },
+      "scoring": {
+        "standard": "Estándar",
+        "heroic": "Heroico",
+        "points": "Por puntos"
+      },
       "tone": {
         "everyday": "Cotidiano",
         "quaint": "Pintoresco",
@@ -207,6 +288,25 @@
         "gritty": "Crudo",
         "warm": "Entrañable"
       }
+    },
+    "pointBuy": {
+      "trigger": "Compra de puntos · {spent}/{budget}",
+      "modified": "Compra de puntos · modificada",
+      "title": "Compra de puntos",
+      "description": "Redistribuí los 27 puntos. Cada puntuación va de 8 a 15, y subir cuesta más cuanto más alta.",
+      "remaining": "Puntos restantes",
+      "ability": "Atributo",
+      "score": "Puntuación",
+      "modifier": "Mod.",
+      "cost": "Costo",
+      "increase": "Subir {ability}",
+      "decrease": "Bajar {ability}",
+      "invalid": "Estas puntuaciones ya no entran en la compra de puntos: alguna quedó fuera de 8–15 o se pasan de 27 puntos. Empezá de nuevo con todo en 8.",
+      "reset": "Deshacer cambios",
+      "allEight": "Todo en 8",
+      "apply": "Aplicar",
+      "cancel": "Cancelar",
+      "close": "Cerrar"
     }
   },
   "library": {
@@ -233,6 +333,10 @@
     "copied": "Link copiado.",
     "shareHint": "Quien tenga este link ve la hoja, pero no puede editarla.",
     "shareLink": "Link para compartir",
+    "published": "Publicado",
+    "publish": "Publicar",
+    "unpublish": "Despublicar",
+    "publishHint": "Publicado: aparece en los «personajes parecidos» de otros usuarios, que lo abren por su link.",
     "delete": "Eliminar",
     "confirmDelete": "¿Eliminar «{name}»? No se puede deshacer.",
     "confirm": "Sí, eliminar",

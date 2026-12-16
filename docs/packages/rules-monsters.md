@@ -1,0 +1,244 @@
+---
+title: "Monstruos y criaturas: creature.ts y monster.ts"
+sidebar_label: Monstruos y criaturas
+sidebar_position: 5
+description: La base común Creature (puntuaciones, skills, saving throws, valores fijados y versión del payload) y Monster, que arma el bloque de estadísticas de un monstruo en tres idiomas.
+---
+
+`creature.ts` define `Creature`, la clase abstracta que comparten personajes y monstruos: puntuaciones, skills con
+proficiency y expertise, saving throws, iniciativa, percepción pasiva, valores fijados (`over`) y la versión del
+payload. `monster.ts` define `Monster`, que lee el payload compacto de un monstruo y arma su bloque de estadísticas
+en español, inglés o portugués. El motor de monstruos está completo y probado, pero **todavía no lo usa ninguna
+pantalla ni ninguna ruta**.
+
+## Cómo se usa
+
+```ts
+import { Monster } from "@repo/rules";
+
+const cenizo = Monster.fromPayload({
+  name: "Cenizo", size: "L", type: "Monstruosidad", align: "N", cr: "5",
+  ac: 15, ac_note: "armadura natural", hd: 10,
+  abilities: { STR: 19, DEX: 12, CON: 16, INT: 4, WIS: 14, CHA: 6 },
+  prof: ["PER", "STE"], senses: { tremorsense: 18 }, speed: { walk: 12, burrow: 6 },
+  actions: [
+    { name: "Multiataque", desc: "Hace dos ataques de Pisotón." },
+    { name: "Pisotón", dice: "2d8", dmg: "bludgeoning" },
+  ],
+});
+const block = cenizo.toStatBlock();
+block.line;   // "Grande monstruosidad, neutral"
+block.hp;     // "85 (10d10 + 30)"
+block.senses; // "Sentido sísmico 18 m, Percepción pasiva 15"
+block.actions[1].text;
+// "Ataque cuerpo a cuerpo: +7, alcance 1,5 m. Impacto: 13 (2d8 + 4) de daño contundente."
+```
+
+(Es el monstruo de `rules.test.ts`.)
+
+## El flujo
+
+```mermaid
+flowchart LR
+  raw["JSON compacto (MonsterPayload)"] --> from["Monster.fromPayload"]
+  from --> base["Creature.readBase: v, over, abilities, prof, expertise, saves"]
+  from --> own["size, type, cr, ac, hd, speed, senses, actions…"]
+  base --> m["Monster"]
+  own --> m
+  m --> block["toStatBlock(locale)"]
+  m --> json["toJSON()"]
+```
+
+1. `Monster.fromPayload(raw)` → `asObject` (acepta objeto o string JSON) y `Creature.readBase` para lo común.
+2. Lee lo propio: `readSize` (si no lo reconoce, `M` con aviso), `readCr` (acepta `0.25` como `"1/4"`; si no es un
+   valor de `CHALLENGE_RATINGS`, `"0"` con aviso), `readType` (id de `CREATURE_TYPES` o nombre en cualquier idioma; si
+   no, el texto tal cual con aviso), velocidades y sentidos (enteros de 0 a 300, en metros; caminar arranca en 9),
+   listas de idiomas y resistencias, rasgos y acciones.
+3. Las reglas son getters: `proficiencyBonus` y `xp` salen del valor de desafío; `hitDie`, del tamaño; `hp`, de la
+   cantidad de dados y el modificador de CON.
+4. `toStatBlock(locale)` arma el `MonsterStatBlock`: todo string, todo calculado, con distancias en pies («ft.») en
+   inglés y en metros en español y portugués.
+5. `toJSON()` devuelve el payload compacto, sin claves en `undefined`, estable en ida y vuelta.
+
+## `creature.ts`: la base común
+
+`Creature` es abstracta: las subclases definen `proficiencyBonus` (personajes: por nivel; monstruos: por valor de
+desafío), `saveProficiencies` y `toJSON`. El constructor es `protected`.
+
+| Miembro | Qué hace |
+| --- | --- |
+| `abilities`, `proficiencies`, `expertise`, `extraSaves`, `overrides`, `warnings` | Lo leído del payload, `readonly` |
+| `Creature.modifier(score)` | `floor((score - 10) / 2)` |
+| `mod(a)`, `save(a)` | Modificador y saving throw (con proficiency bonus si `a` está en `saveProficiencies`) |
+| `skillValue(s)` | Modificador + proficiency bonus × 0, 1 o 2 (sin nada, con proficiency, con expertise) |
+| `initiative` | `over.init` o el modificador de DEX |
+| `passivePerception` | `over.pp` o `10 + skillValue("PER")` |
+| `skillsAsText(locale)` | «Percepción +5, Sigilo +4»: solo las que tienen proficiency, en orden alfabético del idioma |
+| `basePayload()` | La parte común de `toJSON`: `v`, `abilities` y, si hay, `prof`, `expertise`, `saves` y `over` |
+| `Creature.readBase(o, warnings)` | La lectura común de los `fromPayload` |
+
+Una skill en `expertise` sin proficiency se corrige en el constructor: se agrega la proficiency y se avisa.
+
+`readBase` acepta las claves cortas viejas `ab` (por `abilities`) y `exp` (por `expertise`), por si el modelo las
+emite. Las puntuaciones son obligatorias: sin ellas, `PayloadError`.
+
+### `CreaturePayload`
+
+Lo que comparten los dos payloads. Nada calculado, salvo lo que se fije en `over`.
+
+| Clave | Tipo | Significado |
+| --- | --- | --- |
+| `v` | `number` | Versión del formato (`PAYLOAD_VERSION`) |
+| `abilities` | `Record<Ability, number>` | Puntuaciones por acrónimo, 1–30. Obligatorias |
+| `prof` | `Skill[]` | Skills con proficiency: `["ATH", "PER"]` |
+| `expertise` | `Skill[]` | Skills con expertise (implican proficiency) |
+| `saves` | `Ability[]` | Monstruos: todas sus saving throws con proficiency. Personajes: solo las que se suman a las de la clase |
+| `over` | `Overrides` | Valores fijados a mano |
+
+### `PAYLOAD_VERSION`
+
+`PAYLOAD_VERSION = 1` viaja como `v`. Sube cuando el formato cambia de forma incompatible. Un payload con otra versión
+se lee igual, como versión 1, con aviso (`v: versión 2 distinta de la 1; se lee como 1.`). El esquema la fija con
+`const` ([JSON Schema](./rules-schema.md)).
+
+### Valores fijados (`over`)
+
+`OVERRIDE_KEYS = ["ac", "hp", "init", "pp", "speed"]`. Si vienen, ganan sobre el cálculo: un objeto mágico, una dote o
+un rasgo raro que la regla general no cubre.
+
+| Clave | Límites al normalizar |
+| --- | --- |
+| `ac` | 1–40 |
+| `hp` | 1–9999 |
+| `init` | −10–30 |
+| `pp` | 1–50 |
+| `speed` | 0–300 (metros) |
+
+Un valor fuera de rango se acota con aviso. Una clave que no está en la lista se ignora con aviso
+(`over: «str» no se puede fijar; se ignora.`).
+
+`Creature` aplica `init` y `pp`. `Character` aplica además `ac`, `hp` y `speed`. `Monster` aplica `hp` (el promedio
+de PG); su CA viaja siempre en `ac`, fuera de `over`.
+
+## `monster.ts`: el bloque de estadísticas
+
+### `MonsterPayload`
+
+Además de lo común:
+
+| Clave | Significado |
+| --- | --- |
+| `name`, `size`, `type`, `tag` | Nombre, tamaño (`SIZES`), tipo (`CREATURE_TYPES` o texto homebrew) y etiqueta entre paréntesis («Elfo») |
+| `align` | Alineamiento; si falta, `U` (sin alineamiento) |
+| `cr` | Valor de desafío: `"1/4"`, `"5"` |
+| `ac`, `ac_note` | La CA y su nota («armadura natural»). La CA de un monstruo no se deduce: viaja |
+| `hd` | Cantidad de dados de golpe; el dado sale del tamaño |
+| `speed`, `senses` | Metros por tipo de movimiento (`walk`, `fly`, `swim`, `climb`, `burrow`) y por sentido (`darkvision`, `blindsight`, `truesight`, `tremorsense`) |
+| `langs`, `res`, `imm`, `vuln`, `cond_imm` | Listas de texto libre |
+| `traits`, `reactions`, `legendary` | `{ name, desc? }` |
+| `actions` | `ActionPayload[]` (ver abajo) |
+| `desc` | Descripción |
+
+### Acciones
+
+Una `ActionPayload` es de tres tipos según lo que traiga:
+
+- **Ataque** (con `dice`): bonificador = modificador + proficiency bonus, o `hit` si viene. La ability es `ability`, o
+  STR cuerpo a cuerpo y DEX a distancia (`kind: "ranged"`). El daño es el promedio de los dados más el modificador. El
+  alcance por defecto es 1,5 m cuerpo a cuerpo y 24/96 m a distancia.
+- **Salvación** (con `save`): la CD es `save.dc`, o `8 + proficiency bonus + modificador de save.from` (por defecto, la
+  ability más alta). El daño no suma modificador; `half: true` agrega «Éxito: mitad de daño.».
+- **Texto** (sin ninguno): se muestra el `desc` (Multiataque).
+
+```text
+Tirada de salvación de Destreza: CD 14, cono de 9 m. Fallo: 21 (6d6) de daño fuego. Éxito: mitad de daño.
+```
+
+### Reglas
+
+| Getter o método | Regla |
+| --- | --- |
+| `proficiencyBonus`, `xp` | De `CHALLENGE_RATINGS[cr]` |
+| `saveProficiencies` | Solo las del payload (`saves`) |
+| `hitDie` | `SIZES[size].hitDie` (Diminuto d4 … Gargantuesco d20) |
+| `hp` | `{ average, formula }`: `max(1, promedio(hd × dado) + hd × mod(CON))` o `over.hp`; fórmula «10d10 + 30» |
+| `saveDc(save)` | La fijada o la calculada |
+| `resolveAction(a, locale)` | El texto de una acción en el idioma |
+| `typeName(locale)` | El tipo en el idioma, o el texto homebrew |
+
+### `toStatBlock(locale)`
+
+Devuelve `MonsterStatBlock` con `name`, `line` («Grande monstruosidad, neutral»), `ac`, `hp`, `initiative`
+(«+1 (11)»), `speed`, `abilities` (puntuación, modificador y saving throw de cada una), `skills`, `senses` (siempre con
+la percepción pasiva), `languages` («—» si no hay), `resistances`, `immunities` (incluye las de condiciones),
+`vulnerabilities`, `cr` («5 (PX 1800; BC +3)», con el separador de miles de `formatNumber`), `traits`, `actions`, `reactions`, `legendary` y `description`.
+
+En inglés el tipo y el alineamiento van con mayúscula, como en la SRD; en español y portugués, en minúscula. En
+portugués los tipos de daño que son sustantivos llevan «de» («dano de fogo», pero «dano contundente»).
+
+## Por qué así
+
+### Una clase base común
+
+- **Por qué:** las reglas de abilities, skills, saving throws, iniciativa y percepción pasiva son las mismas para un
+  personaje y un monstruo. Lo único que cambia es de dónde sale el proficiency bonus.
+- **Qué se descartó:** dos implementaciones separadas.
+- **Consecuencia o costo:** `readBase` y `basePayload` tienen que servir a los dos payloads. Un cambio ahí cambia los
+  dos esquemas.
+
+### `over` en vez de números en el payload
+
+- **Por qué:** todo lo calculable se calcula, pero a veces el cálculo normal no alcanza (un anillo de protección, una
+  dote). `over` lo deja explícito como excepción (`af32160`).
+- **Qué se descartó:** que el payload traiga la CA o los PG siempre. El modelo podría equivocarse al sumar, y un
+  cambio de reglas no se propagaría a las fichas guardadas.
+- **Consecuencia o costo:** `fromSheetValues` no lee `over` de la hoja ([Personajes](./rules-character.md#fromsheetvalues)):
+  lo fijado se pierde al guardar desde la hoja.
+
+### La CA del monstruo viaja
+
+- **Por qué:** un monstruo tiene armadura natural; no hay de dónde deducir su CA.
+- **Qué se descartó:** calcularla desde una armadura, como en los personajes.
+- **Consecuencia o costo:** `over.ac` no hace nada en un monstruo.
+
+### El bloque de estadísticas en el idioma pedido
+
+- **Por qué:** el payload guarda ids y metros; el bloque se escribe al mostrarlo, con los textos fijos de la SRD en
+  cada idioma (`TEXT`, `savingThrow`, `damagePhrase`).
+- **Qué se descartó:** que el modelo escriba el bloque ya formateado.
+- **Consecuencia o costo:** lo que viaja como texto libre (nombre, rasgos, idiomas, resistencias, `reach`, `desc`) se
+  muestra tal cual, sin traducir.
+
+## Estado
+
+- El **Bestiario** de la web (`apps/web/app/[lang]/bestiary/page.tsx`) todavía es un `TomePage` genérico: no usa
+  `Monster`.
+- La API no usa `monster.schema.json` en ninguna ruta: `payloads.validation_errors` solo se llama con `"character"`.
+- `Monster` solo se ejercita en `rules.test.ts` e `i18n.test.ts`.
+
+## Qué se hizo
+
+- `9966aac`: identificadores en inglés y multiclase; desde ahí la base común vive en `creature.ts` y los monstruos en
+  `monster.ts`.
+- `af32160`: payload v1 con `over`, `hit` en ataques, `dc` en acciones con salvación y `traits` como `{ name, desc? }`.
+- `a273599`: bloque de estadísticas en español, inglés y portugués.
+- `7264417`: tipos de criatura como tabla (`CREATURE_TYPES`).
+
+## Trampas
+
+- **Cambiar `OVERRIDE_KEYS`** cambia el esquema de los dos payloads: hay que regenerar
+  ([JSON Schema](./rules-schema.md)).
+- **Subir `PAYLOAD_VERSION`** sin migrar: los payloads guardados con `v: 1` dejan de validar contra el `const` del
+  esquema.
+- **Cambiar `SPEEDS` o `SENSES`**: `schema.ts` los usa para las claves de `speed` y `senses`, y `Character` usa
+  `SENSES.darkvision` en los rasgos de especie de la hoja.
+- Los tests `stat block with computed attacks`, `monster save actions…` y los tres de `i18n: monster stat block`
+  fijan los textos exactos del bloque.
+
+## Archivos
+
+| Archivo | Rol |
+| --- | --- |
+| `packages/rules/src/creature.ts` | `Creature`, `CreaturePayload`, `PAYLOAD_VERSION`, `OVERRIDE_KEYS` |
+| `packages/rules/src/monster.ts` | `Monster`, `MonsterPayload`, `MonsterStatBlock`, `SPEEDS`, `SENSES` |
+| `apps/api/schemas/monster.schema.json` | Esquema generado (sin uso en la API todavía) |

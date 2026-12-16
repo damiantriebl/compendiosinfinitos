@@ -471,8 +471,51 @@
   cursor: auto;
 }
 
-.sheet-markdown__view > :first-child {
+.sheet-markdown__view > :first-child,
+.sheet-markdown__gap + * {
   margin-top: 0;
+}
+
+/*
+ * El recuadro (el retrato del personaje): 2:3, arriba a la derecha, sobre el texto. Lo llena lo que ponga quien monta
+ * la hoja. `--sheet-inset-width` es su ancho; `--sheet-inset-gap`, el aire entre el recuadro y el texto.
+ */
+.sheet-markdown {
+  --sheet-inset-width: calc(190 * var(--sheet-pt));
+  --sheet-inset-gap: calc(9 * var(--sheet-pt));
+}
+
+/* El recuadro acompaña el desplazamiento de la vista: lo que sale de la caja no se ve. */
+.sheet-markdown--inset {
+  overflow: hidden;
+}
+
+.sheet-markdown__inset {
+  position: absolute;
+  top: calc(1.5 * var(--sheet-pt));
+  right: calc(2 * var(--sheet-pt));
+  z-index: 1;
+  width: var(--sheet-inset-width);
+  aspect-ratio: 2 / 3;
+  pointer-events: auto;
+}
+
+.sheet-markdown__inset > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* El hueco que el recuadro le saca a la vista formateada: flota a la derecha y el texto lo rodea. */
+.sheet-markdown__gap {
+  float: right;
+  width: calc(var(--sheet-inset-width) + var(--sheet-inset-gap));
+  height: calc(var(--sheet-inset-width) * 1.5 + var(--sheet-inset-gap) * 0.6);
+}
+
+/* Editando no hay texto que rodee nada: el textarea queda a la izquierda del recuadro. */
+.sheet-markdown--inset > textarea.sheet-area__text {
+  width: calc(100% - var(--sheet-inset-width) - var(--sheet-inset-gap) - 2 * var(--sheet-pt));
 }
 
 .sheet-markdown__view p,

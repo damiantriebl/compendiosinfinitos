@@ -14,7 +14,7 @@
  * SelectField; nada llega a la hoja hasta «Listo». Esc, «Cancelar» o un clic afuera lo cierran sin cambios.
  */
 import { translate, type Locale, type Localized } from "@repo/i18n";
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type RefObject } from "react";
 import { pt } from "../../measurements";
 import { ComboField } from "../../primitives/combo-field";
 import { fontSize, joinClasses, positionStyle } from "../../primitives/controls-common";
@@ -354,7 +354,8 @@ function ClassDialog({
   subclassOptions: (className: string) => readonly string[];
   onApply: (rows: ClassRow[]) => void;
   onCancel: () => void;
-  anchor: HTMLElement | null;
+  /** El campo Clase: va la ref, no el nodo, porque se lee al hacer clic y no durante el render. */
+  anchor: RefObject<HTMLElement | null>;
 }) {
   const { values, setValue } = useSheet();
   const locale = useSheetLocale();
@@ -374,7 +375,7 @@ function ClassDialog({
   useEffect(() => {
     const onDown = (e: MouseEvent) => {
       const target = e.target as Node;
-      if (dialog.current?.contains(target) || anchor?.contains(target)) return;
+      if (dialog.current?.contains(target) || anchor.current?.contains(target)) return;
       onCancel();
     };
     document.addEventListener("mousedown", onDown);
@@ -512,7 +513,7 @@ export function ClassField({ field, ariaLabel, size = 8.5 }: { field: Field; ari
               subclassOptions={subclassOptions}
               onApply={apply}
               onCancel={close}
-              anchor={input.current}
+              anchor={input}
             />
           </SheetProvider>
         </div>

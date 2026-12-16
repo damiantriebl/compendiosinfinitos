@@ -80,7 +80,7 @@ async function savedPayload(page: Page): Promise<Record<string, unknown>> {
 /** Guarda la hoja con `name` y la vuelve a abrir desde la biblioteca. Devuelve la URL del personaje. */
 async function saveAndReopen(page: Page, name: string): Promise<string> {
   await page.locator('[name="name"]').fill(name);
-  await page.getByRole("button", { name: "Guardar", exact: true }).click();
+  await page.getByRole("button", { name: "Guardar", exact: true }).first().click();
   await expect(page.getByRole("status").filter({ hasText: "Guardado en el compendio." })).toBeVisible(SAVED);
   await page.getByRole("link", { name: "Ver en tu biblioteca" }).click();
   await page.getByRole("listitem").filter({ hasText: name }).getByRole("link", { name: "Abrir" }).click();

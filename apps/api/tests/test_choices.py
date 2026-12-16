@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import time
 from pathlib import Path
 
 import pytest
@@ -9,7 +10,16 @@ from langchain_core.language_models.fake_chat_models import FakeListChatModel
 
 import agents.choices
 from agents.character import CharacterRequest
-from agents.choices import add_choices, build_choices_agent, build_slots, choices_schema, class_levels, pick
+from agents.choices import (
+    add_choices,
+    build_choices_agent,
+    build_choices_message,
+    build_slots,
+    choices_schema,
+    class_levels,
+    pick,
+    spell_summary,
+)
 from catalog.models import Feat, Spell
 from payloads import validation_errors
 
@@ -17,14 +27,15 @@ SEEDS = Path(__file__).parents[1] / "seeds"
 FEATS = [Feat(**row) for row in json.loads((SEEDS / "feats.json").read_text(encoding="utf-8"))]
 
 
-# Catálogo sintético: el del seed es tan chico que casi todo se toma entero sin preguntar.
-LEVELS = [0] * 6 + [1] * 5 + [2] * 5 + [3] * 5
+# Catálogo sintético: el del seed es tan chico que casi todo se toma entero sin preguntar. Un mago de nivel 5 ve 25
+# conjuros con nivel: más que `RELATED_SPELLS`, para que su casillero tenga afines.
+LEVELS = [0] * 6 + [1] * 10 + [2] * 10 + [3] * 5
 
 
 def spells_of(class_id: str) -> list[Spell]:
     return [
-        Spell(id=100 + i, level=level, school="evocation", names={"es": f"Conjuro {i}"}, descriptions={},
-              casting_time={}, range={})
+        Spell(id=100 + i, level=level, school="evocation", names={"es": f"Conjuro {i}"},
+              descriptions={"es": f"Descripción {i}. Más texto."}, casting_time={}, range={})
         for i, level in enumerate(LEVELS)
     ]
 
@@ -68,6 +79,18 @@ def candidates(monkeypatch):
         return {class_id: spells_of(class_id) for class_id in class_ids}, FEATS
 
     monkeypatch.setattr(agents.choices, "load_candidates", load)
+
+
+@pytest.fixture(autouse=True)
+def no_embedder(monkeypatch):
+    # Con `OPENAI_API_KEY` en el `.env`, `get_embedder` devolvería el de OpenAI: ningún test lo llama.
+    monkeypatch.setattr(agents.choices, "get_embedder", lambda: None)
+
+
+def use_embedder(monkeypatch, embedder, rank=lambda session, query, ids: list(reversed(ids))):
+    """Activa la búsqueda por vectores con `embedder` y un ranking sin base (por defecto, los ids al revés)."""
+    monkeypatch.setattr(agents.choices, "get_embedder", lambda: embedder)
+    monkeypatch.setattr(agents.choices, "rank_spells", rank)
 
 
 def run(data: dict, agent=None, **request) -> dict:
@@ -185,3 +208,130 @@ def test_nothing_to_choose_skips_the_model():
 def test_missing_response_raises():
     with pytest.raises(RuntimeError):
         run(payload(), FakeAgent(None))
+
+
+# Conjuros afines a la historia (RAG): mismo `enum`, otro orden en el mensaje.
+
+
+def test_message_without_related_is_unchanged():
+    data = payload()
+    slots = list(slots_for(data)[1].values())
+    before = build_choices_message(data, slots)
+    assert build_choices_message(data, slots, related={}, summaries={}) == before
+    assert "Afines a la historia" not in before
+
+
+def test_related_come_first_with_summary_and_the_rest_by_name():
+    data = payload()
+    slots = slots_for(data)[1]
+    message = build_choices_message(
+        data, list(slots.values()), related={"spells_wizard": [117, 112]}, summaries={117: "Descripción 17.", 112: ""}
+    )
+    block = message.split("spells_wizard — Conjuros de mago (elegí 9):\n", 1)[1]
+    assert block.startswith("Afines a la historia:\n117:Conjuro 17(2) — Descripción 17.\n112:Conjuro 12(1)\nOtros: 106:Conjuro 6(1) ")
+    others = block.split("Otros: ", 1)[1]
+    assert "117:" not in others and "112:" not in others
+    # El casillero de trucos, sin afines, sale como siempre.
+    assert build_choices_message(data, [slots["cantrips_wizard"]]) in message
+
+
+def test_schema_enum_does_not_change_with_related(monkeypatch, embedder):
+    data = payload()
+    _, slots = slots_for(data)
+    chosen = {key: option_ids(slot)[: slot.count] for key, slot in slots.items()}
+    plain, related = FakeAgent(chosen), FakeAgent(chosen)
+    run(data, plain)
+    use_embedder(monkeypatch, embedder)
+    run(data, related)
+    assert "Afines a la historia" not in plain.messages[0]
+    assert "Afines a la historia" in related.messages[0]
+    # `choices_schema` sale de los casilleros, que no dependen de los vectores.
+    assert choices_schema(list(slots.values())) == choices_schema(list(slots_for(data)[1].values()))
+
+
+def test_add_choices_uses_one_embedding_for_every_spell_slot(monkeypatch, embedder):
+    data = {k: v for k, v in payload().items() if k != "lvl"} | {
+        "cls": [{"id": "wizard", "lvl": 5}, {"id": "cleric", "lvl": 5}]
+    }
+    _, slots = slots_for(data)
+    assert {"cantrips_wizard", "spells_wizard", "cantrips_cleric", "spells_cleric"} <= set(slots)
+    use_embedder(monkeypatch, embedder)
+    agent = FakeAgent({key: option_ids(slot)[: slot.count] for key, slot in slots.items()})
+    run(data, agent)
+    assert len(embedder.calls) == 1
+    assert agent.messages[0].count("Afines a la historia:") == 4
+
+
+def test_related_are_capped_per_slot(monkeypatch, embedder):
+    use_embedder(monkeypatch, embedder)
+    agent = FakeAgent({})
+    run(payload(), agent)
+    block = agent.messages[0].split("spells_wizard — ", 1)[1]
+    related = block.split("Afines a la historia:\n", 1)[1].split("\nOtros:", 1)[0].splitlines()
+    assert len(related) == agents.choices.RELATED_SPELLS
+    # El orden es el del ranking (acá, los ids al revés): el último conjuro del casillero va primero.
+    assert related[0].startswith("130:Conjuro 30(3) — Descripción 30.")
+
+
+def test_no_embedding_when_the_sheet_already_has_spells(monkeypatch, embedder):
+    use_embedder(monkeypatch, embedder)
+    run(payload(), FakeAgent({}), sheet={"cantrips_and_spells.0.name": "x"})
+    assert embedder.calls == []
+
+
+def test_no_embedding_without_spell_slots(monkeypatch, embedder):
+    use_embedder(monkeypatch, embedder)
+    run(payload(cls="rogue", lvl=1, species="human", bg="soldier"), FakeAgent({"origin": [1]}))
+    assert embedder.calls == []
+
+
+class SlowEmbedder:
+    model = "slow"
+
+    def embed(self, texts):
+        time.sleep(0.5)
+        return [[0.0] * 3 for _ in texts]
+
+
+class BrokenEmbedder:
+    model = "broken"
+
+    def embed(self, texts):
+        raise RuntimeError("OpenAI caído")
+
+
+@pytest.mark.parametrize("broken", [SlowEmbedder(), BrokenEmbedder()], ids=["slow", "error"])
+def test_slow_or_failing_embedder_falls_back_to_the_plain_message(monkeypatch, broken):
+    monkeypatch.setattr(agents.choices, "RELATED_TIMEOUT_SECONDS", 0.05)
+    data = payload()
+    _, slots = slots_for(data)
+    chosen = {key: option_ids(slot)[: slot.count] for key, slot in slots.items()}
+    use_embedder(monkeypatch, broken)
+    agent = FakeAgent(chosen)
+    result = run(data, agent)
+    assert agent.messages[0] == build_choices_message(data, list(slots.values()))
+    assert result["spells"]
+
+
+def test_failing_ranking_falls_back_to_the_plain_message(monkeypatch, embedder):
+    def broken(session, query, ids):
+        raise RuntimeError("sin base")
+
+    data = payload()
+    _, slots = slots_for(data)
+    use_embedder(monkeypatch, embedder, rank=broken)
+    agent = FakeAgent({key: option_ids(slot)[: slot.count] for key, slot in slots.items()})
+    run(data, agent)
+    assert agent.messages[0] == build_choices_message(data, list(slots.values()))
+
+
+def test_spell_summary():
+    def spell(**descriptions):
+        return Spell(id=1, level=1, school="evocation", names={}, descriptions=descriptions, casting_time={}, range={})
+
+    assert spell_summary(spell(es="Primera oración. Segunda."), "es") == "Primera oración."
+    assert spell_summary(spell(en="A bolt of light. More."), "es") == "A bolt of light."
+    assert spell_summary(spell(es="Con\nsalto de línea. Otra."), "es") == "Con salto de línea."
+    assert spell_summary(spell(), "es") == ""
+    long = spell_summary(spell(es="a" * 300), "es")
+    assert len(long) == agents.choices.SUMMARY_LIMIT and long.endswith("…")

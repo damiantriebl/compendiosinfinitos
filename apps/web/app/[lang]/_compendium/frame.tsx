@@ -6,9 +6,8 @@ import Link from "next/link";
 import { getDictionary, getLocale } from "../dictionaries";
 import { AccountLink } from "./account-link";
 import { Waves } from "./decorations";
-import { HeaderBar } from "./header-bar";
 import { LanguageSwitcher } from "./language-switcher";
-import { LibraryLink } from "./library-link";
+import { NavLinks, type NavItem } from "./nav-links";
 import { TOMES, type Tome } from "./tomes";
 
 async function Brand({ size }: { size: "large" | "small" }) {
@@ -23,45 +22,48 @@ async function Brand({ size }: { size: "large" | "small" }) {
   );
 }
 
-/** Sello de papel con el logo, montado sobre el borde roto de la cabecera. */
-function Seal() {
+/**
+ * Marca grande de la cabecera: el infinito con la pluma, una regla vertical y el título dibujado (`compendioTItulo.webp`,
+ * «Compendios» chico entre rombos e «Infinitos» grande). El nombre accesible va en el link.
+ */
+async function HeaderBrand() {
+  const [locale, dict] = await Promise.all([getLocale(), getDictionary()]);
   return (
-    <span aria-hidden="true" className="ci-seal">
-      <Image src="/logo-infinito.svg" alt="" width={88} height={38} priority />
-    </span>
+    <Link href={href(locale)} aria-label={dict.site.name} className="ci-masthead__brand">
+      <Image src="/logo-infinito.svg" alt="" width={180} height={79} preload className="ci-masthead__logo" />
+      <span aria-hidden="true" className="ci-masthead__rule" />
+      <Image src="/compendioTItulo.webp" alt="" width={2172} height={724} preload className="ci-masthead__name" />
+    </Link>
   );
 }
 
+/** Tomos del menú: Herbolario y Conjuros viven dentro de Arcana, así que no van sueltos. */
+const NAV_TOMES = TOMES.filter((t) => t.id !== "herbarium");
+
 export async function Header() {
   const [locale, dict] = await Promise.all([getLocale(), getDictionary()]);
+  const items: NavItem[] = [
+    ...NAV_TOMES.map((t) => ({ href: href(locale, `/${t.id}`), label: dict.tomes[t.id].name })),
+    { href: href(locale, "/library"), label: dict.header.library, signedInOnly: true },
+  ];
   return (
-    <header className="relative isolate z-2 mb-14 overflow-x-clip pt-4 pb-6 text-cream">
-      <div aria-hidden="true" className="surface-torn surface-torn--bottom -z-10" />
-      <div className="ci-container ci-header--dark">
-        <Seal />
-        <HeaderBar>
-          <Brand size="large" />
-          <nav aria-label={dict.header.tomesNav} className="ci-nav flex flex-wrap items-center gap-x-6">
-            {TOMES.map((t) => (
-              <Link key={t.id} href={href(locale, `/${t.id}`)} className={buttonVariants({ variant: "nav", size: "inline" })}>
-                {dict.tomes[t.id].name}
-              </Link>
-            ))}
-          </nav>
-          {/* Primero los links de texto, después los botones; la acción principal cierra la fila. */}
-          <div className="ci-header__actions">
-            <Link href={href(locale, "/arcana")} className={buttonVariants({ variant: "nav", size: "inline" })}>
-              {dict.header.spells}
-            </Link>
-            <LibraryLink href={href(locale, "/library")} label={dict.header.library} />
-            <LanguageSwitcher locale={locale} label={dict.header.language} />
-            <AccountLink href={href(locale, "/sign-in")} signInLabel={dict.header.signIn} accountLabel={dict.header.account} />
-            <Link href={`${href(locale, "/characters")}?${GENERATE_PARAM[locale]}`} className={buttonVariants()}>
-              {dict.header.createCharacter}
-            </Link>
-          </div>
-        </HeaderBar>
+    <header className="ci-masthead relative z-2 mb-14">
+      <div className="ci-container ci-masthead__top">
+        <HeaderBrand />
+        <div className="ci-header__actions">
+          <LanguageSwitcher locale={locale} label={dict.header.language} />
+          <AccountLink href={href(locale, "/sign-in")} signInLabel={dict.header.signIn} accountLabel={dict.header.account} />
+          <Link href={`${href(locale, "/characters")}?${GENERATE_PARAM[locale]}`} className={buttonVariants()}>
+            {dict.header.createCharacter}
+          </Link>
+        </div>
       </div>
+      {/* Las reglas dobles van de borde a borde de la página; los links, en el ancho del contenido. */}
+      <nav aria-label={dict.header.tomesNav} className="ci-nav">
+        <div className="ci-container ci-nav__links">
+          <NavLinks items={items} />
+        </div>
+      </nav>
     </header>
   );
 }

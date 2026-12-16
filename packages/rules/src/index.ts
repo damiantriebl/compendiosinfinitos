@@ -1,6 +1,7 @@
 export * from "./tables";
 export * from "./normalize";
 export * from "./dice";
+export * from "./scoring";
 export * from "./refs";
 export * from "./creature";
 export * from "./character";
@@ -9,3 +10,4 @@ export * from "./schema";
 export * from "./loot";
 export * from "./format";
 export * from "./sheet-options";
+export * from "./sheet-scores";

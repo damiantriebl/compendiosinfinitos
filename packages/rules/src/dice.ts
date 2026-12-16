@@ -15,7 +15,10 @@ export function mulberry32(seed: number): Rng {
   };
 }
 
-/** Lo que va a hacer la tool del agente antes de llamar al modelo. */
+/**
+ * Tiradas de atributos y dados sueltos. Lo usa el generador falso de la web (`mock.ts`); en la API las tiradas
+ * reales salen de Python (`apps/api/agents/abilities.py`).
+ */
 export class Dice {
   constructor(private readonly rng: Rng = Math.random) {}
 
@@ -38,8 +41,18 @@ export class Dice {
     return this.roll(3, 6).reduce((s, n) => s + n, 0);
   }
 
-  /** Seis tiradas ordenadas de mayor a menor. */
-  rollAbilityScores(method: "4d6" | "3d6" = "4d6"): number[] {
+  /**
+   * Heroico: 4d6 volviendo a tirar los 1 y quedándose con los 3 mejores (6–18). Volver a tirar un 1 hasta que no sale
+   * es lo mismo que tirar 1d5+1, y así cada grupo usa siempre cuatro números del generador.
+   */
+  heroicScore(): number {
+    const [x, y, z] = Array.from({ length: 4 }, () => this.d(5) + 1).sort((p, q) => q - p);
+    return x! + y! + z!;
+  }
+
+  /** Seis tiradas ordenadas de mayor a menor. En heroico se tiran siete y se descarta la peor. */
+  rollAbilityScores(method: "4d6" | "3d6" | "heroic" = "4d6"): number[] {
+    if (method === "heroic") return Array.from({ length: 7 }, () => this.heroicScore()).sort((p, q) => q - p).slice(0, 6);
     const rollOne = () => (method === "4d6" ? this.fourD6DropLowest() : this.threeD6());
     return Array.from({ length: 6 }, rollOne).sort((p, q) => q - p);
   }

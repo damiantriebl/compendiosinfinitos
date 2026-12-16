@@ -14,10 +14,10 @@ Páginas de esta sección:
 
 | Página | Contenido |
 |---|---|
-| [Personajes](./rules-character.md) | `character.ts`: `Character`, cálculos, multiclase, `toSheetValues`, `fromSheetValues`, `Catalog` |
+| [Personajes](./rules-character.md) | `character.ts`: `Character`, cálculos, multiclase, `toSheetValues`, `fromSheetValues`, `Catalog`; puntuaciones con `scoring.ts` y `sheet-scores.ts` |
 | [Monstruos y criaturas](./rules-monsters.md) | `creature.ts` (base común) y `monster.ts` (bloque de estadísticas) |
-| [Tablas y utilidades](./rules-data.md) | `tables.ts`, `dice.ts`, `format.ts`, `normalize.ts`, `refs.ts` |
-| [JSON Schema](./rules-schema.md) | `schema.ts` y los archivos `apps/api/schemas/*.schema.json` |
+| [Tablas y utilidades](./rules-data.md) | `tables.ts`, `dice.ts`, `format.ts`, `normalize.ts`, `refs.ts`, `sheet-options.ts` |
+| [JSON Schema](./rules-schema.md) | `schema.ts` y los archivos de `apps/api/schemas/` (`*.schema.json` y `loot-tables.json`) |
 | [Equipo, historia y tesoro](../ai/loot-tables.md) | `loot.ts`: tablas de tesoro A–E, receta por nivel de equipo y `rollLoot` |
 | [Tests](./rules-testing.md) | Qué cubre cada test y cómo correrlos |
 | [`@repo/i18n`](./i18n.md) | Idiomas, textos localizados y rutas traducidas |
@@ -35,10 +35,12 @@ número que se deriva de las reglas se calcula cada vez que se arma la hoja.
 | `prof`, `expertise` (skills elegidas) | Valor de cada skill, percepción pasiva |
 | `saves` (solo las que **se suman** a las de la clase) | Saving throws con proficiency de la clase inicial |
 | `species` | Tamaño, velocidad, visión en la oscuridad, rasgos de especie |
-| `armor`, `shield` | CA (incluida la defensa sin armadura de Bárbaro y Monje) |
-| `weapons` (ids de tabla o armas propias) | Bonificador de ataque y daño de cada arma |
+| `armor` (id de tabla o `{ forge: id }`), `shield` | CA (incluida la defensa sin armadura de Bárbaro y Monje) |
+| `weapons` (ids de tabla, armas propias o `{ forge: id }`) | Bonificador de ataque y daño de cada arma |
 | `spells`, `feats` (ids enteros de la base o homebrew en línea) | Ability de lanzamiento, CD y bonificador de ataque de conjuros |
-| `name`, `bg`, `look`, `story`, `align`, `coins`, `tools`, `langs`, `gear`, `traits` | — (se muestran tal cual) |
+| `gear` (texto, `{ herb: id }` o `{ forge: id }`) | — (el nombre de cada tarjeta sale del `catalog`) |
+| `name`, `bg`, `look`, `story`, `align`, `coins`, `tools`, `langs`, `traits` | — (se muestran tal cual) |
+| `gender`, `portrait` (descripción en inglés para el retrato), `scoring` (cómo se generaron las puntuaciones) | — (no se muestran en la hoja impresa; viajan en claves ocultas `extra.*`) |
 | `over` (valores fijados a mano: `ac`, `hp`, `init`, `pp`, `speed`) | Ganan sobre el cálculo si vienen |
 
 Ventajas de este diseño:
@@ -89,7 +91,7 @@ flowchart LR
   payload --> norm["normalize.ts + refs.ts (lectura tolerante, warnings)"]
   norm --> character["Character.fromPayload(raw)"]
   character --> sheet["toSheetValues({ catalog, locale })"]
-  catalog["Catalog (conjuros y dotes de la base)"] --> sheet
+  catalog["Catalog (conjuros, dotes, herbolario y Forja de la base)"] --> sheet
   sheet --> ui["@repo/character-sheet (hoja editable)"]
   ui -->|edición| back["Character.fromSheetValues(values, locale, catalog)"]
   back --> json["toJSON()"]
@@ -110,30 +112,37 @@ El camino de vuelta:
 
 1. La persona edita la hoja; la web junta los valores (`SheetValuesRecord`).
 2. `Character.fromSheetValues(values, locale, catalog)` reconstruye un payload desde las claves de la hoja (busca
-   clases, especie, armas y alineamiento en el idioma de la hoja; conjuros y dotes, en el `catalog`) y lo pasa por
-   `fromPayload`.
+   clases, especie, armas y alineamiento en el idioma de la hoja; conjuros, dotes, equipo y armas de la Forja, en el
+   `catalog` y en las claves ocultas `extra.*`) y lo pasa por `fromPayload`.
 3. `toJSON()` devuelve el payload compacto, sin nada calculado. `JSON.stringify(character)` lo usa.
 
 :::warning Lo que se pierde en el camino de vuelta
-La hoja no guarda armadura ni escudo por nombre, ni los valores fijados (`over`). Los conjuros y dotes vuelven como
-id solo si están en el `catalog` que se le pasa; si no, vuelven como datos en línea. Ver
-[Personajes](./rules-character.md#fromsheetvalues).
+Los valores fijados (`over`) no se leen de la hoja: se pierden al guardar desde ella. Los conjuros y dotes vuelven como
+id solo si están en el `catalog` que se le pasa; si no, vuelven como datos en línea. La armadura y el escudo **sí**
+vuelven: `toSheetValues` los guarda en las claves ocultas `extra.armor` (`SHEET_ARMOR_KEY`) y `extra.shield`
+(`SHEET_SHIELD_KEY`), y lo prueba el test `round trip through the sheet keeps the character, armor and shield
+included`. Las referencias a tarjetas de la Forja y del herbolario también vuelven aunque no estén en el `catalog`
+(por `extra.weapon_refs` y `extra.gear_refs`). Ver [Personajes](./rules-character.md#fromsheetvalues).
 :::
 
 ## Quién usa el paquete
 
 | Consumidor | Qué usa | Para qué |
 |---|---|---|
-| `apps/web/app/[lang]/characters/characters.tsx` | `Character.fromPayload`, `toSheetValues({ locale })`, `summary(locale)`, `warnings` | Expande el payload que devuelve la API a la hoja; en desarrollo loguea los avisos |
+| `apps/web/app/[lang]/characters/characters.tsx` | `Character.fromPayload`, `toSheetValues({ locale })`, `summary(locale)`, `warnings`, `sheetOptions`, `sheetAbilityScores`, `withAbilityScores` | Expande el payload que devuelve la API a la hoja; en desarrollo loguea los avisos. Le pasa a la hoja las listas de los desplegables y aplica la compra de puntos |
+| `apps/web/app/[lang]/characters/point-buy-dialog.tsx`, `ability-methods-dialog.tsx` | `POINT_BUY_*`, `pointBuyCost`, `isPointBuy`, `ABILITY_METHODS` | Editor de compra de puntos y explicación de los métodos de puntuación |
+| `apps/web/app/[lang]/shared/[token]/shared-sheet.tsx` | `sheetAbilityScores`, `SHEET_SCORING_KEY`, `idByName`, `spellRowId` | Hoja compartida de solo lectura |
 | `apps/web/app/[lang]/characters/actions.ts` | `Character.fromSheetValues(sheet, lang, catalog).toJSON()` | Server Action `saveCharacter`: convierte la hoja editada en el payload que se guarda |
 | `apps/web/app/[lang]/characters/contract.ts` | tipo `CharacterPayload` | Contrato entre la web y el generador |
-| `apps/web/app/[lang]/characters/mock.ts` | `Dice`, `mulberry32`, `CLASSES`, `findId`, `traitFromLine` y tipos (`Ability`, `Alignment`, `ArmorId`, `CharacterPayload`, `ClassId`, `Skill`, `WeaponId`) | Generador de mentira: tira atributos, los reparte por la prioridad de la clase y arma un payload |
+| `apps/web/app/[lang]/characters/mock.ts` | `Dice`, `mulberry32`, `CLASSES`, `findId`, `traitFromLine`, `POINT_BUY_ARRAY`, `lootRecipe`, `rollLoot` y tipos | Generador de mentira: tira atributos, los reparte por la prioridad de la clase, tira el tesoro y arma un payload |
 | `apps/web/next.config.js` | — | `transpilePackages` incluye `@repo/rules`: el paquete se publica como código fuente TypeScript |
 | `apps/api/schemas/*.schema.json` | `characterPayloadSchema()`, `monsterPayloadSchema()` | Esquemas generados que la API valida con `jsonschema` (ver [JSON Schema](./rules-schema.md)) |
+| `apps/api/schemas/loot-tables.json` | `lootTablesJson()` | Las tablas de tesoro que tira `apps/api/agents/loot.py` |
+| `apps/api/agents/abilities.py` | — (réplica en Python) | Espejo de `dice.ts` y `scoring.ts`: tira las puntuaciones del generador real |
 | `apps/api/characters/summary.py` | — (réplica en Python) | Replica `Character.readClasses` para derivar `class_ids` y `level` sin abrir el payload |
 
 `Monster`, `characterPayloadSchema`/`monsterPayloadSchema` (fuera del test que genera los archivos), `formatDistance`,
-`CHALLENGE_RATINGS` y la mayoría de las utilidades de `normalize.ts` todavía no se usan fuera del paquete.
+`CHALLENGE_RATINGS` y las utilidades de `normalize.ts` salvo `findId` todavía no se usan fuera del paquete.
 
 Hay una propuesta para portar el motor de personajes a Python y que el backend calcule la hoja:
 [motor de reglas en Python](../specs/rules-engine-python.md). La migración de conjuros y dotes a ids enteros está en
@@ -162,10 +171,18 @@ flowchart TD
   monster -->|SPEEDS, SENSES| schema
   creature -->|OVERRIDE_KEYS, PAYLOAD_VERSION| schema
   tables --> schema
+  tables --> scoring["scoring.ts"]
+  scoring -->|AbilityMethod| character
+  scoring -->|ABILITY_METHODS| schema
+  dice -->|Rng| loot["loot.ts"]
+  tables --> options["sheet-options.ts"]
+  character --> scores["sheet-scores.ts"]
+  refs --> scores
 ```
 
-`index.ts` reexporta con `export *` los nueve módulos, en este orden: `tables`, `normalize`, `dice`, `refs`,
-`creature`, `character`, `monster`, `schema`, `format`. Todo lo exportado por cada archivo es público.
+`index.ts` reexporta con `export *` los trece módulos, en este orden: `tables`, `normalize`, `dice`, `scoring`, `refs`,
+`creature`, `character`, `monster`, `schema`, `loot`, `format`, `sheet-options` y `sheet-scores`. Todo lo exportado
+por cada archivo es público.
 
 :::note Avisos y errores
 - **`warnings`** (en cada `Creature`): lista de strings en español con lo que se corrigió o descartó al normalizar.
@@ -178,7 +195,7 @@ flowchart TD
 
 | Archivo | Contenido |
 |---|---|
-| `package.json` | `name: @repo/rules`, privado, `type: module`. `exports: { ".": "./src/index.ts" }` (sin build). Dependencia: `@repo/i18n`. Dev: `@repo/character-sheet` (solo para los tests, que importan `FIELDS` de `@repo/character-sheet/fields`), `@repo/eslint-config`, `@repo/typescript-config`, `@types/node` 26.4.1, `eslint` 10.9.1, `typescript` 7.0.2, `vitest` 5.1.2 |
+| `package.json` | `name: @repo/rules`, privado, `type: module`. `exports: { ".": "./src/index.ts" }` (sin build). Dependencia: `@repo/i18n`. Dev: `@repo/character-sheet` (solo para los tests, que importan `FIELDS` de `@repo/character-sheet/fields`), `@repo/eslint-config`, `@repo/typescript-config`, `@types/node` 26.6.11, `eslint` 10.16.0, `typescript` 7.0.2, `vitest` 5.1.2 |
 | `tsconfig.json` | Extiende `@repo/typescript-config/base.json`; `module: ESNext`, `moduleResolution: Bundler`, `noEmit`, `strictNullChecks`, `noUncheckedIndexedAccess`; incluye `src` y `vitest.config.ts` |
 | `vitest.config.ts` | `environment: "node"`, `include: ["src/**/*.test.ts"]` |
 | `eslint.config.mjs` | Reexporta `config` de `@repo/eslint-config/base` |
@@ -190,7 +207,7 @@ Scripts:
 | `test` | `vitest run` | Todos los tests (ver [Tests](./rules-testing.md)) |
 | `check-types` | `tsc --noEmit` | Tipos |
 | `lint` | `eslint . --max-warnings 0` | Lint sin tolerancia a warnings |
-| `schema` | `vitest run src/schema.test.ts -u` | Regenera `apps/api/schemas/*.schema.json` (ver [JSON Schema](./rules-schema.md)) |
+| `schema` | `vitest run src/schema.test.ts src/loot.test.ts -u` | Regenera `apps/api/schemas/character.schema.json`, `monster.schema.json` y `loot-tables.json` (ver [JSON Schema](./rules-schema.md)) |
 
 `noUncheckedIndexedAccess` explica los `!` que aparecen en el código (`this.classes[0]!`, `CHALLENGE_RATINGS[this.cr]!`):
 son accesos que la normalización garantiza.
@@ -212,9 +229,12 @@ son accesos que la normalización garantiza.
 | `packages/rules/src/format.ts` | [Tablas y utilidades](./rules-data.md#formatts) |
 | `packages/rules/src/normalize.ts` | [Tablas y utilidades](./rules-data.md#normalizets) |
 | `packages/rules/src/refs.ts` | [Tablas y utilidades](./rules-data.md#refsts) |
+| `packages/rules/src/sheet-options.ts` | [Tablas y utilidades](./rules-data.md#sheet-optionsts) |
+| `packages/rules/src/scoring.ts` | [Personajes](./rules-character.md#puntuaciones-de-característica) |
+| `packages/rules/src/sheet-scores.ts` | [Personajes](./rules-character.md#puntuaciones-de-característica) |
 | `packages/rules/src/schema.ts` | [JSON Schema](./rules-schema.md) |
-| `packages/rules/src/loot.ts` | [Equipo, historia y tesoro](../ai/loot-tables.md) |
-| `packages/rules/src/loot.test.ts` | [Equipo, historia y tesoro](../ai/loot-tables.md#una-sola-fuente-para-las-tablas) (escribe `apps/api/schemas/loot-tables.json`) |
+| `packages/rules/src/loot.ts` | [Equipo, historia y tesoro](../ai/loot-tables.md) y [Tablas y utilidades](./rules-data.md#lootts) |
+| `packages/rules/src/loot.test.ts` | [Tests](./rules-testing.md#loottestts) y [Equipo, historia y tesoro](../ai/loot-tables.md#una-sola-fuente-para-las-tablas) (escribe `apps/api/schemas/loot-tables.json`) |
 | `packages/rules/src/rules.test.ts` | [Tests](./rules-testing.md#rulestestts) |
 | `packages/rules/src/i18n.test.ts` | [Tests](./rules-testing.md#i18ntestts) |
 | `packages/rules/src/schema.test.ts` | [Tests](./rules-testing.md#schematestts) y [JSON Schema](./rules-schema.md) |

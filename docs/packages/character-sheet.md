@@ -13,7 +13,8 @@ se escribe en pantalla se puede volcar después al PDF oficial.
 
 Además hay una **página 3 propia**, que no está en el PDF: la historia completa en Markdown arriba y el tesoro abajo
 (objetos mágicos, pociones y pergaminos). Es para los personajes extensos ([equipo, historia y tesoro](../ai/loot-tables.md)):
-aparece solo cuando alguno de sus 4 campos tiene texto, o con el botón «Agregar hoja de historia y tesoro».
+aparece solo cuando alguno de sus 4 campos tiene texto o el personaje tiene retrato (va arriba a la derecha de la
+historia), o con el botón «Agregar hoja de historia y tesoro».
 
 La hoja sale en los tres idiomas del sitio (es · en · pt, ver [Internacionalización](../i18n.md)): labels, nombres
 accesibles y textos de la decoración se traducen; las claves y los `data-pdf-id` no cambian.
@@ -30,7 +31,31 @@ accesibles y textos de la decoración se traducen; las claves y los `data-pdf-id
 | Secciones del mapa | 31 (19 en la página 1, 8 en la página 2, 4 en la página 3) |
 | Tablas | 2: `weapons_and_cantrips` (6 filas × 4 celdas) y `cantrips_and_spells` (30 filas × 8 celdas) |
 | Campos fuera de tablas | 150 (+ 24 + 240 celdas de tabla = 414) |
-| Claves extra (solo app, sin campo en el PDF) | `extra.shield` y `extra.expertise.<clave>` |
+| Claves extra (solo app, sin campo en el PDF) | 12, ver la tabla de abajo |
+
+### Claves `extra.*`
+
+Lo que la app necesita guardar y el PDF no tiene dónde va en claves `extra.*` dentro de los mismos `SheetValues`. No
+se dibujan como campos ni se vuelcan al PDF; `@repo/rules` las lee y las escribe (`packages/rules/src/character.ts`,
+constantes `SHEET_*_KEY`).
+
+| Clave | Quién la escribe en la hoja | Contenido |
+|---|---|---|
+| `extra.shield` | El rombo «Escudo» bajo la CA (`page1/header.tsx`, `SHIELD_KEY`). | `true` / `false`. |
+| `extra.expertise.<clave>` | `Marker` triestado de cada skill (`skillKey`). | `true` si la skill tiene expertise. |
+| `extra.class_data` | Panel de clases (`page1/class-editor.tsx`). | JSON con dado de golpe, salvaciones y atributo de lanzamiento de cada clase homebrew. |
+| `extra.spell_refs` | Buscador de conjuros (`catalog-fields.tsx`). | JSON `{ "<fila>": id }`. |
+| `extra.feat_refs` | «Agregar dote» (`catalog-fields.tsx`). | JSON `{ "<nombre>": id }`. |
+| `extra.gear_refs` | «Agregar del herbolario» y «Agregar de la forja» del Equipo (`catalog-fields.tsx`). | JSON `{ "<nombre>": { "herb": id } }` o `{ "forge": id }` (o una lista); un número pelado es del herbolario. |
+| `extra.weapon_refs` | «Agregar arma de la forja» (`forge-fields.tsx`). | JSON `{ "<fila>": { "forge": id } }`. |
+| `extra.armor` | Control «Armadura» (`forge-fields.tsx`). | Id de las reglas (`chain_mail`) o `{"forge":id}` en JSON. |
+| `extra.armor_name` | Control «Armadura». | Nombre para mostrar; al guardar no se lee. |
+| `extra.gender` | Ningún control de la hoja: lo escriben `toSheetValues` y el selector de género de `/personajes`. | `male`, `female` o `nonbinary`; lo usa el retrato. |
+| `extra.portrait` | Ningún control de la hoja: lo escribe `toSheetValues` desde el payload. | Descripción en inglés para el retrato. |
+| `extra.scoring` | Ningún control de la hoja: lo escribe `toSheetValues` desde el payload. | Método de puntuación; con `points`, la web ofrece la compra de puntos. |
+
+Las seis del catálogo y la Forja tienen además su constante en `src/catalog.ts` (ver
+[Estado, tipos e idiomas](./character-sheet-state.md#claves-ocultas-extra)).
 
 ## De dónde sale
 
@@ -80,7 +105,7 @@ flowchart TD
   P3 --> SVG3["svg viewBox en pt: Page3Decoration"]
   P3 --> CL3["ControlLayer page=3"]
   CL3 --> R3["renderPage3: historia y tesoro"]
-  R1 --> PR["Primitivas: TextField, TextArea, MarkdownArea, Marker"]
+  R1 --> PR["Primitivas: TextField, NumberField, SelectField, ComboField, TextArea, MarkdownArea, Marker"]
   R2 --> PR
   R3 --> PR
 ```
@@ -88,7 +113,9 @@ flowchart TD
 1. `Dnd2024Sheet` es el componente "todo incluido": le pasa a `CharacterSheet` la decoración de cada página y una
    función `render` que elige el control de cada campo.
 2. `CharacterSheet` crea el `SheetProvider` (estado y idioma), las dos `Page` del PDF y `ExtraPage`, que muestra la
-   tercera cuando alguno de sus campos tiene texto y, si no, el botón para abrirla a mano (en solo lectura, nada).
+   tercera cuando alguno de sus campos tiene texto o hay retrato (`portrait`) y, si no, el botón para abrirla a mano
+   (en solo lectura, nada). Sobre la página 1, si llega `abilitiesAction` (el botón de la compra de puntos), lo
+   ubica arriba de las columnas de atributos.
 3. Cada `Page` tiene dos capas: un `<svg>` a página completa con `viewBox="0 0 603.12 774"` (la decoración usa las
    mismas coordenadas en pt que el mapa) y una capa de controles.
 4. `ControlLayer` recorre los campos de su página (`FIELDS`) y, para cada uno, usa el control que devuelve `render`
@@ -102,8 +129,8 @@ El detalle está en [Componentes](./character-sheet-components.md) y [Estado, ti
 
 | Lugar | Qué usa | Para qué |
 |---|---|---|
-| `apps/web/app/[lang]/characters/characters.tsx` | `Dnd2024Sheet`, `SheetValues` | La hoja de `/personajes`. Se remonta con `key={version}` cada vez que se carga un personaje (generado o guardado) para que `initial` vuelva a ser el estado inicial; mientras se genera, recibe las vistas previas por `liveValues` (sin remontar) y queda `readOnly`; `onValuesChange` copia los valores a un `ref` que se lee al generar o guardar; `catalogPicker` busca conjuros y dotes y `catalogViewer` abre la tarjeta de un conjuro («Ver»); `style` separa las páginas (`flex` en columna, `gap: 32`). |
-| `apps/web/app/[lang]/sheet/layout.tsx` | `@repo/character-sheet/styles.css` | Importa los estilos de la hoja y carga Montserrat con `next/font` en la variable `--sheet-font`. Envuelve todo en `.ci-sheet-on-parchment`. |
+| `apps/web/app/[lang]/characters/characters.tsx` | `Dnd2024Sheet`, `SheetValues` | La hoja de `/personajes`. Se remonta con `key={version}` cada vez que se carga un personaje (generado o guardado) para que `initial` vuelva a ser el estado inicial; mientras se genera, recibe las vistas previas por `liveValues` (sin remontar) y queda `readOnly`; `onValuesChange` copia los valores a un `ref` que se lee al generar o guardar; `catalogPicker` busca conjuros, dotes, entradas del herbolario y objetos de la Forja, y su `recompute` recalcula con `@repo/rules` la CA y el ataque de las armas elegidas; `catalogViewer` abre la tarjeta de un conjuro («Ver»); `options` son las listas de `sheetOptions(locale)`; `portrait` pone el retrato en la página 3 y `abilitiesAction`, el botón de la compra de puntos; `style` separa las páginas (`flex` en columna, `gap: 32`). |
+| `apps/web/app/[lang]/sheet/layout.tsx` | `@repo/character-sheet/styles.css` | Importa los estilos de la hoja. `--sheet-font` es Manrope, la letra del sitio (la define `globals.css`). Envuelve todo en `.ci-sheet-on-parchment`. |
 | `apps/web/app/[lang]/characters/layout.tsx` | (reexporta el layout de `sheet`) | La página de personajes usa la misma tipografía y estilos de hoja. |
 | `apps/web/app/[lang]/shared/[token]/shared-sheet.tsx` | `Dnd2024Sheet`, `CatalogViewer` | La hoja de un link compartido, en solo lectura, con «Ver» en las filas de conjuros (`readSharedSpell`). Su `layout.tsx` también reexporta el de `sheet`: sin él la hoja no tiene `--sheet-pt`. |
 | `apps/web/app/[lang]/globals.css` | clases `.sheet` y `.sheet-page` | Bajo `.ci-sheet-on-parchment`, en pantalla, `--sheet-paper` pasa a `var(--parchment)` y el fondo de la página es transparente: la hoja se apoya sobre el pergamino del sitio. |
@@ -126,6 +153,29 @@ La hoja que hoy arma `@repo/rules` en el navegador con `toSheetValues` (y que se
 paquete. Ojo con el nombre: la spec llama `CharacterSheet` a la respuesta JSON de la API, que no es el componente
 `CharacterSheet` de este paquete.
 
+## Por qué así
+
+### Controles HTML reales encima de un SVG
+
+- **Por qué:** el brief de layout (`source/dnd-2024-sheet.brief.md`) pide texto real y vectores, nada de imágenes, e
+  inputs con `name` = clave y `data-pdf-id` = id del PDF. Con controles HTML de verdad la hoja se completa con
+  teclado, la leen los lectores de pantalla, se imprime y lo escrito se puede volcar campo por campo al PDF oficial.
+  La decoración va en un SVG en pt para usar las mismas coordenadas que el mapa.
+- **Qué se descartó:** dibujar el PDF oficial de fondo (su fondo es un JPEG con el logo y las ilustraciones de WotC,
+  que no se reproducen) o un canvas.
+- **Consecuencia o costo:** cada control tiene que caer exactamente sobre su bbox; lo vigila el e2e
+  `character-sheet.spec.ts` (± 1 pt), que todavía no corre en CI.
+
+### Las claves `extra.*` viajan con los valores de la hoja
+
+- **Por qué:** escudo, expertise, referencias al catálogo o la armadura no tienen campo en el PDF, pero la app los
+  necesita al guardar. Guardarlos en los mismos `SheetValues`, con un prefijo que no choca con ninguna clave del
+  mapa, evita un segundo estado paralelo: `onValuesChange`, `liveValues` y `toSheetValues` / `fromSheetValues` los
+  llevan sin cambios.
+- **Qué se descartó:** campos ocultos en el PDF o un objeto aparte junto a los valores.
+- **Consecuencia o costo:** `sheet.schema.json` (con `additionalProperties: false`) no las acepta, y cada clave está
+  que escribe la hoja aparece dos veces: en su código y en `@repo/rules`, sin un test que compare las dos.
+
 ## `package.json`
 
 | Campo | Valor | Notas |
@@ -138,9 +188,9 @@ paquete. Ojo con el nombre: la spec llama `CharacterSheet` a la respuesta JSON d
 | `scripts.test` | `vitest run` | Ver [Tests](./character-sheet-testing.md). |
 | `scripts.check-types` | `tsc --noEmit` | |
 | `scripts.lint` | `eslint . --max-warnings 0` | |
-| `peerDependencies` | `react` y `react-dom` 19.2.8 | |
-| `dependencies` | `@repo/i18n` | `Locale`, `Localized`, `translate`, `DEFAULT_LOCALE`, `LOCALES`. |
-| `devDependencies` | Vitest 5, jsdom, Testing Library, `@vitejs/plugin-react`, TypeScript 7, ESLint 10 | |
+| `peerDependencies` | `react` y `react-dom` 19.3.1 | |
+| `dependencies` | `@repo/i18n`, `react-markdown` 10.1.0 | `@repo/i18n`: `Locale`, `Localized`, `translate`, `DEFAULT_LOCALE`, `LOCALES`. `react-markdown`: la vista de `MarkdownArea`. |
+| `devDependencies` | Vitest 5.1.2, jsdom 31.0.1, Testing Library (React 16.3.3), `@vitejs/plugin-react` 6.3.1, TypeScript 7.0.2, ESLint 10.16.0, `@repo/eslint-config`, `@repo/typescript-config` | |
 
 No hay paso de build: el paquete se consume como código fuente.
 
@@ -180,6 +230,7 @@ Todos los archivos trackeados de los cuatro paquetes y dónde se documentan.
 | `src/index.ts` | [Estado e idiomas](./character-sheet-state.md) |
 | `src/types.ts` | [Estado e idiomas](./character-sheet-state.md) |
 | `src/state.tsx` | [Estado e idiomas](./character-sheet-state.md) |
+| `src/catalog.ts` | [Estado e idiomas](./character-sheet-state.md), [Componentes](./character-sheet-components.md) |
 | `src/localization.ts` | [Estado e idiomas](./character-sheet-state.md) |
 | `src/localization.test.ts` | [Tests](./character-sheet-testing.md) |
 | `src/measurements.ts` | [Componentes](./character-sheet-components.md) |
@@ -194,13 +245,28 @@ Todos los archivos trackeados de los cuatro paquetes y dónde se documentan.
 | `src/primitives/text-field.tsx` | [Componentes](./character-sheet-components.md) |
 | `src/primitives/text-area.tsx` | [Componentes](./character-sheet-components.md) |
 | `src/primitives/marker.tsx` | [Componentes](./character-sheet-components.md) |
+| `src/primitives/number-field.tsx` | [Componentes](./character-sheet-components.md) |
+| `src/primitives/number-format.ts` | [Componentes](./character-sheet-components.md) |
+| `src/primitives/select-field.tsx` | [Componentes](./character-sheet-components.md) |
+| `src/primitives/combo-field.tsx` | [Componentes](./character-sheet-components.md) |
+| `src/primitives/markdown-area.tsx` | [Componentes](./character-sheet-components.md) |
 | `src/primitives/grid.tsx` | [Componentes](./character-sheet-components.md) |
 | `src/primitives/decoration.tsx` | [Componentes](./character-sheet-components.md) |
 | `src/primitives/primitives.css` | [Componentes](./character-sheet-components.md) |
 | `src/primitives/test-utils.tsx` | [Tests](./character-sheet-testing.md) |
 | `src/primitives/controls.test.tsx` | [Tests](./character-sheet-testing.md) |
 | `src/primitives/decoration.test.tsx` | [Tests](./character-sheet-testing.md) |
+| `src/primitives/number-field.test.tsx` | [Tests](./character-sheet-testing.md) |
+| `src/primitives/combo-field.test.tsx` | [Tests](./character-sheet-testing.md) |
+| `src/primitives/markdown-area.test.tsx` | [Tests](./character-sheet-testing.md) |
+| `src/primitives/live-values.test.tsx` | [Tests](./character-sheet-testing.md) |
 | `src/sections/Dnd2024Sheet.tsx` | [Componentes](./character-sheet-components.md) |
+| `src/sections/field-formats.ts` | [Componentes](./character-sheet-components.md) |
+| `src/sections/typed-control.tsx` | [Componentes](./character-sheet-components.md) |
+| `src/sections/catalog-fields.tsx` | [Componentes](./character-sheet-components.md), [Estado e idiomas](./character-sheet-state.md) |
+| `src/sections/catalog-fields.test.tsx` | [Tests](./character-sheet-testing.md) |
+| `src/sections/forge-fields.tsx` | [Componentes](./character-sheet-components.md) |
+| `src/sections/forge-fields.test.tsx` | [Tests](./character-sheet-testing.md) |
 | `src/sections/locale.test.tsx` | [Tests](./character-sheet-testing.md) |
 | `src/sections/page1/index.tsx` | [Componentes](./character-sheet-components.md) |
 | `src/sections/page1/header.tsx` | [Componentes](./character-sheet-components.md) |
@@ -210,10 +276,14 @@ Todos los archivos trackeados de los cuatro paquetes y dónde se documentan.
 | `src/sections/page1/right-column.tsx` | [Componentes](./character-sheet-components.md) |
 | `src/sections/page1/right-column.test.tsx` | [Tests](./character-sheet-testing.md) |
 | `src/sections/page1/training.tsx` | [Componentes](./character-sheet-components.md) |
+| `src/sections/page1/class-editor.tsx` | [Componentes](./character-sheet-components.md) |
+| `src/sections/page1/class-editor.test.tsx` | [Tests](./character-sheet-testing.md) |
 | `src/sections/page2/index.tsx` | [Componentes](./character-sheet-components.md) |
 | `src/sections/page2/spells.tsx` | [Componentes](./character-sheet-components.md) |
 | `src/sections/page2/right-column.tsx` | [Componentes](./character-sheet-components.md) |
 | `src/sections/page2/page2.test.tsx` | [Tests](./character-sheet-testing.md) |
+| `src/sections/page3/index.tsx` | [Componentes](./character-sheet-components.md) |
+| `src/sections/page3/page3.test.tsx` | [Tests](./character-sheet-testing.md) |
 
 ### `packages/ui`
 
@@ -227,6 +297,7 @@ Todos los archivos trackeados de los cuatro paquetes y dónde se documentan.
 | `src/styles/globals.css` | [UI](./ui.md) |
 | `src/components/button.tsx` | [UI](./ui.md) |
 | `src/components/card.tsx` | [UI](./ui.md) |
+| `src/components/dialog.tsx` | [UI](./ui.md) |
 | `src/components/dropdown-menu.tsx` | [UI](./ui.md) |
 | `src/components/input.tsx` | [UI](./ui.md) |
 | `src/components/label.tsx` | [UI](./ui.md) |

@@ -45,7 +45,7 @@ async function search(input: Locator, text: string, option: Locator) {
 
 async function saveCharacter(page: Page, name: string) {
   await page.locator('[name="name"]').fill(name);
-  await page.getByRole("button", { name: "Guardar" }).click();
+  await page.getByRole("button", { name: "Guardar" }).first().click();
   // La página tiene dos estados (el resumen del personaje y el de guardar): se busca el que dice que guardó.
   await expect(page.getByRole("status").filter({ hasText: "Guardado en el compendio." })).toBeVisible(SAVED);
 }

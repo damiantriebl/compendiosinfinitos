@@ -102,7 +102,7 @@ test.describe("with the API", () => {
     // Guardar y volver a abrir desde la biblioteca: la hoja muestra el nombre.
     const character = `E2E Herbolario ${Date.now()}`;
     await page.locator('[name="name"]').fill(character);
-    await page.getByRole("button", { name: "Guardar" }).click();
+    await page.getByRole("button", { name: "Guardar" }).first().click();
     await expect(page.getByRole("status").filter({ hasText: "Guardado en el compendio." })).toBeVisible(SAVED);
     await page.getByRole("link", { name: "Ver en tu biblioteca" }).click();
     await page.getByRole("listitem").filter({ hasText: character }).getByRole("link", { name: "Abrir" }).click();

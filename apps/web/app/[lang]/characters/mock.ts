@@ -1,10 +1,10 @@
 /**
  * Generador de personajes de mentira. Simula el pipeline real en dos pasos:
- *   1. la "tool" de dados tira los atributos y los reparte (acá: `Dice` de @repo/rules);
+ *   1. el código tira los atributos con semilla y los reparte (acá: `Dice` de @repo/rules);
  *   2. el "modelo" elige clase, competencias, equipo y narrativa (acá: tablas por oficio y por clase), en el
  *      idioma pedido.
- * La clase sale de la hoja, o de la descripción ("una exploradora de la frontera"), o es `civilian`. Los conjuros
- * todavía no: van por id cuando exista la base.
+ * La clase sale de la hoja, o de la descripción ("una exploradora de la frontera"), o es `civilian`. No elige
+ * conjuros ni dotes: en la API salen por id del catálogo de la base, en un segundo paso del modelo.
  * Devuelve el JSON compacto (`CharacterPayload`): nada calculado. Lo calculado lo pone `Character.toSheetValues()`.
  * Es determinístico para una misma entrada + semilla (el idioma no cambia las tiradas ni las elecciones).
  *
@@ -21,6 +21,7 @@ import {
   findId,
   lootRecipe,
   mulberry32,
+  POINT_BUY_ARRAY,
   rollLoot,
   traitFromLine,
   type Ability,
@@ -641,9 +642,9 @@ export function generateCharacterMock(request: CharacterRequest): GeneratedChara
   const { locale } = request;
   const equipment = request.equipment ?? "basic";
   const backstory = request.backstory ?? "medium";
-  // El idioma, el equipo y el largo no entran en la semilla: el mismo pedido da el mismo personaje con cualquiera.
+  // El idioma, el equipo, el largo y el método de puntuaciones no entran en la semilla: el mismo pedido da el mismo personaje con cualquiera.
   const base =
-    hash(JSON.stringify({ ...request, seed: undefined, locale: undefined, equipment: undefined, backstory: undefined })) ^
+    hash(JSON.stringify({ ...request, seed: undefined, locale: undefined, equipment: undefined, backstory: undefined, scoring: undefined })) ^
     (request.seed ?? 0);
   const rng = mulberry32(base);
   const dice = new Dice(rng);
@@ -663,7 +664,16 @@ export function generateCharacterMock(request: CharacterRequest): GeneratedChara
   // con la prioridad de su clase. Los ancianos priorizan SAB.
   const priority: Ability[] = kit ? [...CLASSES[cls].priority] : [data.ability, "CON", "WIS", "DEX", "CHA", "INT", "STR"];
   if (age === "elder") priority.splice(1, 0, "WIS");
-  const ab = Dice.assign(dice.rollAbilityScores(kit ? "4d6" : "3d6"), [...new Set(priority)]);
+  // Heroico y por puntos (para todos, también la gente común) no tocan `rng`: el resto del personaje sale igual.
+  const scoring = request.scoring ?? "standard";
+  const standard = dice.rollAbilityScores(kit ? "4d6" : "3d6");
+  const rolls =
+    scoring === "points"
+      ? [...POINT_BUY_ARRAY]
+      : scoring === "heroic"
+        ? new Dice(mulberry32((base ^ 0x85ebca6b) >>> 0)).rollAbilityScores("heroic")
+        : standard;
+  const ab = Dice.assign(rolls, [...new Set(priority)]);
   const lvl = resolveLevel(request, cls, dice);
   const professionWeapon = weaponIn(data.weapon, locale);
 
@@ -682,6 +692,7 @@ export function generateCharacterMock(request: CharacterRequest): GeneratedChara
     cls,
     lvl,
     abilities: ab,
+    scoring,
     prof: [...data.prof],
     weapons: kit && kit.weapon !== professionWeapon ? [kit.weapon, professionWeapon] : [professionWeapon],
     ...((kit?.armor ?? data.armor) ? { armor: kit?.armor ?? data.armor } : {}),

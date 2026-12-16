@@ -1,15 +1,20 @@
 /**
- * Contrato del generador de personajes. Hoy lo cumple un mock (`mock.ts`); más adelante lo va a cumplir el
- * servicio de FastAPI + LangChain (`POST {API_URL}/personajes/generar`) con este mismo JSON de entrada y salida.
+ * Contrato del generador de personajes. Lo cumple el servicio de FastAPI + LangChain
+ * (`POST {API_URL}/personajes/generar`) y, con `GENERATOR=mock`, el generador falso (`mock.ts`), con el mismo JSON
+ * de entrada y salida.
  *
  * Cada lista de opciones guarda solo `id`s en inglés (lo que viaja en el JSON y en el `<select>`). Lo que se
  * muestra sale del diccionario de la página (`dict.characters.options`).
  */
 import type { Locale } from "@repo/i18n";
-import { EQUIPMENT_LEVELS, type Catalog, type CharacterPayload, type EquipmentLevel } from "@repo/rules";
+import {
+  ABILITY_METHODS, EQUIPMENT_LEVELS, SHEET_GENDER_KEY, type AbilityMethod, type Catalog, type CharacterPayload, type EquipmentLevel,
+} from "@repo/rules";
 
 /** Nivel de equipo: decide el equipo común y la receta del tesoro (`lootRecipe` en @repo/rules). */
 export { EQUIPMENT_LEVELS, type EquipmentLevel };
+/** Cómo se tiran las puntuaciones: estándar (4d6), heroico (7×4d6 sin unos) o compra de puntos. */
+export { ABILITY_METHODS, type AbilityMethod };
 
 export const SPECIES_OPTIONS = ["human", "elf", "dwarf", "halfling", "gnome", "orc", "tiefling", "dragonborn"] as const;
 export const PROFESSIONS = [
@@ -74,6 +79,8 @@ export interface CharacterRequest {
   equipment?: EquipmentLevel;
   /** Largo de la historia. Ausente = `medium`. */
   backstory?: BackstoryLength;
+  /** Cómo se tiran las puntuaciones. Ausente = `standard`. */
+  scoring?: AbilityMethod;
   /**
    * Campos ya cargados en la ficha (clave de la hoja → valor). El generador los respeta y completa el resto:
    * si viene el nombre y el nivel, el personaje se arma alrededor de eso.
@@ -114,7 +121,8 @@ export type GenerationEvent =
   | { type: "stage"; stage: GenerationStage }
   | { type: "partial"; payload: Partial<CharacterPayload> }
   | { type: "done"; character: GeneratedCharacter }
-  | { type: "error"; error: string };
+  /** `status`: el de la ruta cuando falló antes de empezar el stream (401 = sin sesión: se ofrece ingresar). */
+  | { type: "error"; error: string; status?: number };
 
 /** Valida lo que llega del formulario: descarta lo que no está en las listas. */
 export function normalizeRequest(data: Record<string, unknown>, locale: Locale): CharacterRequest {
@@ -130,6 +138,7 @@ export function normalizeRequest(data: Record<string, unknown>, locale: Locale):
     tones: normalizeTones(data.tones),
     equipment: pick(EQUIPMENT_LEVELS, data.equipment),
     backstory: pick(BACKSTORY_LENGTHS, data.backstory),
+    scoring: pick(ABILITY_METHODS, data.scoring),
     sheet: normalizeSheet(data.sheet),
     locale,
     seed: typeof data.seed === "number" && Number.isFinite(data.seed) ? data.seed : undefined,
@@ -159,6 +168,14 @@ export function filledValues(values: Record<string, unknown>): Record<string, st
     else if (typeof value === "string" && value.trim()) out[key] = value.trim();
   }
   return out;
+}
+
+/**
+ * La hoja no tiene nada escrito: no se puede guardar. El género no cuenta (no está en la hoja impresa, solo lo usa
+ * el retrato); borrar todo lo escrito la deja en blanco otra vez.
+ */
+export function isBlankSheet(values: Record<string, unknown>): boolean {
+  return Object.keys(filledValues(values)).every((key) => key === SHEET_GENDER_KEY);
 }
 
 function normalizeSheet(value: unknown): Record<string, string | boolean> | undefined {

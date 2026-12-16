@@ -1,0 +1,10 @@
+{
+  "$schema": "https://langgra.ph/schema.json",
+  "dependencies": ["."],
+  "graphs": {
+    "character": "./studio.py:character",
+    "portrait": "./studio.py:portrait"
+  },
+  "env": ".env",
+  "python_version": "3.13"
+}

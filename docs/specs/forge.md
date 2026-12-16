@@ -1,6 +1,20 @@
 # Spec: la Forja (armas, armaduras, objetos mágicos, baratijas y objetos no mágicos)
 
-**Estado:** en construcción · **Fecha:** 2026-12-07 · **Relacionada:** [herbarium](herbarium.md),
+:::info Estado
+**Implementada.** La API (tablas `forge_items` y `forge_favorites`, migración `aee28022b195`, seed de la SRD en es y pt
+armado con `scripts/srd/build_forge_seed.py`, rutas `/forja`) entró el 2026-12-07 (`9819186`); la hoja
+(`packages/character-sheet/src/sections/forge-fields.tsx`) y la web con sus cinco pestañas, el mismo día (`c5726a4`,
+`9824b29`). Llegó a `main` con el PR #23 el 2026-12-08.
+
+**Cómo funciona hoy:** [Catálogo de la API](../api/catalog.md).
+
+**Qué cambió respecto del plan:** Armas y Armaduras se muestran en una sola tabla por pestaña, como en el libro, en
+vez de la grilla de tarjetas (`5bd5a13`, `7013b1c`). Si una tarjeta en uso deja de ser arma o armadura, su referencia
+pasa al equipo (`74d60fc`). El seed quedó en 517 entradas, no las ~600 estimadas. La armadura y el escudo ya
+sobreviven al guardar: el «Contexto» de abajo describe cómo estaba todo antes.
+:::
+
+**Estado:** implementada · **Fecha:** 2026-12-07 · **Relacionada:** [herbarium](herbarium.md),
 [user-cards](user-cards.md)
 
 ## Contexto

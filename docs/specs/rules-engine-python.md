@@ -1,5 +1,18 @@
 # Spec: motor de reglas en Python (`apps/api/rules/`)
 
+:::info Estado
+**Propuesta, sin implementar.** No existe `apps/api/rules/` ni la fixture golden. Mientras tanto, la API tiene
+réplicas parciales hechas a mano: `characters/summary.py` (su docstring dice que replica `Character.readClasses`,
+para las columnas derivadas), `agents/abilities.py` («espejo» de `dice.ts` y `scoring.ts`, para las tiradas) y
+`agents/progression.py`, con las tablas de conjuros y dotes por clase y nivel copiadas de la SRD. Ningún test
+compara estas réplicas con TypeScript. Las
+tablas de botín no se copian: se generan desde `@repo/rules` (`schemas/loot-tables.json`).
+
+**Qué cambió respecto del plan:** la spec que dependía de esta, [characters-web-api](characters-web-api.md), se
+reemplazó por una solución que calcula la hoja en Next con `@repo/rules`, así que hoy nada bloquea por falta de este
+motor salvo la fixture golden de [spells-and-feats](spells-and-feats.md) y las reglas que el generador copia a mano.
+:::
+
 **Estado:** propuesta · **Fecha:** 2026-11-30 · **Prerrequisito de:** [characters-web-api](characters-web-api.md),
 [spells-and-feats](spells-and-feats.md)
 

@@ -5,9 +5,10 @@ import { Card, CardContent } from "@repo/ui/components/card";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { getSavedCharacter } from "../../../../lib/library";
+import { getSavedCharacter, getSimilarCharacters } from "../../../../lib/library";
 import { getDictionary, getLocale } from "../../dictionaries";
 import { Characters } from "../characters";
+import { SimilarCharacters } from "../similar-characters";
 
 /** Un uuid: cualquier otra cosa es 404 sin preguntarle a la API. */
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -27,7 +28,8 @@ export default async function SavedCharacterPage({ params }: PageProps<"/[lang]/
   const [{ id }, locale, dict] = await Promise.all([params, getLocale(), getDictionary()]);
   if (!UUID.test(id)) notFound();
 
-  const result = await getSavedCharacter(id, locale);
+  // Los parecidos en paralelo: no son críticos, si fallan la tira no aparece.
+  const [result, similar] = await Promise.all([getSavedCharacter(id, locale), getSimilarCharacters(id)]);
   if (!result.ok) {
     if (result.reason === "signed-out") redirect(href(locale, "/sign-in"));
     if (result.reason === "not-found") notFound();
@@ -51,7 +53,24 @@ export default async function SavedCharacterPage({ params }: PageProps<"/[lang]/
   const { payload, catalog } = result.data;
   const character = Character.fromPayload(payload);
   // El catálogo viaja también al cliente: al guardar, los nombres de la hoja vuelven a ser ids.
-  const saved = { id: result.data.id, values: character.toSheetValues({ catalog, locale }), summary: character.summary(locale), catalog };
+  const saved = {
+    id: result.data.id,
+    values: character.toSheetValues({ catalog, locale }),
+    summary: character.summary(locale),
+    catalog,
+    name: result.data.name,
+    portrait: result.data.portrait,
+  };
   // Leer el personaje ya pidió sesión.
-  return <Characters locale={locale} dict={dict.characters} cardsDict={dict.cards} signedIn saved={saved} />;
+  return (
+    <>
+      <Characters locale={locale} dict={dict.characters} cardsDict={dict.cards} siteName={dict.site.name} signedIn saved={saved} />
+      <SimilarCharacters
+        characters={similar.ok ? similar.data : []}
+        locale={locale}
+        dict={dict.characters.similar}
+        libraryDict={dict.library}
+      />
+    </>
+  );
 }

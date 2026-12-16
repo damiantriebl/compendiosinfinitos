@@ -29,7 +29,7 @@ export async function* streamCharacter(
   if (!res.ok || !res.body) {
     // Antes de empezar el stream, la ruta responde `{ error }` con el mensaje ya traducido.
     const body = (await res.json().catch(() => null)) as { error?: unknown } | null;
-    yield typeof body?.error === "string" ? { type: "error", error: body.error } : apiDown;
+    yield typeof body?.error === "string" ? { type: "error", error: body.error, status: res.status } : apiDown;
     return;
   }
 

@@ -25,14 +25,14 @@ The web frontend (Next.js) is part of the repo, but the main work is in [`apps/a
 
 The compendium is split into six tomes:
 
-| Tome           | What's in it                                                                           | Status                                                         |
-| -------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| **Characters** | Characters of any class (blacksmiths, innkeepers, fighters, druids…) with a full sheet | Working: AI generation, blank sheet, library and share links   |
-| **Arcana**     | Spells, cantrips and rituals                                                           | Working: the 338 SRD spells, plus your own and community cards |
-| **Feats**      | Origin and general feats, fighting styles and epic boons                               | Working: the 17 SRD feats, plus your own and community cards   |
-| **Forge**      | Weapons, armor and gear                                                                | Planned                                                        |
-| **Herbarium**  | Herbs, roots, poisons, salves and plasmas                                              | Planned                                                        |
-| **Bestiary**   | Creatures, spirits and beasts, with their stat block and plate                         | Planned                                                        |
+| Tome           | What's in it                                                                           | Status                                                                                                |
+| -------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| **Characters** | Characters of any class (blacksmiths, innkeepers, fighters, druids…) with a full sheet | Working: AI generation, AI portraits, blank sheet, library, share links and similar characters        |
+| **Arcana**     | Spells, cantrips and rituals                                                           | Working: the 338 SRD spells, plus your own and community cards                                        |
+| **Feats**      | Origin and general feats, fighting styles and epic boons                               | Working: the 17 SRD feats, plus your own and community cards                                          |
+| **Forge**      | Weapons, armor, magic items, gear and trinkets                                         | Working: the 517 SRD items, plus your own and community cards. They can be carried on a sheet         |
+| **Herbarium**  | Potions, poisons and ointments                                                         | Working: the 40 SRD entries, as a tab of Arcana, plus your own and community cards. Usable on a sheet |
+| **Bestiary**   | Creatures, spirits and beasts, with their stat block and plate                         | Planned                                                                                               |
 
 ---
 
@@ -42,18 +42,18 @@ A map of every part of the project that calls a model, prepares data with one, o
 
 ### Generation in the API ([`apps/api/agents/`](apps/api/agents))
 
-| File                                               | What it does                                                                             |
-| -------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [`character.py`](apps/api/agents/character.py)     | Step 1: the agent that writes the character, its middleware, retry policy and time limit |
-| [`schemas.py`](apps/api/agents/schemas.py)         | The JSON Schema projection that OpenAI's strict mode accepts                             |
-| [`partial.py`](apps/api/agents/partial.py)         | Partial-JSON snapshots for streaming                                                     |
-| [`choices.py`](apps/api/agents/choices.py)         | Step 2: the model picks spells and feats by id, from a list built from the database      |
-| [`progression.py`](apps/api/agents/progression.py) | The SRD class tables that decide how many cantrips, spells and feats a character gets    |
-| [`loot.py`](apps/api/agents/loot.py)               | Treasure, rolled in code with a seed on d100 tables                                      |
-| [`models.py`](apps/api/agents/models.py)           | The `ChatOpenAI` subclass that cleans up a provider quirk                                |
-| [`routes.py`](apps/api/agents/routes.py)           | The SSE endpoint, quota refunds and cancellation                                         |
-| [`accounts/quota.py`](apps/api/accounts/quota.py)  | The daily quota of generated sheets, atomic in Postgres                                  |
-| [`settings.py`](apps/api/settings.py)              | The model and its limits: `LLM_MODEL`, `LLM_EFFORT`, `LLM_MAX_TOKENS`                    |
+| File                                               | What it does                                                                                                                        |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| [`character.py`](apps/api/agents/character.py)     | Step 1: the agent that writes the character, its middleware, retry policy and time limit                                            |
+| [`schemas.py`](apps/api/agents/schemas.py)         | The JSON Schema projection that OpenAI's strict mode accepts                                                                        |
+| [`partial.py`](apps/api/agents/partial.py)         | Partial-JSON snapshots for streaming                                                                                                |
+| [`choices.py`](apps/api/agents/choices.py)         | Step 2: the model picks spells and feats by id, from a list built from the database. Spells related to the backstory go first (RAG) |
+| [`progression.py`](apps/api/agents/progression.py) | The SRD class tables that decide how many cantrips, spells and feats a character gets                                               |
+| [`loot.py`](apps/api/agents/loot.py)               | Treasure, rolled in code with a seed on d100 tables                                                                                 |
+| [`models.py`](apps/api/agents/models.py)           | The `ChatOpenAI` subclass that cleans up a provider quirk                                                                           |
+| [`routes.py`](apps/api/agents/routes.py)           | The SSE endpoint, quota refunds and cancellation                                                                                    |
+| [`accounts/quota.py`](apps/api/accounts/quota.py)  | The daily quota of generated sheets, atomic in Postgres                                                                             |
+| [`settings.py`](apps/api/settings.py)              | The model and its limits: `LLM_MODEL`, `LLM_EFFORT`, `LLM_MAX_TOKENS`                                                               |
 
 ### Generation in the web app ([`apps/web`](apps/web))
 
@@ -64,6 +64,25 @@ A map of every part of the project that calls a model, prepares data with one, o
 | [`app/[lang]/characters/contract.ts`](apps/web/app/[lang]/characters/contract.ts)       | The contract: the generator's input and the stream's events                        |
 | [`app/[lang]/characters/characters.tsx`](apps/web/app/[lang]/characters/characters.tsx) | The "Generate with AI" drawer and the sheet that fills in live                     |
 | [`app/[lang]/characters/mock-stream.ts`](apps/web/app/[lang]/characters/mock-stream.ts) | The fake generator (`GENERATOR=mock`), so Playwright and local dev spend no quota  |
+
+### Embeddings (pgvector)
+
+| File                                                                     | What it does                                                                                                                   |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| [`apps/api/embedder.py`](apps/api/embedder.py)                           | The shared embedder (`text-embedding-3-small`, 1536 dimensions, `EMBEDDING_MODEL`)                                             |
+| [`apps/api/characters/embeddings.py`](apps/api/characters/embeddings.py) | The text embedded for each character (concept and story, not the name or the numbers), computed in the background after saving |
+| [`apps/api/characters/similar.py`](apps/api/characters/similar.py)       | "Similar characters": the nearest ones by cosine distance, among yours and those other users published                         |
+| [`apps/api/catalog/embeddings.py`](apps/api/catalog/embeddings.py)       | The vectors of the SRD spells, for the RAG in step 2                                                                           |
+| [`apps/api/scripts/embed.py`](apps/api/scripts/embed.py)                 | `db:embed`: fills in missing or stale vectors for characters and SRD spells                                                    |
+
+### Portraits ([`apps/api/portraits/`](apps/api/portraits))
+
+| File                                                  | What it does                                                                                                    |
+| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| [`graph.py`](apps/api/portraits/graph.py)             | The portrait as a LangGraph graph: it reads the sheet, builds the prompt, renders, encodes and stores the image |
+| [`translation.py`](apps/api/portraits/translation.py) | A short model call that translates the character's appearance into English when the sheet doesn't have it       |
+| [`provider.py`](apps/api/portraits/provider.py)       | The image backends: Gemini (default), MAI or a `mock` that calls nobody (`PORTRAITS_BACKEND`)                   |
+| [`quota.py`](apps/api/portraits/quota.py)             | The monthly portrait quota, separate from the daily quota of sheets                                             |
 
 ### Data prepared with AI
 
@@ -76,16 +95,21 @@ A map of every part of the project that calls a model, prepares data with one, o
 
 ### Design docs ([`docs/ai/`](docs/ai), in Spanish)
 
-| Page                                                        | What it covers                                                                               |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| [Overview](docs/ai/index.md)                                | What the model decides and what the code decides, the "ladder", and the stage of each piece  |
-| [Generation endpoint](docs/ai/generation-endpoint.md)       | `POST /personajes/generar` step by step: quota, errors, streaming and the sequence diagram   |
-| [Schema for the LLM](docs/ai/llm-schema.md)                 | Why the model doesn't get the full schema, and how the answer is validated afterwards        |
-| [Equipment, backstory and treasure](docs/ai/loot-tables.md) | Equipment level, backstory length and treasure tables A–E                                    |
-| [Future stages](docs/ai/stages.md)                          | The four stages: character, spells and feats by id, a village with LangGraph, an assistant   |
-| [Claude rules](docs/ai/claude-rules.md)                     | The pitfalls of using Claude from LangChain (the original design, before the move to OpenAI) |
-| [Spells and feats](docs/specs/spells-and-feats.md)          | The spec of the catalog with integer ids, which is what step 2 offers the model              |
-| [Accounts and limits](docs/specs/auth-and-limits.md)        | The spec of accounts, plans and the daily generation quota                                   |
+| Page                                                        | What it covers                                                                                                        |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| [Overview](docs/ai/index.md)                                | What the model decides and what the code decides, the "ladder", and the stage of each piece                           |
+| [Generation endpoint](docs/ai/generation-endpoint.md)       | `POST /personajes/generar` step by step: quota, errors, streaming and the sequence diagram                            |
+| [Schema for the LLM](docs/ai/llm-schema.md)                 | Why the model doesn't get the full schema, and how the answer is validated afterwards                                 |
+| [Model rules](docs/ai/model-rules.md)                       | The rules and pitfalls of calling the model from LangChain: strict mode, `commentary`, retries, refusals, time budget |
+| [Equipment, backstory and treasure](docs/ai/loot-tables.md) | Equipment level, backstory length and treasure tables A–E                                                             |
+| [Embeddings and RAG](docs/ai/embeddings-and-rag.md)         | Character and spell vectors, `db:embed`, and the spell RAG in step 2 with its measurements                            |
+| [Traces and Studio](docs/ai/observability.md)               | LangSmith traces (prompt, answer, tokens and cost per user) and LangGraph Studio                                      |
+| [Tests and evals](docs/ai/testing-and-evals.md)             | How the AI pipeline is tested without calling a model, and what is still missing (offline evals)                      |
+| [Future stages](docs/ai/stages.md)                          | The four stages: character, spells and feats by id, a village with LangGraph, an assistant                            |
+| [Spells and feats](docs/specs/spells-and-feats.md)          | The spec of the catalog with integer ids, which is what step 2 offers the model                                       |
+| [Accounts and limits](docs/specs/auth-and-limits.md)        | The spec of accounts, plans and the daily generation quota                                                            |
+
+The rest of the documentation is listed in [Documentation](#documentation).
 
 ### Tests
 
@@ -96,10 +120,14 @@ A map of every part of the project that calls a model, prepares data with one, o
   - [`test_partial.py`](apps/api/tests/test_partial.py): partial-JSON snapshots;
   - [`test_loot.py`](apps/api/tests/test_loot.py): treasure rolls;
   - [`test_generation_route.py`](apps/api/tests/test_generation_route.py): the endpoint, SSE and quota refunds;
-  - [`test_quota.py`](apps/api/tests/test_quota.py): the daily quota.
+  - [`test_quota.py`](apps/api/tests/test_quota.py): the daily quota;
+  - [`test_similar_characters.py`](apps/api/tests/test_similar_characters.py) and
+    [`test_spell_embeddings.py`](apps/api/tests/test_spell_embeddings.py): character and spell vectors and similar
+    characters, with a fake embedder (the spell RAG is tested in `test_choices.py`);
+  - [`test_portraits.py`](apps/api/tests/test_portraits.py): the portrait graph, its quota and its endpoints.
 - **Web:** [`apps/web/e2e/characters.spec.ts`](apps/web/e2e/characters.spec.ts), end to end with the fake generator.
 
-None of them spend tokens: model calls are replaced by fakes.
+None of them spend tokens: model, embedding and image calls are replaced by fakes.
 
 ### For coding agents
 
@@ -148,6 +176,17 @@ agents that work on the code.
   - user input goes in as _material_, never as instructions;
   - pre-filled sheets are truncated to cap the cost per request;
   - the second step sees only ids and names.
+- **Embeddings with pgvector, and an honest measurement:**
+  - **Similar characters:** each saved character gets a vector (its concept and story, not its name or its numbers)
+    in a background task, so saving never waits for OpenAI. An HNSW index with pgvector's iterative scan finds the
+    nearest ones among your characters and the ones other users published (`GET /personajes/{id}/parecidos`).
+  - **Spells related to the backstory (RAG) in step 2:** the SRD spells closest to the character go first in the
+    message, with a one-line description. The `enum` doesn't change, so the model can still pick any legal spell; if
+    the search fails or takes more than 5 s, the message goes out without it.
+  - Measured with the real model (45 runs), the RAG didn't make the choices more thematic and slightly lowered the
+    basic survival spells. Whether to turn it off is an open decision
+    ([`docs/ai/embeddings-and-rag.md`](docs/ai/embeddings-and-rag.md)).
+  - Each vector stores a hash of its text and the model, so `db:embed` only pays for what is missing or stale.
 - **A provider quirk handled at the right layer:** sometimes the model sends an extra `commentary` message with
   structured output, and it breaks JSON parsing. A small `ChatOpenAI` subclass removes those blocks in both the
   non-streaming and the streaming paths, before LangChain parses anything.
@@ -166,24 +205,25 @@ agents that work on the code.
   - The Python API checks against the same file what it stores _and_ what the LLM returns.
   - The database stores only a compact payload of _decisions_. Everything derivable is computed when the character is
     read, so a rules fix updates every saved character.
-- **Data pipeline from the official SRD:** the official SRD 5.2.1 PDF (CC-BY-4.0) becomes a seed of **338 spells and
-  17 feats**.
+- **Data pipeline from the official SRD:** the official SRD 5.2.1 PDF (CC-BY-4.0) becomes seeds of **338 spells, 17
+  feats, 517 Forge items and 40 Herbarium entries**.
   - It goes through `pdftotext` and parsers that rebuild paragraphs and drop page furniture.
   - Ids stay stable across rebuilds, so saved characters keep pointing at the same spells.
   - All 338 spells are fully translated into Spanish (see [Data prepared with AI](#data-prepared-with-ai)).
   - Lookups that miss a language fall back to English.
-- **User content:** users can write their own spell and feat cards and publish them to the community. Other users can
-  star them.
+- **User content:** users can write their own spell, feat, Forge and Herbarium cards and publish them to the
+  community. Other users can star them.
   - There is a cap of 500 cards per type and per user.
   - When a card is deleted, characters that used it keep an inline copy.
 - **Migrations:** Alembic on Neon Postgres.
   - Every migration is rehearsed on a throwaway database branch: upgrade, check, downgrade, upgrade.
   - CI creates a Neon branch for each pull request, migrates it and runs the tests there.
-  - Production migrates on merge, so migrations are written expand/contract.
+  - Production migrates on merge, so migrations are written expand/contract. The same workflow reloads the catalog
+    seed and then runs `db:embed`, which is skipped if the `production` environment has no `OPENAI_API_KEY`.
 - **Tests:**
-  - **214 pytest tests.** Each test runs inside a transaction that is rolled back, with routes' commits turned into
-    savepoints.
-  - LLM calls are replaced by fakes, so the suite spends no tokens.
+  - **More than 400 pytest tests.** Each test runs inside a transaction that is rolled back, with routes' commits
+    turned into savepoints.
+  - LLM, embedding and image calls are replaced by fakes, so the suite spends no tokens.
   - **Playwright** end-to-end tests run against a mock generator.
 
 ---
@@ -198,7 +238,7 @@ flowchart LR
     A --> S1["Step 1: character<br/>create_agent + strict schema"]
     S1 --> V["Seeded dice rolls<br/>+ jsonschema validation"]
     V --> S2["Step 2: spells and feats<br/>ids from an enum"]
-    S2 --> C[("SRD catalog<br/>338 spells, 17 feats")]
+    S2 --> C[("SRD catalog<br/>338 spells, 17 feats<br/>+ spell vectors (pgvector)")]
     A -.->|"SSE: stage, partial, done / error"| W
     W -.->|"stream passthrough"| B
 ```
@@ -234,6 +274,11 @@ flowchart LR
      spell level, origin and general feats, fighting styles, and feat prerequisites.
    - **No LLM call when nothing needs choosing:** if a list has no more options than the character gets, everything
      is assigned without calling the model.
+   - **Spells related to the backstory (RAG):** before asking, the character is embedded once and each spell list is
+     ranked by vector distance. The closest ones (up to 20 spells, or 5 cantrips) go first with a one-line
+     description; the rest go by name only. Feats and short lists are not ranked. The `enum` stays the same, and if
+     the search fails or takes more than 5 s the message goes out without it. Measured with the real model, it brought
+     no improvement ([`docs/ai/embeddings-and-rag.md`](docs/ai/embeddings-and-rag.md)).
    - **Cleaning the answer:** ids outside the list are dropped, duplicates are removed, and the count is capped.
      Booleans are filtered out too, because `True` is an `int` in Python.
    - **If step 2 fails,** the character is still returned without spells. It's better to degrade than to waste a
@@ -264,34 +309,37 @@ last one. The scores already come with the final rolls (same seed), so the numbe
 
 ### Where to look in the code
 
-| Topic                                             | File                                                           |
-| ------------------------------------------------- | -------------------------------------------------------------- |
-| Agent setup, middleware, retry policy, timeout    | [`apps/api/agents/character.py`](apps/api/agents/character.py) |
-| JSON Schema → strict-mode projection              | [`apps/api/agents/schemas.py`](apps/api/agents/schemas.py)     |
-| Partial-JSON snapshots for streaming              | [`apps/api/agents/partial.py`](apps/api/agents/partial.py)     |
-| Constrained choice of spells and feats by id      | [`apps/api/agents/choices.py`](apps/api/agents/choices.py)     |
-| Seeded treasure rolls on loot tables              | [`apps/api/agents/loot.py`](apps/api/agents/loot.py)           |
-| Provider quirk workaround (`ChatOpenAI` subclass) | [`apps/api/agents/models.py`](apps/api/agents/models.py)       |
-| SSE endpoint, quota refunds, cancellation         | [`apps/api/agents/routes.py`](apps/api/agents/routes.py)       |
-| Atomic daily quota                                | [`apps/api/accounts/quota.py`](apps/api/accounts/quota.py)     |
-| JWT verification (EdDSA + JWKS)                   | [`apps/api/auth/tokens.py`](apps/api/auth/tokens.py)           |
-| SRD PDF → seed pipeline                           | [`apps/api/scripts/srd/`](apps/api/scripts/srd)                |
-| Test fixtures (transaction rollback per test)     | [`apps/api/tests/conftest.py`](apps/api/tests/conftest.py)     |
-| Design notes on the AI (Spanish)                  | [`docs/ai/`](docs/ai)                                          |
+| Topic                                             | File                                                               |
+| ------------------------------------------------- | ------------------------------------------------------------------ |
+| Agent setup, middleware, retry policy, timeout    | [`apps/api/agents/character.py`](apps/api/agents/character.py)     |
+| JSON Schema → strict-mode projection              | [`apps/api/agents/schemas.py`](apps/api/agents/schemas.py)         |
+| Partial-JSON snapshots for streaming              | [`apps/api/agents/partial.py`](apps/api/agents/partial.py)         |
+| Constrained choice of spells and feats by id, RAG | [`apps/api/agents/choices.py`](apps/api/agents/choices.py)         |
+| Similar characters (pgvector)                     | [`apps/api/characters/similar.py`](apps/api/characters/similar.py) |
+| Backfill of vectors (`db:embed`)                  | [`apps/api/scripts/embed.py`](apps/api/scripts/embed.py)           |
+| Portrait graph (LangGraph)                        | [`apps/api/portraits/graph.py`](apps/api/portraits/graph.py)       |
+| Seeded treasure rolls on loot tables              | [`apps/api/agents/loot.py`](apps/api/agents/loot.py)               |
+| Provider quirk workaround (`ChatOpenAI` subclass) | [`apps/api/agents/models.py`](apps/api/agents/models.py)           |
+| SSE endpoint, quota refunds, cancellation         | [`apps/api/agents/routes.py`](apps/api/agents/routes.py)           |
+| Atomic daily quota                                | [`apps/api/accounts/quota.py`](apps/api/accounts/quota.py)         |
+| JWT verification (EdDSA + JWKS)                   | [`apps/api/auth/tokens.py`](apps/api/auth/tokens.py)               |
+| SRD PDF → seed pipeline                           | [`apps/api/scripts/srd/`](apps/api/scripts/srd)                    |
+| Test fixtures (transaction rollback per test)     | [`apps/api/tests/conftest.py`](apps/api/tests/conftest.py)         |
+| Design notes on the AI (Spanish)                  | [`docs/ai/`](docs/ai)                                              |
 
 ---
 
 ## Tech stack
 
-| Layer            | Technology                                                                                                                                  |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| API (`apps/api`) | Python 3.13 with [uv](https://docs.astral.sh/uv/) · FastAPI · SQLModel · Alembic · psycopg 3 · PyJWT · jsonschema                           |
-| AI               | LangChain v1 (`create_agent`, middleware, `ProviderStrategy`) · `langchain-openai` (Responses API). The model is configurable (`LLM_MODEL`) |
-| Database         | Postgres on [Neon](https://neon.tech) (branches for dev, test, each PR and production) · Neon Auth                                          |
-| Web (`apps/web`) | Next.js 16 (App Router, Server Actions) · React 19 · Tailwind CSS 4 · i18n with translated routes                                           |
-| Shared packages  | `@repo/rules` (D&D 2024 rules engine and the JSON Schema source) · `@repo/character-sheet` · `@repo/i18n`                                   |
-| Tests            | pytest · Vitest · Playwright                                                                                                                |
-| Infra            | Turborepo + pnpm monorepo · Vercel (web and API) · GitHub Actions (CI, Neon branches per PR, production migrations)                         |
+| Layer            | Technology                                                                                                                                                                                                                                                                  |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| API (`apps/api`) | Python 3.13 with [uv](https://docs.astral.sh/uv/) · FastAPI · SQLModel · Alembic · psycopg 3 · PyJWT · jsonschema · pgvector                                                                                                                                                |
+| AI               | LangChain v1 (`create_agent`, middleware, `ProviderStrategy`) · `langchain-openai` (Responses API). The model is configurable (`LLM_MODEL`) · OpenAI embeddings (`text-embedding-3-small`) · LangGraph (portraits) · Gemini or MAI for images · LangSmith traces (optional) |
+| Database         | Postgres on [Neon](https://neon.tech) (branches for dev, test, each PR and production) with pgvector · Neon Auth                                                                                                                                                            |
+| Web (`apps/web`) | Next.js 16 (App Router, Server Actions) · React 19 · Tailwind CSS 4 · i18n with translated routes                                                                                                                                                                           |
+| Shared packages  | `@repo/rules` (D&D 2024 rules engine and the JSON Schema source) · `@repo/character-sheet` · `@repo/i18n` · `@repo/ui` · `@repo/eslint-config` (ESLint with typescript-eslint)                                                                                              |
+| Tests            | pytest · Vitest · Playwright                                                                                                                                                                                                                                                |
+| Infra            | Turborepo + pnpm monorepo · Vercel (web and API) · GitHub Actions (CI, Neon branches per PR, production migrations)                                                                                                                                                         |
 
 ## Repository layout
 
@@ -301,23 +349,42 @@ apps/
     agents/             LLM pipeline: character, spells and feats, streaming, model setup
     accounts/           Plans and daily generation quota
     auth/               Neon Auth JWT verification
-    catalog/            SRD spells and feats, user cards, community, favorites
-    characters/         Character CRUD and share links
+    catalog/            SRD spells, feats, Forge and Herbarium, user cards, community, favorites, spell vectors
+    characters/         Character CRUD, share links, publishing and similar characters (pgvector)
     library/            A user's saved items
+    portraits/          AI portraits: LangGraph graph, image backends, monthly quota, storage
     migrations/         Alembic
     schemas/            JSON Schemas (generated from packages/rules)
-    scripts/            Seeding, migration rehearsal, SRD import
-    seeds/              spells.json, feats.json
+    scripts/            Seeding, vectors (embed.py), migration rehearsal, SRD import
+    seeds/              spells.json, feats.json, forge.json, herbs.json
     tests/
-  web/                  Next.js app (the "tomes": Characters, Arcana, Feats, Library...)
+  web/                  Next.js app (the "tomes": Characters, Arcana, Feats, Forge, Library...)
   docs/                 Docusaurus documentation site (Spanish)
 packages/
   rules/                D&D 2024 rules engine (TypeScript) and payload schema
   character-sheet/      Character sheet component
   i18n/                 Locales, translated routes, translate()
-  ui/, eslint-config/, typescript-config/
+  eslint-config/        Shared ESLint config: .js and .ts/.tsx with typescript-eslint
+  ui/, typescript-config/
 docs/                   Design notes, specs, API reference (Spanish)
 ```
+
+## Documentation
+
+The in-depth docs are in [`docs/`](docs), in Spanish, and are served as a site with `pnpm --filter docs dev`. Start
+at [`docs/index.md`](docs/index.md).
+
+| Section                                              | What it covers                                                                                                                                  |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Getting started](docs/getting-started/index.md)     | Local setup, every command, and how the monorepo is organized                                                                                   |
+| [Architecture and flows](docs/architecture/index.md) | The components, and one page per flow: sign-in, generating, saving, library and sharing, quota, portraits, similar characters, i18n, data model |
+| [API](docs/api/index.md)                             | Each module of `apps/api`, with the full endpoint reference in [`docs/api/endpoints.md`](docs/api/endpoints.md)                                 |
+| [Web](docs/web/index.md)                             | Pages, routing and i18n, auth, the generator, library and sharing, configuration and tests of `apps/web`                                        |
+| [Packages](docs/packages)                            | The rules engine, the character sheet, i18n, UI and the lint and type tooling                                                                   |
+| [AI and LangChain](docs/ai/index.md)                 | The generation pipeline, model rules, embeddings and RAG, traces and tests (key pages in [Everything that uses AI](#everything-that-uses-ai))   |
+| [Operations](docs/operations)                        | Environments (Neon and Vercel), CI/CD, and the procedure for migrations, seed and vectors                                                       |
+| [Specs](docs/specs)                                  | Design specs of each feature                                                                                                                    |
+| [Glossary](docs/glossary.md)                         | The English identifiers and SRD terms the code uses                                                                                             |
 
 ---
 
@@ -329,10 +396,14 @@ docs/                   Design notes, specs, API reference (Spanish)
 - **Python 3.13+** and **[uv](https://docs.astral.sh/uv/)**.
 - **Postgres:**
   - The project uses [Neon](https://neon.tech), with a `dev` branch and a `test` branch.
-  - Any Postgres 16+ works for the database itself.
+  - Any Postgres 16+ works for the database itself, with the `vector` (pgvector 0.8+) and `unaccent` extensions
+    available: the migrations create them.
   - Signing in needs **Neon Auth**. Without it you can browse the site and the catalog, but you can't sign in,
     generate or save.
-- An **OpenAI API key**, to generate characters. Without one, the generation endpoint returns 503 and charges no quota.
+- An **OpenAI API key**, to generate characters and compute vectors. Without one, the generation endpoint returns 503
+  and charges no quota, and there are no similar characters.
+- Optional: a **Gemini API key** for portraits. Without one, asking for a portrait returns 503, unless you use the
+  `mai` backend or the `mock` one, which spends nothing.
 - Optional: **PowerShell 7** (`pwsh`) for `pnpm dev:all`.
 
 ### 1. Install
@@ -349,17 +420,21 @@ cd apps/api && uv sync && cd ../..
 
 **API:** copy `apps/api/.env.example` to `apps/api/.env`.
 
-| Variable                                          | Required       | What it's for                                                                             |
-| ------------------------------------------------- | -------------- | ----------------------------------------------------------------------------------------- |
-| `DATABASE_URL`                                    | Yes            | Postgres, pooled connection. Used by the app                                              |
-| `DATABASE_URL_UNPOOLED`                           | Recommended    | Direct connection. Used by Alembic                                                        |
-| `TEST_DATABASE_URL`                               | For DB tests   | A separate database for pytest. Without it, the database tests are skipped                |
-| `NEON_AUTH_BASE_URL`                              | For sign-in    | Neon Auth URL (`https://ep-….neonauth…/neondb/auth`). The API downloads the JWKS from it  |
-| `OPENAI_API_KEY`                                  | For generation | Without it, `POST /personajes/generar` returns 503                                        |
-| `LLM_MODEL`, `LLM_EFFORT`, `LLM_MAX_TOKENS`       | No             | Model id, reasoning effort and max output tokens (defaults: `gpt-6-luna`, `low`, `16000`) |
-| `FREE_DAILY_GENERATIONS`, `PRO_DAILY_GENERATIONS` | No             | Daily quota per plan (defaults: 3 and 50)                                                 |
-| `DAILY_GENERATION_REFUNDS`                        | No             | Failed generations refunded per user per day (default: 3)                                 |
-| `NEON_API_KEY`                                    | No             | Only for `db:rehearse` (temporary Neon branches)                                          |
+| Variable                                          | Required       | What it's for                                                                                     |
+| ------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`                                    | Yes            | Postgres, pooled connection. Used by the app                                                      |
+| `DATABASE_URL_UNPOOLED`                           | Recommended    | Direct connection. Used by Alembic                                                                |
+| `TEST_DATABASE_URL`                               | For DB tests   | A separate database for pytest. Without it, the database tests are skipped                        |
+| `NEON_AUTH_BASE_URL`                              | For sign-in    | Neon Auth URL (`https://ep-….neonauth…/neondb/auth`). The API downloads the JWKS from it          |
+| `OPENAI_API_KEY`                                  | For generation | Without it, `POST /personajes/generar` returns 503                                                |
+| `LLM_MODEL`, `LLM_EFFORT`, `LLM_MAX_TOKENS`       | No             | Model id, reasoning effort and max output tokens (defaults: `gpt-6-luna`, `low`, `16000`)         |
+| `EMBEDDING_MODEL`                                 | No             | Embedding model (default: `text-embedding-3-small`). If you change it, run `db:embed` again       |
+| `GEMINI_API_KEY`, `PORTRAITS_BACKEND`             | For portraits  | Image provider key, and the backend: `gemini` (default), `mai` or `mock` (a fixed image, no cost) |
+| `PORTRAIT_STORAGE_DIR`                            | For portraits  | A local folder for the images in development. Without it, they go to Vercel Blob                  |
+| `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`          | No             | AI traces in LangSmith. Off unless both are set                                                   |
+| `FREE_DAILY_GENERATIONS`, `PRO_DAILY_GENERATIONS` | No             | Daily quota per plan (defaults: 3 and 50)                                                         |
+| `DAILY_GENERATION_REFUNDS`                        | No             | Failed generations refunded per user per day (default: 3)                                         |
+| `NEON_API_KEY`                                    | No             | Only for `db:rehearse` (temporary Neon branches)                                                  |
 
 Neon connection strings can be pasted as they are: `settings.py` rewrites them to use the psycopg 3 driver.
 
@@ -377,7 +452,12 @@ Neon connection strings can be pasted as they are: `settings.py` rewrites them t
 ```sh
 pnpm --filter @repo/api db:migrate   # alembic upgrade head
 pnpm --filter @repo/api db:seed      # load the SRD catalog (idempotent upsert)
+pnpm --filter @repo/api db:embed     # vectors for characters and SRD spells (needs OPENAI_API_KEY)
 ```
+
+`db:embed` only asks OpenAI for vectors that are missing or stale (it compares a hash of the text and the model), so it
+is safe to run again: after each seed, after changing `EMBEDDING_MODEL`, or to fill in characters whose vector failed
+when they were saved. Without it, generation still works, but no spell shows up as related to the backstory.
 
 As a safety guard, the seed refuses to run against anything but the project's Neon `dev` branch. With your own
 database, add `--force`:
@@ -417,10 +497,14 @@ To run one app only: `pnpm dev --filter web` or `pnpm --filter @repo/api dev`.
    - The sheet fills in live. Spellcasters get spells and feats in a second pass.
 3. **Save, edit and share:** save the character to your **Library**, edit any field, or create a read-only share
    link.
+   - A saved character can get an AI **portrait**, with its own monthly quota.
+   - Below a saved character's sheet, up to six **similar characters** show up: yours, or ones other users chose to
+     **publish** from their Library.
 4. **Browse the catalog:**
    - **Arcana** (`/en/arcana`) lists the 338 SRD spells, community cards, your favorites and your own cards, with
-     filters by class, level and source.
-   - **Feats** (`/en/feats`) does the same for feats.
+     filters by class, level and source. The **Herbarium** is one of its tabs.
+   - **Feats** (`/en/feats`) does the same for feats, and the **Forge** (`/en/forge`) for weapons, armor, magic items,
+     gear and trinkets.
    - You can write your own cards and publish them.
 
 The free plan allows 3 generated sheets per day. The UI shows how many are left and when the limit resets.
@@ -442,18 +526,21 @@ curl "http://127.0.0.1:8000/dotes?categoria=origin&locale=en"
 
 Everything else needs a Neon Auth JWT as `Authorization: Bearer <token>`.
 
-| Method and path                                                    | What it does                                                                                    |
-| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| `POST /personajes/generar`                                         | Generates a character. JSON, or SSE with `Accept: text/event-stream`                            |
-| `GET /cuenta`                                                      | Plan and today's quota                                                                          |
-| `POST`, `GET /personajes`                                          | Create a character (the payload is validated against the schema) or list yours                  |
-| `GET`, `PUT`, `DELETE /personajes/{id}`                            | Read, replace or delete a character                                                             |
-| `POST`, `DELETE /personajes/{id}/compartir`                        | Create or revoke a share link                                                                   |
-| `GET /compartidos/{token}`                                         | Read a shared character, no account needed                                                      |
-| `GET /biblioteca`                                                  | Everything you saved                                                                            |
-| `GET`, `POST /conjuros` and `/dotes`                               | Search the catalog (`origen=srd`, `comunidad`, `favoritos`, `mios` or `todos`) or create a card |
-| `PUT`, `DELETE /conjuros/{id}` and `/dotes/{id}`                   | Edit or delete your card                                                                        |
-| `PUT`, `DELETE /conjuros/{id}/favorito` and `/dotes/{id}/favorito` | Star or unstar a card                                                                           |
+| Method and path                                                            | What it does                                                                                                              |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `POST /personajes/generar`                                                 | Generates a character. JSON, or SSE with `Accept: text/event-stream`                                                      |
+| `GET /cuenta`                                                              | Plan and today's quota                                                                                                    |
+| `POST`, `GET /personajes`                                                  | Create a character (the payload is validated against the schema) or list yours                                            |
+| `GET`, `PUT`, `DELETE /personajes/{id}`                                    | Read, replace or delete a character                                                                                       |
+| `POST`, `DELETE /personajes/{id}/compartir`                                | Create or revoke a share link                                                                                             |
+| `POST`, `DELETE /personajes/{id}/publicar`                                 | Publish or unpublish a character, so it shows up in other users' similar characters                                       |
+| `GET /personajes/{id}/parecidos`                                           | The most similar characters (`limite`, 6 by default, up to 12): yours or published ones. Empty while it has no vector yet |
+| `POST /personajes/{id}/retrato`, `GET /personajes/{id}/retrato/estado`     | Ask for a portrait, or read its status and the monthly quota                                                              |
+| `GET /compartidos/{token}`                                                 | Read a shared character, no account needed                                                                                |
+| `GET /biblioteca`                                                          | Everything you saved                                                                                                      |
+| `GET`, `POST /conjuros`, `/dotes`, `/forja` and `/herbolario`              | Search the catalog (`origen=srd`, `comunidad`, `favoritos`, `mios` or `todos`) or create a card                           |
+| `PUT`, `DELETE /conjuros/{id}` (and the same for the other three)          | Edit or delete your card                                                                                                  |
+| `PUT`, `DELETE /conjuros/{id}/favorito` (and the same for the other three) | Star or unstar a card                                                                                                     |
 
 The API paths are in Spanish (the product's primary language). JSON keys and ids are in English. The full reference,
 with every status code, is in [`docs/api/endpoints.md`](docs/api/endpoints.md).
@@ -462,15 +549,17 @@ with every status code, is in [`docs/api/endpoints.md`](docs/api/endpoints.md).
 
 ## Development
 
-| Command                                         | What it does                                                                               |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `pnpm test`                                     | Vitest in the packages and pytest in the API                                               |
-| `pnpm --filter @repo/api test`                  | API tests only. The database tests need `TEST_DATABASE_URL`                                |
-| `pnpm --filter web e2e`                         | Playwright end-to-end tests. They need the API running; the web runs with `GENERATOR=mock` |
-| `pnpm lint` / `pnpm check-types`                | ESLint (no warnings allowed) and TypeScript                                                |
-| `pnpm --filter @repo/api db:revision "message"` | Autogenerate an Alembic migration. **Review it by hand**                                   |
-| `pnpm --filter @repo/api db:rehearse`           | Rehearse the pending migration on a throwaway Neon branch                                  |
-| `pnpm --filter docs dev`                        | The documentation site on <http://localhost:3200>                                          |
+| Command                                         | What it does                                                                                                                                                                            |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm test`                                     | Vitest in the packages and pytest in the API                                                                                                                                            |
+| `pnpm --filter @repo/api test`                  | API tests only. The database tests need `TEST_DATABASE_URL`                                                                                                                             |
+| `pnpm --filter web e2e`                         | Playwright end-to-end tests. They need the API running; the web runs with `GENERATOR=mock`                                                                                              |
+| `pnpm lint` / `pnpm check-types`                | ESLint (no warnings allowed) and TypeScript. ESLint checks `.js` and `.ts`/`.tsx` with typescript-eslint, without type information ([`packages/eslint-config`](packages/eslint-config)) |
+| `pnpm --filter @repo/api db:revision "message"` | Autogenerate an Alembic migration. **Review it by hand**                                                                                                                                |
+| `pnpm --filter @repo/api db:rehearse`           | Rehearse the pending migration on a throwaway Neon branch                                                                                                                               |
+| `pnpm --filter @repo/api db:embed`              | Compute missing or stale vectors for characters and SRD spells ([`scripts/embed.py`](apps/api/scripts/embed.py)). Run it after `db:seed`; it is idempotent                              |
+| `pnpm --filter @repo/api studio`                | LangGraph Studio with the `character` and `portrait` graphs                                                                                                                             |
+| `pnpm --filter docs dev`                        | The documentation site on <http://localhost:3200>                                                                                                                                       |
 
 To rebuild the spell and feat seeds from the official SRD PDF, see
 [`apps/api/scripts/srd/README.md`](apps/api/scripts/srd/README.md).
@@ -503,7 +592,9 @@ Other planned work:
   ([`docs/specs/rules-engine-python.md`](docs/specs/rules-engine-python.md)).
 - Monster generation, with the same pattern and its own schema.
 - Payments for the Pro plan.
-- The remaining tomes: Forge, Herbarium and Bestiary.
+- The remaining tome: the Bestiary.
+- Decide whether the spell RAG stays on, since the measurement showed no gain
+  ([`docs/ai/embeddings-and-rag.md`](docs/ai/embeddings-and-rag.md)).
 
 ---
 

@@ -17,6 +17,7 @@ from collections.abc import AsyncIterator
 
 from fastapi import APIRouter, HTTPException, Request, status
 from fastapi.responses import StreamingResponse
+from langsmith import traceable
 from sqlmodel import Session
 from starlette.concurrency import run_in_threadpool
 
@@ -25,6 +26,7 @@ from auth import AuthUser, CurrentUser
 from catalog.lookup import CatalogOut, catalog_for
 from characters.models import Locale
 from db import SessionDep
+from observability import ai_trace, flush_traces
 from settings import settings
 
 from .character import (
@@ -80,7 +82,28 @@ async def run_generation(
     quota: GenerationQuota,
     emit: Emit = ignore_events,
 ) -> dict:
-    """Los dos pasos, con el cupo ya cobrado. Si el primero falla, devuelve la planilla (con tope) y tira el error."""
+    """Los dos pasos, con el cupo ya cobrado. Si el primero falla, devuelve la planilla (con tope) y tira el error.
+
+    Se traza acá y no en la ruta: con SSE esto corre en una tarea aparte, después de que la ruta respondió.
+    """
+    try:
+        with ai_trace("character_generation", user_id=user.id, locale=body.locale, plan=quota.plan):
+            return await generate_steps(body, user, session, quota, emit)
+    finally:
+        # También si el cliente cortó: lo que el modelo alcanzó a gastar queda registrado.
+        await run_in_threadpool(flush_traces)
+
+
+def traced_request(inputs: dict) -> dict:
+    """En la traza, solo el pedido: la sesión, el usuario y el cupo no se serializan (el usuario va en la metadata)."""
+    return {"request": inputs["body"].model_dump(exclude_none=True)}
+
+
+@traceable(name="character_generation", process_inputs=traced_request)
+async def generate_steps(
+    body: CharacterRequest, user: AuthUser, session: Session, quota: GenerationQuota, emit: Emit
+) -> dict:
+    """La raíz de la traza: el personaje (`character`) y los conjuros y dotes (`choices`) cuelgan de acá."""
     started = time.monotonic()
     try:
         payload = await generate_character(body, on_event=emit)

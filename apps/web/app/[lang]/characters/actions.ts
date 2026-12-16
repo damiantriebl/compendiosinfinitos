@@ -4,6 +4,7 @@ import { isLocale, translate, type Locale, type Localized } from "@repo/i18n";
 import { Character, type Catalog } from "@repo/rules";
 import { ApiUnreachable, apiFetch } from "../../../lib/api";
 import { API_DOWN, apiErrorMessage } from "./api-errors";
+import { isBlankSheet } from "./contract";
 
 export type SaveResult = { ok: true; id: string } | { ok: false; error: string };
 
@@ -13,11 +14,17 @@ const SAVE_FAILED: Localized = {
   pt: "Não foi possível salvar o personagem. Revise a ficha e tente de novo.",
 };
 
+const BLANK_SHEET: Localized = {
+  es: "Escribí algo en la hoja para poder guardarla.",
+  en: "Write something on the sheet to save it.",
+  pt: "Escreva algo na ficha para poder salvá-la.",
+};
+
 /**
  * Guarda la hoja en la base vía FastAPI. Sin `id` crea (`POST /personajes`); con `id` reemplaza (`PUT`).
  *
- * La hoja se convierte al payload compacto acá, en el servidor; cuando exista el motor en Python, esta conversión
- * pasa a `POST /personajes/hoja` (spec characters-web-api). La URL de la API nunca llega al navegador.
+ * La hoja se convierte al payload compacto acá, en el servidor, con `@repo/rules`. La URL de la API nunca llega al
+ * navegador.
  *
  * Pide sesión: `apiFetch` manda el JWT de Neon Auth y la API guarda el personaje a nombre de ese usuario.
  *
@@ -33,6 +40,8 @@ export async function saveCharacter(
   catalog?: Catalog,
 ): Promise<SaveResult> {
   const lang = isLocale(locale) ? locale : "es";
+  // La UI ya deshabilita «Guardar» con la hoja en blanco, pero la Server Action se puede llamar sin ella.
+  if (isBlankSheet(sheet)) return { ok: false, error: translate(BLANK_SHEET, lang) };
   let payload: unknown;
   try {
     payload = Character.fromSheetValues(sheet, lang, catalog).toJSON();

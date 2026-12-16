@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import Markdown from "react-markdown";
 import { useField, useSheetLocale, useSheetReadOnly } from "../state";
 import type { Field } from "../types";
@@ -17,6 +17,11 @@ export interface MarkdownAreaProps {
   /** Cuerpo de letra en pt. Por defecto 7. */
   size?: number;
   readOnly?: boolean;
+  /**
+   * Un recuadro de 2:3 arriba a la derecha (el retrato del personaje), que el contenido tiene que llenar. El texto
+   * formateado lo rodea; mientras se edita, el textarea se angosta y queda a su izquierda.
+   */
+  inset?: ReactNode;
   className?: string;
   style?: CSSProperties;
 }
@@ -30,12 +35,19 @@ export interface MarkdownAreaProps {
  *
  * Como `TextArea`, marca la esquina si lo que se ve (la vista o el textarea) no entra en la caja: en pantalla se
  * puede desplazar, pero al imprimir se corta.
+ *
+ * El recuadro (`inset`) se dibuja una sola vez, fuera de la vista: así no se remonta al pasar de leer a editar (un
+ * clic sobre él no se pierde) y queda a la vista de los lectores de pantalla, que a la vista formateada no la leen.
+ * Dentro de la vista, un hueco flotante del mismo tamaño corre el texto; si la vista se desplaza, el recuadro la
+ * acompaña.
  */
-export function MarkdownArea({ field, ariaLabel, size = 7, readOnly = false, className, style }: MarkdownAreaProps) {
+export function MarkdownArea({ field, ariaLabel, size = 7, readOnly = false, inset, className, style }: MarkdownAreaProps) {
   const [value, setValue] = useField(field.key);
   const sheetReadOnly = useSheetReadOnly();
   const ref = useRef<HTMLTextAreaElement>(null);
   const viewRef = useRef<HTMLDivElement>(null);
+  const insetRef = useRef<HTMLDivElement>(null);
+  const hasInset = inset != null && typeof inset !== "boolean";
   const [editing, setEditing] = useState(false);
   const [overflows, setOverflows] = useState(false);
   const noticeId = useId();
@@ -54,11 +66,22 @@ export function MarkdownArea({ field, ariaLabel, size = 7, readOnly = false, cla
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [text, rendered]);
+  }, [text, rendered, hasInset]);
+
+  // Sin vista (se está editando o no hay texto) no hay desplazamiento que acompañar: el recuadro vuelve a su lugar.
+  useEffect(() => {
+    if (!rendered && insetRef.current) insetRef.current.style.translate = "";
+  }, [rendered]);
 
   return (
     <div
-      className={joinClasses("sheet-area", "sheet-markdown", overflows && "sheet-area--overflow", className)}
+      className={joinClasses(
+        "sheet-area",
+        "sheet-markdown",
+        hasInset && "sheet-markdown--inset",
+        overflows && "sheet-area--overflow",
+        className,
+      )}
       style={{ ...positionStyle(field, true), ...style }}
     >
       <textarea
@@ -86,10 +109,19 @@ export function MarkdownArea({ field, ariaLabel, size = 7, readOnly = false, cla
           onClick={() => {
             if (!locked) ref.current?.focus();
           }}
+          onScroll={(e) => {
+            if (insetRef.current) insetRef.current.style.translate = `0 ${-e.currentTarget.scrollTop}px`;
+          }}
         >
+          {hasInset && <span className="sheet-markdown__gap" />}
           <Markdown allowedElements={ALLOWED_ELEMENTS} unwrapDisallowed skipHtml>
             {text}
           </Markdown>
+        </div>
+      )}
+      {hasInset && (
+        <div ref={insetRef} className="sheet-markdown__inset">
+          {inset}
         </div>
       )}
       {overflows && (

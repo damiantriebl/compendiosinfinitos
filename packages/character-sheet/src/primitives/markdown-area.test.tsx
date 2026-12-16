@@ -96,3 +96,31 @@ test("marks the corner when the formatted view does not fit, like TextArea", () 
     else delete (proto as unknown as Record<string, unknown>).clientHeight;
   }
 });
+
+test("an inset is drawn once, outside the formatted view, and survives going from reading to editing", () => {
+  const { container } = render(
+    <WithSheet initial={{ chronicle: "Una **herrera**." }}>
+      <MarkdownArea field={field} inset={<button type="button">Retrato</button>} />
+    </WithSheet>,
+  );
+  const portrait = screen.getByRole("button", { name: "Retrato" });
+  // El texto formateado lo rodea con un hueco; el botón de verdad queda fuera de la vista (que es `aria-hidden`).
+  const view = screen.getByTestId("chronicle-markdown");
+  expect(view.querySelector(".sheet-markdown__gap")).not.toBeNull();
+  expect(view.contains(portrait)).toBe(false);
+  expect(view.textContent).toBe("Una herrera.");
+
+  fireEvent.focus(container.querySelector<HTMLTextAreaElement>('textarea[name="chronicle"]')!);
+  expect(screen.queryByTestId("chronicle-markdown")).toBeNull();
+  // El mismo nodo: un clic que empezó antes del cambio no se pierde.
+  expect(screen.getByRole("button", { name: "Retrato" })).toBe(portrait);
+});
+
+test("without an inset there is no gap in the view", () => {
+  render(
+    <WithSheet initial={{ chronicle: "Una **herrera**." }}>
+      <MarkdownArea field={field} />
+    </WithSheet>,
+  );
+  expect(screen.getByTestId("chronicle-markdown").querySelector(".sheet-markdown__gap")).toBeNull();
+});

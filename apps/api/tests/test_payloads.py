@@ -1,4 +1,7 @@
-"""Validación contra `character.schema.json` completo (incluye lo que Claude no soporta: rangos y patrones)."""
+"""Validación contra `character.schema.json` completo.
+
+Incluye lo que el modo strict de OpenAI no soporta: rangos y patrones.
+"""
 
 from payloads import validation_errors
 

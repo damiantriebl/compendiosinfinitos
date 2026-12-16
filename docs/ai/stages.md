@@ -27,7 +27,7 @@ Las etapas 1 y 2 están implementadas; la 3 y la 4 son diseño. El catálogo es 
 
 Es [el endpoint de generación](generation-endpoint.md): `create_agent` sin tools, `ProviderStrategy` con la
 proyección `llm_schema`, prompt por idioma, tiradas en código y validación con `jsonschema`. Los monstruos siguen el
-mismo patrón con `monster.schema.json` (que necesita su propia proyección: tiene 48 opcionales) y su propio prompt;
+mismo patrón con `monster.schema.json` (que necesita su propia proyección para el modo estricto) y su propio prompt;
 los ataques, CD y PG los calcula el motor de reglas.
 
 ## Etapa 2: conjuros y dotes por id
@@ -44,7 +44,8 @@ flowchart TD
     CL --> SL["build_slots: candidatos por casillero<br/>(trucos, conjuros, dotes)"]
     SL --> Q{"¿Queda algo por elegir?"}
     Q -->|"no"| ADD["payload con lo ya decidido"]
-    Q -->|"sí"| P2["Paso 2: una llamada<br/>un array con enum por casillero"]
+    Q -->|"sí"| RAG["related_spells: embeber la historia<br/>y ordenar cada casillero por cercanía"]
+    RAG -->|"afines o, si falla, nada"| P2["Paso 2: una llamada<br/>un array con enum por casillero"]
     P2 -->|"ok"| ADD
     P2 -->|"falla o se acaba el tiempo"| DONE["Personaje sin conjuros ni dotes<br/>(se cobra la planilla)"]
     ADD --> CAT["catalog_for: respuesta { payload, catalog }"]
@@ -58,15 +59,50 @@ flowchart TD
 
 Reglas del paso:
 
-- **Si hay tantas opciones como cupos (o menos), se toman todas** sin preguntar. Con el seed actual (23 conjuros) pasa
-  seguido.
+- **Si hay tantas opciones como cupos (o menos), se toman todas** sin preguntar (`add` en `build_slots`). Con la SRD
+  completa (338 conjuros) pasa menos que con el seed chico del principio, pero sigue pasando con listas cortas, como
+  las de dotes (`test_short_lists_are_taken_whole_without_asking`).
 - **Cantidades:** se recortan a lo disponible; lo que el modelo devuelva de más, repetido o fuera de la lista se
   descarta.
-- **Dotes:** la del trasfondo de la SRD es fija; un trasfondo libre y la especie humana suman una de origen elegida.
-  "Mejora de puntuación de característica" no se ofrece.
+- **Dotes de origen:** la del trasfondo de la SRD es fija (`BACKGROUND_FEATS`); un trasfondo libre y la especie
+  humana suman una de origen elegida.
+- **Dotes generales:** una por cada nivel de "Ability Score Improvement" de la clase (4, 8, 12 y 16; el fighter suma
+  6 y 14, el rogue 10), según `general_feat_count`. "Mejora de puntuación de característica" (`EXCLUDED_FEATS`) no se
+  ofrece: elegirla no subiría las puntuaciones.
+- **Estilos de combate:** un casillero propio (`fighting_style`) con las dotes de esa categoría. Tocan al fighter
+  desde nivel 1 y al paladin y al ranger desde nivel 2; el fighter Champion suma un segundo estilo en nivel 7
+  (`fighting_style_count` en `progression.py`).
+- **Prerrequisitos de puntuación:** una dote con mínimo no se ofrece si el personaje no llega.
+  `FEAT_ABILITY_PREREQUISITES = {6: (("STR", "DEX"), 13)}`: Grappler pide STR o DEX 13, y se mira con las puntuaciones
+  ya tiradas (`_meets_prerequisite`, `test_grappler_needs_strength_or_dexterity`).
 - **`civilian`** no recibe conjuros ni dotes.
 - **Lo que trae la hoja:** si ya hay conjuros o dotes escritos, esa parte no se genera.
 - **Multiclase:** un casillero de conjuros por clase lanzadora.
+
+### Conjuros afines a la historia (RAG)
+
+Sin ayuda, un mago de nivel alto ve hasta ~200 nombres sin descripción y elige los famosos. Antes de preguntar,
+`related_spells` embebe el texto del personaje (`embedding_text`, el mismo de «personajes parecidos»), con **una sola**
+llamada a OpenAI aunque haya varias clases lanzadoras. Después ordena las opciones de cada casillero por distancia
+coseno contra `spell_embeddings` (`rank_spells`). En el mensaje, cada casillero muestra primero sus afines (20 en
+conjuros, 5 en trucos) con la primera oración de la descripción en el idioma del pedido, y después «Otros», solo con
+el nombre:
+
+```text
+spells_wizard — Conjuros de mago (elegí 9):
+Afines a la historia:
+8:Proyectil mágico(1) — Creás tres dardos brillantes de fuerza mágica.
+…
+Otros: 26:Alarma(1) 57:Manos ardientes(1) …
+```
+
+- **No se recorta la lista:** el `enum` es el mismo de siempre. La búsqueda por significado no sabe de táctica, y un
+  mago astrónomo no tiene que quedarse sin *Shield* ni *Misty Step*. Los afines son una sugerencia, no un filtro.
+- **Casilleros cortos** (menos opciones que afines) y dotes no se ordenan.
+- **Si falla** (sin `OPENAI_API_KEY`, OpenAI caído o lento, error en la base), el mensaje sale **idéntico** al de sin
+  RAG y el paso sigue. Solo se espera a OpenAI `RELATED_TIMEOUT_SECONDS` (5 s); la consulta a la base va después y
+  aparte, para que un hilo que se quedó esperando a OpenAI nunca use la sesión del pedido.
+- **Conjuros sin vector** (sembrados y sin correr `db:embed`): no salen como afines, pero siguen en «Otros».
 
 ### Por qué no una tool de búsqueda
 
@@ -78,7 +114,7 @@ nivel quedan decenas.
 
 ### Por qué no fine-tuning
 
-Claude no ofrece LoRA, y un modelo afinado aprende a **parecer** correcto, no garantiza que el id exista. Además
+Un modelo afinado aprende a **parecer** correcto, no garantiza que el id exista. Además
 quedaría desactualizado cada vez que cambia la base. El problema no es de conocimiento sino de **restricción**, y eso
 lo resuelve el esquema. Afinar sirve para estilo o formato, no para ids válidos.
 
@@ -116,7 +152,7 @@ from typing import Annotated, TypedDict
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send
 
-# Tope de llamadas simultáneas al modelo: protege el rate limit de Anthropic.
+# Tope de llamadas simultáneas al modelo: protege el rate limit de OpenAI.
 WORKER_CONCURRENCY = asyncio.Semaphore(4)
 
 
@@ -138,7 +174,7 @@ def fan_out(state: VillageState) -> list[Send]:
 
 
 async def make_character(state: dict) -> dict:
-    # El worker ES la etapa 1: el rol y sus vínculos entran como `description`. effort="low" para bajar costo.
+    # El worker ES la etapa 1: el rol y sus vínculos entran como `description`.
     async with WORKER_CONCURRENCY:
         try:
             payload = await generate_character(request_from(state["role"], state["village"]), agent=village_worker_agent())
@@ -160,8 +196,10 @@ village_graph = builder.compile()
 - **Un worker que falla no tira el pueblo:** devuelve un error con su `index`, y el endpoint decide (reintentarlo
   una vez, o devolver el pueblo con ese hueco).
 - **Mismo generador:** `make_character` llama a `generate_character` de la etapa 1; no hay un segundo generador que
-  mantener. `village_worker_agent()` es el mismo agente con `build_chat_model(effort="low")`.
-- **Costo:** N + 1 llamadas. Medir primero con `effort="low"` en los workers antes de pensar en otro modelo.
+  mantener. `village_worker_agent()` sería el mismo agente con un esfuerzo propio, pero hoy `build_chat_model` no
+  recibe `effort` (solo `max_tokens` y `timeout`; el esfuerzo sale de `LLM_EFFORT` para todos): habría que sumarle ese
+  parámetro.
+- **Costo:** N + 1 llamadas. Medir primero el mismo modelo con `effort` `low` (el de hoy) antes de pensar en otro.
 
 ### Endpoint con progreso
 
@@ -224,7 +262,7 @@ sequenceDiagram
     participant SUP as Supervisor (create_agent)
     participant CK as PostgresSaver (Neon)
     participant SUB as Subagente de personajes
-    participant AN as Anthropic API
+    participant AN as OpenAI API
 
     DM->>W: Necesito un guardia sobornable
     W->>API: POST mensaje con thread_id de la partida
@@ -268,7 +306,7 @@ async def create_character_tool(description: str) -> str:
 
 async def build_assistant(checkpointer: AsyncPostgresSaver):
     return create_agent(
-        model=build_chat_model(effort="medium"),
+        model=build_chat_model(),  # con un esfuerzo propio, si build_chat_model llega a recibirlo
         tools=[create_character_tool, create_monster_tool, search_rules_tool, save_to_campaign],
         middleware=[
             # Solo las acciones que escriben datos piden aprobación.
@@ -291,8 +329,8 @@ async def build_assistant(checkpointer: AsyncPostgresSaver):
   [{"type": "approve"}]})` y el mismo `thread_id`.
 - **Tools que devuelven poco:** todo lo que devuelve una tool entra al contexto. La ficha completa queda en un
   borrador del servidor; al supervisor le llega un resumen.
-- **Caché de prompts:** acá sí conviene `AnthropicPromptCachingMiddleware`: el system prompt y las tools se repiten
-  en cada turno.
+- **Prompt estable:** el system prompt y las tools se repiten en cada turno; conviene que no cambien entre pedidos,
+  como en la etapa 1 ([reglas del modelo](model-rules.md#9-el-texto-del-usuario-es-material-no-instrucciones)).
 
 ### Cupo
 

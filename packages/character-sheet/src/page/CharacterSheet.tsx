@@ -4,8 +4,9 @@ import type { Locale, Localized } from "@repo/i18n";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import type { CatalogPicker, CatalogViewer } from "../catalog";
 import { FIELDS } from "../generated/fields.gen";
-import { SheetProvider, useSheet, useSheetLocale, useSheetReadOnly } from "../state";
+import { SheetPortraitProvider, SheetProvider, useSheet, useSheetLocale, useSheetPortrait, useSheetReadOnly } from "../state";
 import type { FieldOptions, SheetValues } from "../types";
+import { position } from "../measurements";
 import { ControlLayer, type RenderField } from "./ControlLayer";
 import { Page } from "./Page";
 
@@ -17,6 +18,15 @@ const ADD_EXTRA_PAGE: Localized = {
   en: "Add backstory & treasure page",
   pt: "Adicionar página de história e tesouro",
 };
+
+/** Un nodo de React que dibuja algo: ni `null`, ni `undefined`, ni un booleano. */
+const hasContent = (node: ReactNode): boolean => node != null && typeof node !== "boolean";
+
+/**
+ * Franja de la página 1 entre la cabecera y las columnas de atributos (las dos columnas de la izquierda), en pt:
+ * ahí va `abilitiesAction`.
+ */
+const ABILITIES_ACTION_BOX = [11.5, 97, 198, 12] as const;
 
 /** La hoja completa: estado + las páginas, una debajo de la otra. La 3 solo cuando hace falta (`ExtraPage`). */
 export function CharacterSheet({
@@ -31,6 +41,8 @@ export function CharacterSheet({
   options,
   catalogPicker,
   catalogViewer,
+  portrait,
+  abilitiesAction,
 }: {
   initial?: SheetValues;
   /** Instantáneas que reemplazan el estado mientras la hoja está montada (ver `SheetProvider`). */
@@ -52,6 +64,16 @@ export function CharacterSheet({
   catalogPicker?: CatalogPicker;
   /** Abre la tarjeta completa de un conjuro; sin él, las filas no muestran «Ver». */
   catalogViewer?: CatalogViewer;
+  /**
+   * El retrato del personaje: va arriba a la derecha de la historia completa (página 3), en un recuadro de 2:3 que
+   * tiene que llenar. Con retrato, la página 3 aparece aunque no tenga texto.
+   */
+  portrait?: ReactNode;
+  /**
+   * Algo que va arriba de las columnas de atributos (página 1), centrado sobre ellas: p. ej. el botón que abre el
+   * editor de compra de puntos. La hoja solo lo ubica; usa `--sheet-pt` para escalar con la página.
+   */
+  abilitiesAction?: ReactNode;
 }) {
   return (
     <div className="sheet" style={style}>
@@ -67,11 +89,18 @@ export function CharacterSheet({
       >
         <Page number={1} locale={locale} decoration={decoration?.[1]}>
           <ControlLayer page={1} render={render} />
+          {hasContent(abilitiesAction) && (
+            <div className="sheet-abilities-action" style={{ ...position(ABILITIES_ACTION_BOX), display: "flex", alignItems: "center", justifyContent: "center" }}>
+              {abilitiesAction}
+            </div>
+          )}
         </Page>
         <Page number={2} locale={locale} decoration={decoration?.[2]}>
           <ControlLayer page={2} render={render} />
         </Page>
-        <ExtraPage decoration={decoration?.[3]} render={render} />
+        <SheetPortraitProvider value={portrait ?? null}>
+          <ExtraPage decoration={decoration?.[3]} render={render} />
+        </SheetPortraitProvider>
       </SheetProvider>
     </div>
   );
@@ -79,18 +108,22 @@ export function CharacterSheet({
 
 /**
  * Página 3: historia completa y tesoro. Es para los casos extensos, así que solo aparece si alguno de sus campos
- * tiene texto. Una vez visible no se esconde aunque se borre todo (se vuelve a decidir al remontar la hoja). Sin
- * texto, en una hoja editable, queda un botón para abrirla a mano.
+ * tiene texto o si el personaje tiene retrato (que va junto a la historia). Una vez visible no se esconde aunque se
+ * borre todo (se vuelve a decidir al remontar la hoja). Sin nada de eso, en una hoja editable, queda un botón para
+ * abrirla a mano.
  */
 function ExtraPage({ decoration, render }: { decoration?: ReactNode; render?: RenderField }) {
   const { values } = useSheet();
   const locale = useSheetLocale();
   const readOnly = useSheetReadOnly();
   const [opened, setOpened] = useState(false);
-  const filled = EXTRA_PAGE_KEYS.some((key) => {
-    const value = values[key];
-    return typeof value === "string" && value.trim() !== "";
-  });
+  const portrait = useSheetPortrait();
+  const filled =
+    hasContent(portrait) ||
+    EXTRA_PAGE_KEYS.some((key) => {
+      const value = values[key];
+      return typeof value === "string" && value.trim() !== "";
+    });
   // Se marca durante el render (como `appliedLive` en `SheetProvider`): así la página no parpadea al vaciarse.
   if (filled && !opened) setOpened(true);
   if (!filled && !opened) {

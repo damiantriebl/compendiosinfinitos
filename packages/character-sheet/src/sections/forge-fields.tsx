@@ -154,7 +154,7 @@ function WeaponsForge({ picker }: { picker: CatalogPicker }) {
         <CatalogPopover
           picker={picker}
           config={WEAPON_SEARCH}
-          anchor={button.current}
+          anchor={button}
           style={{ right: pt(PAGE_WIDTH - WEAPONS_CORNER.right), top: pt(WEAPONS_CORNER.top + ADD_BUTTON + 1), width: pt(WEAPONS_PANEL) }}
           onChoose={(id, info, current) => void choose(id, info, current)}
           onClose={close}
@@ -246,7 +246,7 @@ function ArmorPicker({ picker, name }: { picker: CatalogPicker; name: string }) 
         <CatalogPopover
           picker={picker}
           config={ARMOR_SEARCH}
-          anchor={button.current}
+          anchor={button}
           style={{ left: pt(ARMOR_PANEL.left), top: pt(ARMOR_BOX[1] + ARMOR_BOX[3] + 1), width: pt(ARMOR_PANEL.width) }}
           onChoose={(id, info, current) => wear(current, { kind: "forge", id, info })}
           onClose={close}

@@ -42,12 +42,37 @@ function dailyLimitMessage({ limit, resets_at }: DailyLimitDetail, lang: Locale)
   return translate(messages, lang);
 }
 
+/** El retrato no salió. No dice si se devolvió el cupo: la API lo devuelve, pero con un tope por mes. */
+export const PORTRAIT_FAILED: Localized = {
+  es: "No se pudo dibujar el retrato. Probá de nuevo.",
+  en: "The portrait couldn't be drawn. Please try again.",
+  pt: "Não foi possível desenhar o retrato. Tente de novo.",
+};
+
+/** Lo que manda la API con 429 al pedir un retrato (`apps/api/portraits/routes.py`). */
+type PortraitLimitDetail = { code: "monthly_portrait_limit_reached"; limit: number; resets_at: string };
+
+function isPortraitLimit(detail: unknown): detail is PortraitLimitDetail {
+  return typeof detail === "object" && detail !== null && (detail as { code?: unknown }).code === "monthly_portrait_limit_reached";
+}
+
+function portraitLimitMessage({ limit, resets_at }: PortraitLimitDetail, lang: Locale): string {
+  const day = new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(resets_at));
+  const messages: Localized = {
+    es: `Ya usaste los ${limit} retratos de este mes. El cupo se renueva el ${day}.`,
+    en: `You've used this month's ${limit} portraits. The allowance renews on ${day}.`,
+    pt: `Você já usou os ${limit} retratos deste mês. A cota renova em ${day}.`,
+  };
+  return translate(messages, lang);
+}
+
 /** Traduce una respuesta de error de la API; `fallback` es el mensaje propio de cada acción para los 4xx. */
 export async function apiErrorMessage(res: Response, fallback: Localized, lang: Locale): Promise<string> {
   if (res.status === 401) return translate(SIGN_IN_REQUIRED, lang);
   if (res.status === 429) {
     const body = (await res.json().catch(() => null)) as { detail?: unknown } | null;
     if (isDailyLimit(body?.detail)) return dailyLimitMessage(body.detail, lang);
+    if (isPortraitLimit(body?.detail)) return portraitLimitMessage(body.detail, lang);
   }
   if (res.status === 502) {
     // El modelo falló (rechazo, JSON inválido): la API ya devolvió el cupo. Se muestra el mensaje de la acción.

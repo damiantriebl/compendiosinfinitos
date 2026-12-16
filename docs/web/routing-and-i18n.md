@@ -28,6 +28,9 @@ Funciones de `@repo/i18n` que se usan acá: `parsePath`, `canonicalizePath`, `lo
 | --- | --- | --- | --- |
 | `/` | `/es` | `/en` | `/pt` |
 | `/characters` | `/es/personajes` | `/en/characters` | `/pt/personagens` |
+| `/characters/{id}` | `/es/personajes/{id}` | `/en/characters/{id}` | `/pt/personagens/{id}` |
+| `/library` | `/es/biblioteca` | `/en/library` | `/pt/biblioteca` |
+| `/shared/{token}` | `/es/compartido/{token}` | `/en/shared/{token}` | `/pt/compartilhado/{token}` |
 | `/sign-in` | `/es/ingresar` | `/en/sign-in` | `/pt/entrar` |
 | `/sheet` | `/es/hoja` | `/en/sheet` | `/pt/ficha` |
 | `/sheet/primitives` | `/es/hoja/primitivas` | `/en/sheet/primitives` | `/pt/ficha/primitivas` |
@@ -40,10 +43,18 @@ Funciones de `@repo/i18n` que se usan acá: `parsePath`, `canonicalizePath`, `lo
 | `/forge/gear` | `/es/forja/objetos-no-magicos` | `/en/forge/gear` | `/pt/forja/itens-comuns` |
 | `/herbarium` | `/es/herbolario` | `/en/herbarium` | `/pt/herbario` |
 | `/arcana` | `/es/arcana` | `/en/arcana` | `/pt/arcana` |
+| `/arcana/herbarium` | `/es/arcana/herbolario` | `/en/arcana/herbarium` | `/pt/arcana/herbario` |
+| `/arcana/dev/tome-tabs` | `/es/arcana/dev/tome-tabs` | `/en/arcana/dev/tome-tabs` | `/pt/arcana/dev/tome-tabs` |
+| `/spells` | `/es/conjuros` | `/en/spells` | `/pt/magias` |
 | `/feats` | `/es/dotes` | `/en/feats` | `/pt/talentos` |
 | `/bestiary` | `/es/bestiario` | `/en/bestiary` | `/pt/bestiario` |
 
-Las cuatro pestañas de la Forja que no son Armas son subcarpetas de `forge/`: `/forja` es la de armas.
+Las cuatro pestañas de la Forja que no son Armas son subcarpetas de `forge/`: `/forja` es la de armas. `/herbolario` y
+`/conjuros` solo redirigen, con los mismos parámetros, a `/arcana/herbolario` y a `/arcana`. El segmento `herbarium`
+es el mismo en las dos rutas: `/herbarium` (el tomo) y `/arcana/herbarium` (la pestaña) se traducen igual porque
+`SEGMENTS` traduce segmento por segmento.
+
+El `{id}` de un personaje y el `{token}` de un link compartido no están en `SEGMENTS`, así que pasan sin traducir.
 
 :::warning Un segmento traducido no se repite dentro de un idioma
 `SEGMENTS` (en `packages/i18n/src/routes.ts`) se traduce segmento por segmento, y para leer una URL se usa un mapa por
@@ -54,7 +65,7 @@ cómo se codifiquen. Lo controla el test `never repeats a translated segment wit
 accents` de `packages/i18n/src/i18n.test.ts`.
 :::
 
-El segmento `dev` no está en la tabla `SEGMENTS`, así que queda igual en los tres idiomas. Los segmentos viejos del tomo "Civiles" (`civiles`, `civis`, `civilians`) se leen como `characters` en cualquier idioma, para que los links viejos sigan andando.
+Los segmentos `dev` y `tome-tabs` no están en la tabla `SEGMENTS`, así que quedan iguales en los tres idiomas. Los segmentos viejos del tomo "Civiles" (`civiles`, `civis`, `civilians`) se leen como `characters` en cualquier idioma, para que los links viejos sigan andando.
 
 El parámetro que abre el generador también está traducido: `?generar` (es), `?generate` (en), `?gerar` (pt). Al leer se acepta cualquiera de los tres (`hasGenerateParam`).
 
@@ -142,7 +153,13 @@ La cookie se escribe en cualquier respuesta con prefijo, no solo cuando se usa e
 
 ### Por qué no hay segmento dinámico `[tome]`
 
-Los tomos son carpetas estáticas (`forge/`, `herbarium/`, `arcana/`, `feats/`, `bestiary/`): los que todavía no tienen contenido usan `_compendium/tome-page.tsx`, y los que sí, su propia página (la Forja, una por pestaña). Con un `[tome]` al lado de `sign-in`, el router de Next, al precargar, confundía `/es/ingresar` (que el proxy reescribe a `/es/sign-in`) con `/es/[tome]` y pedía un tomo inexistente. Ver [Layout y componentes](./layout-components.md).
+Los tomos son carpetas estáticas (`characters/`, `forge/`, `herbarium/`, `arcana/`, `feats/`, `bestiary/`). Hoy solo el Bestiario usa la página genérica `TomePage` de `_compendium/tome-page.tsx`; los demás tienen su propia página (la Forja, una por pestaña; el Herbolario, como pestaña de Arcana). Arcana, Herbolario, Dotes y la Forja usan de ese archivo solo el encabezado, `TomeHero`.
+
+- **Por qué:** con un `app/[lang]/[tome]` al lado de `sign-in`, el router de Next, al precargar, veía `/es/ingresar` (una URL traducida que no coincide con ninguna carpeta: el proxy la reescribe a `/es/sign-in` en el servidor), la hacía coincidir con `/es/[tome]` y pedía un tomo `ingresar` que no existe: 404 en la precarga (lo explica el comentario de `_compendium/tome-page.tsx`). Las URLs traducidas del primer nivel solo funcionan si ahí no hay un segmento dinámico que las atrape.
+- **Qué se descartó:** la página genérica `/[tome]` que reexportaba `TomePage` según el parámetro.
+- **Consecuencia o costo:** cada tomo nuevo es una carpeta con su `page.tsx` de tres líneas. La regla es: **ningún segmento dinámico en el primer nivel de `[lang]`**. Si hace falta uno, va **bajo un segmento estático**: así están `characters/[id]` (`/es/personajes/{id}`) y `shared/[token]` (`/es/compartido/{token}`). Ahí el primer segmento ya decide la carpeta y el dinámico solo recibe lo que sigue.
+
+Ver también [Layout y componentes](./layout-components.md#tome-pagetsx).
 
 ## `app/[lang]/layout.tsx`: el layout raíz
 
@@ -154,15 +171,13 @@ No hay `app/layout.tsx`: el layout raíz es `app/[lang]/layout.tsx`, y por eso `
 | `generateMetadata()` | Título por defecto `dict.site.name` ("Compendios Infinitos"), plantilla `%s · Compendios Infinitos` y `description` del diccionario |
 | `default RootLayout` | `<html lang={HTML_LANG[locale]}>` con las variables de fuente, y un `<div className="ci-frame">` con `ParchmentFilters`, `Texture` (manchas), `Header`, la página, `Footer` y `Texture` (grano) |
 
-Fuentes con `next/font/google`, expuestas como variables CSS en `<html>` y consumidas por los tokens de `@repo/ui` (`--font-display`, `--font-serif`, `--font-mono`):
+Fuentes con `next/font/google`, expuestas como variables CSS en `<html>` y consumidas por los tokens de `@repo/ui` (`--font-display`, `--font-serif`, `--font-mono`, `--font-sans`):
 
 | Fuente | Variable | Uso |
 | --- | --- | --- |
-| Bodoni Moda (normal e itálica) | `--typeface-bodoni` | Títulos (`display`) |
-| EB Garamond (normal e itálica) | `--typeface-garamond` | Texto corrido |
-| Courier Prime (400 y 700) | `--typeface-courier` | Rótulos tipo máquina de escribir |
+| Manrope (`latin` y `latin-ext`; sin itálica, el navegador inclina la normal) | `--typeface-site` | Todo: títulos, texto, rótulos, la hoja de personaje (`--sheet-font`) y las cartas para imprimir |
 
-Las otras fuentes se cargan más abajo: Montserrat en `sheet/layout.tsx` (hoja de personaje) y Caveat en `characters/fonts.ts` (notas manuscritas del generador). Ver [Páginas y rutas](./pages.md) y [Generador de personajes](./characters-generator.md).
+No hay otras fuentes: la hoja de personaje dejó Montserrat y la nota del generador dejó Caveat.
 
 ## `app/[lang]/dictionaries.ts`
 
@@ -170,13 +185,13 @@ Sigue la guía de i18n de Next 16: diccionarios JSON cargados **solo en el servi
 
 | Export | Firma | Qué hace | Quién lo usa |
 | --- | --- | --- | --- |
-| `Dictionary` | `typeof import("./dictionaries/es.json")` | Tipo del diccionario. Sale de `es.json` | Client Components que reciben una parte por props (`characters.tsx`, `sign-in-form.tsx`, `header-dev.tsx`) y `sheet/primitives/page.tsx` |
+| `Dictionary` | `typeof import("./dictionaries/es.json")` | Tipo del diccionario. Sale de `es.json` | Los componentes que reciben una parte por props (`characters.tsx`, `character-portrait.tsx`, `sign-in-form.tsx`, `card-browser.tsx`, `item-actions.tsx`, `shared-sheet.tsx`, `header-dev.tsx`…) y `sheet/primitives/page.tsx` |
 | `hasLocale` | alias de `isLocale` | Valida un idioma | Solo `getLocale` (se exporta pero nadie más lo importa) |
-| `getLocale()` | `Promise<Locale>` | `await lang()` de `next/root-params`; si el prefijo no es un idioma, `notFound()` | Layout, todas las páginas, `frame.tsx`, `tome-page.tsx` |
-| `getDictionary()` | `Promise<Dictionary>` | Carga el JSON del idioma actual | Layout, páginas, `frame.tsx`, `tome-page.tsx` |
+| `getLocale()` | `Promise<Locale>` | `await lang()` de `next/root-params`; si el prefijo no es un idioma, `notFound()` | Layout, todas las páginas, `frame.tsx`, `tome-page.tsx`, `arcana-tabs.tsx`, `forge-page.tsx` |
+| `getDictionary()` | `Promise<Dictionary>` | Carga el JSON del idioma actual | Layout, páginas, `frame.tsx`, `tome-page.tsx`, `arcana-tabs.tsx`, `forge-page.tsx` |
 | `pageMetadata(canonical, { title?, description? })` | `Promise<Metadata>` | Título y descripción traducidos, `alternates.canonical` y `alternates.languages` (hreflang) | `generateMetadata` de cada página |
 
-`next/root-params` solo funciona en Server Components: no en Client Components, Server Actions ni Route Handlers. Por eso `actions.ts` y `sign-in/actions.ts` reciben el idioma como argumento o como campo oculto del formulario, y la ruta de generación (`app/api/characters/generate/route.ts`, que además vive fuera de `[lang]`) lo recibe como `locale` en el cuerpo JSON.
+`next/root-params` solo funciona en Server Components: no en Client Components, Server Actions ni Route Handlers. Por eso las Server Actions (`characters/actions.ts`, `arcana/actions.ts`, `library/actions.ts`, `sign-in/actions.ts`) reciben el idioma como argumento o como campo oculto del formulario, y los Route Handlers que devuelven texto (`app/api/characters/generate/route.ts` y el `POST` de `app/api/characters/[id]/portrait/route.ts`, que además viven fuera de `[lang]`) lo reciben como `locale` en el cuerpo JSON.
 
 ### `pageMetadata` y hreflang
 
@@ -198,18 +213,23 @@ Las URLs de `alternates` son relativas y el layout no define `metadataBase`. Nex
 
 ## Los diccionarios JSON
 
-Los tres archivos tienen 425 líneas y exactamente las mismas claves. El tipo `Dictionary` sale de `es.json`, y el mapa `dictionaries: Record<Locale, () => Promise<Dictionary>>` obliga a que `en.json` y `pt.json` lo cumplan: **si a uno le falta una clave, falla la compilación**. Una clave de más no falla (TypeScript no controla claves sobrantes en un JSON importado).
+Los tres archivos tienen exactamente las mismas claves (722 hojas) y entre 925 y 930 líneas cada uno: el largo varía porque algún texto se parte distinto, no porque falten claves. El tipo `Dictionary` sale de `es.json`, y el mapa `dictionaries: Record<Locale, () => Promise<Dictionary>>` obliga a que `en.json` y `pt.json` lo cumplan: **si a uno le falta una clave, falla la compilación**. Una clave de más no falla (TypeScript no controla claves sobrantes en un JSON importado).
 
 | Sección | Contenido | Quién la lee |
 | --- | --- | --- |
 | `site` | `name` ("Compendios Infinitos" en los tres) y `description` | `layout.tsx`, portada, `Brand` de `frame.tsx` |
-| `header` | Rótulos del menú, "Crear personaje", "Ingresar" / "Mi cuenta", "Idioma" | `Header` de `frame.tsx` |
-| `footer` | "Volver arriba" | `Footer` |
-| `tomes` | Rótulos comunes y, por id de tomo, `name`, `description` y `contents` | Menú, tarjetas de tomo, `tome-page.tsx` |
+| `header` | Nombre del menú (`tomesNav`), "Crear personaje", "Ingresar" / "Mi cuenta", "Idioma" y "Biblioteca". También trae `spells` ("Conjuros"), que ya no usa ningún componente | `Header` de `frame.tsx` |
+| `footer` | "Volver arriba", la atribución de la SRD (`srd`) y el aviso de que no hay afiliación con Wizards of the Coast (`notAffiliated`) | `Footer` |
+| `tomes` | Rótulos comunes y, por id de tomo, `name`, `description` y `contents` | Menú, tarjetas de tomo, `tome-page.tsx`, metadata del Herbolario |
 | `home` | Textos de la portada, incluidas las dos criaturas de muestra (`lamplighter`, `ashwalker`) | `page.tsx` |
-| `tome` | Página "En preparación" | `tome-page.tsx` |
-| `signIn` | Formulario de ingreso | `sign-in/page.tsx` y `sign-in-form.tsx` |
-| `characters` | Página de personajes, drawer del generador (`drawer`, con `drawer.stages`: lo que muestra el encabezado mientras genera; `drawer.equipment`, `drawer.backstory` y `drawer.extendedHint`: los selects de equipo y largo de la historia y su aviso de la tercera hoja) y rótulos de opciones (`options.setting`, `options.disposition`, `options.age`, `options.equipment`, `options.backstory`, `options.tone`) | `characters/page.tsx` y `characters.tsx` |
+| `tome` | Página "En preparación" | `TomePage` de `tome-page.tsx` (hoy solo el Bestiario) |
+| `signIn` | Formulario de ingreso, y con sesión el plan y el cupo | `sign-in/page.tsx` y `sign-in-form.tsx` |
+| `library` | La biblioteca: títulos, vacío, tipos (`kinds`), compartir, publicar, borrar, "Reintentar" | `library/page.tsx`, `item-actions.tsx`, `characters/[id]/page.tsx`, `shared/[token]/page.tsx`, `similar-characters.tsx` |
+| `shared` | La hoja compartida: descripción, aviso de solo lectura y botón al generador | `shared/[token]/page.tsx` |
+| `spells`, `feats`, `herbarium` | Los buscadores de Arcana, Dotes y Herbolario: bajada, filtros, orígenes, estrella, avisos | `arcana/page.tsx`, `feats/page.tsx`, `arcana/herbarium/page.tsx`, `browser-page.tsx`, `card-browser.tsx` |
+| `arcanaTabs` | El selector Conjuros / Herbolario | `arcana-tabs.tsx` |
+| `cards` | La tarjeta en el editor y en la vista: campos, escuelas, categorías de dotes y del herbolario, rarezas, «Publicar»… (`cards.forge`, abajo, es la parte de la Forja) | `card-editor.tsx`, `card-view.tsx`, `card-forms/*`, la hoja de `/personajes` y la compartida |
+| `characters` | Página de personajes, drawer del generador (`drawer`, con `drawer.stages`: lo que muestra el encabezado mientras genera; `drawer.equipment`, `drawer.backstory` y `drawer.extendedHint`: los selects de equipo y largo de la historia y su aviso de la tercera hoja; `drawer.scoring` y `drawer.scoringGuide`: el select del método de puntuaciones y el modal «¿Cómo funciona?»), rótulos de opciones (`options.setting`, `options.disposition`, `options.age`, `options.equipment`, `options.backstory`, `options.scoring`, `options.tone`) y el editor de compra de puntos de la hoja (`pointBuy`) | `characters/page.tsx` y `characters.tsx` |
 | `sheetDev` | Títulos de las páginas de desarrollo, valores de ejemplo (`sample`) y rótulos del muestrario (`primitives`) | `sheet/primitives/page.tsx`, `sheet/dev/*` |
 | `forge` | Las páginas de la Forja: `tabs` (por categoría: nombre, renglón, título, bajada y placeholder de la búsqueda), los filtros, la lista y el aviso de las pociones (`potionsBefore`, `potionsLink`, `potionsAfter`) | `forge/forge-page.tsx` |
 | `cards.forge` | La tarjeta de un objeto: categorías, secciones (`sections` en plural para los títulos, `items` en singular para «Forja · Anillo»), rarezas, monedas, unidades, daño, propiedades, dominio, CA y tiempos de ponerse y quitarse. `feminine` lista las secciones de género femenino, para concordar la rareza («Vara, rara») | `card-view.tsx`, `forge-form.tsx`, `forge-format.ts`, `library/page.tsx` |
@@ -220,4 +240,4 @@ Los textos con huecos usan `{clave}` (`"Éxito {n}"`) y se completan con `fill` 
 Agregá la clave en `es.json` primero (eso cambia el tipo) y después en `en.json` y `pt.json`. `pnpm --filter web check-types` avisa si falta alguna. En portugués usá la terminología oficial de D&D en Brasil y en inglés la de la SRD 5.2; ver [Internacionalización](../i18n.md) y el [Glosario](../glossary.md).
 :::
 
-Los mensajes de error de las Server Actions y de la ruta de generación no están en los JSON: viven como objetos `Localized` en `characters/api-errors.ts` (entre ellos `GENERATION_FAILED`, que usan la ruta y `stream.ts` al leer el evento `error`), `characters/actions.ts` y `sign-in/actions.ts`, y se traducen con `translate(texto, idioma)`.
+Los mensajes de error de las Server Actions y de los Route Handlers no están en los JSON: viven como objetos `Localized` en `characters/api-errors.ts` (entre ellos `GENERATION_FAILED`, que usan la ruta y `stream.ts` al leer el evento `error`, y `PORTRAIT_FAILED`, del `POST` del retrato), `characters/actions.ts`, `arcana/actions.ts`, `library/actions.ts` y `sign-in/actions.ts`, y se traducen con `translate(texto, idioma)`.

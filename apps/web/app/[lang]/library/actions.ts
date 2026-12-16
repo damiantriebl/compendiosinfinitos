@@ -48,6 +48,25 @@ export async function unshareItem(kind: LibraryKind, id: string, locale: Locale)
   return { ok: true };
 }
 
+/**
+ * Publica un personaje: aparece en los «personajes parecidos» de otros usuarios, que lo abren por su link compartido
+ * (la API lo crea si no había).
+ */
+export async function publishItem(kind: LibraryKind, id: string, locale: Locale): Promise<ActionResult> {
+  const result = await call(kind, id, "POST", "/publicar", locale);
+  if (!result.ok) return result;
+  refresh();
+  return { ok: true };
+}
+
+/** Deja de aparecer en las sugerencias de otros. El link compartido sigue andando. */
+export async function unpublishItem(kind: LibraryKind, id: string, locale: Locale): Promise<ActionResult> {
+  const result = await call(kind, id, "DELETE", "/publicar", locale);
+  if (!result.ok) return result;
+  refresh();
+  return { ok: true };
+}
+
 export async function deleteItem(kind: LibraryKind, id: string, locale: Locale): Promise<ActionResult> {
   const result = await call(kind, id, "DELETE", "", locale);
   if (!result.ok) return result;

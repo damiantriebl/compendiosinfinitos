@@ -9,11 +9,13 @@ from datetime import UTC, datetime
 from enum import StrEnum
 from typing import Any
 
+from pgvector.sqlalchemy import Vector
 from pydantic import field_validator
-from sqlalchemy import String
+from sqlalchemy import DateTime, Index, String
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlmodel import Field, SQLModel
 
+from embedder import EMBEDDING_DIMENSIONS
 from payloads import validation_errors
 
 
@@ -48,12 +50,45 @@ class Character(SQLModel, table=True):
     # Token del link para compartir (`/compartidos/{token}`). Null si no está compartido. Revocar lo vuelve null y
     # volver a compartir crea otro, así un link viejo no revive.
     share_token: str | None = Field(default=None, sa_type=String(32), unique=True, index=True)
+    # Cuándo se publicó: aparece en las sugerencias de «personajes parecidos» de otros usuarios, que lo abren por su
+    # link compartido. Null = privado. Publicar exige link (lo crea si falta); dejar de compartir despublica.
+    published_at: datetime | None = Field(default=None, sa_type=DateTime(timezone=True))
     created_at: datetime = Field(default_factory=utc_now, index=True)
     updated_at: datetime = Field(default_factory=utc_now)
 
     @property
     def shared(self) -> bool:
         return self.share_token is not None
+
+    @property
+    def published(self) -> bool:
+        return self.published_at is not None
+
+
+class CharacterEmbedding(SQLModel, table=True):
+    """El vector de un personaje para buscar parecidos (`characters/embeddings.py`). Tabla aparte para que los listados
+    de `characters` no carguen 6 KB por fila.
+
+    `content_hash` es el sha256 del texto que se embebió: si al guardar no cambió (se tocó el equipo, no la historia),
+    no se vuelve a pedir. `model` permite reembeber todo si se cambia de modelo.
+    """
+
+    __tablename__ = "character_embeddings"
+    __table_args__ = (
+        # HNSW con distancia coseno: la que usa `GET /personajes/{id}/parecidos` (`<=>`).
+        Index(
+            "ix_character_embeddings_embedding_hnsw",
+            "embedding",
+            postgresql_using="hnsw",
+            postgresql_ops={"embedding": "vector_cosine_ops"},
+        ),
+    )
+
+    character_id: uuid.UUID = Field(foreign_key="characters.id", ondelete="CASCADE", primary_key=True)
+    embedding: list[float] = Field(sa_type=Vector(EMBEDDING_DIMENSIONS))
+    content_hash: str = Field(sa_type=String(64))
+    model: str = Field(sa_type=String(64))
+    updated_at: datetime = Field(default_factory=utc_now, sa_type=DateTime(timezone=True))
 
 
 class CharacterCreate(SQLModel):
@@ -83,6 +118,8 @@ class CharacterSummary(SQLModel):
     locale: Locale
     # Si tiene un link para compartir activo. El token solo viaja en `CharacterRead` (que ve solo el dueño).
     shared: bool
+    # Si aparece en las sugerencias de otros usuarios.
+    published: bool
     created_at: datetime
     updated_at: datetime
 
@@ -95,6 +132,7 @@ class CharacterRead(CharacterSummary):
 
 
 class ShareLink(SQLModel):
-    """Respuesta de `POST /personajes/{id}/compartir`. La web arma la URL pública con el token."""
+    """Respuesta de `POST /personajes/{id}/compartir` y de `POST /personajes/{id}/publicar`. La web arma la URL
+    pública con el token."""
 
     share_token: str

@@ -1,6 +1,6 @@
 import { HTML_LANG, LOCALES } from "@repo/i18n";
 import type { Metadata } from "next";
-import { Bodoni_Moda, Courier_Prime, EB_Garamond } from "next/font/google";
+import { Manrope } from "next/font/google";
 import { ParchmentFilters } from "@repo/ui/components/parchment-filters";
 import { Texture } from "./_compendium/decorations";
 import { ForeignServiceWorkerCleanup } from "./_compendium/foreign-service-worker";
@@ -8,20 +8,11 @@ import { Footer, Header } from "./_compendium/frame";
 import { getDictionary, getLocale } from "./dictionaries";
 import "./globals.css";
 
-const bodoni = Bodoni_Moda({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--typeface-bodoni",
-});
-const garamond = EB_Garamond({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--typeface-garamond",
-});
-const courier = Courier_Prime({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--typeface-courier",
+// Una sola letra en todo el sitio (texto, títulos, rótulos, la hoja y las cartas para imprimir): Manrope. No tiene
+// itálica: el navegador inclina la normal.
+const site = Manrope({
+  subsets: ["latin", "latin-ext"],
+  variable: "--typeface-site",
 });
 
 /** Los tres idiomas se generan en el build. */
@@ -40,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const locale = await getLocale();
   return (
-    <html lang={HTML_LANG[locale]} className={`${bodoni.variable} ${garamond.variable} ${courier.variable}`}>
+    <html lang={HTML_LANG[locale]} className={site.variable}>
       <body>
         <ForeignServiceWorkerCleanup />
         <div className="ci-frame">

@@ -35,8 +35,8 @@ pnpm install           # todos los workspaces de Node
 cd apps/api && uv sync && cd ../..   # crea apps/api/.venv con las dependencias (incluye el grupo dev)
 ```
 
-`uv sync` instala también el grupo `dev` de `pyproject.toml` (`pytest`, `httpx`, `uvicorn`, `pypdf`), que hace falta
-para levantar la API en local y correr los tests. En Vercel se instala sin él (`uv sync --locked --no-dev`, en
+`uv sync` instala también el grupo `dev` de `pyproject.toml` (`pytest`, `httpx`, `uvicorn`, `pypdf` y
+`langgraph-cli`), que hace falta para levantar la API en local, correr los tests y abrir LangGraph Studio. En Vercel se instala sin él (`uv sync --locked --no-dev`, en
 `apps/api/vercel.json`).
 
 ## 2. Variables de entorno
@@ -47,7 +47,11 @@ Ningún archivo de variables se commitea (`.gitignore` ignora `.env` y `.env*.lo
 ### API: `apps/api/.env`
 
 Copiá `apps/api/.env.example` a `apps/api/.env` y completalo. `settings.py` (clase `Settings`, con
-`pydantic-settings`) lo lee al importarse.
+`pydantic-settings`) lo lee al importarse. `pydantic-settings` no exporta el `.env` a `os.environ`: por eso hasta las
+variables con nombre de LangSmith se leen en `Settings` y se le pasan al SDK a mano.
+
+Esta tabla tiene lo mínimo para levantar todo en local. La lista completa, con cada valor por defecto y quién la
+usa, está en [Configuración de la API](../api/configuration.md).
 
 | Variable | Obligatoria | Valor en local | La usa |
 | --- | --- | --- | --- |
@@ -60,8 +64,19 @@ Copiá `apps/api/.env.example` a `apps/api/.env` y completalo. `settings.py` (cl
 | `DAILY_GENERATION_REFUNDS` | No (3) | — | `accounts/deps.py` (`GenerationQuota.refund`): generaciones fallidas que se devuelven por día |
 | `OPENAI_API_KEY` | Para generar personajes | platform.openai.com → API keys | `agents/models.py`. Sin ella, `POST /personajes/generar` responde 503 (sin gastar cupo) |
 | `LLM_MODEL`, `LLM_EFFORT`, `LLM_MAX_TOKENS` | No (`gpt-6-luna`, `low`, `16000`) | — | `agents/models.py` |
+| `EMBEDDING_MODEL` | No (`text-embedding-3-small`) | — | `embedder.py`, con la misma `OPENAI_API_KEY`. Sin clave, guardar no calcula el vector y no hay «personajes parecidos». Si lo cambiás, corré `db:embed` |
+| `PORTRAITS_BACKEND` | No (`gemini`) | `mock` para probar sin gastar | `portraits/deps.py` (`get_provider`): `gemini`, `mai` o `mock` (una lámina fija, sin llamar a nadie) |
+| `GEMINI_API_KEY` | Para retratos con `gemini` | aistudio.google.com, con facturación activa | `portraits/deps.py`. Sin ella, `POST /personajes/{id}/retrato` responde 503 antes de reservar cupo |
+| `PORTRAIT_STORAGE_DIR` | En local, sí | `.portraits` (relativa a `apps/api`) | `portraits/deps.py` (`get_storage`). Sin ella, las imágenes van a Vercel Blob (y fuera de Vercel hace falta `BLOB_READ_WRITE_TOKEN`) |
+| `LANGSMITH_TRACING`, `LANGSMITH_API_KEY` | No | `true` y tu clave de smith.langchain.com | `observability.py`: las trazas se activan solo con las dos |
 | `NEON_API_KEY` | No | Consola de Neon → Account settings → API keys | `scripts/rehearse_migration.py` |
 | `NEON_PROJECT_ID` | No | `rapid-grass-60597969` por defecto | `scripts/rehearse_migration.py` |
+
+Las demás son opcionales: el resto de LangSmith (`LANGSMITH_ENDPOINT`, `LANGSMITH_AGENT_ID` y
+`LANGSMITH_AGENT_ENVIRONMENT`, que van juntas, y `LANGSMITH_PROJECT`), las de Gemini (`GEMINI_IMAGE_MODEL`,
+`GEMINI_REFERENCES`), las de MAI (`MAI_ENDPOINT`, `MAI_API_KEY`, `MAI_DEPLOYMENT`, con `PORTRAITS_BACKEND=mai`),
+`PORTRAIT_REFERENCES`, `BLOB_READ_WRITE_TOKEN` y el cupo mensual de retratos (`MONTHLY_PORTRAITS`, 100, y
+`MONTHLY_PORTRAIT_REFUNDS`, 10). Están explicadas en [Configuración de la API](../api/configuration.md).
 
 Los connection strings de Neon (`postgresql://…`) se pegan tal cual: `to_psycopg_url` en `settings.py` les cambia el
 esquema a `postgresql+psycopg://`. Por qué hay dos URLs (con y sin pooler) está explicado en
@@ -102,8 +117,17 @@ cupo. Los tests de Playwright lo activan solos (`playwright.config.ts`).
 
 ```sh
 pnpm --filter @repo/api db:migrate   # alembic upgrade head contra DATABASE_URL_UNPOOLED
-pnpm --filter @repo/api db:seed      # catálogo de conjuros y dotes (upsert idempotente)
+pnpm --filter @repo/api db:seed      # catálogo: conjuros, dotes, Herbolario y Forja (upsert idempotente)
+pnpm --filter @repo/api db:embed     # opcional: vectores de personajes y conjuros (necesita OPENAI_API_KEY)
 ```
+
+`db:seed` carga `seeds/spells.json`, `feats.json`, `herbs.json` y `forge.json` (`catalog/seed.py`). Es un upsert por
+id: correrlo dos veces deja las mismas filas.
+
+`db:embed` es opcional: calcula con OpenAI los vectores de los personajes (para «personajes parecidos») y de los
+conjuros de la SRD recién sembrados. Solo pide los que faltan o quedaron viejos, así que se puede correr cuantas veces
+haga falta. Sin él, la app funciona igual, pero no sugiere personajes parecidos para lo que se guardó sin vector y
+el paso de conjuros del generador no puede poner primero los conjuros afines a la historia.
 
 `scripts/seed.py` compara el host de `DATABASE_URL` con el endpoint del branch `dev` (`DEV_ENDPOINT`) y se niega a
 correr si no coincide. Con una base propia, agregá `--force`: `pnpm --filter @repo/api db:seed --force`.
@@ -127,7 +151,7 @@ correr si no coincide. Con una base propia, agregá `--force`: `pnpm --filter @r
 
 | Comando | Qué levanta |
 | --- | --- |
-| `pnpm dev` | `turbo run dev` en todos los workspaces que tengan `dev`: web y API |
+| `pnpm dev` | `turbo run dev` en todos los workspaces que tengan `dev`: web, API y el sitio de docs (`:3200`) |
 | `pnpm dev --filter web` | Solo la web (`next dev --port 3000`) |
 | `pnpm --filter @repo/api dev` | Solo la API (`uv run uvicorn app:app --reload --port 8000`) |
 
@@ -138,7 +162,7 @@ correr si no coincide. Con una base propia, agregá `--force`: `pnpm --filter @r
 | `http://localhost:3000` | La web. Redirige al idioma del navegador (`/es`, `/en` o `/pt`) |
 | `http://127.0.0.1:8000` | La API |
 | `http://127.0.0.1:8000/docs` | Documentación interactiva de FastAPI (Swagger) |
-| `http://127.0.0.1:8000/health` | `{"status": "ok"}`: la API está viva (no toca la base) |
+| `http://127.0.0.1:8000/health` | `{"status": "ok", "portraits": "<backend>"}`: la API está viva (no toca la base) y con qué backend dibuja retratos |
 | `http://localhost:3100` | El `next dev` que levanta Playwright para los e2e (`playwright.config.ts`) |
 
 ## 5. Tu primer usuario
@@ -253,8 +277,9 @@ seed corre únicamente contra `dev`. Con otra base, `pnpm --filter @repo/api db:
 ### pytest saltea casi todo
 
 Falta `TEST_DATABASE_URL`. Sin ella, el fixture `engine` de `tests/conftest.py` hace `pytest.skip` y solo corren los
-tests que no tocan la base (`test_auth.py`, `test_payloads.py`, `test_summary.py` y las funciones puras de
-`test_quota.py`).
+tests que no tocan la base: archivos enteros como `test_auth.py`, `test_character.py`, `test_choices.py`,
+`test_loot.py`, `test_partial.py`, `test_payloads.py` o `test_summary.py`, y las funciones puras de los demás (por
+ejemplo, las de `test_quota.py` y `test_portraits.py`).
 
 ### `pwsh` no se reconoce como comando
 

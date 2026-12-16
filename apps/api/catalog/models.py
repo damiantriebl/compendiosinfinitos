@@ -31,10 +31,12 @@ from sqlalchemy import (
     Uuid,
     text,
 )
+from pgvector.sqlalchemy import Vector
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlmodel import Field, SQLModel
 
-from characters.models import Locale
+from characters.models import Locale, utc_now
+from embedder import EMBEDDING_DIMENSIONS
 
 FALLBACK_LOCALE = Locale.en
 # Primer id de las tarjetas de usuario. La SRD completa (cerca de 340 conjuros) queda muy por debajo.
@@ -337,6 +339,24 @@ class SpellClass(SQLModel, table=True):
     spell_id: int = Field(sa_column=Column(Integer, ForeignKey("spells.id", ondelete="CASCADE"), primary_key=True))
     # Id de clase en inglés, como en el payload: `druid`.
     class_id: str = Field(sa_type=String(20), primary_key=True)
+
+
+class SpellEmbedding(SQLModel, table=True):
+    """El vector de un conjuro de la SRD (`catalog/embeddings.py`), para elegir los más cercanos a la historia de un
+    personaje.
+
+    Sin índice HNSW: se compara contra los pocos conjuros que ya filtró la clase y el nivel, así que alcanza con
+    ordenar esas filas. `content_hash` es el sha256 del texto embebido y `model` permite reembeber si se cambia de
+    modelo. Se llena con `pnpm db:embed`.
+    """
+
+    __tablename__ = "spell_embeddings"
+
+    spell_id: int = Field(sa_column=Column(Integer, ForeignKey("spells.id", ondelete="CASCADE"), primary_key=True))
+    embedding: list[float] = Field(sa_type=Vector(EMBEDDING_DIMENSIONS))
+    content_hash: str = Field(sa_type=String(64))
+    model: str = Field(sa_type=String(64))
+    updated_at: datetime = Field(default_factory=utc_now, sa_type=DateTime(timezone=True))
 
 
 class Feat(SQLModel, table=True):

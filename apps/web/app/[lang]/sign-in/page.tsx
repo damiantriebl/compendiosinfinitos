@@ -34,12 +34,14 @@ export default async function SignInPage() {
               {account?.ok && (
                 <p className="max-w-[52ch]">
                   {signIn.plan}: {signIn.planNames[account.data.plan]}.{" "}
-                  {fill(signIn.quota, {
-                    used: account.data.used_today,
-                    limit: account.data.daily_limit,
-                    remaining: account.data.remaining_today,
-                    hours: hoursUntil(account.data.resets_at),
-                  })}
+                  {account.data.daily_limit === null || account.data.remaining_today === null
+                    ? fill(signIn.quotaUnlimited, { used: account.data.used_today })
+                    : fill(signIn.quota, {
+                        used: account.data.used_today,
+                        limit: account.data.daily_limit,
+                        remaining: account.data.remaining_today,
+                        hours: hoursUntil(account.data.resets_at),
+                      })}
                 </p>
               )}
               <div className="mt-6 flex flex-wrap items-center gap-3">

@@ -102,6 +102,7 @@ export async function getApiToken(): Promise<string | null> {
   const baseUrl = process.env.NEON_AUTH_BASE_URL;
   if (!baseUrl) return null;
   const session = rawCookie((await headers()).get("cookie"), SESSION_COOKIE);
+  // Sin cookie es lo normal de quien no ingresó (`apiFetch` pide token siempre): no se avisa.
   if (!session) return null;
 
   let res: Response;
@@ -115,7 +116,20 @@ export async function getApiToken(): Promise<string | null> {
     throw new AuthUnreachable("Neon Auth no respondió", { cause: error });
   }
   if (res.status >= 500) throw new AuthUnreachable(`Neon Auth respondió ${res.status}`);
-  if (!res.ok) return null;
+  if (!res.ok) {
+    warnNoToken(`Neon Auth /token respondió ${res.status}`);
+    return null;
+  }
   const body = (await res.json().catch(() => null)) as { token?: unknown } | null;
-  return typeof body?.token === "string" ? body.token : null;
+  if (typeof body?.token === "string") return body.token;
+  warnNoToken("Neon Auth /token no devolvió un token");
+  return null;
+}
+
+/**
+ * En dev, por qué una cookie de sesión no dio JWT. La página puede decir que hay sesión (lee la copia que guarda la
+ * cookie firmada, hasta 5 min) mientras `/token` ya no la reconoce: sin esto, se ve igual que no haber ingresado.
+ */
+function warnNoToken(reason: string): void {
+  if (process.env.NODE_ENV !== "production") console.warn(`[auth] sin JWT para la API: ${reason}`);
 }

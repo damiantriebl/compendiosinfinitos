@@ -132,6 +132,31 @@ def test_rolls_are_reproducible_and_follow_the_model_order():
     assert assigned["STR"] == 18 and assigned["CHA"] == 8
 
 
+def test_standard_rolls_like_before_and_civilians_roll_3d6():
+    assert roll_scores(7, "fighter") == roll_scores(7, "fighter", "standard")
+    assert all(3 <= score <= 18 for score in roll_scores(11, "civilian"))
+
+
+def test_heroic_drops_the_lowest_of_seven_and_never_rolls_a_one():
+    for seed in range(200):
+        rolls = roll_scores(seed, "civilian", "heroic")
+        assert len(rolls) == 6 and all(6 <= score <= 18 for score in rolls)
+    assert roll_scores(5, "wizard", "heroic") == roll_scores(5, "wizard", "heroic")
+
+
+def test_point_buy_hands_out_the_27_point_array_also_to_civilians():
+    for cls in ("fighter", "civilian"):
+        assert sorted(roll_scores(3, cls, "points"), reverse=True) == [15, 14, 13, 12, 10, 8]
+
+
+def test_build_payload_records_the_method_and_follows_the_model_order():
+    request = CharacterRequest(locale="es", scoring="points")
+    payload = build_payload(STRUCTURED, 7, request)
+    assert payload["scoring"] == "points"
+    assert payload["abilities"] == {"STR": 15, "CON": 14, "DEX": 13, "WIS": 12, "INT": 10, "CHA": 8}
+    assert build_payload(STRUCTURED, 7)["scoring"] == "standard"
+
+
 def test_build_payload_drops_nulls_and_adds_version():
     payload = build_payload(STRUCTURED, 7)
     assert payload["v"] == 1

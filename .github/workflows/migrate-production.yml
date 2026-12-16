@@ -9,6 +9,10 @@ on:
     paths:
       - "apps/api/migrations/**"
       - "apps/api/seeds/**"
+      # Cambiar el texto que se embebe (o el script) deja los vectores viejos: hay que recalcularlos.
+      - "apps/api/scripts/embed.py"
+      - "apps/api/catalog/embeddings.py"
+      - "apps/api/characters/embeddings.py"
   workflow_dispatch:
 
 concurrency:
@@ -25,6 +29,10 @@ jobs:
     timeout-minutes: 10
     # El environment guarda los secretos de producción y permite exigir aprobación.
     environment: production
+    # A nivel del job para que el `if` del último paso pueda preguntar si el secreto existe (`secrets` no se puede
+    # usar en un `if`).
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
     defaults:
       run:
         working-directory: apps/api
@@ -50,3 +58,13 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: uv run python scripts/seed.py --force
+
+      # Los vectores de los conjuros (conjuros afines a la historia en el generador) y de los personajes (personajes
+      # parecidos). `embed.py` compara el hash del texto y el modelo, así que solo le pide a OpenAI lo que falta o quedó
+      # viejo: correrlo en cada deploy cuesta casi nada. Sin `OPENAI_API_KEY` en el environment el paso se saltea (si
+      # corriera, `embed.py` sale con 1 y la migración figuraría fallida); el generador anda igual, sin afines.
+      - name: Calcular vectores
+        if: env.OPENAI_API_KEY != ''
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: uv run python scripts/embed.py

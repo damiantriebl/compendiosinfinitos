@@ -6,6 +6,7 @@
 import { OVERRIDE_KEYS, PAYLOAD_VERSION } from "./creature";
 import { COINS } from "./character";
 import { SENSES, SPEEDS } from "./monster";
+import { ABILITY_METHODS } from "./scoring";
 import {
   ABILITIES, ALIGNMENTS, ARMOR, BACKGROUNDS, CHALLENGE_RATINGS, CLASSES, CREATURE_TYPES, DAMAGE_TYPES, HIT_DICE, SIZES,
   SKILL_LIST, SPECIES, SUBCLASSES, WEAPONS, WEAPON_PROPERTIES,
@@ -91,7 +92,12 @@ export function characterPayloadSchema(): Schema {
           }, ["name", "lvl"], "Conjuro homebrew."),
         ],
       }),
+      gender: oneOfEnum(["male", "female", "nonbinary"], "Género, para el retrato."),
+      scoring: oneOfEnum(ABILITY_METHODS, "Cómo se generaron las puntuaciones. Lo pone el sistema."),
       look: str("Aspecto."),
+      portrait: str(
+        "Descripción visual en inglés para el retrato, solo lo que se ve. Usa literalmente {gender}, {species} y {class} en vez de escribirlos.",
+      ),
       story: str("Historia y personalidad, en Markdown. Con historia larga, un resumen."),
       chronicle: str("Historia completa, en Markdown (hoja 3). Solo con historia larga."),
       items: list(str(), "Objetos mágicos tirados en las tablas de tesoro (hoja 3)."),

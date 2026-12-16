@@ -18,6 +18,8 @@ from characters.models import utc_now
 class Plan(StrEnum):
     free = "free"
     pro = "pro"
+    # Sin tope de planillas ni de retratos. Solo se asigna a mano en la base (cuentas del equipo).
+    root = "root"
 
 
 class Account(SQLModel, table=True):
@@ -49,13 +51,21 @@ class GenerationUsage(SQLModel, table=True):
 
 
 class AccountRead(SQLModel):
-    """`GET /cuenta`: el plan y el cupo de hoy, para que la web muestre "te quedan 2 de 3"."""
+    """`GET /cuenta`: el plan y el cupo de hoy, para que la web muestre "te quedan 2 de 3".
+
+    Los límites y lo que queda son `None` cuando el plan no tiene tope (`root`).
+    """
 
     user_id: uuid.UUID
     email: str | None
     plan: Plan
     plan_expires_at: datetime | None
-    daily_limit: int
+    daily_limit: int | None
     used_today: int
-    remaining_today: int
+    remaining_today: int | None
     resets_at: datetime
+    # Retratos: cupo aparte, por mes calendario UTC (`portraits/quota.py`).
+    monthly_portrait_limit: int | None
+    portraits_used: int
+    portraits_remaining: int | None
+    portraits_reset_at: datetime

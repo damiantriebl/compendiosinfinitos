@@ -22,7 +22,7 @@ jobs:
     name: Migraciones y tests en branch efímero
     if: github.event.action != 'closed'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: apps/api

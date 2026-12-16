@@ -76,7 +76,8 @@
       "name": "Ashwalker",
       "tag": "Greater beast, salt flats",
       "description": "It walks across the salt without leaving a trace. Caravans leave fresh water at the cairns so it won't follow them.",
-      "note": "It sees through the trembling of the ground, not with its eyes. To it, whoever stands still is part of the landscape."
+      "note": "It sees through the trembling of the ground, not with its eyes. To it, whoever stands still is part of the landscape.",
+      "portraitAlt": "The Ashwalker: a huge beast with skin cracked like salt, beside a bowl of water and a cairn"
     },
     "sample": {
       "caption": "Character sheet",
@@ -117,9 +118,11 @@
     "plan": "Plan",
     "planNames": {
       "free": "free",
-      "pro": "Pro"
+      "pro": "Pro",
+      "root": "unlimited"
     },
     "quota": "Sheets generated today: {used} of {limit}. {remaining} left; the limit resets in {hours} h.",
+    "quotaUnlimited": "Sheets generated today: {used}. Your account has no limit on sheets or portraits.",
     "signedInAs": "Signed in as",
     "signOut": "Sign out",
     "back": "Back to the compendium"
@@ -130,10 +133,50 @@
     "lede": "Characters of any class for your table: describe who you need and the compendium fills in their sheet. You can also fill it in by hand.",
     "blankSheet": "Blank sheet",
     "save": "Save",
+    "exportPdf": "Export PDF",
+    "spellDeck": {
+      "print": "Print spells",
+      "preparing": "Preparing cards…",
+      "none": "This sheet has no spells to print.",
+      "loadFailed": "Couldn’t load the spells. Try again.",
+      "fileName": "{name}’s spells"
+    },
     "saving": "Saving…",
     "saved": "Saved to the compendium.",
     "viewInLibrary": "View in your library",
+    "blankCantSave": "Write something on the sheet to save it.",
+    "gender": {
+      "label": "Gender",
+      "unset": "Unset",
+      "male": "Male",
+      "female": "Female",
+      "nonbinary": "Non-binary"
+    },
     "generateWithAi": "Generate with AI",
+    "portrait": {
+      "title": "Portrait",
+      "inviteTitle": "Your character can have a portrait",
+      "inviteBody": "Save it to your library and you can ask for a full-body illustrated plate, drawn from its sheet.",
+      "illustrate": "Illustrate character",
+      "cost": "Uses 1 portrait from your allowance. You have {remaining} of {limit} left this month.",
+      "fromSaved": "It's drawn from the saved sheet: save your changes first.",
+      "noQuota": "You've used this month's {limit} portraits. The allowance renews on {date}.",
+      "drawing": "Drawing the portrait… It takes a few seconds. You can leave the sheet: it will be here when you come back.",
+      "failed": "The portrait couldn't be drawn. You can try again.",
+      "rejected": "The illustrator rejected the description. Change the character's appearance, save and try again.",
+      "retry": "Try again",
+      "alt": "Portrait of {name}",
+      "zoom": "View larger",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "close": "Close"
+    },
+    "similar": {
+      "title": "Similar characters",
+      "lede": "Your characters and the ones other players published, most similar first.",
+      "mine": "Yours",
+      "published": "Published"
+    },
     "drawer": {
       "title": "New character",
       "description": "Tell us who you are looking for. Anything left on “Let the AI decide” gets made up.",
@@ -148,6 +191,36 @@
       "equipment": "Equipment",
       "backstory": "Backstory",
       "extendedHint": "More equipment rolls magic items, potions and scrolls. “Fully equipped” or a “Long” backstory add a third page.",
+      "scoring": "Ability scores",
+      "scoringHint": "How the six scores are rolled. The AI only decides which one goes highest, based on the class.",
+      "scoringHelp": "How does it work?",
+      "scoringGuide": {
+        "title": "How ability scores are generated",
+        "description": "The system rolls the dice, never the AI. The AI hands out the results by class: the highest goes to what the character uses most.",
+        "close": "Close",
+        "rangeLabel": "Range",
+        "whenLabel": "Best for",
+        "methods": {
+          "standard": {
+            "how": "Roll 4d6 six times and drop the lowest die each time. Common folk (a blacksmith, an innkeeper) roll 3d6 without dropping.",
+            "range": "3 to 18, with good and bad luck.",
+            "when": "The book's classic method, with all the randomness."
+          },
+          "heroic": {
+            "how": "Roll 7 sets of 4d6. Every 1 is rerolled and each set drops its lowest die. Then the lowest set is dropped and six remain.",
+            "range": "6 to 18, almost always above average.",
+            "when": "Epic campaigns or tables that want heroes from level 1."
+          },
+          "points": {
+            "how": "Every score starts at 8 and you get 27 points to raise them up to 15; the higher it is, the more it costs. The AI spends them by class, and you can redistribute them later from the sheet.",
+            "range": "8 to 15, no randomness.",
+            "when": "Tables that prefer evenly matched characters."
+          }
+        },
+        "costTitle": "Cost of each score",
+        "costScore": "Score",
+        "costPoints": "Points"
+      },
       "tone": "Tone",
       "toneHint": "Pick up to 3 tones to combine, or none and let the AI decide.",
       "submit": "Generate character",
@@ -159,7 +232,10 @@
       },
       "trialNotice": "Each generated character uses one sheet from your daily limit.",
       "quota": "{remaining} of {limit} sheets left today.",
-      "invalidSheet": "The generated sheet isn't valid. Please try again."
+      "invalidSheet": "The generated sheet isn't valid. Please try again.",
+      "signInTitle": "Sign in to generate characters",
+      "signInText": "Each generated character uses one sheet from your daily limit, and the limit comes with your account. You can still fill in the sheet by hand without signing in.",
+      "signIn": "Sign in"
     },
     "options": {
       "setting": {
@@ -193,6 +269,11 @@
         "medium": "Medium",
         "long": "Long"
       },
+      "scoring": {
+        "standard": "Standard",
+        "heroic": "Heroic",
+        "points": "Point buy"
+      },
       "tone": {
         "everyday": "Everyday",
         "quaint": "Quaint",
@@ -207,6 +288,25 @@
         "gritty": "Gritty",
         "warm": "Warm"
       }
+    },
+    "pointBuy": {
+      "trigger": "Point buy · {spent}/{budget}",
+      "modified": "Point buy · modified",
+      "title": "Point buy",
+      "description": "Redistribute the 27 points. Each score goes from 8 to 15, and raising it costs more the higher it is.",
+      "remaining": "Points left",
+      "ability": "Ability",
+      "score": "Score",
+      "modifier": "Mod.",
+      "cost": "Cost",
+      "increase": "Raise {ability}",
+      "decrease": "Lower {ability}",
+      "invalid": "These scores no longer fit the point buy: one is outside 8–15 or they cost more than 27 points. Start over with everything at 8.",
+      "reset": "Undo changes",
+      "allEight": "All at 8",
+      "apply": "Apply",
+      "cancel": "Cancel",
+      "close": "Close"
     }
   },
   "library": {
@@ -233,6 +333,10 @@
     "copied": "Link copied.",
     "shareHint": "Anyone with this link can see the sheet, but can't edit it.",
     "shareLink": "Share link",
+    "published": "Published",
+    "publish": "Publish",
+    "unpublish": "Unpublish",
+    "publishHint": "Published: it shows up in other players' “similar characters”, who open it through its link.",
     "delete": "Delete",
     "confirmDelete": "Delete “{name}”? This can't be undone.",
     "confirm": "Yes, delete",

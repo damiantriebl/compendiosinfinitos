@@ -1,5 +1,21 @@
 # Cuentas, autenticación y cupo diario de planillas
 
+:::info Estado
+**Implementada, salvo los cobros del plan Pro y el ingreso con Google.** Cuentas con Neon Auth, verificación del JWT
+en FastAPI, `accounts`, `generation_usage` y el cupo diario (migración `8f0c7739b06d`) entraron el 2026-12-03 con el
+PR #11 (`26aaf53`). El tope diario de devoluciones (migración `11acb092d44e`), el 2026-12-06 con el PR #17
+(`1f44b9d`).
+
+**Cómo funciona hoy:** [Autenticación en la API](../api/auth.md), [Cuentas y cupo](../api/accounts-and-quota.md) y
+[Cupo diario, de punta a punta](../architecture/flow-quota.md).
+
+**Qué cambió respecto del plan:** el cupo se cobra dentro del handler de `POST /personajes/generar` y no en una
+dependencia, para que un 422 no gaste una planilla. Las fallas devuelven la planilla hasta un tope diario
+(`DAILY_GENERATION_REFUNDS`). Los retratos tienen su propio cupo mensual, aparte de este (`portrait_usage`). La web ya
+no genera con el mock: el Route Handler `app/api/characters/generate/route.ts` llama a la API real, y el mock queda
+solo con `GENERATOR=mock`.
+:::
+
 Generar personajes con el modelo gasta tokens, así que hace falta una cuenta para generar. Cada cuenta tiene un cupo
 diario según su plan. También hace falta una cuenta para guardar personajes, y cada usuario ve solo los suyos.
 
@@ -50,10 +66,10 @@ FastAPI  get_current_user  →  verifica el JWT con el JWKS de Neon Auth
 
 ## Cuentas y planes (`apps/api/accounts/`)
 
-- **`accounts`:** `user_id` (PK, el `sub`), `plan` (`free` o `pro`) y `plan_expires_at`. No tiene FK a
-  `neon_auth`.
-- **Plan efectivo:** `pro` solo si `plan_expires_at` es null o está en el futuro. Si un pago no se renueva, la cuenta
-  vuelve sola a free. Por ahora `pro` se asigna a mano; los cobros llevan su propia spec.
+- **`accounts`:** `user_id` (PK, el `sub`), `plan` (`free`, `pro` o `root`) y `plan_expires_at`. No tiene FK a
+  `neon_auth`. `root` no tiene tope de planillas ni de retratos y solo se asigna a mano en la base (cuentas del equipo).
+- **Plan efectivo:** `pro` y `root` solo si `plan_expires_at` es null o está en el futuro. Si un pago no se renueva, la
+  cuenta vuelve sola a free. Por ahora `pro` se asigna a mano; los cobros llevan su propia spec.
 - **`GET /cuenta`:** devuelve `{ plan, daily_limit, used_today, remaining_today, resets_at, … }`.
 
 ## Cupo diario (`generation_usage`)
@@ -62,6 +78,7 @@ FastAPI  get_current_user  →  verifica el JWT con el JWKS de Neon Auth
 | --- | --- | --- |
 | free | 3 | `FREE_DAILY_GENERATIONS` |
 | pro | 50 | `PRO_DAILY_GENERATIONS` |
+| root | sin tope | — |
 
 - **Devoluciones con tope:** una generación que falla se devuelve, hasta `DAILY_GENERATION_REFUNDS` (3) por usuario y
   día; pasado el tope, se cobra. Un rechazo del modelo lo puede provocar el usuario a propósito, y sin tope gastaría
@@ -104,8 +121,11 @@ Detalle por ambiente en [deployment.md](../deployment.md#secretos-y-variables).
 | Dónde | Variable | Para qué |
 | --- | --- | --- |
 | API | `NEON_AUTH_BASE_URL` | Origen del JWKS y valor esperado de `iss` y `aud` |
-| API | `FREE_DAILY_GENERATIONS` y `PRO_DAILY_GENERATIONS` | Cupos (opcionales) |
+| API | `FREE_DAILY_GENERATIONS` y `PRO_DAILY_GENERATIONS` | Cupos (opcionales; 3 y 50) |
+| API | `DAILY_GENERATION_REFUNDS` | Generaciones fallidas que se devuelven por usuario y día (opcional; 3). Pasado el tope, se cobran |
+| API | `MONTHLY_PORTRAITS` y `MONTHLY_PORTRAIT_REFUNDS` | Cupo mensual de retratos y sus devoluciones, aparte del cupo de planillas (opcionales; 100 y 10) |
 | API | `OPENAI_API_KEY` | Generación. Sin ella, `POST /personajes/generar` responde 503 sin cobrar |
+| Web | `API_URL` | URL de la API. Solo la lee el servidor de Next (`lib/api.ts`) |
 | Web | `NEON_AUTH_BASE_URL` | Servidor de Auth (tiene que ser el mismo que valida la API a la que llama) |
 | Web | `NEON_AUTH_COOKIE_SECRET` | Firma la cookie de caché de sesión (32 caracteres o más, uno por ambiente) |
 

@@ -14,7 +14,7 @@ async function createCharacter(page: Page, name: string) {
   await drawer.getByRole("button", { name: "Generar personaje" }).click();
   await expect(drawer).toBeHidden();
   await page.locator('[name="name"]').fill(name);
-  await page.getByRole("button", { name: "Guardar" }).click();
+  await page.getByRole("button", { name: "Guardar" }).first().click();
   await expect(page.getByRole("status").filter({ hasText: "Guardado en el compendio." })).toBeVisible({ timeout: 20_000 });
 }
 

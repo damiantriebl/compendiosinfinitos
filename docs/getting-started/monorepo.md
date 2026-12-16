@@ -5,8 +5,8 @@ sidebar_position: 4
 description: Carpetas, workspaces de pnpm, dependencias entre paquetes, tareas de turbo.json y convenciones de idioma.
 ---
 
-El repo es un monorepo de **Turborepo 2** con **pnpm 11**. Tiene dos apps (`apps/web` en TypeScript y `apps/api` en
-Python) y seis paquetes internos en `packages/`.
+El repo es un monorepo de **Turborepo 2** con **pnpm 11**. Tiene tres apps (`apps/web` en TypeScript, `apps/api` en
+Python y `apps/docs`, el sitio de Docusaurus que sirve esta documentación) y seis paquetes internos en `packages/`.
 
 ## Árbol de carpetas
 
@@ -20,31 +20,45 @@ compendiosinfinitos/
 │   └── pull_request_template.md
 ├── apps/
 │   ├── web/                    Next.js 16 (workspace "web")
-│   │   ├── app/                [lang]/ (todas las páginas) y api/auth/[...path]/ (proxy de Neon Auth)
-│   │   ├── lib/                api.ts (apiFetch) y auth/ (server.ts, client.ts)
+│   │   ├── app/                [lang]/ (todas las páginas) y api/ (route handlers: proxy de Neon Auth,
+│   │   │                       generar por SSE y los retratos)
+│   │   ├── lib/                api.ts (apiFetch), auth/ (server.ts, client.ts), library.ts, cards.ts, forge.ts,
+│   │   │                       portraits.ts y otros helpers del servidor
 │   │   ├── e2e/                Tests de Playwright
 │   │   ├── public/             Logo e íconos
 │   │   ├── proxy.ts            Idioma y rutas traducidas
 │   │   ├── next.config.js      transpilePackages de los paquetes internos
 │   │   ├── playwright.config.ts
 │   │   └── package.json, tsconfig.json, eslint.config.js, postcss.config.mjs, components.json
-│   └── api/                    FastAPI (workspace "@repo/api")
-│       ├── app.py              La app: registra los routers y /health
-│       ├── settings.py         Variables de entorno (pydantic-settings)
-│       ├── db.py               engine y SessionDep
-│       ├── payloads.py         Validación contra schemas/*.schema.json
-│       ├── auth/               Verificación del JWT de Neon Auth (TokenVerifier, CurrentUser)
-│       ├── accounts/           accounts, generation_usage, cupo diario, GET /cuenta
-│       ├── characters/         Tabla characters, CRUD /personajes, columnas derivadas
-│       ├── catalog/            spells, spell_classes, feats, /conjuros, /dotes y su seed
-│       ├── character_sheet/    fields.py (generado desde @repo/character-sheet)
-│       ├── schemas/            character.schema.json y monster.schema.json (generados desde @repo/rules)
-│       ├── migrations/         env.py y versions/ de Alembic
-│       ├── seeds/              spells.json y feats.json
-│       ├── scripts/            rehearse_migration.py y seed.py
-│       ├── assets/             hoja-dnd-2024.pdf
-│       ├── tests/              pytest
-│       └── pyproject.toml, uv.lock, alembic.ini, vercel.json, package.json, .env.example
+│   ├── api/                    FastAPI (workspace "@repo/api")
+│   │   ├── app.py              La app: registra los routers y /health
+│   │   ├── settings.py         Variables de entorno (pydantic-settings)
+│   │   ├── db.py               engine y SessionDep
+│   │   ├── payloads.py         Validación contra schemas/*.schema.json
+│   │   ├── embedder.py         El embedder común de OpenAI (vectores de 1536 dimensiones)
+│   │   ├── observability.py    Trazas en LangSmith (apagadas salvo LANGSMITH_TRACING + clave)
+│   │   ├── studio.py           Los grafos character y portrait para LangGraph Studio
+│   │   ├── langgraph.json      Config de `langgraph dev` (apunta a studio.py)
+│   │   ├── auth/               Verificación del JWT de Neon Auth (TokenVerifier, CurrentUser)
+│   │   ├── accounts/           accounts, generation_usage, cupo diario, GET /cuenta
+│   │   ├── agents/             Pipeline de generación: POST /personajes/generar (personaje, conjuros y dotes,
+│   │   │                       dados, botín, snapshots parciales)
+│   │   ├── characters/         Tabla characters, CRUD /personajes, compartir, publicar, personajes parecidos
+│   │   ├── catalog/            Conjuros, dotes, Herbolario y Forja (/conjuros, /dotes, /herbolario, /forja),
+│   │   │                       cartas de usuario, favoritos, el seed y los vectores de conjuros
+│   │   ├── library/            GET /biblioteca y GET /compartidos/{token}
+│   │   ├── portraits/          Retratos: grafo de LangGraph, proveedores (Gemini, MAI, mock), cupo mensual
+│   │   │                       y almacenamiento (disco o Vercel Blob)
+│   │   ├── character_sheet/    fields.py (generado desde @repo/character-sheet)
+│   │   ├── schemas/            character.schema.json, monster.schema.json y loot-tables.json (generados desde
+│   │   │                       @repo/rules)
+│   │   ├── migrations/         env.py y versions/ de Alembic
+│   │   ├── seeds/              spells.json, feats.json, herbs.json y forge.json
+│   │   ├── scripts/            rehearse_migration.py, seed.py, embed.py y srd/ (pipeline PDF de la SRD → seeds)
+│   │   ├── assets/             hoja-dnd-2024.pdf
+│   │   ├── tests/              pytest
+│   │   └── pyproject.toml, uv.lock, alembic.ini, vercel.json, package.json, .env.example
+│   └── docs/                   Docusaurus (workspace "docs"): sirve la carpeta docs/ de la raíz
 ├── packages/
 │   ├── rules/                  @repo/rules: motor de reglas y esquema del payload (src/)
 │   ├── character-sheet/        @repo/character-sheet: la hoja (src/, source/ con el mapa, scripts/ de codegen)
@@ -55,8 +69,8 @@ compendiosinfinitos/
 ├── docs/                       Esta documentación y las specs
 ├── scripts/
 │   └── dev.ps1                 Levanta web + API (pnpm dev:all)
-├── AGENTS.md                   Convenciones del proyecto
-├── README.md, README.es.md, LICENSE
+├── AGENTS.md, CLAUDE.md        Convenciones del proyecto y guía para agentes de IA
+├── README.md, README.es.md, PRODUCT.md, LICENSE
 ├── package.json                Scripts de la raíz, packageManager y engines
 ├── pnpm-workspace.yaml         apps/* y packages/*
 ├── pnpm-lock.yaml
@@ -74,7 +88,8 @@ bajar algo del registro.
 | --- | --- | --- | --- |
 | `compendiosinfinitos` (raíz) | `/` | — | `build`, `dev`, `dev:all`, `lint`, `test`, `format`, `check-types` |
 | `web` | `apps/web` | TypeScript | `dev`, `build`, `start`, `lint`, `check-types`, `e2e` |
-| `@repo/api` | `apps/api` | Python | `dev`, `test`, `db:migrate`, `db:revision`, `db:rehearse`, `db:seed` |
+| `@repo/api` | `apps/api` | Python | `dev`, `test`, `db:migrate`, `db:revision`, `db:rehearse`, `db:seed`, `db:embed`, `studio` |
+| `docs` | `apps/docs` | TypeScript (Docusaurus) | `dev`, `build`, `serve`, `clear` |
 | `@repo/rules` | `packages/rules` | TypeScript | `test`, `check-types`, `lint`, `schema` |
 | `@repo/character-sheet` | `packages/character-sheet` | TypeScript + React | `gen`, `test`, `check-types`, `lint` |
 | `@repo/i18n` | `packages/i18n` | TypeScript | `test`, `check-types`, `lint` |
@@ -127,7 +142,7 @@ flowchart LR
   ui -.-> eslint
   ui -.-> tsconfig
 
-  rules ==>|"genera schemas/*.schema.json"| api
+  rules ==>|"genera schemas/*.json"| api
   sheet ==>|"genera character_sheet/fields.py"| api
 ```
 
@@ -137,8 +152,9 @@ flowchart LR
   dependencia de desarrollo (sus tests comparan las claves que escribe `toSheetValues` con las de la hoja).
 - **`@repo/character-sheet`** usa `@repo/i18n` para traducir rótulos.
 - **`web`** usa los cuatro paquetes de código.
-- **`@repo/api`** no importa nada de Node, pero consume dos archivos generados y commiteados:
-  `apps/api/schemas/character.schema.json` (de `pnpm --filter @repo/rules schema`) y
+- **`@repo/api`** no importa nada de Node, pero consume archivos generados y commiteados:
+  `apps/api/schemas/*.json` (el esquema del personaje, el del monstruo y `loot-tables.json`, de
+  `pnpm --filter @repo/rules schema`) y
   `apps/api/character_sheet/fields.py` (de `pnpm --filter @repo/character-sheet gen`). Los tests de cada paquete
   fallan si lo commiteado no coincide con lo que se genera.
 
@@ -147,6 +163,7 @@ flowchart LR
 ```json
 {
   "ui": "tui",
+  "globalEnv": ["NODE_ENV"],
   "tasks": {
     "build": { "dependsOn": ["^build"], "inputs": ["$TURBO_DEFAULT$", ".env*"], "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"] },
     "lint": { "dependsOn": ["^lint"] },
@@ -170,7 +187,19 @@ El `^` en `dependsOn` significa "esta misma tarea (o la nombrada) en los paquete
 `"ui": "tui"` activa la interfaz de terminal de turbo. En Windows, con terminales anidadas, se usa `--ui=stream`
 (ver [Entorno local](./local-setup.md)).
 
+`"globalEnv": ["NODE_ENV"]` suma `NODE_ENV` al hash de todas las tareas: cambia el comportamiento de Next, Vite y
+Docusaurus, así que un build con otro `NODE_ENV` no comparte caché.
+
 Cambiar el `package.json` de la raíz, `turbo.json` o `pnpm-lock.yaml` invalida la caché de todas las tareas.
+
+`apps/web` tiene su propio `turbo.json` (`"extends": ["//"]`) que le suma al `build` las variables que lee el servidor
+de Next: `"env": ["API_URL", "GENERATOR", "NEON_AUTH_BASE_URL", "NEON_AUTH_COOKIE_SECRET"]`. En el modo estricto de
+turbo (el predeterminado) una variable que no está declarada no le llega a la tarea; además entran en el hash, así un
+build hecho contra otra API o con el generador falso no se reutiliza desde la caché.
+
+`apps/docs` tiene su propio `turbo.json` (`"extends": ["//"]`) que redefine el `build`: sus `outputs` son `build/**`
+y sus `inputs` suman `$TURBO_ROOT$/docs/**`. El contenido vive en la carpeta `docs/` de la raíz, fuera del paquete:
+sin esa línea, editar una página no invalidaría la caché del build.
 
 ## Convenciones de idioma (`AGENTS.md`)
 

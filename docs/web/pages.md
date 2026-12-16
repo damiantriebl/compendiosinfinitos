@@ -12,7 +12,10 @@ Todas las páginas viven bajo `app/[lang]/`. Comparten el layout raíz (`app/[la
 | Carpeta | URL es | URL en | URL pt | Render | Tipo |
 | --- | --- | --- | --- | --- | --- |
 | `page.tsx` | `/es` | `/en` | `/pt` | Estático (build) | Portada |
-| `characters/page.tsx` | `/es/personajes` | `/en/characters` | `/pt/personagens` | Dinámico (lee `searchParams`) | Tomo principal: hoja + generador |
+| `characters/page.tsx` | `/es/personajes` | `/en/characters` | `/pt/personagens` | Dinámico (lee la sesión y `searchParams`) | Tomo principal: hoja + generador |
+| `characters/[id]/page.tsx` | `/es/personajes/{id}` | `/en/characters/{id}` | `/pt/personagens/{id}` | Dinámico (lee el personaje con la sesión) | Un personaje guardado, para seguir editándolo |
+| `library/page.tsx` | `/es/biblioteca` | `/en/library` | `/pt/biblioteca` | Dinámico (lee la sesión y `searchParams`) | Biblioteca: lo que guardó el usuario |
+| `shared/[token]/page.tsx` | `/es/compartido/{token}` | `/en/shared/{token}` | `/pt/compartilhado/{token}` | Dinámico (lee el link en la API, sin sesión) | Hoja compartida en solo lectura |
 | `sign-in/page.tsx` | `/es/ingresar` | `/en/sign-in` | `/pt/entrar` | Dinámico (lee la sesión) | Ingresar / mi cuenta |
 | `forge/page.tsx` | `/es/forja` | `/en/forge` | `/pt/forja` | Dinámico (lee la sesión y `searchParams`) | Tomo: la Forja, pestaña Armas |
 | `forge/armor/page.tsx` | `/es/forja/armaduras` | `/en/forge/armor` | `/pt/forja/armaduras` | Dinámico | Forja, pestaña Armaduras |
@@ -20,7 +23,9 @@ Todas las páginas viven bajo `app/[lang]/`. Comparten el layout raíz (`app/[la
 | `forge/trinkets/page.tsx` | `/es/forja/baratijas` | `/en/forge/trinkets` | `/pt/forja/bugigangas` | Dinámico | Forja, pestaña Baratijas |
 | `forge/gear/page.tsx` | `/es/forja/objetos-no-magicos` | `/en/forge/gear` | `/pt/forja/itens-comuns` | Dinámico | Forja, pestaña Objetos no mágicos |
 | `herbarium/page.tsx` | `/es/herbolario` | `/en/herbarium` | `/pt/herbario` | Redirige a `/arcana/herbarium` con los mismos parámetros | — |
-| `arcana/page.tsx` | `/es/arcana` | `/en/arcana` | `/pt/arcana` | Dinámico (lee la sesión y `searchParams`) | Tomo: buscador de conjuros (SRD, comunidad, favoritos y propios) |
+| `arcana/page.tsx` | `/es/arcana` | `/en/arcana` | `/pt/arcana` | Dinámico (lee la sesión y `searchParams`) | Tomo: buscador de conjuros (SRD, comunidad, favoritos y propios), pestaña Conjuros |
+| `arcana/herbarium/page.tsx` | `/es/arcana/herbolario` | `/en/arcana/herbarium` | `/pt/arcana/herbario` | Dinámico (lee la sesión y `searchParams`) | Arcana, pestaña Herbolario: venenos, pociones y ungüentos |
+| `arcana/dev/tome-tabs/page.tsx` | `/es/arcana/dev/tome-tabs` | `/en/arcana/dev/tome-tabs` | `/pt/arcana/dev/tome-tabs` | Dinámico (lee `?actual=`) | Desarrollo: las dos formas de `TomeTabs` |
 | `feats/page.tsx` | `/es/dotes` | `/en/feats` | `/pt/talentos` | Dinámico (lee la sesión y `searchParams`) | Tomo: buscador de dotes (SRD, comunidad, favoritas y propias) |
 | `spells/page.tsx` | `/es/conjuros` | `/en/spells` | `/pt/magias` | Redirige a `/arcana` con los mismos parámetros | — |
 | `bestiary/page.tsx` | `/es/bestiario` | `/en/bestiary` | `/pt/bestiario` | Estático | Tomo en preparación |
@@ -32,7 +37,7 @@ Todas las páginas viven bajo `app/[lang]/`. Comparten el layout raíz (`app/[la
 "Estático" quiere decir que la página no lee nada del pedido (ni cookies, ni headers, ni query), así que con el `generateStaticParams` del layout se genera en el build una vez por idioma. El idioma sale de `next/root-params`, que no vuelve dinámica la página.
 
 :::note La cabecera no vuelve dinámicas las páginas
-El botón "Ingresar" / "Mi cuenta" de la cabecera lee la sesión **en el navegador** (`AccountLink` con `useSignedIn`). Si el layout leyera las cookies, todas las páginas pasarían a dinámicas. Ver [Layout y componentes](./layout-components.md).
+El botón "Ingresar" / "Mi cuenta" y el link "Biblioteca" de la cabecera leen la sesión **en el navegador** (`AccountLink` y `NavLinks`, los dos con `useSignedIn`). Si el layout leyera las cookies, todas las páginas pasarían a dinámicas. Las páginas que necesitan la sesión para decidir qué mostrar la leen ellas mismas con `getSessionUser()` (Personajes, Arcana, Herbolario, Dotes, la Forja e Ingresar). Ver [Layout y componentes](./layout-components.md) y [Por qué así](./index.md#la-sesión-de-la-cabecera-se-lee-en-el-cliente).
 :::
 
 ## Portada: `app/[lang]/page.tsx`
@@ -42,10 +47,10 @@ Server Component. Exporta `generateMetadata` (sin `title`, así se usa el títul
 | Sección | Contenido |
 | --- | --- |
 | Hero | Título "Compendios / Infinitos" (dos renglones en redonda, sin rótulo arriba), `Separator`, bajada y dos acciones: "Crear personaje" (link a `href(locale, "/characters")` + `?generar` / `?generate` / `?gerar`, abre el generador) y "Explorar los tomos" (ancla `#tomes`). A la derecha, la hoja de muestra (`SampleSheet`: un personaje ya escrito, con sus puntajes y su equipo) sobre la rosa de los vientos (`CompassRose`, SVG en línea) y las líneas topográficas `Waves` |
-| Los tomos (`#tomes`) | A la izquierda, `FeaturedTomeCard` con el tomo destacado (Personajes); a la derecha, `TomeIndex` con los demás (`TOMES` de `_compendium/tomes.tsx`) como el índice de un libro: ícono, nombre, línea de puntos y descripción, con toda la fila como link. En pantallas angostas el índice baja debajo de la tarjeta |
-| Del bestiario | Dos fichas de muestra escritas en el diccionario (`home.lamplighter`, la Farolera, y `home.ashwalker`, el Cenizo) en dos columnas sobre la aguada: nombre y rasgos de un lado, descripción, nota y link del otro. La Farolera lleva su lámina (`public/lamplighter.webp`) entre los rasgos y el texto, con el fondo ya recortado (transparente) para que la figura quede dibujada sobre la aguada; entre 861 y 1099px baja debajo del nombre. El Cenizo lleva el dibujo `SaltFlats`. Los links van a la página del Bestiario, que todavía está en preparación |
+| Los tomos (`#tomes`) | A la izquierda, `FeaturedTomeCard` con el tomo destacado (Personajes); a la derecha, `TomeIndex` con los demás (`TOMES` de `_compendium/tomes.tsx`) como el índice de un libro: ícono, nombre, línea de puntos y descripción, con toda la fila como link. El índice deja afuera al Herbolario (`rest` filtra `herbarium`): vive dentro de Arcana y no tiene entrada propia, así que quedan Forja, Arcana, Dotes y Bestiario. Cada tomo lleva su ilustración: las siluetas de `_compendium/tome-icons.tsx`, separadas de la lámina `public/los-tomos.svg` (ver [Layout y componentes](./layout-components.md#tome-iconstsx)). En pantallas angostas el índice baja debajo de la tarjeta |
+| Del bestiario | Dos fichas de muestra escritas en el diccionario (`home.lamplighter`, la Farolera, y `home.ashwalker`, el Cenizo) en dos columnas sobre la aguada: nombre y rasgos de un lado, descripción, nota y link del otro. Cada ficha lleva su lámina sin fondo (`public/farolera.webp`, `public/cenizo.webp`), más grande que la aguada para que se salga de ella: la Farolera va entre los rasgos y el texto y asoma por arriba (entre 861 y 1099px pasa a la derecha); el Cenizo va a la derecha, se sale por arriba y por la derecha y abajo calza en el borde. En el móvil la Farolera va después del texto y solo hunde los pies en las olas y el Cenizo no se sale, para no dar scroll horizontal. Los links van a la página del Bestiario, que todavía está en preparación |
 
-Componentes locales del archivo (no se exportan): `CompassRose`, `SampleSheet` y `SaltFlats`. Son decorativos y llevan `aria-hidden`.
+Componentes locales del archivo (no se exportan): `CompassRose` y `SampleSheet`. El piso de cada ficha es `Ground` (de `_compendium/decorations.tsx`): líneas topográficas generadas a partir de `seed`, `lines`, `amplitude`, `wavelength`, `perspective`, `flatten`, `dashEvery` y `dashes`; con los mismos valores sale siempre el mismo dibujo. La Farolera usa un camino ondulado (`seed={7}`) y el Cenizo un salar casi plano. Son decorativos y llevan `aria-hidden`.
 
 :::note Contenido de muestra
 Las dos criaturas de la portada son texto fijo del diccionario: todavía no hay datos de bestiario.
@@ -55,18 +60,83 @@ Las dos criaturas de la portada son texto fijo del diccionario: todavía no hay 
 
 | Archivo | Tipo | Qué hace |
 | --- | --- | --- |
-| `page.tsx` | Server Component | `generateMetadata` con `characters.title` y `characters.description`. La página espera `searchParams`, `getLocale()` y `getDictionary()` en paralelo y renderiza `<Characters initialOpen={hasGenerateParam(search)} locale dict={dict.characters} />` |
+| `page.tsx` | Server Component | `generateMetadata` con `characters.title` y `characters.description`. La página espera `searchParams`, `getLocale()`, `getDictionary()` y la sesión (`getSessionUser()`, con un `.catch` que la trata como «sin sesión» si Neon Auth no responde) en paralelo y renderiza `<Characters initialOpen={hasGenerateParam(search)} locale dict={dict.characters} cardsDict={dict.cards} siteName={dict.site.name} signedIn={user !== null} />` |
 | `layout.tsx` | Layout | Una línea: `export { default } from "../sheet/layout"`. Reusa la tipografía y el fondo de la hoja de `/sheet` |
-| `characters.tsx` y el resto | Ver [Generador de personajes](./characters-generator.md) | Hoja editable, drawer del generador, guardar |
+| `characters.tsx` y el resto | Ver [Generador de personajes](./characters-generator.md) | Hoja editable, drawer del generador, guardar, compra por puntos y métodos de tirada |
+| `character-portrait.tsx` | Client Component | «Ilustrar personaje»: solo con la ficha guardada. `PortraitNote` es el aviso antes de la hoja (no sale al imprimir); muestra lo que cuesta y lo que queda del cupo antes del clic, pide el retrato con `POST /api/characters/{id}/portrait` y sondea `/api/characters/{id}/portrait/status` mientras se dibuja (cada 2 a 5 s). Cuando está listo avisa con `onReady` y `characters.tsx` pone la lámina **dentro de la hoja**, en el recuadro de la historia completa de la página 3, con `SheetPortrait` (`_compendium/sheet-portrait.tsx`). La misma lámina sale en `/compartido/{token}` y, recortada como busto, en la biblioteca. Ver [Flujo de retratos](../architecture/flow-portrait.md) y [Retratos](../api/portraits.md) |
 
-Es **dinámica** porque lee `searchParams`: `?generar` (o `?generate`, `?gerar`) abre el drawer del generador apenas carga. Lo usan el botón de la portada, el de la cabecera y el "Generar con IA" de la tarjeta destacada.
+Es **dinámica** porque lee `searchParams` y la sesión: `?generar` (o `?generate`, `?gerar`) abre el drawer del generador apenas carga. Lo usan el botón de la portada, el de la cabecera, el "Generar con IA" de la tarjeta destacada y el «Creá tu propio personaje» de la hoja compartida. La sesión decide si el drawer muestra el formulario del generador o la invitación a ingresar, y si «+ Crear» (tarjetas nuevas desde la hoja) abre el editor o invita a ingresar.
+
+### Exportar a PDF
+
+«Exportar PDF» (`export-pdf-button.tsx`) está en la barra de `/personajes` (deshabilitado mientras genera o con la hoja
+vacía) y arriba de la hoja compartida. Llama a `window.print()`: el PDF lo arma el diálogo del navegador («Guardar como
+PDF»), sin servidor. Mientras dura el diálogo, `document.title` es el nombre del personaje, así el archivo se llama así
+por defecto; se restaura en `afterprint`.
+
+- **Solo la hoja.** En `globals.css`, una regla de impresión oculta todo lo que no sea `.ci-sheet-stage`, sus
+  ancestros o su contenido. Por eso no se marca cada elemento con `print:hidden`, y lo nuevo (diálogos, avisos) tampoco
+  sale.
+- **2 o 3 hojas.** El tamaño (`@page`, 603,12 × 774 pt, sin margen) y los saltos los pone `@repo/character-sheet`: una
+  página del PDF por `.sheet-page`. La página 3 solo existe si el personaje tiene historia completa, tesoro o retrato
+  (`ExtraPage`), y el botón «Agregar hoja de historia y tesoro» no se imprime.
+- El PDF oficial (`apps/api/assets/hoja-dnd-2024.pdf`) no sirve para esto porque no tiene la página 3.
+- E2E: `e2e/export-pdf.spec.ts` cuenta las páginas de `page.pdf()` (2 y después 3). Antes de `page.pdf()` hay que
+  dejar `emulateMedia({ media: null })`: con `"screen"`, Chromium imprime con el CSS de pantalla.
+
+### Imprimir conjuros
+
+«Imprimir conjuros» (`spell-deck.tsx`) arma un mazo de cartas con los conjuros del personaje, para recortar. Está en la
+barra de `/personajes`, deshabilitado sin filas de conjuros (`hasSpellRows`), y arriba de la hoja compartida
+(`shared/[token]/shared-spells-button.tsx`, que lee las tarjetas por el token).
+
+- **Qué conjuros.** Los de la hoja al tocar el botón, como se guardarían
+  (`Character.fromSheetValues(...).spells`). Los que apuntan al catálogo se leen enteros (`readCard`, o
+  `readSharedSpell`). Una fila escrita a mano sale con lo que tiene la fila (`inlineSpellCard`), con raya en lo que la
+  hoja no guarda. El mazo va ordenado por nivel y después por nombre.
+- **Formato.** Hojas A4 con 3 × 3 cartas de 63 × 88 mm (tamaño póker), con línea de corte. Cada hoja de frentes va
+  seguida de su hoja de dorsos, **espejada por fila**: imprimiendo a doble faz con volteo por el borde largo, cada
+  dorso cae detrás de su carta. El frente usa las mismas partes que la carta del modal (`spellParts`, `spellDetail` de
+  `arcana/card-view.tsx`). El dorso lleva el nivel, la escuela y el nombre del sitio.
+- **Texto que entra.** El mazo se monta en `<body>` fuera de la vista, con su tamaño real. `fitText` baja el texto de
+  cada carta de 7 pt hasta 4,4 pt, hasta que entra. Si un conjuro larguísimo no entra ni así, se corta.
+- **Impresión.** Mientras dura, `<html>` lleva `data-print="spells"`: en `globals.css` eso oculta todo salvo
+  `.ci-deck`, y la regla de la hoja (`html:not([data-print])`) se apaga. El `@page` A4 lo inyecta el componente en un
+  `<style>` y lo saca en `afterprint`: el de la hoja de personaje (603,12 × 774 pt) vale para todo el documento, y
+  Chromium no respetó una página con nombre (`page: deck`) para ganarle.
+
+## Personaje guardado: `app/[lang]/characters/[id]/`
+
+Un personaje de la biblioteca, abierto en la misma hoja para seguir editándolo: «Guardar» lo reemplaza en vez de crear otro. Se llega desde la biblioteca y desde la tira de personajes parecidos.
+
+1. `id` tiene que ser un uuid (`UUID`): cualquier otra cosa es 404 sin preguntarle a la API.
+2. En paralelo pide el personaje (`getSavedCharacter(id, locale)` de `lib/library.ts`, que trae el payload y el `catalog` con los nombres de conjuros y dotes en el idioma de la página) y los parecidos (`getSimilarCharacters(id)`). Los parecidos no son críticos: si fallan, la tira no aparece.
+3. Sin sesión redirige a `/sign-in`; si no existe (o es de otro), `notFound()`; si la API no responde, una tarjeta con «Reintentar».
+4. La hoja se calcula **en el servidor**: `Character.fromPayload(payload).toSheetValues({ catalog, locale })`. El navegador recibe los valores listos, el resumen, el `catalog` (para que al guardar los nombres vuelvan a ser ids) y el estado del retrato.
+5. Renderiza `<Characters … signedIn saved={saved} />` y abajo `SimilarCharacters` (`characters/similar-characters.tsx`, Server Component). Ver [Flujo de personajes parecidos](../architecture/flow-similar-characters.md).
+
+`generateMetadata` usa el nombre del personaje como título y pone `robots: { index: false }`: es del usuario. Es un segmento dinámico **bajo** el segmento estático `characters`, que es lo que permite la regla de las rutas traducidas (ver [Rutas e idiomas](./routing-and-i18n.md#por-qué-no-hay-segmento-dinámico-tome)).
+
+## Biblioteca: `app/[lang]/library/`
+
+Todo lo que guardó el usuario: personajes y tarjetas (conjuros, dotes, herbolario y Forja). Es privada: sin sesión, `listLibrary` responde `signed-out` y la página redirige a `/sign-in`. `generateMetadata` agrega `robots: { index: false }`.
+
+- Muestra de a 24 (`PAGE_SIZE`); «Ver más» suma otra tanda con `?n=`, hasta 96 (`MAX_SHOWN`). Pide uno de más para saber si hay otra tanda.
+- Cada tarjeta lleva el ícono del tomo de su tipo (`KIND_TOME`), o el busto del retrato si el personaje tiene uno listo (`portraitBustUrl`, con `unoptimized` porque la ruta pide la sesión del visitante), una línea que describe el ítem (`describeItem`) y las acciones de `ItemActions` (abrir, compartir, publicar, borrar).
+- Abrir lleva al personaje en `/characters/{id}` o a la tarjeta en su tomo con `?ver=` (un objeto de la Forja, directo a la pestaña de su categoría con `forgeTabPath`).
+
+El detalle (acciones, compartir y publicar) está en [Biblioteca y links compartidos](./library-and-sharing.md).
+
+## Hoja compartida: `app/[lang]/shared/[token]/`
+
+Lo que ve quien recibe un link compartido: la hoja en solo lectura, sin cuenta. `getSharedItem(token, locale)` la pide a la API sin sesión; si el dueño dejó de compartir o la borró, 404, y si la API no responde, «Reintentar». Arriba van el nombre, el resumen, el aviso de solo lectura y un botón «Creá tu propio personaje» al generador. Si el retrato está listo, sale en la hoja con `SheetPortrait` y la URL `sharedPortraitUrl(token)` (`/api/shared/{token}/portrait`). `layout.tsx` reexporta `sheet/layout.tsx`, y la metadata pone `robots: { index: false, follow: false }`: es un link no listado. Ver [Biblioteca y links compartidos](./library-and-sharing.md).
 
 ## Ingresar: `app/[lang]/sign-in/page.tsx`
 
 Server Component. Llama a `getSessionUser()` (ver [Autenticación](./auth.md)):
 
 - **Sin sesión:** título, el texto `signIn.text` (cuenta para guardar y 3 planillas por día en el plan gratuito) y `SignInForm`.
-- **Con sesión:** "Sesión iniciada como" + nombre o email, `SignOutForm` y un link "Volver al compendio".
+- **Con sesión:** "Sesión iniciada como" + nombre o email, el plan y el cupo diario de planillas (`getAccount()` de `lib/account.ts`, `GET /cuenta`: usadas, límite, restantes y en cuántas horas se renueva, o "sin tope" en el plan `root`; si la API no responde, la línea no aparece), `SignOutForm` y un link "Volver al compendio".
 
 Es **dinámica**: `getSessionUser` llama a `connection()` antes de leer la cookie. Excepción: si al hacer el build no están `NEON_AUTH_BASE_URL` y `NEON_AUTH_COOKIE_SECRET`, `getSessionUser` devuelve `null` antes de `connection()` y la página se prerenderiza como estática (con el formulario). Es a propósito, para que el build de CI funcione sin secretos.
 
@@ -79,7 +149,8 @@ Solo redirige a Arcana, con los mismos parámetros: los links viejos a `/conjuro
 ## Arcana: `app/[lang]/arcana/`
 
 El buscador de conjuros ([spec](../specs/user-cards.md#comunidad-y-favoritos)). Arriba, `TomeHero` con
-`dict.spells.lede`; abajo, el formulario de filtros y la lista.
+`dict.spells.lede` y, en su `aside`, `ArcanaTabs` (`arcana/arcana-tabs.tsx`) con la pestaña Conjuros marcada; abajo, el
+formulario de filtros y la lista.
 
 - Los filtros son un formulario GET: `?q=` (nombre), `?origen=` (`todos`, `srd`, `comunidad`, `favoritos`, `mios`;
   por defecto `todos`), `?clase=` (id en inglés, como `wizard`) y `?nivel=` (0–9). La API solo filtra por nivel máximo
@@ -90,8 +161,39 @@ El buscador de conjuros ([spec](../specs/user-cards.md#comunidad-y-favoritos)). 
   (`setFavorite`) cambia en el momento y después relee la lista (`router.refresh()`); sin sesión solo se ve la cuenta.
   «+ Nuevo conjuro» abre el `CardDialog`, que sin sesión invita a ingresar.
 - `?ver=spell-21` abre un conjuro para leerlo; `?editar=spell-1000003`, uno propio en el editor. Al cerrar se sacan
-  de la URL y quedan los filtros. Un `?ver=feat-…` o `?editar=feat-…` (link viejo) redirige al tomo de Dotes.
-- El header tiene un link a esta página («Conjuros»), junto a «Biblioteca», antes del selector de idioma.
+  de la URL y quedan los filtros. Un `?ver=feat-…` o `?editar=feat-…` (link viejo) redirige al tomo de Dotes, y uno
+  de herbolario, a la pestaña Herbolario.
+- En la cabecera, Arcana es un link más del menú de tomos. No hay un link suelto a «Conjuros»: la clave
+  `header.spells` sigue en los diccionarios, pero ningún componente la usa.
+
+## Herbolario: `app/[lang]/arcana/herbarium/`
+
+El Herbolario es un tomo propio en `TOMES` (con su nombre, su ícono y su URL `/herbolario`), pero su página es la
+**segunda pestaña de Arcana** ([spec](../specs/herbarium.md)): venenos, pociones y ungüentos de la SRD, las entradas de
+la comunidad, las favoritas y las propias.
+
+- `herbarium/page.tsx` (el tomo, `/es/herbolario`) solo redirige a `/arcana/herbarium` con los mismos parámetros, como
+  `spells/page.tsx` con `/conjuros`. Así funcionan los links viejos y el ícono del tomo.
+- `ArcanaTabs` es el selector Conjuros / Herbolario: `TomeTabs` en su forma `aside`, con dos opciones grandes que son
+  links (`/arcana` y `/arcana/herbarium`), cada una con el ícono de su tomo y un renglón de `dict.arcanaTabs`. Va en el
+  `aside` de `TomeHero id="arcana"`, así que la pestaña Herbolario muestra el ícono y el nombre de Arcana arriba.
+- Se arma como Dotes: formulario GET con `?q=`, `?categoria=` (una de `HERB_CATEGORIES` de `lib/cards.ts`) y
+  `?origen=`; `listHerbs` (`arcana/actions.ts`) los pasa a la API. La lista es el mismo `CardBrowser` con una sección
+  por categoría (sin las vacías), `?ver=herb-3` abre una entrada y `?editar=herb-1000003`, una propia.
+- El formulario de la tarjeta es `herbForm` (`arcana/card-forms/herb-form.tsx`), registrado en `CARD_FORMS`.
+- No tiene entrada en el menú de la cabecera ni en el índice de la portada: se llega desde Arcana.
+
+**Por qué una pestaña con ruta propia:**
+
+- **Por qué:** que el Herbolario sea una pestaña de Arcana, con el selector a la derecha del título, es una decisión
+  del usuario (decisión 1 de la spec): funciona igual que Conjuros y comparte buscador, editor y vista. La ruta hija
+  traducida (`/es/arcana/herbolario`) es la decisión 4: cada pestaña es una página, así tiene su URL, su metadata y su
+  botón «atrás», y funciona sin JavaScript.
+- **Qué se descartó:** pestañas con estado del cliente dentro de `/arcana`, y una barra de pestañas aparte debajo del
+  título.
+- **Consecuencia o costo:** el tomo `herbarium` sigue en `TOMES` (por su ícono, su texto y la URL vieja), pero el menú
+  (`NAV_TOMES` en `frame.tsx`) y el índice de la portada lo filtran a mano. La spec decía que el link del menú seguía
+  existiendo; el código lo sacó después.
 
 ## Dotes: `app/[lang]/feats/`
 
@@ -115,14 +217,18 @@ link viejo `/arcana?editar=feat-3` termina en `/dotes?editar=feat-3`, y `/dotes?
 
 | Archivo | Qué tiene |
 | --- | --- |
-| `page.tsx` | Arcana: sesión, filtros, `listSpells`, las secciones por nivel, `?ver=` y `?editar=`. La de Dotes (`feats/page.tsx`) es igual, con `listFeats` y las secciones por categoría |
+| `page.tsx` | Arcana: sesión, filtros, `listSpells`, las secciones por nivel, `?ver=` y `?editar=`. La de Dotes (`feats/page.tsx`) es igual, con `listFeats` y las secciones por categoría; la del Herbolario (`arcana/herbarium/page.tsx`), con `listHerbs` |
+| `arcana-tabs.tsx` | `ArcanaTabs`: el selector Conjuros / Herbolario (`TomeTabs` forma `aside`) |
+| `card-forms/registry.ts` | `CARD_FORMS`: un formulario por tipo de tarjeta (`spellForm`, `featForm`, `herbForm`, `forgeForm`). Si un tipo de `CARD_KINDS` no tiene entrada, no compila. Lo usan `CardDialog` y `CardBrowser` |
+| `card-forms/shared.tsx` | `CardFormSpec` (título, `goesToGear`, `draft`, `toInput`, `validate` y `Fields`) y piezas comunes (`oneOf`, `orNull`, `cellInput`, `Diamond`) |
+| `card-forms/{spell,feat,herb,forge}-form.tsx` | El borrador, la conversión a lo que va a la API y los campos de cada tipo |
 | `browser-page.tsx` | Lo que comparten las dos páginas: `FilterForm` (nombre, origen y los filtros propios como `children`), `SignInNotice`, `ApiDownNotice`, `toRow`, `parseOrigin` y `redirectMisplacedParam` |
 | `card-browser.tsx` | `CardBrowser`: la lista de Arcana y de Dotes, por secciones, con estrella, leer, editar y borrar (`deleteItem` de `library/actions.ts`) |
 | `card-editor.tsx` | `CardDialog`: el modal con la tarjeta, sobre el `Dialog` de `@repo/ui`. Lo usan Arcana y la hoja de `/personajes` (el «+ Crear» del buscador). Sin sesión muestra la invitación a ingresar |
-| `card-view.tsx` | `CardViewDialog`: la tarjeta para leer, con el mismo aspecto que el editor. Recibe `load` para leerla (`readCard`, o `readSharedSpell` en un link compartido) y, en Arcana y Dotes, `onEdit` y `onDelete`. Lo usan Arcana, `/personajes` y la hoja compartida (el «Ver» de las filas de conjuros) |
-| `card-parts.tsx` | `Cell` y `machineLabel`: las piezas que comparten el editor y la vista |
+| `card-view.tsx` | `CardViewDialog`: la tarjeta para leer, como una carta de conjuro de D&D 2024 (`.ci-card`, ver `docs/specs/user-cards.md`). `ownerClass` pone la clase del personaje en el pie (`sheetClass`). Recibe `load` para leerla (`readCard`, o `readSharedSpell` en un link compartido) y, en Arcana y Dotes, `onEdit` y `onDelete`. Lo usan Arcana, `/personajes` y la hoja compartida (el «Ver» de las filas de conjuros) |
+| `card-parts.tsx` | `Cell` y `machineLabel`: las casillas del editor; la vista toma solo `machineLabel` |
 | `rich-text.tsx` | `RichText`: el Markdown mínimo de las descripciones de la Forja (párrafos, tablas con `\|`, viñetas «• », `**negrita**` y `*itálica*`). Arma elementos de React, nunca HTML |
-| `actions.ts` | Server Actions: `searchCatalog`, `readCard`, `readSharedSpell`, `readCatalogEntry`, `saveCard`, `listSpells`, `listFeats`, `listForge` y `setFavorite`, con `apiFetch`. Los errores 401, 404, 409 y 422 se traducen a mensajes por idioma |
+| `actions.ts` | Server Actions: `searchCatalog`, `readCard`, `readSharedSpell`, `readCatalogEntry`, `saveCard`, `listSpells`, `listFeats`, `listHerbs`, `listForge` y `setFavorite`, con `apiFetch`. Los errores 401, 404, 409 y 422 se traducen a mensajes por idioma |
 
 Los tipos de la tarjeta, los topes de cada campo (los mismos que la API) y `cardParam`/`parseCardParam` están en
 `apps/web/lib/cards.ts`.
@@ -207,7 +313,7 @@ Se usan carpetas fijas en vez de un `[tome]` dinámico por un problema de precar
 
 ### `sheet/layout.tsx`
 
-Layout de todo `/sheet` (y de `/characters`, que lo reexporta). Carga **Montserrat** (400 a 700) con `next/font/google` en la variable `--sheet-font`, importa `@repo/character-sheet/styles.css` y envuelve todo en un `div` con la clase `ci-sheet-on-parchment` (que en pantalla pinta la hoja sobre el pergamino: ver `globals.css` en [Layout y componentes](./layout-components.md)) y `position: relative; z-index: 1` para quedar por encima de la textura de manchas.
+Layout de todo `/sheet` (y de `/characters`, que lo reexporta). Importa `@repo/character-sheet/styles.css` y envuelve todo en un `div` con la clase `ci-sheet-on-parchment` (que en pantalla pinta la hoja sobre el pergamino: ver `globals.css` en [Layout y componentes](./layout-components.md)) y `position: relative; z-index: 1` para quedar por encima de la textura de manchas.
 
 ### `sheet/page.tsx`: `/hoja`
 

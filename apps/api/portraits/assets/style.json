@@ -1,0 +1,32 @@
+{
+  "medium": "Epic dark-fantasy character illustration for a tabletop RPG sourcebook: hand-inked and painted, like a classic fantasy book cover or a graphic-novel splash page. Not anime, not cel-shaded, not a 3D render.",
+  "reference_look": {
+    "garments": "Weathered, layered clothing: heavy hooded cloak with ragged, frayed hems, layered tunics and skirts, laced leather vest, crossing belts, buckles, pouches, coiled rope, glass flasks, scuffed boots.",
+    "wear": "Dirt, patches, stitched seams, cracked leather, tarnished brass and verdigris.",
+    "atmosphere": "Wisps of smoke or mist trailing from the cloak hem and dissolving into the backdrop."
+  },
+  "linework": {
+    "contour": "Bold, heavy ink outline around the whole silhouette; thinner interior lines.",
+    "strokes": "Hard, angular, confident brush strokes with tapered ends, chiseled planes, scratchy cross-hatching inside cloth folds and shadows.",
+    "avoid": "Thin uniform outlines, soft airbrushed edges."
+  },
+  "lighting": {
+    "key": "One dramatic warm key light from the upper left.",
+    "shadows": "Deep, hard-edged chiaroscuro: large shadow masses, near-black cores, a crisp terminator line.",
+    "rim": "Sharp cool rim light on the shadow side, cutting the figure off the backdrop.",
+    "glow": "Any light the character carries (lantern, spell, enchanted weapon) throws an intense warm glow and bounce light on the nearby gear."
+  },
+  "anatomy": {
+    "proportions": "Heroic and exaggerated: long legs, broad shoulders, big hands and boots, oversized weapons and signature props.",
+    "face": "Strong, defined features: sharp cheekbones and jaw, deep-set expressive eyes of realistic size, weathered skin.",
+    "pose": "Dramatic and asymmetric, a strong line of action, cloak and hair swept by wind."
+  },
+  "color": {
+    "palette": "Desaturated earth tones: umber, ochre, olive, ash grey, sepia.",
+    "accent": "One saturated accent: oxblood cloth or the amber of a light source.",
+    "values": "High value contrast: dark darks, few and small highlights."
+  },
+  "texture": "Visible painterly brushwork and grit over the ink, matte finish, no glossy plastic sheen.",
+  "background": "Plain warm ivory studio backdrop, empty, no scenery, with a dark hard-edged cast shadow on the ground at the feet.",
+  "avoid": "Anime, manga, chibi, cel shading, flat colors, oversized eyes, smooth plastic skin, 3D render, photograph, text, letters, watermark, signature, frame."
+}

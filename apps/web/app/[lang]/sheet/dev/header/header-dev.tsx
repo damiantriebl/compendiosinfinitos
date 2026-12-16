@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Página de desarrollo de la cabecera de la página 1 (T5). Cliente porque `render` es una función
+ * Página de desarrollo de la cabecera de la página 1. Cliente porque `render` es una función
  * y no puede cruzar de un server component a `CharacterSheet`. Los textos de ejemplo llegan del
  * diccionario por props (`page.tsx`).
  */

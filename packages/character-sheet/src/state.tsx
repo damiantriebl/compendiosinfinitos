@@ -30,7 +30,17 @@ const CatalogPickerContext = createContext<CatalogPicker | undefined>(undefined)
 /** Abre la tarjeta de un conjuro. Lo pone quien monta la hoja; sin él, las filas no muestran «Ver». */
 const CatalogViewerContext = createContext<CatalogViewer | undefined>(undefined);
 
-/** Estado mínimo de la hoja. T8 suma derivados y overrides manuales sobre esto. */
+/**
+ * El retrato del personaje, ya armado por quien monta la hoja (la imagen y lo que pase al tocarla). Va arriba a la
+ * derecha de la historia completa, en la página 3; sin él, la hoja es solo vectores y texto.
+ */
+const SheetPortraitContext = createContext<ReactNode>(null);
+export const SheetPortraitProvider = SheetPortraitContext.Provider;
+
+/**
+ * Estado de la hoja: valores planos por clave. Acá no se calcula nada: lo derivado (CA, PV, CD) llega ya escrito en
+ * los valores (`Character.toSheetValues()` de @repo/rules).
+ */
 export function SheetProvider({
   initial = {},
   liveValues,
@@ -123,6 +133,11 @@ export function useCatalogPicker(): CatalogPicker | undefined {
 /** Quien abre la tarjeta de un conjuro, si quien monta la hoja pasó uno. */
 export function useCatalogViewer(): CatalogViewer | undefined {
   return useContext(CatalogViewerContext);
+}
+
+/** El retrato del personaje, si quien monta la hoja pasó uno (`null` si no). */
+export function useSheetPortrait(): ReactNode {
+  return useContext(SheetPortraitContext);
 }
 
 /** Valores sugeridos para un campo (lista vacía si no hay). */

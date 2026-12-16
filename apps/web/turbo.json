@@ -1,0 +1,12 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      // Variables que lee el servidor de Next (y los tests e2e, que hablan con la misma API). En el modo estricto de
+      // turbo (el predeterminado) una variable que no está acá no le llega a la tarea; además cambian el hash, así un
+      // build hecho contra otra API o con el generador falso no se reutiliza desde la caché.
+      "env": ["API_URL", "GENERATOR", "NEON_AUTH_BASE_URL", "NEON_AUTH_COOKIE_SECRET"]
+    }
+  }
+}

@@ -75,3 +75,114 @@ export function Waves({ style, className }: { style?: CSSProperties; className?:
     </svg>
   );
 }
+
+/** Variables del piso: con la misma combinación sale siempre el mismo dibujo. */
+export interface GroundProps {
+  /** Semilla del dibujo: cambiarla da otro piso con el mismo carácter. */
+  seed?: number;
+  /** Cantidad de líneas. */
+  lines?: number;
+  /** Cuánto suben y bajan las ondas, en unidades del viewBox (alto 240). */
+  amplitude?: number;
+  /** Distancia entre crestas, en unidades del viewBox (ancho 1440). */
+  wavelength?: number;
+  /** Perspectiva: >1 separa más las líneas de abajo (el piso se acerca); 1 las reparte parejo. */
+  perspective?: number;
+  /** Cuánto se aplanan las ondas hacia abajo: 0 todas iguales, 1 la última queda casi recta. */
+  flatten?: number;
+  /** Cada cuántas líneas va una punteada (0: ninguna). */
+  dashEvery?: number;
+  /** Patrones de punteado que se van alternando. */
+  dashes?: string[];
+  style?: CSSProperties;
+  className?: string;
+}
+
+/** PRNG chico y determinista (mulberry32): el SVG sale igual en el servidor y en el cliente. */
+function random(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const GROUND_W = 1440;
+const GROUND_H = 240;
+
+/** Curva suave que pasa por los puntos (Catmull-Rom pasada a Bézier cúbicas). */
+function smoothPath(points: [number, number][]) {
+  const f = (n: number) => Math.round(n * 10) / 10;
+  let d = `M${f(points[0]![0])} ${f(points[0]![1])}`;
+  for (let i = 0; i < points.length - 1; i++) {
+    const p0 = points[i - 1] ?? points[i]!;
+    const p1 = points[i]!;
+    const p2 = points[i + 1]!;
+    const p3 = points[i + 2] ?? p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += `C${f(c1[0]!)} ${f(c1[1]!)} ${f(c2[0]!)} ${f(c2[1]!)} ${f(p2[0])} ${f(p2[1])}`;
+  }
+  return d;
+}
+
+/**
+ * Piso topográfico generado: líneas onduladas apiladas, como las de `Waves`, pero armadas a partir de unas pocas
+ * variables. Sirve de suelo para las láminas (la figura apoya los pies encima). Cada línea hereda las ondas de la
+ * anterior con un poco de ruido, así se leen como un mismo terreno y no como garabatos sueltos.
+ */
+export function Ground({
+  seed = 1,
+  lines = 9,
+  amplitude = 22,
+  wavelength = 260,
+  perspective = 1.25,
+  flatten = 0.6,
+  dashEvery = 3,
+  dashes = ["36 8 3 8", "52 9", "28 7 2 7"],
+  style,
+  className,
+}: GroundProps) {
+  const rand = random(seed);
+  const steps = Math.ceil((GROUND_W + 80) / (wavelength / 2)) + 1;
+  // Fase base de cada cresta, compartida por todas las líneas.
+  const base = Array.from({ length: steps }, () => rand() * 2 - 1);
+  // Posiciones verticales con perspectiva: las de abajo quedan más separadas.
+  const weights = Array.from({ length: lines }, (_, i) => Math.pow(perspective, i));
+  const total = weights.reduce((a, b) => a + b, 0);
+  const top = amplitude + 8;
+  const usable = GROUND_H - top - 6;
+  let acc = 0;
+  const paths = weights.map((w, i) => {
+    const y = top + (acc / total) * usable;
+    acc += w;
+    const amp = amplitude * (1 - (flatten * i) / Math.max(1, lines - 1));
+    const points: [number, number][] = base.map((b, k) => {
+      const x = -40 + (k * wavelength) / 2;
+      const sign = k % 2 === 0 ? -1 : 1;
+      const jitter = (rand() * 2 - 1) * 0.35;
+      return [x + (rand() * 2 - 1) * wavelength * 0.08, y + sign * amp * (0.55 + 0.45 * Math.abs(b) + jitter)];
+    });
+    const dashed = dashEvery > 0 && i % dashEvery === dashEvery - 1;
+    return { d: smoothPath(points), dash: dashed ? dashes[Math.floor(i / dashEvery) % dashes.length] : undefined };
+  });
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox={`0 0 ${GROUND_W} ${GROUND_H}`}
+      preserveAspectRatio="none"
+      fill="none"
+      stroke="var(--sepia)"
+      strokeWidth={1}
+      className={className ?? "ci-waves"}
+      style={style}
+    >
+      {paths.map(({ d, dash }) => (
+        <path key={d} d={d} strokeDasharray={dash} vectorEffect="non-scaling-stroke" />
+      ))}
+    </svg>
+  );
+}

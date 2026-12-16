@@ -20,10 +20,9 @@ const config: Config = {
   url: "https://compendios-docs.vercel.app",
   baseUrl: "/",
 
-  // TEMPORAL: hay páginas enlazadas que todavía no se escribieron, así que los enlaces rotos solo avisan. Cuando estén
-  // todas, volver a "throw" acá y en `markdown.hooks` para que el CI (`turbo build`) corte con cualquier enlace roto.
-  onBrokenLinks: "warn",
-  onBrokenAnchors: "warn",
+  // Un enlace o un ancla rotos cortan el build (y con él el CI, que corre `turbo build`).
+  onBrokenLinks: "throw",
+  onBrokenAnchors: "throw",
 
   i18n: { defaultLocale: "es", locales: ["es"] },
 
@@ -31,7 +30,7 @@ const config: Config = {
     // Los .md se leen como Markdown común y solo los .mdx como MDX: un `<` o una `{` sueltos en el texto no rompen.
     format: "detect",
     mermaid: true,
-    hooks: { onBrokenMarkdownLinks: "warn" },
+    hooks: { onBrokenMarkdownLinks: "throw" },
   },
   themes: [
     "@docusaurus/theme-mermaid",

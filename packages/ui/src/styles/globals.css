@@ -1,7 +1,8 @@
 /*
  * Design system de Compendios Infinitos — pergamino y tinta.
  * Tokens de shadcn mapeados a la paleta del lienzo de Design (Main.dc.html).
- * Las apps lo importan con `@import "@repo/ui/globals.css"` y declaran su propio `@source` hacia este paquete.
+ * Las apps lo importan con `@import "@repo/ui/globals.css"`. El `@source` hacia los componentes de este paquete lo
+ * declara este archivo: las apps no lo repiten.
  */
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -21,6 +22,10 @@
   --oxblood: #8f3324;
   --oxblood-hover: #5e1f15;
   --cream: #f8f1df;
+  /* Marcos de las cartas del herbolario y de la Forja (los conjuros usan oxblood; las dotes, sepia). Con crema
+     encima dan más de 6:1. */
+  --moss: #4e5a32;
+  --bronze: #7a5427;
 
   /* Sombras y tostados del papel: siempre a través de estos tonos, nunca un rgba suelto. */
   --shade: #3a2810;
@@ -102,10 +107,12 @@
     0 6px 14px -6px color-mix(in srgb, var(--shade) 35%, transparent);
   --shadow-menu: 0 6px 18px -8px color-mix(in srgb, var(--ink) 45%, transparent);
 
-  /* Las variables --typeface-* las define cada app con next/font. */
-  --font-display: var(--typeface-bodoni), Didot, "Bodoni MT", "Times New Roman", serif;
-  --font-serif: var(--typeface-garamond), Georgia, "Times New Roman", serif;
-  --font-mono: var(--typeface-courier), "Courier New", monospace;
+  /* Una sola letra: Manrope, que la app carga con next/font en --typeface-site. Los cuatro roles quedan para poder
+     separarlos otra vez sin tocar los componentes. */
+  --font-display: var(--typeface-site), "Segoe UI", system-ui, sans-serif;
+  --font-serif: var(--typeface-site), "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--typeface-site), "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--typeface-site), "Segoe UI", system-ui, sans-serif;
 }
 
 /* ── Tipografía del sistema ─────────────────────────────────── */

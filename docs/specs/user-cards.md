@@ -1,5 +1,18 @@
 # Spec: tarjetas de conjuros y dotes del usuario
 
+:::info Estado
+**Implementada.** Las tarjetas de conjuros y dotes (migración `231f32cdfade`, ids desde 1 000 000, tope de 500 por
+tipo) entraron el 2026-12-06 con el PR #14 (`3650798`). La comunidad, la publicación y los favoritos (migración
+`1c95ad0226cb`), el 2026-12-07 con el PR #21 (`b0c4ac8`).
+
+**Cómo funciona hoy:** [Catálogo de la API](../api/catalog.md) y
+[Biblioteca y links compartidos](../architecture/flow-library-and-sharing.md).
+
+**Qué cambió respecto del plan:** el mismo modelo de tarjeta se extendió al [Herbolario](herbarium.md) y a la
+[Forja](forge.md), así que hoy hay cuatro tipos. Importar la SRD completa, que acá quedó fuera de alcance, se hizo en
+el PR #21. Las tarjetas siguen sin embeddings: `scripts/embed.py` solo embebe los conjuros de la SRD.
+:::
+
 **Estado:** implementada; migración aplicada en `dev`, `main` y `test` · **Fecha:** 2026-12-04 ·
 **Actualizada:** 2026-12-07 · **Relacionada:** [spells-and-feats](spells-and-feats.md),
 [characters-web-api](characters-web-api.md), [auth-and-limits](auth-and-limits.md)
@@ -229,9 +242,26 @@ niveles superiores, clases) con un clic, en tres lugares:
 | Arcana | el título de la tarjeta; adentro, «Editar» pasa al editor | `readCard` |
 | Biblioteca | el título y «Abrir» llevan a Arcana con `?ver=spell-<id>` | igual que Arcana |
 
-- **Un solo modal**, `CardViewDialog` (`apps/web/app/[lang]/arcana/card-view.tsx`). Se ve como el editor (comparten
-  `Cell` de `card-parts.tsx`) y muestra también dotes, para que el título de cualquier tarjeta de Arcana se comporte
-  igual.
+- **Un solo modal**, `CardViewDialog` (`apps/web/app/[lang]/arcana/card-view.tsx`), para los cuatro tipos (conjuros,
+  dotes, herbolario y Forja). El título de cualquier tarjeta se comporta igual en todos los tomos.
+- **Se ve como una carta de conjuro de D&D 2024** (desde el 2026-12-14; antes copiaba el aspecto del editor). Las
+  clases son `.ci-card` en `apps/web/app/[lang]/globals.css`.
+  - **Marco:** del color del tipo. Conjuro `--oxblood`, dote `--sepia`, herbolario `--moss`, Forja `--bronze`. Los
+    tokens están en `packages/ui`; con crema encima, todos pasan 5.9:1.
+  - **Arriba:** el nombre en una cápsula de papel, con «◆ Ritual» debajo si corresponde. El rombo va fuera de
+    `DialogTitle`, así el nombre accesible del diálogo sigue siendo el de la tarjeta.
+  - **Casillas:** en una grilla de dos columnas con filetes del marco (`withSpans` estira la que quedaría sola).
+  - **Banda sobre el marco:** el material, el requisito de una dote o la sintonización de un objeto.
+  - **Texto:** en el panel de papel, con `RichText`. Abajo van el origen y, si la tarjeta es propia, «Editar» y
+    «Eliminar».
+  - **Pie:** a la izquierda, la clase del personaje (si se abrió desde una hoja), las clases del conjuro o el tomo; a
+    la derecha, «Nivel 1 · Abjuración», «General», «Veneno ingerido» o «Arma, muy rara».
+  - **Proporción de naipe** (63:88) como mínimo: con un texto largo, la carta crece y el modal hace scroll.
+  - **«Concentración»:** el rombo debajo de la duración va solo si el texto de la duración no lo dice ya.
+  - **El editor** mantiene su forma de formulario (`Cell` de `card-parts.tsx`).
+- **La clase del personaje** sale del campo `class` de la hoja (`sheetClass`). En `/personajes` se lee de lo que hay
+  en la hoja al tocar «Ver» (`sheetRef`), no del estado del montaje. Si la hoja la muestra en el pie, las clases del
+  conjuro pasan a una línea al final del texto.
 - **La hoja no conoce la red:** recibe un `catalogViewer` (`CatalogViewer` de `@repo/character-sheet`), igual que el
   `catalogPicker`.
   - La fila muestra «Ver» si `spellId(nombre, referencia)` da un id. La web lo resuelve con `spellRowId` de
