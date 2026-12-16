@@ -1,0 +1,4 @@
+# Archivos gitignoreados que Claude Code copia a cada worktree nuevo (claude -w, subagentes con
+# isolation: "worktree"). Sintaxis de .gitignore. No se procesa si hay un hook WorktreeCreate.
+apps/api/.env
+apps/web/.env.local
