@@ -56,12 +56,27 @@ export function WavyRule({ className }: { className?: string }) {
   );
 }
 
-/** Líneas topográficas a todo el ancho. */
-export function Waves({ style, className }: { style?: CSSProperties; className?: string }) {
+/**
+ * Líneas topográficas a todo el ancho. En `vertical` corren de arriba abajo (el pliegue del bestiario): la matriz
+ * intercambia x e y, así se reusan los mismos trazos sin duplicarlos.
+ */
+export function Waves({
+  style,
+  className,
+  orientation = "horizontal",
+}: {
+  style?: CSSProperties;
+  className?: string;
+  orientation?: "horizontal" | "vertical";
+}) {
+  const vertical = orientation === "vertical";
+  const paths = WAVES.map(({ d, dash }) => (
+    <path key={d} d={d} strokeDasharray={dash} vectorEffect={vertical ? "non-scaling-stroke" : undefined} />
+  ));
   return (
     <svg
       aria-hidden="true"
-      viewBox="0 0 1440 240"
+      viewBox={vertical ? "0 0 240 1440" : "0 0 1440 240"}
       preserveAspectRatio="none"
       fill="none"
       stroke="var(--sepia)"
@@ -69,9 +84,7 @@ export function Waves({ style, className }: { style?: CSSProperties; className?:
       className={className ?? "ci-waves"}
       style={style}
     >
-      {WAVES.map(({ d, dash }) => (
-        <path key={d} d={d} strokeDasharray={dash} />
-      ))}
+      {vertical ? <g transform="matrix(0 1 1 0 0 0)">{paths}</g> : paths}
     </svg>
   );
 }

@@ -104,6 +104,222 @@
     "comingSoonText": "Este tomo todavía se está escribiendo. Acá vas a poder crear y guardar:",
     "back": "Volver a los tomos"
   },
+  "bestiary": {
+    "lede": "Criaturas, espíritus y bestias: una por página, con su lámina, sus tablas y su ficha.",
+    "indexLabel": "Criaturas del bestiario",
+    "pagerLabel": "Páginas del bestiario",
+    "previous": "Página anterior",
+    "next": "Página siguiente",
+    "habitat": "Hábitat",
+    "treasure": "Tesoro",
+    "statBlock": "Ficha de {name}",
+    "labels": {
+      "ac": "CA",
+      "hp": "PG",
+      "initiative": "Iniciativa",
+      "speed": "Velocidad",
+      "abilities": "Atributos",
+      "mod": "mod",
+      "save": "salv",
+      "skills": "Pericias",
+      "resistances": "Resistencias",
+      "immunities": "Inmunidades",
+      "vulnerabilities": "Vulnerabilidades",
+      "senses": "Sentidos",
+      "languages": "Idiomas",
+      "cr": "VD",
+      "traits": "Rasgos",
+      "actions": "Acciones",
+      "reactions": "Reacciones",
+      "legendary": "Acciones legendarias"
+    },
+    "creatures": {
+      "lamplighter": {
+        "name": "Farolera",
+        "epithet": "Espíritu que alumbra los cruces olvidados",
+        "kind": "Espíritu menor",
+        "habitat": "Caminos, cruces",
+        "treasure": "Cualquiera",
+        "plateAlt": "La Farolera: mujer de capa raída que sostiene en alto un farol encendido",
+        "lore": [
+          "Enciende los faroles de los cruces que ya nadie recuerda. Quien sigue su luz siempre llega, aunque no adonde quería. Lleva encima lo que el oficio pide: aceite, mecha, soga y una capa que ya cruzó demasiados inviernos.",
+          "Nadie las vio llegar ni irse. Cuando un cruce deja de usarse, su farolera se queda: cada tarde enciende un farol que ya no espera a nadie.",
+          "No hay dos con la misma luz. Tirá en la tabla Faroles de la farolera, o elegí un resultado, para decidir qué lleva en la mano."
+        ],
+        "tables": [
+          {
+            "title": "Faroles de la farolera",
+            "die": "1d6",
+            "heading": "La farolera lleva…",
+            "rows": [
+              "Un farol de hojalata abollado, con vidrio verde.",
+              "Una vela dentro de un cráneo de pájaro.",
+              "Una linterna de barco que gotea agua salada.",
+              "Un frasco con luciérnagas que nunca mueren.",
+              "Un farol sin llama que alumbra igual.",
+              "Una brasa en la palma de la mano."
+            ]
+          },
+          {
+            "title": "Precio del camino",
+            "die": "1d8",
+            "heading": "A cambio de señalar el camino pide…",
+            "rows": [
+              "Un frasco de aceite de lámpara.",
+              "Una mecha trenzada por quien la entrega.",
+              "Una historia que nadie más haya oído.",
+              "El nombre de un cruce olvidado.",
+              "Una moneda más vieja que el viajero.",
+              "Un secreto dicho en voz alta.",
+              "El último fósforo del grupo.",
+              "Nada: esta vez la mentira ya está dicha."
+            ]
+          }
+        ],
+        "encounter": {
+          "title": "Tratos con la farolera",
+          "text": "No ataca si se la saluda por su oficio. Señala el camino a cambio de algo pequeño y nunca regatea; miente una vez por viajero, y nunca avisa cuál. Tirá en la tabla Precio del camino, o elegí un resultado, para saber qué pide esta vez."
+        },
+        "quote": {
+          "text": "No preguntes si el camino es el correcto. Preguntá a quién le conviene que llegues.",
+          "source": "dicho de arrieros"
+        },
+        "stat": {
+          "languages": [
+            "Común",
+            "silvano"
+          ],
+          "resistances": [
+            "Fuego"
+          ],
+          "immunities": [],
+          "conditionImmunities": [
+            "Hechizado"
+          ],
+          "traits": [
+            {
+              "name": "Luz que guía",
+              "desc": "El farol arroja luz brillante en un radio de 6 m y luz tenue 6 m más. Quien camina dentro de esa luz no puede perderse por medios no mágicos."
+            },
+            {
+              "name": "Una mentira por viajero",
+              "desc": "La primera vez que la farolera miente a una criatura, esa criatura tiene Desventaja en la prueba de Sabiduría (Perspicacia) para notarlo."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Brasa del farol",
+              "reach": "",
+              "desc": ""
+            },
+            {
+              "name": "Camino torcido (Recarga 5–6)",
+              "reach": "una criatura a 18 m o menos",
+              "desc": "El objetivo queda Hechizado hasta el final de su siguiente turno y gasta su movimiento en seguir la luz."
+            },
+            {
+              "name": "Apagar la luz (acción adicional)",
+              "reach": "",
+              "desc": "La farolera apaga su farol y queda Invisible hasta que lo vuelve a encender, ataca o termina su siguiente turno."
+            }
+          ]
+        }
+      },
+      "ashwalker": {
+        "name": "Cenizo",
+        "epithet": "Bestia mayor que cruza las salinas sin dejar huella",
+        "kind": "Bestia mayor",
+        "habitat": "Salinas, desierto",
+        "treasure": "Ninguno",
+        "plateAlt": "El Cenizo: bestia enorme y sin ojos, de piel agrietada, que olfatea un cuenco de agua junto a un mojón de piedras",
+        "lore": [
+          "Camina sobre la sal sin dejar huella. Ve por el temblor del suelo, no por los ojos: quien se queda quieto es, para él, parte del paisaje.",
+          "Las caravanas le dejan agua dulce en los mojones para que no las siga, y cuentan los mojones vacíos como quien cuenta los días.",
+          "Tirá en la tabla Ofrendas en el mojón, o elegí un resultado, para saber qué encuentra el grupo antes de verlo."
+        ],
+        "tables": [
+          {
+            "title": "Ofrendas en el mojón",
+            "die": "1d6",
+            "heading": "Junto al mojón quedó…",
+            "rows": [
+              "Un odre de agua dulce, todavía lleno.",
+              "Un cántaro roto y huellas que se alejan corriendo.",
+              "Un animal tallado en un bloque de sal.",
+              "Un mapa de pozos dibujado con ceniza.",
+              "Los arreos de una mula, sin la mula.",
+              "Nada: alguien se llevó el agua."
+            ]
+          },
+          {
+            "title": "Señales en la sal",
+            "die": "1d6",
+            "heading": "El grupo nota…",
+            "rows": [
+              "La sal cruje aunque nadie camina.",
+              "El agua de los odres tiembla en círculos.",
+              "Un mojón volcado, sin marcas alrededor.",
+              "Pájaros que se niegan a posarse.",
+              "Un surco ancho que empieza y termina en la nada.",
+              "Silencio: hasta el viento se quedó quieto."
+            ]
+          }
+        ],
+        "encounter": {
+          "title": "Antes de verlo",
+          "text": "El cenizo se anuncia mucho antes de aparecer. Tirá en la tabla Señales en la sal, o elegí un resultado, cuando el grupo entra en su territorio. Si nadie deja agua en el próximo mojón, la señal se repite más cerca."
+        },
+        "quote": {
+          "text": "Dejale el agua. Lo que te ahorrás en el odre lo pagás en mulas.",
+          "source": "dicho de caravaneros"
+        },
+        "stat": {
+          "languages": [],
+          "resistances": [],
+          "immunities": [],
+          "conditionImmunities": [
+            "Cegado"
+          ],
+          "traits": [
+            {
+              "name": "Paso sin huella",
+              "desc": "El cenizo no deja rastro sobre sal, arena ni ceniza. Las pruebas para rastrearlo tienen Desventaja."
+            },
+            {
+              "name": "Ve por el temblor",
+              "desc": "El sentido sísmico del cenizo no detecta a una criatura que no se haya movido desde el final del último turno de esa criatura."
+            },
+            {
+              "name": "Sed de agua dulce",
+              "desc": "Si hay al menos un odre de agua dulce a la vista a 18 m o menos, el cenizo lo bebe antes de atacar y pierde su siguiente acción."
+            }
+          ],
+          "actions": [
+            {
+              "name": "Ataque múltiple",
+              "reach": "",
+              "desc": "El cenizo hace un ataque de Embestida y uno de Pisotón."
+            },
+            {
+              "name": "Embestida",
+              "reach": "alcance 3 m",
+              "desc": ""
+            },
+            {
+              "name": "Pisotón",
+              "reach": "",
+              "desc": "Si el objetivo es Grande o más pequeño, queda Derribado."
+            },
+            {
+              "name": "Nube de sal (Recarga 5–6)",
+              "reach": "emanación de 6 m",
+              "desc": "Con un fallo, el objetivo además queda Cegado hasta el final de su siguiente turno."
+            }
+          ]
+        }
+      }
+    }
+  },
   "signIn": {
     "title": "Ingresar",
     "description": "Ingresá a tu cuenta del compendio para guardar y generar personajes.",

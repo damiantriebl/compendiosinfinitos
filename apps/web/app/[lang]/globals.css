@@ -914,6 +914,318 @@
     }
   }
 
+  /* ── Doble página del bestiario ─────────────────────────── */
+  /* Una criatura por doble página, como un manual abierto: a la izquierda quién es (lámina, relato, primera tabla y
+     cita); a la derecha cómo se juega (encuentro, segunda tabla y ficha). La hoja es una `Card` rasgada y el pliegue del
+     medio, las ondas topográficas (`Waves`) en vertical. Debajo de 1100px no entran dos páginas legibles: van una debajo de la otra. */
+  .ci-spread {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ci-spread__gutter {
+    position: absolute;
+    top: 14px;
+    bottom: 14px;
+    left: 50%;
+    width: 72px;
+    height: calc(100% - 28px);
+    translate: -50% 0;
+    pointer-events: none;
+    opacity: 0.7;
+  }
+  .ci-spread__page {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    min-width: 0;
+    padding: 40px clamp(20px, 3vw, 44px) 24px;
+  }
+  .ci-spread__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+  /* Folio al pie: el número de página y el nombre, del lado de afuera de cada hoja. */
+  .ci-spread__folio {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding-top: 8px;
+    border-top: 1px solid color-mix(in srgb, var(--sepia) 60%, transparent);
+    color: var(--ink-medium);
+    font-family: var(--font-display);
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .ci-spread__folio span {
+    font-size: 16px;
+    letter-spacing: 0.04em;
+  }
+  .ci-spread__folio--right {
+    justify-content: flex-end;
+  }
+  @media (max-width: 1100px) {
+    .ci-spread {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ci-spread__gutter {
+      display: none;
+    }
+    .ci-spread__page + .ci-spread__page {
+      padding-top: 16px;
+    }
+  }
+
+  /* Lámina y relato: la lámina a la izquierda y el texto a su lado; si es apaisada, arriba y el texto debajo. */
+  .ci-creature {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+    gap: 20px 28px;
+  }
+  .ci-creature__plate {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .ci-creature__plate img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .ci-creature__text {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+  .ci-creature--landscape {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ci-creature--landscape .ci-creature__plate {
+    width: min(100%, 520px);
+    justify-self: center;
+  }
+  .ci-creature--landscape .ci-creature__text {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  @media (max-width: 560px) {
+    .ci-creature {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ci-creature:not(.ci-creature--landscape) .ci-creature__plate {
+      width: min(260px, 70%);
+      justify-self: center;
+    }
+    .ci-creature__text {
+      grid-column: 1;
+      grid-row: 2;
+    }
+  }
+  .ci-creature__name {
+    font-size: clamp(36px, 3.6vw, 56px);
+    line-height: 1.02;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    overflow-wrap: break-word;
+  }
+  .ci-creature__epithet {
+    margin-top: 4px;
+    color: var(--ink-medium);
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.3;
+  }
+  /* Franja de hábitat y tesoro, sobre la misma aguada que las filas de las tablas. */
+  .ci-creature__facts {
+    padding: 4px 10px;
+    background: color-mix(in srgb, var(--wash) 60%, transparent);
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .ci-creature__lore p {
+    font-size: 17px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  /* Como en un libro: los párrafos se separan con sangría, no con un renglón en blanco. */
+  .ci-creature__lore p + p {
+    text-indent: 1.2em;
+  }
+
+  /* Título de sección dentro de la hoja: versalitas en oxblood con filete. */
+  .ci-rubric {
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--oxblood);
+    color: var(--oxblood);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Tabla de tirada: el dado en la primera columna y un resultado por fila, con una fila sí y otra no en aguada. */
+  .ci-roll-table {
+    width: 100%;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .ci-roll-table caption {
+    padding-bottom: 4px;
+    color: var(--oxblood);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 0.06em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+  .ci-roll-table th {
+    padding: 4px 8px 4px 4px;
+    font-weight: 700;
+    text-align: left;
+  }
+  .ci-roll-table td {
+    padding: 5px 8px 5px 4px;
+    vertical-align: top;
+  }
+  .ci-roll-table :is(th, td):first-child {
+    width: 48px;
+    padding-inline: 6px;
+    text-align: center;
+  }
+  .ci-roll-table thead th:first-child {
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .ci-roll-table tbody tr:nth-child(odd) {
+    background: color-mix(in srgb, var(--wash) 60%, transparent);
+  }
+
+  /* Cita en cartucho: doble filete oxblood y texto a máquina. */
+  .ci-quote {
+    padding: 16px 20px;
+    border: 1px solid var(--oxblood);
+    border-radius: 14px;
+    outline: 1px solid var(--oxblood);
+    outline-offset: -5px;
+    color: var(--oxblood);
+  }
+  /* La cita y la ficha cierran cada página: si la hoja de al lado es más alta, el aire queda arriba de ellas y no
+     suelto al pie, y las dos páginas terminan a la misma altura. */
+  .ci-spread__body > :is(.ci-quote, .ci-statblock) {
+    margin-top: auto;
+  }
+  .ci-quote figcaption {
+    margin-top: 8px;
+    font-size: 13px;
+    text-align: right;
+  }
+
+  /* Ficha: pergamino un tono más oscuro que la hoja, con el contenido en dos columnas que se reparten solas. */
+  .ci-statblock {
+    padding: 16px 18px 20px;
+    border: 1px solid var(--sepia);
+    border-radius: var(--radius);
+    background: var(--parchment);
+    box-shadow: 0 3px 6px color-mix(in srgb, var(--shade) 22%, transparent);
+    font-size: 15.5px;
+    line-height: 1.42;
+  }
+  .ci-statblock__head {
+    margin-bottom: 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--oxblood);
+  }
+  .ci-statblock__name {
+    color: var(--oxblood);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .ci-statblock__line {
+    color: var(--ink-medium);
+    font-style: italic;
+  }
+  .ci-statblock__columns {
+    /* 220px: en una hoja de la doble página (unos 540px útiles) tienen que entrar las dos columnas. */
+    columns: 2 220px;
+    column-gap: 28px;
+  }
+  .ci-statblock__group {
+    margin-bottom: 8px;
+    break-inside: avoid;
+  }
+  /* Atributos: dos tablitas de a tres (FUE/DES/CON e INT/SAB/CAR), con modificador y salvación sobre aguada. */
+  .ci-statblock__abilities {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 18px;
+    margin-bottom: 8px;
+    break-inside: avoid;
+    font-size: 14.5px;
+    line-height: 1.3;
+  }
+  .ci-statblock__abilities table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 1px;
+    text-align: center;
+  }
+  .ci-statblock__abilities thead th {
+    color: var(--ink-medium);
+    font-weight: 400;
+    font-style: italic;
+    font-size: 11.5px;
+    line-height: 1.2;
+  }
+  .ci-statblock__abilities tbody th {
+    color: var(--oxblood);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
+    text-align: left;
+  }
+  .ci-statblock__abilities abbr {
+    text-decoration: none;
+  }
+  .ci-statblock__abilities tbody td {
+    width: 26px;
+    padding: 2px 0;
+  }
+  .ci-statblock__abilities tbody td:nth-child(n + 3) {
+    width: 30px;
+    background: color-mix(in srgb, var(--wash) 85%, transparent);
+  }
+  .ci-statblock__rubric {
+    margin: 12px 0 8px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--oxblood);
+    break-after: avoid;
+    color: var(--oxblood);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .ci-statblock__entry {
+    margin-bottom: 8px;
+    break-inside: avoid;
+  }
+
   /* ── Pie ─────────────────────────────────────────── */
   .ci-footer__row {
     display: flex;

@@ -32,7 +32,7 @@ The compendium is split into six tomes:
 | **Feats**      | Origin and general feats, fighting styles and epic boons                               | Working: the 17 SRD feats, plus your own and community cards                                          |
 | **Forge**      | Weapons, armor, magic items, gear and trinkets                                         | Working: the 517 SRD items, plus your own and community cards. They can be carried on a sheet         |
 | **Herbarium**  | Potions, poisons and ointments                                                         | Working: the 40 SRD entries, as a tab of Arcana, plus your own and community cards. Usable on a sheet |
-| **Bestiary**   | Creatures, spirits and beasts, with their stat block and plate                         | Planned                                                                                               |
+| **Bestiary**   | Creatures, spirits and beasts, with their stat block and plate                         | Design done, with two sample creatures: one per spread, with plate, tables and the engine's stat block |
 
 ---
 
@@ -592,7 +592,7 @@ Other planned work:
   ([`docs/specs/rules-engine-python.md`](docs/specs/rules-engine-python.md)).
 - Monster generation, with the same pattern and its own schema.
 - Payments for the Pro plan.
-- The remaining tome: the Bestiary.
+- The Bestiary's creatures: today two samples, written by hand in code and dictionaries.
 - Decide whether the spell RAG stays on, since the measurement showed no gain
   ([`docs/ai/embeddings-and-rag.md`](docs/ai/embeddings-and-rag.md)).
 

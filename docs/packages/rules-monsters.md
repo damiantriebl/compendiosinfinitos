@@ -8,8 +8,8 @@ description: La base común Creature (puntuaciones, skills, saving throws, valor
 `creature.ts` define `Creature`, la clase abstracta que comparten personajes y monstruos: puntuaciones, skills con
 proficiency y expertise, saving throws, iniciativa, percepción pasiva, valores fijados (`over`) y la versión del
 payload. `monster.ts` define `Monster`, que lee el payload compacto de un monstruo y arma su bloque de estadísticas
-en español, inglés o portugués. El motor de monstruos está completo y probado, pero **todavía no lo usa ninguna
-pantalla ni ninguna ruta**.
+en español, inglés o portugués. El motor de monstruos está completo y probado. Lo usa la ficha de cada criatura del
+Bestiario de la web; la API todavía no.
 
 ## Cómo se usa
 
@@ -211,10 +211,12 @@ portugués los tipos de daño que son sustantivos llevan «de» («dano de fogo�
 
 ## Estado
 
-- El **Bestiario** de la web (`apps/web/app/[lang]/bestiary/page.tsx`) todavía es un `TomePage` genérico: no usa
-  `Monster`.
+- El **Bestiario** de la web arma la ficha de cada criatura con `Monster.fromPayload(…).toStatBlock(locale)`
+  (`creatureStatBlock` en `apps/web/app/[lang]/bestiary/creatures.tsx`). Las criaturas son de muestra, escritas a mano
+  ([Páginas y rutas](../web/pages.md#bestiario-applangbestiary)).
 - La API no usa `monster.schema.json` en ninguna ruta: `payloads.validation_errors` solo se llama con `"character"`.
-- `Monster` solo se ejercita en `rules.test.ts` e `i18n.test.ts`.
+- En los tests, `Monster` se ejercita en `rules.test.ts` e `i18n.test.ts`, y en el e2e del Bestiario
+  (`apps/web/e2e/bestiary.spec.ts`).
 
 ## Qué se hizo
 
