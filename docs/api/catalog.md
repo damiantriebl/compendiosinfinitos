@@ -266,13 +266,14 @@ traducción y qué queda en inglés.
 
 | Archivo | Rol |
 | --- | --- |
-| `catalog/models.py` | Tablas `spells`, `spell_classes`, `spell_embeddings`, `feats`, `herbs`, `forge_items` y las cuatro `*_favorites`; enums; modelos de lectura (`*Summary`, `*Read`) y de entrada (`*CardIn`); `localized`, `FIRST_CARD_ID`, `validate_forge_stats` |
+| `catalog/models.py` | Tablas `spells`, `spell_classes`, `spell_embeddings`, `feats`, `herbs`, `forge_items`, `monsters` y las cuatro `*_favorites`; enums; modelos de lectura (`*Summary`, `*Read`) y de entrada (`*CardIn`); `localized`, `FIRST_CARD_ID`, `validate_forge_stats` |
 | `catalog/routes.py` | Los routers `/conjuros`, `/dotes`, `/herbolario`, `/forja` y `/compartidos/{token}/conjuros/{id}`; visibilidad, favoritos, tope y reemplazo de referencias |
 | `catalog/lookup.py` | `catalog_for` y `CatalogOut`, `visible_to`, `spell_info`/`feat_info`/`herb_info`/`forge_info` |
-| `catalog/seed.py` | `seed_catalog`: upsert de los cuatro seeds |
+| `catalog/seed.py` | `seed_catalog`: upsert de los cinco seeds |
+| `catalog/monsters.py` | `monster_columns`: las columnas de `monsters` que salen del payload (`cr_value`, `hp`…) |
 | `catalog/embeddings.py` | `spell_embedding_text`, `refresh_spell_embeddings`, `rank_spells` |
 | `scripts/seed.py` | `db:seed`, con el control del branch `dev` |
 | `scripts/embed.py` | `db:embed`: vectores de personajes y de conjuros de la SRD, por lotes |
 | `scripts/srd/` | Pipeline PDF de la SRD → `seeds/*.json` (ver su `README.md`) |
-| `seeds/spells.json`, `feats.json`, `herbs.json`, `forge.json` | Los datos de la SRD con sus ids fijos |
-| `tests/test_catalog_api.py`, `test_user_cards_api.py`, `test_community_cards_api.py`, `test_herbarium_api.py`, `test_forge_api.py`, `test_spell_embeddings.py` | Tests del módulo |
+| `seeds/spells.json`, `feats.json`, `herbs.json`, `forge.json`, `monsters.json` | Los datos de la SRD con sus ids fijos |
+| `tests/test_catalog_api.py`, `test_user_cards_api.py`, `test_community_cards_api.py`, `test_herbarium_api.py`, `test_forge_api.py`, `test_spell_embeddings.py`, `test_monsters.py` | Tests del módulo |

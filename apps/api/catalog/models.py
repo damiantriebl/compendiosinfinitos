@@ -1,5 +1,5 @@
-"""Tablas del catálogo: `spells`, `spell_classes`, `feats`, `herbs` y `forge_items`, con la SRD y las tarjetas de los
-usuarios.
+"""Tablas del catálogo: `spells`, `spell_classes`, `feats`, `herbs`, `forge_items` y `monsters`, con la SRD y las
+tarjetas de los usuarios.
 
 - **SRD:** ids **fijos** por debajo de `FIRST_CARD_ID`. Vienen del archivo de datos (`seeds/*.json`) y no se reusan,
   así un payload guardado (`spells: [3, 18]`) apunta al mismo conjuro en `dev`, `test` y `main`. `owner_id` vacío.
@@ -437,6 +437,42 @@ class ForgeItem(SQLModel, table=True):
     stats: dict[str, Any] = Field(
         default_factory=dict, sa_column=Column(JSONB, nullable=False, server_default=text("'{}'::jsonb"))
     )
+    locale: str | None = Field(default=None, sa_type=String(5))
+    source: str = Field(default="srd-5.2", sa_type=String(20))
+    # Publicada para la comunidad desde esta fecha; `None` es privada. La SRD no se publica: ya la ven todos.
+    published_at: datetime | None = Field(default=None, sa_type=DateTime(timezone=True))
+    created_at: datetime | None = Field(default=None, sa_type=DateTime(timezone=True))
+    updated_at: datetime | None = Field(default=None, sa_type=DateTime(timezone=True))
+
+
+class Monster(SQLModel, table=True):
+    """Las criaturas del Bestiario: la SRD con ids fijos (`scripts/srd/monster_names.tsv`) y, más adelante, las de los
+    usuarios desde `FIRST_CARD_ID`.
+
+    El bloque de estadísticas sale de `payload` (MonsterPayload de `packages/rules/src/monster.ts`, validado contra
+    `schemas/monster.schema.json`): decisiones, no números derivados. Las columnas de abajo son copias de lo que se
+    filtra y se ordena en SQL; las calcula `catalog.monsters.monster_columns` y nadie las escribe a mano.
+    """
+
+    __tablename__ = "monsters"
+    __table_args__ = (_card_range_check("monsters"),)
+
+    id: int | None = Field(default=None, sa_column=_card_id_column())
+    owner_id: uuid.UUID | None = Field(default=None, sa_column=_owner_column())
+    names: dict[str, Any] = Field(sa_type=JSONB)
+    payload: dict[str, Any] = Field(sa_type=JSONB)
+    # Copias del payload para filtrar y ordenar. `cr` como en el bloque («1/4»); `cr_value` como número (0.25).
+    cr: str = Field(sa_type=String(5))
+    cr_value: float = Field(sa_type=Float, index=True)
+    # Id de `SIZES`.
+    size: str = Field(sa_type=String(1))
+    # Id de `CREATURE_TYPES`, o el texto de un tipo homebrew.
+    type: str = Field(sa_type=String(40))
+    # Id de `ALIGNMENTS`.
+    alignment: str = Field(sa_type=String(2))
+    ac: int = Field(sa_type=SmallInteger)
+    # PG promedio, como en el bloque.
+    hp: int
     locale: str | None = Field(default=None, sa_type=String(5))
     source: str = Field(default="srd-5.2", sa_type=String(20))
     # Publicada para la comunidad desde esta fecha; `None` es privada. La SRD no se publica: ya la ven todos.

@@ -1,0 +1,331 @@
+id	en	es	pt
+1	Aboleth		
+2	Air Elemental		
+3	Animated Armor		
+4	Animated Flying Sword		
+5	Animated Rug of Smothering		
+6	Ankheg		
+7	Assassin		
+8	Awakened Shrub		
+9	Awakened Tree		
+10	Axe Beak		
+11	Azer Sentinel		
+12	Balor		
+13	Bandit		
+14	Bandit Captain		
+15	Barbed Devil		
+16	Basilisk		
+17	Bearded Devil		
+18	Behir		
+19	Berserker		
+20	Black Dragon Wyrmling		
+21	Young Black Dragon		
+22	Adult Black Dragon		
+23	Ancient Black Dragon		
+24	Black Pudding		
+25	Blink Dog		
+26	Blue Dragon Wyrmling		
+27	Young Blue Dragon		
+28	Adult Blue Dragon		
+29	Ancient Blue Dragon		
+30	Bone Devil		
+31	Brass Dragon Wyrmling		
+32	Young Brass Dragon		
+33	Adult Brass Dragon		
+34	Ancient Brass Dragon		
+35	Bronze Dragon Wyrmling		
+36	Young Bronze Dragon		
+37	Adult Bronze Dragon		
+38	Ancient Bronze Dragon		
+39	Bugbear Stalker		
+40	Bugbear Warrior		
+41	Bulette		
+42	Centaur Trooper		
+43	Chain Devil		
+44	Chimera		
+45	Chuul		
+46	Clay Golem		
+47	Cloaker		
+48	Cloud Giant		
+49	Cockatrice		
+50	Commoner		
+51	Copper Dragon Wyrmling		
+52	Young Copper Dragon		
+53	Adult Copper Dragon		
+54	Ancient Copper Dragon		
+55	Couatl		
+56	Swarm of Crawling Claws		
+57	Cultist		
+58	Cultist Fanatic		
+59	Darkmantle		
+60	Death Dog		
+61	Deva		
+62	Djinni		
+63	Doppelganger		
+64	Dragon Turtle		
+65	Dretch		
+66	Drider		
+67	Druid		
+68	Dryad		
+69	Earth Elemental		
+70	Efreeti		
+71	Erinyes		
+72	Ettercap		
+73	Ettin		
+74	Fire Elemental		
+75	Fire Giant		
+76	Flesh Golem		
+77	Frost Giant		
+78	Shrieker Fungus		
+79	Violet Fungus		
+80	Gargoyle		
+81	Gelatinous Cube		
+82	Ghast		
+83	Ghost		
+84	Ghoul		
+85	Gibbering Mouther		
+86	Glabrezu		
+87	Gladiator		
+88	Gnoll Warrior		
+89	Goblin Minion		
+90	Goblin Warrior		
+91	Goblin Boss		
+92	Gold Dragon Wyrmling		
+93	Young Gold Dragon		
+94	Adult Gold Dragon		
+95	Ancient Gold Dragon		
+96	Gorgon		
+97	Gray Ooze		
+98	Green Dragon Wyrmling		
+99	Young Green Dragon		
+100	Adult Green Dragon		
+101	Ancient Green Dragon		
+102	Green Hag		
+103	Grick		
+104	Griffon		
+105	Grimlock		
+106	Guardian Naga		
+107	Guard		
+108	Guard Captain		
+109	Half-Dragon		
+110	Harpy		
+111	Hell Hound		
+112	Hezrou		
+113	Hill Giant		
+114	Hippogriff		
+115	Hobgoblin Warrior		
+116	Hobgoblin Captain		
+117	Homunculus		
+118	Horned Devil		
+119	Hydra		
+120	Ice Devil		
+121	Imp		
+122	Incubus		
+123	Invisible Stalker		
+124	Iron Golem		
+125	Knight		
+126	Kobold Warrior		
+127	Kraken		
+128	Lamia		
+129	Lemure		
+130	Lich		
+131	Mage		
+132	Archmage		
+133	Magmin		
+134	Manticore		
+135	Marilith		
+136	Medusa		
+137	Dust Mephit		
+138	Ice Mephit		
+139	Magma Mephit		
+140	Steam Mephit		
+141	Merfolk Skirmisher		
+142	Merrow		
+143	Mimic		
+144	Minotaur of Baphomet		
+145	Mummy		
+146	Mummy Lord		
+147	Nalfeshnee		
+148	Night Hag		
+149	Nightmare		
+150	Noble		
+151	Ochre Jelly		
+152	Ogre		
+153	Oni		
+154	Otyugh		
+155	Owlbear		
+156	Pegasus		
+157	Phase Spider		
+158	Pirate		
+159	Pirate Captain		
+160	Pit Fiend		
+161	Planetar		
+162	Priest Acolyte		
+163	Priest		
+164	Pseudodragon		
+165	Purple Worm		
+166	Quasit		
+167	Rakshasa		
+168	Red Dragon Wyrmling		
+169	Young Red Dragon		
+170	Adult Red Dragon		
+171	Ancient Red Dragon		
+172	Remorhaz		
+173	Roc		
+174	Roper		
+175	Rust Monster		
+176	Sahuagin Warrior		
+177	Salamander		
+178	Satyr		
+179	Scout		
+180	Sea Hag		
+181	Shadow		
+182	Shambling Mound		
+183	Shield Guardian		
+184	Silver Dragon Wyrmling		
+185	Young Silver Dragon		
+186	Adult Silver Dragon		
+187	Ancient Silver Dragon		
+188	Skeleton		
+189	Warhorse Skeleton		
+190	Minotaur Skeleton		
+191	Solar		
+192	Specter		
+193	Sphinx of Wonder		
+194	Sphinx of Lore		
+195	Sphinx of Valor		
+196	Spirit Naga		
+197	Sprite		
+198	Spy		
+199	Stirge		
+200	Stone Giant		
+201	Stone Golem		
+202	Storm Giant		
+203	Succubus		
+204	Tarrasque		
+205	Tough		
+206	Tough Boss		
+207	Treant		
+208	Troll		
+209	Troll Limb		
+210	Unicorn		
+211	Vampire Familiar		
+212	Vampire Spawn		
+213	Vampire		
+214	Vrock		
+215	Warrior Infantry		
+216	Warrior Veteran		
+217	Water Elemental		
+218	Werebear		
+219	Wereboar		
+220	Wererat		
+221	Weretiger		
+222	Werewolf		
+223	White Dragon Wyrmling		
+224	Young White Dragon		
+225	Adult White Dragon		
+226	Ancient White Dragon		
+227	Wight		
+228	Will-o’-Wisp		
+229	Winter Wolf		
+230	Worg		
+231	Wraith		
+232	Wyvern		
+233	Xorn		
+234	Zombie		
+235	Ogre Zombie		
+236	Allosaurus		
+237	Ankylosaurus		
+238	Ape		
+239	Archelon		
+240	Baboon		
+241	Badger		
+242	Bat		
+243	Black Bear		
+244	Blood Hawk		
+245	Boar		
+246	Brown Bear		
+247	Camel		
+248	Cat		
+249	Constrictor Snake		
+250	Crab		
+251	Crocodile		
+252	Deer		
+253	Dire Wolf		
+254	Draft Horse		
+255	Eagle		
+256	Elephant		
+257	Elk		
+258	Flying Snake		
+259	Frog		
+260	Giant Ape		
+261	Giant Badger		
+262	Giant Bat		
+263	Giant Boar		
+264	Giant Centipede		
+265	Giant Constrictor Snake		
+266	Giant Crab		
+267	Giant Crocodile		
+268	Giant Eagle		
+269	Giant Elk		
+270	Giant Fire Beetle		
+271	Giant Frog		
+272	Giant Goat		
+273	Giant Hyena		
+274	Giant Lizard		
+275	Giant Octopus		
+276	Giant Owl		
+277	Giant Rat		
+278	Giant Scorpion		
+279	Giant Seahorse		
+280	Giant Shark		
+281	Giant Spider		
+282	Giant Toad		
+283	Giant Venomous Snake		
+284	Giant Vulture		
+285	Giant Wasp		
+286	Giant Weasel		
+287	Giant Wolf Spider		
+288	Goat		
+289	Hawk		
+290	Hippopotamus		
+291	Hunter Shark		
+292	Hyena		
+293	Jackal		
+294	Killer Whale		
+295	Lion		
+296	Lizard		
+297	Mammoth		
+298	Mastiff		
+299	Mule		
+300	Octopus		
+301	Owl		
+302	Panther		
+303	Piranha		
+304	Plesiosaurus		
+305	Polar Bear		
+306	Pony		
+307	Pteranodon		
+308	Rat		
+309	Raven		
+310	Reef Shark		
+311	Rhinoceros		
+312	Riding Horse		
+313	Saber-Toothed Tiger		
+314	Scorpion		
+315	Seahorse		
+316	Spider		
+317	Swarm of Bats		
+318	Swarm of Insects		
+319	Swarm of Piranhas		
+320	Swarm of Rats		
+321	Swarm of Ravens		
+322	Swarm of Venomous Snakes		
+323	Tiger		
+324	Triceratops		
+325	Tyrannosaurus Rex		
+326	Venomous Snake		
+327	Vulture		
+328	Warhorse		
+329	Weasel		
+330	Wolf		

@@ -1,7 +1,7 @@
-# Conjuros, dotes y herbolario de la SRD
+# Conjuros, dotes, herbolario, Forja y monstruos de la SRD
 
-Arman `seeds/spells.json`, `seeds/feats.json`, `seeds/herbs.json` y `seeds/forge.json` desde los PDF oficiales de Wizards of the Coast, publicados bajo
-CC-BY-4.0. La atribución está en el pie de la web.
+Arman `seeds/spells.json`, `seeds/feats.json`, `seeds/herbs.json`, `seeds/forge.json` y `seeds/monsters.json` desde
+los PDF oficiales de Wizards of the Coast, publicados bajo CC-BY-4.0. La atribución está en el pie de la web.
 
 - SRD 5.2.1 en inglés: https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf
 - SRD 5.1 en español, solo para los nombres oficiales: https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1_ES.pdf
@@ -220,3 +220,61 @@ Los textos en español y portugués, un archivo por lote: `weapons-armor-tools` 
 `cost_cp`, `weight_lb`, `rarity`, `attunement`, `stats` y `source` (`srd-5.2`), en ese orden y todas con las mismas
 claves, porque `_upsert` toma las columnas de la primera. `stats` pasa por `validate_forge_stats` y la sección tiene
 que ser de su categoría. Si algo falla, no escribe nada.
+
+## Monstruos
+
+Desde `apps/api`, con `uv run`, porque el script valida contra `schemas/monster.schema.json` (`payloads.py`):
+
+```sh
+uv run python scripts/srd/build_monster_seed.py            # escribe seeds/monsters.json
+uv run python scripts/srd/build_monster_seed.py --report   # además, lo que quedó como texto y por qué
+pnpm --filter @repo/api db:seed
+```
+
+`--en-text` cambia la ruta de `en.txt` (por defecto, `C:/tmp/srd/en.txt`). Son los 330 bloques de estadísticas de la
+SRD 5.2.1: los 235 de «Monsters A–Z» y los 95 de «Animals».
+
+- **`parse_monsters_en.py`** separa lo que imprime cada bloque (números, listas, rasgos y acciones con su texto) sin
+  interpretar reglas. Corrige lo que `pdftotext` desordena: las tablas de atributos partidas, los guiones de corte de
+  palabra, los párrafos de «Success:», «Failure:» y «Hit:» que quedan sueltos, y las listas de conjuros. También tres
+  erratas de tipeo del PDF: el «Int 6 −2 2» del Young White Dragon, un «Con22» y el «(700 XP; …)» del Gold Dragon
+  Wyrmling, con el orden al revés. Si un bloque no cierra, corta con el nombre del monstruo.
+- **`build_monster_seed.py`** deduce las *decisiones* del payload desde lo impreso (`docs/packages/rules-monsters.md`):
+  - saving throws, proficiency y expertise de skills a partir del bono (modificador + BC o + 2 × BC);
+  - `over.init`, `over.hp` y `over.pp` solo cuando el cálculo no da lo impreso;
+  - velocidades y sentidos en metros (5 ft = 1,5 m); las 5 velocidades con formas o con «Climb or Fly» van además
+    como texto en `speed_text`;
+  - resistencias, inmunidades y vulnerabilidades como ids de `DAMAGE_TYPES`, e inmunidades a condiciones como ids de
+    `CONDITIONS`, para que se traduzcan;
+  - `xp: 0` en los VD 0 que la SRD da con 0 PX, y `lair: true` en los que tienen PX en guarida.
+- **Acciones:** un ataque o una salvación se guarda estructurado (dados, tipo de daño, daño extra, alcance) solo si
+  `render()`, que replica `resolveAction` en inglés, da el mismo texto que el PDF. Si no, queda `{ name, desc }` con
+  el texto tal cual. Resultado: 503 estructuradas y 304 de texto (178 multiataques, 48 lanzamientos de conjuros, 44
+  ataques con ventaja condicional, daño fijo como «Hit: 1» o «feet» en vez de «ft.», y 34 acciones de otro tipo).
+- **`monster_names.tsv`:** `id`, `en`, `es`, `pt`. Los ids van del 1 al 330 en el orden del PDF (Aboleth = 1, Lich =
+  130, Tarrasque = 204, Wolf = 330) y **no cambian nunca**: un monstruo nuevo toma el siguiente libre. Si la SRD trae
+  un monstruo que el TSV no tiene, o al revés, el script corta. Las columnas `es` y `pt` están vacías: los nombres y
+  los textos están solo en inglés por ahora.
+- **Erratas de la SRD** (`ERRATA`): cinco bloques donde lo impreso no cierra con los números del mismo bloque. El seed
+  guarda lo que sí cierra:
+
+  | Monstruo | Impreso | Lo que cierra |
+  | --- | --- | --- |
+  | Archmage | VD 12 (PX 8.000) | 8.400 PX, los del VD 12 |
+  | Gray Ooze | Iniciativa −2 (13) | Con −2, el puntaje es 8 |
+  | Invisible Stalker | Iniciativa +7 (22) | Con +7, el puntaje es 17 |
+  | Shambling Mound | Stealth +3 | Con DEX 8 y BC +3, la proficiency da +2 |
+  | Giant Frog | Stealth +4 | Con DEX 13 y BC +2, la proficiency da +3 |
+
+**La comprobación completa** compara el bloque entero en inglés que arma el motor (`Monster.toStatBlock("en")`) con lo
+impreso, monstruo por monstruo. Corre solo si se le pasa el JSON crudo:
+
+```sh
+python -X utf8 scripts/srd/parse_monsters_en.py C:/tmp/srd/en.txt C:/tmp/srd/monsters_en.json
+SRD_MONSTERS=C:/tmp/srd/monsters_en.json pnpm --filter @repo/rules exec vitest run src/srd-monsters.test.ts
+```
+
+Saltea las erratas de arriba y la línea de VD del Gold Dragon Wyrmling (la del «(700 XP; …)» al revés). Sin
+`SRD_MONSTERS`, el mismo archivo comprueba el seed: 330 filas con ids únicos, que todos se lean sin avisos y armen su
+bloque en los tres idiomas, y los textos exactos de algunos (Aboleth, Air Elemental, Mage, Werewolf, Barbed Devil,
+Assassin, Gladiator, un enjambre).

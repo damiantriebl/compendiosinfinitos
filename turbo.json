@@ -17,6 +17,8 @@
     },
     "test": {
       "dependsOn": ["^check-types"],
+      // `SRD_MONSTERS`: el JSON crudo de la SRD que prende la comparación completa de `packages/rules/src/srd-monsters.test.ts`.
+      "env": ["SRD_MONSTERS"],
       "outputs": []
     },
     "dev": {

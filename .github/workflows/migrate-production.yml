@@ -9,6 +9,8 @@ on:
     paths:
       - "apps/api/migrations/**"
       - "apps/api/seeds/**"
+      # Las columnas derivadas de `monsters` (cr_value, hp…) se calculan al cargar el seed.
+      - "apps/api/catalog/monsters.py"
       # Cambiar el texto que se embebe (o el script) deja los vectores viejos: hay que recalcularlos.
       - "apps/api/scripts/embed.py"
       - "apps/api/catalog/embeddings.py"

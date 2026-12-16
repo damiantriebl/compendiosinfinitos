@@ -17,7 +17,7 @@ No hay nada que correr a mano: abrís un PR y miran los checks.
 | --- | --- | --- | --- |
 | `ci.yml` | Cada PR y cada push a `main` | Lint, tipos, tests y build de la web y los paquetes; pytest de la API sin base | Sí: `Web y paquetes (Node)` y `API (Python)` |
 | `neon-preview.yml` | PRs que tocan `apps/api/**` (o el propio workflow) | Branch de Neon `preview/pr-N`, `alembic upgrade head` y pytest con base | No |
-| `migrate-production.yml` | Push a `main` que toca `apps/api/migrations/**`, `apps/api/seeds/**`, `scripts/embed.py` o los dos `embeddings.py`, o a mano | `alembic upgrade head`, seed del catálogo y, si hay `OPENAI_API_KEY`, `scripts/embed.py` en Neon `main` | — |
+| `migrate-production.yml` | Push a `main` que toca `apps/api/migrations/**`, `apps/api/seeds/**`, `catalog/monsters.py`, `scripts/embed.py` o los dos `embeddings.py`, o a mano | `alembic upgrade head`, seed del catálogo y, si hay `OPENAI_API_KEY`, `scripts/embed.py` en Neon `main` | — |
 
 Para reproducir localmente lo mismo que CI: `pnpm exec turbo run lint check-types test build --filter=!@repo/api` y
 `cd apps/api; uv run pytest`.

@@ -92,16 +92,17 @@ y el candado que impide generar dos veces. Columnas: `owner_id` (con índice), `
 `storage_path`, `content_type`, `error_code`, `started_at`, `updated_at`, `completed_at`. Detalle en
 [retratos](api/portraits.md).
 
-### Catálogo: `spells`, `spell_classes`, `feats`, `herbs`, `forge_items` y favoritos
+### Catálogo: `spells`, `spell_classes`, `feats`, `herbs`, `forge_items`, `monsters` y favoritos
 
-Conjuros, dotes, el herbolario y la Forja de la SRD 5.2, y las **tarjetas** que escribe cada usuario, en las mismas
+Conjuros, dotes, el herbolario, la Forja y el Bestiario de la SRD 5.2, y las **tarjetas** que escribe cada usuario, en las mismas
 tablas (`apps/api/catalog/models.py`; ver [tarjetas del usuario](specs/user-cards.md), [herbolario](specs/herbarium.md)
 y [Forja](specs/forge.md)). El payload los referencia por id
 (`spells: [3, 18]`). Como viven dentro del JSONB de `characters`, no hay clave foránea desde el personaje. Los textos
 van por idioma en JSONB (`{ es, en, pt }`), con fallback a `en` y después al primero que haya.
 
 - **Dos rangos de ids**, que un `CHECK ((owner_id IS NULL) = (id < 1000000))` no deja mezclar
-  (`ck_spells_owner_matches_id_range`, `ck_feats_owner_matches_id_range` y lo mismo en `herbs` y `forge_items`):
+  (`ck_spells_owner_matches_id_range`, `ck_feats_owner_matches_id_range` y lo mismo en `herbs`, `forge_items` y
+  `monsters`):
   - **SRD** (`owner_id` vacío): ids **enteros fijos** que salen del archivo de datos (`apps/api/seeds/*.json`), sin
     reusarse. Tienen que apuntar a lo mismo en `dev`, `test` y `main`.
   - **Tarjetas** (`owner_id` = `accounts.user_id`, `ON DELETE CASCADE`, con índice): el `id` es
@@ -133,6 +134,15 @@ Columnas:
   `weight_lb`, `rarity`, `attunement`, `stats` (JSONB validado por categoría, default `{}`), `locale`, `source`,
   `published_at`, `created_at`, `updated_at`. El payload los referencia como `{"forge": id}` en equipo, armas y
   armadura.
+- `monsters`: las criaturas del Bestiario. `id`, `owner_id`, `names`, `payload` (el `MonsterPayload` de
+  `packages/rules`, validado contra `schemas/monster.schema.json`: decisiones, no números derivados), `cr`
+  (`varchar(5)`, «1/4»), `cr_value` (`float`, 0.25, con índice), `size` (id de `SIZES`), `type` (id de
+  `CREATURE_TYPES` o texto homebrew, `varchar(40)`), `alignment` (id de `ALIGNMENTS`), `ac` (`smallint`), `hp` (PG
+  promedio), `locale`, `source`, `published_at`, `created_at`, `updated_at`. Las columnas de `cr` a `hp` son copias
+  del payload para filtrar y ordenar en SQL; las calcula `catalog/monsters.py` → `monster_columns` al cargar el seed.
+  Lo que no tiene columna (velocidades, sentidos, inmunidades) se filtra con operadores de JSONB
+  (`payload->'speed' ? 'fly'`). La SRD trae 330, con ids del 1 al 330 (`scripts/srd/monster_names.tsv`); todavía no
+  hay rutas, favoritos ni criaturas de usuario.
 - `spell_favorites`, `feat_favorites`, `herb_favorites`, `forge_favorites`: las estrellas de cada usuario.
   `(user_id → accounts, card_id → la tabla)` PK, ambos `ON DELETE CASCADE`, `created_at` e índice por `card_id` para
   contar las estrellas de una tarjeta.

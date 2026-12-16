@@ -69,6 +69,7 @@ español, los oficiales de la SRD 5.1; en portugués, la terminología de Brasil
 | `SUBCLASSES`, `BACKGROUNDS` | Las 12 subclases de la SRD 5.2 (una por clase) y los 4 trasfondos |
 | `SPECIES`, `GENERIC_SPECIES` | 10 especies con tamaño, velocidad y visión en la oscuridad en metros y rasgos por idioma |
 | `CREATURE_TYPES`, `CHALLENGE_RATINGS` | 14 tipos de criatura y los 34 valores de desafío (de `0` a `30`, con `1/8`, `1/4` y `1/2`) con su proficiency bonus y PX |
+| `CONDITIONS` | Las 15 condiciones de la SRD (`blinded`…`unconscious`), con el nombre por idioma; el español es el de la SRD 5.1. Las inmunidades a condiciones de los monstruos las guardan por id ([Monstruos](./rules-monsters.md)) |
 | `sameInAllLocales(text)` | El mismo texto en los tres idiomas, para homebrew y nombres propios |
 
 Cada tabla termina en `as const satisfies Record<string, …>`: TypeScript saca los ids como tipo (`WeaponId`,

@@ -1225,6 +1225,10 @@
     margin-bottom: 8px;
     break-inside: avoid;
   }
+  /* Los párrafos que siguen a una entrada (las listas de conjuros), pegados a ella. */
+  .ci-statblock__entry > p + p {
+    margin-top: 2px;
+  }
 
   /* ── Pie ─────────────────────────────────────────── */
   .ci-footer__row {

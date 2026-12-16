@@ -1,4 +1,4 @@
-"""Carga los datos de ejemplo en `dev`: hoy, el catálogo de conjuros, dotes, el herbolario y la Forja
+"""Carga los datos de ejemplo en `dev`: hoy, el catálogo de conjuros, dotes, el herbolario, la Forja y el Bestiario
 (`seeds/*.json`).
 
 Se niega a correr si `DATABASE_URL` no es el branch `dev` (lo compara con el endpoint de `dev`), para no sembrar
