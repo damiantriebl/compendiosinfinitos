@@ -304,7 +304,7 @@ Una criatura por página, armada como la doble página de un manual abierto. El 
 | `[creature]/page.tsx` | Las demás (`/es/bestiario/cenizo`). Segmento dinámico cerrado: `generateStaticParams` con las que existen y `dynamicParams = false`, así una criatura inexistente da 404. Va bajo un segmento estático, como pide [i18n](../i18n.md) |
 | `bestiary-page.tsx` | `BestiaryPage` y `bestiaryMetadata` (título con el nombre, descripción con el comienzo del relato) |
 | `creatures.tsx` | `CREATURE_IDS`, `CREATURES` (lámina, ícono y números de la ficha), `creaturePath` y `creatureStatBlock` |
-| `stat-block.tsx` | `StatBlock`: acomoda el bloque ya calculado, en dos columnas de CSS cuando hay ancho |
+| `stat-block.tsx` | `StatBlock`: acomoda el bloque ya calculado, en dos columnas de CSS cuando hay ancho. Muestra el equipo y las acciones adicionales si hay, y parte en párrafos (`\n`) los rasgos y acciones largos, como los lanzamientos de conjuros |
 
 La página tiene tres partes:
 

@@ -1,0 +1,141 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { LOCALES } from "@repo/i18n";
+import { Monster, type MonsterPayload, type MonsterStatBlock } from "./monster";
+
+/**
+ * Los 330 monstruos de la SRD 5.2.1 (`apps/api/seeds/monsters.json`, de `apps/api/scripts/srd/build_monster_seed.py`).
+ *
+ * Siempre: todos se leen sin avisos y dan bloque en los tres idiomas, y algunos dan exactamente lo que imprime la SRD.
+ * Con `SRD_MONSTERS` apuntando al JSON crudo de `parse_monsters_en.py`, compara el bloque inglés entero de cada uno
+ * contra lo impreso en el PDF.
+ */
+interface SeedRow {
+  id: number;
+  names: Record<string, string>;
+  payload: MonsterPayload;
+}
+
+const seed = JSON.parse(readFileSync(new URL("../../../apps/api/seeds/monsters.json", import.meta.url), "utf8")) as SeedRow[];
+const byName = new Map(seed.map((row) => [row.payload.name, row]));
+const block = (name: string, locale: "es" | "en" | "pt" = "en") => Monster.fromPayload(byName.get(name)!.payload).toStatBlock(locale);
+
+describe("SRD monsters seed", () => {
+  it("has 330 monsters with unique ids", () => {
+    expect(seed).toHaveLength(330);
+    expect(new Set(seed.map((row) => row.id)).size).toBe(330);
+  });
+
+  it("reads every payload without warnings, in every locale", () => {
+    for (const { payload } of seed) {
+      const monster = Monster.fromPayload(payload);
+      expect(monster.warnings, payload.name).toEqual([]);
+      for (const locale of LOCALES) expect(monster.toStatBlock(locale).name).toBe(payload.name);
+    }
+  });
+
+  it("Aboleth: header, saves, lair XP and computed attacks match the SRD", () => {
+    const aboleth = block("Aboleth");
+    expect(aboleth.line).toBe("Large Aberration, Lawful Evil");
+    expect(aboleth.hp).toBe("150 (20d10 + 40)");
+    expect(aboleth.initiative).toBe("+7 (17)");
+    expect(aboleth.speed).toBe("10 ft., Swim 40 ft.");
+    expect(aboleth.abilities.INT).toEqual({ score: 18, mod: "+4", save: "+8" });
+    expect(aboleth.skills).toBe("History +12, Perception +10");
+    expect(aboleth.senses).toBe("Darkvision 120 ft.; Passive Perception 20");
+    expect(aboleth.cr).toBe("10 (XP 5,900, or 7,200 in lair; PB +4)");
+    expect(aboleth.actions[1]).toEqual({
+      name: "Tentacle",
+      text: "Melee Attack Roll: +9, reach 15 ft. Hit: 12 (2d6 + 5) Bludgeoning damage. If the target is a Large or smaller "
+        + "creature, it has the Grappled condition (escape DC 14) from one of four tentacles.",
+    });
+  });
+
+  it("translates the computed parts and keeps the SRD prose", () => {
+    const aboleth = block("Aboleth", "es");
+    expect(aboleth.line).toBe("Grande aberración, legal malvado");
+    expect(aboleth.speed).toBe("3 m, nadar 12 m");
+    expect(aboleth.actions[1]!.text).toMatch(/^Ataque cuerpo a cuerpo: \+9, alcance 4,5 m\. Impacto: 12 \(2d6 \+ 5\) de daño contundente\. If the target/);
+    // Daños y condiciones de la tabla, traducidos (en el orden de la SRD inglesa).
+    expect(block("Air Elemental", "es").immunities).toBe(
+      "veneno, trueno; cansancio, agarrado, paralizado, petrificado, envenenado, derribado, apresado, inconsciente",
+    );
+  });
+
+  it("swarms, double sizes, hover, alternate speeds and sense notes", () => {
+    expect(block("Swarm of Bats").line).toBe("Large Swarm of Tiny Beasts, Unaligned");
+    expect(block("Swarm of Bats", "es").line).toBe("Grande enjambre de bestias de tamaño diminuto, sin alineamiento");
+    expect(block("Mage").line).toBe("Medium or Small Humanoid (Wizard), Neutral");
+    expect(block("Air Elemental").speed).toBe("10 ft., Fly 90 ft. (hover)");
+    expect(block("Werewolf").speed).toBe("30 ft., 40 ft. (wolf form only)");
+    expect(block("Barbed Devil").senses).toBe("Darkvision 120 ft. (unimpeded by magical Darkness); Passive Perception 18");
+  });
+
+  it("extra damage, thrown weapons and sentences that go on after the damage", () => {
+    expect(block("Assassin").actions.find((a) => a.name === "Light Crossbow")!.text).toBe(
+      "Ranged Attack Roll: +7, range 80/320 ft. Hit: 8 (1d8 + 4) Piercing damage plus 21 (6d6) Poison damage.",
+    );
+    expect(block("Gladiator").actions.find((a) => a.name === "Spear")!.text).toBe(
+      "Melee or Ranged Attack Roll: +7, reach 5 ft. or range 20/60 ft. Hit: 11 (2d6 + 4) Piercing damage.",
+    );
+  });
+});
+
+/** Campos que la SRD imprime mal (`ERRATA` de `build_monster_seed.py`, más el orden «700 XP» del Gold Dragon Wyrmling). */
+const ERRATA: Record<string, (keyof MonsterStatBlock)[]> = {
+  Archmage: ["cr"],
+  "Gray Ooze": ["initiative"],
+  "Invisible Stalker": ["initiative"],
+  "Shambling Mound": ["skills"],
+  "Giant Frog": ["skills"],
+  "Gold Dragon Wyrmling": ["cr"],
+};
+
+interface RawEntry { name: string; desc: string }
+interface RawMonster {
+  name: string; size: string; size_alt: string | null; type: string; align: string;
+  ac: number; hp: number; hd: [number, number, number]; speed: string; init: [number, number];
+  abilities: Record<string, [number, number, number]>;
+  skills: string | null; resistances: string | null; vulnerabilities: string | null; immunities: string | null;
+  senses: string; languages: string; gear: string | null;
+  cr: string; xp: number; xp_lair: number | null; pb: number;
+  traits: RawEntry[]; actions: RawEntry[]; bonus: RawEntry[]; reactions: RawEntry[]; legendary: RawEntry[];
+}
+
+const rawPath = process.env.SRD_MONSTERS;
+const sign = (n: number) => (n >= 0 ? `+${n}` : `−${-n}`);
+
+describe.skipIf(!rawPath)("SRD monsters against the PDF (SRD_MONSTERS)", () => {
+  const raw = rawPath ? (JSON.parse(readFileSync(rawPath, "utf8")) as RawMonster[]) : [];
+
+  it.each(raw.map((r) => [r.name, r] as const))("%s", (name, r) => {
+    const got = block(name);
+    const [count, die, bonus] = r.hd;
+    const want: Partial<MonsterStatBlock> = {
+      name,
+      line: `${r.size}${r.size_alt ? ` or ${r.size_alt}` : ""} ${r.type}, ${r.align}`,
+      ac: String(r.ac),
+      hp: `${r.hp} (${count}d${die}${bonus ? ` ${bonus > 0 ? "+" : "−"} ${Math.abs(bonus)}` : ""})`,
+      initiative: `${sign(r.init[0])} (${r.init[1]})`,
+      speed: r.speed,
+      abilities: Object.fromEntries(
+        Object.entries(r.abilities).map(([k, [score, mod, save]]) => [k, { score, mod: sign(mod), save: sign(save) }]),
+      ) as MonsterStatBlock["abilities"],
+      skills: r.skills ?? "",
+      senses: r.senses,
+      languages: r.languages,
+      resistances: r.resistances ?? undefined,
+      immunities: r.immunities ?? undefined,
+      vulnerabilities: r.vulnerabilities ?? undefined,
+      gear: r.gear ?? undefined,
+      cr: `${r.cr} (XP ${r.xp.toLocaleString("en")}${r.xp_lair ? `, or ${r.xp_lair.toLocaleString("en")} in lair` : ""}; PB +${r.pb})`,
+    };
+    const entries = (l: RawEntry[]) => l.map((e) => ({ name: e.name, text: e.desc }));
+    Object.assign(want, {
+      traits: entries(r.traits), actions: entries(r.actions), bonus: entries(r.bonus),
+      reactions: entries(r.reactions), legendary: entries(r.legendary),
+    });
+    for (const key of ERRATA[name] ?? []) delete want[key];
+    for (const [key, value] of Object.entries(want)) expect(got[key as keyof MonsterStatBlock], `${name}.${key}`).toEqual(value);
+  });
+});

@@ -359,6 +359,26 @@ export const CREATURE_TYPES = {
 } as const satisfies Record<string, { name: Localized }>;
 export type CreatureTypeId = keyof typeof CREATURE_TYPES;
 
+/** Condiciones. En español, los nombres de la SRD 5.1; en portugués, traducción propia. */
+export const CONDITIONS = {
+  blinded: { name: t("Cegado", "Blinded", "Cego") },
+  charmed: { name: t("Hechizado", "Charmed", "Enfeitiçado") },
+  deafened: { name: t("Ensordecido", "Deafened", "Surdo") },
+  exhaustion: { name: t("Cansancio", "Exhaustion", "Exaustão") },
+  frightened: { name: t("Asustado", "Frightened", "Amedrontado") },
+  grappled: { name: t("Agarrado", "Grappled", "Agarrado") },
+  incapacitated: { name: t("Incapacitado", "Incapacitated", "Incapacitado") },
+  invisible: { name: t("Invisible", "Invisible", "Invisível") },
+  paralyzed: { name: t("Paralizado", "Paralyzed", "Paralisado") },
+  petrified: { name: t("Petrificado", "Petrified", "Petrificado") },
+  poisoned: { name: t("Envenenado", "Poisoned", "Envenenado") },
+  prone: { name: t("Derribado", "Prone", "Caído") },
+  restrained: { name: t("Apresado", "Restrained", "Contido") },
+  stunned: { name: t("Aturdido", "Stunned", "Atordoado") },
+  unconscious: { name: t("Inconsciente", "Unconscious", "Inconsciente") },
+} as const satisfies Record<string, { name: Localized }>;
+export type Condition = keyof typeof CONDITIONS;
+
 /** Valor de desafío → bonificador de competencia y PX. */
 export const CHALLENGE_RATINGS: Record<string, { proficiencyBonus: number; xp: number }> = Object.fromEntries(
   ([

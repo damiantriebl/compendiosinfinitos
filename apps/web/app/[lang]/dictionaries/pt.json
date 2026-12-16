@@ -125,11 +125,13 @@
       "resistances": "Resistências",
       "immunities": "Imunidades",
       "vulnerabilities": "Vulnerabilidades",
+      "gear": "Equipamento",
       "senses": "Sentidos",
       "languages": "Idiomas",
       "cr": "ND",
       "traits": "Traços",
       "actions": "Ações",
+      "bonus": "Ações bônus",
       "reactions": "Reações",
       "legendary": "Ações Lendárias"
     },

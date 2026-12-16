@@ -71,7 +71,7 @@ y salida de la API (`CharacterRead`, `SpellSummary`…).
 | --- | --- | --- |
 | `characters/models.py` | `characters`, `character_embeddings` | `payload` JSONB validado contra `character.schema.json`; columnas derivadas para listar |
 | `accounts/models.py` | `accounts`, `generation_usage` | `user_id` = `sub` del JWT de Neon Auth, sin FK a `neon_auth` |
-| `catalog/models.py` | `spells`, `spell_classes`, `spell_embeddings`, `feats`, `herbs`, `forge_items`, `spell_favorites`, `feat_favorites`, `herb_favorites`, `forge_favorites` | SRD con ids fijos y tarjetas de usuario desde 1.000.000 en las mismas tablas |
+| `catalog/models.py` | `spells`, `spell_classes`, `spell_embeddings`, `feats`, `herbs`, `forge_items`, `monsters`, `spell_favorites`, `feat_favorites`, `herb_favorites`, `forge_favorites` | SRD con ids fijos y tarjetas de usuario desde 1.000.000 en las mismas tablas |
 | `portraits/models.py` | `character_portraits`, `portrait_usage` | Una fila por personaje: estado y candado de la generación |
 | `library/models.py` | — | Solo modelos de respuesta (`LibraryItem`, `SharedItem`) |
 | `agents/models.py` | — | No es de base: el cliente de chat (`FinalAnswerChatOpenAI`) |
@@ -112,6 +112,7 @@ Una cadena lineal, de la más vieja a la más nueva (`down_revision` de cada una
 | `8813677abfff` | `character_portraits` | `character_portraits` y `portrait_usage` |
 | `d62bec814aa5` | `character_embeddings_and_publishing` | Extensión `vector`, `character_embeddings` con índice HNSW coseno y `characters.published_at` |
 | `92598f385d14` | `spell_embeddings` | `spell_embeddings`, sin índice HNSW |
+| `4a9c4e3d5135` | `monsters` | `monsters`, con índices en `cr_value` y `owner_id` y el `CHECK` de rangos de ids |
 
 Las más nuevas explican en el docstring qué agregan y qué se pierde con el `downgrade`.
 

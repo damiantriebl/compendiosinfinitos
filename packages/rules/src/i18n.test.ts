@@ -129,7 +129,7 @@ describe("i18n: monster stat block", () => {
     expect(monster.toStatBlock("es")).toEqual(b);
     expect(b.line).toBe("Grande monstruosidad, neutral");
     expect(b.speed).toBe("12 m, excavar 6 m");
-    expect(b.senses).toBe("Sentido sísmico 18 m, Percepción pasiva 15");
+    expect(b.senses).toBe("Sentido sísmico 18 m; Percepción pasiva 15");
     expect(b.actions.map((a) => a.text)).toEqual([
       "Ataque cuerpo a cuerpo: +7, alcance 1,5 m. Impacto: 13 (2d8 + 4) de daño contundente.",
       "Ataque a distancia: +4, alcance 24/96 m. Impacto: 4 (1d6 + 1) de daño contundente.",
@@ -141,7 +141,7 @@ describe("i18n: monster stat block", () => {
     const b = monster.toStatBlock("en");
     expect(b.line).toBe("Large Monstrosity, Neutral");
     expect(b.speed).toBe("40 ft., Burrow 20 ft.");
-    expect(b.senses).toBe("Tremorsense 60 ft., Passive Perception 15");
+    expect(b.senses).toBe("Tremorsense 60 ft.; Passive Perception 15");
     expect(b.skills).toBe("Perception +5, Stealth +4");
     expect(b.cr).toBe("5 (XP 1,800; PB +3)");
     expect(b.actions.map((a) => a.text)).toEqual([
@@ -155,7 +155,7 @@ describe("i18n: monster stat block", () => {
     const b = monster.toStatBlock("pt");
     expect(b.line).toBe("Grande monstruosidade, neutro");
     expect(b.speed).toBe("12 m, escavação 6 m");
-    expect(b.senses).toBe("Sentido Sísmico 18 m, Percepção Passiva 15");
+    expect(b.senses).toBe("Sentido Sísmico 18 m; Percepção Passiva 15");
     expect(b.skills).toBe("Furtividade +4, Percepção +5");
     expect(b.cr).toBe("5 (XP 1.800; BP +3)");
     expect(b.actions.map((a) => a.text)).toEqual([

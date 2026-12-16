@@ -94,9 +94,9 @@ Un test suelto:
 
 ### Otros módulos de la API
 
-- `catalog/`: SRD (338 conjuros, 17 dotes), Forja y Herbolario desde `seeds/*.json`, cartas de usuario (tope 500 por
-  tipo), comunidad y favoritos. Ids estables entre rebuilds del seed. El pipeline PDF SRD → seed está en
-  `scripts/srd/` (ver su README). `catalog/embeddings.py`: vectores de los conjuros de la SRD (`spell_embeddings`,
+- `catalog/`: SRD (338 conjuros, 17 dotes, 330 monstruos sin rutas todavía), Forja y Herbolario desde `seeds/*.json`,
+  cartas de usuario (tope 500 por tipo), comunidad y favoritos. Ids estables entre rebuilds del seed. El pipeline PDF
+  SRD → seed está en `scripts/srd/` (ver su README). `catalog/embeddings.py`: vectores de los conjuros de la SRD (`spell_embeddings`,
   sin índice HNSW; las cartas de usuario no se embeben).
 - `characters/`: CRUD, links para compartir y «personajes parecidos» con embeddings (`character_embeddings`, HNSW).
 - `embedder.py`: embedder común (`text-embedding-3-small`, siempre 1536 dims, misma `OPENAI_API_KEY`). Cada vector

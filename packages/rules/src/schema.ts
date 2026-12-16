@@ -25,6 +25,11 @@ const obj = (properties: Record<string, Schema>, required: string[] = [], descri
   ({ type: "object", properties, required, additionalProperties: false, ...(description ? { description } : {}) });
 const numbersBy = (names: readonly string[], max: number, description: string): Schema =>
   obj(Object.fromEntries(names.map((n) => [n, int(0, max)])), [], description);
+/** Metros de a medio metro: 5 ft son 1,5 m. */
+const meters = (max: number, description?: string): Schema =>
+  ({ type: "number", minimum: 0, maximum: max, multipleOf: 0.5, ...(description ? { description } : {}) });
+const metersBy = (names: readonly string[], max: number, description: string): Schema =>
+  obj(Object.fromEntries(names.map((n) => [n, meters(max)])), [], description);
 
 const DICE = { type: "string", pattern: "^\\d{1,2}d\\d{1,3}$", description: "Dados: \"2d6\"." };
 const ability = (description?: string) => oneOfEnum(ABILITIES, description);
@@ -125,26 +130,47 @@ export function monsterPayloadSchema(): Schema {
       ...base(),
       name: str(),
       size: oneOfEnum(keys(SIZES)),
+      size_alt: oneOfEnum(keys(SIZES), "Segundo tamaño posible: \"Medium or Small\"."),
+      swarm: oneOfEnum(keys(SIZES), "Enjambre: tamaño de cada criatura que lo forma; `size` es el del enjambre."),
       type: { anyOf: [oneOfEnum(keys(CREATURE_TYPES)), str("Tipo homebrew: texto libre.")] },
       tag: str("Etiqueta entre paréntesis después del tipo: \"Elfo\", \"cambiaformas\"."),
       align: oneOfEnum(keys(ALIGNMENTS)),
       cr: oneOfEnum(keys(CHALLENGE_RATINGS), "Valor de desafío."),
+      xp: int(0, 155_000, "Solo si los PX no son los del VD (un VD 0 que no ataca da 0)."),
       ac: int(1, 30),
       ac_note: str(),
       hd: int(1, 99, "Cantidad de dados de golpe."),
-      speed: numbersBy(keys(SPEEDS), 300, "Metros."),
-      senses: numbersBy(keys(SENSES), 300, "Metros."),
+      speed: metersBy(keys(SPEEDS), 300, "Metros, de a medio metro."),
+      hover: { type: "boolean", description: "Con vuelo, puede quedarse suspendido en el aire." },
+      speed_text: str("Línea de velocidad como texto, solo si los números no alcanzan (formas alternativas)."),
+      senses: metersBy(keys(SENSES), 300, "Metros, de a medio metro."),
+      sense_notes: obj(Object.fromEntries(keys(SENSES).map((k) => [k, str()])), [], "Nota entre paréntesis después del sentido."),
       langs: list(str()),
-      res: list(str()),
-      imm: list(str()),
-      vuln: list(str()),
-      cond_imm: list(str()),
+      res: list(str(), "Ids de tipo de daño o texto libre."),
+      imm: list(str(), "Ids de tipo de daño o texto libre."),
+      vuln: list(str(), "Ids de tipo de daño o texto libre."),
+      cond_imm: list(str(), "Ids de condición o texto libre."),
+      gear: list(str(), "Equipo que lleva."),
+      lair: { type: "boolean", description: "Tiene guarida: suma los PX en la guarida." },
       traits: list(trait),
       actions: list(obj({
-        name: str(), kind: oneOfEnum(["melee", "ranged"]), ability: ability("Atributo del ataque."),
+        name: str(),
+        kind: oneOfEnum(["melee", "ranged", "both"], "\"both\": cuerpo a cuerpo o a distancia (armas arrojadizas)."),
+        ability: ability("Atributo del ataque."),
         hit: int(-10, 30, "Solo si el bonificador no es modificador + competencia."),
-        save, dice: DICE, dmg: oneOfEnum(keys(DAMAGE_TYPES)), reach: str(), desc: str(),
+        save, dice: DICE, dmg: oneOfEnum(keys(DAMAGE_TYPES)),
+        plus: list(obj({ dice: DICE, dmg: oneOfEnum(keys(DAMAGE_TYPES)) }, ["dice", "dmg"]), "Daño extra, sin modificador."),
+        reach: { anyOf: [meters(300, "Cuerpo a cuerpo: alcance en metros."), str("Texto tal cual (el área de una salvación).")] },
+        range: {
+          anyOf: [
+            meters(300, "Alcance sin largo, en metros."),
+            { ...list(meters(300)), minItems: 2, maxItems: 2, description: "Alcance normal y largo, en metros." },
+          ],
+          description: "A distancia.",
+        },
+        desc: str("Lo que sigue al daño. Si empieza con coma, sigue la misma oración."),
       }, ["name"])),
+      bonus: list(trait, "Acciones adicionales."),
       reactions: list(trait),
       legendary: list(trait),
       desc: str(),

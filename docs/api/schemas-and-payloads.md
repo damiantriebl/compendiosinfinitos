@@ -144,8 +144,9 @@ Replica `Character.readClasses` de `packages/rules/src/character.ts` para que `l
 
 ## Trampas
 
-- **`monster.schema.json` está, pero la API no lo usa.** Se genera y se compara en `schema.test.ts`, y
-  `load_schema("monster")` funcionaría, pero ninguna ruta ni módulo lo carga hoy.
+- **`monster.schema.json` no lo usa ninguna ruta.** Se genera y se compara en `schema.test.ts`; en la API solo valida
+  el seed de monstruos (`scripts/srd/build_monster_seed.py` y `tests/test_monsters.py`, con
+  `validation_errors("monster", payload)`).
 - **`character_sheet/fields.py` no lo importa nadie.** Lo genera `pnpm --filter @repo/character-sheet gen` (mapa de
   los campos al PDF `assets/hoja-dnd-2024.pdf`) y queda para volcar la hoja al PDF original.
 - **`load_schema` está cacheado por proceso.** Regenerar los JSON con la API levantada necesita reiniciarla.
@@ -161,7 +162,7 @@ Replica `Character.readClasses` de `packages/rules/src/character.ts` para que `l
 | --- | --- |
 | `payloads.py` | `load_schema`, `validation_errors` |
 | `schemas/character.schema.json` | Esquema del personaje (generado; no editar) |
-| `schemas/monster.schema.json` | Esquema del monstruo (generado; sin uso en la API) |
+| `schemas/monster.schema.json` | Esquema del monstruo (generado; valida `seeds/monsters.json`) |
 | `schemas/loot-tables.json` | Tablas d100 del botín (generado; lo lee `agents/loot.py`) |
 | `characters/models.py` | `CharacterCreate` (valida), `CharacterSummary`, `CharacterRead` |
 | `characters/routes.py` | `CharacterDetail` |

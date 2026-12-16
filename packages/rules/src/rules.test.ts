@@ -490,7 +490,7 @@ describe("Monster", () => {
     expect(block.line).toBe("Grande monstruosidad, neutral");
     expect(block.hp).toBe("85 (10d10 + 30)");
     expect(block.skills).toBe("Percepción +5, Sigilo +4");
-    expect(block.senses).toBe("Sentido sísmico 18 m, Percepción pasiva 15");
+    expect(block.senses).toBe("Sentido sísmico 18 m; Percepción pasiva 15");
     expect(block.speed).toBe("12 m, excavar 6 m");
     expect(block.actions).toEqual([
       { name: "Multiataque", text: "Hace dos ataques de Pisotón." },

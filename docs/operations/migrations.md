@@ -125,8 +125,8 @@ Para **renombrar** una columna sin cortar el servicio: (1) agregar la nueva, (2)
 
 ## Seed del catálogo (`db:seed`)
 
-`scripts/seed.py` → `catalog/seed.py` → `seed_catalog` carga `seeds/spells.json`, `feats.json`, `herbs.json` y
-`forge.json`:
+`scripts/seed.py` → `catalog/seed.py` → `seed_catalog` carga `seeds/spells.json`, `feats.json`, `herbs.json`,
+`forge.json` y `monsters.json` (a los monstruos les suma las columnas derivadas de `catalog/monsters.py`):
 
 - **Upsert por id** (`INSERT … ON CONFLICT (id) DO UPDATE`), solo con las columnas que trae el archivo: lo que el seed
   no tiene (dueño, fechas, campos de tarjeta) no se pisa. Las clases de cada conjuro se reemplazan enteras.

@@ -25,6 +25,7 @@ export function StatBlock({ block, labels, label, locale }: { block: MonsterStat
     [labels.vulnerabilities, block.vulnerabilities],
     [labels.resistances, block.resistances],
     [labels.immunities, block.immunities],
+    [labels.gear, block.gear],
     [labels.senses, block.senses],
     [labels.languages, block.languages],
     [labels.cr, block.cr],
@@ -33,6 +34,7 @@ export function StatBlock({ block, labels, label, locale }: { block: MonsterStat
     [
       [labels.traits, block.traits],
       [labels.actions, block.actions],
+      [labels.bonus, block.bonus],
       [labels.reactions, block.reactions],
       [labels.legendary, block.legendary],
     ] satisfies [string, ResolvedAction[]][]
@@ -106,18 +108,30 @@ export function StatBlock({ block, labels, label, locale }: { block: MonsterStat
   );
 }
 
+/**
+ * Una sección del bloque. Un texto con saltos de línea (las listas de conjuros: «At Will: …», «1/Day Each: …») sigue
+ * en párrafos propios debajo del primero.
+ */
 function StatSection({ title, entries }: { title: string; entries: ResolvedAction[] }) {
   return (
     <>
       <h4 className="ci-statblock__rubric">{title}</h4>
-      {entries.map((entry) => (
-        <p key={entry.name} className="ci-statblock__entry">
-          <strong>
-            <em>{entry.name}.</em>
-          </strong>{" "}
-          {entry.text}
-        </p>
-      ))}
+      {entries.map((entry, i) => {
+        const [first, ...rest] = entry.text.split("\n");
+        return (
+          <div key={`${i}-${entry.name}`} className="ci-statblock__entry">
+            <p>
+              <strong>
+                <em>{entry.name}.</em>
+              </strong>{" "}
+              {first}
+            </p>
+            {rest.map((paragraph, j) => (
+              <p key={j}>{paragraph}</p>
+            ))}
+          </div>
+        );
+      })}
     </>
   );
 }

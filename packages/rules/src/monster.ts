@@ -6,26 +6,32 @@ import {
 } from "./normalize";
 import { readTraits, type TraitPayload } from "./refs";
 import {
-  ABILITIES, ABILITY_INFO, ALIGNMENTS, CHALLENGE_RATINGS, CREATURE_TYPES, DAMAGE_TYPES, SIZES,
+  ABILITIES, ABILITY_INFO, ALIGNMENTS, CHALLENGE_RATINGS, CONDITIONS, CREATURE_TYPES, DAMAGE_TYPES, SIZES,
   type Ability, type Alignment, type CreatureTypeId, type DamageType, type Size,
 } from "./tables";
 
 const t = (es: string, en: string, pt: string): Localized => ({ es, en, pt });
 
-/** Tipo de movimiento → texto que se antepone en el bloque, por idioma (caminar va sin texto). */
+/**
+ * Tipo de movimiento → texto que se antepone en el bloque, por idioma (caminar va sin texto). El orden es el del
+ * bloque: caminar primero y el resto en orden alfabético inglés, como en la SRD.
+ */
 export const SPEEDS = {
   walk: t("", "", ""),
+  burrow: t("excavar", "Burrow", "escavação"),
+  climb: t("trepar", "Climb", "escalada"),
   fly: t("volar", "Fly", "voo"),
   swim: t("nadar", "Swim", "natação"),
-  climb: t("trepar", "Climb", "escalada"),
-  burrow: t("excavar", "Burrow", "escavação"),
 } as const satisfies Record<string, Localized>;
-/** Sentidos especiales, por idioma. `darkvision` también lo usa la hoja de los personajes. */
+/**
+ * Sentidos especiales, por idioma, en el orden del bloque (alfabético inglés, como en la SRD). `darkvision` también lo
+ * usa la hoja de los personajes.
+ */
 export const SENSES = {
-  darkvision: t("Visión en la oscuridad", "Darkvision", "Visão no Escuro"),
   blindsight: t("Visión ciega", "Blindsight", "Percepção às Cegas"),
-  truesight: t("Visión verdadera", "Truesight", "Visão Verdadeira"),
+  darkvision: t("Visión en la oscuridad", "Darkvision", "Visão no Escuro"),
   tremorsense: t("Sentido sísmico", "Tremorsense", "Sentido Sísmico"),
+  truesight: t("Visión verdadera", "Truesight", "Visão Verdadeira"),
 } as const satisfies Record<string, Localized>;
 type SpeedKey = keyof typeof SPEEDS;
 type SenseKey = keyof typeof SENSES;
@@ -48,22 +54,48 @@ export interface SavePayload {
  */
 export interface ActionPayload {
   name: string;
-  /** "melee" cuerpo a cuerpo (por defecto) o "ranged" a distancia. */
-  kind?: "melee" | "ranged";
-  /** Atributo del ataque. Por defecto STR (melee) o DEX (ranged). */
+  /**
+   * "melee" cuerpo a cuerpo (por defecto), "ranged" a distancia o "both", las dos cosas (armas arrojadizas: "Melee or
+   * Ranged Attack Roll: +4, reach 5 ft. or range 20/60 ft.").
+   */
+  kind?: "melee" | "ranged" | "both";
+  /** Atributo del ataque. Por defecto DEX a distancia y STR en los otros dos. */
   ability?: Ability;
   /** Bonificador de ataque fijado a mano. Si falta, se calcula: modificador + competencia. */
   hit?: number;
   save?: SavePayload;
   dice?: string;
   dmg?: DamageType;
-  reach?: string;
+  /** Daño extra, sin modificador: "plus 3 (1d6) Acid damage". */
+  plus?: ExtraDamage[];
+  /**
+   * Cuerpo a cuerpo: el alcance en metros (se traduce: "reach 15 ft.", "alcance 4,5 m"). Como texto se muestra tal cual
+   * (las salvaciones lo usan para el área: "each creature in a 60-foot Cone").
+   */
+  reach?: string | number;
+  /**
+   * A distancia: alcance normal y largo, en metros. Por defecto 24/96 (80/320 ft). Un número solo es un alcance sin
+   * largo: "range 120 ft.".
+   */
+  range?: number | [number, number];
+  /** Lo que sigue al daño. Si empieza con coma, sigue la misma oración: ", and the target has the Prone condition.". */
   desc?: string;
+}
+
+/** Daño extra de un ataque. */
+export interface ExtraDamage {
+  dice: string;
+  dmg: DamageType;
 }
 
 export interface MonsterPayload extends CreaturePayload {
   name: string;
+  /** Tamaño. De acá sale el dado de golpe. */
   size: Size;
+  /** Segundo tamaño posible: "Medium or Small". */
+  size_alt?: Size;
+  /** Enjambre: tamaño de cada criatura que lo forma ("Medium Swarm of Tiny Beasts"); `size` es el del enjambre. */
+  swarm?: Size;
   /** Tipo de criatura: id de `CREATURE_TYPES` (`dragon`, `undead`…), o texto si es homebrew. */
   type: CreatureTypeId | (string & {});
   /** Etiqueta entre paréntesis que sigue al tipo: "(Elfo)", "(cambiaformas)". Texto libre. */
@@ -71,21 +103,41 @@ export interface MonsterPayload extends CreaturePayload {
   align?: Alignment;
   /** Valor de desafío: "1/4", "5". De acá salen competencia y PX. */
   cr: string;
+  /** PX fijados a mano, solo si no son los del VD: un VD 0 que no ataca da 0 PX en vez de 10. */
+  xp?: number;
   /** La CA de un monstruo no se deduce (armadura natural): viaja. `ac_note` es la nota ("armadura natural"). */
   ac: number;
   ac_note?: string;
   /** Cantidad de dados de golpe. El dado sale del tamaño y el bono de CON. */
   hd: number;
+  /** Metros, de a medio metro (5 ft = 1,5 m). */
   speed?: Partial<Record<SpeedKey, number>>;
+  /** Con velocidad de vuelo, puede quedarse suspendido en el aire: "Fly 90 ft. (hover)". */
+  hover?: boolean;
+  /**
+   * Línea de velocidad como texto, cuando los números no alcanzan: formas alternativas ("30 ft., 40 ft. (bear form
+   * only)") o "Climb or Fly 20 ft.". Reemplaza la línea calculada; `speed` sigue teniendo los números.
+   */
+  speed_text?: string;
+  /** Metros, de a medio metro. */
   senses?: Partial<Record<SenseKey, number>>;
+  /** Nota de un sentido, entre paréntesis después de la distancia: "unimpeded by magical Darkness". */
+  sense_notes?: Partial<Record<SenseKey, string>>;
   langs?: string[];
+  /** Resistencias, inmunidades y vulnerabilidades: ids de `DAMAGE_TYPES` (se traducen) o texto libre. */
   res?: string[];
   imm?: string[];
   vuln?: string[];
-  /** Inmunidad a condiciones. */
+  /** Inmunidad a condiciones: ids de `CONDITIONS` (se traducen) o texto libre. */
   cond_imm?: string[];
+  /** Equipo que lleva: "Leather Armor", "Shortbow". Texto libre. */
+  gear?: string[];
+  /** Tiene guarida: el bloque suma los PX en la guarida, que son los del VD siguiente. */
+  lair?: boolean;
   traits?: TraitPayload[];
   actions?: ActionPayload[];
+  /** Acciones adicionales. */
+  bonus?: TraitPayload[];
   reactions?: TraitPayload[];
   legendary?: TraitPayload[];
   desc?: string;
@@ -108,9 +160,11 @@ export interface MonsterStatBlock {
   resistances?: string;
   immunities?: string;
   vulnerabilities?: string;
+  gear?: string;
   cr: string;
   traits: ResolvedAction[];
   actions: ResolvedAction[];
+  bonus: ResolvedAction[];
   reactions: ResolvedAction[];
   legendary: ResolvedAction[];
   description?: string;
@@ -119,22 +173,31 @@ export interface MonsterStatBlock {
 interface MonsterData extends CreatureBase {
   name: string;
   size: Size;
+  sizeAlt?: Size;
+  swarm?: Size;
   type: string;
   tag?: string;
   alignment: Alignment;
   cr: string;
+  xpOverride?: number;
   ac: number;
   acNote?: string;
   hitDiceCount: number;
   speeds: Partial<Record<SpeedKey, number>>;
+  hover: boolean;
+  speedText?: string;
   senses: Partial<Record<SenseKey, number>>;
+  senseNotes: Partial<Record<SenseKey, string>>;
   languages: string[];
   resistances: string[];
   immunities: string[];
   vulnerabilities: string[];
   conditionImmunities: string[];
+  gear: string[];
+  lair: boolean;
   traits: TraitPayload[];
   actions: ActionPayload[];
+  bonus: TraitPayload[];
   reactions: TraitPayload[];
   legendary: TraitPayload[];
   description?: string;
@@ -144,6 +207,8 @@ interface MonsterData extends CreatureBase {
 const TEXT = {
   melee: t("Ataque cuerpo a cuerpo", "Melee Attack Roll", "Ataque corpo a corpo"),
   ranged: t("Ataque a distancia", "Ranged Attack Roll", "Ataque à distância"),
+  both: t("Ataque cuerpo a cuerpo o a distancia", "Melee or Ranged Attack Roll", "Ataque corpo a corpo ou à distância"),
+  plus: t("más", "plus", "mais"),
   reach: t("alcance", "reach", "alcance"),
   range: t("alcance", "range", "alcance"),
   hit: t("Impacto", "Hit", "Acerto"),
@@ -153,7 +218,44 @@ const TEXT = {
   passivePerception: t("Percepción pasiva", "Passive Perception", "Percepção Passiva"),
   xp: t("PX", "XP", "XP"),
   proficiencyBonus: t("BC", "PB", "BP"),
+  or: t("o", "or", "ou"),
+  hover: t("levitar", "hover", "pairar"),
+  inLair: t("en su guarida", "in lair", "no covil"),
+  none: t("Ninguno", "None", "Nenhum"),
 } as const satisfies Record<string, Localized>;
+
+/** Tipos en plural, para los enjambres: "Swarm of Tiny Beasts". */
+const TYPE_PLURALS: Record<CreatureTypeId, Localized> = {
+  aberration: t("aberraciones", "Aberrations", "aberrações"),
+  beast: t("bestias", "Beasts", "feras"),
+  celestial: t("celestiales", "Celestials", "celestiais"),
+  construct: t("constructos", "Constructs", "constructos"),
+  dragon: t("dragones", "Dragons", "dragões"),
+  elemental: t("elementales", "Elementals", "elementais"),
+  fey: t("feéricos", "Fey", "fadas"),
+  fiend: t("infernales", "Fiends", "corruptores"),
+  giant: t("gigantes", "Giants", "gigantes"),
+  humanoid: t("humanoides", "Humanoids", "humanoides"),
+  monstrosity: t("monstruosidades", "Monstrosities", "monstruosidades"),
+  ooze: t("cienos", "Oozes", "limos"),
+  plant: t("plantas", "Plants", "plantas"),
+  undead: t("muertos vivientes", "Undead", "mortos-vivos"),
+};
+
+/**
+ * "Swarm of Tiny Beasts". En español y portugués el tamaño no concuerda con el plural de cada tipo (bestias
+ * diminutas, muertos vivientes diminutos), así que va aparte: "enjambre de bestias de tamaño diminuto".
+ */
+const swarmOf = (unit: Size, type: string, locale: Locale) => {
+  const plural = TYPE_PLURALS[type as CreatureTypeId]?.[locale] ?? type;
+  const size = SIZES[unit].name[locale];
+  if (locale === "en") return `Swarm of ${size} ${plural}`;
+  const lower = size.toLocaleLowerCase(locale);
+  return locale === "pt" ? `enxame de ${plural} de tamanho ${lower}` : `enjambre de ${plural} de tamaño ${lower}`;
+};
+
+/** Con signo y el menos tipográfico de la SRD ("−1", no "-1"), como la fórmula de los PG. */
+const signed = (n: number) => withSign(n).replace("-", "−");
 
 /** "Tirada de salvación de Destreza", "Dexterity Saving Throw", "Teste de Resistência de Destreza". */
 const savingThrow = (ability: Ability, locale: Locale) => {
@@ -175,23 +277,32 @@ const damagePhrase = (type: DamageType, locale: Locale) => {
 export class Monster extends Creature {
   readonly name: string;
   readonly size: Size;
+  readonly sizeAlt?: Size;
+  readonly swarm?: Size;
   /** Id de `CREATURE_TYPES`, o el texto tal cual si el tipo no está en la tabla. */
   readonly type: string;
   readonly tag?: string;
   readonly alignment: Alignment;
   readonly cr: string;
+  readonly xpOverride?: number;
   readonly baseAc: number;
   readonly acNote?: string;
   readonly hitDiceCount: number;
   readonly speeds: Readonly<Partial<Record<SpeedKey, number>>>;
+  readonly hover: boolean;
+  readonly speedText?: string;
   readonly senses: Readonly<Partial<Record<SenseKey, number>>>;
+  readonly senseNotes: Readonly<Partial<Record<SenseKey, string>>>;
   readonly languages: readonly string[];
   readonly resistances: readonly string[];
   readonly immunities: readonly string[];
   readonly vulnerabilities: readonly string[];
   readonly conditionImmunities: readonly string[];
+  readonly gear: readonly string[];
+  readonly lair: boolean;
   readonly traits: readonly TraitPayload[];
   readonly actions: readonly ActionPayload[];
+  readonly bonus: readonly TraitPayload[];
   readonly reactions: readonly TraitPayload[];
   readonly legendary: readonly TraitPayload[];
   readonly description?: string;
@@ -200,22 +311,31 @@ export class Monster extends Creature {
     super(d, warnings);
     this.name = d.name;
     this.size = d.size;
+    this.sizeAlt = d.sizeAlt;
+    this.swarm = d.swarm;
     this.type = d.type;
     this.tag = d.tag;
     this.alignment = d.alignment;
     this.cr = d.cr;
+    this.xpOverride = d.xpOverride;
     this.baseAc = d.ac;
     this.acNote = d.acNote;
     this.hitDiceCount = d.hitDiceCount;
     this.speeds = d.speeds;
+    this.hover = d.hover;
+    this.speedText = d.speedText;
     this.senses = d.senses;
+    this.senseNotes = d.senseNotes;
     this.languages = d.languages;
     this.resistances = d.resistances;
     this.immunities = d.immunities;
     this.vulnerabilities = d.vulnerabilities;
     this.conditionImmunities = d.conditionImmunities;
+    this.gear = d.gear;
+    this.lair = d.lair;
     this.traits = d.traits;
     this.actions = d.actions;
+    this.bonus = d.bonus;
     this.reactions = d.reactions;
     this.legendary = d.legendary;
     this.description = d.description;
@@ -232,11 +352,19 @@ export class Monster extends Creature {
     if (!readSize(o.size)) warnings.push(`size: «${String(o.size)}» desconocido; queda M.`);
 
     const cr = Monster.readCr(o.cr, warnings);
+    /** Metros de a medio metro: 5 ft son 1,5 m y un entero los redondearía a 2. */
+    const meters = (raw: unknown, field: string) => asInt(Number(raw) * 2, 0, 600, 0, field, warnings) / 2;
     const numbers = <K extends string>(raw: unknown, keys: readonly K[], field: string) => {
       const r = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
       return Object.fromEntries(
-        keys.filter((k) => r[k] != null).map((k) => [k, asInt(r[k], 0, 300, 0, `${field}.${k}`, warnings)]),
+        keys.filter((k) => r[k] != null).map((k) => [k, meters(r[k], `${field}.${k}`)]),
       ) as Partial<Record<K, number>>;
+    };
+    const sizeOrNothing = (raw: unknown, field: string) => {
+      if (raw == null) return undefined;
+      const s = readSize(raw);
+      if (!s) warnings.push(`${field}: «${String(raw)}» desconocido; se omite.`);
+      return s;
     };
     const traits = (raw: unknown, field: string) => readTraits(raw, field, warnings);
     const readSave = (raw: unknown, actionName: string): SavePayload | undefined => {
@@ -261,15 +389,30 @@ export class Monster extends Creature {
       if (a.dice != null && !readDice(a.dice)) warnings.push(`actions.${name}: dados «${String(a.dice)}» inválidos; queda solo el texto.`);
       const dmg = findId(DAMAGE_TYPES, a.dmg);
       if (a.dmg != null && !dmg) warnings.push(`actions.${name}: tipo de daño «${String(a.dmg)}» desconocido; se omite.`);
+      const range = typeof a.range === "number"
+        ? meters(a.range, `actions.${name}.range`)
+        : Array.isArray(a.range) && a.range.length === 2
+          ? (a.range.map((n, i) => meters(n, `actions.${name}.range.${i}`)) as [number, number])
+          : undefined;
+      if (a.range != null && range === undefined) warnings.push(`actions.${name}: alcance «${String(a.range)}» inválido; queda el de siempre.`);
+      const plus = (Array.isArray(a.plus) ? a.plus : []).flatMap((p): ExtraDamage[] => {
+        const r = p && typeof p === "object" ? (p as Record<string, unknown>) : {};
+        const type = findId(DAMAGE_TYPES, r.dmg);
+        if (readDice(r.dice) && type) return [{ dice: r.dice as string, dmg: type }];
+        warnings.push(`actions.${name}: daño extra «${JSON.stringify(p)}» inválido; se omite.`);
+        return [];
+      });
       return [{
         name,
-        kind: a.kind === "ranged" ? "ranged" : "melee",
+        kind: a.kind === "ranged" || a.kind === "both" ? a.kind : "melee",
         ability: readAbility(a.ability ?? (a as Record<string, unknown>).ab),
         hit: a.hit == null ? undefined : asInt(a.hit, -10, 30, 0, `actions.${name}.hit`, warnings),
         save: readSave(a.save, name),
         dice: readDice(a.dice) ? (a.dice as string) : undefined,
         dmg,
-        reach: asText(a.reach, 30),
+        plus: plus.length ? plus : undefined,
+        reach: typeof a.reach === "number" ? meters(a.reach, `actions.${name}.reach`) : asText(a.reach, 200),
+        range,
         desc: asText(a.desc),
       }];
     });
@@ -279,22 +422,37 @@ export class Monster extends Creature {
         ...base,
         name: asText(o.name, 80) ?? "Criatura sin nombre",
         size,
+        sizeAlt: sizeOrNothing(o.size_alt, "size_alt"),
+        swarm: sizeOrNothing(o.swarm, "swarm"),
         type: Monster.readType(o.type, warnings),
         tag: asText(o.tag, 40),
         alignment: readAlignment(o.align) ?? "U",
         cr,
+        xpOverride: o.xp == null ? undefined : asInt(o.xp, 0, 155_000, 0, "xp", warnings),
         ac: asInt(o.ac, 1, 30, 10, "ac", warnings),
         acNote: asText(o.ac_note, 40),
         hitDiceCount: asInt(o.hd, 1, 99, 1, "hd", warnings),
         speeds: { walk: 9, ...numbers(o.speed, Object.keys(SPEEDS) as SpeedKey[], "speed") },
+        hover: o.hover === true,
+        speedText: asText(o.speed_text, 200),
         senses: numbers(o.senses, Object.keys(SENSES) as SenseKey[], "senses"),
+        senseNotes: Object.fromEntries(
+          (Object.keys(SENSES) as SenseKey[]).flatMap((k) => {
+            const notes = o.sense_notes && typeof o.sense_notes === "object" ? (o.sense_notes as Record<string, unknown>) : {};
+            const note = asText(notes[k], 80);
+            return note ? [[k, note]] : [];
+          }),
+        ),
         languages: asList(o.langs),
         resistances: asList(o.res),
         immunities: asList(o.imm),
         vulnerabilities: asList(o.vuln),
         conditionImmunities: asList(o.cond_imm),
+        gear: asList(o.gear),
+        lair: o.lair === true,
         traits: traits(o.traits, "traits"),
         actions,
+        bonus: traits(o.bonus, "bonus"),
         reactions: traits(o.reactions, "reactions"),
         legendary: traits(o.legendary, "legendary"),
         description: asText(o.desc),
@@ -336,7 +494,7 @@ export class Monster extends Creature {
   }
 
   get xp(): number {
-    return CHALLENGE_RATINGS[this.cr]!.xp;
+    return this.xpOverride ?? CHALLENGE_RATINGS[this.cr]!.xp;
   }
 
   get saveProficiencies(): ReadonlySet<Ability> {
@@ -375,12 +533,20 @@ export class Monster extends Creature {
     const dice = readDice(a.dice);
     const damageType = a.dmg ? damagePhrase(a.dmg, locale) : "";
     const tail = a.desc ? ` ${a.desc}` : "";
+    // "…damage, and the target…": un `desc` que empieza con coma sigue la oración del daño.
+    const sentenceEnd = a.desc?.startsWith(",") ? a.desc : `.${tail}`;
+    // "plus 3 (1d6) Acid damage": el daño extra no suma modificador.
+    const extra = (a.plus ?? []).map((p) => {
+      const d = readDice(p.dice);
+      return d ? ` ${TEXT.plus[locale]} ${average(d.count, d.sides)} (${p.dice})${damagePhrase(p.dmg, locale)}` : "";
+    }).join("");
 
     if (a.save) {
       // En las salvaciones el daño no suma modificador.
-      const head = `${savingThrow(a.save.ability, locale)}: ${TEXT.dc[locale]} ${this.saveDc(a.save)}${a.reach ? `, ${a.reach}` : ""}.`;
+      const area = typeof a.reach === "string" ? `, ${a.reach}` : "";
+      const head = `${savingThrow(a.save.ability, locale)}: ${TEXT.dc[locale]} ${this.saveDc(a.save)}${area}.`;
       if (!dice) return { name: a.name, text: `${head}${tail}` };
-      const damage = `${average(dice.count, dice.sides)} (${a.dice})${damageType}`;
+      const damage = `${average(dice.count, dice.sides)} (${a.dice})${damageType}${extra}`;
       const success = a.save.half ? ` ${TEXT.halfOnSuccess[locale]}` : "";
       return { name: a.name, text: `${head} ${TEXT.failure[locale]}: ${damage}.${success}${tail}` };
     }
@@ -388,36 +554,51 @@ export class Monster extends Creature {
     if (!dice) return { name: a.name, text: a.desc ?? "" };
     const ability = a.ability ?? (a.kind === "ranged" ? "DEX" : "STR");
     const mod = this.mod(ability);
-    const kind = a.kind === "ranged" ? TEXT.ranged[locale] : TEXT.melee[locale];
+    const kind = a.kind === "ranged" ? TEXT.ranged[locale] : a.kind === "both" ? TEXT.both[locale] : TEXT.melee[locale];
     const unit = distanceUnit(locale, { statBlock: true });
-    const reach = a.reach ?? (a.kind === "ranged"
-      ? `${TEXT.range[locale]} ${distanceValue(24, locale)}/${distanceValue(96, locale)} ${unit}`
-      : `${TEXT.reach[locale]} ${formatDistance(1.5, locale, { statBlock: true })}`);
-    const damage = `${average(dice.count, dice.sides, mod)} (${a.dice}${mod ? ` ${mod > 0 ? "+" : "−"} ${Math.abs(mod)}` : ""})${damageType}`;
+    const range = typeof a.range === "number"
+      ? `${TEXT.range[locale]} ${formatDistance(a.range, locale, { statBlock: true })}`
+      : `${TEXT.range[locale]} ${distanceValue((a.range ?? [24, 96])[0], locale)}/${distanceValue((a.range ?? [24, 96])[1], locale)} ${unit}`;
+    const melee = `${TEXT.reach[locale]} ${formatDistance(typeof a.reach === "number" ? a.reach : 1.5, locale, { statBlock: true })}`;
+    const reach = typeof a.reach === "string"
+      ? a.reach
+      : a.kind === "ranged" ? range : a.kind === "both" ? `${melee} ${TEXT.or[locale]} ${range}` : melee;
+    const damage = `${average(dice.count, dice.sides, mod)} (${a.dice}${mod ? ` ${mod > 0 ? "+" : "−"} ${Math.abs(mod)}` : ""})${damageType}${extra}`;
     const hit = a.hit ?? mod + this.proficiencyBonus;
     // "ft." ya termina en punto: no se duplica.
     const reachText = reach.replace(/\.$/, "");
-    return { name: a.name, text: `${kind}: ${withSign(hit)}, ${reachText}. ${TEXT.hit[locale]}: ${damage}.${tail}` };
+    return { name: a.name, text: `${kind}: ${signed(hit)}, ${reachText}. ${TEXT.hit[locale]}: ${damage}${sentenceEnd}` };
   }
 
   // ── Salida ─────────────────────────────────────────────
 
   toJSON(): MonsterPayload {
     const payload: MonsterPayload = {
-      name: this.name, size: this.size, type: this.type, ...(this.tag ? { tag: this.tag } : {}),
-      cr: this.cr, ac: this.baseAc, hd: this.hitDiceCount,
+      name: this.name, size: this.size,
+      ...(this.sizeAlt ? { size_alt: this.sizeAlt } : {}), ...(this.swarm ? { swarm: this.swarm } : {}),
+      type: this.type, ...(this.tag ? { tag: this.tag } : {}),
+      cr: this.cr, ...(this.xpOverride !== undefined ? { xp: this.xpOverride } : {}),
+      ac: this.baseAc, hd: this.hitDiceCount,
       ...this.basePayload(),
     };
     if (this.alignment !== "U") payload.align = this.alignment;
     if (this.acNote) payload.ac_note = this.acNote;
     if (Object.keys(this.speeds).length) payload.speed = { ...this.speeds };
+    if (this.hover) payload.hover = true;
+    if (this.speedText) payload.speed_text = this.speedText;
     if (Object.keys(this.senses).length) payload.senses = { ...this.senses };
-    const lists = { langs: this.languages, res: this.resistances, imm: this.immunities, vuln: this.vulnerabilities, cond_imm: this.conditionImmunities } as const;
+    if (Object.keys(this.senseNotes).length) payload.sense_notes = { ...this.senseNotes };
+    const lists = {
+      langs: this.languages, res: this.resistances, imm: this.immunities, vuln: this.vulnerabilities,
+      cond_imm: this.conditionImmunities, gear: this.gear,
+    } as const;
     for (const [k, l] of Object.entries(lists)) if (l.length) (payload as unknown as Record<string, unknown>)[k] = [...l];
+    if (this.lair) payload.lair = true;
     if (this.traits.length) payload.traits = [...this.traits];
     // Sin claves en `undefined`: el payload tiene que sobrevivir intacto a JSON.stringify.
     const clean = <T extends object>(x: T) => Object.fromEntries(Object.entries(x).filter(([, val]) => val !== undefined)) as T;
     if (this.actions.length) payload.actions = this.actions.map(clean);
+    if (this.bonus.length) payload.bonus = [...this.bonus];
     if (this.reactions.length) payload.reactions = [...this.reactions];
     if (this.legendary.length) payload.legendary = [...this.legendary];
     if (this.description) payload.desc = this.description;
@@ -432,36 +613,60 @@ export class Monster extends Creature {
   toStatBlock(locale: Locale = DEFAULT_LOCALE): MonsterStatBlock {
     const join = (l: readonly string[]) => (l.length ? l.join(", ") : undefined);
     const distance = (n: number) => formatDistance(n, locale, { statBlock: true });
-    const speed = (Object.entries(this.speeds) as [SpeedKey, number][])
-      .map(([k, n]) => `${SPEEDS[k][locale] ? `${SPEEDS[k][locale]} ` : ""}${distance(n)}`)
+    // Caminar primero y el resto en el orden de `SPEEDS`, como en la SRD; el vuelo suma "(hover)".
+    const speed = this.speedText ?? (Object.keys(SPEEDS) as SpeedKey[])
+      .filter((k) => this.speeds[k] !== undefined)
+      .map((k) => {
+        const hover = k === "fly" && this.hover ? ` (${TEXT.hover[locale]})` : "";
+        return `${SPEEDS[k][locale] ? `${SPEEDS[k][locale]} ` : ""}${distance(this.speeds[k]!)}${hover}`;
+      })
       .join(", ");
-    const senses = [
-      ...(Object.entries(this.senses) as [SenseKey, number][]).map(([k, n]) => `${SENSES[k][locale]} ${distance(n)}`),
-      `${TEXT.passivePerception[locale]} ${this.passivePerception}`,
-    ].join(", ");
+    // "Darkvision 120 ft.; Passive Perception 20": la percepción pasiva va después de un punto y coma, como en la SRD 2024.
+    const special = (Object.entries(this.senses) as [SenseKey, number][]).map(([k, n]) => {
+      const note = this.senseNotes[k] ? ` (${this.senseNotes[k]})` : "";
+      return `${SENSES[k][locale]} ${distance(n)}${note}`;
+    });
+    const passive = `${TEXT.passivePerception[locale]} ${this.passivePerception}`;
+    const senses = special.length ? `${special.join(", ")}; ${passive}` : passive;
     // En inglés el tipo y el alineamiento van con mayúscula, como en la SRD; en español y portugués, en minúscula.
     const lower = (text: string) => (locale === "en" ? text : text.toLocaleLowerCase(locale));
+    // Daños y condiciones de la tabla, en el idioma pedido ("Fire" → "fuego"); el texto libre queda tal cual.
+    const named = <K extends string>(table: Readonly<Record<K, { readonly name: Localized }>>, l: readonly string[]) =>
+      join(l.map((x) => {
+        const id = findId(table, x);
+        return id ? lower(table[id].name[locale]) : x;
+      }));
+    const size = `${SIZES[this.size].name[locale]}${this.sizeAlt ? ` ${TEXT.or[locale]} ${lower(SIZES[this.sizeAlt].name[locale])}` : ""}`;
+    const kind = this.swarm ? swarmOf(this.swarm, this.type, locale) : lower(this.typeName(locale));
     const { average: hpAverage, formula } = this.hp;
     const asResolved = (t: TraitPayload): ResolvedAction => ({ name: t.name, text: t.desc ?? "" });
+    // Con guarida, los PX en la guarida son los del VD siguiente: "XP 5,900, or 7,200 in lair".
+    const lairXp = this.lair && /^\d+$/.test(this.cr) ? CHALLENGE_RATINGS[String(Number(this.cr) + 1)]?.xp : undefined;
+    const xp = `${TEXT.xp[locale]} ${formatNumber(this.xp, locale)}${lairXp ? `, ${TEXT.or[locale]} ${formatNumber(lairXp, locale)} ${TEXT.inLair[locale]}` : ""}`;
+    // "Poison, Psychic; Charmed, Frightened": daños y condiciones separados por punto y coma.
+    const immunities = [named(DAMAGE_TYPES, this.immunities), named(CONDITIONS, this.conditionImmunities)]
+      .filter(Boolean).join("; ") || undefined;
     return {
       name: this.name,
-      line: `${SIZES[this.size].name[locale]} ${lower(this.typeName(locale))}${this.tag ? ` (${this.tag})` : ""}, ${lower(ALIGNMENTS[this.alignment].name[locale])}`,
+      line: `${size} ${kind}${this.tag ? ` (${this.tag})` : ""}, ${lower(ALIGNMENTS[this.alignment].name[locale])}`,
       ac: `${this.baseAc}${this.acNote ? ` (${this.acNote})` : ""}`,
       hp: `${hpAverage} (${formula})`,
-      initiative: `${withSign(this.initiative)} (${10 + this.initiative})`,
+      initiative: `${signed(this.initiative)} (${10 + this.initiative})`,
       speed,
       abilities: Object.fromEntries(
-        ABILITIES.map((a) => [a, { score: this.abilities[a], mod: withSign(this.mod(a)), save: withSign(this.save(a)) }]),
+        ABILITIES.map((a) => [a, { score: this.abilities[a], mod: signed(this.mod(a)), save: signed(this.save(a)) }]),
       ) as MonsterStatBlock["abilities"],
-      skills: this.skillsAsText(locale),
+      skills: this.skillsAsText(locale).replace(/-(?=\d)/g, "−"),
       senses,
-      languages: join(this.languages) ?? "—",
-      resistances: join(this.resistances),
-      immunities: join([...this.immunities, ...this.conditionImmunities]),
-      vulnerabilities: join(this.vulnerabilities),
-      cr: `${this.cr} (${TEXT.xp[locale]} ${formatNumber(this.xp, locale)}; ${TEXT.proficiencyBonus[locale]} ${withSign(this.proficiencyBonus)})`,
+      languages: join(this.languages) ?? TEXT.none[locale],
+      resistances: named(DAMAGE_TYPES, this.resistances),
+      immunities,
+      vulnerabilities: named(DAMAGE_TYPES, this.vulnerabilities),
+      gear: join(this.gear),
+      cr: `${this.cr} (${xp}; ${TEXT.proficiencyBonus[locale]} ${signed(this.proficiencyBonus)})`,
       traits: this.traits.map(asResolved),
       actions: this.actions.map((a) => this.resolveAction(a, locale)),
+      bonus: this.bonus.map(asResolved),
       reactions: this.reactions.map(asResolved),
       legendary: this.legendary.map(asResolved),
       description: this.description,

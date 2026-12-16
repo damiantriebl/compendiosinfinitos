@@ -170,6 +170,30 @@
         "G"
       ]
     },
+    "size_alt": {
+      "type": "string",
+      "enum": [
+        "T",
+        "S",
+        "M",
+        "L",
+        "H",
+        "G"
+      ],
+      "description": "Segundo tamaño posible: \"Medium or Small\"."
+    },
+    "swarm": {
+      "type": "string",
+      "enum": [
+        "T",
+        "S",
+        "M",
+        "L",
+        "H",
+        "G"
+      ],
+      "description": "Enjambre: tamaño de cada criatura que lo forma; `size` es el del enjambre."
+    },
     "type": {
       "anyOf": [
         {
@@ -256,6 +280,12 @@
       ],
       "description": "Valor de desafío."
     },
+    "xp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 155000,
+      "description": "Solo si los PX no son los del VD (un VD 0 que no ataca da 0)."
+    },
     "ac": {
       "type": "integer",
       "minimum": 1,
@@ -274,62 +304,99 @@
       "type": "object",
       "properties": {
         "walk": {
-          "type": "integer",
+          "type": "number",
           "minimum": 0,
-          "maximum": 300
-        },
-        "fly": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 300
-        },
-        "swim": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 300
-        },
-        "climb": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 300
+          "maximum": 300,
+          "multipleOf": 0.5
         },
         "burrow": {
-          "type": "integer",
+          "type": "number",
           "minimum": 0,
-          "maximum": 300
+          "maximum": 300,
+          "multipleOf": 0.5
+        },
+        "climb": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 300,
+          "multipleOf": 0.5
+        },
+        "fly": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 300,
+          "multipleOf": 0.5
+        },
+        "swim": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 300,
+          "multipleOf": 0.5
         }
       },
       "required": [],
       "additionalProperties": false,
-      "description": "Metros."
+      "description": "Metros, de a medio metro."
+    },
+    "hover": {
+      "type": "boolean",
+      "description": "Con vuelo, puede quedarse suspendido en el aire."
+    },
+    "speed_text": {
+      "type": "string",
+      "description": "Línea de velocidad como texto, solo si los números no alcanzan (formas alternativas)."
     },
     "senses": {
       "type": "object",
       "properties": {
-        "darkvision": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 300
-        },
         "blindsight": {
-          "type": "integer",
+          "type": "number",
           "minimum": 0,
-          "maximum": 300
+          "maximum": 300,
+          "multipleOf": 0.5
         },
-        "truesight": {
-          "type": "integer",
+        "darkvision": {
+          "type": "number",
           "minimum": 0,
-          "maximum": 300
+          "maximum": 300,
+          "multipleOf": 0.5
         },
         "tremorsense": {
-          "type": "integer",
+          "type": "number",
           "minimum": 0,
-          "maximum": 300
+          "maximum": 300,
+          "multipleOf": 0.5
+        },
+        "truesight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 300,
+          "multipleOf": 0.5
         }
       },
       "required": [],
       "additionalProperties": false,
-      "description": "Metros."
+      "description": "Metros, de a medio metro."
+    },
+    "sense_notes": {
+      "type": "object",
+      "properties": {
+        "blindsight": {
+          "type": "string"
+        },
+        "darkvision": {
+          "type": "string"
+        },
+        "tremorsense": {
+          "type": "string"
+        },
+        "truesight": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Nota entre paréntesis después del sentido."
     },
     "langs": {
       "type": "array",
@@ -341,25 +408,40 @@
       "type": "array",
       "items": {
         "type": "string"
-      }
+      },
+      "description": "Ids de tipo de daño o texto libre."
     },
     "imm": {
       "type": "array",
       "items": {
         "type": "string"
-      }
+      },
+      "description": "Ids de tipo de daño o texto libre."
     },
     "vuln": {
       "type": "array",
       "items": {
         "type": "string"
-      }
+      },
+      "description": "Ids de tipo de daño o texto libre."
     },
     "cond_imm": {
       "type": "array",
       "items": {
         "type": "string"
-      }
+      },
+      "description": "Ids de condición o texto libre."
+    },
+    "gear": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Equipo que lleva."
+    },
+    "lair": {
+      "type": "boolean",
+      "description": "Tiene guarida: suma los PX en la guarida."
     },
     "traits": {
       "type": "array",
@@ -391,8 +473,10 @@
             "type": "string",
             "enum": [
               "melee",
-              "ranged"
-            ]
+              "ranged",
+              "both"
+            ],
+            "description": "\"both\": cuerpo a cuerpo o a distancia (armas arrojadizas)."
           },
           "ability": {
             "type": "string",
@@ -478,7 +562,99 @@
               "poison"
             ]
           },
+          "plus": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "dice": {
+                  "type": "string",
+                  "pattern": "^\\d{1,2}d\\d{1,3}$",
+                  "description": "Dados: \"2d6\"."
+                },
+                "dmg": {
+                  "type": "string",
+                  "enum": [
+                    "bludgeoning",
+                    "slashing",
+                    "piercing",
+                    "acid",
+                    "cold",
+                    "fire",
+                    "force",
+                    "necrotic",
+                    "psychic",
+                    "radiant",
+                    "lightning",
+                    "thunder",
+                    "poison"
+                  ]
+                }
+              },
+              "required": [
+                "dice",
+                "dmg"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Daño extra, sin modificador."
+          },
           "reach": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 300,
+                "multipleOf": 0.5,
+                "description": "Cuerpo a cuerpo: alcance en metros."
+              },
+              {
+                "type": "string",
+                "description": "Texto tal cual (el área de una salvación)."
+              }
+            ]
+          },
+          "range": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 300,
+                "multipleOf": 0.5,
+                "description": "Alcance sin largo, en metros."
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 300,
+                  "multipleOf": 0.5
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "Alcance normal y largo, en metros."
+              }
+            ],
+            "description": "A distancia."
+          },
+          "desc": {
+            "type": "string",
+            "description": "Lo que sigue al daño. Si empieza con coma, sigue la misma oración."
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "bonus": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
             "type": "string"
           },
           "desc": {
@@ -489,7 +665,8 @@
           "name"
         ],
         "additionalProperties": false
-      }
+      },
+      "description": "Acciones adicionales."
     },
     "reactions": {
       "type": "array",

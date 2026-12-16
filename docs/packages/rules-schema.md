@@ -83,7 +83,9 @@ Las descripciones de cada campo (`"Puntuaciones. No calcular modificadores."`, `
 normal…"`) son parte del prompt: el modelo las lee en la salida estructurada.
 
 El esquema de monstruos (`monster.schema.json`) pide `name`, `size`, `type`, `cr`, `ac`, `hd` y `abilities`, y las
-acciones con `kind`, `ability`, `hit`, `save`, `dice` y `dmg` ([Monstruos y criaturas](./rules-monsters.md)).
+acciones con `kind` (`melee`, `ranged` o `both`), `ability`, `hit`, `save`, `dice`, `dmg` y `plus`
+([Monstruos y criaturas](./rules-monsters.md)). Las distancias (`speed`, `senses`, `reach` y `range`) son metros de a
+medio metro (`multipleOf: 0.5`); `reach` acepta también un texto (un área) y `range`, un número solo o el par.
 
 ## Por qué así
 
@@ -150,8 +152,9 @@ acciones con `kind`, `ability`, `hit`, `save`, `dice` y `dmg` ([Monstruos y cria
   esas dos (`CARD_REF_KEYS`) para sacarlas del esquema del modelo.
 - **Volver a aceptar texto suelto en `weapons`** sin pensar en la hoja: `fromSheetValues` rearma las armas fuera de
   tabla justamente porque el esquema no acepta texto suelto (`651521b`).
-- **`monster.schema.json` no lo usa ninguna ruta de la API todavía**: un error ahí no se nota hasta que haya un
-  generador de monstruos.
+- **`monster.schema.json` no lo usa ninguna ruta de la API todavía**: valida el seed de monstruos
+  (`build_monster_seed.py` y `tests/test_monsters.py`), así que un cambio que rechace un payload de la SRD hace fallar
+  esos tests. Un error que la SRD no ejercita no se nota hasta que haya un generador de monstruos.
 
 ## Archivos
 
