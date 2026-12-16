@@ -122,6 +122,8 @@ Un test suelto:
   y embedder (`tests/conftest.py`). Ningún test llama a un modelo ni manda trazas.
 - Playwright: el proyecto `setup` crea una cuenta en Neon Auth y guarda la sesión en `e2e/.auth/user.json`. La spec de
   retratos necesita la API con `PORTRAITS_BACKEND=mock` (`/health` lo informa). E2E no corre en CI todavía.
+- Antes de dar un cambio por terminado: skill `verify-change` (de usuario, en `~/.claude/skills/`; la tabla de este
+  repo está en `references/projects/compendios-infinitos.md`). Elige y corre los chequeos según los archivos tocados.
 
 ## CI y deploy
 
