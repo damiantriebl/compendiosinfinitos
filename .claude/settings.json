@@ -43,6 +43,8 @@
       "Read(/**/.env.*.local)",
       "Bash(git diff *--no-index*)",
       "PowerShell(git diff *--no-index*)",
+      "Bash(git diff *.env*)",
+      "PowerShell(git diff *.env*)",
       "Bash(git diff *--output*)",
       "PowerShell(git diff *--output*)",
       "Bash(git log *--output*)",
