@@ -5,6 +5,9 @@ Las traducciones de estos tests son chicas y armadas a mano; los lotes de verdad
 
 import copy
 import json
+import os
+import subprocess
+import sys
 
 import pytest
 
@@ -95,6 +98,19 @@ def test_dice_must_match():
 
 def test_dc_must_match():
     assert "números" in errors_of(spanish(traits__1__desc=SPANISH["traits"][1]["desc"].replace("CD 14", "CD 15")))
+
+
+def test_decimal_comma_is_not_a_thousands_separator():
+    english = {"traits": [{"name": "Hoard", "desc": "It carries 1,000 GP in a 4.5-ton chest."}]}
+    good = {"traits": [{"name": "Tesoro", "desc": "Lleva 1.000 po en un cofre de 4,5 toneladas."}]}
+    assert errors_of(good, english) == ""
+    bad = {"traits": [{"name": "Tesoro", "desc": "Lleva 1,000 po en un cofre de 4,5 toneladas."}]}
+    assert "números" in errors_of(bad, english)
+
+
+def test_a_null_field_is_missing():
+    assert "langs: falta" in errors_of({**SPANISH, "langs": None})
+    assert "traits: falta" in errors_of({**SPANISH, "traits": None})
 
 
 def test_bonus_and_uses_must_match():
@@ -292,6 +308,32 @@ def test_stale_hash_is_a_warning():
     assert any("1 Bog Lurker" in w and "vieja" in w for w in warnings)
 
 
+def test_a_stale_lot_that_no_longer_fits_loads_in_english(tmp_path, monkeypatch):
+    # Re-parsear el inglés puede cambiar la forma (una acción que se separa): esa traducción ya no encaja.
+    lot = bog_lot(_source_hash="0" * 64, es={"traits": []})
+    errors, warnings = mt.check_lot([BOG], "monsters-01", lot)
+    assert errors == []
+    assert any(w.startswith("1 Bog Lurker [es]") and "en inglés" in w for w in warnings)
+    monkeypatch.setattr(mt, "TEXTS_DIR", tmp_path)
+    (tmp_path / "monsters-01.json").write_text(json.dumps(lot), encoding="utf8")
+    bog, _ = mt.merge_texts([BOG, MARSH])
+    assert list(bog["texts"]) == ["pt"]
+    assert bog["names"]["es"] == "Acechador del pantano"
+
+
+def test_a_fresh_lot_that_does_not_fit_is_still_an_error():
+    errors, _ = mt.check_lot([BOG], "monsters-01", bog_lot(es={"traits": []}))
+    assert any("largo" in e for e in errors)
+
+
+def test_a_stale_lot_that_fits_loads_with_its_old_hash(tmp_path, monkeypatch):
+    monkeypatch.setattr(mt, "TEXTS_DIR", tmp_path)
+    (tmp_path / "monsters-01.json").write_text(json.dumps(bog_lot(_source_hash="0" * 64)), encoding="utf8")
+    bog, _ = mt.merge_texts([BOG, MARSH])
+    assert bog["texts"]["es"]["source_hash"] == "0" * 64
+    assert bog["texts"]["pt"]["traits"] == [{"name": "Anfíbio", "desc": "Pode respirar ar e água."}]
+
+
 def test_merge_without_lots_keeps_english(tmp_path, monkeypatch):
     monkeypatch.setattr(mt, "TEXTS_DIR", tmp_path)
     rows = mt.merge_texts([BOG, MARSH])
@@ -321,6 +363,23 @@ def test_merge_refuses_a_broken_lot(tmp_path, monkeypatch):
 
 def test_every_seed_row_has_texts():
     assert {tuple(row) for row in SEED} == {("id", "names", "texts", "payload")}
+
+
+def test_the_seed_matches_the_lots():
+    # Un lote editado sin `--write` no llega a la base: CI lo ataja acá.
+    merged = mt.merge_texts(copy.deepcopy(SEED))
+    assert [row["id"] for row, committed in zip(merged, SEED, strict=True) if row != committed] == []
+
+
+def test_dump_survives_a_redirected_stdout():
+    # En Windows, la salida redirigida usa la página de códigos local y «⟦» no entra.
+    env = {k: v for k, v in os.environ.items() if k not in ("PYTHONIOENCODING", "PYTHONUTF8")}
+    done = subprocess.run(
+        [sys.executable, str(mt.HERE / "monster_texts.py"), "--dump", "monsters-01"],
+        capture_output=True, cwd=mt.API, env=env,
+    )
+    assert done.returncode == 0, done.stderr.decode("utf8", "replace")
+    assert "⟦" in done.stdout.decode("utf8")
 
 
 # Los lotes versionados: CI ataja uno roto.

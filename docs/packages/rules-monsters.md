@@ -167,13 +167,14 @@ Una `ActionPayload` es de tres tipos según lo que traiga:
 - **Texto** (sin ninguno): se muestra el `desc` (Multiataque, lanzamiento de conjuros).
 
 ```text
-Tirada de salvación de Destreza: CD 14, cono de 9 m. Fallo: 21 (6d6) de daño fuego. Éxito: mitad de daño.
+Tirada de salvación de Destreza: CD 14, cono de 9 m. Fallo: 21 (6d6) de daño de fuego. Éxito: mitad de daño.
 Melee or Ranged Attack Roll: +7, reach 5 ft. or range 20/60 ft. Hit: 11 (2d6 + 4) Piercing damage.
 ```
 
-Lo que viaja como texto (los `desc`, los rasgos) es la prosa de la SRD en inglés y se muestra igual en los tres
-idiomas: en español, el Tentáculo del Aboleth dice «Ataque cuerpo a cuerpo: +9, alcance 4,5 m. Impacto: 12 (2d6 + 5)
-de daño contundente. If the target is a Large…».
+Lo que viaja como texto (los `desc`, los rasgos) es la prosa de la SRD en inglés. Sin traducción se muestra así en
+los tres idiomas: en español, el Tentáculo del Aboleth diría «Ataque cuerpo a cuerpo: +9, alcance 4,5 m. Impacto:
+12 (2d6 + 5) de daño contundente. If the target is a Large…». Con `applyMonsterTexts` y los `texts` del seed (abajo),
+la prosa sale en el idioma de la página.
 
 ### Reglas
 

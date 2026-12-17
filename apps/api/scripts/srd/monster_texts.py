@@ -184,7 +184,8 @@ def _pairs(english: dict, translated: dict, errors: list[str]) -> Iterator[tuple
     if not isinstance(translated, dict):
         errors.append("la traducción no es un objeto")
         return
-    keys = set(translated) - {"source", "source_hash"}
+    # Un campo en null es un campo que falta: es lo que devuelve un modelo que se saltea algo.
+    keys = {k for k, v in translated.items() if v is not None} - {"source", "source_hash"}
     errors += [f"{k}: falta" for k in english if k not in keys]
     errors += [f"{k}: sobra (el inglés no lo tiene como texto)" for k in sorted(keys - set(english))]
     for key, en in english.items():
@@ -329,8 +330,21 @@ def dump_lot(rows: list[dict], lot: str) -> dict:
     return out
 
 
+def _is_stale(entry: dict, name: str, english: dict) -> bool:
+    return "_source_hash" in entry and entry["_source_hash"] != source_hash(name, english)
+
+
+def _fits(english: dict, entry: dict, loc: str) -> bool:
+    return not check_texts(english, entry[loc], loc)
+
+
 def check_lot(rows: list[dict], lot: str, data: dict) -> tuple[list[str], list[str]]:
-    """Errores y avisos de un lote. Un error frena `--write`; un aviso («vieja») no: se carga igual."""
+    """Errores y avisos de un lote. Un error frena `--write`; un aviso no.
+
+    Una traducción vieja (el inglés cambió) es un aviso y se carga igual. Si además ya no encaja con el inglés nuevo
+    (una acción que se separó, un párrafo de más), también es un aviso: ese idioma se carga en inglés hasta que se
+    actualice. Con el hash al día, no encajar es un error.
+    """
     errors: list[str] = []
     warnings: list[str] = []
     by_id = {str(row["id"]): row for row in _in_lot(rows, lot)}
@@ -352,7 +366,8 @@ def check_lot(rows: list[dict], lot: str, data: dict) -> tuple[list[str], list[s
         if entry.get("_en") != name:
             errors.append(f"{label}: _en es «{entry.get('_en')}» y el monstruo se llama «{name}»")
         english = english_texts(row["payload"])
-        if "_source_hash" in entry and entry["_source_hash"] != source_hash(name, english):
+        stale = _is_stale(entry, name, english)
+        if stale:
             warnings.append(f"{label}: traducción vieja (el inglés cambió desde que se tradujo)")
         names = entry.get("names") if isinstance(entry.get("names"), dict) else {}
         for loc in LOCALES:
@@ -365,7 +380,11 @@ def check_lot(rows: list[dict], lot: str, data: dict) -> tuple[list[str], list[s
                     errors.append(f"{label} [{loc}] nombre «{translated}» repetido con el {other}")
                 seen[key] = i
             if loc in entry:
-                errors += [f"{label} [{loc}] {e}" for e in check_texts(english, entry[loc], loc)]
+                problems = check_texts(english, entry[loc], loc)
+                if stale and problems:
+                    warnings.append(f"{label} [{loc}] ya no encaja con el inglés nuevo y se carga en inglés: {problems[0]}")
+                else:
+                    errors += [f"{label} [{loc}] {e}" for e in problems]
     return errors, warnings
 
 
@@ -388,7 +407,8 @@ def _names_in_other_lots(lot: str) -> dict[tuple[str, str], str]:
 def merge_texts(rows: list[dict]) -> list[dict]:
     """Las filas del seed con los nombres y textos de los lotes que existen; sin lote, solo inglés.
 
-    Corta con todos los errores si un lote no pasa el chequeo. Los avisos se imprimen y se carga igual.
+    Corta con todos los errores si un lote no pasa el chequeo. Los avisos se imprimen y se carga igual; un idioma
+    viejo que ya no encaja con el inglés se deja afuera (ese monstruo se ve en inglés en ese idioma).
     """
     errors: list[str] = []
     lots = {}
@@ -414,7 +434,13 @@ def merge_texts(rows: list[dict]) -> list[dict]:
         texts = {}
         if entry:
             names |= {loc: entry["names"][loc] for loc in LOCALES}
-            texts = {loc: {"source": "en", "source_hash": entry["_source_hash"], **entry[loc]} for loc in LOCALES}
+            english = english_texts(row["payload"])
+            stale = _is_stale(entry, row["payload"]["name"], english)
+            texts = {
+                loc: {"source": "en", "source_hash": entry["_source_hash"], **entry[loc]}
+                for loc in LOCALES
+                if not stale or _fits(english, entry, loc)
+            }
         out.append({"id": row["id"], "names": names, "texts": texts, "payload": row["payload"]})
     return out
 
@@ -424,7 +450,14 @@ def write_seed(rows: list[dict]) -> None:
     SEED.write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf8", newline="\n")
 
 
+def utf8_output() -> None:
+    """En Windows, la consola y la salida redirigida usan la página de códigos local, y «⟦» no entra."""
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8")
+
+
 def main() -> None:
+    utf8_output()
     parser = argparse.ArgumentParser(description="Traducciones de los monstruos de la SRD (lotes de monster_texts/).")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--dump", metavar="LOTE", choices=LOTS, help="imprime el inglés de un lote para el traductor")

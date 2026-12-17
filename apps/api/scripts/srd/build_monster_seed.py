@@ -40,7 +40,7 @@ API = HERE.parent.parent
 sys.path.insert(0, str(API))
 sys.path.insert(0, str(HERE))
 
-from monster_texts import merge_texts, write_seed  # noqa: E402
+from monster_texts import merge_texts, utf8_output, write_seed  # noqa: E402
 from parse_monsters_en import parse_monsters  # noqa: E402
 from payloads import validation_errors  # noqa: E402
 
@@ -504,6 +504,7 @@ def read_names() -> list[dict]:
 
 
 def main() -> None:
+    utf8_output()
     parser = argparse.ArgumentParser(description="Arma seeds/monsters.json (los monstruos de la SRD 5.2.1).")
     parser.add_argument("--en-text", default=DEFAULT_EN_TEXT, help="la salida de pdftotext de la SRD 5.2.1 en inglés")
     parser.add_argument("--report", action="store_true", help="lista lo que quedó como texto y por qué")

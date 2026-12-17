@@ -306,7 +306,10 @@ python -X utf8 scripts/srd/parse_monster_names_es.py C:/tmp/srd/es.txt C:/tmp/sr
   `english_texts`, con `null` en las posiciones de `res`/`imm`/`vuln`/`cond_imm` que son ids. Un lote que falta no
   frena nada: sus monstruos quedan en inglés.
 - **`_source_hash`** es el sha256 del inglés que vio el traductor. Si el inglés cambia, `--check` avisa «traducción
-  vieja» y se carga igual: el script de sincronización (pendiente) es el que retraduce.
+  vieja» y se carga igual: el script de sincronización (pendiente) es el que retraduce. Si además ya no encaja con el
+  inglés nuevo (por ejemplo, un arreglo del parser separó una acción), también es un aviso y ese idioma se carga en
+  inglés hasta que se actualice; con el hash al día, no encajar es un error. `test_the_seed_matches_the_lots` falla si
+  se editó un lote y no se corrió `--write`.
 - **`check_texts`** (importable, para validar también lo que devuelva un modelo) exige: la misma forma y los topes de
   `fromPayload`; los mismos marcadores de distancia sin la forma inglesa (`⟦18|foot⟧` → `⟦18⟧`; `mile` y el `+` se
   conservan) y ninguna distancia a mano; los mismos dados y números (con coma decimal; «1 inch» → «2,5 cm» no se
