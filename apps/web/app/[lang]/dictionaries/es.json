@@ -175,6 +175,8 @@
     "apiDown": "El bestiario no responde ahora.",
     "retry": "Reintentar",
     "fullPage": "Ver página completa",
+    "loading": "Cargando la ficha…",
+    "loadError": "No se pudo cargar la ficha.",
     "rowSummary": "{name}, VD {cr}, {type} {size}, CA {ac}, PG {hp}",
     "indexLabel": "Criaturas del bestiario",
     "pagerLabel": "Páginas del bestiario",

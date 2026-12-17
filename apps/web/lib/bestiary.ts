@@ -7,7 +7,17 @@
  * error: la API respondería 422 y la página mostraría un aviso en lugar del listado.
  */
 import { creatureSegment, type Locale } from "@repo/i18n";
-import { bestiaryFiltersJson, type MonsterPayload, type MonsterTexts } from "@repo/rules";
+import {
+  ABILITIES,
+  ABILITY_INFO,
+  Monster,
+  applyMonsterTexts,
+  bestiaryFiltersJson,
+  type Ability,
+  type MonsterPayload,
+  type MonsterStatBlock,
+  type MonsterTexts,
+} from "@repo/rules";
 import { ApiUnreachable, apiFetch } from "./api";
 
 /** Criaturas por página: el mismo `PAGE_SIZE` de `apps/api/catalog/bestiary.py`. */
@@ -190,3 +200,17 @@ export async function readMonster(id: number, locale: Locale): Promise<MonsterRe
   if (!res.ok) throw new ApiUnreachable(`La API respondió ${res.status} en /bestiario/${id}`);
   return (await res.json()) as MonsterRead;
 }
+
+/**
+ * La ficha de una criatura en `locale`: la traducción encima del payload en inglés, y los números derivados (PG, CD,
+ * modificadores) calculados por `@repo/rules`. Se arma en el servidor: al navegador llega solo el texto.
+ */
+export function monsterStatBlock(monster: MonsterRead, locale: Locale): MonsterStatBlock {
+  return Monster.fromPayload(applyMonsterTexts(monster.payload, { ...monster.texts, name: monster.name })).toStatBlock(locale);
+}
+
+/** La sigla y el nombre de cada ability en `locale`, para la tabla de la ficha (`<abbr title="Fuerza">FUE</abbr>`). */
+export type AbilityNames = Record<Ability, { abbr: string; name: string }>;
+
+export const abilityNames = (locale: Locale): AbilityNames =>
+  Object.fromEntries(ABILITIES.map((a) => [a, { abbr: ABILITY_INFO[a].abbr[locale], name: ABILITY_INFO[a].name[locale] }])) as AbilityNames;

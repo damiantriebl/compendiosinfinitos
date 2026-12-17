@@ -1358,6 +1358,10 @@
     gap: 14px;
     padding: 8px 10px 22px;
   }
+  /* La ficha, sobre el papel rasgado del libro. */
+  .ci-bestiary-row__sheet {
+    padding: clamp(14px, 2.5vw, 28px);
+  }
   .ci-bestiary-row__link {
     display: inline-flex;
     align-items: center;

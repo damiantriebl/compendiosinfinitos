@@ -2,8 +2,9 @@ import { href, type Locale } from "@repo/i18n";
 import { CREATURE_TYPES, SIZES } from "@repo/rules";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { creaturePath, type MonsterSummary, type Order } from "../../../lib/bestiary";
+import { abilityNames, creaturePath, type MonsterSummary, type Order } from "../../../lib/bestiary";
 import type { Dictionary } from "../dictionaries";
+import { CreatureRow, type RowLabels } from "./creature-row";
 
 type Labels = Dictionary["bestiary"];
 
@@ -49,10 +50,13 @@ function groupsOf(monsters: MonsterSummary[], order: Order, t: Labels): Group[] 
 
 /**
  * El listado: una fila `<details>` por criatura (un `<details>` no puede ser una fila de `<table>`), con los
- * encabezados de columna como una fila visual alineada con la misma grilla. Abrir una fila muestra, desde el servidor,
- * el link a la página de la criatura: así anda sin JavaScript y lo siguen los buscadores.
+ * encabezados de columna como una fila visual alineada con la misma grilla. Abrir una fila pide su ficha
+ * (`CreatureRow`); el link a la página de la criatura ya viene del servidor: así anda sin JavaScript y lo siguen los
+ * buscadores.
  */
 export function CreatureTable({ monsters, order, locale, t }: { monsters: MonsterSummary[]; order: Order; locale: Locale; t: Labels }) {
+  const rowLabels: RowLabels = { labels: t.labels, statBlock: t.statBlock, loading: t.loading, loadError: t.loadError, retry: t.retry };
+  const abilities = abilityNames(locale);
   return (
     <div className="ci-bestiary">
       <div aria-hidden="true" className="ci-bestiary__columns">
@@ -67,22 +71,28 @@ export function CreatureTable({ monsters, order, locale, t }: { monsters: Monste
         <section key={group.title ?? i} className="ci-bestiary__group">
           {group.title && <h2 className="ci-bestiary__group-title">{group.title}</h2>}
           {group.monsters.map((monster) => (
-            <details key={monster.id} className="ci-bestiary-row">
-              <summary aria-label={rowSummary(monster, locale, t)}>
-                <span className="ci-bestiary__number">{monster.cr}</span>
-                <span className="ci-bestiary-row__name">{monster.name}</span>
-                <span>{typeName(monster, locale)}</span>
-                <span className="ci-bestiary__wide">{sizeName(monster.size, locale)}</span>
-                <span className="ci-bestiary__wide ci-bestiary__number">{monster.ac}</span>
-                <span className="ci-bestiary__wide ci-bestiary__number">{monster.hp}</span>
-              </summary>
-              <div className="ci-bestiary-row__body">
-                <Link href={href(locale, creaturePath(monster.id, monster.name))} className="ci-bestiary-row__link">
-                  {t.fullPage}
-                  <ArrowRight aria-hidden="true" className="size-4" />
-                </Link>
-              </div>
-            </details>
+            <CreatureRow
+              key={monster.id}
+              id={monster.id}
+              locale={locale}
+              labels={rowLabels}
+              abilities={abilities}
+              summary={
+                <summary aria-label={rowSummary(monster, locale, t)}>
+                  <span className="ci-bestiary__number">{monster.cr}</span>
+                  <span className="ci-bestiary-row__name">{monster.name}</span>
+                  <span>{typeName(monster, locale)}</span>
+                  <span className="ci-bestiary__wide">{sizeName(monster.size, locale)}</span>
+                  <span className="ci-bestiary__wide ci-bestiary__number">{monster.ac}</span>
+                  <span className="ci-bestiary__wide ci-bestiary__number">{monster.hp}</span>
+                </summary>
+              }
+            >
+              <Link href={href(locale, creaturePath(monster.id, monster.name))} className="ci-bestiary-row__link">
+                {t.fullPage}
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </Link>
+            </CreatureRow>
           ))}
         </section>
       ))}

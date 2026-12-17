@@ -175,6 +175,8 @@
     "apiDown": "The bestiary isn't answering right now.",
     "retry": "Try again",
     "fullPage": "See full page",
+    "loading": "Loading the stat block…",
+    "loadError": "The stat block couldn't be loaded.",
     "rowSummary": "{name}, CR {cr}, {size} {type}, AC {ac}, HP {hp}",
     "indexLabel": "Bestiary creatures",
     "pagerLabel": "Bestiary pages",

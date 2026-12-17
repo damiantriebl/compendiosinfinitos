@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { abilityNames } from "../../../lib/bestiary";
 import { Waves } from "../_compendium/decorations";
 import { TomeHero } from "../_compendium/tome-page";
 import { TomeTabs } from "../_compendium/tome-tabs";
@@ -126,7 +127,7 @@ export async function BestiaryPage({ id }: { id: CreatureId }) {
 
                 {secondTable && <RollTable table={secondTable} />}
 
-                <StatBlock block={block} labels={t.labels} label={t.statBlock.replace("{name}", text.name)} locale={locale} />
+                <StatBlock block={block} labels={t.labels} label={t.statBlock.replace("{name}", text.name)} abilities={abilityNames(locale)} />
               </div>
               <p aria-hidden="true" className="ci-spread__folio ci-spread__folio--right">
                 {text.name} <span>{folio + 1}</span>
