@@ -938,4 +938,4 @@ con `+00:00`. Quien las lea tiene que aceptar las dos formas (cualquier parser I
 | `POST`/`GET /personajes/{id}/retrato`, `…/retrato/estado`, `…/retrato/busto` | Route Handlers `apps/web/app/api/characters/[id]/portrait/` (`route.ts`, `status/route.ts` y `bust/route.ts`) |
 | `GET /compartidos/{token}/retrato` | Route Handler `apps/web/app/api/shared/[token]/portrait/route.ts` |
 | `GET /bestiario` y `GET /bestiario/subtipos` | `listMonsters` y `listSubtypes` de `apps/web/lib/bestiary.ts`, sin sesión, desde el listado `apps/web/app/[lang]/bestiary/page.tsx` |
-| `GET /bestiario/{monster_id}` | `readMonster` de `apps/web/lib/bestiary.ts`, sin sesión, desde el Route Handler `apps/web/app/api/bestiary/[id]/route.ts` (la ficha de una fila del listado al abrirse) |
+| `GET /bestiario/{monster_id}` | `readMonster` de `apps/web/lib/bestiary.ts`, sin sesión, desde el Route Handler `apps/web/app/api/bestiary/[id]/route.ts` (la ficha de una fila del listado al abrirse) y desde la página de la criatura `apps/web/app/[lang]/bestiary/[creature]/page.tsx` |

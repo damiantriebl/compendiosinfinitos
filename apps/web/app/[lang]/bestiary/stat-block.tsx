@@ -20,17 +20,21 @@ const ABILITY_COLUMNS: readonly (readonly Ability[])[] = [
  *
  * También se usa desde el navegador (la fila del listado que se abre): de `@repo/rules` importa solo tipos, así el
  * motor de reglas no viaja en el bundle. Las siglas de las abilities llegan por `abilities` (`abilityNames`).
+ *
+ * `head={false}` saca la cabecera (nombre y línea) cuando la página ya los muestra justo arriba, como la hoja sola.
  */
 export function StatBlock({
   block,
   labels,
   label,
   abilities,
+  head = true,
 }: {
   block: MonsterStatBlock;
   labels: Labels;
   label: string;
   abilities: AbilityNames;
+  head?: boolean;
 }) {
   // Lo que no aplica a la criatura (sin resistencias, sin pericias) no deja una línea vacía.
   const facts = [
@@ -55,10 +59,12 @@ export function StatBlock({
 
   return (
     <section aria-label={label} className="ci-statblock">
-      <header className="ci-statblock__head">
-        <h3 className="ci-statblock__name">{block.name}</h3>
-        <p className="ci-statblock__line">{block.line}</p>
-      </header>
+      {head && (
+        <header className="ci-statblock__head">
+          <h3 className="ci-statblock__name">{block.name}</h3>
+          <p className="ci-statblock__line">{block.line}</p>
+        </header>
+      )}
       <div className="ci-statblock__columns">
         <div className="ci-statblock__group">
           <div className="flex flex-wrap justify-between gap-x-4">

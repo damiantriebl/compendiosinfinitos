@@ -286,12 +286,14 @@ generan y validan, en la sección «Traducciones de los monstruos» de `apps/api
 
 ## Estado
 
-- El **Bestiario** de la web arma la ficha de cada criatura con `Monster.fromPayload(…).toStatBlock(locale)`
-  (`creatureStatBlock` en `apps/web/app/[lang]/bestiary/creatures.tsx`). Las criaturas de la web todavía son las de
-  muestra, escritas a mano ([Páginas y rutas](../web/pages.md#bestiario-applangbestiary)).
-- La API guarda los 330 monstruos de la SRD 5.2.1 en la tabla `monsters` ([Base de datos](../database.md)), con los
-  payloads validados contra `monster.schema.json` (`build_monster_seed.py` y `tests/test_monsters.py`), y sus nombres
-  y prosa en español y portugués (`names` y `texts`). No hay rutas que los lean todavía.
+- El **Bestiario** de la web arma la ficha de cada criatura en el servidor con
+  `Monster.fromPayload(applyMonsterTexts(…)).toStatBlock(locale)` (`monsterStatBlock` en `apps/web/lib/bestiary.ts`),
+  con el payload que devuelve `/bestiario/{id}`: en la página de la criatura y en el Route Handler que le da la ficha
+  a una fila del listado ([Páginas y rutas](../web/pages.md#bestiario-applangbestiary)).
+- La API guarda los 330 monstruos de la SRD 5.2.1 y las 2 criaturas de «Compendios» (la Farolera y el Cenizo, en
+  `seeds/monsters-compendios.json`) en la tabla `monsters` ([Base de datos](../database.md)), con los payloads
+  validados contra `monster.schema.json` (`build_monster_seed.py` y `tests/test_monsters.py`), y sus nombres y prosa
+  en español y portugués (`names` y `texts`). Los lee `/bestiario` ([Catálogo](../api/catalog.md#el-bestiario)).
 - En los tests, `Monster` se ejercita en `rules.test.ts`, `i18n.test.ts` y `srd-monsters.test.ts` (el seed entero,
   y el PDF con `SRD_MONSTERS`), y en el e2e del Bestiario (`apps/web/e2e/bestiary.spec.ts`).
 

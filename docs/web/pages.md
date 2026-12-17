@@ -28,8 +28,8 @@ Todas las páginas viven bajo `app/[lang]/`. Comparten el layout raíz (`app/[la
 | `arcana/dev/tome-tabs/page.tsx` | `/es/arcana/dev/tome-tabs` | `/en/arcana/dev/tome-tabs` | `/pt/arcana/dev/tome-tabs` | Dinámico (lee `?actual=`) | Desarrollo: las dos formas de `TomeTabs` |
 | `feats/page.tsx` | `/es/dotes` | `/en/feats` | `/pt/talentos` | Dinámico (lee la sesión y `searchParams`) | Tomo: buscador de dotes (SRD, comunidad, favoritas y propias) |
 | `spells/page.tsx` | `/es/conjuros` | `/en/spells` | `/pt/magias` | Redirige a `/arcana` con los mismos parámetros | — |
-| `bestiary/page.tsx` | `/es/bestiario` | `/en/bestiary` | `/pt/bestiario` | Estático | Tomo: la primera criatura (la Farolera) |
-| `bestiary/[creature]/page.tsx` | `/es/bestiario/cenizo` | `/en/bestiary/ashwalker` | `/pt/bestiario/cinzento` | Estático (`generateStaticParams`, `dynamicParams = false`) | Bestiario: las demás criaturas, una por página |
+| `bestiary/page.tsx` | `/es/bestiario` | `/en/bestiary` | `/pt/bestiario` | Dinámico (lee `searchParams`) | Tomo: el listado de las criaturas, con filtros |
+| `bestiary/[creature]/page.tsx` | `/es/bestiario/204-tarasca` | `/en/bestiary/204-tarrasque` | `/pt/bestiario/204-tarrasque` | Dinámico (lee la criatura de la API; redirige un slug equivocado y los links viejos) | Bestiario: una criatura, hoja sola o doble página |
 | `sheet/page.tsx` | `/es/hoja` | `/en/sheet` | `/pt/ficha` | Redirección | Lleva a Personajes |
 | `sheet/primitives/page.tsx` | `/es/hoja/primitivas` | `/en/sheet/primitives` | `/pt/ficha/primitivas` | Estático | Desarrollo: muestrario |
 | `sheet/dev/abilities/page.tsx` | `/es/hoja/dev/atributos` | `/en/sheet/dev/abilities` | `/pt/ficha/dev/atributos` | Estático | Desarrollo: atributos |
@@ -49,13 +49,14 @@ Server Component. Exporta `generateMetadata` (sin `title`, así se usa el títul
 | --- | --- |
 | Hero | Título "Compendios / Infinitos" (dos renglones en redonda, sin rótulo arriba), `Separator`, bajada y dos acciones: "Crear personaje" (link a `href(locale, "/characters")` + `?generar` / `?generate` / `?gerar`, abre el generador) y "Explorar los tomos" (ancla `#tomes`). A la derecha, la hoja de muestra (`SampleSheet`: un personaje ya escrito, con sus puntajes y su equipo) sobre la rosa de los vientos (`CompassRose`, SVG en línea) y las líneas topográficas `Waves` |
 | Los tomos (`#tomes`) | A la izquierda, `FeaturedTomeCard` con el tomo destacado (Personajes); a la derecha, `TomeIndex` con los demás (`TOMES` de `_compendium/tomes.tsx`) como el índice de un libro: ícono, nombre, línea de puntos y descripción, con toda la fila como link. El índice deja afuera al Herbolario (`rest` filtra `herbarium`): vive dentro de Arcana y no tiene entrada propia, así que quedan Forja, Arcana, Dotes y Bestiario. Cada tomo lleva su ilustración: las siluetas de `_compendium/tome-icons.tsx`, separadas de la lámina `public/los-tomos.svg` (ver [Layout y componentes](./layout-components.md#tome-iconstsx)). En pantallas angostas el índice baja debajo de la tarjeta |
-| Del bestiario | Dos fichas de muestra escritas en el diccionario (`home.lamplighter`, la Farolera, y `home.ashwalker`, el Cenizo) en dos columnas sobre la aguada: nombre y rasgos de un lado, descripción, nota y link del otro. Cada ficha lleva su lámina sin fondo (`public/farolera.webp`, `public/cenizo.webp`), más grande que la aguada para que se salga de ella: la Farolera va entre los rasgos y el texto y asoma por arriba (entre 861 y 1099px pasa a la derecha); el Cenizo va a la derecha, se sale por arriba y por la derecha y abajo calza en el borde. En el móvil la Farolera va después del texto y solo hunde los pies en las olas y el Cenizo no se sale, para no dar scroll horizontal. Los links van al Bestiario |
+| Del bestiario | Dos fichas de muestra escritas en el diccionario (`home.lamplighter`, la Farolera, y `home.ashwalker`, el Cenizo) en dos columnas sobre la aguada: nombre y rasgos de un lado, descripción, nota y link del otro. Cada ficha lleva su lámina sin fondo (`public/farolera.webp`, `public/cenizo.webp`), más grande que la aguada para que se salga de ella: la Farolera va entre los rasgos y el texto y asoma por arriba (entre 861 y 1099px pasa a la derecha); el Cenizo va a la derecha, se sale por arriba y por la derecha y abajo calza en el borde. En el móvil la Farolera va después del texto y solo hunde los pies en las olas y el Cenizo no se sale, para no dar scroll horizontal. Cada ficha lleva a la página de su criatura (`creaturePath(331, …)` y `creaturePath(332, …)`: `/es/bestiario/331-farolera`, `/es/bestiario/332-cenizo`); «Ver todas las criaturas», al listado |
 
 Componentes locales del archivo (no se exportan): `CompassRose` y `SampleSheet`. El piso de cada ficha es `Ground` (de `_compendium/decorations.tsx`): líneas topográficas generadas a partir de `seed`, `lines`, `amplitude`, `wavelength`, `perspective`, `flatten`, `dashEvery` y `dashes`; con los mismos valores sale siempre el mismo dibujo. La Farolera usa un camino ondulado (`seed={7}`) y el Cenizo un salar casi plano. Son decorativos y llevan `aria-hidden`.
 
 :::note Contenido de muestra
-Las dos criaturas de la portada son texto fijo del diccionario (`home.lamplighter`, `home.ashwalker`), aparte del de sus
-páginas del Bestiario (`bestiary.creatures`): todavía no hay datos de bestiario en la base.
+Las dos criaturas de la portada son texto fijo del diccionario (`home.lamplighter`, `home.ashwalker`), aparte del relato
+de sus páginas del Bestiario (`bestiary.creatures`). El nombre de cada una tiene que ser el de la base: con él se arma el
+slug del link, y uno distinto costaría una redirección.
 :::
 
 ## Personajes: `app/[lang]/characters/`
@@ -295,46 +296,76 @@ en `en`, lb y ft (`USES_METRIC` de `lib/forge.ts`). Las conversiones son las de 
 
 ## Bestiario: `app/[lang]/bestiary/`
 
-Una criatura por página, armada como la doble página de un manual abierto. El diseño es un port del lienzo de Design
-«Bestiario — Compendios Infinitos». Todo es estático: se genera en el build para los tres idiomas.
+El listado de las criaturas de la base (las 330 de la SRD y las 2 de «Compendios», la Farolera y el Cenizo) con
+filtros en la URL, y una página por criatura. Todo se arma al pedirlo, con la API sin sesión (`/bestiario`, ver
+[Catálogo](../api/catalog.md#el-bestiario)) a través de `lib/bestiary.ts`. El aspecto de libro sale del lienzo de
+Design «Bestiario — Compendios Infinitos».
 
 | Archivo | Rol |
 | --- | --- |
-| `page.tsx` | La portada del tomo es la página de la primera criatura (`CREATURE_IDS[0]`, la Farolera) |
-| `[creature]/page.tsx` | Las demás (`/es/bestiario/cenizo`). Segmento dinámico cerrado: `generateStaticParams` con las que existen y `dynamicParams = false`, así una criatura inexistente da 404. Va bajo un segmento estático, como pide [i18n](../i18n.md) |
-| `bestiary-page.tsx` | `BestiaryPage` y `bestiaryMetadata` (título con el nombre, descripción con el comienzo del relato) |
-| `creatures.tsx` | `CREATURE_IDS`, `CREATURES` (lámina, ícono y números de la ficha), `creaturePath` y `creatureStatBlock` |
-| `stat-block.tsx` | `StatBlock`: acomoda el bloque ya calculado, en dos columnas de CSS cuando hay ancho. Muestra el equipo y las acciones adicionales si hay, y parte en párrafos (`\n`) los rasgos y acciones largos, como los lanzamientos de conjuros |
+| `page.tsx` | El listado: `TomeHero`, el formulario, la cantidad, la tabla y el paginado de a 20. Una `pagina` más allá de la última redirige a la última; con la API caída, `ApiDownNotice` |
+| `bestiary-filters.tsx` | `BestiaryFilterForm`: un formulario GET (`role="search"`). Arriba, nombre, VD desde y hasta, tipo, tamaño y orden; el resto (subtipo, CA, PG, alineamiento, movimiento, sentidos, idiomas, daños, condiciones, salvaciones, pericias, fuente, legendaria, guarida) en «Más filtros», un `<details>` que arranca abierto si alguno está puesto |
+| `creature-table.tsx` | `CreatureTable`: una fila por criatura (VD, nombre, tipo, tamaño, CA, PG) con encabezados «VD n» cuando el orden es por VD. El `<summary>` de cada fila lleva una frase entera como `aria-label` |
+| `creature-row.tsx` | `CreatureRow` (cliente): el `<details>` de una fila. Al abrirse por primera vez pide la ficha a `/api/bestiary/{id}` |
+| `stat-block.tsx` | `StatBlock`: acomoda el bloque ya calculado, en dos columnas de CSS cuando hay ancho. Muestra el equipo y las acciones adicionales si hay, y parte en párrafos (`\n`) los rasgos y acciones largos. `head={false}` saca la cabecera (nombre y línea). De `@repo/rules` importa solo tipos: también corre en el navegador |
+| `[creature]/page.tsx` | La página de una criatura: `/es/bestiario/204-tarasca` |
+| `creature-sheet.tsx` | `CreatureSheet`: la hoja sola de las criaturas sin relato |
+| `creature-spread.tsx` | `CreatureSpread`: la doble página de las que tienen relato |
+| `creatures.tsx` | `CREATURE_LORE` (la lámina y la clave del relato de 331 y 332) y `LEGACY_CREATURE_SEGMENTS` |
+| `app/api/bestiary/[id]/route.ts` | La ficha de una fila, ya calculada, para el navegador |
 
-La página tiene tres partes:
+### El listado
 
-- **Cabecera:** `TomeHero` con el índice de criaturas abajo (`TomeTabs` en fila): ícono, nombre y «Espíritu menor ·
-  VD 1».
-- **La doble página** (`Card` rasgada, `.ci-spread`): a la izquierda, quién es (nombre, bajada, hábitat y tesoro,
-  relato, la lámina, la primera tabla de tirada y una cita); a la derecha, cómo se juega (encuentro, la segunda tabla
-  y la ficha). El pliegue del medio son las líneas topográficas `Waves` en vertical. Cada criatura ocupa dos folios
-  (la primera, el 1 y el 2). Si la lámina es apaisada, va arriba del relato. Debajo de 1100px las dos páginas van una
-  debajo de la otra.
-- **Paginado:** «Página anterior» y «Página siguiente», con el nombre de la criatura.
+Los filtros viven en la URL con los mismos nombres que en la API (`?tipo=dragon&vd_min=17`), así un listado filtrado
+se comparte con un link. `parseBestiaryFilters` se queda con los valores válidos (las tablas de `@repo/rules` que usa
+también la API) e ignora el resto: una URL editada a mano muestra el listado sin ese filtro, no un error. Dentro de un
+filtro los valores se suman; entre filtros, se cruzan. Sin resultados, la página lo dice y el link «Limpiar» del
+formulario vuelve al listado entero.
 
-Cada criatura tiene dos mitades. En `creatures.tsx`, lo que no depende del idioma: la lámina (en `public/`, con fondo
-transparente), el ícono del índice y los números de la ficha (tamaño, tipo, VD, CA, dados de golpe, puntuaciones,
-proficiencies, saving throws, velocidades, sentidos y la regla de cada acción). En el diccionario
-(`bestiary.creatures[id]`), todo el texto: nombre, relato, tablas, encuentro, cita y los nombres y descripciones de
-rasgos y acciones. `creatureStatBlock` junta las dos y le pide la ficha a `Monster.toStatBlock`
-([Monstruos y criaturas](../packages/rules-monsters.md)): modificadores, saving throws, PG, bonificadores de ataque y
-CD se calculan; ningún número derivado se escribe a mano.
+### La ficha al abrir una fila
 
-`creatureStatBlock` hace fallar el build si un idioma trae una acción de más o de menos (se emparejan por posición con
-las reglas) o un alcance de más de 30 caracteres (`Monster` lo cortaría sin avisar).
+Cada fila es un `<details>`: sin JavaScript se abre igual y muestra el link «Ver página completa». Con JavaScript,
+`CreatureRow` pide la ficha al Route Handler `/api/bestiary/{id}?lang=es`, que lee la criatura de la API, arma la ficha
+con `monsterStatBlock` (`@repo/rules`, en el servidor) y devuelve el bloque ya resuelto. Así el motor de reglas no
+entra al bundle del cliente. Las respuestas de las criaturas de la SRD y de «Compendios» llevan
+`Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400`; un id inválido o inexistente da 404 y la API caída,
+502. En el navegador, cada ficha pedida queda en memoria: cerrar y volver a abrir la fila no pide nada. Si falla, la fila
+muestra el error y «Reintentar».
 
-:::note Contenido de muestra
-Las dos criaturas (la Farolera y el Cenizo) y sus números son de muestra, escritos a mano.
-:::
+### La página de una criatura
 
-Tests e2e (`e2e/bestiary.spec.ts`): la portada abre en la primera criatura, el paginado y el índice llevan a la
-siguiente en su URL traducida, la ruta canónica redirige, en inglés las distancias van en pies y una criatura
-inexistente da 404.
+El segmento es `<id>-<slug>` (`creatureSegment` de `@repo/i18n`): solo el id decide la criatura y el slug es su nombre
+en el idioma de la página: `204-tarasca` en `es`, `204-tarrasque` en `en`. La página se arma al pedirla:
+
+- un slug que no es el de ese idioma (`/en/bestiary/204-tarasca`, `/es/bestiario/204`) redirige (308) al correcto;
+- los links de antes del listado (`/es/bestiario/cenizo`, `/en/bestiary/ashwalker`, `/pt/bestiario/cinzento`)
+  redirigen (308) a la criatura 332 (`LEGACY_CREATURE_SEGMENTS`);
+- un id que no existe, o un segmento sin id (`/es/bestiario/farolera`), da 404;
+- con la API caída, `ApiDownNotice`.
+
+La metadata lleva el nombre («Tarasca — Bestiario»), el primer párrafo del relato o la línea y el VD como descripción,
+y los `hreflang` armados con `names`: cada idioma apunta a su propio slug, no a una URL que redirigiría. El selector de
+idioma de la cabecera, en cambio, arma el link desde la ruta: en `/es/bestiario/204-tarasca` lleva a
+`/en/bestiary/204-tarasca`, que redirige una vez a `204-tarrasque`.
+
+Arriba va `TomeHero` y un link «← Bestiario» al listado. Debajo, una de dos:
+
+- **Hoja sola** (`CreatureSheet`), para las criaturas sin relato: el nombre, la línea («Grande aberración, legal malvado») y
+  la ficha sin su cabecera, en el mismo papel que la doble página (`Card` rasgada, `.ci-spread__page`), centrada.
+- **Doble página** (`CreatureSpread`), para las que están en `CREATURE_LORE`: a la izquierda, quién es (nombre,
+  bajada, hábitat y tesoro, relato, la lámina, la primera tabla de tirada y una cita); a la derecha, cómo se juega
+  (encuentro, la segunda tabla y la ficha). El pliegue del medio son las líneas topográficas `Waves` en vertical. Cada
+  criatura ocupa dos folios, en el orden de sus ids (la Farolera, el 1 y el 2). Si la lámina es apaisada, va arriba del
+  relato. Debajo de 1100px las dos páginas van una debajo de la otra.
+
+El nombre y la ficha de las dos criaturas con relato salen de la base, como los de cualquier otra. El relato (bajada,
+hábitat, tesoro, párrafos, tablas, encuentro y cita) sigue en el diccionario (`bestiary.creatures.lamplighter` y
+`.ashwalker`), y la lámina, en `public/`.
+
+Tests e2e (`e2e/bestiary.spec.ts`, con la API local y el seed cargado): el listado y sus filtros, los parámetros
+inválidos, la página fuera de rango, la fila sin JavaScript, la ficha al abrir una fila (dos abiertas, sin pedirla dos
+veces, «Reintentar»), la caché del Route Handler, la hoja sola, la doble página, las redirecciones de slug y de los
+links viejos, el 404, los links de la portada y los `hreflang`.
 
 ## La hoja: `app/[lang]/sheet/`
 

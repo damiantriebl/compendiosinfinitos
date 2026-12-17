@@ -104,3 +104,55 @@ test("the stat block route is cached for SRD creatures", async ({ request }) => 
   expect((await request.get("/api/bestiary/9999999?lang=es")).status()).toBe(404);
   expect((await request.get("/api/bestiary/abc")).status()).toBe(404);
 });
+
+// ── La página de cada criatura ───────────────────────────────
+
+test("an SRD creature has a single sheet with the book look", async ({ page }) => {
+  await page.goto("/es/bestiario/204-tarasca");
+  await expect(page.getByRole("heading", { level: 2, name: "Tarasca" })).toBeVisible();
+  // El nombre y la línea van una vez, arriba de la hoja: la ficha no los repite debajo.
+  await expect(page.getByRole("heading", { name: "Tarasca" })).toHaveCount(1);
+  await expect(page.getByRole("region", { name: "Ficha de Tarasca" })).toContainText("PG 697");
+  await expect(page.locator(".ci-spread__page")).toHaveCount(1);
+  await expect(page.getByRole("link", { name: "Bestiario" }).first()).toHaveAttribute("href", "/es/bestiario");
+});
+
+test("the Lamplighter keeps her double page, with numbers from the database", async ({ page }) => {
+  await page.goto("/es/bestiario/331-farolera");
+  await expect(page.locator(".ci-spread__page")).toHaveCount(2);
+  const block = page.getByRole("region", { name: "Ficha de Farolera" });
+  await expect(block).toContainText("PG 27 (6d8)");
+  await expect(block).toContainText("Tirada de salvación de Sabiduría: CD 13, una criatura a 18 m o menos.");
+});
+
+test("a wrong slug redirects to the right one", async ({ page }) => {
+  await page.goto("/en/bestiary/204-tarasca");
+  await expect(page).toHaveURL(/\/en\/bestiary\/204-tarrasque$/);
+  await page.goto("/es/bestiario/204");
+  await expect(page).toHaveURL(/\/es\/bestiario\/204-tarasca$/);
+});
+
+test("old links still reach their creature", async ({ page }) => {
+  await page.goto("/es/bestiario/cenizo");
+  await expect(page).toHaveURL(/\/es\/bestiario\/332-cenizo$/);
+  await page.goto("/en/bestiary/ashwalker");
+  await expect(page.getByRole("region", { name: "Ashwalker stat block" })).toContainText("Speed 40 ft., Burrow 20 ft.");
+});
+
+test("an unknown creature is a 404", async ({ page }) => {
+  expect((await page.goto("/es/bestiario/9999-nadie"))?.status()).toBe(404);
+  expect((await page.goto("/es/bestiario/farolera"))?.status()).toBe(404);
+  // Un segmento que es una propiedad de `Object.prototype` no tiene que leerse como un link viejo.
+  expect((await page.goto("/es/bestiario/constructor"))?.status()).toBe(404);
+});
+
+test("the home page links to each creature's page", async ({ page }) => {
+  await page.goto("/es");
+  await expect(page.locator('a[href="/es/bestiario/331-farolera"]').first()).toBeVisible();
+  await expect(page.locator('a[href="/es/bestiario/332-cenizo"]').first()).toBeVisible();
+});
+
+test("creature pages point hreflang at each locale's slug", async ({ page }) => {
+  await page.goto("/es/bestiario/204-tarasca");
+  await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute("href", /\/en\/bestiary\/204-tarrasque$/);
+});
