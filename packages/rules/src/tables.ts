@@ -6,6 +6,19 @@ const t = (es: string, en: string, pt: string): Localized => ({ es, en, pt });
 /** El mismo texto en los tres idiomas (homebrew, nombres propios). */
 export const sameInAllLocales = (text: string): Localized => ({ es: text, en: text, pt: text });
 
+/** Género gramatical en los idiomas que lo tienen (español y portugués). */
+export type GrammaticalGender = "m" | "f";
+/** La forma femenina de un adjetivo en los idiomas que tienen género: «Diminuta», «Miúda». */
+export type Feminine = { readonly es: string; readonly pt: string };
+const fem = (es: string, pt: string): Feminine => ({ es, pt });
+/** Género de un sustantivo en español y en portugués («Fada» es femenino y «Feérico», masculino). */
+const gender = (es: GrammaticalGender, pt: GrammaticalGender) => ({ es, pt }) as const;
+
+/** El nombre en el idioma pedido; en español y portugués, la forma femenina si el género es femenino. */
+export function inGender(entry: { readonly name: Localized; readonly feminine: Feminine }, g: GrammaticalGender, locale: Locale): string {
+  return g === "f" && locale !== "en" ? entry.feminine[locale] : entry.name[locale];
+}
+
 export const ABILITIES = ["STR", "DEX", "CON", "INT", "WIS", "CHA"] as const;
 export type Ability = (typeof ABILITIES)[number];
 
@@ -43,32 +56,36 @@ export const SKILLS = {
 export type Skill = keyof typeof SKILLS;
 export const SKILL_LIST = Object.keys(SKILLS) as Skill[];
 
+/**
+ * Alineamientos. `feminine` es la forma que concuerda con un tipo de criatura femenino en la línea del bloque
+ * («Aberración grande, legal malvada»); la hoja de personaje usa siempre `name`.
+ */
 export const ALIGNMENTS = {
-  LG: { name: t("Legal bueno", "Lawful Good", "Leal e Bom") },
-  NG: { name: t("Neutral bueno", "Neutral Good", "Neutro e Bom") },
-  CG: { name: t("Caótico bueno", "Chaotic Good", "Caótico e Bom") },
-  LN: { name: t("Legal neutral", "Lawful Neutral", "Leal e Neutro") },
-  N: { name: t("Neutral", "Neutral", "Neutro") },
-  CN: { name: t("Caótico neutral", "Chaotic Neutral", "Caótico e Neutro") },
-  LE: { name: t("Legal malvado", "Lawful Evil", "Leal e Mau") },
-  NE: { name: t("Neutral malvado", "Neutral Evil", "Neutro e Mau") },
-  CE: { name: t("Caótico malvado", "Chaotic Evil", "Caótico e Mau") },
-  U: { name: t("Sin alineamiento", "Unaligned", "Sem tendência") },
-} as const satisfies Record<string, { name: Localized }>;
+  LG: { name: t("Legal bueno", "Lawful Good", "Leal e Bom"), feminine: fem("Legal buena", "Leal e Boa") },
+  NG: { name: t("Neutral bueno", "Neutral Good", "Neutro e Bom"), feminine: fem("Neutral buena", "Neutra e Boa") },
+  CG: { name: t("Caótico bueno", "Chaotic Good", "Caótico e Bom"), feminine: fem("Caótica buena", "Caótica e Boa") },
+  LN: { name: t("Legal neutral", "Lawful Neutral", "Leal e Neutro"), feminine: fem("Legal neutral", "Leal e Neutra") },
+  N: { name: t("Neutral", "Neutral", "Neutro"), feminine: fem("Neutral", "Neutra") },
+  CN: { name: t("Caótico neutral", "Chaotic Neutral", "Caótico e Neutro"), feminine: fem("Caótica neutral", "Caótica e Neutra") },
+  LE: { name: t("Legal malvado", "Lawful Evil", "Leal e Mau"), feminine: fem("Legal malvada", "Leal e Má") },
+  NE: { name: t("Neutral malvado", "Neutral Evil", "Neutro e Mau"), feminine: fem("Neutral malvada", "Neutra e Má") },
+  CE: { name: t("Caótico malvado", "Chaotic Evil", "Caótico e Mau"), feminine: fem("Caótica malvada", "Caótica e Má") },
+  U: { name: t("Sin alineamiento", "Unaligned", "Sem tendência"), feminine: fem("Sin alineamiento", "Sem tendência") },
+} as const satisfies Record<string, { name: Localized; feminine: Feminine }>;
 export type Alignment = keyof typeof ALIGNMENTS;
 
 /**
- * Tamaño → nombre, abreviatura de la hoja por idioma y dado de golpe de las criaturas de ese tamaño.
- * En inglés la abreviatura coincide con el id.
+ * Tamaño → nombre, forma femenina (para la línea del bloque: «Bestia diminuta»), abreviatura de la hoja por idioma
+ * y dado de golpe de las criaturas de ese tamaño. En inglés la abreviatura coincide con el id.
  */
 export const SIZES = {
-  T: { name: t("Diminuto", "Tiny", "Miúdo"), abbr: t("D", "T", "Mi"), hitDie: 4 },
-  S: { name: t("Pequeño", "Small", "Pequeno"), abbr: t("P", "S", "P"), hitDie: 6 },
-  M: { name: t("Mediano", "Medium", "Médio"), abbr: t("M", "M", "M"), hitDie: 8 },
-  L: { name: t("Grande", "Large", "Grande"), abbr: t("G", "L", "G"), hitDie: 10 },
-  H: { name: t("Enorme", "Huge", "Enorme"), abbr: t("E", "H", "E"), hitDie: 12 },
-  G: { name: t("Gargantuesco", "Gargantuan", "Imenso"), abbr: t("Ga", "G", "Im"), hitDie: 20 },
-} as const satisfies Record<string, { name: Localized; abbr: Localized; hitDie: number }>;
+  T: { name: t("Diminuto", "Tiny", "Miúdo"), feminine: fem("Diminuta", "Miúda"), abbr: t("D", "T", "Mi"), hitDie: 4 },
+  S: { name: t("Pequeño", "Small", "Pequeno"), feminine: fem("Pequeña", "Pequena"), abbr: t("P", "S", "P"), hitDie: 6 },
+  M: { name: t("Mediano", "Medium", "Médio"), feminine: fem("Mediana", "Média"), abbr: t("M", "M", "M"), hitDie: 8 },
+  L: { name: t("Grande", "Large", "Grande"), feminine: fem("Grande", "Grande"), abbr: t("G", "L", "G"), hitDie: 10 },
+  H: { name: t("Enorme", "Huge", "Enorme"), feminine: fem("Enorme", "Enorme"), abbr: t("E", "H", "E"), hitDie: 12 },
+  G: { name: t("Gargantuesco", "Gargantuan", "Imenso"), feminine: fem("Gargantuesca", "Imensa"), abbr: t("Ga", "G", "Im"), hitDie: 20 },
+} as const satisfies Record<string, { name: Localized; feminine: Feminine; abbr: Localized; hitDie: number }>;
 export type Size = keyof typeof SIZES;
 
 export const DAMAGE_TYPES = {
@@ -340,23 +357,27 @@ export type SpeciesId = keyof typeof SPECIES;
 /** Para especies fuera de tabla (homebrew): se conserva el texto como nombre y se usan estos valores. */
 export const GENERIC_SPECIES: Omit<SpeciesData, "name"> = { size: "M", speed: 9, traits: sameInAllLocales("") };
 
-/** Tipos de criatura de la SRD 2024. Un tipo fuera de tabla (homebrew) viaja como texto y se muestra tal cual. */
+/**
+ * Tipos de criatura de la SRD 2024, con su género en español y portugués: el tamaño y el alineamiento de la línea
+ * del bloque concuerdan con él. Un tipo fuera de tabla (homebrew) viaja como texto, se muestra tal cual y va en
+ * masculino.
+ */
 export const CREATURE_TYPES = {
-  aberration: { name: t("Aberración", "Aberration", "Aberração") },
-  beast: { name: t("Bestia", "Beast", "Fera") },
-  celestial: { name: t("Celestial", "Celestial", "Celestial") },
-  construct: { name: t("Constructo", "Construct", "Constructo") },
-  dragon: { name: t("Dragón", "Dragon", "Dragão") },
-  elemental: { name: t("Elemental", "Elemental", "Elemental") },
-  fey: { name: t("Feérico", "Fey", "Fada") },
-  fiend: { name: t("Infernal", "Fiend", "Corruptor") },
-  giant: { name: t("Gigante", "Giant", "Gigante") },
-  humanoid: { name: t("Humanoide", "Humanoid", "Humanoide") },
-  monstrosity: { name: t("Monstruosidad", "Monstrosity", "Monstruosidade") },
-  ooze: { name: t("Cieno", "Ooze", "Limo") },
-  plant: { name: t("Planta", "Plant", "Planta") },
-  undead: { name: t("Muerto viviente", "Undead", "Morto-vivo") },
-} as const satisfies Record<string, { name: Localized }>;
+  aberration: { name: t("Aberración", "Aberration", "Aberração"), gender: gender("f", "f") },
+  beast: { name: t("Bestia", "Beast", "Fera"), gender: gender("f", "f") },
+  celestial: { name: t("Celestial", "Celestial", "Celestial"), gender: gender("m", "m") },
+  construct: { name: t("Constructo", "Construct", "Constructo"), gender: gender("m", "m") },
+  dragon: { name: t("Dragón", "Dragon", "Dragão"), gender: gender("m", "m") },
+  elemental: { name: t("Elemental", "Elemental", "Elemental"), gender: gender("m", "m") },
+  fey: { name: t("Feérico", "Fey", "Fada"), gender: gender("m", "f") },
+  fiend: { name: t("Infernal", "Fiend", "Corruptor"), gender: gender("m", "m") },
+  giant: { name: t("Gigante", "Giant", "Gigante"), gender: gender("m", "m") },
+  humanoid: { name: t("Humanoide", "Humanoid", "Humanoide"), gender: gender("m", "m") },
+  monstrosity: { name: t("Monstruosidad", "Monstrosity", "Monstruosidade"), gender: gender("f", "f") },
+  ooze: { name: t("Cieno", "Ooze", "Limo"), gender: gender("m", "m") },
+  plant: { name: t("Planta", "Plant", "Planta"), gender: gender("f", "f") },
+  undead: { name: t("Muerto viviente", "Undead", "Morto-vivo"), gender: gender("m", "m") },
+} as const satisfies Record<string, { name: Localized; gender: { readonly es: GrammaticalGender; readonly pt: GrammaticalGender } }>;
 export type CreatureTypeId = keyof typeof CREATURE_TYPES;
 
 /** Condiciones. En español, los nombres de la SRD 5.1; en portugués, traducción propia. */

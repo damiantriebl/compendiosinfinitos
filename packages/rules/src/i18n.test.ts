@@ -3,7 +3,7 @@ import { LOCALES } from "@repo/i18n";
 import { describe, expect, it } from "vitest";
 import { Character, type CharacterPayload } from "./character";
 import { formatDistance, metersToFeet } from "./format";
-import { Monster, type MonsterPayload } from "./monster";
+import { creatureKind, Monster, type MonsterPayload } from "./monster";
 import { findId, readAbility, readAlignment, readSize, readSkill } from "./normalize";
 import { CLASSES, SPECIES, WEAPONS } from "./tables";
 
@@ -127,7 +127,7 @@ describe("i18n: monster stat block", () => {
   it("Spanish (default)", () => {
     const b = monster.toStatBlock();
     expect(monster.toStatBlock("es")).toEqual(b);
-    expect(b.line).toBe("Grande monstruosidad, neutral");
+    expect(b.line).toBe("Monstruosidad grande, neutral");
     expect(b.speed).toBe("12 m, excavar 6 m");
     expect(b.senses).toBe("Sentido sísmico 18 m; Percepción pasiva 15");
     expect(b.actions.map((a) => a.text)).toEqual([
@@ -153,7 +153,7 @@ describe("i18n: monster stat block", () => {
 
   it("Portuguese: Brazilian wording and meters", () => {
     const b = monster.toStatBlock("pt");
-    expect(b.line).toBe("Grande monstruosidade, neutro");
+    expect(b.line).toBe("Monstruosidade grande, neutra");
     expect(b.speed).toBe("12 m, escavação 6 m");
     expect(b.senses).toBe("Sentido Sísmico 18 m; Percepção Passiva 15");
     expect(b.skills).toBe("Furtividade +4, Percepção +5");
@@ -243,9 +243,9 @@ describe("creature types", () => {
       expect(Monster.fromPayload({ ...base, type }).toJSON().type).toBe("undead");
     }
     const m = Monster.fromPayload({ ...base, type: "undead", tag: "sombra" });
-    expect(m.toStatBlock("es").line).toBe("Mediano muerto viviente (sombra), sin alineamiento");
+    expect(m.toStatBlock("es").line).toBe("Muerto viviente mediano (sombra), sin alineamiento");
     expect(m.toStatBlock("en").line).toBe("Medium Undead (sombra), Unaligned");
-    expect(m.toStatBlock("pt").line).toMatch(/^Médio morto-vivo \(sombra\), /);
+    expect(m.toStatBlock("pt").line).toMatch(/^Morto-vivo médio \(sombra\), /);
     expect(m.toJSON().tag).toBe("sombra");
   });
 
@@ -257,3 +257,48 @@ describe("creature types", () => {
   });
 });
 
+describe("stat block line agreement", () => {
+  const base = {
+    name: "Criatura", size: "M", type: "beast", cr: "1", ac: 12, hd: 3,
+    abilities: { STR: 10, DEX: 10, CON: 10, INT: 10, WIS: 10, CHA: 10 },
+  } as const;
+  // Tamaño, tipo y alineamiento llegan como texto, igual que en un payload leído de JSON.
+  const line = (payload: Record<string, string>, locale: "es" | "en" | "pt") =>
+    Monster.fromPayload({ ...base, ...payload }).toStatBlock(locale).line;
+
+  it.each([
+    ["aberration", "L", "LE", "Aberración grande, legal malvada", "Aberração grande, leal e má"],
+    ["beast", "T", "U", "Bestia diminuta, sin alineamiento", "Fera miúda, sem tendência"],
+    ["monstrosity", "G", "CE", "Monstruosidad gargantuesca, caótica malvada", "Monstruosidade imensa, caótica e má"],
+    ["plant", "M", "NG", "Planta mediana, neutral buena", "Planta média, neutra e boa"],
+    ["fey", "S", "CG", "Feérico pequeño, caótico bueno", "Fada pequena, caótica e boa"],
+    ["dragon", "H", "LN", "Dragón enorme, legal neutral", "Dragão enorme, leal e neutro"],
+  ])("%s %s %s: type first, size and alignment agree", (type, size, align, es, pt) => {
+    expect(line({ type, size, align }, "es")).toBe(es);
+    expect(line({ type, size, align }, "pt")).toBe(pt);
+  });
+
+  it("feminine type with an alternate size", () => {
+    const payload = { type: "monstrosity", size: "M", size_alt: "S", align: "N" };
+    expect(line(payload, "es")).toBe("Monstruosidad mediana o pequeña, neutral");
+    expect(line(payload, "pt")).toBe("Monstruosidade média ou pequena, neutra");
+    expect(line(payload, "en")).toBe("Medium or Small Monstrosity, Neutral");
+  });
+
+  it("homebrew type: capitalized and masculine", () => {
+    const payload = { type: "engendro de tinta", align: "LE" };
+    expect(line(payload, "es")).toBe("Engendro de tinta mediano, legal malvado");
+    expect(line(payload, "pt")).toBe("Engendro de tinta médio, leal e mau");
+  });
+
+  it("the tag goes in lowercase after the size", () => {
+    expect(line({ type: "monstrosity", size: "G", tag: "Titán" }, "es")).toBe("Monstruosidad gargantuesca (titán), sin alineamiento");
+    expect(line({ type: "monstrosity", size: "G", tag: "Titan" }, "en")).toBe("Gargantuan Monstrosity (Titan), Unaligned");
+  });
+
+  it("creatureKind keeps unknown ids as text", () => {
+    expect(creatureKind({ type: "undead", size: "X" }, "es")).toEqual({ text: "Muerto viviente X", gender: "m" });
+    expect(creatureKind({ type: "aberration", size: "L" }, "es")).toEqual({ text: "Aberración grande", gender: "f" });
+    expect(creatureKind({ type: "aberration", size: "L", tag: "Titan" }, "en")).toEqual({ text: "Large Aberration (Titan)", gender: "m" });
+  });
+});

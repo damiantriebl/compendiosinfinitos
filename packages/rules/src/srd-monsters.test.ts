@@ -55,7 +55,7 @@ describe("SRD monsters seed", () => {
 
   it("translates the computed parts and keeps the SRD prose", () => {
     const aboleth = block("Aboleth", "es");
-    expect(aboleth.line).toBe("Grande aberración, legal malvado");
+    expect(aboleth.line).toBe("Aberración grande, legal malvada");
     expect(aboleth.speed).toBe("3 m, nadar 12 m");
     expect(aboleth.actions[1]!.text).toMatch(/^Ataque cuerpo a cuerpo: \+9, alcance 4,5 m\. Impacto: 12 \(2d6 \+ 5\) de daño contundente\. If the target/);
     // Daños y condiciones de la tabla, traducidos (en el orden de la SRD inglesa).
@@ -66,7 +66,7 @@ describe("SRD monsters seed", () => {
 
   it("swarms, double sizes, hover, alternate speeds and sense notes", () => {
     expect(block("Swarm of Bats").line).toBe("Large Swarm of Tiny Beasts, Unaligned");
-    expect(block("Swarm of Bats", "es").line).toBe("Grande enjambre de bestias de tamaño diminuto, sin alineamiento");
+    expect(block("Swarm of Bats", "es").line).toBe("Enjambre grande de bestias diminutas, sin alineamiento");
     expect(block("Mage").line).toBe("Medium or Small Humanoid (Wizard), Neutral");
     expect(block("Air Elemental").speed).toBe("10 ft., Fly 90 ft. (hover)");
     expect(block("Werewolf").speed).toBe("30 ft., 40 ft. (wolf form only)");
@@ -89,6 +89,15 @@ const translated = (row: SeedRow, locale: "es" | "pt") =>
 
 describe("SRD monsters translated", () => {
   const aboleth = byName.get("Aboleth")!;
+
+  it("puts the type first in the line and agrees in gender", () => {
+    const line = (name: string, locale: "es" | "pt") => translated(byName.get(name)!, locale).toStatBlock(locale).line;
+    expect(line("Swarm of Crawling Claws", "es")).toBe("Enjambre mediano de muertos vivientes diminutos, neutral malvado");
+    expect(line("Swarm of Crawling Claws", "pt")).toBe("Enxame médio de mortos-vivos miúdos, neutro e mau");
+    expect(line("Tarrasque", "es")).toBe("Monstruosidad gargantuesca (titán), sin alineamiento");
+    expect(line("Tarrasque", "pt")).toBe("Monstruosidade imensa (titã), sem tendência");
+    expect(line("Mage", "es")).toBe("Humanoide mediano o pequeño (mago), neutral");
+  });
 
   it.each(["es", "pt"] as const)("every monster has %s texts and reads without warnings", (locale) => {
     for (const row of seed) {
