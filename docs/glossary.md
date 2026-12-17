@@ -497,7 +497,8 @@ Lo que los once lotes resolvieron distinto y quedó unificado:
 - **Daño:** los tipos que son sustantivos llevan «de» («de daño de fuego», «de dano de fogo»), igual que el motor.
 - **Nombres:** en español con mayúscula solo en la primera palabra («Dragón de oro adulto»); en portugués, en cada
   palabra salvo «de», «da», «do», «das», «dos» y «e» («Dragão de Ouro Adulto»). Si la criatura existía en la SRD 5.1
-  en español, su nombre de ahí («Manto», «Lacero», «Aparición»).
+  en español, su nombre de ahí («Manto», «Lacero», «Aparición»), más la palabra que le sume la 2024 («Centinela
+  azer», «Espada voladora animada», «Sacerdote acólito»).
 
 ## Términos de la app
 

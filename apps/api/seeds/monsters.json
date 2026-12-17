@@ -482,7 +482,7 @@
   "id": 4,
   "names": {
    "en": "Animated Flying Sword",
-   "es": "Espada voladora",
+   "es": "Espada voladora animada",
    "pt": "Espada Voadora Animada"
   },
   "texts": {
@@ -562,7 +562,7 @@
   "id": 5,
   "names": {
    "en": "Animated Rug of Smothering",
-   "es": "Alfombra asfixiante",
+   "es": "Alfombra asfixiante animada",
    "pt": "Tapete Sufocante Animado"
   },
   "texts": {
@@ -1113,7 +1113,7 @@
   "id": 11,
   "names": {
    "en": "Azer Sentinel",
-   "es": "Azer",
+   "es": "Centinela azer",
    "pt": "Sentinela Azer"
   },
   "texts": {
@@ -23225,8 +23225,8 @@
   "id": 162,
   "names": {
    "en": "Priest Acolyte",
-   "es": "Acólito",
-   "pt": "Acólito"
+   "es": "Sacerdote acólito",
+   "pt": "Sacerdote Acólito"
   },
   "texts": {
    "es": {

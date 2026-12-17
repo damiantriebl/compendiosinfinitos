@@ -221,7 +221,7 @@
   "_en": "Animated Flying Sword",
   "_source_hash": "184ccbbd3496452ad4c134bddd640befdebed787b473783d22342969af2e6b57",
   "names": {
-   "es": "Espada voladora",
+   "es": "Espada voladora animada",
    "pt": "Espada Voadora Animada"
   },
   "es": {
@@ -243,7 +243,7 @@
   "_en": "Animated Rug of Smothering",
   "_source_hash": "29e8e65262484e5519eb01d5b2e04e3b229d33a4cb40e38a6163d3dc6d044200",
   "names": {
-   "es": "Alfombra asfixiante",
+   "es": "Alfombra asfixiante animada",
    "pt": "Tapete Sufocante Animado"
   },
   "es": {
@@ -469,7 +469,7 @@
   "_en": "Azer Sentinel",
   "_source_hash": "f2a85232b5ac4d3de412b31427550f120a3d514fbfc4180df8fc7042e483fe62",
   "names": {
-   "es": "Azer",
+   "es": "Centinela azer",
    "pt": "Sentinela Azer"
   },
   "es": {
