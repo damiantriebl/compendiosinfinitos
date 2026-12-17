@@ -48,7 +48,11 @@ def seed_catalog(session: Session) -> dict[str, int]:
     _upsert(session, ForgeItem, forge)
     monsters = _load("monsters.json")
     _upsert(session, Monster, [{**m, **monster_columns(m["payload"])} for m in monsters])
+    # Las criaturas propias (escritas a mano, ids reservados). Van en su propio upsert: `_upsert` arma las columnas a
+    # actualizar desde la primera fila, y las de la SRD no traen `source`.
+    compendios = _load("monsters-compendios.json")
+    _upsert(session, Monster, [{**m, **monster_columns(m["payload"])} for m in compendios])
     return {
         "spells": len(spells), "spell_classes": len(links), "feats": len(feats), "herbs": len(herbs), "forge": len(forge),
-        "monsters": len(monsters),
+        "monsters": len(monsters), "monsters_compendios": len(compendios),
     }

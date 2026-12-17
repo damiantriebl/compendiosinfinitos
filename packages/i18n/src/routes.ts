@@ -33,8 +33,6 @@ export const SEGMENTS = {
   arcana: { es: "arcana", en: "arcana", pt: "arcana" },
   feats: { es: "dotes", en: "feats", pt: "talentos" },
   bestiary: { es: "bestiario", en: "bestiary", pt: "bestiario" },
-  // Las criaturas del Bestiario después de la primera, que es la portada del tomo: `/bestiary/ashwalker`.
-  ashwalker: { es: "cenizo", en: "ashwalker", pt: "cinzento" },
   library: { es: "biblioteca", en: "library", pt: "biblioteca" },
   spells: { es: "conjuros", en: "spells", pt: "magias" },
   shared: { es: "compartido", en: "shared", pt: "compartilhado" },
@@ -88,14 +86,20 @@ const TO_CANONICAL: Record<Locale, Map<string, string>> = Object.fromEntries(
 const mapSegments = (path: string, fn: (segment: string) => string) =>
   path.split("/").map((s) => (s ? fn(decodeURIComponent(s)) : s)).join("/");
 
+/**
+ * El valor de `key` solo si es una clave propia del mapa. Un segmento de la URL puede llamarse `constructor` o
+ * `__proto__`: leerlo directo de un objeto literal devolvería algo del prototipo (y el proxy redirigiría en bucle).
+ */
+const own = <T>(map: Readonly<Record<string, T>>, key: string): T | undefined => (Object.hasOwn(map, key) ? map[key] : undefined);
+
 /** Ruta canónica (sin prefijo de idioma) → ruta pública traducida, sin prefijo. `/characters` → `/personajes`. */
 export function localizePath(canonicalPath: string, locale: Locale): string {
-  return mapSegments(canonicalPath, (s) => (SEGMENTS as Record<string, Localized>)[s]?.[locale] ?? s);
+  return mapSegments(canonicalPath, (s) => own<Localized>(SEGMENTS, s)?.[locale] ?? s);
 }
 
 /** Ruta pública traducida (sin prefijo) → ruta canónica. `/personagens` (pt) → `/characters`. */
 export function canonicalizePath(localizedPath: string, locale: Locale): string {
-  return mapSegments(localizedPath, (s) => TO_CANONICAL[locale].get(s) ?? LEGACY_SEGMENTS[s] ?? s);
+  return mapSegments(localizedPath, (s) => TO_CANONICAL[locale].get(s) ?? own(LEGACY_SEGMENTS, s) ?? s);
 }
 
 /** Ruta pública completa, con prefijo: `href("es", "/characters")` → `/es/personajes`. */
@@ -119,4 +123,30 @@ export function parsePath(pathname: string): { locale: Locale; canonical: string
   if (!locale) return undefined;
   const localized = `/${rest.join("/")}`;
   return { locale, canonical: canonicalizePath(localized, locale), localized };
+}
+
+/**
+ * Slug ASCII del nombre de una criatura: minúsculas, sin tildes ni ñ («Araña gigante» → `arana-gigante`), sin
+ * apóstrofos («Will-o’-Wisp» → `will-o-wisp`) y con guiones en lugar de todo lo demás.
+ */
+export function creatureSlug(name: string): string {
+  return name
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/** Segmento de la página de una criatura: `204-tarasca`. El id manda; el nombre es para quien lee la URL. */
+export const creatureSegment = (id: number, name: string): string => `${id}-${creatureSlug(name)}`;
+
+/**
+ * Lee un segmento `<id>-<slug>` (o solo `<id>`). Devuelve `undefined` si no empieza con un id de hasta 7 dígitos,
+ * como los segmentos viejos con nombre (`cenizo`), que la página resuelve aparte.
+ */
+export function parseCreatureSegment(segment: string): { id: number; slug: string } | undefined {
+  const match = /^(\d{1,7})(?:-(.*))?$/.exec(segment);
+  return match ? { id: Number(match[1]), slug: match[2] ?? "" } : undefined;
 }

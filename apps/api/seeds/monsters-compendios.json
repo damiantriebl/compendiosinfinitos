@@ -1,0 +1,316 @@
+[
+  {
+    "id": 331,
+    "source": "compendios",
+    "names": {
+      "en": "Lamplighter",
+      "es": "Farolera",
+      "pt": "Faroleira"
+    },
+    "texts": {
+      "es": {
+        "source": "en",
+        "source_hash": "4334ce2322fcc16579b88adf67f93147abd219ea750bd355093da4bc91cbc16f",
+        "langs": [
+          "Común",
+          "silvano"
+        ],
+        "traits": [
+          {
+            "name": "Luz que guía",
+            "desc": "El farol arroja luz brillante en un radio de ⟦6⟧ y luz tenue ⟦6⟧ más. Quien camina dentro de esa luz no puede perderse por medios no mágicos."
+          },
+          {
+            "name": "Una mentira por viajero",
+            "desc": "La primera vez que la farolera miente a una criatura, esa criatura tiene Desventaja en la prueba de Sabiduría (Perspicacia) para notarlo."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Brasa del farol"
+          },
+          {
+            "name": "Camino torcido (Recarga 5–6)",
+            "reach": "una criatura a ⟦18⟧ o menos",
+            "desc": "El objetivo queda Hechizado hasta el final de su siguiente turno y gasta su movimiento en seguir la luz."
+          },
+          {
+            "name": "Apagar la luz (acción adicional)",
+            "desc": "La farolera apaga su farol y queda Invisible hasta que lo vuelve a encender, ataca o termina su siguiente turno."
+          }
+        ]
+      },
+      "pt": {
+        "source": "en",
+        "source_hash": "4334ce2322fcc16579b88adf67f93147abd219ea750bd355093da4bc91cbc16f",
+        "langs": [
+          "Comum",
+          "Silvestre"
+        ],
+        "traits": [
+          {
+            "name": "Luz que guia",
+            "desc": "O lampião emite luz plena em um raio de ⟦6⟧ e penumbra por mais ⟦6⟧. Quem caminha dentro dessa luz não pode se perder por meios não mágicos."
+          },
+          {
+            "name": "Uma mentira por viajante",
+            "desc": "Na primeira vez que a faroleira mente para uma criatura, essa criatura tem Desvantagem no teste de Sabedoria (Intuição) para perceber."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Brasa do lampião"
+          },
+          {
+            "name": "Caminho torto (Recarga 5–6)",
+            "reach": "uma criatura a até ⟦18⟧",
+            "desc": "O alvo fica Enfeitiçado até o final do seu próximo turno e gasta o seu deslocamento seguindo a luz."
+          },
+          {
+            "name": "Apagar a luz (Ação Bônus)",
+            "desc": "A faroleira apaga o seu lampião e fica Invisível até acendê-lo de novo, atacar ou terminar o seu próximo turno."
+          }
+        ]
+      }
+    },
+    "payload": {
+      "v": 1,
+      "name": "Lamplighter",
+      "size": "M",
+      "type": "fey",
+      "align": "N",
+      "cr": "1",
+      "ac": 13,
+      "hd": 6,
+      "abilities": {
+        "STR": 8,
+        "DEX": 16,
+        "CON": 10,
+        "INT": 12,
+        "WIS": 15,
+        "CHA": 17
+      },
+      "prof": [
+        "DEC",
+        "PER"
+      ],
+      "saves": [
+        "WIS",
+        "CHA"
+      ],
+      "speed": {
+        "walk": 9,
+        "fly": 9
+      },
+      "senses": {
+        "darkvision": 18
+      },
+      "langs": [
+        "Common",
+        "Sylvan"
+      ],
+      "res": [
+        "fire"
+      ],
+      "cond_imm": [
+        "charmed"
+      ],
+      "traits": [
+        {
+          "name": "Guiding Light",
+          "desc": "The lantern sheds Bright Light in a ⟦6|foot⟧ radius and Dim Light for an additional ⟦6|feet⟧. A creature walking within that light can't become lost by nonmagical means."
+        },
+        {
+          "name": "One Lie per Traveler",
+          "desc": "The first time the lamplighter lies to a creature, that creature has Disadvantage on the Wisdom (Insight) check to notice it."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Lantern Ember",
+          "kind": "ranged",
+          "ability": "DEX",
+          "dice": "2d6",
+          "dmg": "fire"
+        },
+        {
+          "name": "Crooked Road (Recharge 5–6)",
+          "save": {
+            "ability": "WIS",
+            "from": "CHA"
+          },
+          "dice": "2d8",
+          "dmg": "psychic",
+          "reach": "one creature within ⟦18|feet⟧",
+          "desc": "The target has the Charmed condition until the end of its next turn and spends its movement following the light."
+        },
+        {
+          "name": "Snuff the Light (Bonus Action)",
+          "desc": "The lamplighter snuffs her lantern and has the Invisible condition until she lights it again, attacks or ends her next turn."
+        }
+      ]
+    }
+  },
+  {
+    "id": 332,
+    "source": "compendios",
+    "names": {
+      "en": "Ashwalker",
+      "es": "Cenizo",
+      "pt": "Cinzento"
+    },
+    "texts": {
+      "es": {
+        "source": "en",
+        "source_hash": "0c0644079762b3f6192c028a32e0e94f845b40e0587c085844377bbdac2fb6ff",
+        "traits": [
+          {
+            "name": "Paso sin huella",
+            "desc": "El cenizo no deja rastro sobre sal, arena ni ceniza. Las pruebas para rastrearlo tienen Desventaja."
+          },
+          {
+            "name": "Ve por el temblor",
+            "desc": "El sentido sísmico del cenizo no detecta a una criatura que no se haya movido desde el final del último turno de esa criatura."
+          },
+          {
+            "name": "Sed de agua dulce",
+            "desc": "Si hay al menos un odre de agua dulce a la vista a ⟦18⟧ o menos, el cenizo lo bebe antes de atacar y pierde su siguiente acción."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Ataque múltiple",
+            "desc": "El cenizo hace un ataque de Embestida y uno de Pisotón."
+          },
+          {
+            "name": "Embestida"
+          },
+          {
+            "name": "Pisotón",
+            "desc": "Si el objetivo es Grande o más pequeño, queda Derribado."
+          },
+          {
+            "name": "Nube de sal (Recarga 5–6)",
+            "reach": "emanación de ⟦6⟧",
+            "desc": "Con un fallo, el objetivo además queda Cegado hasta el final de su siguiente turno."
+          }
+        ]
+      },
+      "pt": {
+        "source": "en",
+        "source_hash": "0c0644079762b3f6192c028a32e0e94f845b40e0587c085844377bbdac2fb6ff",
+        "traits": [
+          {
+            "name": "Passo sem rastro",
+            "desc": "O cinzento não deixa rastro sobre sal, areia nem cinza. Os testes para rastreá-lo têm Desvantagem."
+          },
+          {
+            "name": "Vê pelo tremor",
+            "desc": "O Sentido Sísmico do cinzento não detecta uma criatura que não tenha se movido desde o final do último turno dessa criatura."
+          },
+          {
+            "name": "Sede de água doce",
+            "desc": "Se houver pelo menos um odre de água doce à vista a até ⟦18⟧, o cinzento o bebe antes de atacar e perde a sua próxima ação."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Ataques Múltiplos",
+            "desc": "O cinzento faz um ataque de Investida e um de Pisão."
+          },
+          {
+            "name": "Investida"
+          },
+          {
+            "name": "Pisão",
+            "desc": "Se o alvo for Grande ou menor, fica Caído."
+          },
+          {
+            "name": "Nuvem de sal (Recarga 5–6)",
+            "reach": "emanação de ⟦6⟧",
+            "desc": "Em uma falha, o alvo também fica Cego até o final do seu próximo turno."
+          }
+        ]
+      }
+    },
+    "payload": {
+      "v": 1,
+      "name": "Ashwalker",
+      "size": "H",
+      "type": "monstrosity",
+      "cr": "5",
+      "ac": 15,
+      "hd": 12,
+      "abilities": {
+        "STR": 21,
+        "DEX": 10,
+        "CON": 17,
+        "INT": 3,
+        "WIS": 14,
+        "CHA": 6
+      },
+      "prof": [
+        "PER",
+        "STE"
+      ],
+      "saves": [
+        "CON",
+        "WIS"
+      ],
+      "speed": {
+        "walk": 12,
+        "burrow": 6
+      },
+      "senses": {
+        "tremorsense": 36
+      },
+      "cond_imm": [
+        "blinded"
+      ],
+      "traits": [
+        {
+          "name": "Traceless Step",
+          "desc": "The ashwalker leaves no tracks on salt, sand or ash. Checks made to track it have Disadvantage."
+        },
+        {
+          "name": "Sees by the Tremor",
+          "desc": "The ashwalker's Tremorsense can't detect a creature that hasn't moved since the end of that creature's last turn."
+        },
+        {
+          "name": "Thirst for Fresh Water",
+          "desc": "If at least one skin of fresh water is in sight within ⟦18|feet⟧, the ashwalker drinks it before attacking and loses its next action."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "desc": "The ashwalker makes one Ram attack and one Stomp attack."
+        },
+        {
+          "name": "Ram",
+          "dice": "2d12",
+          "dmg": "bludgeoning",
+          "reach": 3
+        },
+        {
+          "name": "Stomp",
+          "dice": "2d10",
+          "dmg": "bludgeoning",
+          "desc": "If the target is Large or smaller, it has the Prone condition."
+        },
+        {
+          "name": "Salt Cloud (Recharge 5–6)",
+          "save": {
+            "ability": "CON",
+            "from": "CON",
+            "half": true
+          },
+          "dice": "6d6",
+          "dmg": "necrotic",
+          "reach": "⟦6|foot⟧ Emanation",
+          "desc": "On a failed save, the target also has the Blinded condition until the end of its next turn."
+        }
+      ]
+    }
+  }
+]

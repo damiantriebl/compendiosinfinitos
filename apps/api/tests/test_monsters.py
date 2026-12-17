@@ -14,11 +14,14 @@ from catalog.models import Monster, localized
 from catalog.monsters import cr_value, hit_points, monster_columns
 from catalog.seed import SEEDS_DIR, seed_catalog
 from payloads import validation_errors
-from scripts.srd.build_monster_seed import mark_distances
+from scripts.srd.build_monster_seed import check_reserved_ids, mark_distances, read_names
+from scripts.srd.monster_texts import check_texts, english_texts, source_hash
 from scripts.srd.parse_monsters_en import fix_distances, paragraphs, strip_headings
 
 SEED = json.loads((SEEDS_DIR / "monsters.json").read_text(encoding="utf8"))
 BY_NAME = {row["payload"]["name"]: row for row in SEED}
+# La Farolera y el Cenizo, escritos a mano (ids 331 y 332, reservados).
+COMPENDIOS = json.loads((SEEDS_DIR / "monsters-compendios.json").read_text(encoding="utf8"))
 # Ids fijos (`scripts/srd/monster_names.tsv`).
 ABOLETH = 1
 TARRASQUE = 204
@@ -29,6 +32,29 @@ def test_seed_has_330_monsters_with_fixed_ids():
     assert BY_NAME["Aboleth"]["id"] == ABOLETH
     assert BY_NAME["Tarrasque"]["id"] == TARRASQUE
     assert all(row["names"]["en"] == row["payload"]["name"] for row in SEED)
+
+
+def test_compendios_seed_has_the_lamplighter_and_the_ashwalker():
+    assert [(r["id"], r["names"]["en"], r["source"]) for r in COMPENDIOS] == [
+        (331, "Lamplighter", "compendios"), (332, "Ashwalker", "compendios"),
+    ]
+    assert [validation_errors("monster", r["payload"]) for r in COMPENDIOS] == [[], []]
+    assert [monster_columns(r["payload"])["hp"] for r in COMPENDIOS] == [27, 114]
+
+
+def test_compendios_texts_fit_the_english():
+    for row in COMPENDIOS:
+        english = english_texts(row["payload"])
+        for loc in ("es", "pt"):
+            assert check_texts(english, row["texts"][loc], loc) == []
+            assert row["texts"][loc]["source_hash"] == source_hash(row["names"]["en"], english)
+
+
+def test_srd_and_compendios_ids_never_clash():
+    tsv_ids = {int(r["id"]) for r in read_names()}
+    assert tsv_ids.isdisjoint({r["id"] for r in COMPENDIOS})
+    with pytest.raises(SystemExit):
+        check_reserved_ids([{"id": "331", "en": "Something New"}], {331, 332})
 
 
 def test_every_payload_matches_the_schema():
@@ -163,12 +189,15 @@ def test_seed_prose_has_no_raw_distances():
 def test_seed_loads_the_monsters(session):
     counts = seed_catalog(session)
     assert counts["monsters"] == 330
-    assert session.exec(select(func.count()).select_from(Monster).where(Monster.owner_id == None)).one() == 330  # noqa: E711
+    assert counts["monsters_compendios"] == 2
+    assert session.exec(select(func.count()).select_from(Monster).where(Monster.owner_id == None)).one() == 332  # noqa: E711
     aboleth = session.get(Monster, ABOLETH)
     assert (aboleth.names, aboleth.cr, aboleth.cr_value, aboleth.hp, aboleth.source) == (
         {"en": "Aboleth", "es": "Aboleth", "pt": "Abolete"}, "10", 10.0, 150, "srd-5.2",
     )
     assert aboleth.payload == BY_NAME["Aboleth"]["payload"]
+    assert session.get(Monster, 332).source == "compendios"
+    assert session.get(Monster, 331).names["es"] == "Farolera"
 
 
 def test_seed_loads_the_texts(session):
@@ -182,4 +211,4 @@ def test_seed_loads_the_texts(session):
 def test_seed_is_idempotent(session):
     seed_catalog(session)
     seed_catalog(session)
-    assert session.exec(select(func.count()).select_from(Monster)).one() == 330
+    assert session.exec(select(func.count()).select_from(Monster)).one() == 332

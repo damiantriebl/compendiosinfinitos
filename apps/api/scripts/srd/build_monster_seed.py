@@ -30,6 +30,7 @@ el JSON crudo: `python scripts/srd/parse_monsters_en.py en.txt monsters_en.json`
 
 import argparse
 import csv
+import json
 import re
 import sys
 from collections import Counter
@@ -47,6 +48,7 @@ from payloads import validation_errors  # noqa: E402
 DEFAULT_EN_TEXT = "C:/tmp/srd/en.txt"
 NAMES_TSV = HERE / "monster_names.tsv"
 SEED = API / "seeds" / "monsters.json"
+COMPENDIOS_SEED = API / "seeds" / "monsters-compendios.json"
 PAYLOAD_VERSION = 1
 
 SIZES = {"Tiny": ("T", 4), "Small": ("S", 6), "Medium": ("M", 8), "Large": ("L", 10), "Huge": ("H", 12), "Gargantuan": ("G", 20)}
@@ -503,6 +505,13 @@ def read_names() -> list[dict]:
         return list(csv.DictReader(f, delimiter="\t"))
 
 
+def check_reserved_ids(names: list[dict], reserved: set[int]) -> None:
+    """Corta si `monster_names.tsv` usa un id de las criaturas propias (`seeds/monsters-compendios.json`)."""
+    clash = sorted(f"{row['id']} ({row['en']})" for row in names if int(row["id"]) in reserved)
+    if clash:
+        raise SystemExit(f"monster_names.tsv usa ids reservados por seeds/monsters-compendios.json: {', '.join(clash)}.")
+
+
 def main() -> None:
     utf8_output()
     parser = argparse.ArgumentParser(description="Arma seeds/monsters.json (los monstruos de la SRD 5.2.1).")
@@ -512,6 +521,8 @@ def main() -> None:
 
     monsters = parse_monsters(Path(args.en_text).read_text(encoding="utf8"))
     names = read_names()
+    compendios = json.loads(COMPENDIOS_SEED.read_text(encoding="utf8"))
+    check_reserved_ids(names, {row["id"] for row in compendios})
     by_name = {row["en"]: row for row in names}
     missing = [m["name"] for m in monsters if m["name"] not in by_name]
     extra = sorted(set(by_name) - {m["name"] for m in monsters})

@@ -48,14 +48,16 @@ Funciones de `@repo/i18n` que se usan acá: `parsePath`, `canonicalizePath`, `lo
 | `/spells` | `/es/conjuros` | `/en/spells` | `/pt/magias` |
 | `/feats` | `/es/dotes` | `/en/feats` | `/pt/talentos` |
 | `/bestiary` | `/es/bestiario` | `/en/bestiary` | `/pt/bestiario` |
-| `/bestiary/ashwalker` | `/es/bestiario/cenizo` | `/en/bestiary/ashwalker` | `/pt/bestiario/cinzento` |
+| `/bestiary/{id}-{slug}` | `/es/bestiario/204-tarasca` | `/en/bestiary/204-tarrasque` | `/pt/bestiario/204-tarrasque` |
 
 Las cuatro pestañas de la Forja que no son Armas son subcarpetas de `forge/`: `/forja` es la de armas. `/herbolario` y
 `/conjuros` solo redirigen, con los mismos parámetros, a `/arcana/herbolario` y a `/arcana`. El segmento `herbarium`
 es el mismo en las dos rutas: `/herbarium` (el tomo) y `/arcana/herbarium` (la pestaña) se traducen igual porque
 `SEGMENTS` traduce segmento por segmento.
 
-El `{id}` de un personaje y el `{token}` de un link compartido no están en `SEGMENTS`, así que pasan sin traducir.
+El `{id}` de un personaje y el `{token}` de un link compartido no están en `SEGMENTS`, así que pasan sin traducir. El
+segmento de una criatura (`204-tarasca`) tampoco: el slug lo arma la página con el nombre en cada idioma y redirige
+(308) si no coincide ([Bestiario](./pages.md#la-página-de-una-criatura)).
 
 :::warning Un segmento traducido no se repite dentro de un idioma
 `SEGMENTS` (en `packages/i18n/src/routes.ts`) se traduce segmento por segmento, y para leer una URL se usa un mapa por

@@ -1,5 +1,5 @@
-import type { Locale } from "@repo/i18n";
-import { ABILITY_INFO, type Ability, type MonsterStatBlock, type ResolvedAction } from "@repo/rules";
+import type { Ability, MonsterStatBlock, ResolvedAction } from "@repo/rules";
+import type { AbilityNames } from "../../../lib/bestiary";
 import type { Dictionary } from "../dictionaries";
 
 type Labels = Dictionary["bestiary"]["labels"];
@@ -17,8 +17,25 @@ const ABILITY_COLUMNS: readonly (readonly Ability[])[] = [
  * La ficha de una criatura. Recibe el bloque ya calculado por `Monster.toStatBlock`: acá solo se acomoda. El contenido
  * fluye en dos columnas cuando hay ancho (`columns` de CSS) y en una cuando no; cada dato y cada rasgo van enteros en
  * una columna.
+ *
+ * También se usa desde el navegador (la fila del listado que se abre): de `@repo/rules` importa solo tipos, así el
+ * motor de reglas no viaja en el bundle. Las siglas de las abilities llegan por `abilities` (`abilityNames`).
+ *
+ * `head={false}` saca la cabecera (nombre y línea) cuando la página ya los muestra justo arriba, como la hoja sola.
  */
-export function StatBlock({ block, labels, label, locale }: { block: MonsterStatBlock; labels: Labels; label: string; locale: Locale }) {
+export function StatBlock({
+  block,
+  labels,
+  label,
+  abilities,
+  head = true,
+}: {
+  block: MonsterStatBlock;
+  labels: Labels;
+  label: string;
+  abilities: AbilityNames;
+  head?: boolean;
+}) {
   // Lo que no aplica a la criatura (sin resistencias, sin pericias) no deja una línea vacía.
   const facts = [
     [labels.skills, block.skills],
@@ -42,10 +59,12 @@ export function StatBlock({ block, labels, label, locale }: { block: MonsterStat
 
   return (
     <section aria-label={label} className="ci-statblock">
-      <header className="ci-statblock__head">
-        <h3 className="ci-statblock__name">{block.name}</h3>
-        <p className="ci-statblock__line">{block.line}</p>
-      </header>
+      {head && (
+        <header className="ci-statblock__head">
+          <h3 className="ci-statblock__name">{block.name}</h3>
+          <p className="ci-statblock__line">{block.line}</p>
+        </header>
+      )}
       <div className="ci-statblock__columns">
         <div className="ci-statblock__group">
           <div className="flex flex-wrap justify-between gap-x-4">
@@ -79,7 +98,7 @@ export function StatBlock({ block, labels, label, locale }: { block: MonsterStat
                 {pair.map((ability) => (
                   <tr key={ability}>
                     <th scope="row">
-                      <abbr title={ABILITY_INFO[ability].name[locale]}>{ABILITY_INFO[ability].abbr[locale]}</abbr>
+                      <abbr title={abilities[ability].name}>{abilities[ability].abbr}</abbr>
                     </th>
                     <td>{block.abilities[ability].score}</td>
                     <td>{block.abilities[ability].mod}</td>

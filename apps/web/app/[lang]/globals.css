@@ -1230,6 +1230,164 @@
     margin-top: 2px;
   }
 
+  /* ── Listado del bestiario ───────────────────────────────── */
+  /* «Más filtros»: un `<details>` dentro del formulario, con casillas en columnas que se acomodan al ancho. */
+  .ci-more-filters {
+    border-top: 1px solid color-mix(in srgb, var(--ink-soft) 35%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--ink-soft) 35%, transparent);
+  }
+  .ci-more-filters > summary {
+    width: fit-content;
+    padding: 10px 0;
+    color: var(--ink-medium);
+    font-family: var(--font-display);
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .ci-more-filters > summary:hover {
+    color: var(--oxblood);
+  }
+  .ci-more-filters__body {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 6px 0 24px;
+  }
+  .ci-more-filters__legend {
+    margin-bottom: 4px;
+    color: var(--ink-medium);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .ci-more-filters__checks {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr));
+    gap: 4px 18px;
+  }
+  .ci-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .ci-check input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--oxblood);
+  }
+
+  /* Las filas: la misma grilla para los encabezados y para cada `<summary>`. En el celular, solo VD, nombre y tipo. */
+  .ci-bestiary {
+    --bestiary-columns: 52px minmax(0, 1.6fr) minmax(0, 1.2fr) minmax(0, 0.8fr) 48px 56px;
+  }
+  .ci-bestiary__columns,
+  .ci-bestiary-row > summary {
+    display: grid;
+    grid-template-columns: var(--bestiary-columns);
+    align-items: baseline;
+    column-gap: 16px;
+    padding-inline: 10px;
+  }
+  .ci-bestiary__columns {
+    padding-bottom: 6px;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink-soft) 60%, transparent);
+    color: var(--ink-soft);
+    font-family: var(--font-display);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .ci-bestiary__number {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .ci-bestiary__columns > .ci-bestiary__number:first-child,
+  .ci-bestiary-row > summary > .ci-bestiary__number:first-child {
+    text-align: left;
+  }
+  .ci-bestiary__group-title {
+    margin: 26px 0 0;
+    padding: 0 10px 4px;
+    border-bottom: 1px solid var(--oxblood);
+    color: var(--oxblood);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 19px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .ci-bestiary-row {
+    border-bottom: 1px solid color-mix(in srgb, var(--ink-soft) 30%, transparent);
+  }
+  .ci-bestiary-row > summary {
+    padding-block: 11px;
+    font-size: 17px;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 160ms ease;
+  }
+  .ci-bestiary-row > summary::-webkit-details-marker {
+    display: none;
+  }
+  .ci-bestiary-row > summary:hover {
+    background-color: color-mix(in srgb, var(--paper) 60%, transparent);
+  }
+  .ci-bestiary-row > summary:focus-visible {
+    outline: 2px solid var(--oxblood);
+    outline-offset: -2px;
+  }
+  .ci-bestiary-row__name {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 19px;
+    line-height: 1.2;
+  }
+  .ci-bestiary-row[open] > summary {
+    background-color: color-mix(in srgb, var(--paper) 80%, transparent);
+  }
+  .ci-bestiary-row[open] .ci-bestiary-row__name {
+    color: var(--oxblood);
+  }
+  .ci-bestiary-row__body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 8px 10px 22px;
+  }
+  /* La ficha, sobre el papel rasgado del libro. */
+  .ci-bestiary-row__sheet {
+    padding: clamp(14px, 2.5vw, 28px);
+  }
+  .ci-bestiary-row__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-end;
+    color: var(--ink-medium);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .ci-bestiary-row__link:hover {
+    color: var(--oxblood);
+  }
+  @media (max-width: 640px) {
+    .ci-bestiary {
+      --bestiary-columns: 40px minmax(0, 1.4fr) minmax(0, 1fr);
+    }
+    .ci-bestiary__wide {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ci-bestiary-row > summary {
+      transition: none;
+    }
+  }
+
   /* ── Pie ─────────────────────────────────────────── */
   .ci-footer__row {
     display: flex;

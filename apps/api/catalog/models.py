@@ -640,6 +640,43 @@ class ForgeRead(ForgeSummary):
     locale: Locale | None
 
 
+class MonsterSummary(SQLModel):
+    """Una fila del listado del Bestiario: lo que se ve sin abrir la ficha."""
+
+    id: int
+    name: str
+    cr: str
+    type: str
+    # Subtipo («Metallic»), traducido si el lote lo trae.
+    tag: str | None
+    size: str
+    alignment: str
+    ac: int
+    hp: int
+    source: str
+
+
+class MonsterPage(SQLModel):
+    items: list[MonsterSummary]
+    # Cuántas cumplen los filtros, en todas las páginas.
+    total: int
+
+
+class MonsterRead(MonsterSummary):
+    names: dict[str, str]
+    # En inglés, como lo guarda el seed: la web arma la ficha con `@repo/rules`.
+    payload: dict[str, Any]
+    # Solo `texts[locale]`, o `{}`.
+    texts: dict[str, Any]
+
+
+class SubtypeOption(SQLModel):
+    # En inglés, el valor que acepta `?subtipo=` («Metallic»).
+    value: str
+    # En el idioma pedido («Metálico»).
+    label: str
+
+
 # ── Lo que entra: una tarjeta, en un solo idioma ────────────
 # Los largos acompañan los recortes de `packages/rules/src/refs.ts` (nombre 80, tiempo y alcance 40, descripción de
 # dote 2000): lo que la hoja muestra de una tarjeta nunca se corta.

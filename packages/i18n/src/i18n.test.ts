@@ -5,9 +5,12 @@ import { LOCALES } from "./locales";
 import {
   alternates,
   canonicalizePath,
+  creatureSegment,
+  creatureSlug,
   hasGenerateParam,
   href,
   localizePath,
+  parseCreatureSegment,
   parsePath,
   readEditParam,
   readViewParam,
@@ -49,6 +52,13 @@ describe("routes", () => {
     expect(parsePath("/es/civilians")?.canonical).toBe("/characters");
     // Nunca se generan: las URLs públicas son las nuevas.
     expect(localizePath("/characters", "es")).toBe("/personajes");
+  });
+
+  it("leaves segments named like Object.prototype properties as they are", () => {
+    for (const segment of ["constructor", "toString", "__proto__", "hasOwnProperty"]) {
+      expect(canonicalizePath(`/bestiario/${segment}`, "es")).toBe(`/bestiary/${segment}`);
+      expect(localizePath(`/bestiary/${segment}`, "es")).toBe(`/bestiario/${segment}`);
+    }
   });
 
   it("builds public hrefs with the locale prefix", () => {
@@ -112,6 +122,22 @@ describe("routes", () => {
     expect(readViewParam({ view: ["feat-1", "feat-2"] })).toBe("feat-1");
     expect(readViewParam({ editar: "spell-21" })).toBeUndefined();
     expect(readEditParam({ ver: "spell-21" })).toBeUndefined();
+  });
+});
+
+describe("creature segments", () => {
+  it("creatureSlug", () => {
+    expect(creatureSlug("Araña gigante")).toBe("arana-gigante");
+    expect(creatureSlug("Dragão de Ouro Adulto")).toBe("dragao-de-ouro-adulto");
+    expect(creatureSlug("Will-o’-Wisp")).toBe("will-o-wisp");
+    expect(creatureSlug("Thieves' Guild (Master)")).toBe("thieves-guild-master");
+  });
+  it("creatureSegment and parseCreatureSegment", () => {
+    expect(creatureSegment(204, "Tarasca")).toBe("204-tarasca");
+    expect(parseCreatureSegment("204-tarasca")).toEqual({ id: 204, slug: "tarasca" });
+    expect(parseCreatureSegment("204")).toEqual({ id: 204, slug: "" });
+    expect(parseCreatureSegment("cenizo")).toBeUndefined();
+    expect(parseCreatureSegment("12345678-x")).toBeUndefined();
   });
 });
 

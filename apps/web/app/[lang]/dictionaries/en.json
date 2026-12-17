@@ -105,11 +105,80 @@
     "back": "Back to the tomes"
   },
   "bestiary": {
-    "lede": "Creatures, spirits and beasts: one per page, each with its plate, its tables and its stat block.",
-    "indexLabel": "Bestiary creatures",
-    "pagerLabel": "Bestiary pages",
-    "previous": "Previous page",
-    "next": "Next page",
+    "lede": "The creatures of the SRD and of the compendium, with filters to find the one you're after.",
+    "searchLabel": "Name",
+    "searchPlaceholder": "Aboleth, dragon, wolf…",
+    "crFrom": "CR from",
+    "crTo": "CR to",
+    "any": "Any",
+    "typeLabel": "Type",
+    "subtypeLabel": "Subtype",
+    "sizeLabel": "Size",
+    "alignmentLabel": "Alignment",
+    "acLabel": "AC",
+    "hpLabel": "HP",
+    "min": "min.",
+    "max": "max.",
+    "movementLabel": "Movement",
+    "movements": {
+      "burrow": "Burrow",
+      "climb": "Climb",
+      "fly": "Fly",
+      "swim": "Swim",
+      "hover": "Hover"
+    },
+    "sensesLabel": "Senses",
+    "languagesLabel": "Languages",
+    "resistancesLabel": "Resistances",
+    "immunitiesLabel": "Immunities",
+    "vulnerabilitiesLabel": "Vulnerabilities",
+    "conditionImmunitiesLabel": "Condition immunities",
+    "savesLabel": "Saving throws",
+    "skillsLabel": "Skills",
+    "legendary": "Legendary",
+    "lair": "Has a lair",
+    "sourceLabel": "Source",
+    "sources": {
+      "srd-5.2": "SRD 5.2",
+      "compendios": "Compendios"
+    },
+    "moreFilters": "More filters",
+    "apply": "Apply",
+    "clear": "Clear",
+    "orderLabel": "Order",
+    "orders": {
+      "vd": "CR, low to high",
+      "-vd": "CR, high to low",
+      "nombre": "Name, A–Z",
+      "-nombre": "Name, Z–A",
+      "ca": "AC, low to high",
+      "-ca": "AC, high to low",
+      "pg": "HP, low to high",
+      "-pg": "HP, high to low"
+    },
+    "columns": {
+      "cr": "CR",
+      "name": "Name",
+      "type": "Type",
+      "size": "Size",
+      "ac": "AC",
+      "hp": "HP"
+    },
+    "crGroup": "CR {cr}",
+    "count": "{n} creatures",
+    "countOne": "1 creature",
+    "pageOf": "Page {page} of {pages}",
+    "previousPage": "Previous",
+    "nextPage": "Next",
+    "paginationLabel": "Listing pages",
+    "empty": "No creature matches these filters.",
+    "apiDown": "The bestiary isn't answering right now.",
+    "retry": "Try again",
+    "fullPage": "See full page",
+    "loading": "Loading the stat block…",
+    "loadError": "The stat block couldn't be loaded.",
+    "rowSummary": "{name}, CR {cr}, {size} {type}, AC {ac}, HP {hp}",
+    "back": "Bestiary",
     "habitat": "Habitat",
     "treasure": "Treasure",
     "statBlock": "{name} stat block",
@@ -137,9 +206,7 @@
     },
     "creatures": {
       "lamplighter": {
-        "name": "Lamplighter",
         "epithet": "A spirit that lights the forgotten crossroads",
-        "kind": "Lesser spirit",
         "habitat": "Roads, crossroads",
         "treasure": "Any",
         "plateAlt": "The Lamplighter: a woman in a tattered cloak holding a lit lantern aloft",
@@ -185,52 +252,10 @@
         "quote": {
           "text": "Don't ask whether the road is the right one. Ask who gains from your arriving.",
           "source": "muleteers' saying"
-        },
-        "stat": {
-          "languages": [
-            "Common",
-            "Sylvan"
-          ],
-          "resistances": [
-            "Fire"
-          ],
-          "immunities": [],
-          "conditionImmunities": [
-            "Charmed"
-          ],
-          "traits": [
-            {
-              "name": "Guiding Light",
-              "desc": "The lantern sheds Bright Light in a 20-foot radius and Dim Light for an additional 20 feet. A creature walking within that light can't become lost by nonmagical means."
-            },
-            {
-              "name": "One Lie per Traveler",
-              "desc": "The first time the lamplighter lies to a creature, that creature has Disadvantage on the Wisdom (Insight) check to notice it."
-            }
-          ],
-          "actions": [
-            {
-              "name": "Lantern Ember",
-              "reach": "",
-              "desc": ""
-            },
-            {
-              "name": "Crooked Road (Recharge 5–6)",
-              "reach": "one creature within 60 feet",
-              "desc": "The target has the Charmed condition until the end of its next turn and spends its movement following the light."
-            },
-            {
-              "name": "Snuff the Light (Bonus Action)",
-              "reach": "",
-              "desc": "The lamplighter snuffs her lantern and has the Invisible condition until she lights it again, attacks or ends her next turn."
-            }
-          ]
         }
       },
       "ashwalker": {
-        "name": "Ashwalker",
         "epithet": "A greater beast that crosses the salt flats without a trace",
-        "kind": "Greater beast",
         "habitat": "Salt flats, desert",
         "treasure": "None",
         "plateAlt": "The Ashwalker: a huge eyeless beast with cracked hide sniffing at a bowl of water beside a cairn",
@@ -274,50 +299,6 @@
         "quote": {
           "text": "Leave it the water. What you save in the skin you pay for in mules.",
           "source": "caravan drivers' saying"
-        },
-        "stat": {
-          "languages": [],
-          "resistances": [],
-          "immunities": [],
-          "conditionImmunities": [
-            "Blinded"
-          ],
-          "traits": [
-            {
-              "name": "Traceless Step",
-              "desc": "The ashwalker leaves no tracks on salt, sand or ash. Checks made to track it have Disadvantage."
-            },
-            {
-              "name": "Sees by the Tremor",
-              "desc": "The ashwalker's Tremorsense can't detect a creature that hasn't moved since the end of that creature's last turn."
-            },
-            {
-              "name": "Thirst for Fresh Water",
-              "desc": "If at least one skin of fresh water is in sight within 60 feet, the ashwalker drinks it before attacking and loses its next action."
-            }
-          ],
-          "actions": [
-            {
-              "name": "Multiattack",
-              "reach": "",
-              "desc": "The ashwalker makes one Ram attack and one Stomp attack."
-            },
-            {
-              "name": "Ram",
-              "reach": "reach 10 ft.",
-              "desc": ""
-            },
-            {
-              "name": "Stomp",
-              "reach": "",
-              "desc": "If the target is Large or smaller, it has the Prone condition."
-            },
-            {
-              "name": "Salt Cloud (Recharge 5–6)",
-              "reach": "20-foot Emanation",
-              "desc": "On a failed save, the target also has the Blinded condition until the end of its next turn."
-            }
-          ]
         }
       }
     }

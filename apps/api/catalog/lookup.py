@@ -21,11 +21,11 @@ from sqlmodel import Session, SQLModel, col, or_, select
 
 from characters.models import Locale
 
-from .models import Feat, ForgeItem, Herb, Spell, localized
+from .models import Feat, ForgeItem, Herb, Monster, Spell, localized
 
 # Una fila de una tabla con tarjetas (la SRD y las de los usuarios), y su modelo.
-type Card = Spell | Feat | Herb | ForgeItem
-type CardModel = type[Spell] | type[Feat] | type[Herb] | type[ForgeItem]
+type Card = Spell | Feat | Herb | ForgeItem | Monster
+type CardModel = type[Spell] | type[Feat] | type[Herb] | type[ForgeItem] | type[Monster]
 
 
 class SpellInfoOut(SQLModel):

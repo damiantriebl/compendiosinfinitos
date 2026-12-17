@@ -143,8 +143,11 @@ Columnas:
   promedio), `locale`, `source`, `published_at`, `created_at`, `updated_at`. Las columnas de `cr` a `hp` son copias
   del payload para filtrar y ordenar en SQL; las calcula `catalog/monsters.py` → `monster_columns` al cargar el seed.
   Lo que no tiene columna (velocidades, sentidos, inmunidades) se filtra con operadores de JSONB
-  (`payload->'speed' ? 'fly'`). La SRD trae 330, con ids del 1 al 330 (`scripts/srd/monster_names.tsv`); todavía no
-  hay rutas, favoritos ni criaturas de usuario.
+  (`payload->'speed' ? 'fly'`). La SRD trae 330, con ids del 1 al 330 (`scripts/srd/monster_names.tsv`, `source =
+  "srd-5.2"`). Las criaturas propias del sitio salen de otro seed, escrito a mano: `seeds/monsters-compendios.json`,
+  con `source = "compendios"` y sus textos en español y portugués (hoy la Farolera, id 331, y el Cenizo, id 332). Sus
+  ids están reservados: `build_monster_seed.py` corta si `monster_names.tsv` usa alguno. Todavía no hay favoritos ni
+  criaturas de usuario.
 - `spell_favorites`, `feat_favorites`, `herb_favorites`, `forge_favorites`: las estrellas de cada usuario.
   `(user_id → accounts, card_id → la tabla)` PK, ambos `ON DELETE CASCADE`, `created_at` e índice por `card_id` para
   contar las estrellas de una tarjeta.

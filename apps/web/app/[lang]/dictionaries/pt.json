@@ -105,11 +105,80 @@
     "back": "Voltar aos tomos"
   },
   "bestiary": {
-    "lede": "Criaturas, espíritos e feras: uma por página, com sua prancha, suas tabelas e sua ficha.",
-    "indexLabel": "Criaturas do bestiário",
-    "pagerLabel": "Páginas do bestiário",
-    "previous": "Página anterior",
-    "next": "Próxima página",
+    "lede": "As criaturas do SRD e as do compêndio, com filtros para achar a que você procura.",
+    "searchLabel": "Nome",
+    "searchPlaceholder": "Aboleth, dragão, lobo…",
+    "crFrom": "ND de",
+    "crTo": "ND até",
+    "any": "Qualquer",
+    "typeLabel": "Tipo",
+    "subtypeLabel": "Subtipo",
+    "sizeLabel": "Tamanho",
+    "alignmentLabel": "Tendência",
+    "acLabel": "CA",
+    "hpLabel": "PV",
+    "min": "mín.",
+    "max": "máx.",
+    "movementLabel": "Movimento",
+    "movements": {
+      "burrow": "Escavação",
+      "climb": "Escalada",
+      "fly": "Voo",
+      "swim": "Natação",
+      "hover": "Voo pairado"
+    },
+    "sensesLabel": "Sentidos",
+    "languagesLabel": "Idiomas",
+    "resistancesLabel": "Resistências",
+    "immunitiesLabel": "Imunidades",
+    "vulnerabilitiesLabel": "Vulnerabilidades",
+    "conditionImmunitiesLabel": "Imune a condições",
+    "savesLabel": "Salvaguardas",
+    "skillsLabel": "Perícias",
+    "legendary": "Lendária",
+    "lair": "Com covil",
+    "sourceLabel": "Fonte",
+    "sources": {
+      "srd-5.2": "SRD 5.2",
+      "compendios": "Compendios"
+    },
+    "moreFilters": "Mais filtros",
+    "apply": "Aplicar",
+    "clear": "Limpar",
+    "orderLabel": "Ordem",
+    "orders": {
+      "vd": "ND, do menor ao maior",
+      "-vd": "ND, do maior ao menor",
+      "nombre": "Nome, A–Z",
+      "-nombre": "Nome, Z–A",
+      "ca": "CA, da menor à maior",
+      "-ca": "CA, da maior à menor",
+      "pg": "PV, do menor ao maior",
+      "-pg": "PV, do maior ao menor"
+    },
+    "columns": {
+      "cr": "ND",
+      "name": "Nome",
+      "type": "Tipo",
+      "size": "Tamanho",
+      "ac": "CA",
+      "hp": "PV"
+    },
+    "crGroup": "ND {cr}",
+    "count": "{n} criaturas",
+    "countOne": "1 criatura",
+    "pageOf": "Página {page} de {pages}",
+    "previousPage": "Anterior",
+    "nextPage": "Próxima",
+    "paginationLabel": "Páginas da lista",
+    "empty": "Nenhuma criatura atende a estes filtros.",
+    "apiDown": "O bestiário não está respondendo agora.",
+    "retry": "Tentar de novo",
+    "fullPage": "Ver página completa",
+    "loading": "Carregando a ficha…",
+    "loadError": "Não foi possível carregar a ficha.",
+    "rowSummary": "{name}, ND {cr}, {type} {size}, CA {ac}, PV {hp}",
+    "back": "Bestiário",
     "habitat": "Habitat",
     "treasure": "Tesouro",
     "statBlock": "Ficha de {name}",
@@ -137,9 +206,7 @@
     },
     "creatures": {
       "lamplighter": {
-        "name": "Faroleira",
         "epithet": "Espírito que ilumina as encruzilhadas esquecidas",
-        "kind": "Espírito menor",
         "habitat": "Caminhos, encruzilhadas",
         "treasure": "Qualquer",
         "plateAlt": "A Faroleira: mulher de capa esfarrapada que ergue uma lanterna acesa",
@@ -185,52 +252,10 @@
         "quote": {
           "text": "Não pergunte se o caminho é o certo. Pergunte a quem convém que você chegue.",
           "source": "ditado de tropeiros"
-        },
-        "stat": {
-          "languages": [
-            "Comum",
-            "Silvestre"
-          ],
-          "resistances": [
-            "Fogo"
-          ],
-          "immunities": [],
-          "conditionImmunities": [
-            "Enfeitiçado"
-          ],
-          "traits": [
-            {
-              "name": "Luz que guia",
-              "desc": "O lampião emite luz plena em um raio de 6 m e penumbra por mais 6 m. Quem caminha dentro dessa luz não pode se perder por meios não mágicos."
-            },
-            {
-              "name": "Uma mentira por viajante",
-              "desc": "Na primeira vez que a faroleira mente para uma criatura, essa criatura tem Desvantagem no teste de Sabedoria (Intuição) para perceber."
-            }
-          ],
-          "actions": [
-            {
-              "name": "Brasa do lampião",
-              "reach": "",
-              "desc": ""
-            },
-            {
-              "name": "Caminho torto (Recarga 5–6)",
-              "reach": "uma criatura a até 18 m",
-              "desc": "O alvo fica Enfeitiçado até o final do seu próximo turno e gasta o seu deslocamento seguindo a luz."
-            },
-            {
-              "name": "Apagar a luz (Ação Bônus)",
-              "reach": "",
-              "desc": "A faroleira apaga o seu lampião e fica Invisível até acendê-lo de novo, atacar ou terminar o seu próximo turno."
-            }
-          ]
         }
       },
       "ashwalker": {
-        "name": "Cinzento",
         "epithet": "Fera maior que atravessa as salinas sem deixar rastro",
-        "kind": "Fera maior",
         "habitat": "Salinas, deserto",
         "treasure": "Nenhum",
         "plateAlt": "O Cinzento: fera enorme e sem olhos, de couro rachado, que fareja uma tigela de água junto a um marco de pedras",
@@ -274,50 +299,6 @@
         "quote": {
           "text": "Deixe a água para ele. O que você poupa no odre, paga em mulas.",
           "source": "ditado de caravaneiros"
-        },
-        "stat": {
-          "languages": [],
-          "resistances": [],
-          "immunities": [],
-          "conditionImmunities": [
-            "Cego"
-          ],
-          "traits": [
-            {
-              "name": "Passo sem rastro",
-              "desc": "O cinzento não deixa rastro sobre sal, areia nem cinza. Os testes para rastreá-lo têm Desvantagem."
-            },
-            {
-              "name": "Vê pelo tremor",
-              "desc": "O Sentido Sísmico do cinzento não detecta uma criatura que não tenha se movido desde o final do último turno dessa criatura."
-            },
-            {
-              "name": "Sede de água doce",
-              "desc": "Se houver pelo menos um odre de água doce à vista a até 18 m, o cinzento o bebe antes de atacar e perde a sua próxima ação."
-            }
-          ],
-          "actions": [
-            {
-              "name": "Ataques Múltiplos",
-              "reach": "",
-              "desc": "O cinzento faz um ataque de Investida e um de Pisão."
-            },
-            {
-              "name": "Investida",
-              "reach": "alcance 3 m",
-              "desc": ""
-            },
-            {
-              "name": "Pisão",
-              "reach": "",
-              "desc": "Se o alvo for Grande ou menor, fica Caído."
-            },
-            {
-              "name": "Nuvem de sal (Recarga 5–6)",
-              "reach": "emanação de 6 m",
-              "desc": "Em uma falha, o alvo também fica Cego até o final do seu próximo turno."
-            }
-          ]
         }
       }
     }

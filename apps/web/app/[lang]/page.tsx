@@ -5,6 +5,7 @@ import { Separator } from "@repo/ui/components/separator";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { creaturePath } from "../../lib/bestiary";
 import { Ground, Waves } from "./_compendium/decorations";
 import { FeaturedTomeCard, TomeIndex } from "./_compendium/frame";
 import { TOMES } from "./_compendium/tomes";
@@ -94,6 +95,9 @@ export default async function Home() {
   const [locale, dict] = await Promise.all([getLocale(), getDictionary()]);
   const t = dict.home;
   const bestiary = href(locale, "/bestiary");
+  // Los ids de la Farolera y el Cenizo en la base (`apps/api/seeds/monsters-compendios.json`).
+  const lamplighter = href(locale, creaturePath(331, t.lamplighter.name));
+  const ashwalker = href(locale, creaturePath(332, t.ashwalker.name));
   return (
     <main>
       <section className="relative z-1 mt-6">
@@ -172,7 +176,7 @@ export default async function Home() {
               <div className="flex min-w-0 flex-col items-start gap-5">
                 <p className="ci-entry__lead">{t.lamplighter.description}</p>
                 <p className="ci-entry__note">{t.lamplighter.note}</p>
-                <Link href={bestiary} className={buttonVariants({ variant: "outline" })}>
+                <Link href={lamplighter} className={buttonVariants({ variant: "outline" })}>
                   {t.openEntry}
                 </Link>
               </div>
@@ -193,7 +197,7 @@ export default async function Home() {
               <div className="flex min-w-0 flex-col items-start gap-5">
                 <p className="ci-entry__lead">{t.ashwalker.description}</p>
                 <p className="ci-entry__note">{t.ashwalker.note}</p>
-                <Link href={bestiary} className={buttonVariants({ variant: "outline" })}>
+                <Link href={ashwalker} className={buttonVariants({ variant: "outline" })}>
                   {t.openEntry}
                 </Link>
               </div>

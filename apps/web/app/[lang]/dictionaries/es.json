@@ -105,11 +105,80 @@
     "back": "Volver a los tomos"
   },
   "bestiary": {
-    "lede": "Criaturas, espíritus y bestias: una por página, con su lámina, sus tablas y su ficha.",
-    "indexLabel": "Criaturas del bestiario",
-    "pagerLabel": "Páginas del bestiario",
-    "previous": "Página anterior",
-    "next": "Página siguiente",
+    "lede": "Las criaturas de la SRD y las del compendio, con filtros para encontrar la que buscás.",
+    "searchLabel": "Nombre",
+    "searchPlaceholder": "Aboleth, dragón, lobo…",
+    "crFrom": "VD desde",
+    "crTo": "VD hasta",
+    "any": "Cualquiera",
+    "typeLabel": "Tipo",
+    "subtypeLabel": "Subtipo",
+    "sizeLabel": "Tamaño",
+    "alignmentLabel": "Alineamiento",
+    "acLabel": "CA",
+    "hpLabel": "PG",
+    "min": "mín.",
+    "max": "máx.",
+    "movementLabel": "Movimiento",
+    "movements": {
+      "burrow": "Excavar",
+      "climb": "Trepar",
+      "fly": "Volar",
+      "swim": "Nadar",
+      "hover": "Vuelo estático"
+    },
+    "sensesLabel": "Sentidos",
+    "languagesLabel": "Idiomas",
+    "resistancesLabel": "Resistencias",
+    "immunitiesLabel": "Inmunidades",
+    "vulnerabilitiesLabel": "Vulnerabilidades",
+    "conditionImmunitiesLabel": "Inmune a condiciones",
+    "savesLabel": "Salvaciones",
+    "skillsLabel": "Pericias",
+    "legendary": "Legendaria",
+    "lair": "Con guarida",
+    "sourceLabel": "Fuente",
+    "sources": {
+      "srd-5.2": "SRD 5.2",
+      "compendios": "Compendios"
+    },
+    "moreFilters": "Más filtros",
+    "apply": "Aplicar",
+    "clear": "Limpiar",
+    "orderLabel": "Orden",
+    "orders": {
+      "vd": "VD, de menor a mayor",
+      "-vd": "VD, de mayor a menor",
+      "nombre": "Nombre, A–Z",
+      "-nombre": "Nombre, Z–A",
+      "ca": "CA, de menor a mayor",
+      "-ca": "CA, de mayor a menor",
+      "pg": "PG, de menor a mayor",
+      "-pg": "PG, de mayor a menor"
+    },
+    "columns": {
+      "cr": "VD",
+      "name": "Nombre",
+      "type": "Tipo",
+      "size": "Tamaño",
+      "ac": "CA",
+      "hp": "PG"
+    },
+    "crGroup": "VD {cr}",
+    "count": "{n} criaturas",
+    "countOne": "1 criatura",
+    "pageOf": "Página {page} de {pages}",
+    "previousPage": "Anterior",
+    "nextPage": "Siguiente",
+    "paginationLabel": "Páginas del listado",
+    "empty": "Ninguna criatura cumple estos filtros.",
+    "apiDown": "El bestiario no responde ahora.",
+    "retry": "Reintentar",
+    "fullPage": "Ver página completa",
+    "loading": "Cargando la ficha…",
+    "loadError": "No se pudo cargar la ficha.",
+    "rowSummary": "{name}, VD {cr}, {type} {size}, CA {ac}, PG {hp}",
+    "back": "Bestiario",
     "habitat": "Hábitat",
     "treasure": "Tesoro",
     "statBlock": "Ficha de {name}",
@@ -137,9 +206,7 @@
     },
     "creatures": {
       "lamplighter": {
-        "name": "Farolera",
         "epithet": "Espíritu que alumbra los cruces olvidados",
-        "kind": "Espíritu menor",
         "habitat": "Caminos, cruces",
         "treasure": "Cualquiera",
         "plateAlt": "La Farolera: mujer de capa raída que sostiene en alto un farol encendido",
@@ -185,52 +252,10 @@
         "quote": {
           "text": "No preguntes si el camino es el correcto. Preguntá a quién le conviene que llegues.",
           "source": "dicho de arrieros"
-        },
-        "stat": {
-          "languages": [
-            "Común",
-            "silvano"
-          ],
-          "resistances": [
-            "Fuego"
-          ],
-          "immunities": [],
-          "conditionImmunities": [
-            "Hechizado"
-          ],
-          "traits": [
-            {
-              "name": "Luz que guía",
-              "desc": "El farol arroja luz brillante en un radio de 6 m y luz tenue 6 m más. Quien camina dentro de esa luz no puede perderse por medios no mágicos."
-            },
-            {
-              "name": "Una mentira por viajero",
-              "desc": "La primera vez que la farolera miente a una criatura, esa criatura tiene Desventaja en la prueba de Sabiduría (Perspicacia) para notarlo."
-            }
-          ],
-          "actions": [
-            {
-              "name": "Brasa del farol",
-              "reach": "",
-              "desc": ""
-            },
-            {
-              "name": "Camino torcido (Recarga 5–6)",
-              "reach": "una criatura a 18 m o menos",
-              "desc": "El objetivo queda Hechizado hasta el final de su siguiente turno y gasta su movimiento en seguir la luz."
-            },
-            {
-              "name": "Apagar la luz (acción adicional)",
-              "reach": "",
-              "desc": "La farolera apaga su farol y queda Invisible hasta que lo vuelve a encender, ataca o termina su siguiente turno."
-            }
-          ]
         }
       },
       "ashwalker": {
-        "name": "Cenizo",
         "epithet": "Bestia mayor que cruza las salinas sin dejar huella",
-        "kind": "Bestia mayor",
         "habitat": "Salinas, desierto",
         "treasure": "Ninguno",
         "plateAlt": "El Cenizo: bestia enorme y sin ojos, de piel agrietada, que olfatea un cuenco de agua junto a un mojón de piedras",
@@ -274,50 +299,6 @@
         "quote": {
           "text": "Dejale el agua. Lo que te ahorrás en el odre lo pagás en mulas.",
           "source": "dicho de caravaneros"
-        },
-        "stat": {
-          "languages": [],
-          "resistances": [],
-          "immunities": [],
-          "conditionImmunities": [
-            "Cegado"
-          ],
-          "traits": [
-            {
-              "name": "Paso sin huella",
-              "desc": "El cenizo no deja rastro sobre sal, arena ni ceniza. Las pruebas para rastrearlo tienen Desventaja."
-            },
-            {
-              "name": "Ve por el temblor",
-              "desc": "El sentido sísmico del cenizo no detecta a una criatura que no se haya movido desde el final del último turno de esa criatura."
-            },
-            {
-              "name": "Sed de agua dulce",
-              "desc": "Si hay al menos un odre de agua dulce a la vista a 18 m o menos, el cenizo lo bebe antes de atacar y pierde su siguiente acción."
-            }
-          ],
-          "actions": [
-            {
-              "name": "Ataque múltiple",
-              "reach": "",
-              "desc": "El cenizo hace un ataque de Embestida y uno de Pisotón."
-            },
-            {
-              "name": "Embestida",
-              "reach": "alcance 3 m",
-              "desc": ""
-            },
-            {
-              "name": "Pisotón",
-              "reach": "",
-              "desc": "Si el objetivo es Grande o más pequeño, queda Derribado."
-            },
-            {
-              "name": "Nube de sal (Recarga 5–6)",
-              "reach": "emanación de 6 m",
-              "desc": "Con un fallo, el objetivo además queda Cegado hasta el final de su siguiente turno."
-            }
-          ]
         }
       }
     }
