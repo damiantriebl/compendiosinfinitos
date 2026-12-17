@@ -177,7 +177,7 @@
     "fullPage": "Ver página completa",
     "loading": "Carregando a ficha…",
     "loadError": "Não foi possível carregar a ficha.",
-    "rowSummary": "{name}, ND {cr}, {type} {size}, CA {ac}, PV {hp}",
+    "rowSummary": "{name}, ND {cr}, {kind}, CA {ac}, PV {hp}",
     "back": "Bestiário",
     "habitat": "Habitat",
     "treasure": "Tesouro",

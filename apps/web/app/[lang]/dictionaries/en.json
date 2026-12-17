@@ -177,7 +177,7 @@
     "fullPage": "See full page",
     "loading": "Loading the stat block…",
     "loadError": "The stat block couldn't be loaded.",
-    "rowSummary": "{name}, CR {cr}, {size} {type}, AC {ac}, HP {hp}",
+    "rowSummary": "{name}, CR {cr}, {kind}, AC {ac}, HP {hp}",
     "back": "Bestiary",
     "habitat": "Habitat",
     "treasure": "Treasure",

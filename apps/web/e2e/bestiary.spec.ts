@@ -52,6 +52,14 @@ test("no results offers to clear the filters", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Limpiar" })).toHaveAttribute("href", "/es/bestiario");
 });
 
+test("the row sentence puts the type first and agrees in gender", async ({ page }) => {
+  // La búsqueda también trae el enjambre («Enjambre de murciélagos»), que va después por VD.
+  await page.goto("/es/bestiario?q=murci");
+  await expect(row(page, "Murciélago").first()).toHaveAttribute("aria-label", "Murciélago, VD 0, bestia diminuta, CA 12, PG 1");
+  await page.goto("/pt/bestiario?q=morceg");
+  await expect(row(page, "Morcego").first()).toHaveAttribute("aria-label", "Morcego, ND 0, fera miúda, CA 12, PV 1");
+});
+
 test("without JavaScript a row shows the link to its page", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
