@@ -17,8 +17,10 @@ function typeName(monster: MonsterSummary, locale: Locale): string {
 const sizeName = (size: string, locale: Locale) => SIZES[size as keyof typeof SIZES]?.name[locale] ?? size;
 
 /**
- * La fila como frase para el lector de pantalla: «Dragón azul joven, VD 10, dragón grande (cromático), CA 18, PG 152».
- * Tipo, tamaño y subtipo salen de `creatureKind`, en el orden de cada idioma y concordando en género («bestia diminuta»).
+ * La fila como frase para el lector de pantalla: «Dragón azul joven, VD 9, dragón grande (cromático), CA 18, PG 152».
+ * Tipo, tamaño y subtipo salen de `creatureKind`, con el orden y la concordancia de la línea del bloque («bestia
+ * diminuta»). El listado no trae el enjambre ni el segundo tamaño, así que la fila no los dice: el Enjambre de
+ * murciélagos es «bestia grande» y no «enjambre grande de bestias diminutas».
  */
 function rowSummary(monster: MonsterSummary, locale: Locale, t: Labels): string {
   const values: Record<string, string> = {
