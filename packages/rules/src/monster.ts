@@ -245,11 +245,11 @@ const TYPE_PLURALS: Record<CreatureTypeId, Localized> = {
 
 /**
  * El tamaño en el idioma pedido; en español y portugués, en minúscula y concordando en género y número («diminutas»).
- * Un id que no está en `SIZES` se muestra tal cual.
+ * Un id que no está en `SIZES` (tampoco «constructor», que el objeto hereda) se muestra tal cual.
  */
 const sizeIn = (size: string, g: GrammaticalGender, locale: Locale, plural = false) => {
-  const entry = SIZES[size as Size] as (typeof SIZES)[Size] | undefined;
-  if (!entry) return size;
+  if (!Object.hasOwn(SIZES, size)) return size;
+  const entry = SIZES[size as Size];
   const name = inGender(entry, g, locale);
   // En los dos idiomas el plural de todas las formas de tamaño es la forma más «s» («grandes», «miúdas»).
   return locale === "en" ? name : `${name.toLocaleLowerCase(locale)}${plural ? "s" : ""}`;
@@ -277,9 +277,10 @@ export interface CreatureKindInput {
  * criaturas concuerdan con su propio tipo; un tipo fuera de tabla va en masculino.
  */
 export function creatureKind({ type, size, sizeAlt, tag, swarm }: CreatureKindInput, locale: Locale): { text: string; gender: GrammaticalGender } {
-  const known = CREATURE_TYPES[type as CreatureTypeId] as (typeof CREATURE_TYPES)[CreatureTypeId] | undefined;
+  // `Object.hasOwn`: un tipo inventado como «constructor» no tiene que leer el prototipo de la tabla.
+  const known = Object.hasOwn(CREATURE_TYPES, type) ? CREATURE_TYPES[type as CreatureTypeId] : undefined;
   const typeName = known?.name[locale] ?? type;
-  const plural = TYPE_PLURALS[type as CreatureTypeId]?.[locale] ?? type;
+  const plural = known ? TYPE_PLURALS[type as CreatureTypeId][locale] : type;
   if (locale === "en") {
     const sizes = `${sizeIn(size, "m", locale)}${sizeAlt ? ` ${TEXT.or.en} ${sizeIn(sizeAlt, "m", locale)}` : ""}`;
     const noun = swarm ? `${TEXT.swarm.en} of ${sizeIn(swarm, "m", locale)} ${plural}` : typeName;

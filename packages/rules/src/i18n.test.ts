@@ -300,5 +300,10 @@ describe("stat block line agreement", () => {
     expect(creatureKind({ type: "undead", size: "X" }, "es")).toEqual({ text: "Muerto viviente X", gender: "m" });
     expect(creatureKind({ type: "aberration", size: "L" }, "es")).toEqual({ text: "Aberración grande", gender: "f" });
     expect(creatureKind({ type: "aberration", size: "L", tag: "Titan" }, "en")).toEqual({ text: "Large Aberration (Titan)", gender: "m" });
+    // Un texto con nombre de propiedad del prototipo («constructor» también es una palabra) no es un id de tabla.
+    expect(creatureKind({ type: "constructor", size: "toString" }, "es")).toEqual({ text: "Constructor toString", gender: "m" });
+    expect(creatureKind({ type: "valueOf", size: "constructor" }, "en")).toEqual({ text: "constructor valueOf", gender: "m" });
+    expect(creatureKind({ type: "toString", size: "M", swarm: "constructor" }, "pt").text).toBe("Enxame médio de toString constructor");
+    expect(Monster.fromPayload({ ...base, type: "constructor" }).toStatBlock("es").line).toBe("Constructor mediano, sin alineamiento");
   });
 });
