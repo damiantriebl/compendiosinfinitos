@@ -1,0 +1,1590 @@
+{
+ "30": {
+  "_en": "Bone Devil",
+  "_source_hash": "1baebb85a0f5c9a523fe4011f77efc757fc7d0796a0cc1737746202ddc5a7789",
+  "names": {
+   "es": "Diablo óseo",
+   "pt": "Diabo Ossudo"
+  },
+  "es": {
+   "tag": "Diablo",
+   "langs": [
+    "Infernal; telepatía ⟦36⟧"
+   ],
+   "sense_notes": {
+    "darkvision": "atraviesa la Oscuridad mágica"
+   },
+   "traits": [
+    {
+     "name": "Restauración diabólica",
+     "desc": "Si el diablo muere fuera de los Nueve Infiernos, su cuerpo desaparece en una humareda sulfurosa y obtiene al instante un cuerpo nuevo: revive con todos sus puntos de golpe en algún lugar de los Nueve Infiernos."
+    },
+    {
+     "name": "Resistencia a la magia",
+     "desc": "El diablo tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El diablo hace dos ataques de Garra y un ataque de Aguijón infernal."
+    },
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Aguijón infernal",
+     "desc": ", y el objetivo queda Envenenado hasta el inicio del siguiente turno del diablo. Mientras esté Envenenado, el objetivo no puede recuperar puntos de golpe."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Diabo",
+   "langs": [
+    "Infernal; telepatia ⟦36⟧"
+   ],
+   "sense_notes": {
+    "darkvision": "atravessa a Escuridão mágica"
+   },
+   "traits": [
+    {
+     "name": "Restauração diabólica",
+     "desc": "Se o diabo morrer fora dos Nove Infernos, seu corpo desaparece em uma fumaça sulfurosa e ele recebe um novo corpo instantaneamente, revivendo com todos os seus pontos de vida em algum lugar dos Nove Infernos."
+    },
+    {
+     "name": "Resistência à magia",
+     "desc": "O diabo tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O diabo faz dois ataques de Garra e um ataque de Ferrão infernal."
+    },
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Ferrão infernal",
+     "desc": ", e o alvo fica Envenenado até o início do próximo turno do diabo. Enquanto estiver Envenenado, o alvo não pode recuperar pontos de vida."
+    }
+   ]
+  }
+ },
+ "31": {
+  "_en": "Brass Dragon Wyrmling",
+  "_source_hash": "b8e12913b4cf077c5f2ea841264ba269850303c3082cdd7b32f638fa865930b9",
+  "names": {
+   "es": "Cría de dragón de oropel",
+   "pt": "Filhote de Dragão de Latão"
+  },
+  "es": {
+   "tag": "Metálico",
+   "langs": [
+    "Dracónico"
+   ],
+   "actions": [
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de fuego (Recarga 5–6)",
+     "reach": "cada criatura en una línea de ⟦6⟧ de largo y ⟦1.5⟧ de ancho"
+    },
+    {
+     "name": "Aliento de sueño",
+     "reach": "cada criatura en un cono de ⟦4.5⟧",
+     "desc": "Fallo: el objetivo queda Incapacitado hasta el final de su siguiente turno, momento en el que repite la tirada de salvación. Segundo fallo: el objetivo queda Inconsciente durante 1 minuto. Este efecto termina para el objetivo si recibe daño o si una criatura a ⟦1.5⟧ o menos de él usa una acción para despertarlo."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Metálico",
+   "langs": [
+    "Dracônico"
+   ],
+   "actions": [
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro de fogo (Recarga 5–6)",
+     "reach": "cada criatura em uma linha de ⟦6⟧ de comprimento e ⟦1.5⟧ de largura"
+    },
+    {
+     "name": "Sopro do sono",
+     "reach": "cada criatura em um cone de ⟦4.5⟧",
+     "desc": "Falha: o alvo fica Incapacitado até o final do próximo turno dele, momento em que repete o teste de resistência. Segunda falha: o alvo fica Inconsciente por 1 minuto. Esse efeito termina para o alvo se ele sofrer dano ou se uma criatura a até ⟦1.5⟧ dele usar uma ação para acordá-lo."
+    }
+   ]
+  }
+ },
+ "32": {
+  "_en": "Young Brass Dragon",
+  "_source_hash": "9947dd0353372064c83683cc66b05525c7cac9e39a83a266060c675d5ec1aefc",
+  "names": {
+   "es": "Dragón de oropel joven",
+   "pt": "Dragão de Latão Jovem"
+  },
+  "es": {
+   "tag": "Metálico",
+   "langs": [
+    "Común, dracónico"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace tres ataques de Desgarrar. Puede reemplazar dos ataques por un uso de Aliento de sueño."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de fuego (Recarga 5–6)",
+     "reach": "cada criatura en una línea de ⟦12⟧ de largo y ⟦1.5⟧ de ancho"
+    },
+    {
+     "name": "Aliento de sueño",
+     "reach": "cada criatura en un cono de ⟦9⟧",
+     "desc": "Fallo: el objetivo queda Incapacitado hasta el final de su siguiente turno, momento en el que repite la tirada de salvación. Segundo fallo: el objetivo queda Inconsciente durante 1 minuto. Este efecto termina para el objetivo si recibe daño o si una criatura a ⟦1.5⟧ o menos de él usa una acción para despertarlo."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Metálico",
+   "langs": [
+    "Comum, Dracônico"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz três ataques de Dilacerar. Ele pode substituir dois ataques por um uso de Sopro do sono."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro de fogo (Recarga 5–6)",
+     "reach": "cada criatura em uma linha de ⟦12⟧ de comprimento e ⟦1.5⟧ de largura"
+    },
+    {
+     "name": "Sopro do sono",
+     "reach": "cada criatura em um cone de ⟦9⟧",
+     "desc": "Falha: o alvo fica Incapacitado até o final do próximo turno dele, momento em que repete o teste de resistência. Segunda falha: o alvo fica Inconsciente por 1 minuto. Esse efeito termina para o alvo se ele sofrer dano ou se uma criatura a até ⟦1.5⟧ dele usar uma ação para acordá-lo."
+    }
+   ]
+  }
+ },
+ "33": {
+  "_en": "Adult Brass Dragon",
+  "_source_hash": "e125dabdc936c2a15644b382765ceb25bf23e52ea097e540e4641ce3c72b3a15",
+  "names": {
+   "es": "Dragón de oropel adulto",
+   "pt": "Dragão de Latão Adulto"
+  },
+  "es": {
+   "tag": "Metálico",
+   "langs": [
+    "Común, dracónico"
+   ],
+   "traits": [
+    {
+     "name": "Resistencia legendaria (3/día, o 4/día en su guarida)",
+     "desc": "Si el dragón falla una tirada de salvación, puede elegir tener éxito en su lugar."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace tres ataques de Desgarrar. Puede reemplazar un ataque por un uso de (A) Aliento de sueño o (B) Lanzamiento de conjuros para lanzar Rayo abrasador."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de fuego (Recarga 5–6)",
+     "reach": "cada criatura en una línea de ⟦18⟧ de largo y ⟦1.5⟧ de ancho"
+    },
+    {
+     "name": "Aliento de sueño",
+     "reach": "cada criatura en un cono de ⟦18⟧",
+     "desc": "Fallo: el objetivo queda Incapacitado hasta el final de su siguiente turno, momento en el que repite la tirada de salvación. Segundo fallo: el objetivo queda Inconsciente durante 10 minutos. Este efecto termina para el objetivo si recibe daño o si una criatura a ⟦1.5⟧ o menos de él usa una acción para despertarlo."
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El dragón lanza uno de los siguientes conjuros, sin necesitar componentes materiales y usando Carisma como aptitud mágica (CD de salvación de conjuros 16):\nA voluntad: Detectar magia, Ilusión menor, Rayo abrasador, Cambiar de forma (solo forma de bestia o de humanoide, sin obtener puntos de golpe temporales del conjuro y sin necesitar Concentración ni puntos de golpe temporales para mantener el conjuro), Hablar con los animales\n1/día cada uno: Detectar pensamientos, Controlar el clima"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de acciones legendarias: 3 (4 en su guarida)",
+     "desc": "Inmediatamente después del turno de otra criatura, el dragón puede gastar un uso para realizar una de las siguientes acciones. El dragón recupera todos los usos gastados al inicio de cada uno de sus turnos."
+    },
+    {
+     "name": "Luz llameante",
+     "desc": "El dragón usa Lanzamiento de conjuros para lanzar Rayo abrasador."
+    },
+    {
+     "name": "Abalanzarse",
+     "desc": "El dragón se mueve hasta la mitad de su velocidad y hace un ataque de Desgarrar."
+    },
+    {
+     "name": "Arenas abrasadoras",
+     "desc": "Tirada de salvación de Destreza: CD 16, una criatura que el dragón pueda ver a ⟦36⟧ o menos de él. Fallo: 27 (6d8) de daño de fuego, y la velocidad del objetivo se reduce a la mitad hasta el final de su siguiente turno. Fallo o éxito: el dragón no puede volver a realizar esta acción hasta el inicio de su siguiente turno."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Metálico",
+   "langs": [
+    "Comum, Dracônico"
+   ],
+   "traits": [
+    {
+     "name": "Resistência lendária (3/dia, ou 4/dia no covil)",
+     "desc": "Se o dragão falhar em um teste de resistência, ele pode escolher ser bem-sucedido em vez disso."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz três ataques de Dilacerar. Ele pode substituir um ataque por um uso de (A) Sopro do sono ou (B) Conjuração para conjurar Raio Ardente."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro de fogo (Recarga 5–6)",
+     "reach": "cada criatura em uma linha de ⟦18⟧ de comprimento e ⟦1.5⟧ de largura"
+    },
+    {
+     "name": "Sopro do sono",
+     "reach": "cada criatura em um cone de ⟦18⟧",
+     "desc": "Falha: o alvo fica Incapacitado até o final do próximo turno dele, momento em que repete o teste de resistência. Segunda falha: o alvo fica Inconsciente por 10 minutos. Esse efeito termina para o alvo se ele sofrer dano ou se uma criatura a até ⟦1.5⟧ dele usar uma ação para acordá-lo."
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O dragão conjura uma das seguintes magias, sem precisar de componentes materiais e usando Carisma como atributo de conjuração (CD de resistência de magia 16):\nÀ vontade: Detectar Magia, Ilusão Menor, Raio Ardente, Metamorfose Verdadeira (somente forma de fera ou humanoide, sem receber pontos de vida temporários da magia e sem precisar de Concentração nem de pontos de vida temporários para manter a magia), Falar com Animais\n1/dia cada: Detectar Pensamentos, Controlar o Clima"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de ações lendárias: 3 (4 no covil)",
+     "desc": "Imediatamente após o turno de outra criatura, o dragão pode gastar um uso para realizar uma das seguintes ações. O dragão recupera todos os usos gastos no início de cada um de seus turnos."
+    },
+    {
+     "name": "Luz flamejante",
+     "desc": "O dragão usa Conjuração para conjurar Raio Ardente."
+    },
+    {
+     "name": "Bote",
+     "desc": "O dragão se move até a metade do seu deslocamento e faz um ataque de Dilacerar."
+    },
+    {
+     "name": "Areias escaldantes",
+     "desc": "Teste de Resistência de Destreza: CD 16, uma criatura que o dragão possa ver a até ⟦36⟧ dele. Falha: 27 (6d8) de dano de fogo, e o deslocamento do alvo é reduzido à metade até o final do próximo turno dele. Falha ou sucesso: o dragão não pode realizar esta ação novamente até o início do próximo turno dele."
+    }
+   ]
+  }
+ },
+ "34": {
+  "_en": "Ancient Brass Dragon",
+  "_source_hash": "2763a8cb470d4547be5e8c5e23259c133d72e73a5809bc85ffd2df3454a34a55",
+  "names": {
+   "es": "Dragón de oropel anciano",
+   "pt": "Dragão de Latão Ancião"
+  },
+  "es": {
+   "tag": "Metálico",
+   "langs": [
+    "Común, dracónico"
+   ],
+   "traits": [
+    {
+     "name": "Resistencia legendaria (4/día, o 5/día en su guarida)",
+     "desc": "Si el dragón falla una tirada de salvación, puede elegir tener éxito en su lugar."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace tres ataques de Desgarrar. Puede reemplazar un ataque por un uso de (A) Aliento de sueño o (B) Lanzamiento de conjuros para lanzar Rayo abrasador (versión de nivel 3)."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de fuego (Recarga 5–6)",
+     "reach": "cada criatura en una línea de ⟦27⟧ de largo y ⟦1.5⟧ de ancho"
+    },
+    {
+     "name": "Aliento de sueño",
+     "reach": "cada criatura en un cono de ⟦27⟧",
+     "desc": "Fallo: el objetivo queda Incapacitado hasta el final de su siguiente turno, momento en el que repite la tirada de salvación. Segundo fallo: el objetivo queda Inconsciente durante 10 minutos. Este efecto termina para el objetivo si recibe daño o si una criatura a ⟦1.5⟧ o menos de él usa una acción para despertarlo."
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El dragón lanza uno de los siguientes conjuros, sin necesitar componentes materiales y usando Carisma como aptitud mágica (CD de salvación de conjuros 20):\nA voluntad: Detectar magia, Ilusión menor, Rayo abrasador (versión de nivel 3), Cambiar de forma (solo forma de bestia o de humanoide, sin obtener puntos de golpe temporales del conjuro y sin necesitar Concentración ni puntos de golpe temporales para mantener el conjuro), Hablar con los animales\n1/día cada uno: Controlar el clima, Detectar pensamientos"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de acciones legendarias: 3 (4 en su guarida)",
+     "desc": "Inmediatamente después del turno de otra criatura, el dragón puede gastar un uso para realizar una de las siguientes acciones. El dragón recupera todos los usos gastados al inicio de cada uno de sus turnos."
+    },
+    {
+     "name": "Luz llameante",
+     "desc": "El dragón usa Lanzamiento de conjuros para lanzar Rayo abrasador (versión de nivel 3)."
+    },
+    {
+     "name": "Abalanzarse",
+     "desc": "El dragón se mueve hasta la mitad de su velocidad y hace un ataque de Desgarrar."
+    },
+    {
+     "name": "Arenas abrasadoras",
+     "desc": "Tirada de salvación de Destreza: CD 20, una criatura que el dragón pueda ver a ⟦36⟧ o menos de él. Fallo: 36 (8d8) de daño de fuego, y la velocidad del objetivo se reduce a la mitad hasta el final de su siguiente turno. Fallo o éxito: el dragón no puede volver a realizar esta acción hasta el inicio de su siguiente turno."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Metálico",
+   "langs": [
+    "Comum, Dracônico"
+   ],
+   "traits": [
+    {
+     "name": "Resistência lendária (4/dia, ou 5/dia no covil)",
+     "desc": "Se o dragão falhar em um teste de resistência, ele pode escolher ser bem-sucedido em vez disso."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz três ataques de Dilacerar. Ele pode substituir um ataque por um uso de (A) Sopro do sono ou (B) Conjuração para conjurar Raio Ardente (versão de nível 3)."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro de fogo (Recarga 5–6)",
+     "reach": "cada criatura em uma linha de ⟦27⟧ de comprimento e ⟦1.5⟧ de largura"
+    },
+    {
+     "name": "Sopro do sono",
+     "reach": "cada criatura em um cone de ⟦27⟧",
+     "desc": "Falha: o alvo fica Incapacitado até o final do próximo turno dele, momento em que repete o teste de resistência. Segunda falha: o alvo fica Inconsciente por 10 minutos. Esse efeito termina para o alvo se ele sofrer dano ou se uma criatura a até ⟦1.5⟧ dele usar uma ação para acordá-lo."
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O dragão conjura uma das seguintes magias, sem precisar de componentes materiais e usando Carisma como atributo de conjuração (CD de resistência de magia 20):\nÀ vontade: Detectar Magia, Ilusão Menor, Raio Ardente (versão de nível 3), Metamorfose Verdadeira (somente forma de fera ou humanoide, sem receber pontos de vida temporários da magia e sem precisar de Concentração nem de pontos de vida temporários para manter a magia), Falar com Animais\n1/dia cada: Controlar o Clima, Detectar Pensamentos"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de ações lendárias: 3 (4 no covil)",
+     "desc": "Imediatamente após o turno de outra criatura, o dragão pode gastar um uso para realizar uma das seguintes ações. O dragão recupera todos os usos gastos no início de cada um de seus turnos."
+    },
+    {
+     "name": "Luz flamejante",
+     "desc": "O dragão usa Conjuração para conjurar Raio Ardente (versão de nível 3)."
+    },
+    {
+     "name": "Bote",
+     "desc": "O dragão se move até a metade do seu deslocamento e faz um ataque de Dilacerar."
+    },
+    {
+     "name": "Areias escaldantes",
+     "desc": "Teste de Resistência de Destreza: CD 20, uma criatura que o dragão possa ver a até ⟦36⟧ dele. Falha: 36 (8d8) de dano de fogo, e o deslocamento do alvo é reduzido à metade até o final do próximo turno dele. Falha ou sucesso: o dragão não pode realizar esta ação novamente até o início do próximo turno dele."
+    }
+   ]
+  }
+ },
+ "35": {
+  "_en": "Bronze Dragon Wyrmling",
+  "_source_hash": "858f79416ffab3133984e2dea5ee64cbf93f97f06076575dec65866c18de7584",
+  "names": {
+   "es": "Cría de dragón de bronce",
+   "pt": "Filhote de Dragão de Bronze"
+  },
+  "es": {
+   "tag": "Metálico",
+   "langs": [
+    "Dracónico"
+   ],
+   "traits": [
+    {
+     "name": "Anfibio",
+     "desc": "El dragón puede respirar aire y agua."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace dos ataques de Desgarrar."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de relámpago (Recarga 5–6)",
+     "reach": "cada criatura en una línea de ⟦12⟧ de largo y ⟦1.5⟧ de ancho"
+    },
+    {
+     "name": "Aliento de repulsión",
+     "reach": "cada criatura en un cono de ⟦9⟧",
+     "desc": "Fallo: el objetivo es empujado hasta ⟦9⟧ en línea recta alejándose del dragón y queda Derribado."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Metálico",
+   "langs": [
+    "Dracônico"
+   ],
+   "traits": [
+    {
+     "name": "Anfíbio",
+     "desc": "O dragão pode respirar ar e água."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz dois ataques de Dilacerar."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro elétrico (Recarga 5–6)",
+     "reach": "cada criatura em uma linha de ⟦12⟧ de comprimento e ⟦1.5⟧ de largura"
+    },
+    {
+     "name": "Sopro de repulsão",
+     "reach": "cada criatura em um cone de ⟦9⟧",
+     "desc": "Falha: o alvo é empurrado até ⟦9⟧ em linha reta para longe do dragão e fica Caído."
+    }
+   ]
+  }
+ },
+ "36": {
+  "_en": "Young Bronze Dragon",
+  "_source_hash": "458e7c9c0648a8843af67d868dce93588717ea0b00bbc34829bb5a8deab28776",
+  "names": {
+   "es": "Dragón de bronce joven",
+   "pt": "Dragão de Bronze Jovem"
+  },
+  "es": {
+   "tag": "Metálico",
+   "langs": [
+    "Común, dracónico"
+   ],
+   "traits": [
+    {
+     "name": "Anfibio",
+     "desc": "El dragón puede respirar aire y agua."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace tres ataques de Desgarrar. Puede reemplazar un ataque por un uso de Aliento de repulsión."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de relámpago (Recarga 5–6)",
+     "reach": "cada criatura en una línea de ⟦18⟧ de largo y ⟦1.5⟧ de ancho"
+    },
+    {
+     "name": "Aliento de repulsión",
+     "reach": "cada criatura en un cono de ⟦9⟧",
+     "desc": "Fallo: el objetivo es empujado hasta ⟦12⟧ en línea recta alejándose del dragón y queda Derribado."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Metálico",
+   "langs": [
+    "Comum, Dracônico"
+   ],
+   "traits": [
+    {
+     "name": "Anfíbio",
+     "desc": "O dragão pode respirar ar e água."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz três ataques de Dilacerar. Ele pode substituir um ataque por um uso de Sopro de repulsão."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro elétrico (Recarga 5–6)",
+     "reach": "cada criatura em uma linha de ⟦18⟧ de comprimento e ⟦1.5⟧ de largura"
+    },
+    {
+     "name": "Sopro de repulsão",
+     "reach": "cada criatura em um cone de ⟦9⟧",
+     "desc": "Falha: o alvo é empurrado até ⟦12⟧ em linha reta para longe do dragão e fica Caído."
+    }
+   ]
+  }
+ },
+ "37": {
+  "_en": "Adult Bronze Dragon",
+  "_source_hash": "1200c78903c4f51d498ee355a56c7566aca8008bd0e5575f430df2b2e2f337e3",
+  "names": {
+   "es": "Dragón de bronce adulto",
+   "pt": "Dragão de Bronze Adulto"
+  },
+  "es": {
+   "tag": "Metálico",
+   "langs": [
+    "Común, dracónico"
+   ],
+   "traits": [
+    {
+     "name": "Anfibio",
+     "desc": "El dragón puede respirar aire y agua."
+    },
+    {
+     "name": "Resistencia legendaria (3/día, o 4/día en su guarida)",
+     "desc": "Si el dragón falla una tirada de salvación, puede elegir tener éxito en su lugar."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace tres ataques de Desgarrar. Puede reemplazar un ataque por un uso de (A) Aliento de repulsión o (B) Lanzamiento de conjuros para lanzar Saeta guía (versión de nivel 2)."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de relámpago (Recarga 5–6)",
+     "reach": "cada criatura en una línea de ⟦27⟧ de largo y ⟦1.5⟧ de ancho"
+    },
+    {
+     "name": "Aliento de repulsión",
+     "reach": "cada criatura en un cono de ⟦9⟧",
+     "desc": "Fallo: el objetivo es empujado hasta ⟦18⟧ en línea recta alejándose del dragón y queda Derribado."
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El dragón lanza uno de los siguientes conjuros, sin necesitar componentes materiales y usando Carisma como aptitud mágica (CD de salvación de conjuros 17, +10 para impactar con ataques de conjuro):\nA voluntad: Detectar magia, Saeta guía (versión de nivel 2), Cambiar de forma (solo forma de bestia o de humanoide, sin obtener puntos de golpe temporales del conjuro y sin necesitar Concentración ni puntos de golpe temporales para mantener el conjuro), Hablar con los animales, Taumaturgia\n1/día cada uno: Detectar pensamientos, Respirar bajo el agua"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de acciones legendarias: 3 (4 en su guarida)",
+     "desc": "Inmediatamente después del turno de otra criatura, el dragón puede gastar un uso para realizar una de las siguientes acciones. El dragón recupera todos los usos gastados al inicio de cada uno de sus turnos."
+    },
+    {
+     "name": "Luz guía",
+     "desc": "El dragón usa Lanzamiento de conjuros para lanzar Saeta guía (versión de nivel 2)."
+    },
+    {
+     "name": "Abalanzarse",
+     "desc": "El dragón se mueve hasta la mitad de su velocidad y hace un ataque de Desgarrar."
+    },
+    {
+     "name": "Estampido atronador",
+     "desc": "Tirada de salvación de Constitución: CD 17, cada criatura en una esfera de ⟦6⟧ de radio centrada en un punto que el dragón pueda ver a ⟦27⟧ o menos de él. Fallo: 10 (3d6)\nde daño de trueno, y el objetivo queda Ensordecido hasta el final de su siguiente turno."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Metálico",
+   "langs": [
+    "Comum, Dracônico"
+   ],
+   "traits": [
+    {
+     "name": "Anfíbio",
+     "desc": "O dragão pode respirar ar e água."
+    },
+    {
+     "name": "Resistência lendária (3/dia, ou 4/dia no covil)",
+     "desc": "Se o dragão falhar em um teste de resistência, ele pode escolher ser bem-sucedido em vez disso."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz três ataques de Dilacerar. Ele pode substituir um ataque por um uso de (A) Sopro de repulsão ou (B) Conjuração para conjurar Raio Guiador (versão de nível 2)."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro elétrico (Recarga 5–6)",
+     "reach": "cada criatura em uma linha de ⟦27⟧ de comprimento e ⟦1.5⟧ de largura"
+    },
+    {
+     "name": "Sopro de repulsão",
+     "reach": "cada criatura em um cone de ⟦9⟧",
+     "desc": "Falha: o alvo é empurrado até ⟦18⟧ em linha reta para longe do dragão e fica Caído."
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O dragão conjura uma das seguintes magias, sem precisar de componentes materiais e usando Carisma como atributo de conjuração (CD de resistência de magia 17, +10 para acertar com ataques de magia):\nÀ vontade: Detectar Magia, Raio Guiador (versão de nível 2), Metamorfose Verdadeira (somente forma de fera ou humanoide, sem receber pontos de vida temporários da magia e sem precisar de Concentração nem de pontos de vida temporários para manter a magia), Falar com Animais, Taumaturgia\n1/dia cada: Detectar Pensamentos, Respirar na Água"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de ações lendárias: 3 (4 no covil)",
+     "desc": "Imediatamente após o turno de outra criatura, o dragão pode gastar um uso para realizar uma das seguintes ações. O dragão recupera todos os usos gastos no início de cada um de seus turnos."
+    },
+    {
+     "name": "Luz guia",
+     "desc": "O dragão usa Conjuração para conjurar Raio Guiador (versão de nível 2)."
+    },
+    {
+     "name": "Bote",
+     "desc": "O dragão se move até a metade do seu deslocamento e faz um ataque de Dilacerar."
+    },
+    {
+     "name": "Estrondo trovejante",
+     "desc": "Teste de Resistência de Constituição: CD 17, cada criatura em uma esfera de ⟦6⟧ de raio centrada em um ponto que o dragão possa ver a até ⟦27⟧ dele. Falha: 10 (3d6)\nde dano trovejante, e o alvo fica Surdo até o final do próximo turno dele."
+    }
+   ]
+  }
+ },
+ "38": {
+  "_en": "Ancient Bronze Dragon",
+  "_source_hash": "c358c7d3d7e94cee26f6106ccade69a6187286164a43f86a97a28845a2942a98",
+  "names": {
+   "es": "Dragón de bronce anciano",
+   "pt": "Dragão de Bronze Ancião"
+  },
+  "es": {
+   "tag": "Metálico",
+   "langs": [
+    "Común, dracónico"
+   ],
+   "traits": [
+    {
+     "name": "Anfibio",
+     "desc": "El dragón puede respirar aire y agua."
+    },
+    {
+     "name": "Resistencia legendaria (4/día, o 5/día en su guarida)",
+     "desc": "Si el dragón falla una tirada de salvación, puede elegir tener éxito en su lugar."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace tres ataques de Desgarrar. Puede reemplazar un ataque por un uso de (A) Aliento de repulsión o (B) Lanzamiento de conjuros para lanzar Saeta guía (versión de nivel 2)."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de relámpago (Recarga 5–6)",
+     "reach": "cada criatura en una línea de ⟦36⟧ de largo y ⟦3⟧ de ancho"
+    },
+    {
+     "name": "Aliento de repulsión",
+     "reach": "cada criatura en un cono de ⟦9⟧",
+     "desc": "Fallo: el objetivo es empujado hasta ⟦18⟧ en línea recta alejándose del dragón y queda Derribado."
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El dragón lanza uno de los siguientes conjuros, sin necesitar componentes materiales y usando Carisma como aptitud mágica (CD de salvación de conjuros 22, +14 para impactar con ataques de conjuro):\nA voluntad: Detectar magia, Saeta guía (versión de nivel 2), Cambiar de forma (solo forma de bestia o de humanoide, sin obtener puntos de golpe temporales del conjuro y sin necesitar Concentración ni puntos de golpe temporales para mantener el conjuro), Hablar con los animales, Taumaturgia\n1/día cada uno: Detectar pensamientos, Controlar agua, Escudriñar, Respirar bajo el agua"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de acciones legendarias: 3 (4 en su guarida)",
+     "desc": "Inmediatamente después del turno de otra criatura, el dragón puede gastar un uso para realizar una de las siguientes acciones. El dragón recupera todos los usos gastados al inicio de cada uno de sus turnos."
+    },
+    {
+     "name": "Luz guía",
+     "desc": "El dragón usa Lanzamiento de conjuros para lanzar Saeta guía (versión de nivel 2)."
+    },
+    {
+     "name": "Abalanzarse",
+     "desc": "El dragón se mueve hasta la mitad de su velocidad y hace un ataque de Desgarrar."
+    },
+    {
+     "name": "Estampido atronador",
+     "desc": "Tirada de salvación de Constitución: CD 22, cada criatura en una esfera de ⟦6⟧ de radio centrada en un punto que el dragón pueda ver a ⟦36⟧ o menos de él. Fallo: 13 (3d8) de daño de trueno, y el objetivo queda Ensordecido hasta el final de su siguiente turno."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Metálico",
+   "langs": [
+    "Comum, Dracônico"
+   ],
+   "traits": [
+    {
+     "name": "Anfíbio",
+     "desc": "O dragão pode respirar ar e água."
+    },
+    {
+     "name": "Resistência lendária (4/dia, ou 5/dia no covil)",
+     "desc": "Se o dragão falhar em um teste de resistência, ele pode escolher ser bem-sucedido em vez disso."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz três ataques de Dilacerar. Ele pode substituir um ataque por um uso de (A) Sopro de repulsão ou (B) Conjuração para conjurar Raio Guiador (versão de nível 2)."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro elétrico (Recarga 5–6)",
+     "reach": "cada criatura em uma linha de ⟦36⟧ de comprimento e ⟦3⟧ de largura"
+    },
+    {
+     "name": "Sopro de repulsão",
+     "reach": "cada criatura em um cone de ⟦9⟧",
+     "desc": "Falha: o alvo é empurrado até ⟦18⟧ em linha reta para longe do dragão e fica Caído."
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O dragão conjura uma das seguintes magias, sem precisar de componentes materiais e usando Carisma como atributo de conjuração (CD de resistência de magia 22, +14 para acertar com ataques de magia):\nÀ vontade: Detectar Magia, Raio Guiador (versão de nível 2), Metamorfose Verdadeira (somente forma de fera ou humanoide, sem receber pontos de vida temporários da magia e sem precisar de Concentração nem de pontos de vida temporários para manter a magia), Falar com Animais, Taumaturgia\n1/dia cada: Detectar Pensamentos, Controlar a Água, Vidência, Respirar na Água"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de ações lendárias: 3 (4 no covil)",
+     "desc": "Imediatamente após o turno de outra criatura, o dragão pode gastar um uso para realizar uma das seguintes ações. O dragão recupera todos os usos gastos no início de cada um de seus turnos."
+    },
+    {
+     "name": "Luz guia",
+     "desc": "O dragão usa Conjuração para conjurar Raio Guiador (versão de nível 2)."
+    },
+    {
+     "name": "Bote",
+     "desc": "O dragão se move até a metade do seu deslocamento e faz um ataque de Dilacerar."
+    },
+    {
+     "name": "Estrondo trovejante",
+     "desc": "Teste de Resistência de Constituição: CD 22, cada criatura em uma esfera de ⟦6⟧ de raio centrada em um ponto que o dragão possa ver a até ⟦36⟧ dele. Falha: 13 (3d8) de dano trovejante, e o alvo fica Surdo até o final do próximo turno dele."
+    }
+   ]
+  }
+ },
+ "39": {
+  "_en": "Bugbear Stalker",
+  "_source_hash": "19f813e8a456ef202665ee5c2db8caa50d2e169880e0080de78fdcda68835b99",
+  "names": {
+   "es": "Osgo acechador",
+   "pt": "Bugbear Espreitador"
+  },
+  "es": {
+   "tag": "Goblinoide",
+   "langs": [
+    "Común, goblin"
+   ],
+   "gear": [
+    "Camisa de malla",
+    "Jabalinas (6)",
+    "Lucero del alba"
+   ],
+   "traits": [
+    {
+     "name": "Secuestrar",
+     "desc": "El osgo no necesita gastar movimiento adicional para mover a una criatura que tenga agarrada."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El osgo hace dos ataques de Jabalina o de Lucero del alba."
+    },
+    {
+     "name": "Jabalina"
+    },
+    {
+     "name": "Lucero del alba",
+     "desc": "Ataque cuerpo a cuerpo: +5 (con ventaja si el objetivo está Agarrado por el osgo), alcance ⟦3⟧. Impacto: 12 (2d8 + 3) de daño perforante."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Agarre rápido",
+     "desc": "Tirada de salvación de Destreza: CD 13, una criatura Mediana o más pequeña que el osgo pueda ver a ⟦3⟧ o menos de él. Fallo: el objetivo queda Agarrado (CD 13 para escapar)."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Goblinoide",
+   "langs": [
+    "Comum, Goblin"
+   ],
+   "gear": [
+    "Camisão de Malha",
+    "Azagaias (6)",
+    "Maça Estrela"
+   ],
+   "traits": [
+    {
+     "name": "Sequestrar",
+     "desc": "O bugbear não precisa gastar movimento extra para mover uma criatura que esteja agarrando."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O bugbear faz dois ataques de Azagaia ou de Maça Estrela."
+    },
+    {
+     "name": "Azagaia"
+    },
+    {
+     "name": "Maça Estrela",
+     "desc": "Ataque corpo a corpo: +5 (com vantagem se o alvo estiver Agarrado pelo bugbear), alcance ⟦3⟧. Acerto: 12 (2d8 + 3) de dano perfurante."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Agarrão rápido",
+     "desc": "Teste de Resistência de Destreza: CD 13, uma criatura Média ou menor que o bugbear possa ver a até ⟦3⟧ dele. Falha: o alvo fica Agarrado (CD 13 para escapar)."
+    }
+   ]
+  }
+ },
+ "40": {
+  "_en": "Bugbear Warrior",
+  "_source_hash": "bcf1f00641966673279d14387d11889797551cfe7d4303cc665e13f302ec22a3",
+  "names": {
+   "es": "Osgo guerrero",
+   "pt": "Bugbear Guerreiro"
+  },
+  "es": {
+   "tag": "Goblinoide",
+   "langs": [
+    "Común, goblin"
+   ],
+   "gear": [
+    "Armadura de pieles",
+    "Martillos ligeros (3)"
+   ],
+   "traits": [
+    {
+     "name": "Secuestrar",
+     "desc": "El osgo no necesita gastar movimiento adicional para mover a una criatura que tenga agarrada."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Agarrar",
+     "desc": "Si el objetivo es una criatura Mediana o más pequeña, queda Agarrado (CD 12 para escapar)."
+    },
+    {
+     "name": "Martillo ligero",
+     "desc": "Ataque cuerpo a cuerpo o a distancia: +4 (con ventaja si el objetivo está Agarrado por el osgo), alcance ⟦3⟧ o alcance ⟦6/18⟧. Impacto: 9 (3d4 + 2) de daño contundente."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Goblinoide",
+   "langs": [
+    "Comum, Goblin"
+   ],
+   "gear": [
+    "Gibão de Peles",
+    "Martelos Leves (3)"
+   ],
+   "traits": [
+    {
+     "name": "Sequestrar",
+     "desc": "O bugbear não precisa gastar movimento extra para mover uma criatura que esteja agarrando."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Agarrar",
+     "desc": "Se o alvo for uma criatura Média ou menor, ele fica Agarrado (CD 12 para escapar)."
+    },
+    {
+     "name": "Martelo Leve",
+     "desc": "Ataque corpo a corpo ou à distância: +4 (com vantagem se o alvo estiver Agarrado pelo bugbear), alcance ⟦3⟧ ou alcance ⟦6/18⟧. Acerto: 9 (3d4 + 2) de dano contundente."
+    }
+   ]
+  }
+ },
+ "41": {
+  "_en": "Bulette",
+  "_source_hash": "7a08e6dc697594009f7bad25683e12a894e74056593d18d8ab320210aea78a59",
+  "names": {
+   "es": "Bulette",
+   "pt": "Bulette"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El bulette hace dos ataques de Mordisco."
+    },
+    {
+     "name": "Mordisco"
+    },
+    {
+     "name": "Salto mortal",
+     "desc": "El bulette gasta ⟦1.5⟧ de movimiento para saltar a un espacio a ⟦4.5⟧ o menos de él que contenga una o más criaturas Grandes o más pequeñas. Tirada de salvación de Destreza: CD 15, cada criatura en el espacio de destino del bulette. Fallo: 19 (3d12) de daño contundente, y el objetivo queda Derribado. Éxito: mitad de daño, y el objetivo es empujado ⟦1.5⟧ en línea recta alejándose del bulette."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Salto",
+     "desc": "El bulette salta hasta ⟦9⟧ gastando ⟦3⟧ de movimiento."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O bulette faz dois ataques de Mordida."
+    },
+    {
+     "name": "Mordida"
+    },
+    {
+     "name": "Salto mortal",
+     "desc": "O bulette gasta ⟦1.5⟧ de movimento para saltar para um espaço a até ⟦4.5⟧ dele que contenha uma ou mais criaturas Grandes ou menores. Teste de Resistência de Destreza: CD 15, cada criatura no espaço de destino do bulette. Falha: 19 (3d12) de dano contundente, e o alvo fica Caído. Sucesso: metade do dano, e o alvo é empurrado ⟦1.5⟧ em linha reta para longe do bulette."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Salto",
+     "desc": "O bulette salta até ⟦9⟧ gastando ⟦3⟧ de movimento."
+    }
+   ]
+  }
+ },
+ "42": {
+  "_en": "Centaur Trooper",
+  "_source_hash": "aa8051f1660bae57a714e8fd7ea3c5b00cd21b3ccc104c22bb1ccfd2d9566246",
+  "names": {
+   "es": "Centauro soldado",
+   "pt": "Centauro Soldado"
+  },
+  "es": {
+   "langs": [
+    "Élfico, silvano"
+   ],
+   "gear": [
+    "Coraza",
+    "Arco largo",
+    "Pica"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El centauro hace dos ataques, con Pica o Arco largo en cualquier combinación."
+    },
+    {
+     "name": "Pica"
+    },
+    {
+     "name": "Arco largo"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Carga arrolladora (Recarga 5–6)",
+     "desc": "El centauro se mueve hasta su velocidad sin provocar ataques de oportunidad y puede moverse a través de los espacios de criaturas Medianas o más pequeñas. Cada criatura en cuyo espacio entra el centauro es objetivo una vez del siguiente efecto. Tirada de salvación de Fuerza: CD 14. Fallo: 7 (1d6 + 4) de daño contundente, y el objetivo queda Derribado."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Élfico, Silvestre"
+   ],
+   "gear": [
+    "Peitoral",
+    "Arco Longo",
+    "Pique"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O centauro faz dois ataques, usando Pique ou Arco Longo em qualquer combinação."
+    },
+    {
+     "name": "Pique"
+    },
+    {
+     "name": "Arco Longo"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Carga atropeladora (Recarga 5–6)",
+     "desc": "O centauro se move até o seu deslocamento sem provocar ataques de oportunidade e pode se mover pelos espaços de criaturas Médias ou menores. Cada criatura em cujo espaço o centauro entrar é alvo uma vez do seguinte efeito. Teste de Resistência de Força: CD 14. Falha: 7 (1d6 + 4) de dano contundente, e o alvo fica Caído."
+    }
+   ]
+  }
+ },
+ "43": {
+  "_en": "Chain Devil",
+  "_source_hash": "49e1f7e5bc306fb918a060f608d506f5ff6a0d3af92880681d07c819f210d3af",
+  "names": {
+   "es": "Diablo de las cadenas",
+   "pt": "Diabo Acorrentado"
+  },
+  "es": {
+   "tag": "Diablo",
+   "langs": [
+    "Infernal; telepatía ⟦36⟧"
+   ],
+   "sense_notes": {
+    "darkvision": "atraviesa la Oscuridad mágica"
+   },
+   "traits": [
+    {
+     "name": "Restauración diabólica",
+     "desc": "Si el diablo muere fuera de los Nueve Infiernos, su cuerpo desaparece en una humareda sulfurosa y obtiene al instante un cuerpo nuevo: revive con todos sus puntos de golpe en algún lugar de los Nueve Infiernos."
+    },
+    {
+     "name": "Resistencia a la magia",
+     "desc": "El diablo tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El diablo hace dos ataques de Cadena y usa Conjurar cadena infernal."
+    },
+    {
+     "name": "Cadena",
+     "desc": "Si el objetivo es una criatura Grande o más pequeña, queda Agarrado (CD 14 para escapar) por una de dos cadenas, y queda Apresado hasta que termine el agarre."
+    },
+    {
+     "name": "Conjurar cadena infernal",
+     "desc": "El diablo conjura una cadena ardiente para atar a una criatura. Tirada de salvación de Destreza: CD 15, una criatura que el diablo pueda ver a ⟦18⟧ o menos de él. Fallo: 9 (2d4 + 4) de daño de fuego, y el objetivo queda Apresado hasta el final del siguiente turno del diablo, momento en el que la cadena desaparece. Si el objetivo es Grande o más pequeño, el diablo lo mueve hasta ⟦9⟧ en línea recta hacia sí. Éxito: la cadena desaparece."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Mirada inquietante",
+     "desc": "Desencadenante: una criatura que el diablo puede ver empieza su turno a ⟦9⟧ o menos del diablo y puede ver al diablo. Respuesta—Tirada de salvación de Sabiduría: CD 15, la criatura que desencadenó la reacción. Fallo: el objetivo queda Asustado hasta el final de su turno. Éxito: el objetivo es inmune a la Mirada inquietante de este diablo durante 24 horas."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Diabo",
+   "langs": [
+    "Infernal; telepatia ⟦36⟧"
+   ],
+   "sense_notes": {
+    "darkvision": "atravessa a Escuridão mágica"
+   },
+   "traits": [
+    {
+     "name": "Restauração diabólica",
+     "desc": "Se o diabo morrer fora dos Nove Infernos, seu corpo desaparece em uma fumaça sulfurosa e ele recebe um novo corpo instantaneamente, revivendo com todos os seus pontos de vida em algum lugar dos Nove Infernos."
+    },
+    {
+     "name": "Resistência à magia",
+     "desc": "O diabo tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O diabo faz dois ataques de Corrente e usa Conjurar corrente infernal."
+    },
+    {
+     "name": "Corrente",
+     "desc": "Se o alvo for uma criatura Grande ou menor, ele fica Agarrado (CD 14 para escapar) por uma de duas correntes e fica Contido até o agarrão terminar."
+    },
+    {
+     "name": "Conjurar corrente infernal",
+     "desc": "O diabo conjura uma corrente flamejante para prender uma criatura. Teste de Resistência de Destreza: CD 15, uma criatura que o diabo possa ver a até ⟦18⟧ dele. Falha: 9 (2d4 + 4) de dano de fogo, e o alvo fica Contido até o final do próximo turno do diabo, momento em que a corrente desaparece. Se o alvo for Grande ou menor, o diabo o move até ⟦9⟧ em linha reta em direção a si mesmo. Sucesso: a corrente desaparece."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Olhar perturbador",
+     "desc": "Gatilho: uma criatura que o diabo pode ver começa o turno dela a até ⟦9⟧ do diabo e pode ver o diabo. Resposta—Teste de Resistência de Sabedoria: CD 15, a criatura que ativou o gatilho. Falha: o alvo fica Amedrontado até o final do turno dele. Sucesso: o alvo fica imune ao Olhar perturbador deste diabo por 24 horas."
+    }
+   ]
+  }
+ },
+ "44": {
+  "_en": "Chimera",
+  "_source_hash": "171ef2fe48d193d59ea94f79543716e5d717e288b760b0d8ef9a414fff11f1c1",
+  "names": {
+   "es": "Quimera",
+   "pt": "Quimera"
+  },
+  "es": {
+   "langs": [
+    "Entiende dracónico, pero no puede hablar"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "La quimera hace un ataque de Embestida, un ataque de Mordisco y un ataque de Garra. Puede reemplazar el ataque de Garra por un uso de Aliento de fuego si está disponible."
+    },
+    {
+     "name": "Mordisco",
+     "desc": ", o 18 (4d6 + 4) de daño perforante si la quimera tenía ventaja en la tirada de ataque."
+    },
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Embestida",
+     "desc": "Si el objetivo es una criatura Mediana o más pequeña, queda Derribado."
+    },
+    {
+     "name": "Aliento de fuego (Recarga 5–6)",
+     "reach": "cada criatura en un cono de ⟦4.5⟧"
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Entende Dracônico, mas não consegue falar"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "A quimera faz um ataque de Investida, um ataque de Mordida e um ataque de Garra. Ela pode substituir o ataque de Garra por um uso de Sopro de fogo, se estiver disponível."
+    },
+    {
+     "name": "Mordida",
+     "desc": ", ou 18 (4d6 + 4) de dano perfurante se a quimera tiver tido vantagem na jogada de ataque."
+    },
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Investida",
+     "desc": "Se o alvo for uma criatura Média ou menor, ele fica Caído."
+    },
+    {
+     "name": "Sopro de fogo (Recarga 5–6)",
+     "reach": "cada criatura em um cone de ⟦4.5⟧"
+    }
+   ]
+  }
+ },
+ "45": {
+  "_en": "Chuul",
+  "_source_hash": "f0e4c97ffb45ef32bed834eeecb0033c5c4ec89b864971b0b5af42ebb8777aa1",
+  "names": {
+   "es": "Chuul",
+   "pt": "Chuul"
+  },
+  "es": {
+   "langs": [
+    "Entiende habla de las profundidades, pero no puede hablar"
+   ],
+   "traits": [
+    {
+     "name": "Anfibio",
+     "desc": "El chuul puede respirar aire y agua."
+    },
+    {
+     "name": "Percibir magia",
+     "desc": "El chuul percibe la magia a ⟦36⟧ o menos de sí mismo. Por lo demás, este rasgo funciona como el conjuro Detectar magia, pero no es mágico en sí."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El chuul hace dos ataques de Pinza y usa Tentáculos paralizantes."
+    },
+    {
+     "name": "Pinza",
+     "desc": "Si el objetivo es una criatura Grande o más pequeña, queda Agarrado (CD 14 para escapar) por una de dos pinzas."
+    },
+    {
+     "name": "Tentáculos paralizantes",
+     "reach": "una criatura Agarrada por el chuul",
+     "desc": "Fallo: el objetivo queda Envenenado y repite la tirada de salvación al final de cada uno de sus turnos, y el efecto termina para él si tiene éxito. Pasado 1 minuto, tiene éxito automáticamente. Mientras esté Envenenado, el objetivo queda Paralizado."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Entende Dialeto Obscuro, mas não consegue falar"
+   ],
+   "traits": [
+    {
+     "name": "Anfíbio",
+     "desc": "O chuul pode respirar ar e água."
+    },
+    {
+     "name": "Sentir magia",
+     "desc": "O chuul sente magia a até ⟦36⟧ de si mesmo. Fora isso, este traço funciona como a magia Detectar Magia, mas não é mágico."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O chuul faz dois ataques de Pinça e usa Tentáculos paralisantes."
+    },
+    {
+     "name": "Pinça",
+     "desc": "Se o alvo for uma criatura Grande ou menor, ele fica Agarrado (CD 14 para escapar) por uma de duas pinças."
+    },
+    {
+     "name": "Tentáculos paralisantes",
+     "reach": "uma criatura Agarrada pelo chuul",
+     "desc": "Falha: o alvo fica Envenenado e repete o teste de resistência no final de cada um de seus turnos, encerrando o efeito em si mesmo em caso de sucesso. Após 1 minuto, ele é bem-sucedido automaticamente. Enquanto estiver Envenenado, o alvo fica Paralisado."
+    }
+   ]
+  }
+ },
+ "46": {
+  "_en": "Clay Golem",
+  "_source_hash": "11971145803914739e318a7f8d6770ab6237e5591dacb25b8bafa3bde12b152f",
+  "names": {
+   "es": "Gólem de arcilla",
+   "pt": "Golem de Argila"
+  },
+  "es": {
+   "langs": [
+    "Común y otro idioma"
+   ],
+   "traits": [
+    {
+     "name": "Absorción de ácido",
+     "desc": "Siempre que el gólem es sometido a daño de ácido, no recibe daño y, en su lugar, recupera una cantidad de puntos de golpe igual al daño de ácido infligido."
+    },
+    {
+     "name": "Frenesí",
+     "desc": "Siempre que el gólem empieza su turno Ensangrentado, tirá 1d6. Con un 6, el gólem entra en frenesí. En cada uno de sus turnos mientras está en frenesí, el gólem ataca a la criatura más cercana que pueda ver. Si ninguna criatura está lo bastante cerca para moverse hacia ella y atacarla, el gólem ataca un objeto. Una vez que el gólem entra en frenesí, sigue en frenesí hasta que es destruido o deja de estar Ensangrentado."
+    },
+    {
+     "name": "Forma inmutable",
+     "desc": "El gólem no puede cambiar de forma."
+    },
+    {
+     "name": "Resistencia a la magia",
+     "desc": "El gólem tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El gólem hace dos ataques de Golpe, o tres ataques de Golpe si usó Apresurarse en este turno."
+    },
+    {
+     "name": "Golpe",
+     "desc": ", y el máximo de puntos de golpe del objetivo se reduce en una cantidad igual al daño de ácido recibido."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Apresurarse (Recarga 5–6)",
+     "desc": "El gólem realiza las acciones de Correr y Destrabarse."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum e mais um idioma"
+   ],
+   "traits": [
+    {
+     "name": "Absorção de ácido",
+     "desc": "Sempre que o golem for submetido a dano de ácido, ele não sofre dano e, em vez disso, recupera uma quantidade de pontos de vida igual ao dano de ácido causado."
+    },
+    {
+     "name": "Frenesi",
+     "desc": "Sempre que o golem começar o turno Sangrando, role 1d6. Com um 6, o golem entra em frenesi. Em cada um de seus turnos enquanto estiver em frenesi, o golem ataca a criatura mais próxima que puder ver. Se nenhuma criatura estiver perto o bastante para ele se mover até ela e atacá-la, o golem ataca um objeto. Depois que o golem entra em frenesi, ele continua em frenesi até ser destruído ou deixar de estar Sangrando."
+    },
+    {
+     "name": "Forma imutável",
+     "desc": "O golem não pode mudar de forma."
+    },
+    {
+     "name": "Resistência à magia",
+     "desc": "O golem tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O golem faz dois ataques de Pancada, ou três ataques de Pancada se tiver usado Apressar-se neste turno."
+    },
+    {
+     "name": "Pancada",
+     "desc": ", e o máximo de pontos de vida do alvo diminui em uma quantidade igual ao dano de ácido sofrido."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Apressar-se (Recarga 5–6)",
+     "desc": "O golem realiza as ações de Disparada e Desengajar."
+    }
+   ]
+  }
+ },
+ "47": {
+  "_en": "Cloaker",
+  "_source_hash": "2a498c5a1d97e32d0d89ebc6595af7a89939bcae710639f6d05fe910390e7814",
+  "names": {
+   "es": "Manto",
+   "pt": "Manto"
+  },
+  "es": {
+   "langs": [
+    "Habla de las profundidades, infracomún"
+   ],
+   "traits": [
+    {
+     "name": "Sensibilidad a la luz",
+     "desc": "Mientras está en luz brillante, el manto tiene desventaja en las tiradas de ataque."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El manto hace un ataque de Aferrarse y dos ataques de Cola."
+    },
+    {
+     "name": "Aferrarse",
+     "desc": "Si el objetivo es una criatura Grande o más pequeña, el manto se aferra a ella. Mientras el manto está aferrado, el objetivo queda Cegado y el manto no puede hacer ataques de Aferrarse contra otros objetivos. Además, el manto reduce a la mitad el daño que recibe (redondeando hacia abajo), y el objetivo recibe la misma cantidad de daño.\nEl manto puede soltarse gastando ⟦1.5⟧ de movimiento. El objetivo o una criatura a ⟦1.5⟧ o menos de él puede usar una acción para intentar soltar al manto, y lo consigue si supera una prueba de Fuerza (Atletismo) CD 14."
+    },
+    {
+     "name": "Cola"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Gemido",
+     "desc": "Tirada de salvación de Sabiduría: CD 13, cada criatura en una emanación de ⟦18⟧ que se origina en el manto. Fallo: el objetivo queda Asustado hasta el final del siguiente turno del manto. Éxito: el objetivo es inmune al Gemido de este manto durante las siguientes 24 horas."
+    },
+    {
+     "name": "Fantasmas (Recarga tras un descanso corto o largo)",
+     "desc": "El manto lanza el conjuro Imagen múltiple, sin necesitar componentes de conjuro y usando Sabiduría como aptitud mágica. El conjuro termina antes si el manto empieza o termina su turno en luz brillante."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Dialeto Obscuro, Subcomum"
+   ],
+   "traits": [
+    {
+     "name": "Sensibilidade à luz",
+     "desc": "Enquanto estiver em luz plena, o manto tem desvantagem em jogadas de ataque."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O manto faz um ataque de Prender-se e dois ataques de Cauda."
+    },
+    {
+     "name": "Prender-se",
+     "desc": "Se o alvo for uma criatura Grande ou menor, o manto se prende a ela. Enquanto o manto estiver preso, o alvo fica Cego e o manto não pode fazer ataques de Prender-se contra outros alvos. Além disso, o manto reduz à metade o dano que sofre (arredondado para baixo), e o alvo sofre a mesma quantidade de dano.\nO manto pode se soltar gastando ⟦1.5⟧ de movimento. O alvo ou uma criatura a até ⟦1.5⟧ dele pode usar uma ação para tentar soltar o manto, conseguindo isso se for bem-sucedido em um teste de Força (Atletismo) CD 14."
+    },
+    {
+     "name": "Cauda"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Gemido",
+     "desc": "Teste de Resistência de Sabedoria: CD 13, cada criatura em uma emanação de ⟦18⟧ originada do manto. Falha: o alvo fica Amedrontado até o final do próximo turno do manto. Sucesso: o alvo fica imune ao Gemido deste manto pelas próximas 24 horas."
+    },
+    {
+     "name": "Fantasmas (Recarga após um descanso curto ou longo)",
+     "desc": "O manto conjura a magia Imagem Espelhada, sem precisar de componentes de magia e usando Sabedoria como atributo de conjuração. A magia termina antes se o manto começar ou terminar o turno em luz plena."
+    }
+   ]
+  }
+ },
+ "48": {
+  "_en": "Cloud Giant",
+  "_source_hash": "7d7c3880da16c538c3db9b300cff2744760392a00000b5cd585b08a611ab6310",
+  "names": {
+   "es": "Gigante de las nubes",
+   "pt": "Gigante das Nuvens"
+  },
+  "es": {
+   "langs": [
+    "Común, gigante"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El gigante hace dos ataques, con Maza atronadora o Nube tronante en cualquier combinación. Puede reemplazar un ataque por un uso de Lanzamiento de conjuros para lanzar Nube de oscurecimiento."
+    },
+    {
+     "name": "Maza atronadora"
+    },
+    {
+     "name": "Nube tronante",
+     "desc": ", y el objetivo queda Incapacitado hasta el final de su siguiente turno."
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El gigante lanza uno de los siguientes conjuros, sin necesitar componentes materiales y usando Carisma como aptitud mágica (CD de salvación de conjuros 15):\nA voluntad: Detectar magia, Nube de oscurecimiento, Luz\n1/día cada uno: Controlar el clima, Forma gaseosa, Telequinesis"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Paso brumoso",
+     "desc": "El gigante lanza el conjuro Paso brumoso, usando la misma aptitud mágica que en Lanzamiento de conjuros."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum, Gigante"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O gigante faz dois ataques, usando Maça trovejante ou Nuvem trovejante em qualquer combinação. Ele pode substituir um ataque por um uso de Conjuração para conjurar Névoa Obscurecente."
+    },
+    {
+     "name": "Maça trovejante"
+    },
+    {
+     "name": "Nuvem trovejante",
+     "desc": ", e o alvo fica Incapacitado até o final do próximo turno dele."
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O gigante conjura uma das seguintes magias, sem precisar de componentes materiais e usando Carisma como atributo de conjuração (CD de resistência de magia 15):\nÀ vontade: Detectar Magia, Névoa Obscurecente, Luz\n1/dia cada: Controlar o Clima, Forma Gasosa, Telecinesia"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Passo Nebuloso",
+     "desc": "O gigante conjura a magia Passo Nebuloso, usando o mesmo atributo de conjuração de Conjuração."
+    }
+   ]
+  }
+ },
+ "49": {
+  "_en": "Cockatrice",
+  "_source_hash": "15c79208b67d772b66ce64424a811f21147a460c110fb90febe86e1469d77e7a",
+  "names": {
+   "es": "Cocatriz",
+   "pt": "Cocatriz"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Mordisco petrificante",
+     "desc": "Si el objetivo es una criatura, queda sujeto al siguiente efecto. Tirada de salvación de Constitución: CD 11. Primer fallo: el objetivo queda Apresado. El objetivo repite la tirada de salvación al final de su siguiente turno si sigue Apresado, y el efecto termina para él si tiene éxito. Segundo fallo: el objetivo queda Petrificado, en lugar de Apresado, durante 24 horas."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Mordida petrificante",
+     "desc": "Se o alvo for uma criatura, ele é submetido ao seguinte efeito. Teste de Resistência de Constituição: CD 11. Primeira falha: o alvo fica Contido. O alvo repete o teste de resistência no final do próximo turno dele se ainda estiver Contido, encerrando o efeito em si mesmo em caso de sucesso. Segunda falha: o alvo fica Petrificado, em vez de Contido, por 24 horas."
+    }
+   ]
+  }
+ },
+ "50": {
+  "_en": "Commoner",
+  "_source_hash": "7bc11bf075a6df00e701a03285148a828f9dcf3a67764fffa9114d54dc75c1a7",
+  "names": {
+   "es": "Plebeyo",
+   "pt": "Plebeu"
+  },
+  "es": {
+   "langs": [
+    "Común"
+   ],
+   "gear": [
+    "Garrote"
+   ],
+   "traits": [
+    {
+     "name": "Entrenamiento",
+     "desc": "El plebeyo tiene competencia en una habilidad a elección del DM y tiene ventaja siempre que hace una prueba de atributo con esa habilidad."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Garrote"
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum"
+   ],
+   "gear": [
+    "Clava"
+   ],
+   "traits": [
+    {
+     "name": "Treinamento",
+     "desc": "O plebeu tem proficiência em uma perícia à escolha do Mestre e tem vantagem sempre que faz um teste de atributo usando essa perícia."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Clava"
+    }
+   ]
+  }
+ },
+ "51": {
+  "_en": "Copper Dragon Wyrmling",
+  "_source_hash": "33a157e398210ceca426073e2f4274099fc28c06b6c629278ffda04f7ce58a47",
+  "names": {
+   "es": "Cría de dragón de cobre",
+   "pt": "Filhote de Dragão de Cobre"
+  },
+  "es": {
+   "tag": "Metálico",
+   "langs": [
+    "Dracónico"
+   ],
+   "actions": [
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de ácido (Recarga 5–6)",
+     "reach": "cada criatura en una línea de ⟦6⟧ de largo y ⟦1.5⟧ de ancho"
+    },
+    {
+     "name": "Aliento ralentizador",
+     "reach": "cada criatura en un cono de ⟦4.5⟧",
+     "desc": "Fallo: el objetivo no puede realizar reacciones, su velocidad se reduce a la mitad y en su turno puede realizar una acción o una acción adicional, pero no ambas. Este efecto dura hasta el final de su siguiente turno."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Metálico",
+   "langs": [
+    "Dracônico"
+   ],
+   "actions": [
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro de ácido (Recarga 5–6)",
+     "reach": "cada criatura em uma linha de ⟦6⟧ de comprimento e ⟦1.5⟧ de largura"
+    },
+    {
+     "name": "Sopro lentificador",
+     "reach": "cada criatura em um cone de ⟦4.5⟧",
+     "desc": "Falha: o alvo não pode realizar reações, seu deslocamento é reduzido à metade e, no seu turno, ele pode realizar uma ação ou uma ação bônus, mas não ambas. Esse efeito dura até o final do próximo turno dele."
+    }
+   ]
+  }
+ }
+}

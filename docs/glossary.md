@@ -106,7 +106,8 @@ El portugués usa la terminología oficial de D&D en Brasil; el inglés, la SRD 
 - **Categorías de arma:** `simple` · `martial`. **Tipos de armadura:** `light` · `medium` · `heavy`.
 - **Monedas:** `cp` · `sp` · `ep` · `gp` · `pp` (cobre, plata, electro, oro, platino). En la hoja: es PC PP PE PO PPT,
   en CP SP EP GP PP, pt PC PP PE PO PL.
-- **Distancias:** se guardan en metros; en inglés se muestran en pies (1,5 m = 5 ft).
+- **Distancias:** se guardan en metros; en inglés se muestran en pies (1,5 m = 5 ft). En la prosa de los monstruos
+  van como marcadores (`⟦18⟧`, ver abajo) y el bloque se puede pedir en metros o en pies.
 
 #### Atributos
 
@@ -418,6 +419,86 @@ Caminar va sin texto.
 | `blindsight` | Visión ciega | Blindsight | Percepção às Cegas |
 | `truesight` | Visión verdadera | Truesight | Visão Verdadeira |
 | `tremorsense` | Sentido sísmico | Tremorsense | Sentido Sísmico |
+
+### Bloque de estadísticas (monstruos)
+
+Los términos fijos para traducir la prosa de los monstruos de la SRD (`apps/api/scripts/srd/monster_texts/`). Están
+alineados con lo que el motor ya imprime («Impacto», «Fallo», «Éxito: mitad de daño», «CD», «en su guarida»), con las
+etiquetas de la ficha y con la criatura de muestra de la web. El chequeo de los lotes (`monster_texts.py`) exige
+además los nombres de conjuros de `seeds/spells.json`, las condiciones de `CONDITIONS` y el equipo de la Forja.
+
+- **Distancias:** nunca se escriben a mano. Van como marcador con los metros del inglés: `⟦18|foot⟧` en inglés se
+  traduce `⟦18⟧`; `⟦6/18|ft⟧`, `⟦6/18⟧`; `⟦6+|feet⟧` («20+ feet»), `⟦6+⟧`; `⟦1500|mile⟧` queda igual. El motor los
+  escribe en metros o en pies («18 m», «60 pies»). Las pulgadas no llevan marcador: «1 inch» es «2,5 cm».
+- **Números:** los mismos que el inglés (dados, CD, bonos, usos, recargas, puntos de golpe), con coma decimal. Lo que
+  el inglés escribe con letras («two attacks») va con letras.
+- **Condiciones:** con su nombre de la tabla de condiciones, concordado en género y número («queda Derribada»).
+
+| Inglés | Español | Portugués |
+| --- | --- | --- |
+| Multiattack | Ataque múltiple | Ataque múltiplo |
+| Spellcasting | Lanzamiento de conjuros | Conjuração |
+| spell save DC / spell attack | CD de salvación de conjuros / ataque de conjuro | CD de resistência de magia / ataque de magia |
+| At Will / 1/Day Each / 3/Day | A voluntad / 1/día cada uno / 3/día | À vontade / 1/dia cada / 3/dia |
+| Recharge 5–6 | Recarga 5–6 | Recarga 5–6 |
+| Legendary Resistance (3/Day, or 4/Day in Lair) | Resistencia legendaria (3/día, o 4/día en su guarida) | Resistência lendária (3/dia, ou 4/dia no covil) |
+| Legendary Action Uses: 3 (4 in Lair) | Usos de acciones legendarias: 3 (4 en su guarida) | Usos de ações lendárias: 3 (4 no covil) |
+| Trigger: / Response: | Desencadenante: / Respuesta: | Gatilho: / Resposta: |
+| Hit: / Failure: / Success: / Half damage | Impacto: / Fallo: / Éxito: / mitad de daño | Acerto: / Falha: / Sucesso: / metade do dano |
+| the Prone condition | la condición Derribado | a condição Caído |
+| Advantage / Disadvantage | ventaja / desventaja | vantagem / desvantagem |
+| Bloodied | Ensangrentado | Sangrando |
+| Hit Points / temporary Hit Points / Hit Point maximum | puntos de golpe / puntos de golpe temporales / máximo de puntos de golpe | pontos de vida / pontos de vida temporários / máximo de pontos de vida |
+| Concentration | Concentración | Concentração |
+| Emanation / Cone / Line / Sphere / Cube / Cylinder | emanación / cono / línea / esfera / cubo / cilindro | emanação / cone / linha / esfera / cubo / cilindro |
+| Bonus Action / Reaction / Magic action | acción adicional / reacción / acción de Magia | ação bônus / reação / ação de Magia |
+| Difficult Terrain / Total Cover / Half Cover | terreno difícil / cobertura total / media cobertura | terreno difícil / cobertura total / meia cobertura |
+| Heavily Obscured / Lightly Obscured | muy oscuro / poco oscuro | muito obscurecido / levemente obscurecido |
+| Long Rest / Short Rest | descanso largo / descanso corto | descanso longo / descanso curto |
+| Exhaustion level | nivel de Cansancio | nível de Exaustão |
+| Bite / Claw / Rend / Tail / Slam / Gore / Hooves / Sting / Talons / Ram | Mordisco / Garra / Desgarrar / Cola / Golpe / Cornada / Cascos / Aguijón / Garras / Embestida | Mordida / Garra / Dilacerar / Cauda / Pancada / Chifrada / Cascos / Ferrão / Garras / Investida |
+| Magic Resistance / Amphibious / Water Breathing / Hold Breath | Resistencia a la magia / Anfibio / Respirar bajo el agua / Contener la respiración | Resistência à magia / Anfíbio / Respiração aquática / Prender a respiração |
+| Pack Tactics / Pounce / Spider Climb / Shape-Shift / Flyby / Nimble Escape | Tácticas de manada / Abalanzarse / Trepar como una araña / Cambiar de forma / Vuelo rasante / Escape ágil | Táticas de matilha / Bote / Escalada de aranha / Mudança de forma / Voo rasante / Fuga ágil |
+| Fire Breath (y los demás alientos) / Swallow / Parry / Death Burst / Sunlight Sensitivity | Aliento de fuego / Tragar / Parada / Estallido mortal / Sensibilidad a la luz del sol | Sopro de fogo / Engolir / Aparar / Explosão mortal / Sensibilidade à luz solar |
+
+#### Rasgos y acciones que se repiten
+
+Los nombres que aparecen en dos lotes o más. Los de armas usan el nombre de la Forja (Javelin → Jabalina / Azagaia,
+Longbow → Arco largo / Arco Longo, Greatsword → Espadón / Espada Grande…) y los de conjuros, el de `seeds/spells.json`
+(Invisibility → Invisibilidad / Invisibilidade, Misty Step → Paso brumoso / Passo Nebuloso, Teleport →
+Teletransporte).
+
+| Inglés | Español | Portugués |
+| --- | --- | --- |
+| Acid / Cold / Lightning / Steam / Slowing Breath | Aliento de ácido / de frío / de relámpago / de vapor / ralentizador | Sopro de ácido / de frio / elétrico / de vapor / lentificador |
+| Agile / Air Form / Amorphous / Corrosive Form / Immutable Form | Ágil / Forma de aire / Amorfo / Forma corrosiva / Forma inmutable | Ágil / Forma de ar / Amorfo / Forma corrosiva / Forma imutável |
+| Beak / Claws / Fist / Pincer / Pseudopod / Tentacle / Tentacles | Pico / Garras / Puño / Pinza / Seudópodo / Tentáculo / Tentáculos | Bico / Garras / Punho / Pinça / Pseudópode / Tentáculo / Tentáculos |
+| Berserk / Bloodied Fury / Rampage / Roar / Stench | Frenesí / Furia ensangrentada / Desenfreno / Rugido / Hedor | Frenesi / Fúria sangrenta / Massacre / Rugido / Fedor |
+| Charge / Constrict / Engulf / Leap / Reel / Split / Trample | Carga / Constreñir / Engullir / Salto / Arrastrar / Dividirse / Pisotear | Carga / Constringir / Engolfar / Salto / Puxar / Dividir-se / Pisotear |
+| Coven Magic / Divine Aid / Divine Awareness / Pact Blade | Magia de aquelarre / Ayuda divina / Conciencia divina / Hoja del pacto | Magia de conciliábulo / Auxílio divino / Percepção divina / Lâmina do pacto |
+| Demonic / Diabolical / Exalted / Fiendish Restoration | Restauración demoníaca / diabólica / exaltada / infernal | Restauração demoníaca / diabólica / exaltada / corruptora |
+| Cunning Action / Earth Glide / Incorporeal Movement / Tunneler / Web Walker | Acción astuta / Deslizarse por la tierra / Movimiento incorpóreo / Excavador / Caminante de telarañas | Ação astuta / Deslizar pela terra / Movimento incorpóreo / Escavador / Andarilho da teia |
+| Ethereal Sight / Frightful Presence / Petrifying Gaze / Mimicry | Vista etérea / Presencia aterradora / Mirada petrificante / Mímica | Visão etérea / Presença aterradora / Olhar petrificante / Mímica |
+| Fire Aura / Hurl Flame / Illumination / Guiding Light / Storm Bolt | Aura de fuego / Arrojar llamas / Iluminación / Luz guía / Rayo de tormenta | Aura de fogo / Arremessar chamas / Iluminação / Luz guia / Raio da tempestade |
+| Life Drain / Lightning Absorption / Regeneration / Siege Monster / Swarm | Drenar vida / Absorción de relámpagos / Regeneración / Monstruo de asedio / Enjambre | Drenar vida / Absorção elétrica / Regeneração / Monstro de cerco / Enxame |
+
+#### Forma de la prosa
+
+Lo que los once lotes resolvieron distinto y quedó unificado:
+
+- **Idiomas:** en español van en minúscula salvo la primera palabra de la línea, como en la SRD 5.1 («Abisal, común,
+  infernal; telepatía ⟦36⟧», «Entiende común y dracónico, pero no puede hablar»). En portugués, con mayúscula
+  («Abissal, Comum, Infernal»). La telepatía no lleva el punto de «ft.».
+- **Dialectos primordiales:** acuano, aurano, ígneo, terrano / Aquano, Aurano, Ignano, Terrano. Deep Speech es
+  «habla de las profundidades» / «Dialeto Obscuro».
+- **Después de una etiqueta** («Fallo:», «Éxito:», «Desencadenante:», «Falha:», «Gatilho:»…), minúscula, como imprime
+  el motor («Éxito: mitad de daño»).
+- **ability check:** prueba de atributo / teste de atributo.
+- **Daño:** los tipos que son sustantivos llevan «de» («de daño de fuego», «de dano de fogo»), igual que el motor.
+- **Nombres:** en español con mayúscula solo en la primera palabra («Dragón de oro adulto»); en portugués, en cada
+  palabra salvo «de», «da», «do», «das», «dos» y «e» («Dragão de Ouro Adulto»). Si la criatura existía en la SRD 5.1
+  en español, su nombre de ahí («Manto», «Lacero», «Aparición»), más la palabra que le sume la 2024 («Centinela
+  azer», «Espada voladora animada», «Sacerdote acólito»).
 
 ## Términos de la app
 

@@ -113,6 +113,7 @@ Una cadena lineal, de la más vieja a la más nueva (`down_revision` de cada una
 | `d62bec814aa5` | `character_embeddings_and_publishing` | Extensión `vector`, `character_embeddings` con índice HNSW coseno y `characters.published_at` |
 | `92598f385d14` | `spell_embeddings` | `spell_embeddings`, sin índice HNSW |
 | `4a9c4e3d5135` | `monsters` | `monsters`, con índices en `cr_value` y `owner_id` y el `CHECK` de rangos de ids |
+| `72776566c71d` | `monster_texts` | `monsters.texts` `JSONB NOT NULL DEFAULT '{}'` con las traducciones (expand puro) |
 
 Las más nuevas explican en el docstring qué agregan y qué se pierde con el `downgrade`.
 

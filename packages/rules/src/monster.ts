@@ -1,6 +1,6 @@
 import { DEFAULT_LOCALE, type Locale, type Localized } from "@repo/i18n";
 import { Creature, type CreatureBase, type CreaturePayload } from "./creature";
-import { distanceUnit, distanceValue, formatDistance, formatNumber } from "./format";
+import { distanceUnit, distanceValue, formatDistance, formatNumber, renderDistances, type DistanceUnit } from "./format";
 import {
   asInt, asList, asObject, asText, average, findId, readAbility, readAlignment, readDice, readSize, withSign,
 } from "./normalize";
@@ -34,7 +34,7 @@ export const SENSES = {
   truesight: t("Visión verdadera", "Truesight", "Visão Verdadeira"),
 } as const satisfies Record<string, Localized>;
 type SpeedKey = keyof typeof SPEEDS;
-type SenseKey = keyof typeof SENSES;
+export type SenseKey = keyof typeof SENSES;
 
 /** Acción que pide una tirada de salvación (alientos, miradas, venenos). */
 export interface SavePayload {
@@ -263,15 +263,21 @@ const savingThrow = (ability: Ability, locale: Locale) => {
   return { es: `Tirada de salvación de ${name}`, en: `${name} Saving Throw`, pt: `Teste de Resistência de ${name}` }[locale];
 };
 
-/** En portugués los tipos de daño que son sustantivos van con "de": "dano de fogo", pero "dano contundente". */
-const PT_DAMAGE_NOUNS: ReadonlySet<DamageType> = new Set(["acid", "cold", "fire", "force", "poison"]);
+/**
+ * Los tipos de daño que son sustantivos van con "de": "daño de fuego" / "dano de fogo", pero "daño contundente".
+ * En portugués "elétrico" y "trovejante" son adjetivos; en español "relámpago" y "trueno", no.
+ */
+const DAMAGE_NOUNS: Record<"es" | "pt", ReadonlySet<DamageType>> = {
+  es: new Set(["acid", "cold", "fire", "force", "lightning", "thunder", "poison"]),
+  pt: new Set(["acid", "cold", "fire", "force", "poison"]),
+};
 
-/** " de daño fuego", " Fire damage", " de dano de fogo" (con el espacio inicial). */
+/** " de daño de fuego", " Fire damage", " de dano de fogo" (con el espacio inicial). */
 const damagePhrase = (type: DamageType, locale: Locale) => {
   const name = DAMAGE_TYPES[type].name[locale];
   if (locale === "en") return ` ${name} damage`;
-  if (locale === "pt") return ` de dano ${PT_DAMAGE_NOUNS.has(type) ? "de " : ""}${name}`;
-  return ` de daño ${name}`;
+  const de = DAMAGE_NOUNS[locale].has(type) ? "de " : "";
+  return locale === "pt" ? ` de dano ${de}${name}` : ` de daño ${de}${name}`;
 };
 
 export class Monster extends Creature {
@@ -527,9 +533,15 @@ export class Monster extends Creature {
   /**
    * Texto de una acción en `locale`. El alcance por defecto sale de los metros de la regla (1,5 m cuerpo a
    * cuerpo, 24/96 m a distancia): en inglés, "reach 5 ft." y "range 80/320 ft.". El `reach` y el `desc`
-   * del payload se muestran tal cual.
+   * del payload se muestran tal cual, con sus marcadores de distancia en `unit` (por defecto, la del idioma).
    */
-  resolveAction(a: ActionPayload, locale: Locale = DEFAULT_LOCALE): ResolvedAction {
+  resolveAction(a: ActionPayload, locale: Locale = DEFAULT_LOCALE, unit?: DistanceUnit): ResolvedAction {
+    const text = this.actionText(a, locale, unit);
+    return { name: renderDistances(a.name, locale, unit), text: renderDistances(text, locale, unit) };
+  }
+
+  /** El texto de `resolveAction`, todavía con los marcadores de distancia del payload. */
+  private actionText(a: ActionPayload, locale: Locale, unitChoice: DistanceUnit | undefined): string {
     const dice = readDice(a.dice);
     const damageType = a.dmg ? damagePhrase(a.dmg, locale) : "";
     const tail = a.desc ? ` ${a.desc}` : "";
@@ -545,21 +557,22 @@ export class Monster extends Creature {
       // En las salvaciones el daño no suma modificador.
       const area = typeof a.reach === "string" ? `, ${a.reach}` : "";
       const head = `${savingThrow(a.save.ability, locale)}: ${TEXT.dc[locale]} ${this.saveDc(a.save)}${area}.`;
-      if (!dice) return { name: a.name, text: `${head}${tail}` };
+      if (!dice) return `${head}${tail}`;
       const damage = `${average(dice.count, dice.sides)} (${a.dice})${damageType}${extra}`;
       const success = a.save.half ? ` ${TEXT.halfOnSuccess[locale]}` : "";
-      return { name: a.name, text: `${head} ${TEXT.failure[locale]}: ${damage}.${success}${tail}` };
+      return `${head} ${TEXT.failure[locale]}: ${damage}.${success}${tail}`;
     }
 
-    if (!dice) return { name: a.name, text: a.desc ?? "" };
+    if (!dice) return a.desc ?? "";
     const ability = a.ability ?? (a.kind === "ranged" ? "DEX" : "STR");
     const mod = this.mod(ability);
     const kind = a.kind === "ranged" ? TEXT.ranged[locale] : a.kind === "both" ? TEXT.both[locale] : TEXT.melee[locale];
-    const unit = distanceUnit(locale, { statBlock: true });
-    const range = typeof a.range === "number"
-      ? `${TEXT.range[locale]} ${formatDistance(a.range, locale, { statBlock: true })}`
-      : `${TEXT.range[locale]} ${distanceValue((a.range ?? [24, 96])[0], locale)}/${distanceValue((a.range ?? [24, 96])[1], locale)} ${unit}`;
-    const melee = `${TEXT.reach[locale]} ${formatDistance(typeof a.reach === "number" ? a.reach : 1.5, locale, { statBlock: true })}`;
+    const options = { statBlock: true, unit: unitChoice };
+    const [near, far] = typeof a.range === "number" ? [a.range] : (a.range ?? [24, 96]);
+    const range = far === undefined
+      ? `${TEXT.range[locale]} ${formatDistance(near, locale, options)}`
+      : `${TEXT.range[locale]} ${distanceValue(near, locale, unitChoice)}/${distanceValue(far, locale, unitChoice)} ${distanceUnit(locale, options)}`;
+    const melee = `${TEXT.reach[locale]} ${formatDistance(typeof a.reach === "number" ? a.reach : 1.5, locale, options)}`;
     const reach = typeof a.reach === "string"
       ? a.reach
       : a.kind === "ranged" ? range : a.kind === "both" ? `${melee} ${TEXT.or[locale]} ${range}` : melee;
@@ -567,7 +580,7 @@ export class Monster extends Creature {
     const hit = a.hit ?? mod + this.proficiencyBonus;
     // "ft." ya termina en punto: no se duplica.
     const reachText = reach.replace(/\.$/, "");
-    return { name: a.name, text: `${kind}: ${signed(hit)}, ${reachText}. ${TEXT.hit[locale]}: ${damage}${sentenceEnd}` };
+    return `${kind}: ${signed(hit)}, ${reachText}. ${TEXT.hit[locale]}: ${damage}${sentenceEnd}`;
   }
 
   // ── Salida ─────────────────────────────────────────────
@@ -607,14 +620,16 @@ export class Monster extends Creature {
 
   /**
    * Bloque de estadísticas en `locale` (por defecto `es`): nombres de tabla, textos de las acciones y
-   * distancias (pies en inglés, metros en español y portugués). Lo que viene como texto libre en el payload
-   * (nombre, tipo, rasgos, idiomas, resistencias) se muestra tal cual.
+   * distancias en `unit` (por defecto, pies en inglés y metros en español y portugués). Lo que viene como texto
+   * libre en el payload (nombre, tipo, rasgos, idiomas, resistencias) se muestra tal cual, salvo sus marcadores
+   * de distancia, que se escriben en la unidad pedida.
    */
-  toStatBlock(locale: Locale = DEFAULT_LOCALE): MonsterStatBlock {
-    const join = (l: readonly string[]) => (l.length ? l.join(", ") : undefined);
-    const distance = (n: number) => formatDistance(n, locale, { statBlock: true });
+  toStatBlock(locale: Locale = DEFAULT_LOCALE, { unit }: { unit?: DistanceUnit } = {}): MonsterStatBlock {
+    const prose = (text: string) => renderDistances(text, locale, unit);
+    const join = (l: readonly string[]) => (l.length ? l.map(prose).join(", ") : undefined);
+    const distance = (n: number) => formatDistance(n, locale, { statBlock: true, unit });
     // Caminar primero y el resto en el orden de `SPEEDS`, como en la SRD; el vuelo suma "(hover)".
-    const speed = this.speedText ?? (Object.keys(SPEEDS) as SpeedKey[])
+    const speed = this.speedText !== undefined ? prose(this.speedText) : (Object.keys(SPEEDS) as SpeedKey[])
       .filter((k) => this.speeds[k] !== undefined)
       .map((k) => {
         const hover = k === "fly" && this.hover ? ` (${TEXT.hover[locale]})` : "";
@@ -623,7 +638,7 @@ export class Monster extends Creature {
       .join(", ");
     // "Darkvision 120 ft.; Passive Perception 20": la percepción pasiva va después de un punto y coma, como en la SRD 2024.
     const special = (Object.entries(this.senses) as [SenseKey, number][]).map(([k, n]) => {
-      const note = this.senseNotes[k] ? ` (${this.senseNotes[k]})` : "";
+      const note = this.senseNotes[k] ? ` (${prose(this.senseNotes[k])})` : "";
       return `${SENSES[k][locale]} ${distance(n)}${note}`;
     });
     const passive = `${TEXT.passivePerception[locale]} ${this.passivePerception}`;
@@ -639,7 +654,7 @@ export class Monster extends Creature {
     const size = `${SIZES[this.size].name[locale]}${this.sizeAlt ? ` ${TEXT.or[locale]} ${lower(SIZES[this.sizeAlt].name[locale])}` : ""}`;
     const kind = this.swarm ? swarmOf(this.swarm, this.type, locale) : lower(this.typeName(locale));
     const { average: hpAverage, formula } = this.hp;
-    const asResolved = (t: TraitPayload): ResolvedAction => ({ name: t.name, text: t.desc ?? "" });
+    const asResolved = (t: TraitPayload): ResolvedAction => ({ name: prose(t.name), text: prose(t.desc ?? "") });
     // Con guarida, los PX en la guarida son los del VD siguiente: "XP 5,900, or 7,200 in lair".
     const lairXp = this.lair && /^\d+$/.test(this.cr) ? CHALLENGE_RATINGS[String(Number(this.cr) + 1)]?.xp : undefined;
     const xp = `${TEXT.xp[locale]} ${formatNumber(this.xp, locale)}${lairXp ? `, ${TEXT.or[locale]} ${formatNumber(lairXp, locale)} ${TEXT.inLair[locale]}` : ""}`;
@@ -665,11 +680,11 @@ export class Monster extends Creature {
       gear: join(this.gear),
       cr: `${this.cr} (${xp}; ${TEXT.proficiencyBonus[locale]} ${signed(this.proficiencyBonus)})`,
       traits: this.traits.map(asResolved),
-      actions: this.actions.map((a) => this.resolveAction(a, locale)),
+      actions: this.actions.map((a) => this.resolveAction(a, locale, unit)),
       bonus: this.bonus.map(asResolved),
       reactions: this.reactions.map(asResolved),
       legendary: this.legendary.map(asResolved),
-      description: this.description,
+      description: this.description && prose(this.description),
     };
   }
 }

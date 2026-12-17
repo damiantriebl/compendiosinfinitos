@@ -1,0 +1,1726 @@
+{
+ "149": {
+  "_en": "Nightmare",
+  "_source_hash": "82cf943979abdd8d00c98072673ceb32dd65fd1d2616e6205ec7a61ef8fb6e34",
+  "names": {
+   "es": "Pesadilla",
+   "pt": "Pesadelo"
+  },
+  "es": {
+   "langs": [
+    "Entiende abisal, común e infernal, pero no puede hablar"
+   ],
+   "traits": [
+    {
+     "name": "Otorgar resistencia al fuego",
+     "desc": "La pesadilla puede otorgar resistencia al daño de fuego a un jinete mientras esté montado en ella."
+    },
+    {
+     "name": "Iluminación",
+     "desc": "La pesadilla emite luz brillante en un radio de ⟦3⟧ y luz tenue ⟦3⟧ más allá."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Cascos"
+    },
+    {
+     "name": "Trote etéreo",
+     "desc": "La pesadilla y hasta tres criaturas voluntarias que estén a ⟦1.5⟧ o menos de ella se teletransportan del Plano Material al Plano Etéreo, o viceversa."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Entende Abissal, Comum e Infernal, mas não consegue falar"
+   ],
+   "traits": [
+    {
+     "name": "Conceder resistência a fogo",
+     "desc": "O pesadelo pode conceder resistência a dano de fogo a um cavaleiro enquanto ele estiver montado no pesadelo."
+    },
+    {
+     "name": "Iluminação",
+     "desc": "O pesadelo emite luz plena em um raio de ⟦3⟧ e penumbra por mais ⟦3⟧."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Cascos"
+    },
+    {
+     "name": "Trote etéreo",
+     "desc": "O pesadelo e até três criaturas voluntárias a até ⟦1.5⟧ dele se teletransportam do Plano Material para o Plano Etéreo, ou vice-versa."
+    }
+   ]
+  }
+ },
+ "150": {
+  "_en": "Noble",
+  "_source_hash": "fef30dfaa9173e765cd913ca7b1ee899ed18e541ff593ef7c46bedd5862bd328",
+  "names": {
+   "es": "Noble",
+   "pt": "Nobre"
+  },
+  "es": {
+   "langs": [
+    "Común y otros dos idiomas"
+   ],
+   "gear": [
+    "Coraza",
+    "Estoque"
+   ],
+   "actions": [
+    {
+     "name": "Estoque"
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Parada",
+     "desc": "Desencadenante: una tirada de ataque cuerpo a cuerpo impacta al noble mientras empuña un arma. Respuesta: el noble suma 2 a su CA contra ese ataque, lo que puede hacer que falle."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum e mais dois idiomas"
+   ],
+   "gear": [
+    "Peitoral",
+    "Rapieira"
+   ],
+   "actions": [
+    {
+     "name": "Rapieira"
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Aparar",
+     "desc": "Gatilho: o nobre é atingido por uma jogada de ataque corpo a corpo enquanto empunha uma arma. Resposta: o nobre soma 2 à sua CA contra esse ataque, possivelmente fazendo-o errar."
+    }
+   ]
+  }
+ },
+ "151": {
+  "_en": "Ochre Jelly",
+  "_source_hash": "9813e95b14b810eca0f21df536030f0687731239e27d806ff70fb86ea0237824",
+  "names": {
+   "es": "Gelatina ocre",
+   "pt": "Geleia Ocre"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Amorfo",
+     "desc": "La gelatina puede moverse por un espacio de apenas 2,5 cm de ancho sin gastar movimiento adicional para hacerlo."
+    },
+    {
+     "name": "Trepar como una araña",
+     "desc": "La gelatina puede trepar por superficies difíciles, incluso por los techos, sin necesidad de hacer una prueba de atributo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Seudópodo"
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Dividirse",
+     "desc": "Desencadenante: mientras la gelatina es Grande o Mediana y tiene 10 puntos de golpe o más, queda Ensangrentada o sufre daño de relámpago o cortante. Respuesta: la gelatina se divide en dos gelatinas ocres nuevas. Cada gelatina nueva es un tamaño más pequeña que la original y actúa en su iniciativa. Los puntos de golpe de la gelatina original se reparten en partes iguales entre las nuevas (redondeando hacia abajo)."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Amorfo",
+     "desc": "A geleia pode se mover por um espaço de apenas 2,5 cm de largura sem gastar movimento extra para isso."
+    },
+    {
+     "name": "Escalada de aranha",
+     "desc": "A geleia pode escalar superfícies difíceis, inclusive pelo teto, sem precisar fazer um teste de atributo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Pseudópode"
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Dividir-se",
+     "desc": "Gatilho: enquanto a geleia é Grande ou Média e tem 10 pontos de vida ou mais, ela fica Sangrando ou sofre dano elétrico ou cortante. Resposta: a geleia se divide em duas novas geleias ocres. Cada nova geleia é um tamanho menor que a original e age na iniciativa dela. Os pontos de vida da geleia original são divididos igualmente entre as novas geleias (arredondando para baixo)."
+    }
+   ]
+  }
+ },
+ "152": {
+  "_en": "Ogre",
+  "_source_hash": "f11184e3e862d80bbb542785bf5f0e88d04dcef5087f268fb0981bc0b118744f",
+  "names": {
+   "es": "Ogro",
+   "pt": "Ogro"
+  },
+  "es": {
+   "langs": [
+    "Común, gigante"
+   ],
+   "gear": [
+    "Garrote grande",
+    "Jabalinas (3)"
+   ],
+   "actions": [
+    {
+     "name": "Garrote grande"
+    },
+    {
+     "name": "Jabalina"
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum, Gigante"
+   ],
+   "gear": [
+    "Clava Grande",
+    "Azagaias (3)"
+   ],
+   "actions": [
+    {
+     "name": "Clava Grande"
+    },
+    {
+     "name": "Azagaia"
+    }
+   ]
+  }
+ },
+ "153": {
+  "_en": "Oni",
+  "_source_hash": "f31a5fa0ef392d7e0df8b472f01642c0161d4bf8021c470974f38783570bc3b4",
+  "names": {
+   "es": "Oni",
+   "pt": "Oni"
+  },
+  "es": {
+   "langs": [
+    "Común, gigante"
+   ],
+   "traits": [
+    {
+     "name": "Regeneración",
+     "desc": "El oni recupera 10 puntos de golpe al inicio de cada uno de sus turnos si tiene al menos 1 punto de golpe."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El oni hace dos ataques de Garra o de Rayo de pesadilla. Puede reemplazar un ataque por un uso de Lanzamiento de conjuros."
+    },
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Rayo de pesadilla",
+     "desc": ", y el objetivo queda Asustado hasta el inicio del siguiente turno del oni."
+    },
+    {
+     "name": "Cambiar de forma",
+     "desc": "El oni cambia de forma a un Humanoide Pequeño o Mediano o a un Gigante Grande, o vuelve a su forma verdadera. Salvo por el tamaño, sus estadísticas de juego son las mismas en cada forma. El equipo que lleve puesto o cargue no se transforma."
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El oni lanza uno de los siguientes conjuros, sin necesitar componentes materiales y usando Carisma como aptitud mágica (CD de salvación de conjuros 13):\n1/día cada uno: Hechizar persona (versión de nivel 2), Oscuridad, Forma gaseosa, Dormir"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Invisibilidad",
+     "desc": "El oni lanza Invisibilidad sobre sí mismo, sin necesitar componentes de conjuro y usando la misma aptitud mágica que en Lanzamiento de conjuros."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum, Gigante"
+   ],
+   "traits": [
+    {
+     "name": "Regeneração",
+     "desc": "O oni recupera 10 pontos de vida no início de cada um de seus turnos se tiver pelo menos 1 ponto de vida."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O oni faz dois ataques de Garra ou de Raio de pesadelo. Ele pode substituir um ataque por um uso de Conjuração."
+    },
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Raio de pesadelo",
+     "desc": ", e o alvo fica Amedrontado até o início do próximo turno do oni."
+    },
+    {
+     "name": "Mudança de forma",
+     "desc": "O oni muda de forma para um Humanoide Pequeno ou Médio ou para um Gigante Grande, ou volta à sua forma verdadeira. Exceto pelo tamanho, suas estatísticas de jogo são as mesmas em todas as formas. Qualquer equipamento que esteja vestindo ou carregando não se transforma."
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O oni conjura uma das seguintes magias, sem precisar de componentes materiais e usando Carisma como atributo de conjuração (CD de resistência de magia 13):\n1/dia cada: Enfeitiçar Pessoa (versão de nível 2), Escuridão, Forma Gasosa, Sono"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Invisibilidade",
+     "desc": "O oni conjura Invisibilidade em si mesmo, sem precisar de componentes de magia e usando o mesmo atributo de conjuração de Conjuração."
+    }
+   ]
+  }
+ },
+ "154": {
+  "_en": "Otyugh",
+  "_source_hash": "1060e097c755c786012dcb61369679e87ba9c20e89a4b5e9da414a2d704112b4",
+  "names": {
+   "es": "Otyugh",
+   "pt": "Otyugh"
+  },
+  "es": {
+   "langs": [
+    "Otyugh; telepatía ⟦36⟧ (no permite que la criatura receptora responda telepáticamente)"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El otyugh hace un ataque de Mordisco y dos ataques de Tentáculo."
+    },
+    {
+     "name": "Mordisco",
+     "desc": ", y el objetivo queda Envenenado. Cada vez que el objetivo Envenenado termina un descanso largo, sufre el siguiente efecto. Tirada de salvación de Constitución: CD 15. Fallo: el máximo de puntos de golpe del objetivo se reduce en 5 (1d10) y no vuelve a la normalidad hasta que termina la condición Envenenado en el objetivo. Éxito: termina la condición Envenenado."
+    },
+    {
+     "name": "Tentáculo",
+     "desc": "Si el objetivo es una criatura Mediana o menor, queda Agarrado (CD 13 para escapar) por uno de los dos tentáculos."
+    },
+    {
+     "name": "Golpe de tentáculos",
+     "reach": "cada criatura Agarrada por el otyugh",
+     "desc": "Fallo: 16 (3d8 + 3) de daño contundente, y el objetivo queda Aturdido hasta el inicio del siguiente turno del otyugh. Éxito: solo mitad de daño."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Otyugh; telepatia ⟦36⟧ (não permite que a criatura receptora responda telepaticamente)"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O otyugh faz um ataque de Mordida e dois ataques de Tentáculo."
+    },
+    {
+     "name": "Mordida",
+     "desc": ", e o alvo fica Envenenado. Sempre que o alvo Envenenado terminar um descanso longo, ele sofre o seguinte efeito. Teste de Resistência de Constituição: CD 15. Falha: o máximo de pontos de vida do alvo diminui em 5 (1d10) e não volta ao normal até que a condição Envenenado termine no alvo. Sucesso: a condição Envenenado termina."
+    },
+    {
+     "name": "Tentáculo",
+     "desc": "Se o alvo for uma criatura Média ou menor, ele fica Agarrado (CD 13 para escapar) por um dos dois tentáculos."
+    },
+    {
+     "name": "Pancada de tentáculos",
+     "reach": "cada criatura Agarrada pelo otyugh",
+     "desc": "Falha: 16 (3d8 + 3) de dano contundente, e o alvo fica Atordoado até o início do próximo turno do otyugh. Sucesso: apenas metade do dano."
+    }
+   ]
+  }
+ },
+ "155": {
+  "_en": "Owlbear",
+  "_source_hash": "9594408baa5ea69581820e92205267c3fc2b3511a8e0448bc65db66d36ebb476",
+  "names": {
+   "es": "Oso lechuza",
+   "pt": "Urso-Coruja"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El oso lechuza hace dos ataques de Desgarrar."
+    },
+    {
+     "name": "Desgarrar"
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O urso-coruja faz dois ataques de Dilacerar."
+    },
+    {
+     "name": "Dilacerar"
+    }
+   ]
+  }
+ },
+ "156": {
+  "_en": "Pegasus",
+  "_source_hash": "8a26d9a1a04a066471cde4ec2bed76d88a15ef1036e3e37d0249e56caaad2d65",
+  "names": {
+   "es": "Pegaso",
+   "pt": "Pégaso"
+  },
+  "es": {
+   "langs": [
+    "Entiende celestial, común, élfico y silvano, pero no puede hablar"
+   ],
+   "actions": [
+    {
+     "name": "Cascos"
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Entende Celestial, Comum, Élfico e Silvestre, mas não consegue falar"
+   ],
+   "actions": [
+    {
+     "name": "Cascos"
+    }
+   ]
+  }
+ },
+ "157": {
+  "_en": "Phase Spider",
+  "_source_hash": "10b73f756ab29c43c78e14658f01c6f7bb5785d3e76d566ff7c97941bb3f166c",
+  "names": {
+   "es": "Araña de fase",
+   "pt": "Aranha Defasadora"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Vista etérea",
+     "desc": "La araña puede ver hasta ⟦18⟧ dentro del Plano Etéreo mientras está en el Plano Material, y viceversa."
+    },
+    {
+     "name": "Trepar como una araña",
+     "desc": "La araña puede trepar por superficies difíciles, incluso por los techos, sin necesidad de hacer una prueba de atributo."
+    },
+    {
+     "name": "Caminante de telarañas",
+     "desc": "La araña ignora las restricciones de movimiento causadas por las telarañas y conoce la ubicación de cualquier otra criatura que esté en contacto con la misma telaraña."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "La araña hace dos ataques de Mordisco."
+    },
+    {
+     "name": "Mordisco",
+     "desc": "Si este daño deja al objetivo con 0 puntos de golpe, el objetivo queda estable y Envenenado durante 1 hora. Mientras esté Envenenado, el objetivo también queda Paralizado."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Salto etéreo",
+     "desc": "La araña se teletransporta del Plano Material al Plano Etéreo, o viceversa."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Visão etérea",
+     "desc": "A aranha pode ver até ⟦18⟧ dentro do Plano Etéreo enquanto está no Plano Material, e vice-versa."
+    },
+    {
+     "name": "Escalada de aranha",
+     "desc": "A aranha pode escalar superfícies difíceis, inclusive pelo teto, sem precisar fazer um teste de atributo."
+    },
+    {
+     "name": "Andarilho da teia",
+     "desc": "A aranha ignora restrições de movimento causadas por teias e sabe a localização de qualquer outra criatura em contato com a mesma teia."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "A aranha faz dois ataques de Mordida."
+    },
+    {
+     "name": "Mordida",
+     "desc": "Se esse dano reduzir o alvo a 0 pontos de vida, o alvo fica estável e Envenenado por 1 hora. Enquanto estiver Envenenado, o alvo também fica Paralisado."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Salto etéreo",
+     "desc": "A aranha se teletransporta do Plano Material para o Plano Etéreo, ou vice-versa."
+    }
+   ]
+  }
+ },
+ "158": {
+  "_en": "Pirate",
+  "_source_hash": "7c9190b7777b53ba27f74362dba8401887813e5ac3be84b0679e05aaaf555b82",
+  "names": {
+   "es": "Pirata",
+   "pt": "Pirata"
+  },
+  "es": {
+   "langs": [
+    "Común y otro idioma"
+   ],
+   "gear": [
+    "Dagas (6)",
+    "Armadura de cuero"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El pirata hace dos ataques de Daga. Puede reemplazar un ataque por un uso de Garbo cautivador."
+    },
+    {
+     "name": "Daga"
+    },
+    {
+     "name": "Garbo cautivador",
+     "reach": "una criatura que el pirata pueda ver a ⟦9⟧ o menos de él",
+     "desc": "Fallo: el objetivo queda Hechizado hasta el inicio del siguiente turno del pirata."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum e mais um idioma"
+   ],
+   "gear": [
+    "Adagas (6)",
+    "Armadura de Couro"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O pirata faz dois ataques de Adaga. Ele pode substituir um ataque por um uso de Garbo cativante."
+    },
+    {
+     "name": "Adaga"
+    },
+    {
+     "name": "Garbo cativante",
+     "reach": "uma criatura que o pirata possa ver a até ⟦9⟧ dele",
+     "desc": "Falha: o alvo fica Enfeitiçado até o início do próximo turno do pirata."
+    }
+   ]
+  }
+ },
+ "159": {
+  "_en": "Pirate Captain",
+  "_source_hash": "296aa1a592ee52ebaf97a3bb49608e04ca43f8a1885c0d93d13ae8d3a95f6ad6",
+  "names": {
+   "es": "Capitán pirata",
+   "pt": "Capitão Pirata"
+  },
+  "es": {
+   "langs": [
+    "Común y otro idioma"
+   ],
+   "gear": [
+    "Pistola",
+    "Estoque"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El pirata hace tres ataques, con Estoque o Pistola en cualquier combinación."
+    },
+    {
+     "name": "Estoque",
+     "desc": ", y el pirata tiene ventaja en la siguiente tirada de ataque que haga antes del final de este turno."
+    },
+    {
+     "name": "Pistola"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Encanto del capitán",
+     "desc": "Tirada de salvación de Sabiduría: CD 14, una criatura que el pirata pueda ver a ⟦9⟧ o menos de él. Fallo: el objetivo queda Hechizado hasta el inicio del siguiente turno del pirata."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Réplica",
+     "desc": "Desencadenante: una tirada de ataque cuerpo a cuerpo impacta al pirata mientras empuña un arma. Respuesta: el pirata suma 3 a su CA contra ese ataque, lo que puede hacer que falle. Si el ataque falla, el pirata hace un ataque de Estoque contra la criatura que desencadenó la reacción, si está a su alcance."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum e mais um idioma"
+   ],
+   "gear": [
+    "Pistola",
+    "Rapieira"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O pirata faz três ataques, usando Rapieira ou Pistola em qualquer combinação."
+    },
+    {
+     "name": "Rapieira",
+     "desc": ", e o pirata tem vantagem na próxima jogada de ataque que fizer antes do fim deste turno."
+    },
+    {
+     "name": "Pistola"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Charme do capitão",
+     "desc": "Teste de Resistência de Sabedoria: CD 14, uma criatura que o pirata possa ver a até ⟦9⟧ dele. Falha: o alvo fica Enfeitiçado até o início do próximo turno do pirata."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Riposta",
+     "desc": "Gatilho: o pirata é atingido por uma jogada de ataque corpo a corpo enquanto empunha uma arma. Resposta: o pirata soma 3 à sua CA contra esse ataque, possivelmente fazendo-o errar. Se o ataque errar, o pirata faz um ataque de Rapieira contra a criatura que desencadeou a reação, se ela estiver ao alcance."
+    }
+   ]
+  }
+ },
+ "160": {
+  "_en": "Pit Fiend",
+  "_source_hash": "d112495755cee2a327c0622a27f2d687b734fb272c94022f6ac2b3845173b06b",
+  "names": {
+   "es": "Diablo de la sima",
+   "pt": "Diabo do Fosso"
+  },
+  "es": {
+   "tag": "Diablo",
+   "langs": [
+    "Infernal; telepatía ⟦36⟧"
+   ],
+   "traits": [
+    {
+     "name": "Restauración diabólica",
+     "desc": "Si el diablo de la sima muere fuera de los Nueve Infiernos, su cuerpo desaparece en un humo sulfuroso y obtiene un cuerpo nuevo al instante, reviviendo con todos sus puntos de golpe en algún lugar de los Nueve Infiernos."
+    },
+    {
+     "name": "Aura de miedo",
+     "desc": "El diablo de la sima emana un aura en una emanación de ⟦6⟧ mientras no esté Incapacitado. Tirada de salvación de Sabiduría: CD 21, cualquier enemigo que empiece su turno en el aura. Fallo: el objetivo queda Asustado hasta el inicio de su siguiente turno. Éxito: el objetivo es inmune al aura de este diablo de la sima durante 24 horas."
+    },
+    {
+     "name": "Resistencia legendaria (4/día)",
+     "desc": "Si el diablo de la sima falla una tirada de salvación, puede elegir tener éxito en su lugar."
+    },
+    {
+     "name": "Resistencia a la magia",
+     "desc": "El diablo de la sima tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El diablo de la sima hace un ataque de Mordisco, dos ataques de Garra diabólica y un ataque de Maza ígnea."
+    },
+    {
+     "name": "Mordisco",
+     "desc": "Si el objetivo es una criatura, debe hacer la siguiente tirada de salvación. Tirada de salvación de Constitución: CD 21. Fallo: el objetivo queda Envenenado. Mientras esté Envenenado, el objetivo no puede recuperar puntos de golpe, recibe 21 (6d6) de daño de veneno al inicio de cada uno de sus turnos y repite la tirada de salvación al final de cada uno de sus turnos; si tiene éxito, el efecto termina para él. Al cabo de 1 minuto, tiene éxito automáticamente."
+    },
+    {
+     "name": "Garra diabólica"
+    },
+    {
+     "name": "Maza ígnea"
+    },
+    {
+     "name": "Conjuros de fuego infernal (Recarga 4–6)",
+     "desc": "El diablo de la sima lanza Bola de fuego (versión de nivel 5) dos veces, sin necesitar componentes materiales y usando Carisma como aptitud mágica (CD de salvación de conjuros 21). Puede reemplazar una Bola de fuego por Inmovilizar monstruo (versión de nivel 7) o Muro de fuego."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Diabo",
+   "langs": [
+    "Infernal; telepatia ⟦36⟧"
+   ],
+   "traits": [
+    {
+     "name": "Restauração diabólica",
+     "desc": "Se o diabo do fosso morrer fora dos Nove Infernos, seu corpo desaparece em uma fumaça sulfurosa e ele ganha um novo corpo instantaneamente, revivendo com todos os seus pontos de vida em algum lugar dos Nove Infernos."
+    },
+    {
+     "name": "Aura de medo",
+     "desc": "O diabo do fosso emana uma aura em uma emanação de ⟦6⟧ enquanto não estiver Incapacitado. Teste de Resistência de Sabedoria: CD 21, qualquer inimigo que comece o turno na aura. Falha: o alvo fica Amedrontado até o início do próximo turno dele. Sucesso: o alvo fica imune à aura deste diabo do fosso por 24 horas."
+    },
+    {
+     "name": "Resistência lendária (4/dia)",
+     "desc": "Se o diabo do fosso falhar em um teste de resistência, ele pode escolher ser bem-sucedido em vez disso."
+    },
+    {
+     "name": "Resistência à magia",
+     "desc": "O diabo do fosso tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O diabo do fosso faz um ataque de Mordida, dois ataques de Garra diabólica e um ataque de Maça flamejante."
+    },
+    {
+     "name": "Mordida",
+     "desc": "Se o alvo for uma criatura, ele deve fazer o seguinte teste de resistência. Teste de Resistência de Constituição: CD 21. Falha: o alvo fica Envenenado. Enquanto estiver Envenenado, o alvo não pode recuperar pontos de vida, sofre 21 (6d6) de dano de veneno no início de cada um de seus turnos e repete o teste de resistência no fim de cada um de seus turnos, encerrando o efeito em si mesmo em caso de sucesso. Após 1 minuto, ele é bem-sucedido automaticamente."
+    },
+    {
+     "name": "Garra diabólica"
+    },
+    {
+     "name": "Maça flamejante"
+    },
+    {
+     "name": "Conjuração do fogo infernal (Recarga 4–6)",
+     "desc": "O diabo do fosso conjura Bola de Fogo (versão de nível 5) duas vezes, sem precisar de componentes materiais e usando Carisma como atributo de conjuração (CD de resistência de magia 21). Ele pode substituir uma Bola de Fogo por Imobilizar Monstro (versão de nível 7) ou Muralha de Fogo."
+    }
+   ]
+  }
+ },
+ "161": {
+  "_en": "Planetar",
+  "_source_hash": "bf930c9222703a076f39439ece3ccd576f494d05e7fa555d630ace0bb3d6ac28",
+  "names": {
+   "es": "Planetar",
+   "pt": "Planetar"
+  },
+  "es": {
+   "tag": "Ángel",
+   "langs": [
+    "Todos; telepatía ⟦36⟧"
+   ],
+   "traits": [
+    {
+     "name": "Conciencia divina",
+     "desc": "El planetar sabe si oye una mentira."
+    },
+    {
+     "name": "Restauración exaltada",
+     "desc": "Si el planetar muere fuera del Monte Celestia, su cuerpo desaparece y obtiene un cuerpo nuevo al instante, reviviendo con todos sus puntos de golpe en algún lugar del Monte Celestia."
+    },
+    {
+     "name": "Resistencia a la magia",
+     "desc": "El planetar tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El planetar hace tres ataques de Espada radiante o usa Estallido sagrado dos veces."
+    },
+    {
+     "name": "Espada radiante"
+    },
+    {
+     "name": "Estallido sagrado",
+     "reach": "cada enemigo en una esfera de ⟦6⟧ de radio centrada en un punto que el planetar pueda ver a ⟦36⟧ o menos de él"
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El planetar lanza uno de los siguientes conjuros, sin necesitar componentes materiales y usando Carisma como aptitud mágica (CD de salvación de conjuros 20):\nA voluntad: Detectar el bien y el mal\n1/día cada uno: Comunión, Controlar el clima, Disipar el bien y el mal, Alzar a los muertos"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Ayuda divina (2/día)",
+     "desc": "El planetar lanza Curar heridas, Invisibilidad, Restablecimiento menor o Levantar maldición, usando la misma aptitud mágica que en Lanzamiento de conjuros."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Anjo",
+   "langs": [
+    "Todos; telepatia ⟦36⟧"
+   ],
+   "traits": [
+    {
+     "name": "Percepção divina",
+     "desc": "O planetar sabe quando ouve uma mentira."
+    },
+    {
+     "name": "Restauração exaltada",
+     "desc": "Se o planetar morrer fora do Monte Celestia, seu corpo desaparece e ele ganha um novo corpo instantaneamente, revivendo com todos os seus pontos de vida em algum lugar do Monte Celestia."
+    },
+    {
+     "name": "Resistência à magia",
+     "desc": "O planetar tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O planetar faz três ataques de Espada radiante ou usa Explosão sagrada duas vezes."
+    },
+    {
+     "name": "Espada radiante"
+    },
+    {
+     "name": "Explosão sagrada",
+     "reach": "cada inimigo em uma esfera de ⟦6⟧ de raio centrada em um ponto que o planetar possa ver a até ⟦36⟧ dele"
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O planetar conjura uma das seguintes magias, sem precisar de componentes materiais e usando Carisma como atributo de conjuração (CD de resistência de magia 20):\nÀ vontade: Detectar o Bem e o Mal\n1/dia cada: Comunhão, Controlar o Clima, Dissipar o Bem e o Mal, Reviver os Mortos"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Auxílio divino (2/dia)",
+     "desc": "O planetar conjura Curar Ferimentos, Invisibilidade, Restauração Menor ou Remover Maldição, usando o mesmo atributo de conjuração de Conjuração."
+    }
+   ]
+  }
+ },
+ "162": {
+  "_en": "Priest Acolyte",
+  "_source_hash": "3802e9ae796c68787b18412c7e710067856017506c4ee5e8259f63608f5d96f5",
+  "names": {
+   "es": "Sacerdote acólito",
+   "pt": "Sacerdote Acólito"
+  },
+  "es": {
+   "tag": "Clérigo",
+   "langs": [
+    "Común"
+   ],
+   "gear": [
+    "Camisa de malla",
+    "Símbolo sagrado",
+    "Maza"
+   ],
+   "actions": [
+    {
+     "name": "Maza"
+    },
+    {
+     "name": "Llama radiante"
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El acólito lanza uno de los siguientes conjuros, usando Sabiduría como aptitud mágica:\nA voluntad: Luz, Taumaturgia"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Ayuda divina (1/día)",
+     "desc": "El acólito lanza Bendición, Palabra de curación o Santuario, usando la misma aptitud mágica que en Lanzamiento de conjuros."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Clérigo",
+   "langs": [
+    "Comum"
+   ],
+   "gear": [
+    "Camisão de Malha",
+    "Símbolo Sagrado",
+    "Maça"
+   ],
+   "actions": [
+    {
+     "name": "Maça"
+    },
+    {
+     "name": "Chama radiante"
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O acólito conjura uma das seguintes magias, usando Sabedoria como atributo de conjuração:\nÀ vontade: Luz, Taumaturgia"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Auxílio divino (1/dia)",
+     "desc": "O acólito conjura Bênção, Palavra Curativa ou Santuário, usando o mesmo atributo de conjuração de Conjuração."
+    }
+   ]
+  }
+ },
+ "163": {
+  "_en": "Priest",
+  "_source_hash": "b0fb12fdb3bdf9a93bf91194190906d633aedaaaa5f05cedf33279e6efda2390",
+  "names": {
+   "es": "Sacerdote",
+   "pt": "Sacerdote"
+  },
+  "es": {
+   "tag": "Clérigo",
+   "langs": [
+    "Común y otro idioma"
+   ],
+   "gear": [
+    "Camisa de malla",
+    "Símbolo sagrado",
+    "Maza"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El sacerdote hace dos ataques, con Maza o Llama radiante en cualquier combinación."
+    },
+    {
+     "name": "Maza"
+    },
+    {
+     "name": "Llama radiante"
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El sacerdote lanza uno de los siguientes conjuros, usando Sabiduría como aptitud mágica (CD de salvación de conjuros 13):\nA voluntad: Luz, Taumaturgia\n1/día: Espíritus guardianes"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Ayuda divina (3/día)",
+     "desc": "El sacerdote lanza Bendición, Disipar magia, Palabra de curación o Restablecimiento menor, usando la misma aptitud mágica que en Lanzamiento de conjuros."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Clérigo",
+   "langs": [
+    "Comum e mais um idioma"
+   ],
+   "gear": [
+    "Camisão de Malha",
+    "Símbolo Sagrado",
+    "Maça"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O sacerdote faz dois ataques, usando Maça ou Chama radiante em qualquer combinação."
+    },
+    {
+     "name": "Maça"
+    },
+    {
+     "name": "Chama radiante"
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O sacerdote conjura uma das seguintes magias, usando Sabedoria como atributo de conjuração (CD de resistência de magia 13):\nÀ vontade: Luz, Taumaturgia\n1/dia: Guardiões Espirituais"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Auxílio divino (3/dia)",
+     "desc": "O sacerdote conjura Bênção, Dissipar Magia, Palavra Curativa ou Restauração Menor, usando o mesmo atributo de conjuração de Conjuração."
+    }
+   ]
+  }
+ },
+ "164": {
+  "_en": "Pseudodragon",
+  "_source_hash": "fd12e886b2a848ef0ff6e0e343f852ff94e55229a9ba94ef6ec87e004a8bca3d",
+  "names": {
+   "es": "Pseudodragón",
+   "pt": "Pseudodragão"
+  },
+  "es": {
+   "langs": [
+    "Entiende común y dracónico, pero no puede hablar"
+   ],
+   "traits": [
+    {
+     "name": "Resistencia a la magia",
+     "desc": "El pseudodragón tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El pseudodragón hace dos ataques de Mordisco."
+    },
+    {
+     "name": "Mordisco"
+    },
+    {
+     "name": "Aguijón",
+     "reach": "una criatura que el pseudodragón pueda ver a ⟦1.5⟧ o menos de él",
+     "desc": "Fallo: 5 (2d4) de daño de veneno, y el objetivo queda Envenenado durante 1 hora. Fallo por 5 o más: mientras esté Envenenado, el objetivo también queda Inconsciente; esto termina antes si el objetivo recibe daño o si una criatura a ⟦1.5⟧ o menos de él usa una acción para despertarlo."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Entende Comum e Dracônico, mas não consegue falar"
+   ],
+   "traits": [
+    {
+     "name": "Resistência à magia",
+     "desc": "O pseudodragão tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O pseudodragão faz dois ataques de Mordida."
+    },
+    {
+     "name": "Mordida"
+    },
+    {
+     "name": "Ferrão",
+     "reach": "uma criatura que o pseudodragão possa ver a até ⟦1.5⟧ dele",
+     "desc": "Falha: 5 (2d4) de dano de veneno, e o alvo fica Envenenado por 1 hora. Falha por 5 ou mais: Enquanto estiver Envenenado, o alvo também fica Inconsciente; isso termina antes se o alvo sofrer dano ou se uma criatura a até ⟦1.5⟧ dele usar uma ação para acordá-lo."
+    }
+   ]
+  }
+ },
+ "165": {
+  "_en": "Purple Worm",
+  "_source_hash": "ad35ea05e16bc9ab2ef58d489bd3cf745228c6943becbdcb28b1a202c2923e4a",
+  "names": {
+   "es": "Gusano púrpura",
+   "pt": "Verme Púrpura"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Excavador",
+     "desc": "El gusano puede excavar a través de roca sólida a la mitad de su velocidad de excavación y deja tras de sí un túnel de ⟦3⟧ de diámetro."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El gusano hace un ataque de Mordisco y un ataque de Aguijón de la cola."
+    },
+    {
+     "name": "Mordisco",
+     "desc": "Si el objetivo es una criatura Grande o menor, queda Agarrado (CD 19 para escapar) y queda Apresado hasta que termine el agarre."
+    },
+    {
+     "name": "Aguijón de la cola"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Tragar",
+     "desc": "Tirada de salvación de Fuerza: CD 19, una criatura Grande o menor Agarrada por el gusano (puede tener hasta tres criaturas tragadas a la vez). Fallo: el gusano se traga al objetivo, y la condición Agarrado termina. Una criatura tragada queda Cegada y Apresada, tiene cobertura total contra los ataques y otros efectos del exterior del gusano y recibe 17 (5d6) de daño de ácido al inicio de cada turno del gusano.\nSi el gusano recibe 30 de daño o más en un solo turno de una criatura que esté en su interior, debe superar una tirada de salvación de Constitución CD 21 al final de ese turno o regurgitar a todas las criaturas tragadas, que caen en un espacio a ⟦1.5⟧ o menos del gusano y quedan Derribadas. Si el gusano muere, las criaturas tragadas dejan de estar Apresadas y pueden escapar del cadáver usando ⟦6⟧ de movimiento; salen Derribadas."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Escavador",
+     "desc": "O verme pode escavar através de rocha sólida com metade do seu deslocamento de escavação e deixa um túnel de ⟦3⟧ de diâmetro em seu rastro."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O verme faz um ataque de Mordida e um ataque de Ferrão da cauda."
+    },
+    {
+     "name": "Mordida",
+     "desc": "Se o alvo for uma criatura Grande ou menor, ele fica Agarrado (CD 19 para escapar) e fica Contido até o agarrão terminar."
+    },
+    {
+     "name": "Ferrão da cauda"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Engolir",
+     "desc": "Teste de Resistência de Força: CD 19, uma criatura Grande ou menor Agarrada pelo verme (ele pode ter até três criaturas engolidas ao mesmo tempo). Falha: o alvo é engolido pelo verme, e a condição Agarrado termina. Uma criatura engolida fica Cega e Contida, tem cobertura total contra ataques e outros efeitos de fora do verme e sofre 17 (5d6) de dano de ácido no início de cada turno do verme.\nSe o verme sofrer 30 de dano ou mais em um único turno de uma criatura dentro dele, ele deve ser bem-sucedido em um teste de resistência de Constituição CD 21 no fim desse turno ou regurgitar todas as criaturas engolidas, que caem em um espaço a até ⟦1.5⟧ do verme e ficam Caídas. Se o verme morrer, as criaturas engolidas deixam de estar Contidas e podem escapar do cadáver usando ⟦6⟧ de movimento, saindo Caídas."
+    }
+   ]
+  }
+ },
+ "166": {
+  "_en": "Quasit",
+  "_source_hash": "0c5236c603c0e1863e84bc49a2341cc0df6ed53dc5b2428fd38551e361e65345",
+  "names": {
+   "es": "Quasit",
+   "pt": "Quasit"
+  },
+  "es": {
+   "tag": "Demonio",
+   "langs": [
+    "Abisal, común"
+   ],
+   "traits": [
+    {
+     "name": "Resistencia a la magia",
+     "desc": "El quasit tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Desgarrar",
+     "desc": ", y el objetivo queda Envenenado hasta el inicio del siguiente turno del quasit."
+    },
+    {
+     "name": "Invisibilidad",
+     "desc": "El quasit lanza Invisibilidad sobre sí mismo, sin necesitar componentes de conjuro y usando Carisma como aptitud mágica."
+    },
+    {
+     "name": "Asustar (1/día)",
+     "reach": "una criatura a ⟦6⟧ o menos del quasit",
+     "desc": "Fallo: el objetivo queda Asustado. Al final de cada uno de sus turnos, el objetivo repite la tirada de salvación; si tiene éxito, el efecto termina para él. Al cabo de 1 minuto, tiene éxito automáticamente."
+    },
+    {
+     "name": "Cambiar de forma",
+     "desc": "El quasit cambia de forma para parecerse a un murciélago (velocidad ⟦3⟧, volar ⟦12⟧), un ciempiés (⟦12⟧, trepar ⟦12⟧) o un sapo (⟦12⟧, nadar ⟦12⟧), o vuelve a su forma verdadera. Sus estadísticas de juego son las mismas en cada forma, salvo por su velocidad. El equipo que lleve puesto o cargue no se transforma."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Demônio",
+   "langs": [
+    "Abissal, Comum"
+   ],
+   "traits": [
+    {
+     "name": "Resistência à magia",
+     "desc": "O quasit tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Dilacerar",
+     "desc": ", e o alvo fica Envenenado até o início do próximo turno do quasit."
+    },
+    {
+     "name": "Invisibilidade",
+     "desc": "O quasit conjura Invisibilidade em si mesmo, sem precisar de componentes de magia e usando Carisma como atributo de conjuração."
+    },
+    {
+     "name": "Amedrontar (1/dia)",
+     "reach": "uma criatura a até ⟦6⟧ do quasit",
+     "desc": "Falha: o alvo fica Amedrontado. No fim de cada um de seus turnos, o alvo repete o teste de resistência, encerrando o efeito em si mesmo em caso de sucesso. Após 1 minuto, ele é bem-sucedido automaticamente."
+    },
+    {
+     "name": "Mudança de forma",
+     "desc": "O quasit muda de forma para se parecer com um morcego (deslocamento ⟦3⟧, voo ⟦12⟧), uma centopeia (⟦12⟧, escalada ⟦12⟧) ou um sapo (⟦12⟧, natação ⟦12⟧), ou volta à sua forma verdadeira. Suas estatísticas de jogo são as mesmas em todas as formas, exceto pelo deslocamento. Qualquer equipamento que esteja vestindo ou carregando não se transforma."
+    }
+   ]
+  }
+ },
+ "167": {
+  "_en": "Rakshasa",
+  "_source_hash": "15ee86fcb1f9cd61d99c45ca5e403c1842416dd8d730fbe4d189cd59bc04a2db",
+  "names": {
+   "es": "Rakshasa",
+   "pt": "Rakshasa"
+  },
+  "es": {
+   "langs": [
+    "Común, infernal"
+   ],
+   "vuln": [
+    "daño perforante de armas empuñadas por criaturas bajo el efecto de un conjuro de Bendición"
+   ],
+   "traits": [
+    {
+     "name": "Resistencia a la magia mayor",
+     "desc": "El rakshasa tiene éxito automáticamente en las tiradas de salvación contra conjuros y otros efectos mágicos, y las tiradas de ataque de los conjuros fallan automáticamente contra él. Sin el permiso del rakshasa, ningún conjuro puede observarlo a distancia ni detectar sus pensamientos, su tipo de criatura o su alineamiento."
+    },
+    {
+     "name": "Restauración infernal",
+     "desc": "Si el rakshasa muere fuera de los Nueve Infiernos, su cuerpo se convierte en icor y obtiene un cuerpo nuevo al instante, reviviendo con todos sus puntos de golpe en algún lugar de los Nueve Infiernos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El rakshasa hace tres ataques de Toque maldito."
+    },
+    {
+     "name": "Toque maldito",
+     "desc": "Si el objetivo es una criatura, queda maldito. Mientras esté maldito, el objetivo no obtiene ningún beneficio al terminar un descanso corto o largo."
+    },
+    {
+     "name": "Orden funesta (Recarga 5–6)",
+     "reach": "cada enemigo en una emanación de ⟦9⟧ que se origina en el rakshasa",
+     "desc": "Fallo: 28 (8d6) de daño psíquico, y el objetivo queda Asustado e Incapacitado hasta el inicio del siguiente turno del rakshasa."
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El rakshasa lanza uno de los siguientes conjuros, sin necesitar componentes materiales y usando Carisma como aptitud mágica (CD de salvación de conjuros 18):\nA voluntad: Detectar magia, Detectar pensamientos, Disfrazarse, Mano de mago, Ilusión menor\n1/día cada uno: Volar, Invisibilidad, Imagen mayor, Desplazamiento entre planos"
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum, Infernal"
+   ],
+   "vuln": [
+    "dano perfurante de armas empunhadas por criaturas sob o efeito de uma magia Bênção"
+   ],
+   "traits": [
+    {
+     "name": "Resistência à magia maior",
+     "desc": "O rakshasa é bem-sucedido automaticamente em testes de resistência contra magias e outros efeitos mágicos, e as jogadas de ataque de magias erram-no automaticamente. Sem a permissão do rakshasa, nenhuma magia pode observá-lo remotamente nem detectar seus pensamentos, seu tipo de criatura ou sua tendência."
+    },
+    {
+     "name": "Restauração corruptora",
+     "desc": "Se o rakshasa morrer fora dos Nove Infernos, seu corpo se transforma em icor e ele ganha um novo corpo instantaneamente, revivendo com todos os seus pontos de vida em algum lugar dos Nove Infernos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O rakshasa faz três ataques de Toque amaldiçoado."
+    },
+    {
+     "name": "Toque amaldiçoado",
+     "desc": "Se o alvo for uma criatura, ele fica amaldiçoado. Enquanto estiver amaldiçoado, o alvo não recebe nenhum benefício ao terminar um descanso curto ou longo."
+    },
+    {
+     "name": "Comando funesto (Recarga 5–6)",
+     "reach": "cada inimigo em uma emanação de ⟦9⟧ originada no rakshasa",
+     "desc": "Falha: 28 (8d6) de dano psíquico, e o alvo fica Amedrontado e Incapacitado até o início do próximo turno do rakshasa."
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O rakshasa conjura uma das seguintes magias, sem precisar de componentes materiais e usando Carisma como atributo de conjuração (CD de resistência de magia 18):\nÀ vontade: Detectar Magia, Detectar Pensamentos, Disfarçar-se, Mão Mágica, Ilusão Menor\n1/dia cada: Voo, Invisibilidade, Imagem Maior, Viagem Planar"
+    }
+   ]
+  }
+ },
+ "168": {
+  "_en": "Red Dragon Wyrmling",
+  "_source_hash": "6afaff97c45bf43b73c0c4749a56c86568245e4ef5c67d197098473e71e04bd5",
+  "names": {
+   "es": "Cría de dragón rojo",
+   "pt": "Filhote de Dragão Vermelho"
+  },
+  "es": {
+   "tag": "Cromático",
+   "langs": [
+    "Dracónico"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace dos ataques de Desgarrar."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de fuego (Recarga 5–6)",
+     "reach": "cada criatura en un cono de ⟦4.5⟧"
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Cromático",
+   "langs": [
+    "Dracônico"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz dois ataques de Dilacerar."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro de fogo (Recarga 5–6)",
+     "reach": "cada criatura em um cone de ⟦4.5⟧"
+    }
+   ]
+  }
+ },
+ "169": {
+  "_en": "Young Red Dragon",
+  "_source_hash": "2f52b88ddffc94d87ff7f7ecbb1cf3ad99a0819ccfe4f86a90eefed0d2af5d1d",
+  "names": {
+   "es": "Dragón rojo joven",
+   "pt": "Dragão Vermelho Jovem"
+  },
+  "es": {
+   "tag": "Cromático",
+   "langs": [
+    "Común, dracónico"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace tres ataques de Desgarrar."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de fuego (Recarga 5–6)",
+     "reach": "cada criatura en un cono de ⟦9⟧"
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Cromático",
+   "langs": [
+    "Comum, Dracônico"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz três ataques de Dilacerar."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro de fogo (Recarga 5–6)",
+     "reach": "cada criatura em um cone de ⟦9⟧"
+    }
+   ]
+  }
+ },
+ "170": {
+  "_en": "Adult Red Dragon",
+  "_source_hash": "d52bd1d13ef5537a39f16000fb574b193c30545d0701aef7c592847439d1764d",
+  "names": {
+   "es": "Dragón rojo adulto",
+   "pt": "Dragão Vermelho Adulto"
+  },
+  "es": {
+   "tag": "Cromático",
+   "langs": [
+    "Común, dracónico"
+   ],
+   "traits": [
+    {
+     "name": "Resistencia legendaria (3/día, o 4/día en su guarida)",
+     "desc": "Si el dragón falla una tirada de salvación, puede elegir tener éxito en su lugar."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace tres ataques de Desgarrar. Puede reemplazar un ataque por un uso de Lanzamiento de conjuros para lanzar Rayo abrasador."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de fuego (Recarga 5–6)",
+     "reach": "cada criatura en un cono de ⟦18⟧"
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El dragón lanza uno de los siguientes conjuros, sin necesitar componentes materiales y usando Carisma como aptitud mágica (CD de salvación de conjuros 20, +12 para impactar con ataques de conjuro):\nA voluntad: Orden imperiosa (versión de nivel 2), Detectar magia, Rayo abrasador\n1/día: Bola de fuego"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de acciones legendarias: 3 (4 en su guarida)",
+     "desc": "Inmediatamente después del turno de otra criatura, el dragón puede gastar un uso para realizar una de las siguientes acciones. El dragón recupera todos los usos gastados al inicio de cada uno de sus turnos."
+    },
+    {
+     "name": "Presencia imperiosa",
+     "desc": "El dragón usa Lanzamiento de conjuros para lanzar Orden imperiosa (versión de nivel 2). El dragón no puede volver a realizar esta acción hasta el inicio de su siguiente turno."
+    },
+    {
+     "name": "Rayos ígneos",
+     "desc": "El dragón usa Lanzamiento de conjuros para lanzar Rayo abrasador. El dragón no puede volver a realizar esta acción hasta el inicio de su siguiente turno."
+    },
+    {
+     "name": "Abalanzarse",
+     "desc": "El dragón se mueve hasta la mitad de su velocidad y hace un ataque de Desgarrar."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Cromático",
+   "langs": [
+    "Comum, Dracônico"
+   ],
+   "traits": [
+    {
+     "name": "Resistência lendária (3/dia, ou 4/dia no covil)",
+     "desc": "Se o dragão falhar em um teste de resistência, ele pode escolher ser bem-sucedido em vez disso."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz três ataques de Dilacerar. Ele pode substituir um ataque por um uso de Conjuração para conjurar Raio Ardente."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro de fogo (Recarga 5–6)",
+     "reach": "cada criatura em um cone de ⟦18⟧"
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O dragão conjura uma das seguintes magias, sem precisar de componentes materiais e usando Carisma como atributo de conjuração (CD de resistência de magia 20, +12 para acertar com ataques de magia):\nÀ vontade: Comando (versão de nível 2), Detectar Magia, Raio Ardente\n1/dia: Bola de Fogo"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de ações lendárias: 3 (4 no covil)",
+     "desc": "Imediatamente após o turno de outra criatura, o dragão pode gastar um uso para realizar uma das seguintes ações. O dragão recupera todos os usos gastos no início de cada um de seus turnos."
+    },
+    {
+     "name": "Presença imponente",
+     "desc": "O dragão usa Conjuração para conjurar Comando (versão de nível 2). O dragão não pode realizar esta ação novamente até o início do seu próximo turno."
+    },
+    {
+     "name": "Raios flamejantes",
+     "desc": "O dragão usa Conjuração para conjurar Raio Ardente. O dragão não pode realizar esta ação novamente até o início do seu próximo turno."
+    },
+    {
+     "name": "Bote",
+     "desc": "O dragão se move até metade do seu deslocamento e faz um ataque de Dilacerar."
+    }
+   ]
+  }
+ },
+ "171": {
+  "_en": "Ancient Red Dragon",
+  "_source_hash": "fbaecc65918497deeb38376cb82862cb40f7ca64faca4ed4300f32a58f2ddf35",
+  "names": {
+   "es": "Dragón rojo anciano",
+   "pt": "Dragão Vermelho Ancião"
+  },
+  "es": {
+   "tag": "Cromático",
+   "langs": [
+    "Común, dracónico"
+   ],
+   "traits": [
+    {
+     "name": "Resistencia legendaria (4/día, o 5/día en su guarida)",
+     "desc": "Si el dragón falla una tirada de salvación, puede elegir tener éxito en su lugar."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace tres ataques de Desgarrar. Puede reemplazar un ataque por un uso de Lanzamiento de conjuros para lanzar Rayo abrasador (versión de nivel 3)."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de fuego (Recarga 5–6)",
+     "reach": "cada criatura en un cono de ⟦27⟧"
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El dragón lanza uno de los siguientes conjuros, sin necesitar componentes materiales y usando Carisma como aptitud mágica (CD de salvación de conjuros 23, +15 para impactar con ataques de conjuro):\nA voluntad: Orden imperiosa (versión de nivel 2), Detectar magia, Rayo abrasador (versión de nivel 3)\n1/día cada uno: Bola de fuego (versión de nivel 6), Escudriñar"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de acciones legendarias: 3 (4 en su guarida)",
+     "desc": "Inmediatamente después del turno de otra criatura, el dragón puede gastar un uso para realizar una de las siguientes acciones. El dragón recupera todos los usos gastados al inicio de cada uno de sus turnos."
+    },
+    {
+     "name": "Presencia imperiosa",
+     "desc": "El dragón usa Lanzamiento de conjuros para lanzar Orden imperiosa (versión de nivel 2). El dragón no puede volver a realizar esta acción hasta el inicio de su siguiente turno."
+    },
+    {
+     "name": "Rayos ígneos",
+     "desc": "El dragón usa Lanzamiento de conjuros para lanzar Rayo abrasador (versión de nivel 3). El dragón no puede volver a realizar esta acción hasta el inicio de su siguiente turno."
+    },
+    {
+     "name": "Abalanzarse",
+     "desc": "El dragón se mueve hasta la mitad de su velocidad y hace un ataque de Desgarrar."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Cromático",
+   "langs": [
+    "Comum, Dracônico"
+   ],
+   "traits": [
+    {
+     "name": "Resistência lendária (4/dia, ou 5/dia no covil)",
+     "desc": "Se o dragão falhar em um teste de resistência, ele pode escolher ser bem-sucedido em vez disso."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz três ataques de Dilacerar. Ele pode substituir um ataque por um uso de Conjuração para conjurar Raio Ardente (versão de nível 3)."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro de fogo (Recarga 5–6)",
+     "reach": "cada criatura em um cone de ⟦27⟧"
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O dragão conjura uma das seguintes magias, sem precisar de componentes materiais e usando Carisma como atributo de conjuração (CD de resistência de magia 23, +15 para acertar com ataques de magia):\nÀ vontade: Comando (versão de nível 2), Detectar Magia, Raio Ardente (versão de nível 3)\n1/dia cada: Bola de Fogo (versão de nível 6), Vidência"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de ações lendárias: 3 (4 no covil)",
+     "desc": "Imediatamente após o turno de outra criatura, o dragão pode gastar um uso para realizar uma das seguintes ações. O dragão recupera todos os usos gastos no início de cada um de seus turnos."
+    },
+    {
+     "name": "Presença imponente",
+     "desc": "O dragão usa Conjuração para conjurar Comando (versão de nível 2). O dragão não pode realizar esta ação novamente até o início do seu próximo turno."
+    },
+    {
+     "name": "Raios flamejantes",
+     "desc": "O dragão usa Conjuração para conjurar Raio Ardente (versão de nível 3). O dragão não pode realizar esta ação novamente até o início do seu próximo turno."
+    },
+    {
+     "name": "Bote",
+     "desc": "O dragão se move até metade do seu deslocamento e faz um ataque de Dilacerar."
+    }
+   ]
+  }
+ },
+ "172": {
+  "_en": "Remorhaz",
+  "_source_hash": "b1a93cade750522fd676c75d2e05f5bbc01f7cf4baeeeda8702111a78b923935",
+  "names": {
+   "es": "Remorhaz",
+   "pt": "Remorhaz"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Aura de calor",
+     "desc": "Al final de cada turno del remorhaz, cada criatura en una emanación de ⟦1.5⟧ que se origina en el remorhaz recibe 16 (3d10) de daño de fuego."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": "Si el objetivo es una criatura Grande o menor, queda Agarrado (CD 17 para escapar) y queda Apresado hasta que termine el agarre."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Tragar",
+     "desc": "Tirada de salvación de Fuerza: CD 19, una criatura Grande o menor Agarrada por el remorhaz (puede tener hasta dos criaturas tragadas a la vez). Fallo: el remorhaz se traga al objetivo, y la condición Agarrado termina. Una criatura tragada queda Cegada y Apresada, tiene cobertura total contra los ataques y otros efectos del exterior del remorhaz y recibe 10 (3d6) de daño de ácido más 10 (3d6) de daño de fuego al inicio de cada turno del remorhaz.\nSi el remorhaz recibe 30 de daño o más en un solo turno de una criatura que esté en su interior, debe superar una tirada de salvación de Constitución CD 15 al final de ese turno o regurgitar a todas las criaturas tragadas, que caen en un espacio a ⟦1.5⟧ o menos del remorhaz y quedan Derribadas. Si el remorhaz muere, las criaturas tragadas dejan de estar Apresadas y pueden escapar del cadáver usando ⟦4.5⟧ de movimiento; salen Derribadas."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Aura de calor",
+     "desc": "No fim de cada turno do remorhaz, cada criatura em uma emanação de ⟦1.5⟧ originada no remorhaz sofre 16 (3d10) de dano de fogo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": "Se o alvo for uma criatura Grande ou menor, ele fica Agarrado (CD 17 para escapar) e fica Contido até o agarrão terminar."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Engolir",
+     "desc": "Teste de Resistência de Força: CD 19, uma criatura Grande ou menor Agarrada pelo remorhaz (ele pode ter até duas criaturas engolidas ao mesmo tempo). Falha: o alvo é engolido pelo remorhaz, e a condição Agarrado termina. Uma criatura engolida fica Cega e Contida, tem cobertura total contra ataques e outros efeitos de fora do remorhaz e sofre 10 (3d6) de dano de ácido mais 10 (3d6) de dano de fogo no início de cada turno do remorhaz.\nSe o remorhaz sofrer 30 de dano ou mais em um único turno de uma criatura dentro dele, ele deve ser bem-sucedido em um teste de resistência de Constituição CD 15 no fim desse turno ou regurgitar todas as criaturas engolidas, que caem em um espaço a até ⟦1.5⟧ do remorhaz e ficam Caídas. Se o remorhaz morrer, as criaturas engolidas deixam de estar Contidas e podem escapar do cadáver usando ⟦4.5⟧ de movimento, saindo Caídas."
+    }
+   ]
+  }
+ },
+ "173": {
+  "_en": "Roc",
+  "_source_hash": "2ee2e460113fcf3e5ec361a3669eb03855478aedb9402cc1fda6aae5e81eb2e3",
+  "names": {
+   "es": "Roc",
+   "pt": "Roca"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El roc hace dos ataques de Pico. Puede reemplazar un ataque por un ataque de Garras."
+    },
+    {
+     "name": "Pico"
+    },
+    {
+     "name": "Garras",
+     "desc": "Si el objetivo es una criatura Enorme o menor, queda Agarrado (CD 19 para escapar) por ambas garras y queda Apresado hasta que termine el agarre."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Vuelo en picado (Recarga 5–6)",
+     "desc": "Si el roc tiene a una criatura Agarrada, vuela hasta la mitad de su velocidad de vuelo sin provocar ataques de oportunidad y suelta a esa criatura."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "A roca faz dois ataques de Bico. Ela pode substituir um ataque por um ataque de Garras."
+    },
+    {
+     "name": "Bico"
+    },
+    {
+     "name": "Garras",
+     "desc": "Se o alvo for uma criatura Enorme ou menor, ele fica Agarrado (CD 19 para escapar) por ambas as garras e fica Contido até o agarrão terminar."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Mergulho (Recarga 5–6)",
+     "desc": "Se a roca tiver uma criatura Agarrada, ela voa até metade do seu deslocamento de voo sem provocar ataques de oportunidade e solta essa criatura."
+    }
+   ]
+  }
+ },
+ "174": {
+  "_en": "Roper",
+  "_source_hash": "91e08af3412f9a308e5c4977bb12110739e824145614e8b19863428309ce1cf8",
+  "names": {
+   "es": "Lacero",
+   "pt": "Laçador"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Trepar como una araña",
+     "desc": "El lacero puede trepar por superficies difíciles, incluso por los techos, sin necesidad de hacer una prueba de atributo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El lacero hace dos ataques de Tentáculo, usa Arrastrar y hace dos ataques de Mordisco."
+    },
+    {
+     "name": "Mordisco"
+    },
+    {
+     "name": "Tentáculo",
+     "desc": "Ataque cuerpo a cuerpo: +7, alcance ⟦18⟧. Impacto: el objetivo queda Agarrado (CD 14 para escapar) por uno de sus seis tentáculos, y queda Envenenado hasta que termine el agarre.\nEl tentáculo puede recibir daño, y al destruirlo se libera a la criatura que tenga Agarrada (CA 20, PG 10, inmunidad al daño de veneno y psíquico). Dañar el tentáculo no le hace daño al lacero, y un tentáculo destruido vuelve a crecer al inicio del siguiente turno del lacero."
+    },
+    {
+     "name": "Arrastrar",
+     "desc": "El lacero arrastra a cada criatura que tenga Agarrada hasta ⟦9⟧ en línea recta hacia él."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Escalada de aranha",
+     "desc": "O laçador pode escalar superfícies difíceis, inclusive pelo teto, sem precisar fazer um teste de atributo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O laçador faz dois ataques de Tentáculo, usa Puxar e faz dois ataques de Mordida."
+    },
+    {
+     "name": "Mordida"
+    },
+    {
+     "name": "Tentáculo",
+     "desc": "Ataque corpo a corpo: +7, alcance ⟦18⟧. Acerto: o alvo fica Agarrado (CD 14 para escapar) por um de seus seis tentáculos e fica Envenenado até o agarrão terminar.\nO tentáculo pode sofrer dano, e destruí-lo liberta a criatura que ele tiver Agarrada (CA 20, PV 10, imunidade a dano psíquico e de veneno). Causar dano ao tentáculo não causa dano ao laçador, e um tentáculo destruído volta a crescer no início do próximo turno do laçador."
+    },
+    {
+     "name": "Puxar",
+     "desc": "O laçador puxa cada criatura Agarrada por ele até ⟦9⟧ em linha reta em sua direção."
+    }
+   ]
+  }
+ },
+ "175": {
+  "_en": "Rust Monster",
+  "_source_hash": "4bfcba1722ddbfa987bfbe9ee5b4bc2cd4997903f66720d7ef7085195f75b447",
+  "names": {
+   "es": "Monstruo corrosivo",
+   "pt": "Monstro da Ferrugem"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Olfatear hierro",
+     "desc": "El monstruo corrosivo puede localizar con precisión el metal ferroso que haya a ⟦9⟧ o menos de él."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El monstruo corrosivo hace un ataque de Mordisco y usa Antenas dos veces."
+    },
+    {
+     "name": "Mordisco"
+    },
+    {
+     "name": "Antenas",
+     "desc": "El monstruo corrosivo elige como objetivo un objeto de metal no mágico (una armadura o un arma) que lleve puesto o cargue una criatura a ⟦1.5⟧ o menos de él. Tirada de salvación de Destreza: CD 11, la criatura que tiene el objeto. Fallo: el objeto sufre un penalizador de −1 a la CA que otorga (armadura) o a sus tiradas de ataque (arma). La armadura queda destruida si el penalizador reduce su CA a 10, y el arma queda destruida si su penalizador llega a −5. El penalizador puede eliminarse lanzando el conjuro Reparar sobre la armadura o el arma."
+    },
+    {
+     "name": "Destruir metal",
+     "desc": "El monstruo corrosivo toca un objeto de metal no mágico a ⟦1.5⟧ o menos de él que nadie lleve puesto ni cargue. El toque destruye un cubo de ⟦0.3⟧ del objeto."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Antenas reflejas",
+     "desc": "Desencadenante: una tirada de ataque impacta al monstruo corrosivo. Respuesta: el monstruo corrosivo usa Antenas."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Faro de ferro",
+     "desc": "O monstro da ferrugem pode identificar a localização exata de metal ferroso a até ⟦9⟧ dele."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O monstro da ferrugem faz um ataque de Mordida e usa Antenas duas vezes."
+    },
+    {
+     "name": "Mordida"
+    },
+    {
+     "name": "Antenas",
+     "desc": "O monstro da ferrugem escolhe como alvo um objeto de metal não mágico (uma armadura ou uma arma) vestido ou carregado por uma criatura a até ⟦1.5⟧ dele. Teste de Resistência de Destreza: CD 11, a criatura com o objeto. Falha: o objeto sofre uma penalidade de −1 na CA que concede (armadura) ou nas suas jogadas de ataque (arma). A armadura é destruída se a penalidade reduzir sua CA a 10, e a arma é destruída se a penalidade chegar a −5. A penalidade pode ser removida conjurando a magia Consertar na armadura ou na arma."
+    },
+    {
+     "name": "Destruir metal",
+     "desc": "O monstro da ferrugem toca um objeto de metal não mágico a até ⟦1.5⟧ dele que não esteja sendo vestido nem carregado. O toque destrói um cubo de ⟦0.3⟧ do objeto."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Antenas reflexas",
+     "desc": "Gatilho: uma jogada de ataque atinge o monstro da ferrugem. Resposta: o monstro da ferrugem usa Antenas."
+    }
+   ]
+  }
+ }
+}

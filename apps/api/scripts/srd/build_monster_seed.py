@@ -20,6 +20,9 @@ que imprime la SRD y comprueba que el motor (`packages/rules/src/monster.ts`) vu
 Los ids salen de `monster_names.tsv` y no cambian nunca: un monstruo nuevo toma el siguiente libre. Si la SRD trae un
 monstruo que el TSV no tiene, o al revés, el script corta.
 
+Al final aplica los lotes de traducción (`monster_texts/`, ver `monster_texts.py`): los nombres en español y portugués
+y la prosa traducida (`texts`). Así, volver a armar el seed desde el PDF no borra las traducciones.
+
 La comprobación completa (todo el bloque en inglés, contra lo impreso) es un test de `@repo/rules` que corre solo con
 el JSON crudo: `python scripts/srd/parse_monsters_en.py en.txt monsters_en.json` y
 `SRD_MONSTERS=…/monsters_en.json pnpm --filter @repo/rules exec vitest run src/srd-monsters.test.ts`.
@@ -27,7 +30,6 @@ el JSON crudo: `python scripts/srd/parse_monsters_en.py en.txt monsters_en.json`
 
 import argparse
 import csv
-import json
 import re
 import sys
 from collections import Counter
@@ -38,6 +40,7 @@ API = HERE.parent.parent
 sys.path.insert(0, str(API))
 sys.path.insert(0, str(HERE))
 
+from monster_texts import merge_texts, utf8_output, write_seed  # noqa: E402
 from parse_monsters_en import parse_monsters  # noqa: E402
 from payloads import validation_errors  # noqa: E402
 
@@ -125,6 +128,47 @@ def feet(m: float) -> int:
     return round(m * 10 / 3 / 5) * 5
 
 
+# «30 feet», «60-foot», «120 ft», «20/60 ft», «20+ feet», «1 mile»: el número, y la forma con que lo escribe la SRD.
+DISTANCE = re.compile(r"(\d+)(?:/(\d+))?(\+)?(?:-(foot)\b| (feet)\b| (ft)\b| (miles?)\b)")
+
+
+def mark_distances(text: str) -> str:
+    """Las distancias de la prosa, como marcadores en metros con la forma inglesa: «30 feet» → «⟦9|feet⟧».
+
+    Pies × 0,3 (2 ft = 0,6 m) y millas × 1500 m. `renderDistances` (`packages/rules/src/format.ts`) los escribe
+    en pies o en metros; en inglés y en pies vuelven a dar el texto de la SRD. El punto de «ft.» queda afuera.
+    """
+
+    def value(n: str, per: float) -> str:
+        m = round(int(n) * per, 2)
+        return str(int(m)) if m == int(m) else str(m)
+
+    def mark(m: re.Match) -> str:
+        near, far, more, foot, feet_, ft, mile = m.groups()
+        form = "foot" if foot else "feet" if feet_ else "ft" if ft else "mile"
+        per = 1500 if mile else 0.3
+        return f"⟦{'/'.join(value(n, per) for n in (near, far) if n)}{more or ''}|{form}⟧"
+
+    return DISTANCE.sub(mark, text)
+
+
+def mark_prose(p: dict) -> dict:
+    """`mark_distances` en cada texto libre del payload; los ids («fire») no tienen números y quedan igual."""
+    for key in ("langs", "gear", "res", "imm", "vuln", "cond_imm"):
+        if key in p:
+            p[key] = [mark_distances(x) for x in p[key]]
+    if "speed_text" in p:
+        p["speed_text"] = mark_distances(p["speed_text"])
+    if "sense_notes" in p:
+        p["sense_notes"] = {k: mark_distances(v) for k, v in p["sense_notes"].items()}
+    for section in ("traits", "actions", "bonus", "reactions", "legendary"):
+        for entry in p.get(section, []):
+            for k in ("name", "desc", "reach"):
+                if isinstance(entry.get(k), str):
+                    entry[k] = mark_distances(entry[k])
+    return p
+
+
 def average(count: int, sides: int, extra: int = 0) -> int:
     return count * (sides + 1) // 2 + extra
 
@@ -169,7 +213,8 @@ class Builder:
         for key in ("bonus", "reactions", "legendary"):
             if r[key]:
                 p[key] = r[key]
-        return p
+        # Al final: las acciones ya se compararon con el texto de la SRD sin marcadores.
+        return mark_prose(p)
 
     # ── Encabezado ──────────────────────────────────────────
 
@@ -459,6 +504,7 @@ def read_names() -> list[dict]:
 
 
 def main() -> None:
+    utf8_output()
     parser = argparse.ArgumentParser(description="Arma seeds/monsters.json (los monstruos de la SRD 5.2.1).")
     parser.add_argument("--en-text", default=DEFAULT_EN_TEXT, help="la salida de pdftotext de la SRD 5.2.1 en inglés")
     parser.add_argument("--report", action="store_true", help="lista lo que quedó como texto y por qué")
@@ -485,8 +531,7 @@ def main() -> None:
             problems.append(f"{raw['name']}: el esquema rechaza el payload: {errors}")
             continue
         row = by_name[raw["name"]]
-        names_by_locale = {k: row[k] for k in ("en", "es", "pt") if row.get(k)}
-        seed.append({"id": int(row["id"]), "names": names_by_locale, "payload": payload})
+        seed.append({"id": int(row["id"]), "names": {"en": row["en"]}, "payload": payload})
         for a in payload["actions"]:
             stats["estructuradas" if "dice" in a or "save" in a else "texto"] += 1
         if args.report:
@@ -495,7 +540,8 @@ def main() -> None:
     if problems:
         raise SystemExit("No se escribe nada:\n" + "\n".join(problems))
     seed.sort(key=lambda s: s["id"])
-    SEED.write_text(json.dumps(seed, ensure_ascii=False, indent=1) + "\n", encoding="utf8", newline="\n")
+    seed = merge_texts(seed)
+    write_seed(seed)
     print(f"{len(seed)} monstruos → {SEED.relative_to(API)} · acciones: {dict(stats)}")
 
 

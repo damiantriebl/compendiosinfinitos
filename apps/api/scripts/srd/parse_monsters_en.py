@@ -60,11 +60,23 @@ def join(prev: str, line: str) -> str:
     return (prev[:-1] if soft else prev) + line
 
 
+def starts_entry(line: str) -> bool:
+    """«Weakening Breath. Strength Saving Throw: …»: el nombre de un rasgo o una acción y su texto."""
+    m = re.match(r"^(.+?)\. ", line)
+    return bool(m) and is_entry_name(m.group(1))
+
+
 def paragraphs(lines: list[str]) -> list[str]:
-    """Une las líneas que el PDF cortó: una línea sigue a la anterior si esa no termina en puntuación."""
+    """Une las líneas que el PDF cortó: una línea sigue a la anterior si esa no termina en puntuación.
+
+    Las listas de conjuros no terminan en puntuación: después de una, una línea que empieza un rasgo es otro párrafo.
+    """
     out: list[str] = []
     for line in lines:
-        if out and not SPELL_LIST.match(line) and (not re.search(r"[.:!?)\"”]$", out[-1]) or CONTINUES.match(line)):
+        after_spells = out and SPELL_LIST.match(out[-1]) and starts_entry(line)
+        if out and not SPELL_LIST.match(line) and not after_spells and (
+            not re.search(r"[.:!?)\"”]$", out[-1]) or CONTINUES.match(line)
+        ):
             out[-1] = join(out[-1], line)
         else:
             out.append(line)
@@ -178,6 +190,11 @@ def parse_header(lines: list[str], name: str) -> dict:
     }
 
 
+def fix_distances(text: str) -> str:
+    """pdftotext pierde guiones de las medidas: «15foot radius» → «15-foot radius», «5-footwide» → «5-foot-wide»."""
+    return re.sub(r"(\d-foot)wide\b", r"\1-wide", re.sub(r"(\d)foot\b", r"\1-foot", text))
+
+
 def parse_entries(paras: list[str], name: str, section: str) -> list[dict]:
     entries: list[dict] = []
     for p in paras:
@@ -190,7 +207,7 @@ def parse_entries(paras: list[str], name: str, section: str) -> list[dict]:
             raise SystemExit(f"{name}: párrafo sin rasgo en {section}: «{p}»")
     # A veces pdftotext pega dos listas de conjuros en una línea: «… Shatter 1/Day Each: Scrying, Sending».
     for e in entries:
-        e["desc"] = re.sub(r"(?<=[A-Za-z)]) (?=(?:At Will|\d+/Day(?: Each)?): )", "\n", e["desc"])
+        e["desc"] = fix_distances(re.sub(r"(?<=[A-Za-z)]) (?=(?:At Will|\d+/Day(?: Each)?): )", "\n", e["desc"]))
     return entries
 
 
@@ -217,8 +234,11 @@ def parse_block(name: str, type_match: re.Match, body: list[str], chapter: str) 
 
 
 def strip_headings(body: list[str]) -> list[str]:
-    """Saca del final los títulos de grupo («Animated Objects», «Animals»): cortos y sin puntuación final."""
-    while body and len(body[-1]) < 40 and not re.search(r"[.:!?)\"”]$", body[-1]):
+    """Saca del final los títulos de grupo («Animated Objects», «Animals»): cortos, sin comas y sin puntuación final.
+
+    Con coma es el final de una lista de conjuros cortada en dos líneas («Image, Plane Shift»).
+    """
+    while body and len(body[-1]) < 40 and "," not in body[-1] and not re.search(r"[.:!?)\"”]$", body[-1]):
         body = body[:-1]
     return body
 

@@ -452,6 +452,11 @@ class Monster(SQLModel, table=True):
     El bloque de estadísticas sale de `payload` (MonsterPayload de `packages/rules/src/monster.ts`, validado contra
     `schemas/monster.schema.json`): decisiones, no números derivados. Las columnas de abajo son copias de lo que se
     filtra y se ordena en SQL; las calcula `catalog.monsters.monster_columns` y nadie las escribe a mano.
+
+    `texts` son las traducciones de la prosa del payload: `{ locale: { source, source_hash, …campos } }`, con la forma
+    de `MonsterTexts` (`packages/rules/src/monster-texts.ts`). `applyMonsterTexts` las pone encima del payload campo
+    por campo y lo que falta queda en inglés. `source` es el idioma del que se tradujo y `source_hash`, el sha256 de
+    esos textos (`scripts/srd/monster_texts.py`): si no coincide con el actual, la traducción quedó vieja.
     """
 
     __tablename__ = "monsters"
@@ -461,6 +466,9 @@ class Monster(SQLModel, table=True):
     owner_id: uuid.UUID | None = Field(default=None, sa_column=_owner_column())
     names: dict[str, Any] = Field(sa_type=JSONB)
     payload: dict[str, Any] = Field(sa_type=JSONB)
+    texts: dict[str, Any] = Field(
+        default_factory=dict, sa_column=Column(JSONB, nullable=False, server_default=text("'{}'::jsonb"))
+    )
     # Copias del payload para filtrar y ordenar. `cr` como en el bloque («1/4»); `cr_value` como número (0.25).
     cr: str = Field(sa_type=String(5))
     cr_value: float = Field(sa_type=Float, index=True)

@@ -1,0 +1,1504 @@
+{
+ "73": {
+  "_en": "Ettin",
+  "_source_hash": "73fca6b8318223239f9f1c5fcf27689431040914afd38f60262eb5877490b400",
+  "names": {
+   "es": "Ettin",
+   "pt": "Ettin"
+  },
+  "es": {
+   "langs": [
+    "Gigante"
+   ],
+   "gear": [
+    "Hacha de guerra",
+    "Lucero del alba"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El ettin hace un ataque de Hacha de guerra y un ataque de Lucero del alba."
+    },
+    {
+     "name": "Hacha de guerra",
+     "desc": "Si el objetivo es una criatura Grande o más pequeña, queda Derribado."
+    },
+    {
+     "name": "Lucero del alba",
+     "desc": ", y el objetivo tiene desventaja en la siguiente tirada de ataque que haga antes del final de su siguiente turno."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Gigante"
+   ],
+   "gear": [
+    "Machado de Batalha",
+    "Maça Estrela"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O ettin faz um ataque de Machado de Batalha e um ataque de Maça Estrela."
+    },
+    {
+     "name": "Machado de Batalha",
+     "desc": "Se o alvo for uma criatura Grande ou menor, ele fica Caído."
+    },
+    {
+     "name": "Maça Estrela",
+     "desc": ", e o alvo tem desvantagem na próxima jogada de ataque que fizer antes do fim do próximo turno dele."
+    }
+   ]
+  }
+ },
+ "74": {
+  "_en": "Fire Elemental",
+  "_source_hash": "eff1dd04e5bd8f7c3d7590f619930fecfe9e1aaa88799fc95b61f2faefbc03f0",
+  "names": {
+   "es": "Elemental de fuego",
+   "pt": "Elemental do Fogo"
+  },
+  "es": {
+   "langs": [
+    "Primordial (ígneo)"
+   ],
+   "traits": [
+    {
+     "name": "Aura de fuego",
+     "desc": "Al final de cada turno del elemental, cada criatura en una emanación de ⟦3⟧ que sale del elemental recibe 5 (1d10) de daño de fuego. Las criaturas y los objetos inflamables que hay en la emanación empiezan a arder."
+    },
+    {
+     "name": "Forma de fuego",
+     "desc": "El elemental puede moverse por un espacio de apenas 2,5 cm de ancho sin gastar movimiento adicional, y puede entrar en el espacio de una criatura y detenerse allí. La primera vez que entra en el espacio de una criatura en un turno, esa criatura recibe 5 (1d10) de daño de fuego."
+    },
+    {
+     "name": "Iluminación",
+     "desc": "El elemental emite luz brillante en un radio de ⟦9⟧ y luz tenue en ⟦9⟧ más."
+    },
+    {
+     "name": "Susceptibilidad al agua",
+     "desc": "El elemental recibe 3 (1d6) de daño de frío por cada ⟦1.5⟧ que se mueve en el agua o por cada galón de agua que le salpican."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El elemental hace dos ataques de Quemar."
+    },
+    {
+     "name": "Quemar",
+     "desc": "Si el objetivo es una criatura o un objeto inflamable, empieza a arder."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Primordial (Ignano)"
+   ],
+   "traits": [
+    {
+     "name": "Aura de fogo",
+     "desc": "No fim de cada turno do elemental, cada criatura numa emanação de ⟦3⟧ originada do elemental sofre 5 (1d10) de dano de fogo. Criaturas e objetos inflamáveis na emanação começam a queimar."
+    },
+    {
+     "name": "Forma de fogo",
+     "desc": "O elemental pode se mover por um espaço de apenas 2,5 cm de largura sem gastar movimento extra, e pode entrar no espaço de uma criatura e parar ali. Na primeira vez que entra no espaço de uma criatura num turno, essa criatura sofre 5 (1d10) de dano de fogo."
+    },
+    {
+     "name": "Iluminação",
+     "desc": "O elemental emite luz plena num raio de ⟦9⟧ e penumbra por mais ⟦9⟧."
+    },
+    {
+     "name": "Suscetibilidade à água",
+     "desc": "O elemental sofre 3 (1d6) de dano de frio a cada ⟦1.5⟧ que se move na água ou a cada galão de água jogado nele."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O elemental faz dois ataques de Queimar."
+    },
+    {
+     "name": "Queimar",
+     "desc": "Se o alvo for uma criatura ou um objeto inflamável, ele começa a queimar."
+    }
+   ]
+  }
+ },
+ "75": {
+  "_en": "Fire Giant",
+  "_source_hash": "c2af5a43e096c272a419706c09de603a240dd3c11371d01d4d3cc29029c514d5",
+  "names": {
+   "es": "Gigante de fuego",
+   "pt": "Gigante do Fogo"
+  },
+  "es": {
+   "langs": [
+    "Gigante"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El gigante hace dos ataques, con Espada flamígera o Lanzar martillo en cualquier combinación."
+    },
+    {
+     "name": "Espada flamígera"
+    },
+    {
+     "name": "Lanzar martillo",
+     "desc": ", y el objetivo es empujado hasta ⟦4.5⟧ en línea recta alejándose del gigante y tiene desventaja en la siguiente tirada de ataque que haga antes del final de su siguiente turno."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Gigante"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O gigante faz dois ataques, usando Espada flamejante ou Arremesso de martelo em qualquer combinação."
+    },
+    {
+     "name": "Espada flamejante"
+    },
+    {
+     "name": "Arremesso de martelo",
+     "desc": ", e o alvo é empurrado até ⟦4.5⟧ em linha reta para longe do gigante e tem desvantagem na próxima jogada de ataque que fizer antes do fim do próximo turno dele."
+    }
+   ]
+  }
+ },
+ "76": {
+  "_en": "Flesh Golem",
+  "_source_hash": "8fd9156523e14ce7ff416d29c87b9f3407a4e6fe97b7d6b4ff5c68dd1c8ccda2",
+  "names": {
+   "es": "Gólem de carne",
+   "pt": "Golem de Carne"
+  },
+  "es": {
+   "langs": [
+    "Entiende común y otro idioma, pero no puede hablar"
+   ],
+   "traits": [
+    {
+     "name": "Aversión al fuego",
+     "desc": "Si el gólem recibe daño de fuego, tiene desventaja en las tiradas de ataque y en las pruebas de atributo hasta el final de su siguiente turno."
+    },
+    {
+     "name": "Frenesí",
+     "desc": "Cada vez que el gólem empieza su turno Ensangrentado, tirá 1d6. Con un 6, el gólem entra en frenesí. En cada uno de sus turnos mientras está en frenesí, el gólem ataca a la criatura más cercana que pueda ver. Si no hay ninguna criatura lo bastante cerca para moverse hasta ella y atacarla, el gólem ataca un objeto. Una vez que el gólem entra en frenesí, sigue así hasta que es destruido o deja de estar Ensangrentado.\nEl creador del gólem, si está a ⟦18⟧ o menos del gólem en frenesí, puede intentar calmarlo usando una acción para hacer una prueba de Carisma (Persuasión) CD 15; el gólem tiene que poder oír a su creador. Si la prueba tiene éxito, el gólem deja de estar en frenesí hasta el inicio de su siguiente turno, momento en el que vuelve a tirar por el rasgo Frenesí si sigue Ensangrentado."
+    },
+    {
+     "name": "Forma inmutable",
+     "desc": "El gólem no puede cambiar de forma."
+    },
+    {
+     "name": "Absorción de relámpagos",
+     "desc": "Cada vez que el gólem sufre daño de relámpago, recupera tantos puntos de golpe como el daño de relámpago infligido."
+    },
+    {
+     "name": "Resistencia a la magia",
+     "desc": "El gólem tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El gólem hace dos ataques de Golpe."
+    },
+    {
+     "name": "Golpe"
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Entende Comum e mais um idioma, mas não consegue falar"
+   ],
+   "traits": [
+    {
+     "name": "Aversão ao fogo",
+     "desc": "Se o golem sofrer dano de fogo, ele tem desvantagem em jogadas de ataque e testes de atributo até o fim do próximo turno dele."
+    },
+    {
+     "name": "Frenesi",
+     "desc": "Sempre que o golem começar o turno Sangrando, role 1d6. Num 6, o golem entra em frenesi. Em cada um dos turnos dele enquanto estiver em frenesi, o golem ataca a criatura mais próxima que puder ver. Se nenhuma criatura estiver perto o bastante para ele se mover até ela e atacá-la, o golem ataca um objeto. Depois que o golem entra em frenesi, ele continua assim até ser destruído ou deixar de estar Sangrando.\nO criador do golem, se estiver a até ⟦18⟧ do golem em frenesi, pode tentar acalmá-lo usando uma ação para fazer um teste de Carisma (Persuasão) CD 15; o golem precisa conseguir ouvir o criador. Se o teste for bem-sucedido, o golem deixa de estar em frenesi até o início do próximo turno dele, quando volta a rolar pelo traço Frenesi se ainda estiver Sangrando."
+    },
+    {
+     "name": "Forma imutável",
+     "desc": "O golem não pode mudar de forma."
+    },
+    {
+     "name": "Absorção elétrica",
+     "desc": "Sempre que o golem for submetido a dano elétrico, ele recupera uma quantidade de pontos de vida igual ao dano elétrico causado."
+    },
+    {
+     "name": "Resistência à magia",
+     "desc": "O golem tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O golem faz dois ataques de Pancada."
+    },
+    {
+     "name": "Pancada"
+    }
+   ]
+  }
+ },
+ "77": {
+  "_en": "Frost Giant",
+  "_source_hash": "e17c0d7e5ad7c9c69e2323022e6aa460ffb526e4f5e58bbc9b0234e5f99cb75b",
+  "names": {
+   "es": "Gigante de escarcha",
+   "pt": "Gigante do Gelo"
+  },
+  "es": {
+   "langs": [
+    "Gigante"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El gigante hace dos ataques, con Hacha de escarcha o Gran arco en cualquier combinación."
+    },
+    {
+     "name": "Hacha de escarcha"
+    },
+    {
+     "name": "Gran arco",
+     "desc": ", y la velocidad del objetivo se reduce en ⟦3⟧ hasta el final de su siguiente turno."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Grito de guerra (Recarga 5–6)",
+     "desc": "El gigante o una criatura de su elección que pueda verlo u oírlo obtiene 16 (2d10 + 5) puntos de golpe temporales y tiene ventaja en las tiradas de ataque hasta el inicio del siguiente turno del gigante."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Gigante"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O gigante faz dois ataques, usando Machado de gelo ou Arco grande em qualquer combinação."
+    },
+    {
+     "name": "Machado de gelo"
+    },
+    {
+     "name": "Arco grande",
+     "desc": ", e o deslocamento do alvo diminui em ⟦3⟧ até o fim do próximo turno dele."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Grito de guerra (Recarga 5–6)",
+     "desc": "O gigante ou uma criatura à escolha dele que possa vê-lo ou ouvi-lo recebe 16 (2d10 + 5) pontos de vida temporários e tem vantagem em jogadas de ataque até o início do próximo turno do gigante."
+    }
+   ]
+  }
+ },
+ "78": {
+  "_en": "Shrieker Fungus",
+  "_source_hash": "250fb343ac774e138e142fac3efc4799540c1c7dc01042b99e96c4e57f567e67",
+  "names": {
+   "es": "Hongo chillón",
+   "pt": "Fungo Guinchador"
+  },
+  "es": {
+   "reactions": [
+    {
+     "name": "Chillido",
+     "desc": "Desencadenante: una criatura o una fuente de luz brillante se mueve a ⟦9⟧ o menos del chillón. Respuesta: el chillón emite un chillido que se oye a ⟦90⟧ o menos de él durante 1 minuto o hasta que el chillón muere."
+    }
+   ]
+  },
+  "pt": {
+   "reactions": [
+    {
+     "name": "Guincho",
+     "desc": "Gatilho: uma criatura ou uma fonte de luz plena se move a até ⟦9⟧ do guinchador. Resposta: o guinchador emite um guincho audível a até ⟦90⟧ de si mesmo por 1 minuto ou até o guinchador morrer."
+    }
+   ]
+  }
+ },
+ "79": {
+  "_en": "Violet Fungus",
+  "_source_hash": "28b072fd8250f9a2c62eddfe7a8c19925d2def0cb675f3cceb2b56b68f449df1",
+  "names": {
+   "es": "Hongo violeta",
+   "pt": "Fungo Violeta"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El hongo hace dos ataques de Toque putrefacto."
+    },
+    {
+     "name": "Toque putrefacto"
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O fungo faz dois ataques de Toque apodrecedor."
+    },
+    {
+     "name": "Toque apodrecedor"
+    }
+   ]
+  }
+ },
+ "80": {
+  "_en": "Gargoyle",
+  "_source_hash": "6df791959fd2f8e3cdcfb78065086c2c44cc626d081dec183f3ea46cf82cb067",
+  "names": {
+   "es": "Gárgola",
+   "pt": "Gárgula"
+  },
+  "es": {
+   "langs": [
+    "Primordial (terrano)"
+   ],
+   "traits": [
+    {
+     "name": "Vuelo rasante",
+     "desc": "La gárgola no provoca ataques de oportunidad cuando sale volando del alcance de un enemigo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "La gárgola hace dos ataques de Garra."
+    },
+    {
+     "name": "Garra"
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Primordial (Terrano)"
+   ],
+   "traits": [
+    {
+     "name": "Voo rasante",
+     "desc": "A gárgula não provoca ataques de oportunidade quando sai voando do alcance de um inimigo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "A gárgula faz dois ataques de Garra."
+    },
+    {
+     "name": "Garra"
+    }
+   ]
+  }
+ },
+ "81": {
+  "_en": "Gelatinous Cube",
+  "_source_hash": "a2de3f571fe6389715167c245796165a965050e78ea110904561a9642d9ea2a4",
+  "names": {
+   "es": "Cubo gelatinoso",
+   "pt": "Cubo Gelatinoso"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Cubo de cieno",
+     "desc": "El cubo ocupa todo su espacio y es transparente. Otras criaturas pueden entrar en ese espacio, pero una criatura que lo hace queda sometida a la acción Engullir del cubo y tiene desventaja en la tirada de salvación.\nLas criaturas que están dentro del cubo tienen cobertura total, y el cubo puede contener dentro de sí una criatura Grande o hasta cuatro criaturas Medianas o Pequeñas a la vez.\nComo acción, una criatura a ⟦1.5⟧ o menos del cubo puede sacar del cubo a una criatura o un objeto si tiene éxito en una prueba de Fuerza (Atletismo) CD 12, y la criatura que tira recibe 10 (3d6) de daño de ácido."
+    },
+    {
+     "name": "Transparente",
+     "desc": "Aun cuando el cubo está a plena vista, una criatura tiene que superar una prueba de Sabiduría (Percepción) CD 15 para notar el cubo si no lo vio moverse ni actuar de otro modo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Seudópodo"
+    },
+    {
+     "name": "Engullir",
+     "desc": "El cubo se mueve hasta su velocidad sin provocar ataques de oportunidad. El cubo puede moverse por los espacios de criaturas Grandes o más pequeñas si tiene sitio dentro de sí para contenerlas (ver el rasgo Cubo de cieno). Tirada de salvación de Destreza: CD 12, cada criatura en cuyo espacio entra el cubo por primera vez durante este movimiento. Fallo: 10 (3d6) de daño de ácido, y el objetivo queda engullido. Un objetivo engullido se asfixia, no puede lanzar conjuros con componente verbal, queda Apresado y recibe 10 (3d6) de daño de ácido al inicio de cada turno del cubo. Cuando el cubo se mueve, el objetivo engullido se mueve con él. Un objetivo engullido puede intentar escapar usando una acción para hacer una prueba de Fuerza (Atletismo) CD 12. Si la supera, el objetivo escapa y entra en el espacio desocupado más cercano. Éxito: mitad de daño, y el objetivo se mueve a un espacio desocupado a ⟦1.5⟧ o menos del cubo. Si no hay ningún espacio desocupado, el objetivo falla la salvación."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Cubo de limo",
+     "desc": "O cubo preenche todo o seu espaço e é transparente. Outras criaturas podem entrar nesse espaço, mas uma criatura que fizer isso fica sujeita à ação Engolfar do cubo e tem desvantagem no teste de resistência.\nCriaturas dentro do cubo têm cobertura total, e o cubo pode conter dentro de si uma criatura Grande ou até quatro criaturas Médias ou Pequenas ao mesmo tempo.\nComo uma ação, uma criatura a até ⟦1.5⟧ do cubo pode puxar uma criatura ou um objeto para fora do cubo se for bem-sucedida num teste de Força (Atletismo) CD 12, e quem puxa sofre 10 (3d6) de dano de ácido."
+    },
+    {
+     "name": "Transparente",
+     "desc": "Mesmo quando o cubo está à vista, uma criatura precisa ser bem-sucedida num teste de Sabedoria (Percepção) CD 15 para notar o cubo se não o viu se mover ou agir de outra forma."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Pseudópode"
+    },
+    {
+     "name": "Engolfar",
+     "desc": "O cubo se move até o seu deslocamento sem provocar ataques de oportunidade. O cubo pode se mover pelos espaços de criaturas Grandes ou menores se tiver espaço dentro de si para contê-las (veja o traço Cubo de limo). Teste de Resistência de Destreza: CD 12, cada criatura em cujo espaço o cubo entrar pela primeira vez durante esse movimento. Falha: 10 (3d6) de dano de ácido, e o alvo é engolfado. Um alvo engolfado está sufocando, não pode conjurar magias com componente verbal, fica Contido e sofre 10 (3d6) de dano de ácido no início de cada turno do cubo. Quando o cubo se move, o alvo engolfado se move com ele. Um alvo engolfado pode tentar escapar usando uma ação para fazer um teste de Força (Atletismo) CD 12. Se for bem-sucedido, o alvo escapa e entra no espaço desocupado mais próximo. Sucesso: metade do dano, e o alvo se move para um espaço desocupado a até ⟦1.5⟧ do cubo. Se não houver nenhum espaço desocupado, o alvo falha no teste."
+    }
+   ]
+  }
+ },
+ "82": {
+  "_en": "Ghast",
+  "_source_hash": "b9676e18fab0afbe9afa0b7d39b02c62e2d0caa1c9e80432d208915d2b720b17",
+  "names": {
+   "es": "Ghast",
+   "pt": "Lívido"
+  },
+  "es": {
+   "langs": [
+    "Común"
+   ],
+   "traits": [
+    {
+     "name": "Hedor",
+     "desc": "Tirada de salvación de Constitución: CD 10, cualquier criatura que empiece su turno en una emanación de ⟦1.5⟧ que sale del ghast. Fallo: el objetivo queda Envenenado hasta el inicio de su siguiente turno. Éxito: el objetivo es inmune al Hedor de este ghast durante 24 horas."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco"
+    },
+    {
+     "name": "Garra",
+     "desc": "Si el objetivo es una criatura que no es un muerto viviente, sufre el siguiente efecto. Tirada de salvación de Constitución: CD 10. Fallo: el objetivo queda Paralizado hasta el final de su siguiente turno."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum"
+   ],
+   "traits": [
+    {
+     "name": "Fedor",
+     "desc": "Teste de Resistência de Constituição: CD 10, qualquer criatura que comece o turno numa emanação de ⟦1.5⟧ originada do lívido. Falha: o alvo fica Envenenado até o início do próximo turno dele. Sucesso: o alvo fica imune ao Fedor deste lívido por 24 horas."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida"
+    },
+    {
+     "name": "Garra",
+     "desc": "Se o alvo for uma criatura que não seja um morto-vivo, ele é submetido ao efeito a seguir. Teste de Resistência de Constituição: CD 10. Falha: o alvo fica Paralisado até o fim do próximo turno dele."
+    }
+   ]
+  }
+ },
+ "83": {
+  "_en": "Ghost",
+  "_source_hash": "61661bcce7268e41a041fb81d32146aa182b121c5f0123ab3f1f5e03d2e56805",
+  "names": {
+   "es": "Fantasma",
+   "pt": "Fantasma"
+  },
+  "es": {
+   "langs": [
+    "Común y otro idioma"
+   ],
+   "traits": [
+    {
+     "name": "Vista etérea",
+     "desc": "El fantasma puede ver hasta ⟦18⟧ dentro del plano Etéreo cuando está en el plano Material."
+    },
+    {
+     "name": "Movimiento incorpóreo",
+     "desc": "El fantasma puede moverse a través de otras criaturas y objetos como si fueran terreno difícil. Recibe 5 (1d10) de daño de fuerza si termina su turno dentro de un objeto."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El fantasma hace dos ataques de Toque marchitador."
+    },
+    {
+     "name": "Toque marchitador"
+    },
+    {
+     "name": "Excursión etérea",
+     "desc": "El fantasma lanza el conjuro Excursión etérea, sin necesitar componentes y usando Carisma como aptitud mágica. El fantasma es visible en el plano Material mientras está en la Frontera Etérea y viceversa, pero no puede afectar ni ser afectado por nada del otro plano."
+    },
+    {
+     "name": "Rostro aterrador",
+     "reach": "cada criatura en un cono de ⟦18⟧ que pueda ver al fantasma y no sea un muerto viviente",
+     "desc": "Fallo: 10 (2d6 + 3) de daño psíquico, y el objetivo queda Asustado hasta el inicio del siguiente turno del fantasma. Éxito: el objetivo es inmune al Rostro aterrador de este fantasma durante 24 horas."
+    },
+    {
+     "name": "Posesión (Recarga 6)",
+     "reach": "un humanoide que el fantasma pueda ver a ⟦1.5⟧ o menos",
+     "desc": "Fallo: el objetivo queda poseído por el fantasma; el fantasma desaparece, y el objetivo queda Incapacitado y pierde el control de su cuerpo. Ahora el fantasma controla el cuerpo, pero el objetivo conserva la conciencia. El fantasma no puede ser objetivo de ningún ataque, conjuro ni otro efecto, salvo los que afectan específicamente a muertos vivientes. Las estadísticas de juego del fantasma no cambian, salvo que usa la velocidad del objetivo poseído, así como sus modificadores de Fuerza, Destreza y Constitución.\nLa posesión dura hasta que el cuerpo baja a 0 puntos de golpe o el fantasma lo abandona como acción adicional. Cuando la posesión termina, el fantasma aparece en un espacio desocupado a ⟦1.5⟧ o menos del objetivo, y el objetivo es inmune a la Posesión de este fantasma durante 24 horas. Éxito: el objetivo es inmune a la Posesión de este fantasma durante 24 horas."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum e mais um idioma"
+   ],
+   "traits": [
+    {
+     "name": "Visão etérea",
+     "desc": "O fantasma pode ver até ⟦18⟧ dentro do Plano Etéreo quando está no Plano Material."
+    },
+    {
+     "name": "Movimento incorpóreo",
+     "desc": "O fantasma pode se mover através de outras criaturas e objetos como se fossem terreno difícil. Ele sofre 5 (1d10) de dano de energia se terminar o turno dentro de um objeto."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O fantasma faz dois ataques de Toque definhador."
+    },
+    {
+     "name": "Toque definhador"
+    },
+    {
+     "name": "Forma Etérea",
+     "desc": "O fantasma conjura a magia Forma Etérea, sem precisar de componentes e usando Carisma como atributo de conjuração. O fantasma é visível no Plano Material enquanto está na Fronteira Etérea e vice-versa, mas não pode afetar nem ser afetado por nada no outro plano."
+    },
+    {
+     "name": "Semblante horripilante",
+     "reach": "cada criatura num cone de ⟦18⟧ que possa ver o fantasma e não seja um morto-vivo",
+     "desc": "Falha: 10 (2d6 + 3) de dano psíquico, e o alvo fica Amedrontado até o início do próximo turno do fantasma. Sucesso: o alvo fica imune ao Semblante horripilante deste fantasma por 24 horas."
+    },
+    {
+     "name": "Possessão (Recarga 6)",
+     "reach": "um humanoide que o fantasma possa ver a até ⟦1.5⟧",
+     "desc": "Falha: o alvo é possuído pelo fantasma; o fantasma desaparece, e o alvo fica Incapacitado e perde o controle do próprio corpo. Agora o fantasma controla o corpo, mas o alvo mantém a consciência. O fantasma não pode ser alvo de nenhum ataque, magia ou outro efeito, exceto os que têm como alvo específico mortos-vivos. As estatísticas de jogo do fantasma continuam as mesmas, exceto que ele usa o deslocamento do alvo possuído, assim como os modificadores de Força, Destreza e Constituição do alvo.\nA possessão dura até o corpo cair para 0 pontos de vida ou até o fantasma sair dele como uma ação bônus. Quando a possessão termina, o fantasma aparece num espaço desocupado a até ⟦1.5⟧ do alvo, e o alvo fica imune à Possessão deste fantasma por 24 horas. Sucesso: o alvo fica imune à Possessão deste fantasma por 24 horas."
+    }
+   ]
+  }
+ },
+ "84": {
+  "_en": "Ghoul",
+  "_source_hash": "931bddff4738636043a754e1ec7e2f4b87d7cb1be67474a8f36b36bae56d47cf",
+  "names": {
+   "es": "Gul",
+   "pt": "Carniçal"
+  },
+  "es": {
+   "langs": [
+    "Común"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El gul hace dos ataques de Mordisco."
+    },
+    {
+     "name": "Mordisco"
+    },
+    {
+     "name": "Garra",
+     "desc": "Si el objetivo es una criatura que no es un muerto viviente ni un elfo, sufre el siguiente efecto. Tirada de salvación de Constitución: CD 10. Fallo: el objetivo queda Paralizado hasta el final de su siguiente turno."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O carniçal faz dois ataques de Mordida."
+    },
+    {
+     "name": "Mordida"
+    },
+    {
+     "name": "Garra",
+     "desc": "Se o alvo for uma criatura que não seja um morto-vivo nem um elfo, ele é submetido ao efeito a seguir. Teste de Resistência de Constituição: CD 10. Falha: o alvo fica Paralisado até o fim do próximo turno dele."
+    }
+   ]
+  }
+ },
+ "85": {
+  "_en": "Gibbering Mouther",
+  "_source_hash": "dda2c2f9474fb06a7cd7528f6cca90772dd1249aa944e29214405e3d76fb6795",
+  "names": {
+   "es": "Bocón barbotante",
+   "pt": "Boca Balbuciante"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Suelo aberrante",
+     "desc": "El suelo en una emanación de ⟦3⟧ que sale del bocón es terreno difícil."
+    },
+    {
+     "name": "Barboteo",
+     "desc": "El bocón balbucea de forma incoherente mientras no está Incapacitado. Tirada de salvación de Sabiduría: CD 10, cualquier criatura que empiece su turno a ⟦6⟧ o menos del bocón mientras balbucea. Fallo: el objetivo tira 1d8 para determinar qué hace durante el turno actual:\n1–4. El objetivo no hace nada. 5–6. El objetivo no realiza ninguna acción ni acción adicional y usa todo su movimiento para moverse en una dirección aleatoria. 7–8. El objetivo hace un ataque cuerpo a cuerpo contra una criatura elegida al azar dentro de su alcance, o no hace nada si no puede hacer ese ataque."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": "Si el objetivo es una criatura Mediana o más pequeña, queda Derribado. El objetivo muere si este ataque lo reduce a 0 puntos de golpe. Su cuerpo queda entonces absorbido por el bocón, que solo deja atrás el equipo."
+    },
+    {
+     "name": "Escupitajo cegador (Recarga 5–6)",
+     "reach": "cada criatura en una esfera de ⟦3⟧ de radio centrada en un punto a ⟦9⟧ o menos",
+     "desc": "Fallo: 7 (2d6) de daño radiante, y el objetivo queda Cegado hasta el final del siguiente turno del bocón."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Solo aberrante",
+     "desc": "O solo numa emanação de ⟦3⟧ originada da boca é terreno difícil."
+    },
+    {
+     "name": "Balbucio",
+     "desc": "A boca balbucia de forma incoerente enquanto não estiver Incapacitada. Teste de Resistência de Sabedoria: CD 10, qualquer criatura que comece o turno a até ⟦6⟧ da boca enquanto ela balbucia. Falha: o alvo rola 1d8 para determinar o que faz durante o turno atual:\n1–4. O alvo não faz nada. 5–6. O alvo não realiza nenhuma ação nem ação bônus e usa todo o seu movimento para se mover numa direção aleatória. 7–8. O alvo faz um ataque corpo a corpo contra uma criatura determinada aleatoriamente dentro do seu alcance, ou não faz nada se não puder fazer esse ataque."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": "Se o alvo for uma criatura Média ou menor, ele fica Caído. O alvo morre se for reduzido a 0 pontos de vida por este ataque. Seu corpo é então absorvido pela boca, deixando para trás apenas o equipamento."
+    },
+    {
+     "name": "Cuspe cegante (Recarga 5–6)",
+     "reach": "cada criatura numa esfera de ⟦3⟧ de raio centrada num ponto a até ⟦9⟧",
+     "desc": "Falha: 7 (2d6) de dano radiante, e o alvo fica Cego até o fim do próximo turno da boca."
+    }
+   ]
+  }
+ },
+ "86": {
+  "_en": "Glabrezu",
+  "_source_hash": "3ee8bad900be56c973d9b04e4db924eec8a28bde80561555cb81ddfea7c60422",
+  "names": {
+   "es": "Glabrezu",
+   "pt": "Glabrezu"
+  },
+  "es": {
+   "tag": "Demonio",
+   "langs": [
+    "Abisal; telepatía ⟦36⟧"
+   ],
+   "traits": [
+    {
+     "name": "Restauración demoníaca",
+     "desc": "Si el glabrezu muere fuera del Abismo, su cuerpo se disuelve en icor y obtiene un cuerpo nuevo al instante, con el que revive con todos sus puntos de golpe en algún lugar del Abismo."
+    },
+    {
+     "name": "Resistencia a la magia",
+     "desc": "El glabrezu tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El glabrezu hace dos ataques de Pinza y usa Aporrear o Lanzamiento de conjuros."
+    },
+    {
+     "name": "Pinza",
+     "desc": "Si el objetivo es una criatura Mediana o más pequeña, queda Agarrado (CD 15 para escapar) por una de sus dos pinzas."
+    },
+    {
+     "name": "Aporrear",
+     "reach": "una criatura Agarrada por el glabrezu",
+     "desc": "Fallo: 15 (3d6 + 5) de daño contundente. Éxito: mitad de daño."
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El glabrezu lanza uno de los siguientes conjuros, sin necesitar componentes materiales y usando Inteligencia como aptitud mágica (CD de salvación de conjuros 16):\nA voluntad: Oscuridad, Detectar magia, Disipar magia\n1/día cada uno: Confusión, Volar, Palabra de poder: aturdir"
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Demônio",
+   "langs": [
+    "Abissal; telepatia ⟦36⟧"
+   ],
+   "traits": [
+    {
+     "name": "Restauração demoníaca",
+     "desc": "Se o glabrezu morrer fora do Abismo, seu corpo se dissolve em icor, e ele ganha um novo corpo instantaneamente, revivendo com todos os seus pontos de vida em algum lugar do Abismo."
+    },
+    {
+     "name": "Resistência à magia",
+     "desc": "O glabrezu tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O glabrezu faz dois ataques de Pinça e usa Esmurrar ou Conjuração."
+    },
+    {
+     "name": "Pinça",
+     "desc": "Se o alvo for uma criatura Média ou menor, ele fica Agarrado (CD 15 para escapar) por uma das duas pinças."
+    },
+    {
+     "name": "Esmurrar",
+     "reach": "uma criatura Agarrada pelo glabrezu",
+     "desc": "Falha: 15 (3d6 + 5) de dano contundente. Sucesso: metade do dano."
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O glabrezu conjura uma das magias a seguir, sem precisar de componentes materiais e usando Inteligência como atributo de conjuração (CD de resistência de magia 16):\nÀ vontade: Escuridão, Detectar Magia, Dissipar Magia\n1/dia cada: Confusão, Voo, Palavra de Poder: Atordoar"
+    }
+   ]
+  }
+ },
+ "87": {
+  "_en": "Gladiator",
+  "_source_hash": "6933c74fa93e592b6b12ceb8685151a5bf21ec6e558be2d06a7ea013261df124",
+  "names": {
+   "es": "Gladiador",
+   "pt": "Gladiador"
+  },
+  "es": {
+   "langs": [
+    "Común"
+   ],
+   "gear": [
+    "Escudo",
+    "Lanzas (3)",
+    "Armadura de cuero tachonado"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El gladiador hace tres ataques de Lanza. Puede reemplazar un ataque por un uso de Golpe de escudo."
+    },
+    {
+     "name": "Lanza"
+    },
+    {
+     "name": "Golpe de escudo",
+     "reach": "una criatura a ⟦1.5⟧ o menos que el gladiador pueda ver",
+     "desc": "Fallo: 9 (2d4 + 4) de daño contundente. Si el objetivo es una criatura Mediana o más pequeña, queda Derribado."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Parada",
+     "desc": "Desencadenante: el gladiador recibe un impacto de una tirada de ataque cuerpo a cuerpo mientras empuña un arma. Respuesta: el gladiador suma 3 a su CA contra ese ataque, lo que puede hacer que falle."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum"
+   ],
+   "gear": [
+    "Escudo",
+    "Lanças (3)",
+    "Armadura de Couro Batido"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O gladiador faz três ataques de Lança. Ele pode substituir um ataque por um uso de Golpe de escudo."
+    },
+    {
+     "name": "Lança"
+    },
+    {
+     "name": "Golpe de escudo",
+     "reach": "uma criatura a até ⟦1.5⟧ que o gladiador possa ver",
+     "desc": "Falha: 9 (2d4 + 4) de dano contundente. Se o alvo for uma criatura Média ou menor, ele fica Caído."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Aparar",
+     "desc": "Gatilho: o gladiador é atingido por uma jogada de ataque corpo a corpo enquanto empunha uma arma. Resposta: o gladiador soma 3 à CA contra esse ataque, o que pode fazê-lo errar."
+    }
+   ]
+  }
+ },
+ "88": {
+  "_en": "Gnoll Warrior",
+  "_source_hash": "34fcccb560e4381d790f42b787a5d674b3c7c3ccb3d5acb669239449a6e7575d",
+  "names": {
+   "es": "Guerrero gnoll",
+   "pt": "Guerreiro Gnoll"
+  },
+  "es": {
+   "langs": [
+    "Gnoll"
+   ],
+   "actions": [
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Arco de hueso"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Desenfreno (1/día)",
+     "desc": "Justo después de infligir daño a una criatura que ya está Ensangrentada, el gnoll se mueve hasta la mitad de su velocidad y hace un ataque de Desgarrar."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Gnoll"
+   ],
+   "actions": [
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Arco de osso"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Massacre (1/dia)",
+     "desc": "Imediatamente após causar dano a uma criatura que já esteja Sangrando, o gnoll se move até metade do seu deslocamento e faz um ataque de Dilacerar."
+    }
+   ]
+  }
+ },
+ "89": {
+  "_en": "Goblin Minion",
+  "_source_hash": "89bdad1a677fa78ac230150de769ed263dd7a9496f7185ef6af178409401f94c",
+  "names": {
+   "es": "Esbirro goblin",
+   "pt": "Lacaio Goblin"
+  },
+  "es": {
+   "tag": "Goblinoide",
+   "langs": [
+    "Común, goblin"
+   ],
+   "gear": [
+    "Dagas (3)"
+   ],
+   "actions": [
+    {
+     "name": "Daga"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Escape ágil",
+     "desc": "El goblin realiza la acción de Destrabarse o de Esconderse."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Goblinoide",
+   "langs": [
+    "Comum, Goblin"
+   ],
+   "gear": [
+    "Adagas (3)"
+   ],
+   "actions": [
+    {
+     "name": "Adaga"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Fuga ágil",
+     "desc": "O goblin realiza a ação Desengajar ou Esconder."
+    }
+   ]
+  }
+ },
+ "90": {
+  "_en": "Goblin Warrior",
+  "_source_hash": "59f6a3140dc98369ea9eb8998d40598013a32b8007abdafc122ec7c4b91e7294",
+  "names": {
+   "es": "Guerrero goblin",
+   "pt": "Guerreiro Goblin"
+  },
+  "es": {
+   "tag": "Goblinoide",
+   "langs": [
+    "Común, goblin"
+   ],
+   "gear": [
+    "Armadura de cuero",
+    "Cimitarra",
+    "Escudo",
+    "Arco corto"
+   ],
+   "actions": [
+    {
+     "name": "Cimitarra",
+     "desc": ", más 2 (1d4) de daño cortante si la tirada de ataque tenía ventaja."
+    },
+    {
+     "name": "Arco corto",
+     "desc": ", más 2 (1d4) de daño perforante si la tirada de ataque tenía ventaja."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Escape ágil",
+     "desc": "El goblin realiza la acción de Destrabarse o de Esconderse."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Goblinoide",
+   "langs": [
+    "Comum, Goblin"
+   ],
+   "gear": [
+    "Armadura de Couro",
+    "Cimitarra",
+    "Escudo",
+    "Arco Curto"
+   ],
+   "actions": [
+    {
+     "name": "Cimitarra",
+     "desc": ", mais 2 (1d4) de dano cortante se a jogada de ataque tinha vantagem."
+    },
+    {
+     "name": "Arco Curto",
+     "desc": ", mais 2 (1d4) de dano perfurante se a jogada de ataque tinha vantagem."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Fuga ágil",
+     "desc": "O goblin realiza a ação Desengajar ou Esconder."
+    }
+   ]
+  }
+ },
+ "91": {
+  "_en": "Goblin Boss",
+  "_source_hash": "93fd4d53127e2ecdcd0ed96fde5c9882816ef99b5679068479a0182d79cce7b1",
+  "names": {
+   "es": "Jefe goblin",
+   "pt": "Chefe Goblin"
+  },
+  "es": {
+   "tag": "Goblinoide",
+   "langs": [
+    "Común, goblin"
+   ],
+   "gear": [
+    "Camisa de malla",
+    "Cimitarra",
+    "Escudo",
+    "Arco corto"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El goblin hace dos ataques, con Cimitarra o Arco corto en cualquier combinación."
+    },
+    {
+     "name": "Cimitarra",
+     "desc": ", más 2 (1d4) de daño cortante si la tirada de ataque tenía ventaja."
+    },
+    {
+     "name": "Arco corto",
+     "desc": ", más 2 (1d4) de daño perforante si la tirada de ataque tenía ventaja."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Escape ágil",
+     "desc": "El goblin realiza la acción de Destrabarse o de Esconderse."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Redirigir ataque",
+     "desc": "Desencadenante: una criatura que el goblin puede ver hace una tirada de ataque contra él. Respuesta: el goblin elige a un aliado Pequeño o Mediano a ⟦1.5⟧ o menos de sí mismo. El goblin y ese aliado intercambian sus lugares, y el aliado pasa a ser el objetivo del ataque."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Goblinoide",
+   "langs": [
+    "Comum, Goblin"
+   ],
+   "gear": [
+    "Camisão de Malha",
+    "Cimitarra",
+    "Escudo",
+    "Arco Curto"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O goblin faz dois ataques, usando Cimitarra ou Arco Curto em qualquer combinação."
+    },
+    {
+     "name": "Cimitarra",
+     "desc": ", mais 2 (1d4) de dano cortante se a jogada de ataque tinha vantagem."
+    },
+    {
+     "name": "Arco Curto",
+     "desc": ", mais 2 (1d4) de dano perfurante se a jogada de ataque tinha vantagem."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Fuga ágil",
+     "desc": "O goblin realiza a ação Desengajar ou Esconder."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Redirecionar ataque",
+     "desc": "Gatilho: uma criatura que o goblin possa ver faz uma jogada de ataque contra ele. Resposta: o goblin escolhe um aliado Pequeno ou Médio a até ⟦1.5⟧ de si mesmo. O goblin e esse aliado trocam de lugar, e o aliado se torna o alvo do ataque no lugar dele."
+    }
+   ]
+  }
+ },
+ "92": {
+  "_en": "Gold Dragon Wyrmling",
+  "_source_hash": "007c6d721ee3be6c4cb81a9a9b489b72493f2dbf987a3a9e8ab0bbf2a1b01f5b",
+  "names": {
+   "es": "Cría de dragón de oro",
+   "pt": "Filhote de Dragão de Ouro"
+  },
+  "es": {
+   "tag": "Metálico",
+   "langs": [
+    "Dracónico"
+   ],
+   "traits": [
+    {
+     "name": "Anfibio",
+     "desc": "El dragón puede respirar aire y agua."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace dos ataques de Desgarrar."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de fuego (Recarga 5–6)",
+     "reach": "cada criatura en un cono de ⟦4.5⟧"
+    },
+    {
+     "name": "Aliento debilitador",
+     "reach": "cada criatura que no esté afectada en ese momento por este aliento en un cono de ⟦4.5⟧",
+     "desc": "Fallo: el objetivo tiene desventaja en las pruebas de d20 basadas en Fuerza y resta 2 (1d4) a sus tiradas de daño. Repite la salvación al final de cada uno de sus turnos y, si tiene éxito, termina el efecto sobre sí mismo. Pasado 1 minuto, tiene éxito automáticamente."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Metálico",
+   "langs": [
+    "Dracônico"
+   ],
+   "traits": [
+    {
+     "name": "Anfíbio",
+     "desc": "O dragão pode respirar ar e água."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz dois ataques de Dilacerar."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro de fogo (Recarga 5–6)",
+     "reach": "cada criatura num cone de ⟦4.5⟧"
+    },
+    {
+     "name": "Sopro enfraquecedor",
+     "reach": "cada criatura que não esteja afetada no momento por este sopro num cone de ⟦4.5⟧",
+     "desc": "Falha: o alvo tem desvantagem em testes de D20 baseados em Força e subtrai 2 (1d4) das jogadas de dano. Ele repete o teste no fim de cada um dos seus turnos, encerrando o efeito em si mesmo com um sucesso. Após 1 minuto, ele é bem-sucedido automaticamente."
+    }
+   ]
+  }
+ },
+ "93": {
+  "_en": "Young Gold Dragon",
+  "_source_hash": "4b17726f874326c57a3e6a9949238045c120c5d679c8693fa1056f8123a85022",
+  "names": {
+   "es": "Dragón de oro joven",
+   "pt": "Dragão de Ouro Jovem"
+  },
+  "es": {
+   "tag": "Metálico",
+   "langs": [
+    "Común, dracónico"
+   ],
+   "traits": [
+    {
+     "name": "Anfibio",
+     "desc": "El dragón puede respirar aire y agua."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace tres ataques de Desgarrar. Puede reemplazar un ataque por un uso de Aliento debilitador."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de fuego (Recarga 5–6)",
+     "reach": "cada criatura en un cono de ⟦9⟧"
+    },
+    {
+     "name": "Aliento debilitador",
+     "reach": "cada criatura que no esté afectada en ese momento por este aliento en un cono de ⟦9⟧",
+     "desc": "Fallo: el objetivo tiene desventaja en las pruebas de d20 basadas en Fuerza y resta 3 (1d6) a sus tiradas de daño. Repite la salvación al final de cada uno de sus turnos y, si tiene éxito, termina el efecto sobre sí mismo. Pasado 1 minuto, tiene éxito automáticamente."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Metálico",
+   "langs": [
+    "Comum, Dracônico"
+   ],
+   "traits": [
+    {
+     "name": "Anfíbio",
+     "desc": "O dragão pode respirar ar e água."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz três ataques de Dilacerar. Ele pode substituir um ataque por um uso de Sopro enfraquecedor."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro de fogo (Recarga 5–6)",
+     "reach": "cada criatura num cone de ⟦9⟧"
+    },
+    {
+     "name": "Sopro enfraquecedor",
+     "reach": "cada criatura que não esteja afetada no momento por este sopro num cone de ⟦9⟧",
+     "desc": "Falha: o alvo tem desvantagem em testes de D20 baseados em Força e subtrai 3 (1d6) das jogadas de dano. Ele repete o teste no fim de cada um dos seus turnos, encerrando o efeito em si mesmo com um sucesso. Após 1 minuto, ele é bem-sucedido automaticamente."
+    }
+   ]
+  }
+ },
+ "94": {
+  "_en": "Adult Gold Dragon",
+  "_source_hash": "c2a395ea3aad0e352c2461c75ae80e1ca7bbb3098b1d8f4f17db8cf5d94338fd",
+  "names": {
+   "es": "Dragón de oro adulto",
+   "pt": "Dragão de Ouro Adulto"
+  },
+  "es": {
+   "tag": "Metálico",
+   "langs": [
+    "Común, dracónico"
+   ],
+   "traits": [
+    {
+     "name": "Anfibio",
+     "desc": "El dragón puede respirar aire y agua."
+    },
+    {
+     "name": "Resistencia legendaria (3/día, o 4/día en su guarida)",
+     "desc": "Si el dragón falla una tirada de salvación, puede elegir tener éxito en su lugar."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace tres ataques de Desgarrar. Puede reemplazar un ataque por un uso de (A) Lanzamiento de conjuros para lanzar Saeta guía (versión de nivel 2) o (B) Aliento debilitador."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de fuego (Recarga 5–6)",
+     "reach": "cada criatura en un cono de ⟦18⟧"
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El dragón lanza uno de los siguientes conjuros, sin necesitar componentes materiales y usando Carisma como aptitud mágica (CD de salvación de conjuros 21, +13 para impactar con ataques de conjuro):\nA voluntad: Detectar magia, Saeta guía (versión de nivel 2), Cambiar de forma (solo forma de bestia o de humanoide, sin obtener puntos de golpe temporales del conjuro, y sin necesitar Concentración ni puntos de golpe temporales para mantener el conjuro)\n1/día cada uno: Golpe flamígero, Zona de la verdad"
+    },
+    {
+     "name": "Aliento debilitador",
+     "reach": "cada criatura que no esté afectada en ese momento por este aliento en un cono de ⟦18⟧",
+     "desc": "Fallo: el objetivo tiene desventaja en las pruebas de d20 basadas en Fuerza y resta 3 (1d6) a sus tiradas de daño. Repite la salvación al final de cada uno de sus turnos y, si tiene éxito, termina el efecto sobre sí mismo. Pasado 1 minuto, tiene éxito automáticamente."
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de acciones legendarias: 3 (4 en su guarida)",
+     "desc": "Inmediatamente después del turno de otra criatura, el dragón puede gastar un uso para realizar una de las siguientes acciones. El dragón recupera todos los usos gastados al inicio de cada uno de sus turnos."
+    },
+    {
+     "name": "Desterrar",
+     "desc": "Tirada de salvación de Carisma: CD 21, una criatura que el dragón pueda ver a ⟦36⟧ o menos. Fallo: 10 (3d6) de daño de fuerza, y el objetivo queda Incapacitado y es transportado a un semiplano inofensivo hasta el inicio del siguiente turno del dragón, momento en el que reaparece en un espacio desocupado a elección del dragón a ⟦36⟧ o menos de él. Fallo o éxito: el dragón no puede volver a realizar esta acción hasta el inicio de su siguiente turno."
+    },
+    {
+     "name": "Luz guía",
+     "desc": "El dragón usa Lanzamiento de conjuros para lanzar Saeta guía (versión de nivel 2)."
+    },
+    {
+     "name": "Abalanzarse",
+     "desc": "El dragón se mueve hasta la mitad de su velocidad y hace un ataque de Desgarrar."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Metálico",
+   "langs": [
+    "Comum, Dracônico"
+   ],
+   "traits": [
+    {
+     "name": "Anfíbio",
+     "desc": "O dragão pode respirar ar e água."
+    },
+    {
+     "name": "Resistência lendária (3/dia, ou 4/dia no covil)",
+     "desc": "Se o dragão falhar num teste de resistência, ele pode escolher ser bem-sucedido em vez disso."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz três ataques de Dilacerar. Ele pode substituir um ataque por um uso de (A) Conjuração para conjurar Raio Guiador (versão de nível 2) ou (B) Sopro enfraquecedor."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro de fogo (Recarga 5–6)",
+     "reach": "cada criatura num cone de ⟦18⟧"
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O dragão conjura uma das magias a seguir, sem precisar de componentes materiais e usando Carisma como atributo de conjuração (CD de resistência de magia 21, +13 para acertar com ataques de magia):\nÀ vontade: Detectar Magia, Raio Guiador (versão de nível 2), Metamorfose Verdadeira (apenas forma de fera ou de humanoide, sem pontos de vida temporários obtidos pela magia, e sem precisar de Concentração nem de pontos de vida temporários para manter a magia)\n1/dia cada: Coluna de Chamas, Zona da Verdade"
+    },
+    {
+     "name": "Sopro enfraquecedor",
+     "reach": "cada criatura que não esteja afetada no momento por este sopro num cone de ⟦18⟧",
+     "desc": "Falha: o alvo tem desvantagem em testes de D20 baseados em Força e subtrai 3 (1d6) das jogadas de dano. Ele repete o teste no fim de cada um dos seus turnos, encerrando o efeito em si mesmo com um sucesso. Após 1 minuto, ele é bem-sucedido automaticamente."
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de ações lendárias: 3 (4 no covil)",
+     "desc": "Imediatamente após o turno de outra criatura, o dragão pode gastar um uso para realizar uma das ações a seguir. O dragão recupera todos os usos gastos no início de cada um dos seus turnos."
+    },
+    {
+     "name": "Banir",
+     "desc": "Teste de Resistência de Carisma: CD 21, uma criatura que o dragão possa ver a até ⟦36⟧. Falha: 10 (3d6) de dano de energia, e o alvo fica Incapacitado e é transportado para um semiplano inofensivo até o início do próximo turno do dragão, quando reaparece num espaço desocupado à escolha do dragão a até ⟦36⟧ dele. Falha ou sucesso: o dragão não pode realizar esta ação de novo até o início do próximo turno dele."
+    },
+    {
+     "name": "Luz guia",
+     "desc": "O dragão usa Conjuração para conjurar Raio Guiador (versão de nível 2)."
+    },
+    {
+     "name": "Bote",
+     "desc": "O dragão se move até metade do seu deslocamento e faz um ataque de Dilacerar."
+    }
+   ]
+  }
+ },
+ "95": {
+  "_en": "Ancient Gold Dragon",
+  "_source_hash": "8cdafe647985f26b90493f0f36b3d7f52b7606096025b1bef02b4df1b8a1eac2",
+  "names": {
+   "es": "Dragón de oro anciano",
+   "pt": "Dragão de Ouro Ancião"
+  },
+  "es": {
+   "tag": "Metálico",
+   "langs": [
+    "Común, dracónico"
+   ],
+   "traits": [
+    {
+     "name": "Anfibio",
+     "desc": "El dragón puede respirar aire y agua."
+    },
+    {
+     "name": "Resistencia legendaria (4/día, o 5/día en su guarida)",
+     "desc": "Si el dragón falla una tirada de salvación, puede elegir tener éxito en su lugar."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace tres ataques de Desgarrar. Puede reemplazar un ataque por un uso de (A) Lanzamiento de conjuros para lanzar Saeta guía (versión de nivel 4) o (B) Aliento debilitador."
+    },
+    {
+     "name": "Desgarrar",
+     "desc": "Ataque cuerpo a cuerpo: +17, alcance ⟦4.5⟧. Impacto: 19 (2d8 + 10) de daño cortante más 9 (2d8) de daño de fuego."
+    },
+    {
+     "name": "Aliento de fuego (Recarga 5–6)",
+     "reach": "cada criatura en un cono de ⟦27⟧"
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El dragón lanza uno de los siguientes conjuros, sin necesitar componentes materiales y usando Carisma como aptitud mágica (CD de salvación de conjuros 24, +16 para impactar con ataques de conjuro):\nA voluntad: Detectar magia, Saeta guía (versión de nivel 4), Cambiar de forma (solo forma de bestia o de humanoide, sin obtener puntos de golpe temporales del conjuro, y sin necesitar Concentración ni puntos de golpe temporales para mantener el conjuro)\n1/día cada uno: Golpe flamígero (versión de nivel 6), Palabra de regreso, Zona de la verdad"
+    },
+    {
+     "name": "Aliento debilitador",
+     "reach": "cada criatura que no esté afectada en ese momento por este aliento en un cono de ⟦27⟧",
+     "desc": "Fallo: el objetivo tiene desventaja en las pruebas de d20 basadas en Fuerza y resta 5 (1d10) a sus tiradas de daño. Repite la salvación al final de cada uno de sus turnos y, si tiene éxito, termina el efecto sobre sí mismo. Pasado 1 minuto, tiene éxito automáticamente."
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de acciones legendarias: 3 (4 en su guarida)",
+     "desc": "Inmediatamente después del turno de otra criatura, el dragón puede gastar un uso para realizar una de las siguientes acciones. El dragón recupera todos los usos gastados al inicio de cada uno de sus turnos."
+    },
+    {
+     "name": "Desterrar",
+     "desc": "Tirada de salvación de Carisma: CD 24, una criatura que el dragón pueda ver a ⟦36⟧ o menos. Fallo: 24 (7d6) de daño de fuerza, y el objetivo queda Incapacitado y es transportado a un semiplano inofensivo hasta el inicio del siguiente turno del dragón, momento en el que reaparece en un espacio desocupado a elección del dragón a ⟦36⟧ o menos de él. Fallo o éxito: el dragón no puede volver a realizar esta acción hasta el inicio de su siguiente turno."
+    },
+    {
+     "name": "Luz guía",
+     "desc": "El dragón usa Lanzamiento de conjuros para lanzar Saeta guía (versión de nivel 4)."
+    },
+    {
+     "name": "Abalanzarse",
+     "desc": "El dragón se mueve hasta la mitad de su velocidad y hace un ataque de Desgarrar."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Metálico",
+   "langs": [
+    "Comum, Dracônico"
+   ],
+   "traits": [
+    {
+     "name": "Anfíbio",
+     "desc": "O dragão pode respirar ar e água."
+    },
+    {
+     "name": "Resistência lendária (4/dia, ou 5/dia no covil)",
+     "desc": "Se o dragão falhar num teste de resistência, ele pode escolher ser bem-sucedido em vez disso."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz três ataques de Dilacerar. Ele pode substituir um ataque por um uso de (A) Conjuração para conjurar Raio Guiador (versão de nível 4) ou (B) Sopro enfraquecedor."
+    },
+    {
+     "name": "Dilacerar",
+     "desc": "Ataque corpo a corpo: +17, alcance ⟦4.5⟧. Acerto: 19 (2d8 + 10) de dano cortante mais 9 (2d8) de dano de fogo."
+    },
+    {
+     "name": "Sopro de fogo (Recarga 5–6)",
+     "reach": "cada criatura num cone de ⟦27⟧"
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O dragão conjura uma das magias a seguir, sem precisar de componentes materiais e usando Carisma como atributo de conjuração (CD de resistência de magia 24, +16 para acertar com ataques de magia):\nÀ vontade: Detectar Magia, Raio Guiador (versão de nível 4), Metamorfose Verdadeira (apenas forma de fera ou de humanoide, sem pontos de vida temporários obtidos pela magia, e sem precisar de Concentração nem de pontos de vida temporários para manter a magia)\n1/dia cada: Coluna de Chamas (versão de nível 6), Palavra de Recordação, Zona da Verdade"
+    },
+    {
+     "name": "Sopro enfraquecedor",
+     "reach": "cada criatura que não esteja afetada no momento por este sopro num cone de ⟦27⟧",
+     "desc": "Falha: o alvo tem desvantagem em testes de D20 baseados em Força e subtrai 5 (1d10) das jogadas de dano. Ele repete o teste no fim de cada um dos seus turnos, encerrando o efeito em si mesmo com um sucesso. Após 1 minuto, ele é bem-sucedido automaticamente."
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de ações lendárias: 3 (4 no covil)",
+     "desc": "Imediatamente após o turno de outra criatura, o dragão pode gastar um uso para realizar uma das ações a seguir. O dragão recupera todos os usos gastos no início de cada um dos seus turnos."
+    },
+    {
+     "name": "Banir",
+     "desc": "Teste de Resistência de Carisma: CD 24, uma criatura que o dragão possa ver a até ⟦36⟧. Falha: 24 (7d6) de dano de energia, e o alvo fica Incapacitado e é transportado para um semiplano inofensivo até o início do próximo turno do dragão, quando reaparece num espaço desocupado à escolha do dragão a até ⟦36⟧ dele. Falha ou sucesso: o dragão não pode realizar esta ação de novo até o início do próximo turno dele."
+    },
+    {
+     "name": "Luz guia",
+     "desc": "O dragão usa Conjuração para conjurar Raio Guiador (versão de nível 4)."
+    },
+    {
+     "name": "Bote",
+     "desc": "O dragão se move até metade do seu deslocamento e faz um ataque de Dilacerar."
+    }
+   ]
+  }
+ },
+ "96": {
+  "_en": "Gorgon",
+  "_source_hash": "cadf4deb8e81341ed6534c94289de6afc6f859d376ea6f09de2bec4538401cec",
+  "names": {
+   "es": "Gorgon",
+   "pt": "Górgona"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Cornada",
+     "desc": "Si el objetivo es una criatura Grande o más pequeña y el gorgon se movió ⟦6+⟧ en línea recta hacia él justo antes del impacto, el objetivo queda Derribado."
+    },
+    {
+     "name": "Aliento petrificante (Recarga 5–6)",
+     "reach": "cada criatura en un cono de ⟦9⟧",
+     "desc": "Primer fallo: el objetivo queda Apresado y repite la salvación al final de su siguiente turno si sigue Apresado; si tiene éxito, termina el efecto sobre sí mismo. Segundo fallo: el objetivo queda Petrificado en lugar de Apresado."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Pisotear",
+     "desc": "Tirada de salvación de Destreza: CD 16, una criatura a ⟦1.5⟧ o menos que esté Derribada. Fallo: 16 (2d10 + 5) de daño contundente. Éxito: mitad de daño."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Chifrada",
+     "desc": "Se o alvo for uma criatura Grande ou menor e a górgona tiver se movido ⟦6+⟧ em linha reta na direção dele imediatamente antes do acerto, o alvo fica Caído."
+    },
+    {
+     "name": "Sopro petrificante (Recarga 5–6)",
+     "reach": "cada criatura num cone de ⟦9⟧",
+     "desc": "Primeira falha: o alvo fica Contido e repete o teste no fim do próximo turno dele se ainda estiver Contido, encerrando o efeito em si mesmo com um sucesso. Segunda falha: o alvo fica Petrificado em vez de Contido."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Pisotear",
+     "desc": "Teste de Resistência de Destreza: CD 16, uma criatura a até ⟦1.5⟧ que esteja Caída. Falha: 16 (2d10 + 5) de dano contundente. Sucesso: metade do dano."
+    }
+   ]
+  }
+ }
+}

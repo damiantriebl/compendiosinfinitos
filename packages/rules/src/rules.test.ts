@@ -673,7 +673,7 @@ describe("Payload v1: refs, overrides and traits", () => {
       ],
     });
     const [computed, fixed, noDamage, bite] = m.toStatBlock().actions;
-    expect(computed!.text).toBe("Tirada de salvación de Destreza: CD 14, cono de 9 m. Fallo: 21 (6d6) de daño fuego. Éxito: mitad de daño.");
+    expect(computed!.text).toBe("Tirada de salvación de Destreza: CD 14, cono de 9 m. Fallo: 21 (6d6) de daño de fuego. Éxito: mitad de daño.");
     expect(fixed!.text).toContain("CD 18");
     expect(noDamage!.text).toBe("Tirada de salvación de Sabiduría: CD 15. El objetivo queda asustado."); // 8 + 3 + STR +4
     expect(bite!.text).toContain("Ataque cuerpo a cuerpo: +9,");
