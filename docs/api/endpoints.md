@@ -166,11 +166,12 @@ tiene una clave de más y una fuerza fuera de rango, y un idioma desconocido:
 
 Todos los errores del esquema van juntos en un solo `msg`, separados por `; `, cada uno con su ruta
 (`abilities/STR`) o `(raíz)`. Otros 422 típicos: un `character_id` que no es UUID (`uuid_parsing`), `limit=500`
-(`less_than_equal`), `nivel_max=10`, `locale=fr` en el catálogo, una tarjeta sin `description` o con una escuela que no es de la SRD.
+(`less_than_equal`), `nivel_max=10`, `locale=fr` en el catálogo, un `q` con un carácter NUL (`string_pattern_mismatch`:
+Postgres no lo acepta en un texto), una tarjeta sin `description` o con una escuela que no es de la SRD.
 
 `GET /bestiario` también responde 422 cuando un filtro trae un valor que no está en las tablas de `@repo/rules`
-(`tipo=dragn`, `vd_min=1/3`, `orden=foo`). Ese 422 lo arma la ruta, no FastAPI: `detail` es un texto y no una
-lista, por ejemplo `"tipo: valor desconocido «dragn»."`.
+(`tipo=dragn`, `vd_min=1/3`, `orden=foo`) o cuando un `subtipo` trae un NUL. Ese 422 lo arma la ruta, no FastAPI:
+`detail` es un texto y no una lista, por ejemplo `"tipo: valor desconocido «dragn»."`.
 
 ### 429: sin cupo diario
 

@@ -127,7 +127,10 @@ def bestiary_filters(
         conditions.append(col(Monster.source).in_(_known("fuente", fuente, SOURCES)))
     payload = col(Monster.payload)
     if subtipo:
-        # Sin validar: los subtipos salen de los datos (`/bestiario/subtipos`), y uno desconocido da 0.
+        # Sin validar contra una tabla: los subtipos salen de los datos (`/bestiario/subtipos`), y uno desconocido da
+        # 0. Un NUL, en cambio, es un 422: Postgres no lo acepta en un `text`.
+        if any("\x00" in value for value in subtipo):
+            raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail="subtipo: valor inválido.")
         conditions.append(payload["tag"].astext.in_(subtipo))
     if movimiento:
         conditions.append(or_(*(_moves(m) for m in _known("movimiento", movimiento, BESTIARY_FILTERS["movements"]))))

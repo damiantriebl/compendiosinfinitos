@@ -35,6 +35,12 @@ test("invalid params are ignored", async ({ page }) => {
   await expect(page.getByText("332 criaturas")).toBeVisible();
 });
 
+test("a NUL character in the search or the subtype is ignored", async ({ page }) => {
+  const response = await page.goto("/es/bestiario?q=%00&subtipo=%00");
+  expect(response?.status()).toBe(200);
+  await expect(page.getByText("332 criaturas")).toBeVisible();
+});
+
 test("a page past the end goes to the last page", async ({ page }) => {
   await page.goto("/es/bestiario?pagina=99");
   await expect(page).toHaveURL(/pagina=17/);

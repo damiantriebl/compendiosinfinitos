@@ -119,6 +119,8 @@ const BOUNDS: readonly FilterParam[] = ["ca_min", "ca_max", "pg_min", "pg_max"];
 /** Un subtipo viene de los datos, no de una tabla: la API no lo valida y uno desconocido da 0. */
 const SUBTYPE_MAX = 40;
 const SEARCH_MAX = 80;
+/** Caracteres de control: nadie los escribe, y un NUL hace que la API responda 422 (Postgres no lo acepta en un texto). */
+const CONTROL = /[\u0000-\u001f\u007f]/;
 
 const valuesOf = (raw: string | string[] | undefined): string[] => (raw === undefined ? [] : Array.isArray(raw) ? raw : [raw]);
 
@@ -126,11 +128,11 @@ function validValues(param: FilterParam, raw: string | string[] | undefined): st
   const values = valuesOf(raw);
   if (param === "q") {
     const q = values[0]?.trim().slice(0, SEARCH_MAX);
-    return q ? [q] : [];
+    return q && !CONTROL.test(q) ? [q] : [];
   }
   let valid: string[];
   if (BOUNDS.includes(param)) valid = values.filter((v) => BOUND.test(v));
-  else if (param === "subtipo") valid = values.filter((v) => v.length > 0 && v.length <= SUBTYPE_MAX);
+  else if (param === "subtipo") valid = values.filter((v) => v.length > 0 && v.length <= SUBTYPE_MAX && !CONTROL.test(v));
   else valid = values.filter((v) => ALLOWED[param]?.includes(v));
   const unique = [...new Set(valid)];
   return (SINGLE_PARAMS as readonly string[]).includes(param) ? unique.slice(0, 1) : unique;

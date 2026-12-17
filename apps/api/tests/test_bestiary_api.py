@@ -178,3 +178,13 @@ def test_subtypes_are_translated(client, seeded):
 )
 def test_unknown_payload_values_are_422(client, seeded, params):
     assert client.get("/bestiario", params=params).status_code == 422
+
+
+@pytest.mark.parametrize("params", [{"q": "dra\x00gon"}, {"subtipo": "\x00"}])
+def test_a_nul_character_is_422_not_500(client, seeded, params):
+    # Postgres no acepta NUL en un `text`: sin validar, la consulta revienta con 500.
+    assert client.get("/bestiario", params=params).status_code == 422
+
+
+def test_a_nul_character_in_the_spell_search_is_422(client):
+    assert client.get("/conjuros", params={"q": "\x00"}).status_code == 422

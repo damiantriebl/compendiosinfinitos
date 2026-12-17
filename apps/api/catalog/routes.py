@@ -67,8 +67,15 @@ shared_spells_router = APIRouter(prefix="/compartidos", tags=["catalog"])
 MAX_CARDS_PER_KIND = 500
 
 LocaleQuery = Annotated[Locale, Query(description="Idioma de los textos; si falta la traducción, sale en inglés.")]
+# Sin NUL: Postgres no lo acepta en un `text` y la consulta reventaría con un 500 en lugar de un 422.
 SearchQuery = Annotated[
-    str | None, Query(min_length=1, max_length=80, description="Parte del nombre, sin distinguir mayúsculas ni acentos.")
+    str | None,
+    Query(
+        min_length=1,
+        max_length=80,
+        pattern=r"^[^\x00]*$",
+        description="Parte del nombre, sin distinguir mayúsculas ni acentos.",
+    ),
 ]
 LimitQuery = Annotated[int | None, Query(ge=1, le=200, description="Cuántos resultados como máximo.")]
 Origin = Literal["todos", "srd", "comunidad", "favoritos", "mios"]
