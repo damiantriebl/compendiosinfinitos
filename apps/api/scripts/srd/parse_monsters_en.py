@@ -178,6 +178,11 @@ def parse_header(lines: list[str], name: str) -> dict:
     }
 
 
+def fix_distances(text: str) -> str:
+    """pdftotext pierde guiones de las medidas: «15foot radius» → «15-foot radius», «5-footwide» → «5-foot-wide»."""
+    return re.sub(r"(\d-foot)wide\b", r"\1-wide", re.sub(r"(\d)foot\b", r"\1-foot", text))
+
+
 def parse_entries(paras: list[str], name: str, section: str) -> list[dict]:
     entries: list[dict] = []
     for p in paras:
@@ -190,7 +195,7 @@ def parse_entries(paras: list[str], name: str, section: str) -> list[dict]:
             raise SystemExit(f"{name}: párrafo sin rasgo en {section}: «{p}»")
     # A veces pdftotext pega dos listas de conjuros en una línea: «… Shatter 1/Day Each: Scrying, Sending».
     for e in entries:
-        e["desc"] = re.sub(r"(?<=[A-Za-z)]) (?=(?:At Will|\d+/Day(?: Each)?): )", "\n", e["desc"])
+        e["desc"] = fix_distances(re.sub(r"(?<=[A-Za-z)]) (?=(?:At Will|\d+/Day(?: Each)?): )", "\n", e["desc"]))
     return entries
 
 

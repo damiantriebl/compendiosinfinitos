@@ -5,6 +5,7 @@ Los tests sin `session` no tocan la base. El bloque entero contra el PDF lo comp
 """
 
 import json
+import re
 
 import pytest
 from sqlmodel import func, select
@@ -13,6 +14,8 @@ from catalog.models import Monster
 from catalog.monsters import cr_value, hit_points, monster_columns
 from catalog.seed import SEEDS_DIR, seed_catalog
 from payloads import validation_errors
+from scripts.srd.build_monster_seed import mark_distances
+from scripts.srd.parse_monsters_en import fix_distances
 
 SEED = json.loads((SEEDS_DIR / "monsters.json").read_text(encoding="utf8"))
 BY_NAME = {row["payload"]["name"]: row for row in SEED}
@@ -59,6 +62,54 @@ def test_hit_points_use_the_override_when_there_is_one():
 
 def test_cr_value():
     assert [cr_value(c) for c in ("0", "1/8", "1/4", "1/2", "1", "30")] == [0, 0.125, 0.25, 0.5, 1, 30]
+
+
+# ── Distancias en la prosa ─────────────────────────────────
+
+
+@pytest.mark.parametrize(
+    ("text", "marked"),
+    [
+        ("within 30 feet of it", "within ⟦9|feet⟧ of it"),
+        ("a 60-foot Cone", "a ⟦18|foot⟧ Cone"),
+        ("a 90-foot-long, 5-foot-wide Line", "a ⟦27|foot⟧-long, ⟦1.5|foot⟧-wide Line"),
+        ("Abyssal; telepathy 120 ft.", "Abyssal; telepathy ⟦36|ft⟧."),
+        ("reach 5 ft or range 20/60 ft.", "reach ⟦1.5|ft⟧ or range ⟦6/18|ft⟧."),
+        ("if it is 2 feet away", "if it is ⟦0.6|feet⟧ away"),
+        ("moved 20+ feet straight toward", "moved ⟦6+|feet⟧ straight toward"),
+        ("within 1 mile of its lair", "within ⟦1500|mile⟧ of its lair"),
+        ("30 percent of the time, after Druidcraft", "30 percent of the time, after Druidcraft"),
+    ],
+)
+def test_mark_distances(text, marked):
+    assert mark_distances(text) == marked
+
+
+def test_parser_restores_lost_hyphens():
+    assert fix_distances("a 15foot radius and a 5-footwide Line") == "a 15-foot radius and a 5-foot-wide Line"
+
+
+def prose(payload: dict):
+    """Los textos libres del payload: los que llevan marcadores y se traducen."""
+    for key in ("langs", "gear", "res", "imm", "vuln", "cond_imm"):
+        yield from payload.get(key, [])
+    if "speed_text" in payload:
+        yield payload["speed_text"]
+    yield from payload.get("sense_notes", {}).values()
+    for section in ("traits", "actions", "bonus", "reactions", "legendary"):
+        for entry in payload.get(section, []):
+            yield entry["name"]
+            yield from (entry[k] for k in ("desc", "reach") if isinstance(entry.get(k), str))
+
+
+def test_seed_prose_has_no_raw_distances():
+    raw = {
+        (row["payload"]["name"], text)
+        for row in SEED
+        for text in prose(row["payload"])
+        if re.search(r"\b(feet|foot|ft|miles?)\b", re.sub(r"⟦[^⟧]*⟧", "", text))
+    }
+    assert raw == set()
 
 
 # ── La carga ────────────────────────────────────────────────

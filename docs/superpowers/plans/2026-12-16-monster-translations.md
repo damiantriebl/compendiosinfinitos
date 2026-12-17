@@ -25,7 +25,9 @@ módulo Python (`scripts/srd/monster_texts.py`) los extrae del seed, los valida 
 - Topes de largo de `fromPayload` (`packages/rules/src/monster.ts`): nombre del monstruo 80, nombre de rasgo 80, de
   acción 60, `tag` 40, `reach` y `speed_text` 200, nota de sentido 80, `desc` 2000.
 - Distancias en la prosa: marcadores con metros, `⟦18⟧`, `⟦6/18⟧`; en inglés con forma (`feet`, `ft`, `foot`,
-  `mile`), en es/pt sin forma o `mile`. Regex: `⟦(\d+(?:\.\d+)?(?:/\d+(?:\.\d+)?)?)(?:\|(feet|ft|foot|mile))?⟧`.
+  `mile`), en es/pt sin forma o `mile`; un `+` después del número es «o más» (`⟦6+|feet⟧` → «20+ feet»). Regex:
+  `⟦(\d+(?:\.\d+)?(?:/\d+(?:\.\d+)?)?)(\+)?(?:\|(feet|ft|foot|mile))?⟧`. Las pulgadas («1 inch», 9 frases) no
+  llevan marcador: la traducción las escribe en centímetros («2,5 cm»).
   Metros de un marcador = pies × 0,3 redondeado a 2 decimales; de vuelta, pies = `Math.round(m * 10 / 3)` (exacto).
 - **Orden de ejecución:** Task 1, Task 9, Task 10, Task 2, Task 4, Task 3, Task 5, Task 6, Task 7, Task 8 (las 9 y 10
   se agregaron después de aprobar el plan; ver los `Ruling:` del ledger).

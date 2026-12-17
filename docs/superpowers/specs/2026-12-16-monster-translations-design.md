@@ -117,6 +117,10 @@ función, con la unidad que se pida.
   - `⟦1500|mile⟧` → «1 mile» o «1.5 km».
 
   En español y portugués van sin forma (`⟦18⟧` → «18 m» o «60 pies» / «60 pés»), salvo `mile` («1 milla», «1,5 km»).
+- **«O más».** Un `+` después del número: `⟦6+|feet⟧` → «20+ feet» o «6+ meters» (19 casos de «moved 20+ feet
+  straight»).
+- **Pulgadas.** No llevan marcador (9 frases, casi todas «as narrow as 1 inch»): la traducción las escribe en
+  centímetros («2,5 cm»). Con la unidad en pies, esas frases quedan en centímetros.
 - **Pies exactos.** Los pies de un marcador salen de los metros sin redondear a múltiplos de 5 (0,6 m → 2 pies), para
   reproducir los «2 feet» y «1-foot» de la SRD. Lo calculado por el motor (alcances, velocidades, sentidos) sigue con
   `metersToFeet`.

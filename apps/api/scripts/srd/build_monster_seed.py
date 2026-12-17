@@ -125,6 +125,47 @@ def feet(m: float) -> int:
     return round(m * 10 / 3 / 5) * 5
 
 
+# «30 feet», «60-foot», «120 ft», «20/60 ft», «20+ feet», «1 mile»: el número, y la forma con que lo escribe la SRD.
+DISTANCE = re.compile(r"(\d+)(?:/(\d+))?(\+)?(?:-(foot)\b| (feet)\b| (ft)\b| (miles?)\b)")
+
+
+def mark_distances(text: str) -> str:
+    """Las distancias de la prosa, como marcadores en metros con la forma inglesa: «30 feet» → «⟦9|feet⟧».
+
+    Pies × 0,3 (2 ft = 0,6 m) y millas × 1500 m. `renderDistances` (`packages/rules/src/format.ts`) los escribe
+    en pies o en metros; en inglés y en pies vuelven a dar el texto de la SRD. El punto de «ft.» queda afuera.
+    """
+
+    def value(n: str, per: float) -> str:
+        m = round(int(n) * per, 2)
+        return str(int(m)) if m == int(m) else str(m)
+
+    def mark(m: re.Match) -> str:
+        near, far, more, foot, feet_, ft, mile = m.groups()
+        form = "foot" if foot else "feet" if feet_ else "ft" if ft else "mile"
+        per = 1500 if mile else 0.3
+        return f"⟦{'/'.join(value(n, per) for n in (near, far) if n)}{more or ''}|{form}⟧"
+
+    return DISTANCE.sub(mark, text)
+
+
+def mark_prose(p: dict) -> dict:
+    """`mark_distances` en cada texto libre del payload; los ids («fire») no tienen números y quedan igual."""
+    for key in ("langs", "gear", "res", "imm", "vuln", "cond_imm"):
+        if key in p:
+            p[key] = [mark_distances(x) for x in p[key]]
+    if "speed_text" in p:
+        p["speed_text"] = mark_distances(p["speed_text"])
+    if "sense_notes" in p:
+        p["sense_notes"] = {k: mark_distances(v) for k, v in p["sense_notes"].items()}
+    for section in ("traits", "actions", "bonus", "reactions", "legendary"):
+        for entry in p.get(section, []):
+            for k in ("name", "desc", "reach"):
+                if isinstance(entry.get(k), str):
+                    entry[k] = mark_distances(entry[k])
+    return p
+
+
 def average(count: int, sides: int, extra: int = 0) -> int:
     return count * (sides + 1) // 2 + extra
 
@@ -169,7 +210,8 @@ class Builder:
         for key in ("bonus", "reactions", "legendary"):
             if r[key]:
                 p[key] = r[key]
-        return p
+        # Al final: las acciones ya se compararon con el texto de la SRD sin marcadores.
+        return mark_prose(p)
 
     # ── Encabezado ──────────────────────────────────────────
 

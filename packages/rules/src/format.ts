@@ -44,9 +44,10 @@ export const formatDistance = (
 /**
  * Marcador de distancia en la prosa: metros (o un par "6/18") y, en inglés, la forma del texto original.
  * `⟦9|feet⟧` → "30 feet" / "9 meters"; `⟦36|ft⟧` → "120 ft" / "36 m"; `⟦18|foot⟧` → "60-foot" / "18-meter";
- * `⟦1500|mile⟧` → "1 mile" / "1.5 km". Sin forma, "60 pies" / "18 m".
+ * `⟦1500|mile⟧` → "1 mile" / "1.5 km". Sin forma, "60 pies" / "18 m". Un "+" después del número es "o más":
+ * `⟦6+|feet⟧` → "20+ feet".
  */
-const MARKER = /⟦(\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)?)(?:\|(feet|ft|foot|mile))?⟧/g;
+const MARKER = /⟦(\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)?)(\+)?(?:\|(feet|ft|foot|mile))?⟧/g;
 
 /** Palabras de cada forma, en singular y plural; las abreviaturas no cambian. */
 const WORDS = {
@@ -62,18 +63,18 @@ const WORDS = {
  */
 export function renderDistances(text: string, locale: Locale = DEFAULT_LOCALE, unit: DistanceUnit = defaultUnit(locale)) {
   if (!text.includes("⟦")) return text;
-  return text.replace(MARKER, (_, value: string, form?: "feet" | "ft" | "foot" | "mile") => {
+  return text.replace(MARKER, (_, value: string, more?: "+", form?: "feet" | "ft" | "foot" | "mile") => {
     const meters = value.split("/").map(Number);
-    const plural = meters.length > 1 || meters[0] !== (form === "mile" ? 1500 : unit === "ft" ? 0.3 : 1);
+    const plural = meters.length > 1 || !!more || meters[0] !== (form === "mile" ? 1500 : unit === "ft" ? 0.3 : 1);
     const word = (w: keyof typeof WORDS) => WORDS[w][locale][plural ? 1 : 0];
     if (form === "mile") {
       return unit === "ft"
-        ? `${meters.map((m) => meterValue(m / 1500, locale)).join("/")} ${word("miles")}`
-        : `${meters.map((m) => meterValue(m / 1000, locale)).join("/")} km`;
+        ? `${meters.map((m) => meterValue(m / 1500, locale)).join("/")}${more ?? ""} ${word("miles")}`
+        : `${meters.map((m) => meterValue(m / 1000, locale)).join("/")}${more ?? ""} km`;
     }
-    const numbers = unit === "ft"
+    const numbers = (unit === "ft"
       ? meters.map((m) => String(Math.round((m * 10) / 3))).join("/")
-      : meters.map((m) => meterValue(m, locale)).join("/");
+      : meters.map((m) => meterValue(m, locale)).join("/")) + (more ?? "");
     // Las formas del inglés reproducen el texto de la SRD; en español y portugués no hay formas.
     if (locale === "en" && form === "foot") return `${numbers}-${unit === "ft" ? "foot" : "meter"}`;
     if (locale === "en" && form === "feet") return `${numbers} ${word(unit === "ft" ? "feet" : "meters")}`;

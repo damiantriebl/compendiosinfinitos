@@ -28,6 +28,13 @@ describe("renderDistances", () => {
     expect(renderDistances("⟦4.5⟧", "pt", "ft")).toBe("15 pés");
   });
 
+  it("a plus after the number means at least", () => {
+    expect(renderDistances("moved ⟦6+|feet⟧ straight", "en")).toBe("moved 20+ feet straight");
+    expect(renderDistances("moved ⟦6+|feet⟧ straight", "en", "m")).toBe("moved 6+ meters straight");
+    expect(renderDistances("⟦6+⟧", "es", "ft")).toBe("20+ pies");
+    expect(renderDistances("⟦1.5+⟧", "pt")).toBe("1,5+ m");
+  });
+
   it("the unit defaults to the locale's", () => {
     expect(renderDistances("⟦9|feet⟧", "en")).toBe("30 feet");
     expect(renderDistances("⟦9⟧", "pt")).toBe("9 m");
