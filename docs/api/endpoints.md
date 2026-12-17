@@ -61,6 +61,9 @@ ejemplos salen de los modelos de SQLModel y de los datos de `seeds/*.json`.
 | `DELETE` | `/forja/{item_id}` | Sí | 204 sin cuerpo | 401, 403, 404, 422, 503 | `catalog/routes.py` |
 | `PUT` | `/forja/{item_id}/favorito` | Sí | 204 sin cuerpo | 401, 403, 404, 422, 503 | `catalog/routes.py` |
 | `DELETE` | `/forja/{item_id}/favorito` | Sí | 204 sin cuerpo | 401, 403, 404, 422, 503 | `catalog/routes.py` |
+| `GET` | `/bestiario` | Opcional | 200 `MonsterPage` | 401, 403, 422, 503 | `catalog/bestiary.py` |
+| `GET` | `/bestiario/subtipos` | Opcional | 200 `SubtypeOption[]` | 401, 403, 422, 503 | `catalog/bestiary.py` |
+| `GET` | `/bestiario/{monster_id}` | Opcional | 200 `MonsterRead` | 401, 403, 404, 422, 503 | `catalog/bestiary.py` |
 
 **Sesión opcional** (`OptionalUser`, `auth/deps.py`): sin header `Authorization` la ruta responde como pública y
 **no pide el verificador**, así que anda aunque falte `NEON_AUTH_BASE_URL`. Si el header viene, se verifica igual que
@@ -121,6 +124,7 @@ El JWT trae `"banned": true`.
 | `/dotes/{id}` (las mismas reglas) | `"Dote no encontrada."` |
 | `/herbolario/{id}` (las mismas reglas) | `"Entrada del herbolario no encontrada."` |
 | `/forja/{id}` (las mismas reglas) | `"Objeto de la Forja no encontrado."` |
+| `/bestiario/{id}` (no existe, o es una criatura ajena) | `"Criatura no encontrada."` |
 | `/compartidos/{token}` y `/compartidos/{token}/retrato` (el token no existe o se dejó de compartir) | `"El link no existe o se dejó de compartir."` |
 | `/personajes/{id}/retrato`, `…/busto` y `/compartidos/{token}/retrato` sin retrato listo | `"El personaje no tiene retrato."` |
 
@@ -163,6 +167,10 @@ tiene una clave de más y una fuerza fuera de rango, y un idioma desconocido:
 Todos los errores del esquema van juntos en un solo `msg`, separados por `; `, cada uno con su ruta
 (`abilities/STR`) o `(raíz)`. Otros 422 típicos: un `character_id` que no es UUID (`uuid_parsing`), `limit=500`
 (`less_than_equal`), `nivel_max=10`, `locale=fr` en el catálogo, una tarjeta sin `description` o con una escuela que no es de la SRD.
+
+`GET /bestiario` también responde 422 cuando un filtro trae un valor que no está en las tablas de `@repo/rules`
+(`tipo=dragn`, `vd_min=1/3`, `orden=foo`). Ese 422 lo arma la ruta, no FastAPI: `detail` es un texto y no una
+lista, por ejemplo `"tipo: valor desconocido «dragn»."`.
 
 ### 429: sin cupo diario
 
@@ -843,6 +851,70 @@ Cuerpo `ForgeCardIn`:
 | `stats` | objeto | Según la categoría: `weapon` pide `damage`, `damage_type` y acepta `mastery`, `properties`, `rules_id`; `armor` pide `ac` y acepta `strength`, `stealth_disadvantage`, `rules_id`; las demás, `{}`. Se guarda normalizado, sin nulos |
 | `locale` | `es \| en \| pt` | Obligatorio |
 | `published` | booleano | Por defecto `false` |
+
+## `/bestiario`
+
+Las criaturas del Bestiario: las 330 de la SRD 5.2.1 (`source: "srd-5.2"`) y las dos de «Compendios»
+(`source: "compendios"`, la Farolera y el Cenizo, ids 331 y 332). Solo lectura: todavía no hay criaturas de usuarios.
+Mismas reglas de visibilidad que `/conjuros`. Detalle en [Catálogo](./catalog.md#el-bestiario).
+
+| Ruta | Qué hace |
+| --- | --- |
+| `GET /bestiario` | `MonsterPage`: `items` (de a 20, `PAGE_SIZE`) y `total` (cuántas cumplen los filtros, en todas las páginas). Una `pagina` más allá de la última da `items: []` con el `total` real |
+| `GET /bestiario/subtipos` | `SubtypeOption[]` (`{value, label}`): los subtipos de las criaturas visibles (`value` en inglés, el que acepta `subtipo`) con su etiqueta en `locale`, ordenados por etiqueta |
+| `GET /bestiario/{monster_id}` | `MonsterRead`: el resumen más `names` (los tres idiomas), `payload` (en inglés) y `texts` (solo `texts[locale]`; con `locale=en`, `{}`) |
+
+Parámetros de `GET /bestiario`, todos opcionales. Los repetibles van como `?tipo=dragon&tipo=undead`. **Dentro de un
+filtro, cualquiera de los valores; entre filtros, todos**: `tipo=dragon&tipo=undead&movimiento=fly` es «(dragón o
+no muerto) y vuela». Un id desconocido es un 422 (ver arriba).
+
+| Parámetro | Valores | Filtra |
+| --- | --- | --- |
+| `q` | texto, `1..80` | Parte del nombre en `locale` (o en inglés), sin mayúsculas ni acentos: `q=arana` encuentra «Araña gigante» |
+| `vd_min`, `vd_max` | VD como en el bloque (`1/4`, `10`) | La columna `cr_value` |
+| `tipo` (repetible) | ids de `CREATURE_TYPES` (`dragon`) | La columna `type` |
+| `subtipo` (repetible) | el `value` de `/bestiario/subtipos` (`Metallic`) | `payload->>'tag'`. No se valida: otro valor da 0 |
+| `tamano` (repetible) | ids de `SIZES` (`S`) | La columna `size` **o** `payload->>'size_alt'`: «Medium or Small» entra en los dos |
+| `alineamiento` (repetible) | ids de `ALIGNMENTS` (`U` = sin alineamiento) | La columna `alignment` |
+| `ca_min`, `ca_max`, `pg_min`, `pg_max` | enteros `≥ 0` | Las columnas `ac` y `hp` |
+| `movimiento` (repetible) | `burrow`, `climb`, `fly`, `swim`, `hover` | Una clave en `payload->'speed'`; `hover` es `payload->>'hover' = 'true'` |
+| `sentido` (repetible) | `blindsight`, `darkvision`, `tremorsense`, `truesight` | Una clave en `payload->'senses'` |
+| `idioma` (repetible) | el nombre en inglés de `LANGUAGES` (`Draconic`, `Thieves’ Cant`, `telepathy`) | La palabra entera en `payload->'langs'`, sin mayúsculas. «Understands Common» cuenta como `Common`, y quien habla «All» entra en todos salvo `telepathy` |
+| `resistencia`, `inmunidad`, `vulnerabilidad` (repetibles) | ids de `DAMAGE_TYPES` (`fire`) | `payload->'res'`, `'imm'`, `'vuln'` |
+| `inmune_condicion` (repetible) | ids de `CONDITIONS` (`charmed`) | `payload->'cond_imm'` |
+| `salvacion` (repetible) | abilities (`DEX`) | `payload->'saves'` |
+| `habilidad` (repetible) | skills (`STE`) | `payload->'prof'` o `payload->'expertise'` |
+| `legendario` | `true` | Tiene acciones legendarias |
+| `guarida` | `true` | `payload->>'lair' = 'true'` |
+| `fuente` (repetible) | `srd-5.2`, `compendios` | La columna `source` |
+| `orden` | `vd` (por defecto), `nombre`, `ca`, `pg`; con `-` adelante, de mayor a menor | `vd`, `ca` y `pg` desempatan por el nombre; todos, al final, por `id` |
+| `pagina` | `≥ 1`, por defecto 1 | De a 20 |
+| `locale` | `es \| en \| pt` | Idioma de `name`, `tag` y de la búsqueda |
+
+Los ids válidos salen de `schemas/bestiary-filters.json`, que escribe `pnpm --filter @repo/rules schema` desde las
+tablas de `@repo/rules`. `GET /bestiario?vd_min=30&locale=es`:
+
+```json
+{
+  "items": [
+    {
+      "id": 204,
+      "name": "Tarasca",
+      "cr": "30",
+      "type": "monstrosity",
+      "tag": "Titán",
+      "size": "G",
+      "alignment": "U",
+      "ac": 25,
+      "hp": 697,
+      "source": "srd-5.2"
+    }
+  ],
+  "total": 1
+}
+```
+
+`tag` es el subtipo traducido si el lote lo trae (`texts[locale].tag`), o el de `payload` en inglés.
 
 ## Formato de fechas
 

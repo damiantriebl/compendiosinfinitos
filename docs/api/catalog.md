@@ -2,7 +2,7 @@
 title: Catálogo (catalog/)
 sidebar_label: Catálogo
 sidebar_position: 8
-description: Conjuros, dotes, Herbolario y Forja de la SRD con ids enteros estables, las tarjetas de cada usuario, la comunidad, los favoritos, qué pasa con los personajes al borrar una tarjeta y los vectores de los conjuros.
+description: Conjuros, dotes, Herbolario, Forja y Bestiario de la SRD con ids enteros estables, las tarjetas de cada usuario, la comunidad, los favoritos, qué pasa con los personajes al borrar una tarjeta y los vectores de los conjuros.
 ---
 
 `apps/api/catalog/` sirve todo lo que un personaje referencia **por id**: conjuros, dotes, entradas del Herbolario
@@ -42,7 +42,7 @@ pnpm --filter @repo/api db:embed            # después: vectores de los conjuros
 ```
 
 `scripts/seed.py` llama a `seed_catalog` (`catalog/seed.py`) y hace el `commit`. Hoy carga 338 conjuros, 17 dotes, 40
-entradas del Herbolario y 517 objetos de la Forja.
+entradas del Herbolario, 517 objetos de la Forja y 332 criaturas (330 de la SRD y 2 de «Compendios»).
 
 ## El flujo paso a paso
 
@@ -136,6 +136,23 @@ tarjetas de `owner_id`** (el dueño del personaje, no quien mira). Lo usan `GET 
 Un conjuro de un personaje compartido se abre entero con `GET /compartidos/{token}/conjuros/{id}`
 (`read_shared_spell`): solo si el personaje lo usa por id y es de la SRD o del dueño del personaje.
 
+### El Bestiario
+
+`/bestiario` (`catalog/bestiary.py`) es de solo lectura y tiene otra forma que las cuatro familias: no devuelve una
+lista sino una página (`MonsterPage`, `{items, total}`, de a 20) y filtra por muchas cosas a la vez. Parámetros y
+ejemplos en la [referencia de endpoints](./endpoints.md#bestiario).
+
+1. `bestiary_filters` (una dependencia de FastAPI) convierte los parámetros en condiciones de SQL. Cada valor con id se
+   valida contra `BESTIARY_FILTERS`, leído de `schemas/bestiary-filters.json`; uno desconocido corta con 422.
+2. Los filtros por columna (`type`, `size`, `alignment`, `ac`, `hp`, `cr_value`, `source`) van contra las copias que
+   `monster_columns` guarda en la fila; los demás, contra el `payload` JSONB.
+3. `list_monsters` suma `visible_to(Monster, …)`, cuenta el `total` con las mismas condiciones y pide la página
+   ordenada. El orden siempre termina en `id` para que la paginación no repita ni saltee filas.
+4. Cada fila sale como `MonsterSummary`, con el nombre y el subtipo (`tag`) en `locale`.
+
+`GET /bestiario/{id}` devuelve el `payload` en inglés y solo los textos de `locale`: la web arma la ficha con
+`Monster.fromPayload(applyMonsterTexts(…))` de `@repo/rules`, así que la API nunca calcula una ficha.
+
 ## Por qué así
 
 ### Ids enteros fijos para la SRD
@@ -207,6 +224,15 @@ Un conjuro de un personaje compartido se abre entero con `GET /compartidos/{toke
 - **Consecuencia o costo:** `MAX_CARDS_PER_KIND` en `catalog/routes.py`; el tope es por tipo y por usuario
   (`test_card_limit_is_per_kind`).
 
+### Los filtros del Bestiario leen un JSON que genera `@repo/rules`
+
+- **Por qué:** los ids de tipos, tamaños, daños, condiciones, skills, idiomas y VD viven en las tablas de
+  `packages/rules/src/tables.ts`. Una copia a mano en Python se desincronizaría sin que nadie se entere.
+- **Qué se descartó:** copias en `catalog/monsters.py` con un test que las compare (lo que pedía el diseño).
+- **Consecuencia o costo:** `pnpm --filter @repo/rules schema` escribe `schemas/bestiary-filters.json` y un snapshot de
+  Vitest falla si queda viejo, como con `loot-tables.json`. Si se agrega un id a una tabla, hay que regenerar y
+  commitear el JSON.
+
 ### El orden de `/conjuros` es contrato
 
 - **Por qué:** el generador arma con esa lista el `enum` de candidatos; si el orden cambiara entre pedidos, el esquema
@@ -255,7 +281,7 @@ traducción y qué queda en inglés.
 - **`{"herb": 7}` y `{"forge": 7}` son referencias distintas.** Borrar una entrada del Herbolario no toca una
   referencia de la Forja con el mismo número (`test_deleting_a_herb_card_does_not_touch_forge_refs`).
 - **`categoria`, `seccion` y `rareza` no se validan contra sus listas** en el `GET`: un valor desconocido da `[]`, no
-  422. En el cuerpo de una tarjeta sí se validan (`FeatCategory`, `HerbCategory`, `FORGE_SECTIONS`, `Rarity`).
+  422. `/bestiario` hace lo contrario: un id desconocido es un 422 con `detail` de texto, salvo `subtipo`. En el cuerpo de una tarjeta sí se validan (`FeatCategory`, `HerbCategory`, `FORGE_SECTIONS`, `Rarity`).
 - **`stats` de la Forja se normaliza al guardar** con el modelo de su categoría (`STATS_BY_CATEGORY`): armas y
   armaduras tienen campos fijos; mágicos, baratijas y equipo no aceptan ninguno.
 - **Despublicar esconde la tarjeta también de quien la marcó con estrella**
@@ -269,6 +295,7 @@ traducción y qué queda en inglés.
 | `catalog/models.py` | Tablas `spells`, `spell_classes`, `spell_embeddings`, `feats`, `herbs`, `forge_items`, `monsters` y las cuatro `*_favorites`; enums; modelos de lectura (`*Summary`, `*Read`) y de entrada (`*CardIn`); `localized`, `FIRST_CARD_ID`, `validate_forge_stats` |
 | `catalog/routes.py` | Los routers `/conjuros`, `/dotes`, `/herbolario`, `/forja` y `/compartidos/{token}/conjuros/{id}`; visibilidad, favoritos, tope y reemplazo de referencias |
 | `catalog/lookup.py` | `catalog_for` y `CatalogOut`, `visible_to`, `spell_info`/`feat_info`/`herb_info`/`forge_info` |
+| `catalog/bestiary.py` | El router `/bestiario`: `bestiary_filters`, orden, páginas (`PAGE_SIZE`), subtipos y la lectura de una criatura |
 | `catalog/seed.py` | `seed_catalog`: upsert de los cinco seeds |
 | `catalog/monsters.py` | `monster_columns`: las columnas de `monsters` que salen del payload (`cr_value`, `hp`…) |
 | `catalog/embeddings.py` | `spell_embedding_text`, `refresh_spell_embeddings`, `rank_spells` |
@@ -276,4 +303,4 @@ traducción y qué queda en inglés.
 | `scripts/embed.py` | `db:embed`: vectores de personajes y de conjuros de la SRD, por lotes |
 | `scripts/srd/` | Pipeline PDF de la SRD → `seeds/*.json` (ver su `README.md`) |
 | `seeds/spells.json`, `feats.json`, `herbs.json`, `forge.json`, `monsters.json` | Los datos de la SRD con sus ids fijos |
-| `tests/test_catalog_api.py`, `test_user_cards_api.py`, `test_community_cards_api.py`, `test_herbarium_api.py`, `test_forge_api.py`, `test_spell_embeddings.py`, `test_monsters.py` | Tests del módulo |
+| `tests/test_catalog_api.py`, `test_user_cards_api.py`, `test_community_cards_api.py`, `test_herbarium_api.py`, `test_forge_api.py`, `test_spell_embeddings.py`, `test_monsters.py`, `test_bestiary_api.py` | Tests del módulo |
