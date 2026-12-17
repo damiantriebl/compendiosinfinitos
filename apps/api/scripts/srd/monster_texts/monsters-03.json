@@ -1,0 +1,1436 @@
+{
+ "52": {
+  "_en": "Young Copper Dragon",
+  "_source_hash": "255565f12c0299d7b13c47da1f6af34c47677174c7f0f74d064461de931b640b",
+  "names": {
+   "es": "Dragón de cobre joven",
+   "pt": "Dragão de Cobre Jovem"
+  },
+  "es": {
+   "tag": "Metálico",
+   "langs": [
+    "Común, dracónico"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace tres ataques de Desgarrar. Puede reemplazar un ataque por un uso de Aliento ralentizador."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de ácido (Recarga 5–6)",
+     "reach": "cada criatura en una línea de ⟦12⟧ de largo y ⟦1.5⟧ de ancho"
+    },
+    {
+     "name": "Aliento ralentizador",
+     "reach": "cada criatura en un cono de ⟦9⟧",
+     "desc": "Fallo: el objetivo no puede realizar reacciones, su velocidad se reduce a la mitad y en su turno puede realizar una acción o una acción adicional, pero no ambas. Este efecto dura hasta el final de su siguiente turno."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Metálico",
+   "langs": [
+    "Comum, Dracônico"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz três ataques de Dilacerar. Ele pode substituir um ataque por um uso de Sopro lentificador."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro de ácido (Recarga 5–6)",
+     "reach": "cada criatura em uma linha de ⟦12⟧ de comprimento e ⟦1.5⟧ de largura"
+    },
+    {
+     "name": "Sopro lentificador",
+     "reach": "cada criatura em um cone de ⟦9⟧",
+     "desc": "Falha: o alvo não pode realizar reações, seu deslocamento é reduzido à metade e, no seu turno, ele pode realizar uma ação ou uma ação bônus, mas não ambas. Esse efeito dura até o final do próximo turno dele."
+    }
+   ]
+  }
+ },
+ "53": {
+  "_en": "Adult Copper Dragon",
+  "_source_hash": "34bc775afd82c1d8c8fcb7ba6085b3f99fbdccede61ea5cc6754b05f8d0a586b",
+  "names": {
+   "es": "Dragón de cobre adulto",
+   "pt": "Dragão de Cobre Adulto"
+  },
+  "es": {
+   "tag": "Metálico",
+   "langs": [
+    "Común, dracónico"
+   ],
+   "traits": [
+    {
+     "name": "Resistencia legendaria (3/día, o 4/día en su guarida)",
+     "desc": "Si el dragón falla una tirada de salvación, puede elegir tener éxito en su lugar."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace tres ataques de Desgarrar. Puede reemplazar un ataque por un uso de (A) Aliento ralentizador o (B) Lanzamiento de conjuros para lanzar Púa mental (versión de nivel 4)."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de ácido (Recarga 5–6)",
+     "reach": "cada criatura en una línea de ⟦18⟧ de largo y ⟦1.5⟧ de ancho"
+    },
+    {
+     "name": "Aliento ralentizador",
+     "reach": "cada criatura en un cono de ⟦18⟧",
+     "desc": "Fallo: el objetivo no puede realizar reacciones, su velocidad se reduce a la mitad y en su turno puede realizar una acción o una acción adicional, pero no ambas. Este efecto dura hasta el final de su siguiente turno."
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El dragón lanza uno de los siguientes conjuros, sin necesitar componentes materiales y usando Carisma como aptitud mágica (CD de salvación de conjuros 17):\nA voluntad: Detectar magia, Púa mental (versión de nivel 4), Ilusión menor, Cambiar de forma (solo formas de bestia o de humanoide, sin obtener puntos de golpe temporales del conjuro y sin necesitar Concentración ni puntos de golpe temporales para mantenerlo)\n1/día cada uno: Restablecimiento mayor, Imagen mayor"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de acciones legendarias: 3 (4 en su guarida)",
+     "desc": "Inmediatamente después del turno de otra criatura, el dragón puede gastar un uso para realizar una de las siguientes acciones. El dragón recupera todos los usos gastados al inicio de cada uno de sus turnos."
+    },
+    {
+     "name": "Magia risueña",
+     "desc": "Tirada de salvación de Carisma: CD 17, una criatura que el dragón pueda ver a ⟦27⟧ o menos de él. Fallo: 24 (7d6) de daño psíquico. Hasta el final de su siguiente turno, el objetivo tira 1d6 cada vez que hace una prueba de atributo o una tirada de ataque y resta el número obtenido de la prueba de d20. Fallo o éxito: el dragón no puede volver a realizar esta acción hasta el inicio de su siguiente turno."
+    },
+    {
+     "name": "Sacudida mental",
+     "desc": "El dragón usa Lanzamiento de conjuros para lanzar Púa mental (versión de nivel 4). El dragón no puede volver a realizar esta acción hasta el inicio de su siguiente turno."
+    },
+    {
+     "name": "Abalanzarse",
+     "desc": "El dragón se mueve hasta la mitad de su velocidad y hace un ataque de Desgarrar."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Metálico",
+   "langs": [
+    "Comum, Dracônico"
+   ],
+   "traits": [
+    {
+     "name": "Resistência lendária (3/dia, ou 4/dia no covil)",
+     "desc": "Se o dragão falhar em um teste de resistência, ele pode escolher ser bem-sucedido."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz três ataques de Dilacerar. Ele pode substituir um ataque por um uso de (A) Sopro lentificador ou (B) Conjuração para conjurar Estilhaço Mental (versão de nível 4)."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro de ácido (Recarga 5–6)",
+     "reach": "cada criatura em uma linha de ⟦18⟧ de comprimento e ⟦1.5⟧ de largura"
+    },
+    {
+     "name": "Sopro lentificador",
+     "reach": "cada criatura em um cone de ⟦18⟧",
+     "desc": "Falha: o alvo não pode realizar reações, seu deslocamento é reduzido à metade e, no seu turno, ele pode realizar uma ação ou uma ação bônus, mas não ambas. Esse efeito dura até o final do próximo turno dele."
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O dragão conjura uma das seguintes magias, sem precisar de componentes materiais e usando Carisma como atributo de conjuração (CD de resistência de magia 17):\nÀ vontade: Detectar Magia, Estilhaço Mental (versão de nível 4), Ilusão Menor, Metamorfose Verdadeira (apenas formas de Fera ou Humanoide, sem receber pontos de vida temporários da magia e sem exigir Concentração nem pontos de vida temporários para mantê-la)\n1/dia cada: Restauração Maior, Imagem Maior"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de ações lendárias: 3 (4 no covil)",
+     "desc": "Imediatamente após o turno de outra criatura, o dragão pode gastar um uso para realizar uma das seguintes ações. O dragão recupera todos os usos gastos no início de cada um de seus turnos."
+    },
+    {
+     "name": "Magia risonha",
+     "desc": "Teste de Resistência de Carisma: CD 17, uma criatura que o dragão possa ver a até ⟦27⟧ dele. Falha: 24 (7d6) de dano psíquico. Até o final do próximo turno dele, o alvo rola 1d6 sempre que fizer um teste de atributo ou uma jogada de ataque e subtrai o número rolado do teste de d20. Falha ou Sucesso: o dragão não pode realizar esta ação novamente até o início do próximo turno dele."
+    },
+    {
+     "name": "Choque mental",
+     "desc": "O dragão usa Conjuração para conjurar Estilhaço Mental (versão de nível 4). O dragão não pode realizar esta ação novamente até o início do próximo turno dele."
+    },
+    {
+     "name": "Bote",
+     "desc": "O dragão se move até metade do seu deslocamento e faz um ataque de Dilacerar."
+    }
+   ]
+  }
+ },
+ "54": {
+  "_en": "Ancient Copper Dragon",
+  "_source_hash": "1eec4e10161bfcfcbbe7ce6b454dd70cda00ec8fc1bcfc553f2c242058713e58",
+  "names": {
+   "es": "Dragón de cobre anciano",
+   "pt": "Dragão de Cobre Ancião"
+  },
+  "es": {
+   "tag": "Metálico",
+   "langs": [
+    "Común, dracónico"
+   ],
+   "traits": [
+    {
+     "name": "Resistencia legendaria (4/día, o 5/día en su guarida)",
+     "desc": "Si el dragón falla una tirada de salvación, puede elegir tener éxito en su lugar."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace tres ataques de Desgarrar. Puede reemplazar un ataque por un uso de (A) Aliento ralentizador o (B) Lanzamiento de conjuros para lanzar Púa mental (versión de nivel 5)."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de ácido (Recarga 5–6)",
+     "reach": "cada criatura en una línea de ⟦27⟧ de largo y ⟦3⟧ de ancho"
+    },
+    {
+     "name": "Aliento ralentizador",
+     "reach": "cada criatura en un cono de ⟦27⟧",
+     "desc": "Fallo: el objetivo no puede realizar reacciones, su velocidad se reduce a la mitad y en su turno puede realizar una acción o una acción adicional, pero no ambas. Este efecto dura hasta el final de su siguiente turno."
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El dragón lanza uno de los siguientes conjuros, sin necesitar componentes materiales y usando Carisma como aptitud mágica (CD de salvación de conjuros 21):\nA voluntad: Detectar magia, Púa mental (versión de nivel 5), Ilusión menor, Cambiar de forma (solo formas de bestia o de humanoide, sin obtener puntos de golpe temporales del conjuro y sin necesitar Concentración ni puntos de golpe temporales para mantenerlo)\n1/día cada uno: Restablecimiento mayor, Imagen mayor, Proyectar imagen"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de acciones legendarias: 3 (4 en su guarida)",
+     "desc": "Inmediatamente después del turno de otra criatura, el dragón puede gastar un uso para realizar una de las siguientes acciones. El dragón recupera todos los usos gastados al inicio de cada uno de sus turnos."
+    },
+    {
+     "name": "Magia risueña",
+     "desc": "Tirada de salvación de Carisma: CD 21, una criatura que el dragón pueda ver a ⟦36⟧ o menos de él. Fallo: 31 (9d6) de daño psíquico. Hasta el final de su siguiente turno, el objetivo tira 1d8 cada vez que hace una prueba de atributo o una tirada de ataque y resta el número obtenido de la prueba de d20. Fallo o éxito: el dragón no puede volver a realizar esta acción hasta el inicio de su siguiente turno."
+    },
+    {
+     "name": "Sacudida mental",
+     "desc": "El dragón usa Lanzamiento de conjuros para lanzar Púa mental (versión de nivel 5). El dragón no puede volver a realizar esta acción hasta el inicio de su siguiente turno."
+    },
+    {
+     "name": "Abalanzarse",
+     "desc": "El dragón se mueve hasta la mitad de su velocidad y hace un ataque de Desgarrar."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Metálico",
+   "langs": [
+    "Comum, Dracônico"
+   ],
+   "traits": [
+    {
+     "name": "Resistência lendária (4/dia, ou 5/dia no covil)",
+     "desc": "Se o dragão falhar em um teste de resistência, ele pode escolher ser bem-sucedido."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz três ataques de Dilacerar. Ele pode substituir um ataque por um uso de (A) Sopro lentificador ou (B) Conjuração para conjurar Estilhaço Mental (versão de nível 5)."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro de ácido (Recarga 5–6)",
+     "reach": "cada criatura em uma linha de ⟦27⟧ de comprimento e ⟦3⟧ de largura"
+    },
+    {
+     "name": "Sopro lentificador",
+     "reach": "cada criatura em um cone de ⟦27⟧",
+     "desc": "Falha: o alvo não pode realizar reações, seu deslocamento é reduzido à metade e, no seu turno, ele pode realizar uma ação ou uma ação bônus, mas não ambas. Esse efeito dura até o final do próximo turno dele."
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O dragão conjura uma das seguintes magias, sem precisar de componentes materiais e usando Carisma como atributo de conjuração (CD de resistência de magia 21):\nÀ vontade: Detectar Magia, Estilhaço Mental (versão de nível 5), Ilusão Menor, Metamorfose Verdadeira (apenas formas de Fera ou Humanoide, sem receber pontos de vida temporários da magia e sem exigir Concentração nem pontos de vida temporários para mantê-la)\n1/dia cada: Restauração Maior, Imagem Maior, Projetar Imagem"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de ações lendárias: 3 (4 no covil)",
+     "desc": "Imediatamente após o turno de outra criatura, o dragão pode gastar um uso para realizar uma das seguintes ações. O dragão recupera todos os usos gastos no início de cada um de seus turnos."
+    },
+    {
+     "name": "Magia risonha",
+     "desc": "Teste de Resistência de Carisma: CD 21, uma criatura que o dragão possa ver a até ⟦36⟧ dele. Falha: 31 (9d6) de dano psíquico. Até o final do próximo turno dele, o alvo rola 1d8 sempre que fizer um teste de atributo ou uma jogada de ataque e subtrai o número rolado do teste de d20. Falha ou Sucesso: o dragão não pode realizar esta ação novamente até o início do próximo turno dele."
+    },
+    {
+     "name": "Choque mental",
+     "desc": "O dragão usa Conjuração para conjurar Estilhaço Mental (versão de nível 5). O dragão não pode realizar esta ação novamente até o início do próximo turno dele."
+    },
+    {
+     "name": "Bote",
+     "desc": "O dragão se move até metade do seu deslocamento e faz um ataque de Dilacerar."
+    }
+   ]
+  }
+ },
+ "55": {
+  "_en": "Couatl",
+  "_source_hash": "255fa8aeda79d472b3c7875cfdc23708c3596a55b5be5df742e81fa1b68af407",
+  "names": {
+   "es": "Couatl",
+   "pt": "Couatl"
+  },
+  "es": {
+   "langs": [
+    "Todos; telepatía ⟦36⟧"
+   ],
+   "traits": [
+    {
+     "name": "Mente protegida",
+     "desc": "Los pensamientos del couatl no pueden leerse por ningún medio, y otras criaturas solo pueden comunicarse telepáticamente con él si se lo permite."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": ", y el objetivo queda Envenenado hasta el final del siguiente turno del couatl."
+    },
+    {
+     "name": "Constreñir",
+     "reach": "una criatura Mediana o más pequeña que el couatl pueda ver a ⟦1.5⟧ o menos de él",
+     "desc": "Fallo: 8 (1d6 + 5) de daño contundente. El objetivo queda Agarrado (CD 13 para escapar) y queda Apresado hasta que termine el agarre."
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El couatl lanza uno de los siguientes conjuros, sin necesitar componentes de conjuro y usando Sabiduría como aptitud mágica (CD de salvación de conjuros 15):\nA voluntad: Detectar el bien y el mal, Detectar magia, Detectar pensamientos, Cambiar de forma (solo formas de bestia o de humanoide, sin obtener puntos de golpe temporales del conjuro y sin necesitar Concentración ni puntos de golpe temporales para mantenerlo)\n1/día cada uno: Crear comida y agua, Ensueño, Restablecimiento mayor, Escudriñar, Dormir"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Ayuda divina (2/día)",
+     "desc": "El couatl lanza Bendición, Restablecimiento menor o Santuario, sin necesitar componentes de conjuro y usando la misma aptitud mágica que en Lanzamiento de conjuros."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Todos; telepatia ⟦36⟧"
+   ],
+   "traits": [
+    {
+     "name": "Mente protegida",
+     "desc": "Os pensamentos do couatl não podem ser lidos por nenhum meio, e outras criaturas só podem se comunicar telepaticamente com ele se ele permitir."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": ", e o alvo fica Envenenado até o final do próximo turno do couatl."
+    },
+    {
+     "name": "Constringir",
+     "reach": "uma criatura Média ou menor que o couatl possa ver a até ⟦1.5⟧ dele",
+     "desc": "Falha: 8 (1d6 + 5) de dano contundente. O alvo fica Agarrado (CD 13 para escapar) e fica Contido até o agarrão terminar."
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O couatl conjura uma das seguintes magias, sem precisar de componentes de magia e usando Sabedoria como atributo de conjuração (CD de resistência de magia 15):\nÀ vontade: Detectar o Bem e o Mal, Detectar Magia, Detectar Pensamentos, Metamorfose Verdadeira (apenas formas de Fera ou Humanoide, sem receber pontos de vida temporários da magia e sem exigir Concentração nem pontos de vida temporários para mantê-la)\n1/dia cada: Criar Alimentos, Sonho, Restauração Maior, Vidência, Sono"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Auxílio divino (2/dia)",
+     "desc": "O couatl conjura Bênção, Restauração Menor ou Santuário, sem precisar de componentes de magia e usando o mesmo atributo de conjuração da Conjuração."
+    }
+   ]
+  }
+ },
+ "56": {
+  "_en": "Swarm of Crawling Claws",
+  "_source_hash": "1bd20e7ebb5119dd082a5109f2454ec12f48dbf27b94bc0ffd386861648059b7",
+  "names": {
+   "es": "Enjambre de garras reptantes",
+   "pt": "Enxame de Garras Rastejantes"
+  },
+  "es": {
+   "langs": [
+    "Entiende común, pero no puede hablar"
+   ],
+   "traits": [
+    {
+     "name": "Enjambre",
+     "desc": "El enjambre puede ocupar el espacio de otra criatura y viceversa, y puede moverse a través de cualquier abertura lo bastante grande para una criatura Diminuta. El enjambre no puede recuperar puntos de golpe ni obtener puntos de golpe temporales."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Enjambre de manos aferradoras",
+     "desc": ", o 11 (2d8 + 2) de daño necrótico si el enjambre está Ensangrentado. Si el objetivo es una criatura Mediana o más pequeña, queda Derribado."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Entende Comum, mas não consegue falar"
+   ],
+   "traits": [
+    {
+     "name": "Enxame",
+     "desc": "O enxame pode ocupar o espaço de outra criatura e vice-versa, e pode se mover através de qualquer abertura grande o suficiente para uma criatura Miúda. O enxame não pode recuperar pontos de vida nem receber pontos de vida temporários."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Enxame de mãos agarradoras",
+     "desc": ", ou 11 (2d8 + 2) de dano necrótico se o enxame estiver Sangrando. Se o alvo for uma criatura Média ou menor, ele fica Caído."
+    }
+   ]
+  }
+ },
+ "57": {
+  "_en": "Cultist",
+  "_source_hash": "f04b4d02d19b497ea74c6de220fdc2289abda2f12d1d69a38a711b04210d3686",
+  "names": {
+   "es": "Sectario",
+   "pt": "Cultista"
+  },
+  "es": {
+   "langs": [
+    "Común"
+   ],
+   "gear": [
+    "Armadura de cuero",
+    "Hoz"
+   ],
+   "actions": [
+    {
+     "name": "Hoz ritual",
+     "desc": "Ataque cuerpo a cuerpo: +3, alcance ⟦1.5⟧. Impacto: 3 (1d4 + 1) de daño cortante más 1 de daño necrótico."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum"
+   ],
+   "gear": [
+    "Armadura de Couro",
+    "Foice Curta"
+   ],
+   "actions": [
+    {
+     "name": "Foice ritual",
+     "desc": "Ataque corpo a corpo: +3, alcance ⟦1.5⟧. Acerto: 3 (1d4 + 1) de dano cortante mais 1 de dano necrótico."
+    }
+   ]
+  }
+ },
+ "58": {
+  "_en": "Cultist Fanatic",
+  "_source_hash": "ed42538a1e43d5ec9175aee78751acc288ed60ff9c2d287aaecd65700e2e8908",
+  "names": {
+   "es": "Fanático sectario",
+   "pt": "Cultista Fanático"
+  },
+  "es": {
+   "langs": [
+    "Común"
+   ],
+   "gear": [
+    "Símbolo sagrado",
+    "Armadura de cuero"
+   ],
+   "actions": [
+    {
+     "name": "Hoja del pacto"
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El sectario lanza uno de los siguientes conjuros, usando Sabiduría como aptitud mágica (CD de salvación de conjuros 12, +4 para impactar con ataques de conjuro):\nA voluntad: Luz, Taumaturgia\n2/día: Orden imperiosa\n1/día: Inmovilizar persona"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Arma espiritual (2/día)",
+     "desc": "El sectario lanza el conjuro Arma espiritual, usando la misma aptitud mágica que en Lanzamiento de conjuros."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum"
+   ],
+   "gear": [
+    "Símbolo Sagrado",
+    "Armadura de Couro"
+   ],
+   "actions": [
+    {
+     "name": "Lâmina do pacto"
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O cultista conjura uma das seguintes magias, usando Sabedoria como atributo de conjuração (CD de resistência de magia 12, +4 para acertar com ataques de magia):\nÀ vontade: Luz, Taumaturgia\n2/dia: Comando\n1/dia: Imobilizar Pessoa"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Arma Espiritual (2/dia)",
+     "desc": "O cultista conjura a magia Arma Espiritual, usando o mesmo atributo de conjuração da Conjuração."
+    }
+   ]
+  }
+ },
+ "59": {
+  "_en": "Darkmantle",
+  "_source_hash": "4dd9e114d058abaf444f0745bd96dbcecdad0f015abe46e40a70664c6a7bc44a",
+  "names": {
+   "es": "Mantoscuro",
+   "pt": "Manto Sombrio"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Aplastar",
+     "desc": ", y el mantoscuro se adhiere al objetivo. Si el objetivo es una criatura Mediana o más pequeña y el mantoscuro tenía ventaja en la tirada de ataque, lo cubre: el objetivo queda Cegado y se asfixia mientras el mantoscuro siga adherido de esta forma.\nMientras está adherido a un objetivo, el mantoscuro solo puede atacar a ese objetivo, pero tiene ventaja en sus tiradas de ataque. Su velocidad pasa a ser 0, no puede beneficiarse de ningún bonificador a su velocidad y se mueve con el objetivo.\nUna criatura puede realizar una acción para intentar soltarse del mantoscuro; lo consigue si supera una prueba de Fuerza (Atletismo) CD 13. En su turno, el mantoscuro puede soltarse gastando ⟦1.5⟧ de movimiento."
+    },
+    {
+     "name": "Aura de oscuridad (1/día)",
+     "desc": "Una oscuridad mágica llena una emanación de ⟦4.5⟧ que surge del mantoscuro. El efecto dura mientras el mantoscuro mantenga la Concentración en él, hasta 10 minutos. La visión en la oscuridad no puede atravesar esta zona y ninguna luz puede iluminarla."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Esmagar",
+     "desc": ", e o manto sombrio se prende ao alvo. Se o alvo for uma criatura Média ou menor e o manto sombrio tiver tido vantagem na jogada de ataque, ele cobre o alvo, que fica Cego e sufocando enquanto o manto sombrio estiver preso dessa forma.\nEnquanto estiver preso a um alvo, o manto sombrio só pode atacar esse alvo, mas tem vantagem nas suas jogadas de ataque. Seu deslocamento se torna 0, ele não pode se beneficiar de nenhum bônus ao seu deslocamento e se move com o alvo.\nUma criatura pode realizar uma ação para tentar soltar o manto sombrio de si mesma, conseguindo com um sucesso em um teste de Força (Atletismo) CD 13. No seu turno, o manto sombrio pode se soltar usando ⟦1.5⟧ de movimento."
+    },
+    {
+     "name": "Aura de escuridão (1/dia)",
+     "desc": "Escuridão mágica preenche uma emanação de ⟦4.5⟧ originada do manto sombrio. O efeito dura enquanto o manto sombrio mantiver a Concentração nele, até 10 minutos. Visão no Escuro não consegue penetrar essa área, e nenhuma luz pode iluminá-la."
+    }
+   ]
+  }
+ },
+ "60": {
+  "_en": "Death Dog",
+  "_source_hash": "3f63be98bf7dd535c6749b7a00c1ba513eee1bc495c1f805c3616855ed499cec",
+  "names": {
+   "es": "Perro de la muerte",
+   "pt": "Cão da Morte"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El perro de la muerte hace dos ataques de Mordisco."
+    },
+    {
+     "name": "Mordisco",
+     "desc": "Si el objetivo es una criatura, sufre el siguiente efecto. Tirada de salvación de Constitución: CD 12. Primer fallo: el objetivo queda Envenenado. Mientras esté Envenenado, su máximo de puntos de golpe no vuelve a la normalidad al terminar un descanso largo, y repite la tirada cada 24 horas que pasen; si la supera, el efecto termina para él. Fallos siguientes: El máximo de puntos de golpe del objetivo Envenenado se reduce en 5 (1d10)."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O cão da morte faz dois ataques de Mordida."
+    },
+    {
+     "name": "Mordida",
+     "desc": "Se o alvo for uma criatura, ele sofre o seguinte efeito. Teste de Resistência de Constituição: CD 12. Primeira falha: o alvo fica Envenenado. Enquanto estiver Envenenado, o máximo de pontos de vida do alvo não volta ao normal ao terminar um descanso longo, e ele repete o teste a cada 24 horas que passarem, encerrando o efeito em si mesmo com um sucesso. Falhas subsequentes: O máximo de pontos de vida do alvo Envenenado diminui em 5 (1d10)."
+    }
+   ]
+  }
+ },
+ "61": {
+  "_en": "Deva",
+  "_source_hash": "1fd0655ee3ac988392b18baa1afd83dfa05b0d5a19d4dad0c9479ddc3c6adfed",
+  "names": {
+   "es": "Deva",
+   "pt": "Deva"
+  },
+  "es": {
+   "tag": "Ángel",
+   "langs": [
+    "Todos; telepatía ⟦36⟧"
+   ],
+   "traits": [
+    {
+     "name": "Restauración exaltada",
+     "desc": "Si el deva muere fuera del Monte Celestia, su cuerpo desaparece y obtiene un cuerpo nuevo al instante, reviviendo con todos sus puntos de golpe en algún lugar del Monte Celestia."
+    },
+    {
+     "name": "Resistencia a la magia",
+     "desc": "El deva tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El deva hace dos ataques de Maza sagrada."
+    },
+    {
+     "name": "Maza sagrada"
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El deva lanza uno de los siguientes conjuros, sin necesitar componentes materiales y usando Carisma como aptitud mágica (CD de salvación de conjuros 17):\nA voluntad: Detectar el bien y el mal, Cambiar de forma (solo formas de bestia o de humanoide, sin obtener puntos de golpe temporales del conjuro y sin necesitar Concentración ni puntos de golpe temporales para mantenerlo)\n1/día cada uno: Comunión, Alzar a los muertos"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Ayuda divina (2/día)",
+     "desc": "El deva lanza Curar heridas, Restablecimiento menor o Levantar maldición, usando la misma aptitud mágica que en Lanzamiento de conjuros."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Anjo",
+   "langs": [
+    "Todos; telepatia ⟦36⟧"
+   ],
+   "traits": [
+    {
+     "name": "Restauração exaltada",
+     "desc": "Se o deva morrer fora do Monte Celestia, seu corpo desaparece e ele ganha um novo corpo instantaneamente, revivendo com todos os seus pontos de vida em algum lugar do Monte Celestia."
+    },
+    {
+     "name": "Resistência à magia",
+     "desc": "O deva tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O deva faz dois ataques de Maça Sagrada."
+    },
+    {
+     "name": "Maça Sagrada"
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O deva conjura uma das seguintes magias, sem precisar de componentes materiais e usando Carisma como atributo de conjuração (CD de resistência de magia 17):\nÀ vontade: Detectar o Bem e o Mal, Metamorfose Verdadeira (apenas formas de Fera ou Humanoide, sem receber pontos de vida temporários da magia e sem exigir Concentração nem pontos de vida temporários para mantê-la)\n1/dia cada: Comunhão, Reviver os Mortos"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Auxílio divino (2/dia)",
+     "desc": "O deva conjura Curar Ferimentos, Restauração Menor ou Remover Maldição, usando o mesmo atributo de conjuração da Conjuração."
+    }
+   ]
+  }
+ },
+ "62": {
+  "_en": "Djinni",
+  "_source_hash": "09a58fb301f7fcc5ec942e041603d42dacbb5a68eb2d26098eab81daaeb29e83",
+  "names": {
+   "es": "Djinn",
+   "pt": "Djinni"
+  },
+  "es": {
+   "tag": "Genio",
+   "langs": [
+    "Primordial (aurano)"
+   ],
+   "traits": [
+    {
+     "name": "Restauración elemental",
+     "desc": "Si el djinn muere fuera del Plano Elemental del Aire, su cuerpo se disuelve en niebla y obtiene un cuerpo nuevo en 1d4 días, reviviendo con todos sus puntos de golpe en algún lugar del Plano del Aire."
+    },
+    {
+     "name": "Resistencia a la magia",
+     "desc": "El djinn tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    },
+    {
+     "name": "Deseos",
+     "desc": "El djinn tiene un 30 por ciento de probabilidades de conocer el conjuro Deseo. Si lo conoce, el djinn solo puede lanzarlo en nombre de una criatura que no sea un genio y que exprese un deseo de una forma que el djinn pueda entender. Si el djinn lanza el conjuro para esa criatura, no sufre ninguno de los efectos de estrés del conjuro. Una vez que el djinn lo ha lanzado tres veces, no puede volver a hacerlo durante 365 días."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El djinn hace tres ataques, usando Hoja de tormenta o Rayo de tormenta en cualquier combinación."
+    },
+    {
+     "name": "Hoja de tormenta",
+     "desc": "Ataque cuerpo a cuerpo: +9, alcance ⟦1.5⟧. Impacto: 12 (2d6 + 5) de daño cortante más 7 (2d6) de daño de relámpago."
+    },
+    {
+     "name": "Rayo de tormenta",
+     "desc": "Ataque a distancia: +9, alcance ⟦36⟧. Impacto: 13 (3d8) de daño de trueno. Si el objetivo es una criatura Grande o más pequeña, queda Derribado."
+    },
+    {
+     "name": "Crear torbellino",
+     "desc": "El djinn conjura un torbellino en un punto que pueda ver a ⟦36⟧ o menos de él. El torbellino llena un cilindro de ⟦6⟧ de radio y ⟦18⟧ de alto centrado en ese punto. El torbellino dura hasta que termine la Concentración del djinn en él. El djinn puede mover el torbellino hasta ⟦6⟧ al inicio de cada uno de sus turnos.\nCada vez que el torbellino entra en el espacio de una criatura o una criatura entra en el torbellino, esa criatura sufre el siguiente efecto. Tirada de salvación de Fuerza: CD 17 (una criatura hace esta tirada solo una vez por turno, y el djinn no se ve afectado). Fallo: mientras está en el torbellino, el objetivo queda Apresado y se mueve con el torbellino. Al inicio de cada uno de sus turnos, el objetivo Apresado recibe 21 (6d6) de daño de trueno. Al final de cada uno de sus turnos, el objetivo repite la tirada; si la supera, el efecto termina para él."
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El djinn lanza uno de los siguientes conjuros, sin necesitar componentes materiales y usando Carisma como aptitud mágica (CD de salvación de conjuros 17):\nA voluntad: Detectar el bien y el mal, Detectar magia\n2/día cada uno: Crear comida y agua (puede crear vino en lugar de agua), Don de lenguas, Viajar con el viento\n1/día cada uno: Creación, Forma gaseosa, Invisibilidad, Imagen mayor, Desplazamiento entre planos"
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Gênio",
+   "langs": [
+    "Primordial (Aurano)"
+   ],
+   "traits": [
+    {
+     "name": "Restauração elemental",
+     "desc": "Se o djinni morrer fora do Plano Elemental do Ar, seu corpo se dissolve em névoa e ele ganha um novo corpo em 1d4 dias, revivendo com todos os seus pontos de vida em algum lugar do Plano do Ar."
+    },
+    {
+     "name": "Resistência à magia",
+     "desc": "O djinni tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    },
+    {
+     "name": "Desejos",
+     "desc": "O djinni tem 30 por cento de chance de conhecer a magia Desejo. Se a conhecer, o djinni só pode conjurá-la em nome de uma criatura que não seja um gênio e que expresse um desejo de um jeito que o djinni consiga entender. Se o djinni conjurar a magia para essa criatura, ele não sofre nenhum dos efeitos de estresse da magia. Depois que o djinni a conjurar três vezes, ele não pode fazê-lo novamente por 365 dias."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O djinni faz três ataques, usando Lâmina da tempestade ou Raio da tempestade em qualquer combinação."
+    },
+    {
+     "name": "Lâmina da tempestade",
+     "desc": "Ataque corpo a corpo: +9, alcance ⟦1.5⟧. Acerto: 12 (2d6 + 5) de dano cortante mais 7 (2d6) de dano elétrico."
+    },
+    {
+     "name": "Raio da tempestade",
+     "desc": "Ataque à distância: +9, alcance ⟦36⟧. Acerto: 13 (3d8) de dano trovejante. Se o alvo for uma criatura Grande ou menor, ele fica Caído."
+    },
+    {
+     "name": "Criar redemoinho",
+     "desc": "O djinni conjura um redemoinho em um ponto que possa ver a até ⟦36⟧ dele. O redemoinho preenche um cilindro de ⟦6⟧ de raio e ⟦18⟧ de altura centrado nesse ponto. O redemoinho dura até a Concentração do djinni nele terminar. O djinni pode mover o redemoinho até ⟦6⟧ no início de cada um de seus turnos.\nSempre que o redemoinho entrar no espaço de uma criatura ou uma criatura entrar no redemoinho, essa criatura sofre o seguinte efeito. Teste de Resistência de Força: CD 17 (uma criatura faz esse teste apenas uma vez por turno, e o djinni não é afetado). Falha: enquanto estiver no redemoinho, o alvo fica Contido e se move com o redemoinho. No início de cada um de seus turnos, o alvo Contido sofre 21 (6d6) de dano trovejante. No final de cada um de seus turnos, o alvo repete o teste, encerrando o efeito em si mesmo com um sucesso."
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O djinni conjura uma das seguintes magias, sem precisar de componentes materiais e usando Carisma como atributo de conjuração (CD de resistência de magia 17):\nÀ vontade: Detectar o Bem e o Mal, Detectar Magia\n2/dia cada: Criar Alimentos (pode criar vinho em vez de água), Idiomas, Caminhar no Vento\n1/dia cada: Criação, Forma Gasosa, Invisibilidade, Imagem Maior, Viagem Planar"
+    }
+   ]
+  }
+ },
+ "63": {
+  "_en": "Doppelganger",
+  "_source_hash": "343a7a6d0a4813b245febe88be85280a9c198b636575574bb7808ce5fb1e3d4b",
+  "names": {
+   "es": "Doppelganger",
+   "pt": "Doppelganger"
+  },
+  "es": {
+   "langs": [
+    "Común y otros tres idiomas"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El doppelganger hace dos ataques de Golpe y usa Semblante inquietante si está disponible."
+    },
+    {
+     "name": "Golpe",
+     "desc": "Ataque cuerpo a cuerpo: +6 (con ventaja durante la primera ronda de cada combate), alcance ⟦1.5⟧. Impacto: 11 (2d6 + 4) de daño contundente."
+    },
+    {
+     "name": "Leer pensamientos",
+     "desc": "El doppelganger lanza Detectar pensamientos, sin necesitar componentes de conjuro y usando Carisma como aptitud mágica (CD de salvación de conjuros 12)."
+    },
+    {
+     "name": "Semblante inquietante (Recarga 6)",
+     "reach": "cada criatura en una emanación de ⟦4.5⟧ que surge del doppelganger y que pueda ver al doppelganger",
+     "desc": "Fallo: el objetivo queda Asustado y repite la tirada al final de cada uno de sus turnos; si la supera, el efecto termina para él. Pasado 1 minuto, la supera automáticamente."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Cambiar de forma",
+     "desc": "El doppelganger cambia de forma a un humanoide Mediano o Pequeño, o vuelve a su forma verdadera. Sus estadísticas de juego, salvo el tamaño, son las mismas en cada forma. El equipo que lleve puesto o cargue no se transforma."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum e mais três idiomas"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O doppelganger faz dois ataques de Pancada e usa Semblante perturbador se estiver disponível."
+    },
+    {
+     "name": "Pancada",
+     "desc": "Ataque corpo a corpo: +6 (com vantagem durante a primeira rodada de cada combate), alcance ⟦1.5⟧. Acerto: 11 (2d6 + 4) de dano contundente."
+    },
+    {
+     "name": "Ler pensamentos",
+     "desc": "O doppelganger conjura Detectar Pensamentos, sem precisar de componentes de magia e usando Carisma como atributo de conjuração (CD de resistência de magia 12)."
+    },
+    {
+     "name": "Semblante perturbador (Recarga 6)",
+     "reach": "cada criatura em uma emanação de ⟦4.5⟧ originada do doppelganger que possa ver o doppelganger",
+     "desc": "Falha: o alvo fica Amedrontado e repete o teste no final de cada um de seus turnos, encerrando o efeito em si mesmo com um sucesso. Após 1 minuto, ele é bem-sucedido automaticamente."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Mudança de forma",
+     "desc": "O doppelganger muda de forma para um Humanoide Médio ou Pequeno, ou retorna à sua forma verdadeira. Suas estatísticas de jogo, exceto o tamanho, são as mesmas em cada forma. Qualquer equipamento que esteja vestindo ou carregando não é transformado."
+    }
+   ]
+  }
+ },
+ "64": {
+  "_en": "Dragon Turtle",
+  "_source_hash": "42002abf242f403b43a5f64abd48cf0ad4d50b5f5b94283e58a03708ad979e93",
+  "names": {
+   "es": "Dragón tortuga",
+   "pt": "Tartaruga-Dragão"
+  },
+  "es": {
+   "langs": [
+    "Dracónico, primordial (acuano)"
+   ],
+   "traits": [
+    {
+     "name": "Anfibio",
+     "desc": "El dragón puede respirar aire y agua."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace tres ataques de Mordisco. Puede reemplazar un ataque por un ataque de Cola."
+    },
+    {
+     "name": "Mordisco",
+     "desc": "Estar bajo el agua no otorga resistencia a este daño de fuego."
+    },
+    {
+     "name": "Cola",
+     "desc": "Si el objetivo es una criatura Enorme o más pequeña, queda Derribado."
+    },
+    {
+     "name": "Aliento de vapor (Recarga 5–6)",
+     "reach": "cada criatura en un cono de ⟦18⟧",
+     "desc": "Fallo o éxito: estar bajo el agua no otorga resistencia a este daño de fuego."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Dracônico, Primordial (Aquano)"
+   ],
+   "traits": [
+    {
+     "name": "Anfíbio",
+     "desc": "O dragão pode respirar ar e água."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz três ataques de Mordida. Ele pode substituir um ataque por um ataque de Cauda."
+    },
+    {
+     "name": "Mordida",
+     "desc": "Estar debaixo d’água não concede resistência a esse dano de fogo."
+    },
+    {
+     "name": "Cauda",
+     "desc": "Se o alvo for uma criatura Enorme ou menor, ele fica Caído."
+    },
+    {
+     "name": "Sopro de vapor (Recarga 5–6)",
+     "reach": "cada criatura em um cone de ⟦18⟧",
+     "desc": "Falha ou Sucesso: estar debaixo d’água não concede resistência a esse dano de fogo."
+    }
+   ]
+  }
+ },
+ "65": {
+  "_en": "Dretch",
+  "_source_hash": "2c9190429848d52723f66a23d4a647f0e54b90bbc7bf0b12a6eefd6e90d599a5",
+  "names": {
+   "es": "Dretch",
+   "pt": "Dretch"
+  },
+  "es": {
+   "tag": "Demonio",
+   "langs": [
+    "Abisal; telepatía ⟦18⟧ (solo funciona con criaturas que entienden el abisal)"
+   ],
+   "actions": [
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Nube fétida (1/día)",
+     "reach": "cada criatura en una emanación de ⟦3⟧ que surge del dretch",
+     "desc": "Fallo: el objetivo queda Envenenado hasta el final de su siguiente turno. Mientras está Envenenada, la criatura puede realizar una acción o una acción adicional en su turno, pero no ambas, y no puede realizar reacciones."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Demônio",
+   "langs": [
+    "Abissal; telepatia ⟦18⟧ (só funciona com criaturas que entendem Abissal)"
+   ],
+   "actions": [
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Nuvem fétida (1/dia)",
+     "reach": "cada criatura em uma emanação de ⟦3⟧ originada do dretch",
+     "desc": "Falha: o alvo fica Envenenado até o final do próximo turno dele. Enquanto estiver Envenenada, a criatura pode realizar uma ação ou uma ação bônus no seu turno, mas não ambas, e não pode realizar reações."
+    }
+   ]
+  }
+ },
+ "66": {
+  "_en": "Drider",
+  "_source_hash": "fea64fed385c0e55aa0647cec86f2f1b620fbe4c49e027dc28e52ec1a9f32c9a",
+  "names": {
+   "es": "Draña",
+   "pt": "Drider"
+  },
+  "es": {
+   "langs": [
+    "Élfico, infracomún"
+   ],
+   "traits": [
+    {
+     "name": "Trepar como una araña",
+     "desc": "La draña puede trepar por superficies difíciles, incluso por los techos, sin necesidad de hacer una prueba de atributo."
+    },
+    {
+     "name": "Sensibilidad a la luz del sol",
+     "desc": "Mientras está bajo la luz del sol, la draña tiene desventaja en las pruebas de atributo y las tiradas de ataque."
+    },
+    {
+     "name": "Caminante de telarañas",
+     "desc": "La draña ignora las restricciones de movimiento causadas por telarañas y conoce la ubicación de cualquier otra criatura en contacto con la misma telaraña."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "La draña hace tres ataques, usando Pata delantera o Estallido de veneno en cualquier combinación."
+    },
+    {
+     "name": "Pata delantera"
+    },
+    {
+     "name": "Estallido de veneno"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Magia de la Reina Araña (Recarga 5–6)",
+     "desc": "La draña lanza Oscuridad, Fuego feérico o Telaraña, sin necesitar componentes materiales y usando Sabiduría como aptitud mágica (CD de salvación de conjuros 14)."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Élfico, Subcomum"
+   ],
+   "traits": [
+    {
+     "name": "Escalada de aranha",
+     "desc": "O drider pode escalar superfícies difíceis, inclusive pelo teto, sem precisar fazer um teste de atributo."
+    },
+    {
+     "name": "Sensibilidade à luz solar",
+     "desc": "Enquanto estiver sob a luz solar, o drider tem desvantagem em testes de atributo e jogadas de ataque."
+    },
+    {
+     "name": "Andarilho da teia",
+     "desc": "O drider ignora restrições de movimento causadas por teias e sabe a localização de qualquer outra criatura em contato com a mesma teia."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O drider faz três ataques, usando Pata dianteira ou Explosão de veneno em qualquer combinação."
+    },
+    {
+     "name": "Pata dianteira"
+    },
+    {
+     "name": "Explosão de veneno"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Magia da Rainha Aranha (Recarga 5–6)",
+     "desc": "O drider conjura Escuridão, Fogo Feérico ou Teia, sem precisar de componentes materiais e usando Sabedoria como atributo de conjuração (CD de resistência de magia 14)."
+    }
+   ]
+  }
+ },
+ "67": {
+  "_en": "Druid",
+  "_source_hash": "84f05cf99c351c68ce8f48737f49639086d4c06810867b2c760e25bfa296da11",
+  "names": {
+   "es": "Druida",
+   "pt": "Druida"
+  },
+  "es": {
+   "tag": "Druida",
+   "langs": [
+    "Común, druídico, silvano"
+   ],
+   "gear": [
+    "Armadura de cuero tachonado"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El druida hace dos ataques, usando Bastón de enredaderas o Voluta verdeante en cualquier combinación."
+    },
+    {
+     "name": "Bastón de enredaderas"
+    },
+    {
+     "name": "Voluta verdeante"
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El druida lanza uno de los siguientes conjuros, usando Sabiduría como aptitud mágica (CD de salvación de conjuros 13):\nA voluntad: Druidismo, Hablar con los animales\n2/día cada uno: Enmarañar, Ola atronadora\n1/día cada uno: Mensajero animal, Zancada prodigiosa, Rayo de luna"
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Druida",
+   "langs": [
+    "Comum, Druídico, Silvestre"
+   ],
+   "gear": [
+    "Armadura de Couro Batido"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O druida faz dois ataques, usando Cajado de vinhas ou Lampejo verdejante em qualquer combinação."
+    },
+    {
+     "name": "Cajado de vinhas"
+    },
+    {
+     "name": "Lampejo verdejante"
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O druida conjura uma das seguintes magias, usando Sabedoria como atributo de conjuração (CD de resistência de magia 13):\nÀ vontade: Arte Druídica, Falar com Animais\n2/dia cada: Constrição, Onda Trovejante\n1/dia cada: Mensageiro Animal, Passos Longos, Raio Lunar"
+    }
+   ]
+  }
+ },
+ "68": {
+  "_en": "Dryad",
+  "_source_hash": "efc5f6a4439bf80e3519943bc49812238e8531118574f649ccda2670122743b0",
+  "names": {
+   "es": "Dríade",
+   "pt": "Dríade"
+  },
+  "es": {
+   "langs": [
+    "Élfico, silvano"
+   ],
+   "traits": [
+    {
+     "name": "Resistencia a la magia",
+     "desc": "La dríade tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    },
+    {
+     "name": "Hablar con bestias y plantas",
+     "desc": "La dríade puede comunicarse con bestias y plantas como si compartieran un idioma."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "La dríade hace un ataque de Latigazo de enredadera o de Estallido de espinas, y puede usar Lanzamiento de conjuros para lanzar Hechizar monstruo."
+    },
+    {
+     "name": "Latigazo de enredadera"
+    },
+    {
+     "name": "Estallido de espinas"
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "La dríade lanza uno de los siguientes conjuros, sin necesitar componentes materiales y usando Carisma como aptitud mágica (CD de salvación de conjuros 14):\nA voluntad: Encantar animal, Hechizar monstruo (dura 24 horas; termina antes si la dríade vuelve a lanzar el conjuro), Druidismo\n1/día cada uno: Enmarañar, Pasar sin rastro"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Paso arbóreo",
+     "desc": "Si está a ⟦1.5⟧ o menos de un árbol Grande o mayor, la dríade se teletransporta a un espacio desocupado a ⟦1.5⟧ o menos de un segundo árbol Grande o mayor que esté a ⟦18⟧ o menos del árbol anterior."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Élfico, Silvestre"
+   ],
+   "traits": [
+    {
+     "name": "Resistência à magia",
+     "desc": "A dríade tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    },
+    {
+     "name": "Falar com feras e plantas",
+     "desc": "A dríade pode se comunicar com feras e plantas como se compartilhassem um idioma."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "A dríade faz um ataque de Chicotada de vinha ou de Explosão de espinhos, e pode usar Conjuração para conjurar Enfeitiçar Monstro."
+    },
+    {
+     "name": "Chicotada de vinha"
+    },
+    {
+     "name": "Explosão de espinhos"
+    },
+    {
+     "name": "Conjuração",
+     "desc": "A dríade conjura uma das seguintes magias, sem precisar de componentes materiais e usando Carisma como atributo de conjuração (CD de resistência de magia 14):\nÀ vontade: Amizade Animal, Enfeitiçar Monstro (dura 24 horas; termina antes se a dríade conjurar a magia novamente), Arte Druídica\n1/dia cada: Constrição, Passos sem Pegadas"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Caminhar em Árvores",
+     "desc": "Se estiver a até ⟦1.5⟧ de uma árvore Grande ou maior, a dríade se teletransporta para um espaço desocupado a até ⟦1.5⟧ de uma segunda árvore Grande ou maior que esteja a até ⟦18⟧ da árvore anterior."
+    }
+   ]
+  }
+ },
+ "69": {
+  "_en": "Earth Elemental",
+  "_source_hash": "d6576a6bf700495165af36d23e0f0becb8c10c2979faebcce51a93a534416477",
+  "names": {
+   "es": "Elemental de tierra",
+   "pt": "Elemental da Terra"
+  },
+  "es": {
+   "langs": [
+    "Primordial (terrano)"
+   ],
+   "traits": [
+    {
+     "name": "Deslizarse por la tierra",
+     "desc": "El elemental puede excavar a través de tierra y piedra no mágicas y sin trabajar. Mientras lo hace, el elemental no altera el material por el que se mueve."
+    },
+    {
+     "name": "Monstruo de asedio",
+     "desc": "El elemental inflige el doble de daño a objetos y estructuras."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El elemental hace dos ataques, usando Golpe o Lanzar roca en cualquier combinación."
+    },
+    {
+     "name": "Golpe"
+    },
+    {
+     "name": "Lanzar roca",
+     "desc": "Si el objetivo es una criatura Grande o más pequeña, queda Derribado."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Primordial (Terrano)"
+   ],
+   "traits": [
+    {
+     "name": "Deslizar pela terra",
+     "desc": "O elemental pode escavar através de terra e pedra não mágicas e não trabalhadas. Enquanto faz isso, o elemental não perturba o material pelo qual se move."
+    },
+    {
+     "name": "Monstro de cerco",
+     "desc": "O elemental causa dano dobrado a objetos e estruturas."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O elemental faz dois ataques, usando Pancada ou Arremesso de rocha em qualquer combinação."
+    },
+    {
+     "name": "Pancada"
+    },
+    {
+     "name": "Arremesso de rocha",
+     "desc": "Se o alvo for uma criatura Grande ou menor, ele fica Caído."
+    }
+   ]
+  }
+ },
+ "70": {
+  "_en": "Efreeti",
+  "_source_hash": "4c53a3678828ae5162a81c2efa013ad5cf4d7a59f0789c1eebe6165fb3e2d5f0",
+  "names": {
+   "es": "Ifrit",
+   "pt": "Efreeti"
+  },
+  "es": {
+   "tag": "Genio",
+   "langs": [
+    "Primordial (ígneo)"
+   ],
+   "traits": [
+    {
+     "name": "Restauración elemental",
+     "desc": "Si el ifrit muere fuera del Plano Elemental del Fuego, su cuerpo se disuelve en ceniza y obtiene un cuerpo nuevo en 1d4 días, reviviendo con todos sus puntos de golpe en algún lugar del Plano del Fuego."
+    },
+    {
+     "name": "Resistencia a la magia",
+     "desc": "El ifrit tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    },
+    {
+     "name": "Deseos",
+     "desc": "El ifrit tiene un 30 por ciento de probabilidades de conocer el conjuro Deseo. Si lo conoce, el ifrit solo puede lanzarlo en nombre de una criatura que no sea un genio y que exprese un deseo de una forma que el ifrit pueda entender. Si el ifrit lanza el conjuro para esa criatura, no sufre ninguno de los efectos de estrés del conjuro. Una vez que el ifrit lo ha lanzado tres veces, no puede volver a hacerlo durante 365 días."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El ifrit hace tres ataques, usando Hoja candente o Arrojar llamas en cualquier combinación."
+    },
+    {
+     "name": "Hoja candente"
+    },
+    {
+     "name": "Arrojar llamas",
+     "desc": "Ataque a distancia: +8, alcance ⟦36⟧. Impacto: 24 (7d6) de daño de fuego."
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El ifrit lanza uno de los siguientes conjuros, sin necesitar componentes materiales y usando Carisma como aptitud mágica (CD de salvación de conjuros 16):\nA voluntad: Detectar magia, Elementalismo\n1/día cada uno: Forma gaseosa, Invisibilidad, Imagen mayor, Desplazamiento entre planos, Don de lenguas, Muro de fuego (versión de nivel 7)"
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Gênio",
+   "langs": [
+    "Primordial (Ignano)"
+   ],
+   "traits": [
+    {
+     "name": "Restauração elemental",
+     "desc": "Se o efreeti morrer fora do Plano Elemental do Fogo, seu corpo se dissolve em cinzas e ele ganha um novo corpo em 1d4 dias, revivendo com todos os seus pontos de vida em algum lugar do Plano do Fogo."
+    },
+    {
+     "name": "Resistência à magia",
+     "desc": "O efreeti tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    },
+    {
+     "name": "Desejos",
+     "desc": "O efreeti tem 30 por cento de chance de conhecer a magia Desejo. Se a conhecer, o efreeti só pode conjurá-la em nome de uma criatura que não seja um gênio e que expresse um desejo de um jeito que o efreeti consiga entender. Se o efreeti conjurar a magia para essa criatura, ele não sofre nenhum dos efeitos de estresse da magia. Depois que o efreeti a conjurar três vezes, ele não pode fazê-lo novamente por 365 dias."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O efreeti faz três ataques, usando Lâmina incandescente ou Arremessar chamas em qualquer combinação."
+    },
+    {
+     "name": "Lâmina incandescente"
+    },
+    {
+     "name": "Arremessar chamas",
+     "desc": "Ataque à distância: +8, alcance ⟦36⟧. Acerto: 24 (7d6) de dano de fogo."
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O efreeti conjura uma das seguintes magias, sem precisar de componentes materiais e usando Carisma como atributo de conjuração (CD de resistência de magia 16):\nÀ vontade: Detectar Magia, Elementalismo\n1/dia cada: Forma Gasosa, Invisibilidade, Imagem Maior, Viagem Planar, Idiomas, Muralha de Fogo (versão de nível 7)"
+    }
+   ]
+  }
+ },
+ "71": {
+  "_en": "Erinyes",
+  "_source_hash": "3b5b26a612283e8204acee8dce3cd8058b6230ada476a82a8dd9fef0ae57054d",
+  "names": {
+   "es": "Erinia",
+   "pt": "Erínia"
+  },
+  "es": {
+   "tag": "Diablo",
+   "langs": [
+    "Infernal; telepatía ⟦36⟧"
+   ],
+   "traits": [
+    {
+     "name": "Restauración diabólica",
+     "desc": "Si la erinia muere fuera de los Nueve Infiernos, su cuerpo desaparece en un humo sulfuroso y obtiene un cuerpo nuevo al instante, reviviendo con todos sus puntos de golpe en algún lugar de los Nueve Infiernos."
+    },
+    {
+     "name": "Resistencia a la magia",
+     "desc": "La erinia tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    },
+    {
+     "name": "Cuerda mágica",
+     "desc": "La erinia tiene una cuerda mágica. Mientras la lleva, la erinia puede usar la acción Cuerda enredadora. La cuerda tiene CA 20, PG 90 e inmunidad al daño de veneno y psíquico. La cuerda se convierte en polvo si queda reducida a 0 puntos de golpe, si está a ⟦1.5+⟧ de distancia de la erinia durante 1 hora o más, o si la erinia muere. Si la cuerda resulta dañada o destruida, la erinia puede restaurarla por completo al terminar un descanso corto o largo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "La erinia hace tres ataques de Espada marchitadora y puede usar Cuerda enredadora."
+    },
+    {
+     "name": "Espada marchitadora"
+    },
+    {
+     "name": "Cuerda enredadora (requiere Cuerda mágica)",
+     "reach": "una criatura que la erinia pueda ver a ⟦36⟧ o menos de ella",
+     "desc": "Fallo: 14 (4d6) de daño de fuerza, y el objetivo queda Apresado hasta que la cuerda sea destruida, la erinia use una acción adicional para liberarlo o la erinia vuelva a usar Cuerda enredadora."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Parada",
+     "desc": "Desencadenante: la erinia recibe un impacto de una tirada de ataque cuerpo a cuerpo mientras empuña un arma. Respuesta: la erinia suma 4 a su CA contra ese ataque, lo que puede hacer que falle."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Diabo",
+   "langs": [
+    "Infernal; telepatia ⟦36⟧"
+   ],
+   "traits": [
+    {
+     "name": "Restauração diabólica",
+     "desc": "Se a erínia morrer fora dos Nove Infernos, seu corpo desaparece em uma fumaça sulfurosa e ela ganha um novo corpo instantaneamente, revivendo com todos os seus pontos de vida em algum lugar dos Nove Infernos."
+    },
+    {
+     "name": "Resistência à magia",
+     "desc": "A erínia tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    },
+    {
+     "name": "Corda mágica",
+     "desc": "A erínia tem uma corda mágica. Enquanto a carrega, a erínia pode usar a ação Corda enredante. A corda tem CA 20, PV 90 e imunidade a dano de veneno e psíquico. A corda se transforma em pó se for reduzida a 0 pontos de vida, se ficar a ⟦1.5+⟧ de distância da erínia por 1 hora ou mais, ou se a erínia morrer. Se a corda for danificada ou destruída, a erínia pode restaurá-la completamente ao terminar um descanso curto ou longo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "A erínia faz três ataques de Espada definhante e pode usar Corda enredante."
+    },
+    {
+     "name": "Espada definhante"
+    },
+    {
+     "name": "Corda enredante (requer Corda mágica)",
+     "reach": "uma criatura que a erínia possa ver a até ⟦36⟧ dela",
+     "desc": "Falha: 14 (4d6) de dano de energia, e o alvo fica Contido até a corda ser destruída, a erínia usar uma ação bônus para soltá-lo ou a erínia usar Corda enredante novamente."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Aparar",
+     "desc": "Gatilho: a erínia é atingida por uma jogada de ataque corpo a corpo enquanto empunha uma arma. Resposta: a erínia adiciona 4 à sua CA contra esse ataque, possivelmente fazendo-o errar."
+    }
+   ]
+  }
+ },
+ "72": {
+  "_en": "Ettercap",
+  "_source_hash": "318544fb2e0227e0e7b6fc4b4aaa5a2fba6df9f739694ce6f3275d1045fc35b5",
+  "names": {
+   "es": "Ettercap",
+   "pt": "Ettercap"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Trepar como una araña",
+     "desc": "El ettercap puede trepar por superficies difíciles, incluso por los techos, sin necesidad de hacer una prueba de atributo."
+    },
+    {
+     "name": "Caminante de telarañas",
+     "desc": "El ettercap ignora las restricciones de movimiento causadas por telarañas y conoce la ubicación de cualquier otra criatura en contacto con la misma telaraña."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El ettercap hace un ataque de Mordisco y un ataque de Garra."
+    },
+    {
+     "name": "Mordisco",
+     "desc": ", y el objetivo queda Envenenado hasta el inicio del siguiente turno del ettercap."
+    },
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Hebra de telaraña (Recarga 5–6)",
+     "reach": "una criatura Grande o más pequeña que el ettercap pueda ver a ⟦9⟧ o menos de él",
+     "desc": "Fallo: el objetivo queda Apresado hasta que la telaraña sea destruida (CA 10; PG 5; vulnerabilidad al daño de fuego; inmunidad al daño contundente, de veneno y psíquico)."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Arrastrar",
+     "desc": "El ettercap arrastra a una criatura que esté a ⟦9⟧ o menos de él y que esté Apresada por su Hebra de telaraña hasta ⟦7.5⟧ en línea recta hacia sí."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Escalada de aranha",
+     "desc": "O ettercap pode escalar superfícies difíceis, inclusive pelo teto, sem precisar fazer um teste de atributo."
+    },
+    {
+     "name": "Andarilho da teia",
+     "desc": "O ettercap ignora restrições de movimento causadas por teias e sabe a localização de qualquer outra criatura em contato com a mesma teia."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O ettercap faz um ataque de Mordida e um ataque de Garra."
+    },
+    {
+     "name": "Mordida",
+     "desc": ", e o alvo fica Envenenado até o início do próximo turno do ettercap."
+    },
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Fio de teia (Recarga 5–6)",
+     "reach": "uma criatura Grande ou menor que o ettercap possa ver a até ⟦9⟧ dele",
+     "desc": "Falha: o alvo fica Contido até a teia ser destruída (CA 10; PV 5; vulnerabilidade a dano de fogo; imunidade a dano contundente, de veneno e psíquico)."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Puxar",
+     "desc": "O ettercap puxa uma criatura a até ⟦9⟧ de si que esteja Contida pelo seu Fio de teia, até ⟦7.5⟧ em linha reta na sua direção."
+    }
+   ]
+  }
+ }
+}

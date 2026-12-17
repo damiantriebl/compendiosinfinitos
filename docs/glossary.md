@@ -482,6 +482,23 @@ Teletransporte).
 | Fire Aura / Hurl Flame / Illumination / Guiding Light / Storm Bolt | Aura de fuego / Arrojar llamas / Iluminación / Luz guía / Rayo de tormenta | Aura de fogo / Arremessar chamas / Iluminação / Luz guia / Raio da tempestade |
 | Life Drain / Lightning Absorption / Regeneration / Siege Monster / Swarm | Drenar vida / Absorción de relámpagos / Regeneración / Monstruo de asedio / Enjambre | Drenar vida / Absorção elétrica / Regeneração / Monstro de cerco / Enxame |
 
+#### Forma de la prosa
+
+Lo que los once lotes resolvieron distinto y quedó unificado:
+
+- **Idiomas:** en español van en minúscula salvo la primera palabra de la línea, como en la SRD 5.1 («Abisal, común,
+  infernal; telepatía ⟦36⟧», «Entiende común y dracónico, pero no puede hablar»). En portugués, con mayúscula
+  («Abissal, Comum, Infernal»). La telepatía no lleva el punto de «ft.».
+- **Dialectos primordiales:** acuano, aurano, ígneo, terrano / Aquano, Aurano, Ignano, Terrano. Deep Speech es
+  «habla de las profundidades» / «Dialeto Obscuro».
+- **Después de una etiqueta** («Fallo:», «Éxito:», «Desencadenante:», «Falha:», «Gatilho:»…), minúscula, como imprime
+  el motor («Éxito: mitad de daño»).
+- **ability check:** prueba de atributo / teste de atributo.
+- **Daño:** los tipos que son sustantivos llevan «de» («de daño de fuego», «de dano de fogo»), igual que el motor.
+- **Nombres:** en español con mayúscula solo en la primera palabra («Dragón de oro adulto»); en portugués, en cada
+  palabra salvo «de», «da», «do», «das», «dos» y «e» («Dragão de Ouro Adulto»). Si la criatura existía en la SRD 5.1
+  en español, su nombre de ahí («Manto», «Lacero», «Aparición»).
+
 ## Términos de la app
 
 Conceptos propios de Compendios Infinitos (no de la SRD). La columna «En el código» dice cómo se llaman en tablas,

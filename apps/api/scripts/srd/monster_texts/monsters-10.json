@@ -1,0 +1,2044 @@
+{
+ "215": {
+  "_en": "Warrior Infantry",
+  "_source_hash": "d5934f37774c7ed35bea9c9de5f7dfd10697a1aa9f4bebd69716e3012bd14770",
+  "names": {
+   "es": "Guerrero de infantería",
+   "pt": "Guerreiro de Infantaria"
+  },
+  "es": {
+   "langs": [
+    "Común"
+   ],
+   "gear": [
+    "Camisa de malla",
+    "Lanza"
+   ],
+   "traits": [
+    {
+     "name": "Tácticas de manada",
+     "desc": "El guerrero tiene ventaja en una tirada de ataque contra una criatura si al menos uno de los aliados del guerrero está a ⟦1.5⟧ o menos de esa criatura y ese aliado no tiene la condición Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Lanza"
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum"
+   ],
+   "gear": [
+    "Camisão de Malha",
+    "Lança"
+   ],
+   "traits": [
+    {
+     "name": "Táticas de matilha",
+     "desc": "O guerreiro tem vantagem em uma jogada de ataque contra uma criatura se pelo menos um dos aliados do guerreiro estiver a até ⟦1.5⟧ dessa criatura e esse aliado não tiver a condição Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Lança"
+    }
+   ]
+  }
+ },
+ "216": {
+  "_en": "Warrior Veteran",
+  "_source_hash": "d1b250fd0edc49089f7b2300e3949ba778023b179fe734caf20bc9e1fdcc100e",
+  "names": {
+   "es": "Guerrero veterano",
+   "pt": "Guerreiro Veterano"
+  },
+  "es": {
+   "langs": [
+    "Común y otro idioma"
+   ],
+   "gear": [
+    "Espadón",
+    "Ballesta pesada",
+    "Armadura de bandas"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El guerrero hace dos ataques de Espadón o de Ballesta pesada."
+    },
+    {
+     "name": "Espadón"
+    },
+    {
+     "name": "Ballesta pesada"
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Parada",
+     "desc": "Desencadenante: una tirada de ataque cuerpo a cuerpo impacta al guerrero mientras empuña un arma. Respuesta: el guerrero suma 2 a su CA contra ese ataque, lo que puede hacer que falle."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum e mais um idioma"
+   ],
+   "gear": [
+    "Espada Grande",
+    "Besta Pesada",
+    "Cota de Talas"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O guerreiro faz dois ataques de Espada Grande ou de Besta Pesada."
+    },
+    {
+     "name": "Espada Grande"
+    },
+    {
+     "name": "Besta Pesada"
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Aparar",
+     "desc": "Gatilho: o guerreiro é atingido por uma jogada de ataque corpo a corpo enquanto empunha uma arma. Resposta: o guerreiro adiciona 2 à sua CA contra esse ataque, possivelmente fazendo-o errar."
+    }
+   ]
+  }
+ },
+ "217": {
+  "_en": "Water Elemental",
+  "_source_hash": "e9d528f4e376e44eea249c7afa15a8255781e162d727bd0cd6d6f96f6482745e",
+  "names": {
+   "es": "Elemental de agua",
+   "pt": "Elemental da Água"
+  },
+  "es": {
+   "langs": [
+    "Primordial (acuano)"
+   ],
+   "traits": [
+    {
+     "name": "Congelación",
+     "desc": "Si el elemental recibe daño de frío, su velocidad se reduce en ⟦6⟧ hasta el final de su siguiente turno."
+    },
+    {
+     "name": "Forma de agua",
+     "desc": "El elemental puede entrar en el espacio de un enemigo y detenerse allí. Puede moverse a través de un espacio de apenas 2,5 cm de ancho sin gastar movimiento adicional para hacerlo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El elemental hace dos ataques de Golpe."
+    },
+    {
+     "name": "Golpe",
+     "desc": "Si el objetivo es una criatura Mediana o más pequeña, queda Derribado."
+    },
+    {
+     "name": "Anegar (Recarga 4–6)",
+     "reach": "cada criatura en el espacio del elemental",
+     "desc": "Fallo: 22 (4d8 + 4) de daño contundente. Si el objetivo es una criatura Grande o más pequeña, queda Agarrado (CD 14 para escapar). Hasta que termine el agarre, el objetivo queda Apresado, se asfixia salvo que pueda respirar bajo el agua y recibe 9 (2d8) de daño contundente al comienzo de cada turno del elemental. El elemental puede agarrar a una criatura Grande o a hasta dos criaturas Medianas o más pequeñas a la vez con Anegar. Como acción, una criatura que esté a ⟦1.5⟧ o menos del elemental puede sacar a otra criatura de él si supera una prueba de Fuerza (Atletismo) con CD 14. Éxito: solo mitad de daño."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Primordial (Aquano)"
+   ],
+   "traits": [
+    {
+     "name": "Congelamento",
+     "desc": "Se o elemental sofrer dano de frio, seu deslocamento diminui em ⟦6⟧ até o fim do próximo turno dele."
+    },
+    {
+     "name": "Forma de água",
+     "desc": "O elemental pode entrar no espaço de um inimigo e parar ali. Ele pode se mover por um espaço tão estreito quanto 2,5 cm sem gastar movimento extra para isso."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O elemental faz dois ataques de Pancada."
+    },
+    {
+     "name": "Pancada",
+     "desc": "Se o alvo for uma criatura Média ou menor, ele fica Caído."
+    },
+    {
+     "name": "Submergir (Recarga 4–6)",
+     "reach": "cada criatura no espaço do elemental",
+     "desc": "Falha: 22 (4d8 + 4) de dano contundente. Se o alvo for uma criatura Grande ou menor, ele fica Agarrado (CD 14 para escapar). Até o agarrão terminar, o alvo fica Contido, sufoca a menos que consiga respirar debaixo d’água e sofre 9 (2d8) de dano contundente no início de cada turno do elemental. O elemental pode agarrar uma criatura Grande ou até duas criaturas Médias ou menores ao mesmo tempo com Submergir. Como uma ação, uma criatura a até ⟦1.5⟧ do elemental pode puxar outra criatura para fora dele se for bem-sucedida em um teste de Força (Atletismo) CD 14. Sucesso: apenas metade do dano."
+    }
+   ]
+  }
+ },
+ "218": {
+  "_en": "Werebear",
+  "_source_hash": "b0c15d1bc6a312636ece05b6888a743308272f46580d0b600ac5d887f1eb3b4b",
+  "names": {
+   "es": "Hombre oso",
+   "pt": "Homem-Urso"
+  },
+  "es": {
+   "tag": "Licántropo",
+   "speed_text": "⟦9⟧, ⟦12⟧ (solo en forma de oso), trepar ⟦9⟧ (solo en forma de oso)",
+   "langs": [
+    "Común (no puede hablar en forma de oso)"
+   ],
+   "gear": [
+    "Hachas de mano (4)"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El hombre oso hace dos ataques, usando Hacha de mano o Desgarrar en cualquier combinación. Puede reemplazar un ataque por un ataque de Mordisco."
+    },
+    {
+     "name": "Mordisco (solo en forma de oso o híbrida)",
+     "desc": "Si el objetivo es un Humanoide, sufre el siguiente efecto. Tirada de salvación de Constitución: CD 14. Fallo: el objetivo queda maldito. Si el objetivo maldito queda a 0 puntos de golpe, en su lugar se convierte en un Hombre oso bajo el control del DM y tiene 10 puntos de golpe. Éxito: el objetivo es inmune a la maldición de este hombre oso durante 24 horas."
+    },
+    {
+     "name": "Hacha de mano (solo en forma humanoide o híbrida)",
+     "desc": "Ataque cuerpo a cuerpo o a distancia: +7, alcance ⟦1.5⟧ o alcance ⟦6/18⟧. Impacto: 14 (3d6 + 4) de daño cortante."
+    },
+    {
+     "name": "Desgarrar (solo en forma de oso o híbrida)"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Cambiar de forma",
+     "desc": "El hombre oso adopta la forma de un híbrido Grande de oso y humanoide o de un oso Grande, o recupera su verdadera forma humanoide. Sus estadísticas de juego, salvo el tamaño, son las mismas en cada forma. El equipo que lleve puesto o cargue no se transforma."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Licantropo",
+   "speed_text": "⟦9⟧, ⟦12⟧ (apenas na forma de urso), escalada ⟦9⟧ (apenas na forma de urso)",
+   "langs": [
+    "Comum (não fala na forma de urso)"
+   ],
+   "gear": [
+    "Machadinhas (4)"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O homem-urso faz dois ataques, usando Machadinha ou Dilacerar em qualquer combinação. Ele pode substituir um ataque por um ataque de Mordida."
+    },
+    {
+     "name": "Mordida (apenas na forma de urso ou híbrida)",
+     "desc": "Se o alvo for um Humanoide, ele é submetido ao seguinte efeito. Teste de Resistência de Constituição: CD 14. Falha: o alvo fica amaldiçoado. Se o alvo amaldiçoado cair para 0 pontos de vida, em vez disso ele se torna um Homem-Urso sob o controle do Mestre e tem 10 pontos de vida. Sucesso: o alvo fica imune à maldição deste homem-urso por 24 horas."
+    },
+    {
+     "name": "Machadinha (apenas na forma humanoide ou híbrida)",
+     "desc": "Ataque corpo a corpo ou à distância: +7, alcance ⟦1.5⟧ ou alcance ⟦6/18⟧. Acerto: 14 (3d6 + 4) de dano cortante."
+    },
+    {
+     "name": "Dilacerar (apenas na forma de urso ou híbrida)"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Mudança de forma",
+     "desc": "O homem-urso assume a forma de um híbrido Grande de urso e humanoide ou de um urso Grande, ou retorna à sua verdadeira forma humanoide. Suas estatísticas de jogo, exceto o tamanho, são as mesmas em cada forma. Qualquer equipamento que esteja vestindo ou carregando não é transformado."
+    }
+   ]
+  }
+ },
+ "219": {
+  "_en": "Wereboar",
+  "_source_hash": "44b8bb9fd75c1c78fbe556ed1acb309e23972da9b1fba3fa12df79eeba9e17cf",
+  "names": {
+   "es": "Hombre jabalí",
+   "pt": "Homem-Javali"
+  },
+  "es": {
+   "tag": "Licántropo",
+   "speed_text": "⟦9⟧, ⟦12⟧ (solo en forma de jabalí)",
+   "langs": [
+    "Común (no puede hablar en forma de jabalí)"
+   ],
+   "gear": [
+    "Jabalinas (6)"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El hombre jabalí hace dos ataques, usando Jabalina o Colmillo en cualquier combinación. Puede reemplazar un ataque por un ataque de Cornada."
+    },
+    {
+     "name": "Cornada (solo en forma de jabalí o híbrida)",
+     "desc": "Si el objetivo es un Humanoide, sufre el siguiente efecto. Tirada de salvación de Constitución: CD 12. Fallo: el objetivo queda maldito. Si el objetivo maldito queda a 0 puntos de golpe, en su lugar se convierte en un Hombre jabalí bajo el control del DM y tiene 10 puntos de golpe. Éxito: el objetivo es inmune a la maldición de este hombre jabalí durante 24 horas."
+    },
+    {
+     "name": "Jabalina (solo en forma humanoide o híbrida)"
+    },
+    {
+     "name": "Colmillo (solo en forma de jabalí o híbrida)",
+     "desc": "Si el objetivo es una criatura Mediana o más pequeña y el hombre jabalí se movió ⟦6+⟧ en línea recta hacia él inmediatamente antes del impacto, el objetivo recibe 7 (2d6) de daño perforante adicional y queda Derribado."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Cambiar de forma",
+     "desc": "El hombre jabalí adopta la forma de un híbrido Mediano de jabalí y humanoide o de un jabalí Pequeño, o recupera su verdadera forma humanoide. Sus estadísticas de juego, salvo el tamaño, son las mismas en cada forma. El equipo que lleve puesto o cargue no se transforma."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Licantropo",
+   "speed_text": "⟦9⟧, ⟦12⟧ (apenas na forma de javali)",
+   "langs": [
+    "Comum (não fala na forma de javali)"
+   ],
+   "gear": [
+    "Azagaias (6)"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O homem-javali faz dois ataques, usando Azagaia ou Presa em qualquer combinação. Ele pode substituir um ataque por um ataque de Chifrada."
+    },
+    {
+     "name": "Chifrada (apenas na forma de javali ou híbrida)",
+     "desc": "Se o alvo for um Humanoide, ele é submetido ao seguinte efeito. Teste de Resistência de Constituição: CD 12. Falha: o alvo fica amaldiçoado. Se o alvo amaldiçoado cair para 0 pontos de vida, em vez disso ele se torna um Homem-Javali sob o controle do Mestre e tem 10 pontos de vida. Sucesso: o alvo fica imune à maldição deste homem-javali por 24 horas."
+    },
+    {
+     "name": "Azagaia (apenas na forma humanoide ou híbrida)"
+    },
+    {
+     "name": "Presa (apenas na forma de javali ou híbrida)",
+     "desc": "Se o alvo for uma criatura Média ou menor e o homem-javali tiver se movido ⟦6+⟧ em linha reta na direção dele imediatamente antes do acerto, o alvo sofre 7 (2d6) de dano perfurante extra e fica Caído."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Mudança de forma",
+     "desc": "O homem-javali assume a forma de um híbrido Médio de javali e humanoide ou de um javali Pequeno, ou retorna à sua verdadeira forma humanoide. Suas estatísticas de jogo, exceto o tamanho, são as mesmas em cada forma. Qualquer equipamento que esteja vestindo ou carregando não é transformado."
+    }
+   ]
+  }
+ },
+ "220": {
+  "_en": "Wererat",
+  "_source_hash": "32f21817c4cc68f1fd9f2fa85d038c2aa628714214867573b02b948449d60138",
+  "names": {
+   "es": "Hombre rata",
+   "pt": "Homem-Rato"
+  },
+  "es": {
+   "tag": "Licántropo",
+   "langs": [
+    "Común (no puede hablar en forma de rata)"
+   ],
+   "gear": [
+    "Ballesta de mano"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El hombre rata hace dos ataques, usando Arañazo o Ballesta de mano en cualquier combinación. Puede reemplazar un ataque por un ataque de Mordisco."
+    },
+    {
+     "name": "Mordisco (solo en forma de rata o híbrida)",
+     "desc": "Si el objetivo es un Humanoide, sufre el siguiente efecto. Tirada de salvación de Constitución: CD 11. Fallo: el objetivo queda maldito. Si el objetivo maldito queda a 0 puntos de golpe, en su lugar se convierte en un Hombre rata bajo el control del DM y tiene 10 puntos de golpe. Éxito: el objetivo es inmune a la maldición de este hombre rata durante 24 horas."
+    },
+    {
+     "name": "Arañazo"
+    },
+    {
+     "name": "Ballesta de mano (solo en forma humanoide o híbrida)"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Cambiar de forma",
+     "desc": "El hombre rata adopta la forma de un híbrido Mediano de rata y humanoide o de una rata Pequeña, o recupera su verdadera forma humanoide. Sus estadísticas de juego, salvo el tamaño, son las mismas en cada forma. El equipo que lleve puesto o cargue no se transforma."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Licantropo",
+   "langs": [
+    "Comum (não fala na forma de rato)"
+   ],
+   "gear": [
+    "Besta de Mão"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O homem-rato faz dois ataques, usando Arranhão ou Besta de Mão em qualquer combinação. Ele pode substituir um ataque por um ataque de Mordida."
+    },
+    {
+     "name": "Mordida (apenas na forma de rato ou híbrida)",
+     "desc": "Se o alvo for um Humanoide, ele é submetido ao seguinte efeito. Teste de Resistência de Constituição: CD 11. Falha: o alvo fica amaldiçoado. Se o alvo amaldiçoado cair para 0 pontos de vida, em vez disso ele se torna um Homem-Rato sob o controle do Mestre e tem 10 pontos de vida. Sucesso: o alvo fica imune à maldição deste homem-rato por 24 horas."
+    },
+    {
+     "name": "Arranhão"
+    },
+    {
+     "name": "Besta de Mão (apenas na forma humanoide ou híbrida)"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Mudança de forma",
+     "desc": "O homem-rato assume a forma de um híbrido Médio de rato e humanoide ou de um rato Pequeno, ou retorna à sua verdadeira forma humanoide. Suas estatísticas de jogo, exceto o tamanho, são as mesmas em cada forma. Qualquer equipamento que esteja vestindo ou carregando não é transformado."
+    }
+   ]
+  }
+ },
+ "221": {
+  "_en": "Weretiger",
+  "_source_hash": "c3e05d4f23d37966e04a0c87faec937390a1994c94cc6ce46f4c08699ca01f34",
+  "names": {
+   "es": "Hombre tigre",
+   "pt": "Homem-Tigre"
+  },
+  "es": {
+   "tag": "Licántropo",
+   "speed_text": "⟦9⟧, ⟦12⟧ (solo en forma de tigre)",
+   "langs": [
+    "Común (no puede hablar en forma de tigre)"
+   ],
+   "gear": [
+    "Arco largo"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El hombre tigre hace dos ataques, usando Arañazo o Arco largo en cualquier combinación. Puede reemplazar un ataque por un ataque de Mordisco."
+    },
+    {
+     "name": "Mordisco (solo en forma de tigre o híbrida)",
+     "desc": "Si el objetivo es un Humanoide, sufre el siguiente efecto. Tirada de salvación de Constitución: CD 13. Fallo: el objetivo queda maldito. Si el objetivo maldito queda a 0 puntos de golpe, en su lugar se convierte en un Hombre tigre bajo el control del DM y tiene 10 puntos de golpe. Éxito: el objetivo es inmune a la maldición de este hombre tigre durante 24 horas."
+    },
+    {
+     "name": "Arañazo"
+    },
+    {
+     "name": "Arco largo (solo en forma humanoide o híbrida)"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Merodear (solo en forma de tigre o híbrida)",
+     "desc": "El hombre tigre se mueve hasta su velocidad sin provocar ataques de oportunidad. Al final de este movimiento, el hombre tigre puede realizar la acción de Esconderse."
+    },
+    {
+     "name": "Cambiar de forma",
+     "desc": "El hombre tigre adopta la forma de un híbrido Grande de tigre y humanoide o de un tigre Grande, o recupera su verdadera forma humanoide. Sus estadísticas de juego, salvo el tamaño, son las mismas en cada forma. El equipo que lleve puesto o cargue no se transforma."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Licantropo",
+   "speed_text": "⟦9⟧, ⟦12⟧ (apenas na forma de tigre)",
+   "langs": [
+    "Comum (não fala na forma de tigre)"
+   ],
+   "gear": [
+    "Arco Longo"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O homem-tigre faz dois ataques, usando Arranhão ou Arco Longo em qualquer combinação. Ele pode substituir um ataque por um ataque de Mordida."
+    },
+    {
+     "name": "Mordida (apenas na forma de tigre ou híbrida)",
+     "desc": "Se o alvo for um Humanoide, ele é submetido ao seguinte efeito. Teste de Resistência de Constituição: CD 13. Falha: o alvo fica amaldiçoado. Se o alvo amaldiçoado cair para 0 pontos de vida, em vez disso ele se torna um Homem-Tigre sob o controle do Mestre e tem 10 pontos de vida. Sucesso: o alvo fica imune à maldição deste homem-tigre por 24 horas."
+    },
+    {
+     "name": "Arranhão"
+    },
+    {
+     "name": "Arco Longo (apenas na forma humanoide ou híbrida)"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Espreitar (apenas na forma de tigre ou híbrida)",
+     "desc": "O homem-tigre se move até seu deslocamento sem provocar ataques de oportunidade. No fim desse movimento, o homem-tigre pode realizar a ação de Esconder."
+    },
+    {
+     "name": "Mudança de forma",
+     "desc": "O homem-tigre assume a forma de um híbrido Grande de tigre e humanoide ou de um tigre Grande, ou retorna à sua verdadeira forma humanoide. Suas estatísticas de jogo, exceto o tamanho, são as mesmas em cada forma. Qualquer equipamento que esteja vestindo ou carregando não é transformado."
+    }
+   ]
+  }
+ },
+ "222": {
+  "_en": "Werewolf",
+  "_source_hash": "4c6392239bf0d8550c5f865d805f5a083a0874cfff5d985f6262cda73c2569d9",
+  "names": {
+   "es": "Hombre lobo",
+   "pt": "Lobisomem"
+  },
+  "es": {
+   "tag": "Licántropo",
+   "speed_text": "⟦9⟧, ⟦12⟧ (solo en forma de lobo)",
+   "langs": [
+    "Común (no puede hablar en forma de lobo)"
+   ],
+   "gear": [
+    "Arco largo"
+   ],
+   "traits": [
+    {
+     "name": "Tácticas de manada",
+     "desc": "El hombre lobo tiene ventaja en una tirada de ataque contra una criatura si al menos uno de los aliados del hombre lobo está a ⟦1.5⟧ o menos de esa criatura y ese aliado no tiene la condición Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El hombre lobo hace dos ataques, usando Arañazo o Arco largo en cualquier combinación. Puede reemplazar un ataque por un ataque de Mordisco."
+    },
+    {
+     "name": "Mordisco (solo en forma de lobo o híbrida)",
+     "desc": "Si el objetivo es un Humanoide, sufre el siguiente efecto. Tirada de salvación de Constitución: CD 12. Fallo: el objetivo queda maldito. Si el objetivo maldito queda a 0 puntos de golpe, en su lugar se convierte en un Hombre lobo bajo el control del DM y tiene 10 puntos de golpe. Éxito: el objetivo es inmune a la maldición de este hombre lobo durante 24 horas."
+    },
+    {
+     "name": "Arañazo"
+    },
+    {
+     "name": "Arco largo (solo en forma humanoide o híbrida)"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Cambiar de forma",
+     "desc": "El hombre lobo adopta la forma de un híbrido Grande de lobo y humanoide o de un lobo Mediano, o recupera su verdadera forma humanoide. Sus estadísticas de juego, salvo el tamaño, son las mismas en cada forma. El equipo que lleve puesto o cargue no se transforma."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Licantropo",
+   "speed_text": "⟦9⟧, ⟦12⟧ (apenas na forma de lobo)",
+   "langs": [
+    "Comum (não fala na forma de lobo)"
+   ],
+   "gear": [
+    "Arco Longo"
+   ],
+   "traits": [
+    {
+     "name": "Táticas de matilha",
+     "desc": "O lobisomem tem vantagem em uma jogada de ataque contra uma criatura se pelo menos um dos aliados do lobisomem estiver a até ⟦1.5⟧ dessa criatura e esse aliado não tiver a condição Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O lobisomem faz dois ataques, usando Arranhão ou Arco Longo em qualquer combinação. Ele pode substituir um ataque por um ataque de Mordida."
+    },
+    {
+     "name": "Mordida (apenas na forma de lobo ou híbrida)",
+     "desc": "Se o alvo for um Humanoide, ele é submetido ao seguinte efeito. Teste de Resistência de Constituição: CD 12. Falha: o alvo fica amaldiçoado. Se o alvo amaldiçoado cair para 0 pontos de vida, em vez disso ele se torna um Lobisomem sob o controle do Mestre e tem 10 pontos de vida. Sucesso: o alvo fica imune à maldição deste lobisomem por 24 horas."
+    },
+    {
+     "name": "Arranhão"
+    },
+    {
+     "name": "Arco Longo (apenas na forma humanoide ou híbrida)"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Mudança de forma",
+     "desc": "O lobisomem assume a forma de um híbrido Grande de lobo e humanoide ou de um lobo Médio, ou retorna à sua verdadeira forma humanoide. Suas estatísticas de jogo, exceto o tamanho, são as mesmas em cada forma. Qualquer equipamento que esteja vestindo ou carregando não é transformado."
+    }
+   ]
+  }
+ },
+ "223": {
+  "_en": "White Dragon Wyrmling",
+  "_source_hash": "3a487eedb5c91b443479fda88b5361243640a2c4a5298f2c3d25f90ea085034e",
+  "names": {
+   "es": "Cría de dragón blanco",
+   "pt": "Filhote de Dragão Branco"
+  },
+  "es": {
+   "tag": "Cromático",
+   "langs": [
+    "Dracónico"
+   ],
+   "traits": [
+    {
+     "name": "Caminar sobre el hielo",
+     "desc": "El dragón puede desplazarse por superficies heladas y treparlas sin necesidad de hacer una prueba de atributo. Además, el terreno difícil compuesto de hielo o nieve no le cuesta movimiento adicional."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace dos ataques de Desgarrar."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de frío (Recarga 5–6)",
+     "reach": "cada criatura en un cono de ⟦4.5⟧"
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Cromático",
+   "langs": [
+    "Dracônico"
+   ],
+   "traits": [
+    {
+     "name": "Caminhar no gelo",
+     "desc": "O dragão pode se deslocar por superfícies congeladas e escalá-las sem precisar fazer um teste de atributo. Além disso, terreno difícil composto de gelo ou neve não lhe custa movimento extra."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz dois ataques de Dilacerar."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro de frio (Recarga 5–6)",
+     "reach": "cada criatura em um cone de ⟦4.5⟧"
+    }
+   ]
+  }
+ },
+ "224": {
+  "_en": "Young White Dragon",
+  "_source_hash": "97e32f0126bb5376f1e9a8fce7651f7313d2243a028274748a967698f82a9c78",
+  "names": {
+   "es": "Dragón blanco joven",
+   "pt": "Dragão Branco Jovem"
+  },
+  "es": {
+   "tag": "Cromático",
+   "langs": [
+    "Común, dracónico"
+   ],
+   "traits": [
+    {
+     "name": "Caminar sobre el hielo",
+     "desc": "El dragón puede desplazarse por superficies heladas y treparlas sin necesidad de hacer una prueba de atributo. Además, el terreno difícil compuesto de hielo o nieve no le cuesta movimiento adicional."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace tres ataques de Desgarrar."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de frío (Recarga 5–6)",
+     "reach": "cada criatura en un cono de ⟦9⟧"
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Cromático",
+   "langs": [
+    "Comum, Dracônico"
+   ],
+   "traits": [
+    {
+     "name": "Caminhar no gelo",
+     "desc": "O dragão pode se deslocar por superfícies congeladas e escalá-las sem precisar fazer um teste de atributo. Além disso, terreno difícil composto de gelo ou neve não lhe custa movimento extra."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz três ataques de Dilacerar."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro de frio (Recarga 5–6)",
+     "reach": "cada criatura em um cone de ⟦9⟧"
+    }
+   ]
+  }
+ },
+ "225": {
+  "_en": "Adult White Dragon",
+  "_source_hash": "eefdd4ff410be9baccaa543e7a308b57ca2d563a6d48fd753a9bf7d1a98b91b5",
+  "names": {
+   "es": "Dragón blanco adulto",
+   "pt": "Dragão Branco Adulto"
+  },
+  "es": {
+   "tag": "Cromático",
+   "langs": [
+    "Común, dracónico"
+   ],
+   "traits": [
+    {
+     "name": "Caminar sobre el hielo",
+     "desc": "El dragón puede desplazarse por superficies heladas y treparlas sin necesidad de hacer una prueba de atributo. Además, el terreno difícil compuesto de hielo o nieve no le cuesta movimiento adicional."
+    },
+    {
+     "name": "Resistencia legendaria (3/día, o 4/día en su guarida)",
+     "desc": "Si el dragón falla una tirada de salvación, puede elegir superarla en su lugar."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace tres ataques de Desgarrar."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de frío (Recarga 5–6)",
+     "reach": "cada criatura en un cono de ⟦18⟧"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de acciones legendarias: 3 (4 en su guarida)",
+     "desc": "Inmediatamente después del turno de otra criatura, el dragón puede gastar un uso para realizar una de las siguientes acciones. El dragón recupera todos los usos gastados al comienzo de cada uno de sus turnos."
+    },
+    {
+     "name": "Estallido gélido",
+     "desc": "Tirada de salvación de Constitución: CD 14, cada criatura en una esfera de ⟦9⟧ de radio centrada en un punto que el dragón pueda ver a ⟦36⟧ o menos. Fallo: 7 (2d6) de daño de frío, y la velocidad del objetivo es 0 hasta el final del siguiente turno del objetivo. Fallo o éxito: el dragón no puede volver a realizar esta acción hasta el comienzo de su siguiente turno."
+    },
+    {
+     "name": "Presencia aterradora",
+     "desc": "El dragón lanza Terror, sin necesitar componentes materiales y usando Carisma como aptitud mágica (CD de salvación de conjuros 14). El dragón no puede volver a realizar esta acción hasta el comienzo de su siguiente turno."
+    },
+    {
+     "name": "Abalanzarse",
+     "desc": "El dragón se mueve hasta la mitad de su velocidad y hace un ataque de Desgarrar."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Cromático",
+   "langs": [
+    "Comum, Dracônico"
+   ],
+   "traits": [
+    {
+     "name": "Caminhar no gelo",
+     "desc": "O dragão pode se deslocar por superfícies congeladas e escalá-las sem precisar fazer um teste de atributo. Além disso, terreno difícil composto de gelo ou neve não lhe custa movimento extra."
+    },
+    {
+     "name": "Resistência lendária (3/dia, ou 4/dia no covil)",
+     "desc": "Se o dragão falhar em um teste de resistência, ele pode escolher ser bem-sucedido em vez disso."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz três ataques de Dilacerar."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro de frio (Recarga 5–6)",
+     "reach": "cada criatura em um cone de ⟦18⟧"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de ações lendárias: 3 (4 no covil)",
+     "desc": "Imediatamente após o turno de outra criatura, o dragão pode gastar um uso para realizar uma das ações a seguir. O dragão recupera todos os usos gastos no início de cada um de seus turnos."
+    },
+    {
+     "name": "Explosão congelante",
+     "desc": "Teste de Resistência de Constituição: CD 14, cada criatura em uma esfera de ⟦9⟧ de raio centrada em um ponto que o dragão possa ver a até ⟦36⟧. Falha: 7 (2d6) de dano de frio, e o deslocamento do alvo é 0 até o fim do próximo turno do alvo. Falha ou Sucesso: o dragão não pode realizar esta ação novamente até o início do próximo turno dele."
+    },
+    {
+     "name": "Presença aterradora",
+     "desc": "O dragão conjura Medo, sem precisar de componentes materiais e usando Carisma como atributo de conjuração (CD de resistência de magia 14). O dragão não pode realizar esta ação novamente até o início do próximo turno dele."
+    },
+    {
+     "name": "Bote",
+     "desc": "O dragão se move até metade do seu deslocamento e faz um ataque de Dilacerar."
+    }
+   ]
+  }
+ },
+ "226": {
+  "_en": "Ancient White Dragon",
+  "_source_hash": "5d76a8c56f749fe4b59ba1a9f5631b15ab24924d030f8d4e5a78ca42b3c4dc76",
+  "names": {
+   "es": "Dragón blanco anciano",
+   "pt": "Dragão Branco Ancião"
+  },
+  "es": {
+   "tag": "Cromático",
+   "langs": [
+    "Común, dracónico"
+   ],
+   "traits": [
+    {
+     "name": "Caminar sobre el hielo",
+     "desc": "El dragón puede desplazarse por superficies heladas y treparlas sin necesidad de hacer una prueba de atributo. Además, el terreno difícil compuesto de hielo o nieve no le cuesta movimiento adicional."
+    },
+    {
+     "name": "Resistencia legendaria (4/día, o 5/día en su guarida)",
+     "desc": "Si el dragón falla una tirada de salvación, puede elegir superarla en su lugar."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace tres ataques de Desgarrar."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de frío (Recarga 5–6)",
+     "reach": "cada criatura en un cono de ⟦27⟧"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de acciones legendarias: 3 (4 en su guarida)",
+     "desc": "Inmediatamente después del turno de otra criatura, el dragón puede gastar un uso para realizar una de las siguientes acciones. El dragón recupera todos los usos gastados al comienzo de cada uno de sus turnos."
+    },
+    {
+     "name": "Estallido gélido",
+     "desc": "Tirada de salvación de Constitución: CD 20, cada criatura en una esfera de ⟦9⟧ de radio centrada en un punto que el dragón pueda ver a ⟦36⟧ o menos. Fallo: 14 (4d6) de daño de frío, y la velocidad del objetivo es 0 hasta el final del siguiente turno del objetivo. Fallo o éxito: el dragón no puede volver a realizar esta acción hasta el comienzo de su siguiente turno."
+    },
+    {
+     "name": "Presencia aterradora",
+     "desc": "El dragón lanza Terror, sin necesitar componentes materiales y usando Carisma como aptitud mágica (CD de salvación de conjuros 18). El dragón no puede volver a realizar esta acción hasta el comienzo de su siguiente turno."
+    },
+    {
+     "name": "Abalanzarse",
+     "desc": "El dragón se mueve hasta la mitad de su velocidad y hace un ataque de Desgarrar."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Cromático",
+   "langs": [
+    "Comum, Dracônico"
+   ],
+   "traits": [
+    {
+     "name": "Caminhar no gelo",
+     "desc": "O dragão pode se deslocar por superfícies congeladas e escalá-las sem precisar fazer um teste de atributo. Além disso, terreno difícil composto de gelo ou neve não lhe custa movimento extra."
+    },
+    {
+     "name": "Resistência lendária (4/dia, ou 5/dia no covil)",
+     "desc": "Se o dragão falhar em um teste de resistência, ele pode escolher ser bem-sucedido em vez disso."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz três ataques de Dilacerar."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro de frio (Recarga 5–6)",
+     "reach": "cada criatura em um cone de ⟦27⟧"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de ações lendárias: 3 (4 no covil)",
+     "desc": "Imediatamente após o turno de outra criatura, o dragão pode gastar um uso para realizar uma das ações a seguir. O dragão recupera todos os usos gastos no início de cada um de seus turnos."
+    },
+    {
+     "name": "Explosão congelante",
+     "desc": "Teste de Resistência de Constituição: CD 20, cada criatura em uma esfera de ⟦9⟧ de raio centrada em um ponto que o dragão possa ver a até ⟦36⟧. Falha: 14 (4d6) de dano de frio, e o deslocamento do alvo é 0 até o fim do próximo turno do alvo. Falha ou Sucesso: o dragão não pode realizar esta ação novamente até o início do próximo turno dele."
+    },
+    {
+     "name": "Presença aterradora",
+     "desc": "O dragão conjura Medo, sem precisar de componentes materiais e usando Carisma como atributo de conjuração (CD de resistência de magia 18). O dragão não pode realizar esta ação novamente até o início do próximo turno dele."
+    },
+    {
+     "name": "Bote",
+     "desc": "O dragão se move até metade do seu deslocamento e faz um ataque de Dilacerar."
+    }
+   ]
+  }
+ },
+ "227": {
+  "_en": "Wight",
+  "_source_hash": "aa1c6bed643f0ca5be61e03a041db4660aa1085bd63b3a2181789405c5528036",
+  "names": {
+   "es": "Tumulario",
+   "pt": "Tumulário"
+  },
+  "es": {
+   "langs": [
+    "Común y otro idioma"
+   ],
+   "gear": [
+    "Armadura de cuero tachonado"
+   ],
+   "traits": [
+    {
+     "name": "Sensibilidad a la luz del sol",
+     "desc": "Mientras está bajo la luz del sol, el tumulario tiene desventaja en las pruebas de atributo y en las tiradas de ataque."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El tumulario hace dos ataques, usando Espada necrótica o Arco necrótico en cualquier combinación. Puede reemplazar un ataque por un uso de Drenar vida."
+    },
+    {
+     "name": "Espada necrótica"
+    },
+    {
+     "name": "Arco necrótico"
+    },
+    {
+     "name": "Drenar vida",
+     "reach": "una criatura a ⟦1.5⟧ o menos",
+     "desc": "Fallo: 6 (1d8 + 2) de daño necrótico, y el máximo de puntos de golpe del objetivo se reduce en una cantidad igual al daño recibido.\nUn Humanoide al que mate este ataque se alza 24 horas después como un Zombi bajo el control del tumulario, salvo que el Humanoide vuelva a la vida o su cuerpo sea destruido. El tumulario no puede tener más de doce zombis bajo su control a la vez."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum e mais um idioma"
+   ],
+   "gear": [
+    "Armadura de Couro Batido"
+   ],
+   "traits": [
+    {
+     "name": "Sensibilidade à luz solar",
+     "desc": "Enquanto estiver sob a luz solar, o tumulário tem desvantagem em testes de atributo e jogadas de ataque."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O tumulário faz dois ataques, usando Espada necrótica ou Arco necrótico em qualquer combinação. Ele pode substituir um ataque por um uso de Drenar vida."
+    },
+    {
+     "name": "Espada necrótica"
+    },
+    {
+     "name": "Arco necrótico"
+    },
+    {
+     "name": "Drenar vida",
+     "reach": "uma criatura a até ⟦1.5⟧",
+     "desc": "Falha: 6 (1d8 + 2) de dano necrótico, e o máximo de pontos de vida do alvo diminui em uma quantidade igual ao dano sofrido.\nUm Humanoide morto por este ataque se ergue 24 horas depois como um Zumbi sob o controle do tumulário, a menos que o Humanoide seja trazido de volta à vida ou seu corpo seja destruído. O tumulário não pode ter mais de doze zumbis sob seu controle ao mesmo tempo."
+    }
+   ]
+  }
+ },
+ "228": {
+  "_en": "Will-o’-Wisp",
+  "_source_hash": "6cca018ddbd0ad07f49bc2dbd45437a1d3efeb43f384c6deeb10ff36799abfbb",
+  "names": {
+   "es": "Fuego fatuo",
+   "pt": "Fogo-Fátuo"
+  },
+  "es": {
+   "langs": [
+    "Común y otro idioma"
+   ],
+   "traits": [
+    {
+     "name": "Efímero",
+     "desc": "El fuego fatuo no puede llevar puesto ni cargar nada."
+    },
+    {
+     "name": "Iluminación",
+     "desc": "El fuego fatuo emite luz brillante en un radio de ⟦6⟧ y luz tenue en ⟦6⟧ adicionales."
+    },
+    {
+     "name": "Movimiento incorpóreo",
+     "desc": "El fuego fatuo puede moverse a través de otras criaturas y objetos como si fueran terreno difícil. Recibe 5 (1d10) de daño de fuerza si termina su turno dentro de un objeto."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Descarga"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Consumir vida",
+     "desc": "Tirada de salvación de Constitución: CD 10, una criatura viva que el fuego fatuo pueda ver a ⟦1.5⟧ o menos y que tenga 0 puntos de golpe. Fallo: el objetivo muere y el fuego fatuo recupera 10 (3d6) puntos de golpe."
+    },
+    {
+     "name": "Desvanecerse",
+     "desc": "El fuego fatuo y su luz tienen la condición Invisible hasta que termine la Concentración del fuego fatuo en este efecto, que termina antes de tiempo inmediatamente después de que el fuego fatuo haga una tirada de ataque o use Consumir vida."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum e mais um idioma"
+   ],
+   "traits": [
+    {
+     "name": "Efêmero",
+     "desc": "O fogo-fátuo não pode vestir nem carregar nada."
+    },
+    {
+     "name": "Iluminação",
+     "desc": "O fogo-fátuo emite luz plena em um raio de ⟦6⟧ e penumbra por mais ⟦6⟧."
+    },
+    {
+     "name": "Movimento incorpóreo",
+     "desc": "O fogo-fátuo pode se mover através de outras criaturas e objetos como se fossem terreno difícil. Ele sofre 5 (1d10) de dano de energia se terminar o turno dentro de um objeto."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Choque"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Consumir vida",
+     "desc": "Teste de Resistência de Constituição: CD 10, uma criatura viva que o fogo-fátuo possa ver a até ⟦1.5⟧ e que tenha 0 pontos de vida. Falha: o alvo morre e o fogo-fátuo recupera 10 (3d6) pontos de vida."
+    },
+    {
+     "name": "Desaparecer",
+     "desc": "O fogo-fátuo e sua luz têm a condição Invisível até que a Concentração do fogo-fátuo neste efeito termine, o que acontece antes do tempo imediatamente após o fogo-fátuo fazer uma jogada de ataque ou usar Consumir vida."
+    }
+   ]
+  }
+ },
+ "229": {
+  "_en": "Winter Wolf",
+  "_source_hash": "c3b51b36b5ec6bfa4c88c2a3eef92e365fd3162d036d61398064ee52ff0aae66",
+  "names": {
+   "es": "Lobo invernal",
+   "pt": "Lobo Invernal"
+  },
+  "es": {
+   "langs": [
+    "Común, gigante"
+   ],
+   "traits": [
+    {
+     "name": "Tácticas de manada",
+     "desc": "El lobo tiene ventaja en una tirada de ataque contra una criatura si al menos uno de los aliados del lobo está a ⟦1.5⟧ o menos de esa criatura y ese aliado no tiene la condición Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": "Si el objetivo es una criatura Grande o más pequeña, queda Derribado."
+    },
+    {
+     "name": "Aliento de frío (Recarga 5–6)",
+     "reach": "cada criatura en un cono de ⟦4.5⟧"
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum, Gigante"
+   ],
+   "traits": [
+    {
+     "name": "Táticas de matilha",
+     "desc": "O lobo tem vantagem em uma jogada de ataque contra uma criatura se pelo menos um dos aliados do lobo estiver a até ⟦1.5⟧ dessa criatura e esse aliado não tiver a condição Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": "Se o alvo for uma criatura Grande ou menor, ele fica Caído."
+    },
+    {
+     "name": "Sopro de frio (Recarga 5–6)",
+     "reach": "cada criatura em um cone de ⟦4.5⟧"
+    }
+   ]
+  }
+ },
+ "230": {
+  "_en": "Worg",
+  "_source_hash": "07aac8e6bb4eb884b68ed702096c517340c1fb252975246b492a80f4319fe56e",
+  "names": {
+   "es": "Huargo",
+   "pt": "Worg"
+  },
+  "es": {
+   "langs": [
+    "Goblin, huargo"
+   ],
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": ", y la siguiente tirada de ataque que se haga contra el objetivo antes del comienzo del siguiente turno del huargo tiene ventaja."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Goblin, Worg"
+   ],
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": ", e a próxima jogada de ataque feita contra o alvo antes do início do próximo turno do worg tem vantagem."
+    }
+   ]
+  }
+ },
+ "231": {
+  "_en": "Wraith",
+  "_source_hash": "bf848fc954effe1df2ac2f79605661a784ed0750738d9f745f4486e044ec5128",
+  "names": {
+   "es": "Aparición",
+   "pt": "Aparição"
+  },
+  "es": {
+   "langs": [
+    "Común y otros dos idiomas"
+   ],
+   "traits": [
+    {
+     "name": "Movimiento incorpóreo",
+     "desc": "La aparición puede moverse a través de otras criaturas y objetos como si fueran terreno difícil. Recibe 5 (1d10) de daño de fuerza si termina su turno dentro de un objeto."
+    },
+    {
+     "name": "Sensibilidad a la luz del sol",
+     "desc": "Mientras está bajo la luz del sol, la aparición tiene desventaja en las pruebas de atributo y en las tiradas de ataque."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Drenar vida",
+     "desc": "Si el objetivo es una criatura, su máximo de puntos de golpe se reduce en una cantidad igual al daño recibido."
+    },
+    {
+     "name": "Crear espectro",
+     "desc": "La aparición elige como objetivo un cadáver de Humanoide a ⟦3⟧ o menos de ella que no lleve muerto más de 1 minuto. El espíritu del objetivo se alza como un Espectro en el espacio de su cadáver o en el espacio desocupado más cercano. El espectro queda bajo el control de la aparición. La aparición no puede tener más de siete espectros bajo su control a la vez."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum e mais dois idiomas"
+   ],
+   "traits": [
+    {
+     "name": "Movimento incorpóreo",
+     "desc": "A aparição pode se mover através de outras criaturas e objetos como se fossem terreno difícil. Ela sofre 5 (1d10) de dano de energia se terminar o turno dentro de um objeto."
+    },
+    {
+     "name": "Sensibilidade à luz solar",
+     "desc": "Enquanto estiver sob a luz solar, a aparição tem desvantagem em testes de atributo e jogadas de ataque."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Drenar vida",
+     "desc": "Se o alvo for uma criatura, seu máximo de pontos de vida diminui em uma quantidade igual ao dano sofrido."
+    },
+    {
+     "name": "Criar espectro",
+     "desc": "A aparição escolhe como alvo um cadáver de Humanoide a até ⟦3⟧ de si mesma que esteja morto há no máximo 1 minuto. O espírito do alvo se ergue como um Espectro no espaço do cadáver ou no espaço desocupado mais próximo. O espectro fica sob o controle da aparição. A aparição não pode ter mais de sete espectros sob seu controle ao mesmo tempo."
+    }
+   ]
+  }
+ },
+ "232": {
+  "_en": "Wyvern",
+  "_source_hash": "eae7071d239379c6b977116ecfe473bdc1ddb7a89ee5a99c3b3799c979795a31",
+  "names": {
+   "es": "Guiverno",
+   "pt": "Serpe"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El guiverno hace un ataque de Mordisco y un ataque de Aguijón."
+    },
+    {
+     "name": "Mordisco"
+    },
+    {
+     "name": "Aguijón",
+     "desc": ", y el objetivo queda Envenenado hasta el comienzo del siguiente turno del guiverno."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "A serpe faz um ataque de Mordida e um ataque de Ferrão."
+    },
+    {
+     "name": "Mordida"
+    },
+    {
+     "name": "Ferrão",
+     "desc": ", e o alvo fica Envenenado até o início do próximo turno da serpe."
+    }
+   ]
+  }
+ },
+ "233": {
+  "_en": "Xorn",
+  "_source_hash": "d3513b33720b7fdb67380c518466bc9ff5b32b768e9f9b5f3c3e4415adba7c88",
+  "names": {
+   "es": "Xorn",
+   "pt": "Xorn"
+  },
+  "es": {
+   "langs": [
+    "Primordial (terrano)"
+   ],
+   "traits": [
+    {
+     "name": "Deslizarse por la tierra",
+     "desc": "El xorn puede excavar a través de tierra y piedra no mágicas y sin trabajar. Mientras lo hace, el xorn no altera el material a través del cual se mueve."
+    },
+    {
+     "name": "Sentir tesoros",
+     "desc": "El xorn puede localizar con precisión metales y piedras preciosos a ⟦18⟧ o menos de él."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El xorn hace un ataque de Mordisco y tres ataques de Garra."
+    },
+    {
+     "name": "Mordisco"
+    },
+    {
+     "name": "Garra"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Carga",
+     "desc": "El xorn se mueve hasta su velocidad o su velocidad de excavar en línea recta hacia un enemigo que pueda percibir."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Primordial (Terrano)"
+   ],
+   "traits": [
+    {
+     "name": "Deslizar pela terra",
+     "desc": "O xorn pode escavar através de terra e pedra não mágicas e não trabalhadas. Enquanto faz isso, o xorn não perturba o material pelo qual se move."
+    },
+    {
+     "name": "Sentir tesouros",
+     "desc": "O xorn pode identificar a localização exata de metais e pedras preciosos a até ⟦18⟧ de si mesmo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O xorn faz um ataque de Mordida e três ataques de Garra."
+    },
+    {
+     "name": "Mordida"
+    },
+    {
+     "name": "Garra"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Carga",
+     "desc": "O xorn se move até seu deslocamento ou seu deslocamento de escavação em linha reta na direção de um inimigo que consiga perceber."
+    }
+   ]
+  }
+ },
+ "234": {
+  "_en": "Zombie",
+  "_source_hash": "8b67b12f510b8118a3e8124163d9110ac80701a98d009102fc594805e7dffb9b",
+  "names": {
+   "es": "Zombi",
+   "pt": "Zumbi"
+  },
+  "es": {
+   "langs": [
+    "Entiende común y otro idioma, pero no puede hablar"
+   ],
+   "traits": [
+    {
+     "name": "Fortaleza de muerto viviente",
+     "desc": "Si el daño reduce al zombi a 0 puntos de golpe, este hace una tirada de salvación de Constitución (CD 5 más el daño recibido), salvo que el daño sea radiante o provenga de un golpe crítico. Si la supera, el zombi queda a 1 punto de golpe en su lugar."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Golpe"
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Entende Comum e mais um idioma, mas não consegue falar"
+   ],
+   "traits": [
+    {
+     "name": "Fortitude de morto-vivo",
+     "desc": "Se um dano reduzir o zumbi a 0 pontos de vida, ele faz um teste de resistência de Constituição (CD 5 mais o dano sofrido), a menos que o dano seja radiante ou de um acerto crítico. Se for bem-sucedido, o zumbi fica com 1 ponto de vida em vez disso."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Pancada"
+    }
+   ]
+  }
+ },
+ "235": {
+  "_en": "Ogre Zombie",
+  "_source_hash": "b94e24b13426bd9a090c17737923b7baaa3488e01f4554cc0ee1c89cc1e2a2ab",
+  "names": {
+   "es": "Ogro zombi",
+   "pt": "Zumbi Ogro"
+  },
+  "es": {
+   "langs": [
+    "Entiende común y gigante, pero no puede hablar"
+   ],
+   "traits": [
+    {
+     "name": "Fortaleza de muerto viviente",
+     "desc": "Si el daño reduce al zombi a 0 puntos de golpe, este hace una tirada de salvación de Constitución (CD 5 más el daño recibido), salvo que el daño sea radiante o provenga de un golpe crítico. Si la supera, el zombi queda a 1 punto de golpe en su lugar."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Golpe"
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Entende Comum e Gigante, mas não consegue falar"
+   ],
+   "traits": [
+    {
+     "name": "Fortitude de morto-vivo",
+     "desc": "Se um dano reduzir o zumbi a 0 pontos de vida, ele faz um teste de resistência de Constituição (CD 5 mais o dano sofrido), a menos que o dano seja radiante ou de um acerto crítico. Se for bem-sucedido, o zumbi fica com 1 ponto de vida em vez disso."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Pancada"
+    }
+   ]
+  }
+ },
+ "236": {
+  "_en": "Allosaurus",
+  "_source_hash": "1277481eafdace1c8ac7a6dc77356ad5c1d5ce025bb2083f252581afc787c636",
+  "names": {
+   "es": "Alosaurio",
+   "pt": "Alossauro"
+  },
+  "es": {
+   "tag": "Dinosaurio",
+   "actions": [
+    {
+     "name": "Mordisco"
+    },
+    {
+     "name": "Garras",
+     "desc": "Si el objetivo es una criatura Grande o más pequeña y el alosaurio se movió ⟦9+⟧ en línea recta hacia él inmediatamente antes del impacto, el objetivo queda Derribado, y el alosaurio puede hacer un ataque de Mordisco contra él."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Dinossauro",
+   "actions": [
+    {
+     "name": "Mordida"
+    },
+    {
+     "name": "Garras",
+     "desc": "Se o alvo for uma criatura Grande ou menor e o alossauro tiver se movido ⟦9+⟧ em linha reta na direção dele imediatamente antes do acerto, o alvo fica Caído, e o alossauro pode fazer um ataque de Mordida contra ele."
+    }
+   ]
+  }
+ },
+ "237": {
+  "_en": "Ankylosaurus",
+  "_source_hash": "cface793da01181183f9e91d981b98140d06a4154e966cbf3012820bdf922a73",
+  "names": {
+   "es": "Anquilosaurio",
+   "pt": "Anquilossauro"
+  },
+  "es": {
+   "tag": "Dinosaurio",
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El anquilosaurio hace dos ataques de Cola."
+    },
+    {
+     "name": "Cola",
+     "desc": "Si el objetivo es una criatura Enorme o más pequeña, queda Derribado."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Dinossauro",
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O anquilossauro faz dois ataques de Cauda."
+    },
+    {
+     "name": "Cauda",
+     "desc": "Se o alvo for uma criatura Enorme ou menor, ele fica Caído."
+    }
+   ]
+  }
+ },
+ "238": {
+  "_en": "Ape",
+  "_source_hash": "bdb9feba1732e277fcf40d32db06e5896613311447bd2adf123601b257ba15b1",
+  "names": {
+   "es": "Simio",
+   "pt": "Símio"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El simio hace dos ataques de Puño."
+    },
+    {
+     "name": "Puño"
+    },
+    {
+     "name": "Roca (Recarga 6)"
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O símio faz dois ataques de Punho."
+    },
+    {
+     "name": "Punho"
+    },
+    {
+     "name": "Pedra (Recarga 6)"
+    }
+   ]
+  }
+ },
+ "239": {
+  "_en": "Archelon",
+  "_source_hash": "3178635a3026e26e560678d30390ace0b7cacb2925a76ae868215afb8519e8cc",
+  "names": {
+   "es": "Arquelón",
+   "pt": "Arquelon"
+  },
+  "es": {
+   "tag": "Dinosaurio",
+   "traits": [
+    {
+     "name": "Anfibio",
+     "desc": "El arquelón puede respirar aire y agua."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El arquelón hace dos ataques de Mordisco. Mordisco. Ataque cuerpo a cuerpo: +6, alcance ⟦1.5⟧. Impacto: 14 (3d6 + 4) de daño perforante."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Dinossauro",
+   "traits": [
+    {
+     "name": "Anfíbio",
+     "desc": "O arquelon pode respirar ar e água."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O arquelon faz dois ataques de Mordida. Mordida. Ataque corpo a corpo: +6, alcance ⟦1.5⟧. Acerto: 14 (3d6 + 4) de dano perfurante."
+    }
+   ]
+  }
+ },
+ "240": {
+  "_en": "Baboon",
+  "_source_hash": "6962715cd009bc1276e407591a3eb0993af59849d589fdde4f2c8405f444c52d",
+  "names": {
+   "es": "Babuino",
+   "pt": "Babuíno"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Tácticas de manada",
+     "desc": "El babuino tiene ventaja en una tirada de ataque contra una criatura si al menos uno de los aliados del babuino está a ⟦1.5⟧ o menos de esa criatura y ese aliado no tiene la condición Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco"
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Táticas de matilha",
+     "desc": "O babuíno tem vantagem em uma jogada de ataque contra uma criatura se pelo menos um dos aliados do babuíno estiver a até ⟦1.5⟧ dessa criatura e esse aliado não tiver a condição Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida"
+    }
+   ]
+  }
+ },
+ "241": {
+  "_en": "Badger",
+  "_source_hash": "6c0e07c63329b2a3bf04286994f9ece170287860b67bd64ce7f5e864e828ef44",
+  "names": {
+   "es": "Tejón",
+   "pt": "Texugo"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": "Ataque cuerpo a cuerpo: +2, alcance ⟦1.5⟧. Impacto: 1 de daño perforante."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": "Ataque corpo a corpo: +2, alcance ⟦1.5⟧. Acerto: 1 de dano perfurante."
+    }
+   ]
+  }
+ },
+ "242": {
+  "_en": "Bat",
+  "_source_hash": "7c217a2d6accc2487f0f172316247a8b2db45dc6106d9b20ea60062b79c28d9c",
+  "names": {
+   "es": "Murciélago",
+   "pt": "Morcego"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": "Ataque cuerpo a cuerpo: +4, alcance ⟦1.5⟧. Impacto: 1 de daño perforante."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": "Ataque corpo a corpo: +4, alcance ⟦1.5⟧. Acerto: 1 de dano perfurante."
+    }
+   ]
+  }
+ },
+ "243": {
+  "_en": "Black Bear",
+  "_source_hash": "04a02812bb87f4288f0d96cd23872bb5c641fd0e3418d025a7125c4930044406",
+  "names": {
+   "es": "Oso negro",
+   "pt": "Urso-Negro"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El oso hace dos ataques de Desgarrar."
+    },
+    {
+     "name": "Desgarrar"
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O urso faz dois ataques de Dilacerar."
+    },
+    {
+     "name": "Dilacerar"
+    }
+   ]
+  }
+ },
+ "244": {
+  "_en": "Blood Hawk",
+  "_source_hash": "234d1d740cfa4114d4ec5bf465087fac147057954fef773615432f7c6a0b92ef",
+  "names": {
+   "es": "Halcón sangriento",
+   "pt": "Falcão Sangrento"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Tácticas de manada",
+     "desc": "El halcón tiene ventaja en una tirada de ataque contra una criatura si al menos uno de los aliados del halcón está a ⟦1.5⟧ o menos de esa criatura y ese aliado no tiene la condición Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Pico",
+     "desc": ", o 6 (1d8 + 2) de daño perforante si el objetivo está Ensangrentado."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Táticas de matilha",
+     "desc": "O falcão tem vantagem em uma jogada de ataque contra uma criatura se pelo menos um dos aliados do falcão estiver a até ⟦1.5⟧ dessa criatura e esse aliado não tiver a condição Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bico",
+     "desc": ", ou 6 (1d8 + 2) de dano perfurante se o alvo estiver Sangrando."
+    }
+   ]
+  }
+ },
+ "245": {
+  "_en": "Boar",
+  "_source_hash": "6c512dce5fb6c8272c91e9bf2d3872e499480e792a5e3514174810e792580d9e",
+  "names": {
+   "es": "Jabalí",
+   "pt": "Javali"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Furia ensangrentada",
+     "desc": "Mientras está Ensangrentado, el jabalí tiene ventaja en las tiradas de ataque."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Cornada",
+     "desc": "Si el objetivo es una criatura Mediana o más pequeña y el jabalí se movió ⟦6+⟧ en línea recta hacia él inmediatamente antes del impacto, el objetivo recibe 3 (1d6) de daño perforante adicional y queda Derribado."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Fúria sangrenta",
+     "desc": "Enquanto estiver Sangrando, o javali tem vantagem em jogadas de ataque."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Chifrada",
+     "desc": "Se o alvo for uma criatura Média ou menor e o javali tiver se movido ⟦6+⟧ em linha reta na direção dele imediatamente antes do acerto, o alvo sofre 3 (1d6) de dano perfurante extra e fica Caído."
+    }
+   ]
+  }
+ },
+ "246": {
+  "_en": "Brown Bear",
+  "_source_hash": "62d41c0bac5f2d4546dee187c3c5486d20ed491cecd1a36cdfc949a6ba23b4dd",
+  "names": {
+   "es": "Oso pardo",
+   "pt": "Urso-Pardo"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El oso hace un ataque de Mordisco y un ataque de Garra."
+    },
+    {
+     "name": "Mordisco"
+    },
+    {
+     "name": "Garra",
+     "desc": "Si el objetivo es una criatura Grande o más pequeña, queda Derribado."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O urso faz um ataque de Mordida e um ataque de Garra."
+    },
+    {
+     "name": "Mordida"
+    },
+    {
+     "name": "Garra",
+     "desc": "Se o alvo for uma criatura Grande ou menor, ele fica Caído."
+    }
+   ]
+  }
+ },
+ "247": {
+  "_en": "Camel",
+  "_source_hash": "4f856db866cc3c691ae7755b05b4c120713a51b7b2679b61c4599434414034df",
+  "names": {
+   "es": "Camello",
+   "pt": "Camelo"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Mordisco"
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Mordida"
+    }
+   ]
+  }
+ },
+ "248": {
+  "_en": "Cat",
+  "_source_hash": "9b14570ac9058a60d373dad9911d74eb1658270c2bea526f4c256e0d8a869b88",
+  "names": {
+   "es": "Gato",
+   "pt": "Gato"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Saltador",
+     "desc": "La distancia de salto del gato se determina con su Destreza en lugar de con su Fuerza."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Arañazo",
+     "desc": "Ataque cuerpo a cuerpo: +4, alcance ⟦1.5⟧. Impacto: 1 de daño cortante."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Saltador",
+     "desc": "A distância de salto do gato é determinada pela sua Destreza em vez da sua Força."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Arranhão",
+     "desc": "Ataque corpo a corpo: +4, alcance ⟦1.5⟧. Acerto: 1 de dano cortante."
+    }
+   ]
+  }
+ },
+ "249": {
+  "_en": "Constrictor Snake",
+  "_source_hash": "70d88560d32922c5c43daacb1aac3b58e0f351d50570869ff94cd006c2c06cbc",
+  "names": {
+   "es": "Serpiente constrictora",
+   "pt": "Serpente Constritora"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Mordisco"
+    },
+    {
+     "name": "Constreñir",
+     "reach": "una criatura Mediana o más pequeña que la serpiente pueda ver a ⟦1.5⟧ o menos",
+     "desc": "Fallo: 7 (3d4) de daño contundente, y el objetivo queda Agarrado (CD 12 para escapar)."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Mordida"
+    },
+    {
+     "name": "Constringir",
+     "reach": "uma criatura Média ou menor que a serpente possa ver a até ⟦1.5⟧",
+     "desc": "Falha: 7 (3d4) de dano contundente, e o alvo fica Agarrado (CD 12 para escapar)."
+    }
+   ]
+  }
+ },
+ "250": {
+  "_en": "Crab",
+  "_source_hash": "c82ec05e5ccd00481c64f931c48715d960ed772e5ea274d9daece76c9133988a",
+  "names": {
+   "es": "Cangrejo",
+   "pt": "Caranguejo"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Anfibio",
+     "desc": "El cangrejo puede respirar aire y agua."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Garra",
+     "desc": "Ataque cuerpo a cuerpo: +2, alcance ⟦1.5⟧. Impacto: 1 de daño contundente."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Anfíbio",
+     "desc": "O caranguejo pode respirar ar e água."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Garra",
+     "desc": "Ataque corpo a corpo: +2, alcance ⟦1.5⟧. Acerto: 1 de dano contundente."
+    }
+   ]
+  }
+ },
+ "251": {
+  "_en": "Crocodile",
+  "_source_hash": "70a03c5886717a04c637fbe58f591061e994a9c1e3c10e4bcd95ec09bd46b841",
+  "names": {
+   "es": "Cocodrilo",
+   "pt": "Crocodilo"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Contener la respiración",
+     "desc": "El cocodrilo puede contener la respiración durante 1 hora."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": "Si el objetivo es una criatura Mediana o más pequeña, queda Agarrado (CD 12 para escapar). Mientras está Agarrado, el objetivo queda Apresado."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Prender a respiração",
+     "desc": "O crocodilo pode prender a respiração por 1 hora."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": "Se o alvo for uma criatura Média ou menor, ele fica Agarrado (CD 12 para escapar). Enquanto estiver Agarrado, o alvo fica Contido."
+    }
+   ]
+  }
+ },
+ "252": {
+  "_en": "Deer",
+  "_source_hash": "0a7f9b1648e8e53f658992d09de2c1a2e22abe1afb57705ee6b6800b6b465e37",
+  "names": {
+   "es": "Ciervo",
+   "pt": "Cervo"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Ágil",
+     "desc": "El ciervo no provoca ataques de oportunidad cuando sale del alcance de un enemigo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Embestida"
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Ágil",
+     "desc": "O cervo não provoca ataques de oportunidade quando sai do alcance de um inimigo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Investida"
+    }
+   ]
+  }
+ },
+ "253": {
+  "_en": "Dire Wolf",
+  "_source_hash": "5a93d51321db759a88620026fce7f18b88524edc588e3df0175c1aaeb4e66561",
+  "names": {
+   "es": "Lobo terrible",
+   "pt": "Lobo Atroz"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Tácticas de manada",
+     "desc": "El lobo tiene ventaja en una tirada de ataque contra una criatura si al menos uno de los aliados del lobo está a ⟦1.5⟧ o menos de esa criatura y ese aliado no tiene la condición Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": "Si el objetivo es una criatura Grande o más pequeña, queda Derribado."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Táticas de matilha",
+     "desc": "O lobo tem vantagem em uma jogada de ataque contra uma criatura se pelo menos um dos aliados do lobo estiver a até ⟦1.5⟧ dessa criatura e esse aliado não tiver a condição Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": "Se o alvo for uma criatura Grande ou menor, ele fica Caído."
+    }
+   ]
+  }
+ },
+ "254": {
+  "_en": "Draft Horse",
+  "_source_hash": "8a78650e9f209827945ec69edbb505a604fb8d95c214bfa3fb78e82e26f1c758",
+  "names": {
+   "es": "Caballo de tiro",
+   "pt": "Cavalo de Tração"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Cascos"
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Cascos"
+    }
+   ]
+  }
+ },
+ "255": {
+  "_en": "Eagle",
+  "_source_hash": "0dc7dd85d3dd000f8885aba87deaf2cc225cc12ac0f5e8a84dae210b6f7c0328",
+  "names": {
+   "es": "Águila",
+   "pt": "Águia"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Garras",
+     "desc": "Ataque cuerpo a cuerpo: +4, alcance ⟦1.5⟧. Impacto: 4 (1d4 + 2) de daño cortante."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Garras",
+     "desc": "Ataque corpo a corpo: +4, alcance ⟦1.5⟧. Acerto: 4 (1d4 + 2) de dano cortante."
+    }
+   ]
+  }
+ },
+ "256": {
+  "_en": "Elephant",
+  "_source_hash": "b340bf0d8a8c11d6417953a12e50a00a8c9da1d5b9d62e7d887842d187c038a0",
+  "names": {
+   "es": "Elefante",
+   "pt": "Elefante"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El elefante hace dos ataques de Cornada."
+    },
+    {
+     "name": "Cornada",
+     "desc": "Si el objetivo es una criatura Enorme o más pequeña y el elefante se movió ⟦6+⟧ en línea recta hacia él inmediatamente antes del impacto, el objetivo queda Derribado."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Pisotear",
+     "desc": "Tirada de salvación de Destreza: CD 16, una criatura a ⟦1.5⟧ o menos que tenga la condición Derribado. Fallo: 17 (2d10 + 6) de daño contundente. Éxito: mitad de daño."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O elefante faz dois ataques de Chifrada."
+    },
+    {
+     "name": "Chifrada",
+     "desc": "Se o alvo for uma criatura Enorme ou menor e o elefante tiver se movido ⟦6+⟧ em linha reta na direção dele imediatamente antes do acerto, o alvo fica Caído."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Pisotear",
+     "desc": "Teste de Resistência de Destreza: CD 16, uma criatura a até ⟦1.5⟧ que tenha a condição Caído. Falha: 17 (2d10 + 6) de dano contundente. Sucesso: metade do dano."
+    }
+   ]
+  }
+ }
+}

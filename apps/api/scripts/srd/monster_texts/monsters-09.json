@@ -1,0 +1,1446 @@
+{
+ "196": {
+  "_en": "Spirit Naga",
+  "_source_hash": "01f32359e3914705783745669246184bc3445b27dee8828ac431ce90c891215d",
+  "names": {
+   "es": "Naga espiritual",
+   "pt": "Naga Espiritual"
+  },
+  "es": {
+   "langs": [
+    "Abisal, común"
+   ],
+   "traits": [
+    {
+     "name": "Restauración infernal",
+     "desc": "Si muere, la naga vuelve a la vida en 1d6 días y recupera todos sus puntos de golpe. Solo un conjuro de Deseo puede impedir que este rasgo funcione."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "La naga hace tres ataques, con Mordisco o Rayo necrótico en cualquier combinación."
+    },
+    {
+     "name": "Mordisco"
+    },
+    {
+     "name": "Rayo necrótico",
+     "desc": "Ataque a distancia: +6, alcance ⟦18⟧. Impacto: 21 (6d6) de daño necrótico."
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "La naga lanza uno de los siguientes conjuros, sin necesitar componentes somáticos ni materiales y usando Inteligencia como aptitud mágica (CD de salvación de conjuros 14):\nA voluntad: Detectar magia, Mano de mago, Ilusión menor, Respirar bajo el agua\n2/día cada uno: Detectar pensamientos, Puerta dimensional, Inmovilizar persona (versión de nivel 3), Relámpago (versión de nivel 4)"
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Abissal, Comum"
+   ],
+   "traits": [
+    {
+     "name": "Restauração corruptora",
+     "desc": "Se morrer, a naga volta à vida em 1d6 dias e recupera todos os seus pontos de vida. Apenas uma magia Desejo pode impedir que este traço funcione."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "A naga faz três ataques, usando Mordida ou Raio necrótico em qualquer combinação."
+    },
+    {
+     "name": "Mordida"
+    },
+    {
+     "name": "Raio necrótico",
+     "desc": "Ataque à distância: +6, alcance ⟦18⟧. Acerto: 21 (6d6) de dano necrótico."
+    },
+    {
+     "name": "Conjuração",
+     "desc": "A naga conjura uma das seguintes magias, sem precisar de componentes somáticos ou materiais e usando Inteligência como atributo de conjuração (CD de resistência de magia 14):\nÀ vontade: Detectar Magia, Mão Mágica, Ilusão Menor, Respirar na Água\n2/dia cada: Detectar Pensamentos, Porta Dimensional, Imobilizar Pessoa (versão de nível 3), Relâmpago (versão de nível 4)"
+    }
+   ]
+  }
+ },
+ "197": {
+  "_en": "Sprite",
+  "_source_hash": "6a38824c3ef2e19d0a24eec96ad9353878f5e347700d1285a12fe51238d881d0",
+  "names": {
+   "es": "Duende",
+   "pt": "Sprite"
+  },
+  "es": {
+   "langs": [
+    "Común, élfico, silvano"
+   ],
+   "actions": [
+    {
+     "name": "Espada aguja"
+    },
+    {
+     "name": "Arco encantador",
+     "desc": "Ataque a distancia: +6, alcance ⟦12/48⟧. Impacto: 1 de daño perforante, y el objetivo queda Hechizado hasta el comienzo del siguiente turno del duende."
+    },
+    {
+     "name": "Ver el corazón",
+     "reach": "una criatura a ⟦1.5⟧ o menos que el duende pueda ver (los celestiales, los infernales y los muertos vivientes fallan la salvación automáticamente)",
+     "desc": "Fallo: el duende conoce las emociones y el alineamiento del objetivo."
+    },
+    {
+     "name": "Invisibilidad",
+     "desc": "El duende se lanza Invisibilidad a sí mismo, sin necesitar componentes de conjuro y usando Carisma como aptitud mágica."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum, Élfico, Silvestre"
+   ],
+   "actions": [
+    {
+     "name": "Espada-agulha"
+    },
+    {
+     "name": "Arco encantador",
+     "desc": "Ataque à distância: +6, alcance ⟦12/48⟧. Acerto: 1 de dano perfurante, e o alvo fica Enfeitiçado até o início do próximo turno do sprite."
+    },
+    {
+     "name": "Visão do coração",
+     "reach": "uma criatura a até ⟦1.5⟧ que o sprite possa ver (celestiais, corruptores e mortos-vivos falham automaticamente no teste)",
+     "desc": "Falha: o sprite descobre as emoções e o alinhamento do alvo."
+    },
+    {
+     "name": "Invisibilidade",
+     "desc": "O sprite conjura Invisibilidade em si mesmo, sem precisar de componentes de magia e usando Carisma como atributo de conjuração."
+    }
+   ]
+  }
+ },
+ "198": {
+  "_en": "Spy",
+  "_source_hash": "7e9c774c6cae3fac0c5ce6e1b03066834f92b9eb3d5a418601d98c4362ca47a7",
+  "names": {
+   "es": "Espía",
+   "pt": "Espião"
+  },
+  "es": {
+   "langs": [
+    "Común y otro idioma"
+   ],
+   "gear": [
+    "Ballesta de mano",
+    "Espada corta",
+    "Herramientas de ladrón"
+   ],
+   "actions": [
+    {
+     "name": "Espada corta"
+    },
+    {
+     "name": "Ballesta de mano"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Acción astuta",
+     "desc": "El espía realiza la acción de Correr, Destrabarse o Esconderse."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum e mais um idioma"
+   ],
+   "gear": [
+    "Besta de Mão",
+    "Espada Curta",
+    "Ferramentas de Ladrão"
+   ],
+   "actions": [
+    {
+     "name": "Espada Curta"
+    },
+    {
+     "name": "Besta de Mão"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Ação astuta",
+     "desc": "O espião realiza a ação de Disparada, Desengajar ou Esconder."
+    }
+   ]
+  }
+ },
+ "199": {
+  "_en": "Stirge",
+  "_source_hash": "bcfc6626c69f499aa00646119690d6abceacb0d151f72a079ce48977aac4eb17",
+  "names": {
+   "es": "Estirge",
+   "pt": "Estirge"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Probóscide",
+     "desc": ", y la estirge se adhiere al objetivo. Mientras está adherida, la estirge no puede hacer ataques de Probóscide, y el objetivo recibe 5 (2d4) de daño necrótico al comienzo de cada turno de la estirge.\nLa estirge puede soltarse gastando ⟦1.5⟧ de su movimiento. El objetivo o una criatura a ⟦1.5⟧ o menos de él puede soltar a la estirge como acción."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Probóscide",
+     "desc": ", e a estirge se prende ao alvo. Enquanto estiver presa, a estirge não pode fazer ataques de Probóscide, e o alvo sofre 5 (2d4) de dano necrótico no início de cada turno da estirge.\nA estirge pode se soltar gastando ⟦1.5⟧ de seu movimento. O alvo ou uma criatura a até ⟦1.5⟧ dele pode soltar a estirge como uma ação."
+    }
+   ]
+  }
+ },
+ "200": {
+  "_en": "Stone Giant",
+  "_source_hash": "dfe5c0085f49351ba948f62f72f897dadd844226b00446f1f4167ba7d4d0ce9c",
+  "names": {
+   "es": "Gigante de piedra",
+   "pt": "Gigante de Pedra"
+  },
+  "es": {
+   "langs": [
+    "Gigante"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El gigante hace dos ataques, con Garrote de piedra o Roca en cualquier combinación."
+    },
+    {
+     "name": "Garrote de piedra"
+    },
+    {
+     "name": "Roca",
+     "desc": "Si el objetivo es una criatura Grande o menor, queda Derribado."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Desviar proyectil (Recarga 5–6)",
+     "desc": "Desencadenante: una tirada de ataque a distancia impacta al gigante y este recibe de ella daño contundente, perforante o cortante. Respuesta: el gigante reduce el daño que recibe del ataque en 11 (1d10 + 6) y, si ese daño se reduce a 0, puede redirigir parte de la fuerza del ataque. Tirada de salvación de Destreza: CD 17, una criatura que el gigante pueda ver a ⟦18⟧ o menos. Fallo: 11 (1d10 + 6) de daño de fuerza."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Gigante"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O gigante faz dois ataques, usando Clava de pedra ou Pedregulho em qualquer combinação."
+    },
+    {
+     "name": "Clava de pedra"
+    },
+    {
+     "name": "Pedregulho",
+     "desc": "Se o alvo for uma criatura Grande ou menor, ele fica Caído."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Desviar projétil (Recarga 5–6)",
+     "desc": "Gatilho: uma jogada de ataque à distância atinge o gigante, e ele sofre dano contundente, perfurante ou cortante dela. Resposta: o gigante reduz o dano que sofre do ataque em 11 (1d10 + 6) e, se esse dano for reduzido a 0, o gigante pode redirecionar parte da força do ataque. Teste de Resistência de Destreza: CD 17, uma criatura que o gigante possa ver a até ⟦18⟧. Falha: 11 (1d10 + 6) de dano de energia."
+    }
+   ]
+  }
+ },
+ "201": {
+  "_en": "Stone Golem",
+  "_source_hash": "210b308536928d78d29c92158d87f1a20915db0e1ddead64756d6eaafd6ad1bc",
+  "names": {
+   "es": "Gólem de piedra",
+   "pt": "Golem de Pedra"
+  },
+  "es": {
+   "langs": [
+    "Entiende común y otros dos idiomas, pero no puede hablar"
+   ],
+   "traits": [
+    {
+     "name": "Forma inmutable",
+     "desc": "El gólem no puede cambiar de forma."
+    },
+    {
+     "name": "Resistencia a la magia",
+     "desc": "El gólem tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El gólem hace dos ataques, con Golpe o Descarga de fuerza en cualquier combinación."
+    },
+    {
+     "name": "Golpe"
+    },
+    {
+     "name": "Descarga de fuerza"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Ralentizar (Recarga 5–6)",
+     "desc": "El gólem lanza el conjuro Ralentizar, sin necesitar componentes de conjuro y usando Constitución como aptitud mágica (CD de salvación de conjuros 17)."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Entende Comum e mais dois idiomas, mas não consegue falar"
+   ],
+   "traits": [
+    {
+     "name": "Forma imutável",
+     "desc": "O golem não pode mudar de forma."
+    },
+    {
+     "name": "Resistência à magia",
+     "desc": "O golem tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O golem faz dois ataques, usando Pancada ou Descarga de energia em qualquer combinação."
+    },
+    {
+     "name": "Pancada"
+    },
+    {
+     "name": "Descarga de energia"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Lentidão (Recarga 5–6)",
+     "desc": "O golem conjura a magia Lentidão, sem precisar de componentes de magia e usando Constituição como atributo de conjuração (CD de resistência de magia 17)."
+    }
+   ]
+  }
+ },
+ "202": {
+  "_en": "Storm Giant",
+  "_source_hash": "4bb5c6bd79e1ab6e44feb5ce36cebbc295422dc416f1285b07e8de3b64b44c1d",
+  "names": {
+   "es": "Gigante de las tormentas",
+   "pt": "Gigante da Tempestade"
+  },
+  "es": {
+   "langs": [
+    "Común, gigante"
+   ],
+   "traits": [
+    {
+     "name": "Anfibio",
+     "desc": "El gigante puede respirar aire y agua."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El gigante hace dos ataques, con Espada de tormenta o Rayo atronador en cualquier combinación."
+    },
+    {
+     "name": "Espada de tormenta"
+    },
+    {
+     "name": "Rayo atronador",
+     "desc": ", y el objetivo queda Cegado y Ensordecido hasta el comienzo del siguiente turno del gigante."
+    },
+    {
+     "name": "Tormenta de relámpagos (Recarga 5–6)",
+     "reach": "cada criatura en un cilindro de ⟦3⟧ de radio y ⟦12⟧ de alto que se origina en un punto que el gigante pueda ver a ⟦150⟧ o menos"
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El gigante lanza uno de los siguientes conjuros, sin necesitar componentes materiales y usando Sabiduría como aptitud mágica (CD de salvación de conjuros 18):\nA voluntad: Detectar magia, Luz\n1/día: Controlar el clima"
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum, Gigante"
+   ],
+   "traits": [
+    {
+     "name": "Anfíbio",
+     "desc": "O gigante pode respirar ar e água."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O gigante faz dois ataques, usando Espada da tempestade ou Raio trovejante em qualquer combinação."
+    },
+    {
+     "name": "Espada da tempestade"
+    },
+    {
+     "name": "Raio trovejante",
+     "desc": ", e o alvo fica Cego e Surdo até o início do próximo turno do gigante."
+    },
+    {
+     "name": "Tempestade de relâmpagos (Recarga 5–6)",
+     "reach": "cada criatura em um cilindro de ⟦3⟧ de raio e ⟦12⟧ de altura originado em um ponto que o gigante possa ver a até ⟦150⟧"
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O gigante conjura uma das seguintes magias, sem precisar de componentes materiais e usando Sabedoria como atributo de conjuração (CD de resistência de magia 18):\nÀ vontade: Detectar Magia, Luz\n1/dia: Controlar o Clima"
+    }
+   ]
+  }
+ },
+ "203": {
+  "_en": "Succubus",
+  "_source_hash": "f6c5e3160aca5a8611cbbdbf7b8d269375fa18eb7f81bca69fe472a366a5a006",
+  "names": {
+   "es": "Súcubo",
+   "pt": "Súcubo"
+  },
+  "es": {
+   "langs": [
+    "Abisal, común, infernal; telepatía ⟦18⟧"
+   ],
+   "traits": [
+    {
+     "name": "Forma de íncubo",
+     "desc": "Cuando el súcubo termina un descanso largo, puede cambiar de forma y convertirse en un íncubo, y usar ese bloque de estadísticas en lugar de este."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El súcubo hace un ataque de Toque infernal y usa Hechizar o Beso drenante."
+    },
+    {
+     "name": "Toque infernal"
+    },
+    {
+     "name": "Hechizar",
+     "desc": "El súcubo lanza Dominar persona (versión de nivel 8), sin necesitar componentes de conjuro y usando Carisma como aptitud mágica (CD de salvación de conjuros 15)."
+    },
+    {
+     "name": "Beso drenante",
+     "reach": "una criatura Hechizada por el súcubo a ⟦1.5⟧ o menos",
+     "desc": "Fallo o Éxito: el máximo de puntos de golpe del objetivo se reduce en una cantidad igual al daño recibido."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Cambiar de forma",
+     "desc": "El súcubo cambia de forma a un humanoide Mediano o Pequeño, o vuelve a su forma verdadera. Sus estadísticas de juego son las mismas en cada forma, salvo que su velocidad de vuelo solo está disponible en su forma verdadera. El equipo que lleve puesto o cargue no se transforma."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Abissal, Comum, Infernal; telepatia ⟦18⟧"
+   ],
+   "traits": [
+    {
+     "name": "Forma de íncubo",
+     "desc": "Quando o súcubo termina um descanso longo, ele pode mudar de forma para um íncubo, usando aquele bloco de estatísticas em vez deste."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O súcubo faz um ataque de Toque corruptor e usa Enfeitiçar ou Beijo drenante."
+    },
+    {
+     "name": "Toque corruptor"
+    },
+    {
+     "name": "Enfeitiçar",
+     "desc": "O súcubo conjura Dominar Pessoa (versão de nível 8), sem precisar de componentes de magia e usando Carisma como atributo de conjuração (CD de resistência de magia 15)."
+    },
+    {
+     "name": "Beijo drenante",
+     "reach": "uma criatura Enfeitiçada pelo súcubo a até ⟦1.5⟧",
+     "desc": "Falha ou Sucesso: o máximo de pontos de vida do alvo diminui em uma quantidade igual ao dano sofrido."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Mudança de forma",
+     "desc": "O súcubo muda de forma para um humanoide Médio ou Pequeno, ou retorna à sua forma verdadeira. Suas estatísticas de jogo são as mesmas em cada forma, exceto que seu deslocamento de voo só está disponível em sua forma verdadeira. Qualquer equipamento que esteja vestindo ou carregando não se transforma."
+    }
+   ]
+  }
+ },
+ "204": {
+  "_en": "Tarrasque",
+  "_source_hash": "d38368bfdaaf001080c7d9f47488ca25a4722df6e8653c9ba62b465447d1da9c",
+  "names": {
+   "es": "Tarasca",
+   "pt": "Tarrasque"
+  },
+  "es": {
+   "tag": "Titán",
+   "traits": [
+    {
+     "name": "Resistencia legendaria (6/día)",
+     "desc": "Si la tarasca falla una tirada de salvación, puede elegir tener éxito en su lugar."
+    },
+    {
+     "name": "Resistencia a la magia",
+     "desc": "La tarasca tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    },
+    {
+     "name": "Caparazón reflectante",
+     "desc": "Si la tarasca es el objetivo de un conjuro de Proyectil mágico o de un conjuro que requiere una tirada de ataque a distancia, tirá 1d6. Con un 1–5, la tarasca no se ve afectada. Con un 6, la tarasca no se ve afectada y refleja el conjuro, convirtiendo al lanzador en el objetivo."
+    },
+    {
+     "name": "Monstruo de asedio",
+     "desc": "La tarasca inflige el doble de daño a objetos y estructuras."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "La tarasca hace un ataque de Mordisco y otros tres ataques, con Garra o Cola en cualquier combinación."
+    },
+    {
+     "name": "Mordisco",
+     "desc": ", y el objetivo queda Agarrado (CD 20 para escapar). Hasta que termine el agarre, el objetivo queda Apresado y no puede teletransportarse."
+    },
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Cola",
+     "desc": "Si el objetivo es una criatura Enorme o menor, queda Derribado."
+    },
+    {
+     "name": "Bramido atronador (Recarga 5–6)",
+     "reach": "cada criatura y cada objeto que nadie lleve puesto ni cargue en un cono de ⟦45⟧",
+     "desc": "Fallo: 78 (12d12) de daño de trueno, y el objetivo queda Ensordecido y Asustado hasta el final de su siguiente turno. Éxito: solo mitad de daño."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Tragar",
+     "desc": "Tirada de salvación de Fuerza: CD 27, una criatura Grande o menor Agarrada por la tarasca (puede tener hasta seis criaturas tragadas a la vez). Fallo: el objetivo es tragado y la condición Agarrado termina. Una criatura tragada queda Cegada y Apresada y no puede teletransportarse, tiene cobertura total contra ataques y otros efectos del exterior de la tarasca, y recibe 56 (16d6) de daño de ácido al comienzo de cada turno de la tarasca.\nSi la tarasca recibe 60 de daño o más en un solo turno de una criatura que está en su interior, debe superar una tirada de salvación de Constitución CD 20 al final de ese turno o regurgitar a todas las criaturas tragadas, cada una de las cuales cae en un espacio a ⟦3⟧ o menos de la tarasca y queda Derribada. Si la tarasca muere, las criaturas tragadas dejan de estar Apresadas y pueden escapar del cadáver usando ⟦6⟧ de movimiento, y salen Derribadas."
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de acciones legendarias: 3",
+     "desc": "Inmediatamente después del turno de otra criatura, la tarasca puede gastar un uso para realizar una de las siguientes acciones. La tarasca recupera todos los usos gastados al comienzo de cada uno de sus turnos."
+    },
+    {
+     "name": "Acometida",
+     "desc": "La tarasca se mueve hasta la mitad de su velocidad y hace un ataque de Garra o de Cola."
+    },
+    {
+     "name": "Movimiento que sacude el mundo",
+     "desc": "La tarasca se mueve hasta su velocidad. Al final de este movimiento, crea una onda expansiva instantánea en una emanación de ⟦18⟧ que se origina en ella misma. Las criaturas en esa área pierden la Concentración y, si son Medianas o menores, quedan Derribadas. La tarasca no puede volver a realizar esta acción hasta el comienzo de su siguiente turno."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Titã",
+   "traits": [
+    {
+     "name": "Resistência lendária (6/dia)",
+     "desc": "Se a tarrasque falhar em um teste de resistência, ela pode escolher ser bem-sucedida em vez disso."
+    },
+    {
+     "name": "Resistência à magia",
+     "desc": "A tarrasque tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    },
+    {
+     "name": "Carapaça refletora",
+     "desc": "Se a tarrasque for alvo de uma magia Mísseis Mágicos ou de uma magia que exija uma jogada de ataque à distância, role 1d6. Com 1–5, a tarrasque não é afetada. Com 6, a tarrasque não é afetada e reflete a magia, tornando o conjurador o alvo."
+    },
+    {
+     "name": "Monstro de cerco",
+     "desc": "A tarrasque causa o dobro de dano a objetos e estruturas."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "A tarrasque faz um ataque de Mordida e outros três ataques, usando Garra ou Cauda em qualquer combinação."
+    },
+    {
+     "name": "Mordida",
+     "desc": ", e o alvo fica Agarrado (CD 20 para escapar). Até o agarrão terminar, o alvo fica Contido e não pode se teletransportar."
+    },
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Cauda",
+     "desc": "Se o alvo for uma criatura Enorme ou menor, ele fica Caído."
+    },
+    {
+     "name": "Bramido trovejante (Recarga 5–6)",
+     "reach": "cada criatura e cada objeto que não esteja sendo vestido ou carregado em um cone de ⟦45⟧",
+     "desc": "Falha: 78 (12d12) de dano trovejante, e o alvo fica Surdo e Amedrontado até o fim do seu próximo turno. Sucesso: apenas metade do dano."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Engolir",
+     "desc": "Teste de Resistência de Força: CD 27, uma criatura Grande ou menor Agarrada pela tarrasque (ela pode ter até seis criaturas engolidas ao mesmo tempo). Falha: o alvo é engolido, e a condição Agarrado termina. Uma criatura engolida fica Cega e Contida e não pode se teletransportar, tem cobertura total contra ataques e outros efeitos de fora da tarrasque, e sofre 56 (16d6) de dano de ácido no início de cada turno da tarrasque.\nSe a tarrasque sofrer 60 de dano ou mais em um único turno de uma criatura dentro dela, ela deve ser bem-sucedida em um teste de resistência de Constituição CD 20 no fim desse turno ou regurgitará todas as criaturas engolidas, cada uma das quais cai em um espaço a até ⟦3⟧ da tarrasque e fica Caída. Se a tarrasque morrer, as criaturas engolidas deixam de estar Contidas e podem escapar do cadáver usando ⟦6⟧ de movimento, saindo Caídas."
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de ações lendárias: 3",
+     "desc": "Imediatamente após o turno de outra criatura, a tarrasque pode gastar um uso para realizar uma das seguintes ações. A tarrasque recupera todos os usos gastos no início de cada um de seus turnos."
+    },
+    {
+     "name": "Arremetida",
+     "desc": "A tarrasque se move até metade do seu deslocamento e faz um ataque de Garra ou de Cauda."
+    },
+    {
+     "name": "Movimento que abala o mundo",
+     "desc": "A tarrasque se move até o seu deslocamento. No fim desse movimento, ela cria uma onda de choque instantânea em uma emanação de ⟦18⟧ originada em si mesma. As criaturas nessa área perdem a Concentração e, se forem Médias ou menores, ficam Caídas. A tarrasque não pode realizar esta ação novamente até o início do seu próximo turno."
+    }
+   ]
+  }
+ },
+ "205": {
+  "_en": "Tough",
+  "_source_hash": "037a7b84cc44d2daf98f0517af91426114a95005ebc0933ec6710f58861a8a1d",
+  "names": {
+   "es": "Matón",
+   "pt": "Capanga"
+  },
+  "es": {
+   "langs": [
+    "Común"
+   ],
+   "gear": [
+    "Ballesta pesada",
+    "Armadura de cuero",
+    "Maza"
+   ],
+   "traits": [
+    {
+     "name": "Tácticas de manada",
+     "desc": "El matón tiene ventaja en una tirada de ataque contra una criatura si al menos uno de sus aliados está a ⟦1.5⟧ o menos de ella y ese aliado no está Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Maza"
+    },
+    {
+     "name": "Ballesta pesada"
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum"
+   ],
+   "gear": [
+    "Besta Pesada",
+    "Armadura de Couro",
+    "Maça"
+   ],
+   "traits": [
+    {
+     "name": "Táticas de matilha",
+     "desc": "O capanga tem vantagem em uma jogada de ataque contra uma criatura se pelo menos um dos aliados do capanga estiver a até ⟦1.5⟧ dela e esse aliado não estiver Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Maça"
+    },
+    {
+     "name": "Besta Pesada"
+    }
+   ]
+  }
+ },
+ "206": {
+  "_en": "Tough Boss",
+  "_source_hash": "57670090a1e4d06fc4bcccaa690e22a41eef683035ef6d5c03d4edc3093123b0",
+  "names": {
+   "es": "Jefe de matones",
+   "pt": "Chefe dos Capangas"
+  },
+  "es": {
+   "langs": [
+    "Común y otro idioma"
+   ],
+   "gear": [
+    "Cota de malla",
+    "Ballesta pesada",
+    "Martillo de guerra"
+   ],
+   "traits": [
+    {
+     "name": "Tácticas de manada",
+     "desc": "El matón tiene ventaja en una tirada de ataque contra una criatura si al menos uno de sus aliados está a ⟦1.5⟧ o menos de ella y ese aliado no está Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El matón hace dos ataques, con Martillo de guerra o Ballesta pesada en cualquier combinación."
+    },
+    {
+     "name": "Martillo de guerra",
+     "desc": "Si el objetivo es una criatura Grande o menor, el matón lo empuja hasta ⟦3⟧ en línea recta, alejándolo de sí."
+    },
+    {
+     "name": "Ballesta pesada"
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum e mais um idioma"
+   ],
+   "gear": [
+    "Cota de Malha",
+    "Besta Pesada",
+    "Martelo de Guerra"
+   ],
+   "traits": [
+    {
+     "name": "Táticas de matilha",
+     "desc": "O capanga tem vantagem em uma jogada de ataque contra uma criatura se pelo menos um dos aliados do capanga estiver a até ⟦1.5⟧ dela e esse aliado não estiver Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O capanga faz dois ataques, usando Martelo de Guerra ou Besta Pesada em qualquer combinação."
+    },
+    {
+     "name": "Martelo de Guerra",
+     "desc": "Se o alvo for uma criatura Grande ou menor, o capanga o empurra até ⟦3⟧ em linha reta para longe de si."
+    },
+    {
+     "name": "Besta Pesada"
+    }
+   ]
+  }
+ },
+ "207": {
+  "_en": "Treant",
+  "_source_hash": "73ed1ec8378bcb77a2649c241abf23b9630a6bc1a9a731a3c8364a4d845a4d0c",
+  "names": {
+   "es": "Ent",
+   "pt": "Ent"
+  },
+  "es": {
+   "langs": [
+    "Común, druídico, élfico, silvano"
+   ],
+   "traits": [
+    {
+     "name": "Monstruo de asedio",
+     "desc": "El ent inflige el doble de daño a objetos y estructuras."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El ent hace dos ataques de Golpe."
+    },
+    {
+     "name": "Golpe"
+    },
+    {
+     "name": "Granizo de corteza"
+    },
+    {
+     "name": "Animar árboles (1/día)",
+     "desc": "El ent anima mágicamente hasta dos árboles que pueda ver a ⟦18⟧ o menos de él. Cada árbol usa el bloque de estadísticas del Ent, salvo que tiene puntuaciones de Inteligencia y Carisma de 1, no puede hablar y carece de esta acción. El árbol actúa inmediatamente después del ent con la misma Iniciativa, y obedece al ent. Un árbol permanece animado durante 1 día o hasta que muere, muere el ent o se aleja a más de ⟦36⟧ del ent. Entonces el árbol echa raíces si es posible."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum, Druídico, Élfico, Silvestre"
+   ],
+   "traits": [
+    {
+     "name": "Monstro de cerco",
+     "desc": "O ent causa o dobro de dano a objetos e estruturas."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O ent faz dois ataques de Pancada."
+    },
+    {
+     "name": "Pancada"
+    },
+    {
+     "name": "Saraivada de cascas"
+    },
+    {
+     "name": "Animar árvores (1/dia)",
+     "desc": "O ent anima magicamente até duas árvores que possa ver a até ⟦18⟧ de si. Cada árvore usa o bloco de estatísticas do Ent, exceto que tem valores de Inteligência e Carisma de 1, não pode falar e não tem esta ação. A árvore age imediatamente após o ent, na mesma contagem de Iniciativa, e obedece ao ent. Uma árvore permanece animada por 1 dia ou até morrer, o ent morrer ou ela estar a mais de ⟦36⟧ do ent. Então a árvore cria raízes, se possível."
+    }
+   ]
+  }
+ },
+ "208": {
+  "_en": "Troll",
+  "_source_hash": "f5b14701c670a7ac9847cc620ea4c1ff30d9f7e3c01f0170f377094e2471924e",
+  "names": {
+   "es": "Troll",
+   "pt": "Troll"
+  },
+  "es": {
+   "langs": [
+    "Gigante"
+   ],
+   "traits": [
+    {
+     "name": "Miembros repugnantes (4/día)",
+     "desc": "Si el troll termina un turno Ensangrentado y recibió 15 o más de daño cortante durante ese turno, uno de sus miembros queda cercenado, cae en el espacio del troll y se convierte en un Miembro de troll. El miembro actúa inmediatamente después del turno del troll. El troll tiene 1 nivel de Cansancio por cada miembro que le falta, y los miembros perdidos le vuelven a crecer la próxima vez que recupera puntos de golpe."
+    },
+    {
+     "name": "Regeneración",
+     "desc": "El troll recupera 15 puntos de golpe al comienzo de cada uno de sus turnos. Si el troll recibe daño de ácido o de fuego, este rasgo no funciona en el siguiente turno del troll. El troll solo muere si comienza su turno con 0 puntos de golpe y no se regenera."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El troll hace tres ataques de Desgarrar."
+    },
+    {
+     "name": "Desgarrar"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Carga",
+     "desc": "El troll se mueve hasta la mitad de su velocidad en línea recta hacia un enemigo que pueda ver."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Gigante"
+   ],
+   "traits": [
+    {
+     "name": "Membros repugnantes (4/dia)",
+     "desc": "Se o troll terminar qualquer turno Sangrando e tiver sofrido 15 ou mais de dano cortante durante esse turno, um dos membros do troll é decepado, cai no espaço do troll e se torna um Membro de Troll. O membro age imediatamente após o turno do troll. O troll tem 1 nível de Exaustão para cada membro que lhe falta, e os membros perdidos voltam a crescer na próxima vez que ele recuperar pontos de vida."
+    },
+    {
+     "name": "Regeneração",
+     "desc": "O troll recupera 15 pontos de vida no início de cada um de seus turnos. Se o troll sofrer dano de ácido ou de fogo, este traço não funciona no próximo turno do troll. O troll só morre se começar seu turno com 0 pontos de vida e não se regenerar."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O troll faz três ataques de Dilacerar."
+    },
+    {
+     "name": "Dilacerar"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Carga",
+     "desc": "O troll se move até metade do seu deslocamento em linha reta em direção a um inimigo que possa ver."
+    }
+   ]
+  }
+ },
+ "209": {
+  "_en": "Troll Limb",
+  "_source_hash": "1ce4a5b2919bd227b06c55f39d0b860d908a4975695036d14ecf4002ad310f60",
+  "names": {
+   "es": "Miembro de troll",
+   "pt": "Membro de Troll"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Regeneración",
+     "desc": "El miembro recupera 5 puntos de golpe al comienzo de cada uno de sus turnos. Si el miembro recibe daño de ácido o de fuego, este rasgo no funciona en el siguiente turno del miembro. El miembro solo muere si comienza su turno con 0 puntos de golpe y no se regenera."
+    },
+    {
+     "name": "Engendro de troll",
+     "desc": "De forma inquietante, el miembro tiene los mismos sentidos que un troll entero. Si el miembro no es destruido en 24 horas, tirá 1d12. Con un 12, el miembro se convierte en un Troll. Si no, el miembro se marchita."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Desgarrar"
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Regeneração",
+     "desc": "O membro recupera 5 pontos de vida no início de cada um de seus turnos. Se o membro sofrer dano de ácido ou de fogo, este traço não funciona no próximo turno do membro. O membro só morre se começar seu turno com 0 pontos de vida e não se regenerar."
+    },
+    {
+     "name": "Cria de troll",
+     "desc": "Estranhamente, o membro tem os mesmos sentidos de um troll inteiro. Se o membro não for destruído em 24 horas, role 1d12. Com 12, o membro se transforma em um Troll. Caso contrário, o membro definha."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Dilacerar"
+    }
+   ]
+  }
+ },
+ "210": {
+  "_en": "Unicorn",
+  "_source_hash": "950d7df30882560cd41786535451bc1521fa190c21c0f06155456071ce97046e",
+  "names": {
+   "es": "Unicornio",
+   "pt": "Unicórnio"
+  },
+  "es": {
+   "langs": [
+    "Celestial, élfico, silvano; telepatía ⟦36⟧"
+   ],
+   "traits": [
+    {
+     "name": "Resistencia legendaria (3/día)",
+     "desc": "Si el unicornio falla una tirada de salvación, puede elegir tener éxito en su lugar."
+    },
+    {
+     "name": "Resistencia a la magia",
+     "desc": "El unicornio tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El unicornio hace un ataque de Cascos y un ataque de Cuerno radiante."
+    },
+    {
+     "name": "Cascos"
+    },
+    {
+     "name": "Cuerno radiante"
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El unicornio lanza uno de los siguientes conjuros, sin necesitar componentes de conjuro y usando Carisma como aptitud mágica (CD de salvación de conjuros 14):\nA voluntad: Detectar el bien y el mal, Druidismo\n1/día cada uno: Calmar emociones, Disipar el bien y el mal, Enmarañar, Pasar sin rastro, Palabra de regreso"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Bendición del unicornio (3/día)",
+     "desc": "El unicornio toca a otra criatura con su cuerno y le lanza Curar heridas o Restablecimiento menor, usando la misma aptitud mágica que en Lanzamiento de conjuros."
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de acciones legendarias: 3",
+     "desc": "Inmediatamente después del turno de otra criatura, el unicornio puede gastar un uso para realizar una de las siguientes acciones. El unicornio recupera todos los usos gastados al comienzo de cada uno de sus turnos."
+    },
+    {
+     "name": "Cuerno a la carga",
+     "desc": "El unicornio se mueve hasta la mitad de su velocidad sin provocar ataques de oportunidad y hace un ataque de Cuerno radiante."
+    },
+    {
+     "name": "Escudo resplandeciente",
+     "desc": "El unicornio se elige a sí mismo como objetivo o elige a una criatura que pueda ver a ⟦18⟧ o menos de él. El objetivo obtiene 10 (3d6) puntos de golpe temporales y su CA aumenta en 2 hasta el final del siguiente turno del unicornio.\nEl unicornio no puede volver a realizar esta acción hasta el comienzo de su siguiente turno."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Celestial, Élfico, Silvestre; telepatia ⟦36⟧"
+   ],
+   "traits": [
+    {
+     "name": "Resistência lendária (3/dia)",
+     "desc": "Se o unicórnio falhar em um teste de resistência, ele pode escolher ser bem-sucedido em vez disso."
+    },
+    {
+     "name": "Resistência à magia",
+     "desc": "O unicórnio tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O unicórnio faz um ataque de Cascos e um ataque de Chifre radiante."
+    },
+    {
+     "name": "Cascos"
+    },
+    {
+     "name": "Chifre radiante"
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O unicórnio conjura uma das seguintes magias, sem precisar de componentes de magia e usando Carisma como atributo de conjuração (CD de resistência de magia 14):\nÀ vontade: Detectar o Bem e o Mal, Arte Druídica\n1/dia cada: Acalmar Emoções, Dissipar o Bem e o Mal, Constrição, Passos sem Pegadas, Palavra de Recordação"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Bênção do unicórnio (3/dia)",
+     "desc": "O unicórnio toca outra criatura com seu chifre e conjura Curar Ferimentos ou Restauração Menor nela, usando o mesmo atributo de conjuração de Conjuração."
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de ações lendárias: 3",
+     "desc": "Imediatamente após o turno de outra criatura, o unicórnio pode gastar um uso para realizar uma das seguintes ações. O unicórnio recupera todos os usos gastos no início de cada um de seus turnos."
+    },
+    {
+     "name": "Chifre em carga",
+     "desc": "O unicórnio se move até metade do seu deslocamento sem provocar ataques de oportunidade e faz um ataque de Chifre radiante."
+    },
+    {
+     "name": "Escudo cintilante",
+     "desc": "O unicórnio escolhe como alvo a si mesmo ou uma criatura que possa ver a até ⟦18⟧ de si. O alvo recebe 10 (3d6) pontos de vida temporários, e sua CA aumenta em 2 até o fim do próximo turno do unicórnio.\nO unicórnio não pode realizar esta ação novamente até o início do seu próximo turno."
+    }
+   ]
+  }
+ },
+ "211": {
+  "_en": "Vampire Familiar",
+  "_source_hash": "9f18e189ad552d7478aeaf55e9e2e32d0d3c80344021d264161fbc36cf4d2f9f",
+  "names": {
+   "es": "Familiar vampírico",
+   "pt": "Familiar Vampírico"
+  },
+  "es": {
+   "langs": [
+    "Común y otro idioma"
+   ],
+   "gear": [
+    "Dagas (10)"
+   ],
+   "cond_imm": [
+    "Hechizado (salvo por su amo vampiro)"
+   ],
+   "traits": [
+    {
+     "name": "Conexión vampírica",
+     "desc": "Mientras el familiar y su amo vampiro estén en el mismo plano de existencia, el vampiro puede comunicarse telepáticamente con el familiar y percibir a través de los sentidos del familiar."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El familiar hace dos ataques de Daga umbría."
+    },
+    {
+     "name": "Daga umbría",
+     "desc": "Si este ataque reduce al objetivo a 0 puntos de golpe, el objetivo queda estable pero Envenenado durante 1 hora. Mientras esté Envenenado, el objetivo queda Paralizado."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Agilidad inmortal",
+     "desc": "El familiar realiza la acción de Correr o Destrabarse."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum e mais um idioma"
+   ],
+   "gear": [
+    "Adagas (10)"
+   ],
+   "cond_imm": [
+    "Enfeitiçado (exceto pelo seu mestre vampiro)"
+   ],
+   "traits": [
+    {
+     "name": "Conexão vampírica",
+     "desc": "Enquanto o familiar e seu mestre vampiro estiverem no mesmo plano de existência, o vampiro pode se comunicar telepaticamente com o familiar e perceber através dos sentidos do familiar."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O familiar faz dois ataques de Adaga umbral."
+    },
+    {
+     "name": "Adaga umbral",
+     "desc": "Se o alvo for reduzido a 0 pontos de vida por este ataque, ele fica estável, mas Envenenado por 1 hora. Enquanto estiver Envenenado, o alvo fica Paralisado."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Agilidade imortal",
+     "desc": "O familiar realiza a ação de Disparada ou Desengajar."
+    }
+   ]
+  }
+ },
+ "212": {
+  "_en": "Vampire Spawn",
+  "_source_hash": "90ebc1218a4daf18ae96fbc680d7bdd506f11722af3883fa107542ba978bcd2e",
+  "names": {
+   "es": "Engendro vampírico",
+   "pt": "Cria Vampírica"
+  },
+  "es": {
+   "langs": [
+    "Común y otro idioma"
+   ],
+   "traits": [
+    {
+     "name": "Trepar como una araña",
+     "desc": "El vampiro puede trepar por superficies difíciles, incluso cabeza abajo por los techos, sin necesidad de hacer una prueba de atributo."
+    },
+    {
+     "name": "Debilidad vampírica",
+     "desc": "El vampiro tiene estas debilidades:"
+    },
+    {
+     "name": "Prohibición",
+     "desc": "El vampiro no puede entrar en una residencia sin la invitación de uno de sus ocupantes."
+    },
+    {
+     "name": "Agua corriente",
+     "desc": "El vampiro recibe 20 de daño de ácido si termina su turno en agua corriente."
+    },
+    {
+     "name": "Estaca en el corazón",
+     "desc": "El vampiro es destruido si se le clava en el corazón un arma que inflige daño perforante mientras está Incapacitado."
+    },
+    {
+     "name": "Luz del sol",
+     "desc": "El vampiro recibe 20 de daño radiante si comienza su turno bajo la luz del sol. Mientras está bajo la luz del sol, tiene desventaja en las tiradas de ataque y en las pruebas de atributo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El vampiro hace dos ataques de Garra y usa Mordisco."
+    },
+    {
+     "name": "Garra",
+     "desc": "Si el objetivo es una criatura Mediana o menor, queda Agarrado (CD 13 para escapar) por una de sus dos garras."
+    },
+    {
+     "name": "Mordisco",
+     "reach": "una criatura a ⟦1.5⟧ o menos que esté dispuesta o que esté Agarrada, Incapacitada o Apresada",
+     "desc": "Fallo: 5 (1d4 + 3) de daño perforante más 10 (3d6) de daño necrótico. El máximo de puntos de golpe del objetivo se reduce en una cantidad igual al daño necrótico recibido, y el vampiro recupera esa misma cantidad de puntos de golpe."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Agilidad inmortal",
+     "desc": "El vampiro realiza la acción de Correr o Destrabarse."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum e mais um idioma"
+   ],
+   "traits": [
+    {
+     "name": "Escalada de aranha",
+     "desc": "O vampiro pode escalar superfícies difíceis, inclusive de cabeça para baixo pelo teto, sem precisar fazer um teste de atributo."
+    },
+    {
+     "name": "Fraqueza vampírica",
+     "desc": "O vampiro tem estas fraquezas:"
+    },
+    {
+     "name": "Proibição",
+     "desc": "O vampiro não pode entrar em uma residência sem o convite de um de seus ocupantes."
+    },
+    {
+     "name": "Água corrente",
+     "desc": "O vampiro sofre 20 de dano de ácido se terminar seu turno em água corrente."
+    },
+    {
+     "name": "Estaca no coração",
+     "desc": "O vampiro é destruído se uma arma que causa dano perfurante for cravada em seu coração enquanto ele estiver Incapacitado."
+    },
+    {
+     "name": "Luz solar",
+     "desc": "O vampiro sofre 20 de dano radiante se começar seu turno sob a luz solar. Enquanto estiver sob a luz solar, ele tem desvantagem em jogadas de ataque e em testes de atributo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O vampiro faz dois ataques de Garra e usa Mordida."
+    },
+    {
+     "name": "Garra",
+     "desc": "Se o alvo for uma criatura Média ou menor, ele fica Agarrado (CD 13 para escapar) por uma de duas garras."
+    },
+    {
+     "name": "Mordida",
+     "reach": "uma criatura a até ⟦1.5⟧ que esteja disposta ou que esteja Agarrada, Incapacitada ou Contida",
+     "desc": "Falha: 5 (1d4 + 3) de dano perfurante mais 10 (3d6) de dano necrótico. O máximo de pontos de vida do alvo diminui em uma quantidade igual ao dano necrótico sofrido, e o vampiro recupera essa mesma quantidade de pontos de vida."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Agilidade imortal",
+     "desc": "O vampiro realiza a ação de Disparada ou Desengajar."
+    }
+   ]
+  }
+ },
+ "213": {
+  "_en": "Vampire",
+  "_source_hash": "18b3f1a4e7ce51474bdc7e0f90df989ec7177b5b046ebe1551670840d72d95eb",
+  "names": {
+   "es": "Vampiro",
+   "pt": "Vampiro"
+  },
+  "es": {
+   "langs": [
+    "Común y otros dos idiomas"
+   ],
+   "traits": [
+    {
+     "name": "Resistencia legendaria (3/día, o 4/día en su guarida)",
+     "desc": "Si el vampiro falla una tirada de salvación, puede elegir tener éxito en su lugar."
+    },
+    {
+     "name": "Huida neblinosa",
+     "desc": "Si el vampiro queda a 0 puntos de golpe fuera de su lugar de descanso, usa Cambiar de forma para convertirse en niebla (no requiere acción). Si no puede usar Cambiar de forma, es destruido.\nMientras tenga 0 puntos de golpe en forma de niebla, no puede volver a su forma de vampiro y tiene que llegar a su lugar de descanso antes de 2 horas; si no, es destruido. Una vez en su lugar de descanso, vuelve a su forma de vampiro y queda Paralizado hasta que recupere algún punto de golpe, y recupera 1 punto de golpe tras pasar 1 hora allí."
+    },
+    {
+     "name": "Trepar como una araña",
+     "desc": "El vampiro puede trepar por superficies difíciles, incluso cabeza abajo por los techos, sin necesidad de hacer una prueba de atributo."
+    },
+    {
+     "name": "Debilidad vampírica",
+     "desc": "El vampiro tiene estas debilidades:"
+    },
+    {
+     "name": "Prohibición",
+     "desc": "El vampiro no puede entrar en una residencia sin la invitación de uno de sus ocupantes."
+    },
+    {
+     "name": "Agua corriente",
+     "desc": "El vampiro recibe 20 de daño de ácido si termina su turno en agua corriente."
+    },
+    {
+     "name": "Estaca en el corazón",
+     "desc": "Si se le clava en el corazón un arma que inflige daño perforante mientras el vampiro está Incapacitado en su lugar de descanso, el vampiro queda Paralizado hasta que se le quite el arma."
+    },
+    {
+     "name": "Luz del sol",
+     "desc": "El vampiro recibe 20 de daño radiante si comienza su turno bajo la luz del sol. Mientras está bajo la luz del sol, tiene desventaja en las tiradas de ataque y en las pruebas de atributo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple (solo en forma de vampiro)",
+     "desc": "El vampiro hace dos ataques de Golpe sepulcral y usa Mordisco."
+    },
+    {
+     "name": "Golpe sepulcral (solo en forma de vampiro)",
+     "desc": "Si el objetivo es una criatura Grande o menor, queda Agarrado (CD 14 para escapar) por una de sus dos manos."
+    },
+    {
+     "name": "Mordisco (solo en forma de murciélago o de vampiro)",
+     "reach": "una criatura a ⟦1.5⟧ o menos que esté dispuesta o que esté Agarrada, Incapacitada o Apresada",
+     "desc": "Fallo: 6 (1d4 + 4) de daño perforante más 13 (3d8) de daño necrótico. El máximo de puntos de golpe del objetivo se reduce en una cantidad igual al daño necrótico recibido, y el vampiro recupera esa misma cantidad de puntos de golpe. Un humanoide reducido a 0 puntos de golpe por este daño y luego enterrado se levanta al atardecer siguiente como un Engendro vampírico bajo el control del vampiro."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Hechizar (Recarga 5–6)",
+     "desc": "El vampiro lanza Hechizar persona, sin necesitar componentes de conjuro y usando Carisma como aptitud mágica (CD de salvación de conjuros 17), y la duración es de 24 horas. El objetivo Hechizado acepta de buen grado el Mordisco del vampiro, cuyo daño no termina el conjuro. Cuando el conjuro termina, el objetivo no sabe que el vampiro lo tuvo Hechizado."
+    },
+    {
+     "name": "Cambiar de forma",
+     "desc": "Si el vampiro no está bajo la luz del sol ni en agua corriente, cambia de forma a un murciélago Diminuto (velocidad ⟦1.5⟧, velocidad de vuelo ⟦9⟧) o a una nube de niebla Mediana (velocidad ⟦1.5⟧, velocidad de vuelo ⟦6⟧ [levitar]), o vuelve a su forma de vampiro. Todo lo que lleve puesto se transforma con él.\nEn forma de murciélago, el vampiro no puede hablar. Sus estadísticas de juego, salvo su tamaño y su velocidad, no cambian.\nEn forma de niebla, el vampiro no puede realizar ninguna acción, hablar ni manipular objetos. No tiene peso y puede entrar en el espacio de un enemigo y detenerse allí. Si el aire puede pasar por un espacio, la niebla también puede, pero no puede atravesar líquidos. Tiene resistencia a todo el daño, salvo al que recibe de la luz del sol."
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de acciones legendarias: 3 (4 en su guarida)",
+     "desc": "Inmediatamente después del turno de otra criatura, el vampiro puede gastar un uso para realizar una de las siguientes acciones. El vampiro recupera todos los usos gastados al comienzo de cada uno de sus turnos."
+    },
+    {
+     "name": "Embelesar",
+     "desc": "El vampiro lanza Orden imperiosa, sin necesitar componentes de conjuro y usando Carisma como aptitud mágica (CD de salvación de conjuros 17). El vampiro no puede volver a realizar esta acción hasta el comienzo de su siguiente turno."
+    },
+    {
+     "name": "Golpe inmortal",
+     "desc": "El vampiro se mueve hasta la mitad de su velocidad y hace un ataque de Golpe sepulcral."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum e mais dois idiomas"
+   ],
+   "traits": [
+    {
+     "name": "Resistência lendária (3/dia, ou 4/dia no covil)",
+     "desc": "Se o vampiro falhar em um teste de resistência, ele pode escolher ser bem-sucedido em vez disso."
+    },
+    {
+     "name": "Fuga nebulosa",
+     "desc": "Se o vampiro cair a 0 pontos de vida fora de seu local de descanso, ele usa Mudança de forma para se tornar névoa (nenhuma ação necessária). Se não puder usar Mudança de forma, ele é destruído.\nEnquanto tiver 0 pontos de vida em forma de névoa, ele não pode voltar à sua forma de vampiro e precisa chegar ao seu local de descanso em até 2 horas; caso contrário, é destruído. Uma vez em seu local de descanso, ele volta à sua forma de vampiro e fica Paralisado até recuperar algum ponto de vida, e recupera 1 ponto de vida após passar 1 hora ali."
+    },
+    {
+     "name": "Escalada de aranha",
+     "desc": "O vampiro pode escalar superfícies difíceis, inclusive de cabeça para baixo pelo teto, sem precisar fazer um teste de atributo."
+    },
+    {
+     "name": "Fraqueza vampírica",
+     "desc": "O vampiro tem estas fraquezas:"
+    },
+    {
+     "name": "Proibição",
+     "desc": "O vampiro não pode entrar em uma residência sem o convite de um de seus ocupantes."
+    },
+    {
+     "name": "Água corrente",
+     "desc": "O vampiro sofre 20 de dano de ácido se terminar seu turno em água corrente."
+    },
+    {
+     "name": "Estaca no coração",
+     "desc": "Se uma arma que causa dano perfurante for cravada no coração do vampiro enquanto ele estiver Incapacitado em seu local de descanso, o vampiro fica Paralisado até a arma ser removida."
+    },
+    {
+     "name": "Luz solar",
+     "desc": "O vampiro sofre 20 de dano radiante se começar seu turno sob a luz solar. Enquanto estiver sob a luz solar, ele tem desvantagem em jogadas de ataque e em testes de atributo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo (somente em forma de vampiro)",
+     "desc": "O vampiro faz dois ataques de Golpe sepulcral e usa Mordida."
+    },
+    {
+     "name": "Golpe sepulcral (somente em forma de vampiro)",
+     "desc": "Se o alvo for uma criatura Grande ou menor, ele fica Agarrado (CD 14 para escapar) por uma de duas mãos."
+    },
+    {
+     "name": "Mordida (somente em forma de morcego ou de vampiro)",
+     "reach": "uma criatura a até ⟦1.5⟧ que esteja disposta ou que esteja Agarrada, Incapacitada ou Contida",
+     "desc": "Falha: 6 (1d4 + 4) de dano perfurante mais 13 (3d8) de dano necrótico. O máximo de pontos de vida do alvo diminui em uma quantidade igual ao dano necrótico sofrido, e o vampiro recupera essa mesma quantidade de pontos de vida. Um humanoide reduzido a 0 pontos de vida por este dano e depois enterrado se levanta no pôr do sol seguinte como uma Cria Vampírica sob o controle do vampiro."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Enfeitiçar (Recarga 5–6)",
+     "desc": "O vampiro conjura Enfeitiçar Pessoa, sem precisar de componentes de magia e usando Carisma como atributo de conjuração (CD de resistência de magia 17), e a duração é de 24 horas. O alvo Enfeitiçado aceita de bom grado a Mordida do vampiro, cujo dano não encerra a magia. Quando a magia termina, o alvo não sabe que foi Enfeitiçado pelo vampiro."
+    },
+    {
+     "name": "Mudança de forma",
+     "desc": "Se o vampiro não estiver sob a luz solar nem em água corrente, ele muda de forma para um morcego Miúdo (deslocamento ⟦1.5⟧, deslocamento de voo ⟦9⟧) ou uma nuvem de névoa Média (deslocamento ⟦1.5⟧, deslocamento de voo ⟦6⟧ [pairar]), ou retorna à sua forma de vampiro. Tudo o que estiver vestindo se transforma com ele.\nEm forma de morcego, o vampiro não pode falar. Suas estatísticas de jogo, exceto seu tamanho e deslocamento, não mudam.\nEm forma de névoa, o vampiro não pode realizar nenhuma ação, falar ou manipular objetos. Ele não tem peso e pode entrar no espaço de um inimigo e parar ali. Se o ar puder passar por um espaço, a névoa também pode, mas ela não pode atravessar líquidos. Ele tem resistência a todo dano, exceto ao que sofre da luz solar."
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de ações lendárias: 3 (4 no covil)",
+     "desc": "Imediatamente após o turno de outra criatura, o vampiro pode gastar um uso para realizar uma das seguintes ações. O vampiro recupera todos os usos gastos no início de cada um de seus turnos."
+    },
+    {
+     "name": "Seduzir",
+     "desc": "O vampiro conjura Comando, sem precisar de componentes de magia e usando Carisma como atributo de conjuração (CD de resistência de magia 17). O vampiro não pode realizar esta ação novamente até o início do seu próximo turno."
+    },
+    {
+     "name": "Golpe imortal",
+     "desc": "O vampiro se move até metade do seu deslocamento e faz um ataque de Golpe sepulcral."
+    }
+   ]
+  }
+ },
+ "214": {
+  "_en": "Vrock",
+  "_source_hash": "087fa2531a9d6bf05ac08b3cb0d10d70f8688a37c63a2b4dc8dc6b37ac698b65",
+  "names": {
+   "es": "Vrock",
+   "pt": "Vrock"
+  },
+  "es": {
+   "tag": "Demonio",
+   "langs": [
+    "Abisal; telepatía ⟦36⟧"
+   ],
+   "traits": [
+    {
+     "name": "Restauración demoníaca",
+     "desc": "Si el vrock muere fuera del Abismo, su cuerpo se disuelve en icor y obtiene al instante un cuerpo nuevo, con el que revive con todos sus puntos de golpe en algún lugar del Abismo."
+    },
+    {
+     "name": "Resistencia a la magia",
+     "desc": "El vrock tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El vrock hace dos ataques de Despedazar."
+    },
+    {
+     "name": "Despedazar"
+    },
+    {
+     "name": "Esporas (Recarga 6)",
+     "reach": "cada criatura en una emanación de ⟦6⟧ que se origina en el vrock",
+     "desc": "Fallo: el objetivo queda Envenenado y repite la salvación al final de cada uno de sus turnos; con un éxito, el efecto termina para él. Mientras esté Envenenado, el objetivo recibe 5 (1d10) de daño de veneno al comienzo de cada uno de sus turnos. Vaciar un frasco de Agua bendita sobre el objetivo termina el efecto antes de tiempo."
+    },
+    {
+     "name": "Chillido aturdidor (1/día)",
+     "reach": "cada criatura en una emanación de ⟦6⟧ que se origina en el vrock (los demonios tienen éxito automáticamente)",
+     "desc": "Fallo: 10 (3d6) de daño de trueno, y el objetivo queda Aturdido hasta el final del siguiente turno del vrock."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Demônio",
+   "langs": [
+    "Abissal; telepatia ⟦36⟧"
+   ],
+   "traits": [
+    {
+     "name": "Restauração demoníaca",
+     "desc": "Se o vrock morrer fora do Abismo, seu corpo se dissolve em icor, e ele ganha um novo corpo instantaneamente, revivendo com todos os seus pontos de vida em algum lugar do Abismo."
+    },
+    {
+     "name": "Resistência à magia",
+     "desc": "O vrock tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O vrock faz dois ataques de Retalhar."
+    },
+    {
+     "name": "Retalhar"
+    },
+    {
+     "name": "Esporos (Recarga 6)",
+     "reach": "cada criatura em uma emanação de ⟦6⟧ originada no vrock",
+     "desc": "Falha: o alvo fica Envenenado e repete o teste no fim de cada um de seus turnos, encerrando o efeito em si mesmo em caso de sucesso. Enquanto estiver Envenenado, o alvo sofre 5 (1d10) de dano de veneno no início de cada um de seus turnos. Esvaziar um frasco de Água Benta sobre o alvo encerra o efeito antes do tempo."
+    },
+    {
+     "name": "Guincho atordoante (1/dia)",
+     "reach": "cada criatura em uma emanação de ⟦6⟧ originada no vrock (demônios são bem-sucedidos automaticamente)",
+     "desc": "Falha: 10 (3d6) de dano trovejante, e o alvo fica Atordoado até o fim do próximo turno do vrock."
+    }
+   ]
+  }
+ }
+}

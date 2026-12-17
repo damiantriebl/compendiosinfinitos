@@ -1,0 +1,1408 @@
+{
+ "176": {
+  "_en": "Sahuagin Warrior",
+  "_source_hash": "21d227b18d05356b64e9140b2b9da11381c87f941f5b9d65d00e7d637d9dfeda",
+  "names": {
+   "es": "Guerrero sahuagin",
+   "pt": "Guerreiro Sahuagin"
+  },
+  "es": {
+   "langs": [
+    "Sahuagin"
+   ],
+   "traits": [
+    {
+     "name": "Frenesí sanguinario",
+     "desc": "El sahuagin tiene ventaja en las tiradas de ataque contra cualquier criatura que no tenga todos sus puntos de golpe."
+    },
+    {
+     "name": "Anfibio limitado",
+     "desc": "El sahuagin puede respirar aire y agua, pero debe sumergirse al menos una vez cada 4 horas para no asfixiarse fuera del agua."
+    },
+    {
+     "name": "Telepatía con tiburones",
+     "desc": "El sahuagin puede controlar mágicamente a los tiburones que estén a ⟦36⟧ o menos de él mediante una telepatía especial."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El sahuagin hace dos ataques de Garra."
+    },
+    {
+     "name": "Garra"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Carga acuática",
+     "desc": "El sahuagin nada hasta su velocidad de nado en línea recta hacia un enemigo que pueda ver."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Sahuagin"
+   ],
+   "traits": [
+    {
+     "name": "Frenesi sanguinário",
+     "desc": "O sahuagin tem vantagem em jogadas de ataque contra qualquer criatura que não esteja com todos os seus pontos de vida."
+    },
+    {
+     "name": "Anfíbio limitado",
+     "desc": "O sahuagin pode respirar ar e água, mas precisa ficar submerso pelo menos uma vez a cada 4 horas para não sufocar fora da água."
+    },
+    {
+     "name": "Telepatia com tubarões",
+     "desc": "O sahuagin pode controlar magicamente tubarões a até ⟦36⟧ de si, usando uma telepatia especial."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O sahuagin faz dois ataques de Garra."
+    },
+    {
+     "name": "Garra"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Carga aquática",
+     "desc": "O sahuagin nada até seu deslocamento de natação em linha reta na direção de um inimigo que possa ver."
+    }
+   ]
+  }
+ },
+ "177": {
+  "_en": "Salamander",
+  "_source_hash": "36eb7fc985cfa54ec408fd54da040453e85f45ccd5d18ac95cc92b24fd24ba54",
+  "names": {
+   "es": "Salamandra",
+   "pt": "Salamandra"
+  },
+  "es": {
+   "langs": [
+    "Primordial (ígneo)"
+   ],
+   "traits": [
+    {
+     "name": "Aura de fuego",
+     "desc": "Al final de cada uno de los turnos de la salamandra, cada criatura que ella elija en una emanación de ⟦1.5⟧ que surge de la salamandra recibe 7 (2d6) de daño de fuego."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "La salamandra hace dos ataques de Lanza de llamas. Puede reemplazar un ataque por un uso de Constreñir."
+    },
+    {
+     "name": "Lanza de llamas",
+     "desc": "Impacto o fallo: la lanza regresa mágicamente a la mano de la salamandra inmediatamente después de un ataque a distancia."
+    },
+    {
+     "name": "Constreñir",
+     "reach": "una criatura Grande o más pequeña que la salamandra pueda ver a ⟦3⟧ o menos de ella",
+     "desc": "Fallo: 11 (2d6 + 4) de daño contundente más 7 (2d6) de daño de fuego. El objetivo queda Agarrado (CD 14 para escapar) y queda Apresado hasta que termine el agarre."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Primordial (Ignano)"
+   ],
+   "traits": [
+    {
+     "name": "Aura de fogo",
+     "desc": "No fim de cada turno da salamandra, cada criatura à escolha dela em uma emanação de ⟦1.5⟧ originada na salamandra sofre 7 (2d6) de dano de fogo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "A salamandra faz dois ataques de Lança de chamas. Ela pode substituir um ataque por um uso de Constringir."
+    },
+    {
+     "name": "Lança de chamas",
+     "desc": "Acerto ou erro: a lança retorna magicamente à mão da salamandra imediatamente após um ataque à distância."
+    },
+    {
+     "name": "Constringir",
+     "reach": "uma criatura Grande ou menor que a salamandra possa ver a até ⟦3⟧",
+     "desc": "Falha: 11 (2d6 + 4) de dano contundente mais 7 (2d6) de dano de fogo. O alvo fica Agarrado (CD 14 para escapar) e fica Contido até o agarrão terminar."
+    }
+   ]
+  }
+ },
+ "178": {
+  "_en": "Satyr",
+  "_source_hash": "eeb8cea3923aaf3b25b0a841afcff6fe6e0c00efecbdd5947e63ac467820cd2e",
+  "names": {
+   "es": "Sátiro",
+   "pt": "Sátiro"
+  },
+  "es": {
+   "langs": [
+    "Común, élfico, silvano"
+   ],
+   "traits": [
+    {
+     "name": "Resistencia a la magia",
+     "desc": "El sátiro tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Cascos",
+     "desc": "Si el objetivo es una criatura Mediana o más pequeña, el sátiro lo empuja hasta ⟦3⟧ en línea recta, alejándolo de sí."
+    },
+    {
+     "name": "Burla",
+     "reach": "una criatura que el sátiro pueda ver a ⟦27⟧ o menos de él",
+     "desc": "Fallo: 5 (1d6 + 2) de daño psíquico."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum, Élfico, Silvestre"
+   ],
+   "traits": [
+    {
+     "name": "Resistência à magia",
+     "desc": "O sátiro tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Cascos",
+     "desc": "Se o alvo for uma criatura Média ou menor, o sátiro o empurra até ⟦3⟧ em linha reta para longe de si."
+    },
+    {
+     "name": "Zombaria",
+     "reach": "uma criatura que o sátiro possa ver a até ⟦27⟧",
+     "desc": "Falha: 5 (1d6 + 2) de dano psíquico."
+    }
+   ]
+  }
+ },
+ "179": {
+  "_en": "Scout",
+  "_source_hash": "081e1e03de0509b260ebc983789aeaf77bebcb6bf2eee70372853210c0b161f4",
+  "names": {
+   "es": "Explorador",
+   "pt": "Batedor"
+  },
+  "es": {
+   "langs": [
+    "Común y otro idioma"
+   ],
+   "gear": [
+    "Armadura de cuero",
+    "Arco largo",
+    "Espada corta"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El explorador hace dos ataques, con Espada corta y Arco largo en cualquier combinación."
+    },
+    {
+     "name": "Espada corta"
+    },
+    {
+     "name": "Arco largo"
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum e mais um idioma"
+   ],
+   "gear": [
+    "Armadura de Couro",
+    "Arco Longo",
+    "Espada Curta"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O batedor faz dois ataques, usando Espada Curta e Arco Longo em qualquer combinação."
+    },
+    {
+     "name": "Espada Curta"
+    },
+    {
+     "name": "Arco Longo"
+    }
+   ]
+  }
+ },
+ "180": {
+  "_en": "Sea Hag",
+  "_source_hash": "54fcdb355a1d5541151b61fde0781f85b6d996cc274c9e638732dd773572fc09",
+  "names": {
+   "es": "Saga de los mares",
+   "pt": "Bruxa do Mar"
+  },
+  "es": {
+   "langs": [
+    "Común, gigante, primordial (acuano)"
+   ],
+   "traits": [
+    {
+     "name": "Anfibio",
+     "desc": "La saga puede respirar aire y agua."
+    },
+    {
+     "name": "Magia de aquelarre",
+     "desc": "Mientras esté a ⟦9⟧ o menos de al menos dos sagas aliadas, la saga puede lanzar uno de los siguientes conjuros, sin componentes materiales, con el tiempo de lanzamiento normal del conjuro y usando Inteligencia como aptitud mágica (CD de salvación de conjuros 11): Augurio, Encontrar familiar, Identificar, Localizar objeto, Escudriñar o Sirviente invisible. La saga debe terminar un descanso largo antes de volver a usar este rasgo para lanzar ese conjuro."
+    },
+    {
+     "name": "Apariencia vil",
+     "desc": "Tirada de salvación de Sabiduría: CD 11, cualquier Bestia o Humanoide que empiece su turno a ⟦9⟧ o menos de la saga y pueda ver la verdadera forma de la saga. Fallo: el objetivo queda Asustado hasta el inicio de su siguiente turno. Éxito: el objetivo es inmune a la Apariencia vil de esta saga durante 24 horas."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Mirada mortal (Recarga 5–6)",
+     "reach": "una criatura Asustada que la saga pueda ver a ⟦9⟧ o menos de ella",
+     "desc": "Fallo: si el objetivo tiene 20 puntos de golpe o menos, cae a 0 puntos de golpe. De lo contrario, recibe 13 (3d8) de daño psíquico."
+    },
+    {
+     "name": "Apariencia ilusoria",
+     "desc": "La saga lanza Disfrazarse usando Constitución como aptitud mágica (CD de salvación de conjuros 13). La duración del conjuro es de 24 horas."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum, Gigante, Primordial (Aquano)"
+   ],
+   "traits": [
+    {
+     "name": "Anfíbio",
+     "desc": "A bruxa pode respirar ar e água."
+    },
+    {
+     "name": "Magia de conciliábulo",
+     "desc": "Enquanto estiver a até ⟦9⟧ de pelo menos duas bruxas aliadas, a bruxa pode conjurar uma das seguintes magias, sem precisar de componentes materiais, usando o tempo de conjuração normal da magia e usando Inteligência como atributo de conjuração (CD de resistência de magia 11): Augúrio, Convocar Familiar, Identificação, Localizar Objeto, Vidência ou Servo Invisível. A bruxa precisa terminar um descanso longo antes de usar esta característica para conjurar essa magia novamente."
+    },
+    {
+     "name": "Aparência vil",
+     "desc": "Teste de Resistência de Sabedoria: CD 11, qualquer Fera ou Humanoide que comece o turno a até ⟦9⟧ da bruxa e possa ver a verdadeira forma dela. Falha: o alvo fica Amedrontado até o início do próximo turno dele. Sucesso: o alvo fica imune à Aparência vil desta bruxa por 24 horas."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Olhar mortal (Recarga 5–6)",
+     "reach": "uma criatura Amedrontada que a bruxa possa ver a até ⟦9⟧",
+     "desc": "Falha: se o alvo tiver 20 pontos de vida ou menos, ele cai para 0 pontos de vida. Caso contrário, o alvo sofre 13 (3d8) de dano psíquico."
+    },
+    {
+     "name": "Aparência ilusória",
+     "desc": "A bruxa conjura Disfarçar-se, usando Constituição como atributo de conjuração (CD de resistência de magia 13). A duração da magia é de 24 horas."
+    }
+   ]
+  }
+ },
+ "181": {
+  "_en": "Shadow",
+  "_source_hash": "60d3a83ee384f6aa96ba40a1c8e8597b4264441e37ffdb9f3c75053e1622f074",
+  "names": {
+   "es": "Sombra",
+   "pt": "Sombra"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Amorfo",
+     "desc": "La sombra puede moverse por un espacio de apenas 2,5 cm de ancho sin gastar movimiento adicional para hacerlo."
+    },
+    {
+     "name": "Debilidad a la luz del sol",
+     "desc": "Mientras esté bajo la luz del sol, la sombra tiene desventaja en las pruebas de D20."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Zarpazo drenante",
+     "desc": ", y la puntuación de Fuerza del objetivo disminuye en 1d4. El objetivo muere si esto reduce esa puntuación a 0. Si un Humanoide muere por este ataque, una Sombra surge del cadáver 1d4 horas después."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Sigilo sombrío",
+     "desc": "Mientras esté en luz tenue u oscuridad, la sombra realiza la acción de Esconderse."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Amorfo",
+     "desc": "A sombra pode se mover por um espaço de apenas 2,5 cm de largura sem gastar movimento extra para isso."
+    },
+    {
+     "name": "Fraqueza à luz solar",
+     "desc": "Enquanto estiver sob a luz do sol, a sombra tem desvantagem em testes de D20."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Golpe drenante",
+     "desc": ", e o valor de Força do alvo diminui em 1d4. O alvo morre se isso reduzir esse valor a 0. Se um Humanoide for morto por este ataque, uma Sombra se ergue do cadáver 1d4 horas depois."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Furtividade sombria",
+     "desc": "Enquanto estiver em penumbra ou escuridão, a sombra realiza a ação de Esconder."
+    }
+   ]
+  }
+ },
+ "182": {
+  "_en": "Shambling Mound",
+  "_source_hash": "8e07d3a73e3dcf9783798ed98e80342ee09db2596da382c0a123db7418b9d3bc",
+  "names": {
+   "es": "Broza movediza",
+   "pt": "Monte Ambulante"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Absorción de relámpagos",
+     "desc": "Cada vez que la broza movediza se ve sometida a daño de relámpago, recupera una cantidad de puntos de golpe igual al daño de relámpago infligido."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "La broza movediza hace tres ataques de Zarcillo cargado. Puede reemplazar un ataque por un uso de Engullir."
+    },
+    {
+     "name": "Zarcillo cargado",
+     "desc": "Si el objetivo es una criatura Mediana o más pequeña, la broza movediza lo atrae ⟦1.5⟧ en línea recta hacia sí."
+    },
+    {
+     "name": "Engullir",
+     "reach": "una criatura Mediana o más pequeña a ⟦1.5⟧ o menos",
+     "desc": "Fallo: el objetivo es arrastrado al espacio de la broza movediza y queda Agarrado (CD 14 para escapar). Hasta que termine el agarre, el objetivo queda Cegado y Apresado, y recibe 10 (3d6) de daño de relámpago al inicio de cada uno de sus turnos. Cuando la broza movediza se mueve, el objetivo Agarrado se mueve con ella, sin costarle movimiento adicional. La broza movediza solo puede tener Agarrada a una criatura con esta acción a la vez."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Absorção elétrica",
+     "desc": "Sempre que o monte ambulante é submetido a dano elétrico, ele recupera uma quantidade de pontos de vida igual ao dano elétrico causado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O monte ambulante faz três ataques de Gavinha carregada. Ele pode substituir um ataque por um uso de Engolfar."
+    },
+    {
+     "name": "Gavinha carregada",
+     "desc": "Se o alvo for uma criatura Média ou menor, o monte ambulante o puxa ⟦1.5⟧ em linha reta na sua direção."
+    },
+    {
+     "name": "Engolfar",
+     "reach": "uma criatura Média ou menor a até ⟦1.5⟧",
+     "desc": "Falha: o alvo é puxado para o espaço do monte ambulante e fica Agarrado (CD 14 para escapar). Até o agarrão terminar, o alvo fica Cego e Contido, e sofre 10 (3d6) de dano elétrico no início de cada um de seus turnos. Quando o monte ambulante se move, o alvo Agarrado se move com ele, sem custo de movimento extra. O monte ambulante só pode manter uma criatura Agarrada com esta ação de cada vez."
+    }
+   ]
+  }
+ },
+ "183": {
+  "_en": "Shield Guardian",
+  "_source_hash": "354aba5295565413b427f1286a3d802917366b70341c0dd4bc808114bff6a15d",
+  "names": {
+   "es": "Guardián escudo",
+   "pt": "Guardião Escudo"
+  },
+  "es": {
+   "langs": [
+    "Entiende órdenes dadas en cualquier idioma, pero no puede hablar"
+   ],
+   "traits": [
+    {
+     "name": "Vinculado",
+     "desc": "El guardián está vinculado mágicamente a un amuleto. Mientras el guardián y su amuleto estén en el mismo plano de existencia, quien lleve el amuleto puede llamar telepáticamente al guardián para que acuda a él, y el guardián conoce la distancia y la dirección hasta el amuleto. Si el guardián está a ⟦18⟧ o menos del portador del amuleto, la mitad de todo el daño que reciba el portador (redondeando hacia arriba) se transfiere al guardián."
+    },
+    {
+     "name": "Regeneración",
+     "desc": "El guardián recupera 10 puntos de golpe al inicio de cada uno de sus turnos si tiene al menos 1 punto de golpe."
+    },
+    {
+     "name": "Almacenar conjuros",
+     "desc": "Un lanzador de conjuros que lleve el amuleto del guardián puede hacer que el guardián almacene un conjuro de nivel 4 o inferior. Para hacerlo, el portador debe lanzar el conjuro sobre el guardián mientras esté a ⟦1.5⟧ o menos de él. El conjuro no tiene efecto, pero queda almacenado en el guardián. Cualquier conjuro almacenado antes se pierde cuando se almacena uno nuevo. El guardián puede lanzar el conjuro almacenado con los parámetros que haya fijado el lanzador original, sin componentes de conjuro y usando la aptitud mágica del lanzador. Después, el conjuro almacenado se pierde."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El guardián hace dos ataques de Puño."
+    },
+    {
+     "name": "Puño"
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Protección",
+     "desc": "Desencadenante: una tirada de ataque impacta al portador del amuleto del guardián mientras el portador está a ⟦1.5⟧ o menos del guardián. Respuesta: el portador obtiene un bonificador de +5 a la CA, incluso contra el ataque desencadenante, lo que puede hacer que falle, hasta el inicio del siguiente turno del guardián."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Entende comandos dados em qualquer idioma, mas não consegue falar"
+   ],
+   "traits": [
+    {
+     "name": "Vinculado",
+     "desc": "O guardião está magicamente vinculado a um amuleto. Enquanto o guardião e seu amuleto estiverem no mesmo plano de existência, o portador do amuleto pode chamar o guardião telepaticamente para ir até ele, e o guardião sabe a distância e a direção até o amuleto. Se o guardião estiver a até ⟦18⟧ do portador do amuleto, metade de qualquer dano que o portador sofrer (arredondado para cima) é transferida para o guardião."
+    },
+    {
+     "name": "Regeneração",
+     "desc": "O guardião recupera 10 pontos de vida no início de cada um de seus turnos se tiver pelo menos 1 ponto de vida."
+    },
+    {
+     "name": "Armazenar magia",
+     "desc": "Um conjurador que use o amuleto do guardião pode fazer o guardião armazenar uma magia de nível 4 ou inferior. Para isso, o portador precisa conjurar a magia no guardião enquanto estiver a até ⟦1.5⟧ dele. A magia não tem efeito, mas fica armazenada no guardião. Qualquer magia armazenada antes se perde quando uma nova magia é armazenada. O guardião pode conjurar a magia armazenada com quaisquer parâmetros definidos pelo conjurador original, sem precisar de componentes de magia e usando o atributo de conjuração do conjurador. Depois disso, a magia armazenada se perde."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O guardião faz dois ataques de Punho."
+    },
+    {
+     "name": "Punho"
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Proteção",
+     "desc": "Gatilho: uma jogada de ataque atinge o portador do amuleto do guardião enquanto o portador está a até ⟦1.5⟧ do guardião. Resposta: o portador recebe +5 de bônus na CA, inclusive contra o ataque que serviu de gatilho, possivelmente fazendo-o errar, até o início do próximo turno do guardião."
+    }
+   ]
+  }
+ },
+ "184": {
+  "_en": "Silver Dragon Wyrmling",
+  "_source_hash": "2ecdd57e4a6648ced776aa832885e7216b9cef4b47dfe9a3b6e71fd93a946632",
+  "names": {
+   "es": "Cría de dragón de plata",
+   "pt": "Filhote de Dragão de Prata"
+  },
+  "es": {
+   "tag": "Metálico",
+   "langs": [
+    "Dracónico"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace dos ataques de Desgarrar."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de frío (Recarga 5–6)",
+     "reach": "cada criatura en un cono de ⟦4.5⟧"
+    },
+    {
+     "name": "Aliento paralizante",
+     "reach": "cada criatura en un cono de ⟦4.5⟧",
+     "desc": "Primer fallo: el objetivo queda Incapacitado hasta el final de su siguiente turno, momento en que repite la salvación. Segundo fallo: el objetivo queda Paralizado y repite la salvación al final de cada uno de sus turnos; el efecto termina para él si tiene éxito. Pasado 1 minuto, tiene éxito automáticamente."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Metálico",
+   "langs": [
+    "Dracônico"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz dois ataques de Dilacerar."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro de frio (Recarga 5–6)",
+     "reach": "cada criatura em um cone de ⟦4.5⟧"
+    },
+    {
+     "name": "Sopro paralisante",
+     "reach": "cada criatura em um cone de ⟦4.5⟧",
+     "desc": "Primeira falha: o alvo fica Incapacitado até o fim do próximo turno dele, quando repete o teste. Segunda falha: o alvo fica Paralisado e repete o teste no fim de cada um de seus turnos, encerrando o efeito em si mesmo em caso de sucesso. Após 1 minuto, ele obtém sucesso automaticamente."
+    }
+   ]
+  }
+ },
+ "185": {
+  "_en": "Young Silver Dragon",
+  "_source_hash": "ff68b7b49733da624d0d5fb82dcd1f9dfc791ed38dee43b364deec2d65a99f3e",
+  "names": {
+   "es": "Dragón de plata joven",
+   "pt": "Dragão de Prata Jovem"
+  },
+  "es": {
+   "tag": "Metálico",
+   "langs": [
+    "Común, dracónico"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace tres ataques de Desgarrar. Puede reemplazar un ataque por un uso de Aliento paralizante."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de frío (Recarga 5–6)",
+     "reach": "cada criatura en un cono de ⟦9⟧"
+    },
+    {
+     "name": "Aliento paralizante",
+     "reach": "cada criatura en un cono de ⟦9⟧",
+     "desc": "Primer fallo: el objetivo queda Incapacitado hasta el final de su siguiente turno, momento en que repite la salvación. Segundo fallo: el objetivo queda Paralizado y repite la salvación al final de cada uno de sus turnos; el efecto termina para él si tiene éxito. Pasado 1 minuto, tiene éxito automáticamente."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Metálico",
+   "langs": [
+    "Comum, Dracônico"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz três ataques de Dilacerar. Ele pode substituir um ataque por um uso de Sopro paralisante."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro de frio (Recarga 5–6)",
+     "reach": "cada criatura em um cone de ⟦9⟧"
+    },
+    {
+     "name": "Sopro paralisante",
+     "reach": "cada criatura em um cone de ⟦9⟧",
+     "desc": "Primeira falha: o alvo fica Incapacitado até o fim do próximo turno dele, quando repete o teste. Segunda falha: o alvo fica Paralisado e repete o teste no fim de cada um de seus turnos, encerrando o efeito em si mesmo em caso de sucesso. Após 1 minuto, ele obtém sucesso automaticamente."
+    }
+   ]
+  }
+ },
+ "186": {
+  "_en": "Adult Silver Dragon",
+  "_source_hash": "2bfa36d6110f85c574d278b8c0aae8bc67e5a014b6099b6cdf67921c495387c9",
+  "names": {
+   "es": "Dragón de plata adulto",
+   "pt": "Dragão de Prata Adulto"
+  },
+  "es": {
+   "tag": "Metálico",
+   "langs": [
+    "Común, dracónico"
+   ],
+   "traits": [
+    {
+     "name": "Resistencia legendaria (3/día, o 4/día en su guarida)",
+     "desc": "Si el dragón falla una tirada de salvación, puede elegir tener éxito en su lugar."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace tres ataques de Desgarrar. Puede reemplazar un ataque por un uso de (A) Aliento paralizante o (B) Lanzamiento de conjuros para lanzar Cuchillo de hielo."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de frío (Recarga 5–6)",
+     "reach": "cada criatura en un cono de ⟦18⟧"
+    },
+    {
+     "name": "Aliento paralizante",
+     "reach": "cada criatura en un cono de ⟦18⟧",
+     "desc": "Primer fallo: el objetivo queda Incapacitado hasta el final de su siguiente turno, momento en que repite la salvación. Segundo fallo: el objetivo queda Paralizado y repite la salvación al final de cada uno de sus turnos; el efecto termina para él si tiene éxito. Pasado 1 minuto, tiene éxito automáticamente."
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El dragón lanza uno de los siguientes conjuros, sin componentes materiales y usando Carisma como aptitud mágica (CD de salvación de conjuros 19, +11 para impactar con ataques de conjuro):\nA voluntad: Detectar magia, Inmovilizar monstruo, Cuchillo de hielo, Cambiar de forma (solo forma de Bestia o de Humanoide, sin puntos de golpe temporales obtenidos del conjuro y sin necesidad de Concentración ni de puntos de golpe temporales para mantener el conjuro)\n1/día cada uno: Tormenta de hielo (versión de nivel 5), Zona de la verdad"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de acciones legendarias: 3 (4 en su guarida)",
+     "desc": "Inmediatamente después del turno de otra criatura, el dragón puede gastar un uso para realizar una de las siguientes acciones. El dragón recupera todos los usos gastados al inicio de cada uno de sus turnos."
+    },
+    {
+     "name": "Escalofrío",
+     "desc": "El dragón usa Lanzamiento de conjuros para lanzar Inmovilizar monstruo. El dragón no puede volver a realizar esta acción hasta el inicio de su siguiente turno."
+    },
+    {
+     "name": "Vendaval gélido",
+     "desc": "Tirada de salvación de Destreza: CD 19, cada criatura en una línea de ⟦18⟧ de largo y ⟦3⟧ de ancho. Fallo: 14 (4d6) de daño de frío, y el objetivo es empujado hasta ⟦9⟧ en línea recta, alejándose del dragón. Éxito: solo mitad de daño. Fallo o éxito: el dragón no puede volver a realizar esta acción hasta el inicio de su siguiente turno."
+    },
+    {
+     "name": "Abalanzarse",
+     "desc": "El dragón se mueve hasta la mitad de su velocidad y hace un ataque de Desgarrar."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Metálico",
+   "langs": [
+    "Comum, Dracônico"
+   ],
+   "traits": [
+    {
+     "name": "Resistência lendária (3/dia, ou 4/dia no covil)",
+     "desc": "Se o dragão falhar em um teste de resistência, ele pode escolher ser bem-sucedido em vez disso."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz três ataques de Dilacerar. Ele pode substituir um ataque por um uso de (A) Sopro paralisante ou (B) Conjuração para conjurar Faca de Gelo."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro de frio (Recarga 5–6)",
+     "reach": "cada criatura em um cone de ⟦18⟧"
+    },
+    {
+     "name": "Sopro paralisante",
+     "reach": "cada criatura em um cone de ⟦18⟧",
+     "desc": "Primeira falha: o alvo fica Incapacitado até o fim do próximo turno dele, quando repete o teste. Segunda falha: o alvo fica Paralisado e repete o teste no fim de cada um de seus turnos, encerrando o efeito em si mesmo em caso de sucesso. Após 1 minuto, ele obtém sucesso automaticamente."
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O dragão conjura uma das seguintes magias, sem precisar de componentes materiais e usando Carisma como atributo de conjuração (CD de resistência de magia 19, +11 para acertar com ataques de magia):\nÀ vontade: Detectar Magia, Imobilizar Monstro, Faca de Gelo, Metamorfose Verdadeira (apenas forma de Fera ou de Humanoide, sem pontos de vida temporários obtidos da magia e sem exigir Concentração nem pontos de vida temporários para manter a magia)\n1/dia cada: Tempestade de Gelo (versão de nível 5), Zona da Verdade"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de ações lendárias: 3 (4 no covil)",
+     "desc": "Imediatamente após o turno de outra criatura, o dragão pode gastar um uso para realizar uma das seguintes ações. O dragão recupera todos os usos gastos no início de cada um de seus turnos."
+    },
+    {
+     "name": "Calafrio",
+     "desc": "O dragão usa Conjuração para conjurar Imobilizar Monstro. O dragão não pode realizar esta ação novamente até o início do próximo turno dele."
+    },
+    {
+     "name": "Vendaval gélido",
+     "desc": "Teste de Resistência de Destreza: CD 19, cada criatura em uma linha de ⟦18⟧ de comprimento e ⟦3⟧ de largura. Falha: 14 (4d6) de dano de frio, e o alvo é empurrado até ⟦9⟧ em linha reta para longe do dragão. Sucesso: apenas metade do dano. Falha ou sucesso: o dragão não pode realizar esta ação novamente até o início do próximo turno dele."
+    },
+    {
+     "name": "Bote",
+     "desc": "O dragão se move até metade do seu deslocamento e faz um ataque de Dilacerar."
+    }
+   ]
+  }
+ },
+ "187": {
+  "_en": "Ancient Silver Dragon",
+  "_source_hash": "6b92481bd7019a9965f2245d96969d5fc911c31b642d14ffab06a12583e256cd",
+  "names": {
+   "es": "Dragón de plata anciano",
+   "pt": "Dragão de Prata Ancião"
+  },
+  "es": {
+   "tag": "Metálico",
+   "langs": [
+    "Común, dracónico"
+   ],
+   "traits": [
+    {
+     "name": "Resistencia legendaria (4/día, o 5/día en su guarida)",
+     "desc": "Si el dragón falla una tirada de salvación, puede elegir tener éxito en su lugar."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El dragón hace tres ataques de Desgarrar. Puede reemplazar un ataque por un uso de (A) Aliento paralizante o (B) Lanzamiento de conjuros para lanzar Cuchillo de hielo (versión de nivel 2)."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Aliento de frío (Recarga 5–6)",
+     "reach": "cada criatura en un cono de ⟦27⟧"
+    },
+    {
+     "name": "Aliento paralizante",
+     "reach": "cada criatura en un cono de ⟦27⟧",
+     "desc": "Primer fallo: el objetivo queda Incapacitado hasta el final de su siguiente turno, momento en que repite la salvación. Segundo fallo: el objetivo queda Paralizado y repite la salvación al final de cada uno de sus turnos; el efecto termina para él si tiene éxito. Pasado 1 minuto, tiene éxito automáticamente."
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El dragón lanza uno de los siguientes conjuros, sin componentes materiales y usando Carisma como aptitud mágica (CD de salvación de conjuros 23, +15 para impactar con ataques de conjuro):\nA voluntad: Detectar magia, Inmovilizar monstruo, Cuchillo de hielo (versión de nivel 2), Cambiar de forma (solo forma de Bestia o de Humanoide, sin puntos de golpe temporales obtenidos del conjuro y sin necesidad de Concentración ni de puntos de golpe temporales para mantener el conjuro)\n1/día cada uno: Controlar el clima, Tormenta de hielo (versión de nivel 7), Teletransporte, Zona de la verdad"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de acciones legendarias: 3 (4 en su guarida)",
+     "desc": "Inmediatamente después del turno de otra criatura, el dragón puede gastar un uso para realizar una de las siguientes acciones. El dragón recupera todos los usos gastados al inicio de cada uno de sus turnos."
+    },
+    {
+     "name": "Escalofrío",
+     "desc": "El dragón usa Lanzamiento de conjuros para lanzar Inmovilizar monstruo. El dragón no puede volver a realizar esta acción hasta el inicio de su siguiente turno."
+    },
+    {
+     "name": "Vendaval gélido",
+     "desc": "Tirada de salvación de Destreza: CD 23, cada criatura en una línea de ⟦18⟧ de largo y ⟦3⟧ de ancho. Fallo: 14 (4d6) de daño de frío, y el objetivo es empujado hasta ⟦9⟧ en línea recta, alejándose del dragón. Éxito: solo mitad de daño. Fallo o éxito: el dragón no puede volver a realizar esta acción hasta el inicio de su siguiente turno."
+    },
+    {
+     "name": "Abalanzarse",
+     "desc": "El dragón se mueve hasta la mitad de su velocidad y hace un ataque de Desgarrar."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Metálico",
+   "langs": [
+    "Comum, Dracônico"
+   ],
+   "traits": [
+    {
+     "name": "Resistência lendária (4/dia, ou 5/dia no covil)",
+     "desc": "Se o dragão falhar em um teste de resistência, ele pode escolher ser bem-sucedido em vez disso."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O dragão faz três ataques de Dilacerar. Ele pode substituir um ataque por um uso de (A) Sopro paralisante ou (B) Conjuração para conjurar Faca de Gelo (versão de nível 2)."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Sopro de frio (Recarga 5–6)",
+     "reach": "cada criatura em um cone de ⟦27⟧"
+    },
+    {
+     "name": "Sopro paralisante",
+     "reach": "cada criatura em um cone de ⟦27⟧",
+     "desc": "Primeira falha: o alvo fica Incapacitado até o fim do próximo turno dele, quando repete o teste. Segunda falha: o alvo fica Paralisado e repete o teste no fim de cada um de seus turnos, encerrando o efeito em si mesmo em caso de sucesso. Após 1 minuto, ele obtém sucesso automaticamente."
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O dragão conjura uma das seguintes magias, sem precisar de componentes materiais e usando Carisma como atributo de conjuração (CD de resistência de magia 23, +15 para acertar com ataques de magia):\nÀ vontade: Detectar Magia, Imobilizar Monstro, Faca de Gelo (versão de nível 2), Metamorfose Verdadeira (apenas forma de Fera ou de Humanoide, sem pontos de vida temporários obtidos da magia e sem exigir Concentração nem pontos de vida temporários para manter a magia)\n1/dia cada: Controlar o Clima, Tempestade de Gelo (versão de nível 7), Teletransporte, Zona da Verdade"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de ações lendárias: 3 (4 no covil)",
+     "desc": "Imediatamente após o turno de outra criatura, o dragão pode gastar um uso para realizar uma das seguintes ações. O dragão recupera todos os usos gastos no início de cada um de seus turnos."
+    },
+    {
+     "name": "Calafrio",
+     "desc": "O dragão usa Conjuração para conjurar Imobilizar Monstro. O dragão não pode realizar esta ação novamente até o início do próximo turno dele."
+    },
+    {
+     "name": "Vendaval gélido",
+     "desc": "Teste de Resistência de Destreza: CD 23, cada criatura em uma linha de ⟦18⟧ de comprimento e ⟦3⟧ de largura. Falha: 14 (4d6) de dano de frio, e o alvo é empurrado até ⟦9⟧ em linha reta para longe do dragão. Sucesso: apenas metade do dano. Falha ou sucesso: o dragão não pode realizar esta ação novamente até o início do próximo turno dele."
+    },
+    {
+     "name": "Bote",
+     "desc": "O dragão se move até metade do seu deslocamento e faz um ataque de Dilacerar."
+    }
+   ]
+  }
+ },
+ "188": {
+  "_en": "Skeleton",
+  "_source_hash": "cf6e7cbdcd9c206445cb5f7f0cdd8cfda958a354353bdbf61c8ff16b477eb134",
+  "names": {
+   "es": "Esqueleto",
+   "pt": "Esqueleto"
+  },
+  "es": {
+   "langs": [
+    "Entiende común y otro idioma, pero no puede hablar"
+   ],
+   "gear": [
+    "Arco corto",
+    "Espada corta"
+   ],
+   "actions": [
+    {
+     "name": "Espada corta"
+    },
+    {
+     "name": "Arco corto"
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Entende Comum e mais um idioma, mas não consegue falar"
+   ],
+   "gear": [
+    "Arco Curto",
+    "Espada Curta"
+   ],
+   "actions": [
+    {
+     "name": "Espada Curta"
+    },
+    {
+     "name": "Arco Curto"
+    }
+   ]
+  }
+ },
+ "189": {
+  "_en": "Warhorse Skeleton",
+  "_source_hash": "c7d1156735f3f27f1e5e09fb8cd6c82541917fe64b6d62277e6493591f76af24",
+  "names": {
+   "es": "Caballo de guerra esqueleto",
+   "pt": "Esqueleto de Cavalo de Guerra"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Cascos",
+     "desc": "Si el objetivo es una criatura Grande o más pequeña y el esqueleto se movió ⟦6+⟧ en línea recta hacia él inmediatamente antes del impacto, el objetivo queda Derribado."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Cascos",
+     "desc": "Se o alvo for uma criatura Grande ou menor e o esqueleto tiver se movido ⟦6+⟧ em linha reta na direção dele imediatamente antes do acerto, o alvo fica Caído."
+    }
+   ]
+  }
+ },
+ "190": {
+  "_en": "Minotaur Skeleton",
+  "_source_hash": "ce32998667febb236c50c3224210e0b87dfc63f0cb0cec2cf986404e86684312",
+  "names": {
+   "es": "Minotauro esqueleto",
+   "pt": "Esqueleto de Minotauro"
+  },
+  "es": {
+   "langs": [
+    "Entiende abisal, pero no puede hablar"
+   ],
+   "actions": [
+    {
+     "name": "Cornada",
+     "desc": "Si el objetivo es una criatura Grande o más pequeña y el esqueleto se movió ⟦6+⟧ en línea recta hacia él inmediatamente antes del impacto, el objetivo recibe 9 (2d8) de daño perforante adicional y queda Derribado."
+    },
+    {
+     "name": "Golpe"
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Entende Abissal, mas não consegue falar"
+   ],
+   "actions": [
+    {
+     "name": "Chifrada",
+     "desc": "Se o alvo for uma criatura Grande ou menor e o esqueleto tiver se movido ⟦6+⟧ em linha reta na direção dele imediatamente antes do acerto, o alvo sofre 9 (2d8) de dano perfurante extra e fica Caído."
+    },
+    {
+     "name": "Pancada"
+    }
+   ]
+  }
+ },
+ "191": {
+  "_en": "Solar",
+  "_source_hash": "dd9514b9bbd29fff8b6c212e28b67930b4e4899a6944edd983f20de939db5c5d",
+  "names": {
+   "es": "Solar",
+   "pt": "Solar"
+  },
+  "es": {
+   "tag": "Ángel",
+   "langs": [
+    "Todos; telepatía ⟦36⟧"
+   ],
+   "traits": [
+    {
+     "name": "Conciencia divina",
+     "desc": "El solar sabe si oye una mentira."
+    },
+    {
+     "name": "Restauración exaltada",
+     "desc": "Si el solar muere fuera del Monte Celestia, su cuerpo desaparece y obtiene un cuerpo nuevo al instante, reviviendo con todos sus puntos de golpe en algún lugar del Monte Celestia."
+    },
+    {
+     "name": "Resistencia legendaria (4/día)",
+     "desc": "Si el solar falla una tirada de salvación, puede elegir tener éxito en su lugar."
+    },
+    {
+     "name": "Resistencia a la magia",
+     "desc": "El solar tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El solar hace dos ataques de Espada voladora. Puede reemplazar un ataque por un uso de Arco asesino."
+    },
+    {
+     "name": "Espada voladora",
+     "desc": "Impacto o fallo: la espada regresa mágicamente a la mano del solar o flota a ⟦1.5⟧ o menos del solar inmediatamente después de un ataque a distancia."
+    },
+    {
+     "name": "Arco asesino",
+     "reach": "una criatura que el solar pueda ver a ⟦180⟧ o menos de él",
+     "desc": "Fallo: si la criatura tiene 100 puntos de golpe o menos, muere. De lo contrario, recibe 24 (4d8 + 6) de daño perforante más 36 (8d8) de daño radiante."
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El solar lanza uno de los siguientes conjuros, sin componentes materiales y usando Carisma como aptitud mágica (CD de salvación de conjuros 25):\nA voluntad: Detectar el bien y el mal\n1/día cada uno: Comunión, Controlar el clima, Disipar el bien y el mal, Resurrección"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Ayuda divina (3/día)",
+     "desc": "El solar lanza Curar heridas (versión de nivel 2), Restablecimiento menor o Levantar maldición, usando la misma aptitud mágica que en Lanzamiento de conjuros."
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de acciones legendarias: 3",
+     "desc": "Inmediatamente después del turno de otra criatura, el solar puede gastar un uso para realizar una de las siguientes acciones. El solar recupera todos los usos gastados al inicio de cada uno de sus turnos."
+    },
+    {
+     "name": "Mirada cegadora",
+     "desc": "Tirada de salvación de Constitución: CD 25, una criatura que el solar pueda ver a ⟦36⟧ o menos de él. Fallo: el objetivo queda Cegado durante 1 minuto. Fallo o éxito: el solar no puede volver a realizar esta acción hasta el inicio de su siguiente turno."
+    },
+    {
+     "name": "Teletransporte radiante",
+     "desc": "El solar se teletransporta hasta ⟦18⟧ a un espacio desocupado que pueda ver. Tirada de salvación de Destreza: CD 25, cada criatura en una emanación de ⟦3⟧ que surge del solar en su espacio de destino. Fallo: 11 (2d10) de daño radiante. Éxito: mitad de daño."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Anjo",
+   "langs": [
+    "Todos; telepatia ⟦36⟧"
+   ],
+   "traits": [
+    {
+     "name": "Percepção divina",
+     "desc": "O solar sabe quando ouve uma mentira."
+    },
+    {
+     "name": "Restauração exaltada",
+     "desc": "Se o solar morrer fora do Monte Celestia, seu corpo desaparece e ele ganha um novo corpo instantaneamente, revivendo com todos os seus pontos de vida em algum lugar do Monte Celestia."
+    },
+    {
+     "name": "Resistência lendária (4/dia)",
+     "desc": "Se o solar falhar em um teste de resistência, ele pode escolher ser bem-sucedido em vez disso."
+    },
+    {
+     "name": "Resistência à magia",
+     "desc": "O solar tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O solar faz dois ataques de Espada voadora. Ele pode substituir um ataque por um uso de Arco assassino."
+    },
+    {
+     "name": "Espada voadora",
+     "desc": "Acerto ou erro: a espada retorna magicamente à mão do solar ou flutua a até ⟦1.5⟧ dele imediatamente após um ataque à distância."
+    },
+    {
+     "name": "Arco assassino",
+     "reach": "uma criatura que o solar possa ver a até ⟦180⟧",
+     "desc": "Falha: se a criatura tiver 100 pontos de vida ou menos, ela morre. Caso contrário, ela sofre 24 (4d8 + 6) de dano perfurante mais 36 (8d8) de dano radiante."
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O solar conjura uma das seguintes magias, sem precisar de componentes materiais e usando Carisma como atributo de conjuração (CD de resistência de magia 25):\nÀ vontade: Detectar o Bem e o Mal\n1/dia cada: Comunhão, Controlar o Clima, Dissipar o Bem e o Mal, Ressurreição"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Auxílio divino (3/dia)",
+     "desc": "O solar conjura Curar Ferimentos (versão de nível 2), Restauração Menor ou Remover Maldição, usando o mesmo atributo de conjuração da Conjuração."
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de ações lendárias: 3",
+     "desc": "Imediatamente após o turno de outra criatura, o solar pode gastar um uso para realizar uma das seguintes ações. O solar recupera todos os usos gastos no início de cada um de seus turnos."
+    },
+    {
+     "name": "Olhar cegante",
+     "desc": "Teste de Resistência de Constituição: CD 25, uma criatura que o solar possa ver a até ⟦36⟧. Falha: o alvo fica Cego por 1 minuto. Falha ou sucesso: o solar não pode realizar esta ação novamente até o início do próximo turno dele."
+    },
+    {
+     "name": "Teletransporte radiante",
+     "desc": "O solar se teletransporta até ⟦18⟧ para um espaço desocupado que possa ver. Teste de Resistência de Destreza: CD 25, cada criatura em uma emanação de ⟦3⟧ originada no solar em seu espaço de destino. Falha: 11 (2d10) de dano radiante. Sucesso: metade do dano."
+    }
+   ]
+  }
+ },
+ "192": {
+  "_en": "Specter",
+  "_source_hash": "a609178d406ec26aafd0a869ca74f40cfefc5a59aa4ffd03b4571177cc2435de",
+  "names": {
+   "es": "Espectro",
+   "pt": "Espectro"
+  },
+  "es": {
+   "langs": [
+    "Entiende común y otro idioma, pero no puede hablar"
+   ],
+   "traits": [
+    {
+     "name": "Movimiento incorpóreo",
+     "desc": "El espectro puede moverse a través de otras criaturas y objetos como si fueran terreno difícil. Recibe 5 (1d10) de daño de fuerza si termina su turno dentro de un objeto."
+    },
+    {
+     "name": "Sensibilidad a la luz del sol",
+     "desc": "Mientras esté bajo la luz del sol, el espectro tiene desventaja en las pruebas de atributo y en las tiradas de ataque."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Drenar vida",
+     "desc": "Si el objetivo es una criatura, su máximo de puntos de golpe disminuye en una cantidad igual al daño recibido."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Entende Comum e mais um idioma, mas não consegue falar"
+   ],
+   "traits": [
+    {
+     "name": "Movimento incorpóreo",
+     "desc": "O espectro pode se mover através de outras criaturas e objetos como se fossem terreno difícil. Ele sofre 5 (1d10) de dano de energia se terminar o turno dentro de um objeto."
+    },
+    {
+     "name": "Sensibilidade à luz solar",
+     "desc": "Enquanto estiver sob a luz do sol, o espectro tem desvantagem em testes de atributo e jogadas de ataque."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Drenar vida",
+     "desc": "Se o alvo for uma criatura, seu máximo de pontos de vida diminui em uma quantidade igual ao dano sofrido."
+    }
+   ]
+  }
+ },
+ "193": {
+  "_en": "Sphinx of Wonder",
+  "_source_hash": "07ba02ac3ce5f0e1f1b8385e3fef4f08a9eed7614d9fc565a2a18a4015f62e00",
+  "names": {
+   "es": "Esfinge de las maravillas",
+   "pt": "Esfinge das Maravilhas"
+  },
+  "es": {
+   "langs": [
+    "Celestial, común"
+   ],
+   "traits": [
+    {
+     "name": "Resistencia a la magia",
+     "desc": "La esfinge tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Desgarrar"
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Arrebato de ingenio (2/día)",
+     "desc": "Desencadenante: la esfinge u otra criatura a ⟦9⟧ o menos de ella hace una prueba de atributo o una tirada de salvación. Respuesta: la esfinge suma 2 a la tirada."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Celestial, Comum"
+   ],
+   "traits": [
+    {
+     "name": "Resistência à magia",
+     "desc": "A esfinge tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Dilacerar"
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Lampejo de engenhosidade (2/dia)",
+     "desc": "Gatilho: a esfinge ou outra criatura a até ⟦9⟧ dela faz um teste de atributo ou um teste de resistência. Resposta: a esfinge adiciona 2 à jogada."
+    }
+   ]
+  }
+ },
+ "194": {
+  "_en": "Sphinx of Lore",
+  "_source_hash": "22dcee7b24d43da4dff9342b1fef43171938e488c549dbe1b58120d1a82b21b9",
+  "names": {
+   "es": "Esfinge del saber",
+   "pt": "Esfinge do Saber"
+  },
+  "es": {
+   "langs": [
+    "Celestial, común"
+   ],
+   "traits": [
+    {
+     "name": "Inescrutable",
+     "desc": "Ninguna magia puede observar a la esfinge a distancia ni detectar sus pensamientos sin su permiso. Las pruebas de Sabiduría (Perspicacia) para averiguar sus intenciones o su sinceridad se hacen con desventaja."
+    },
+    {
+     "name": "Resistencia legendaria (3/día, o 4/día en su guarida)",
+     "desc": "Si la esfinge falla una tirada de salvación, puede elegir tener éxito en su lugar."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "La esfinge hace tres ataques de Garra."
+    },
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Rugido desgarramentes (Recarga 5–6)",
+     "reach": "cada enemigo en una emanación de ⟦90⟧ que surge de la esfinge",
+     "desc": "Fallo: 35 (10d6) de daño psíquico, y el objetivo queda Incapacitado hasta el inicio del siguiente turno de la esfinge."
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "La esfinge lanza uno de los siguientes conjuros, sin componentes materiales y usando Inteligencia como aptitud mágica (CD de salvación de conjuros 16):\nA voluntad: Detectar magia, Identificar, Mano de mago, Ilusión menor, Prestidigitación\n1/día cada uno: Disipar magia, Conocer las leyendas, Localizar objeto, Desplazamiento entre planos, Levantar maldición, Don de lenguas"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de acciones legendarias: 3 (4 en su guarida)",
+     "desc": "Inmediatamente después del turno de otra criatura, la esfinge puede gastar un uso para realizar una de las siguientes acciones. La esfinge recupera todos los usos gastados al inicio de cada uno de sus turnos."
+    },
+    {
+     "name": "Acecho arcano",
+     "desc": "La esfinge puede teletransportarse hasta ⟦9⟧ a un espacio desocupado que pueda ver, y hace un ataque de Garra."
+    },
+    {
+     "name": "Peso de los años",
+     "desc": "Tirada de salvación de Constitución: CD 16, una criatura que la esfinge pueda ver a ⟦36⟧ o menos de ella. Fallo: el objetivo gana 1 nivel de Cansancio. Mientras el objetivo tenga algún nivel de Cansancio, aparenta 3d10 años más. Fallo o éxito: la esfinge no puede volver a realizar esta acción hasta el inicio de su siguiente turno."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Celestial, Comum"
+   ],
+   "traits": [
+    {
+     "name": "Inescrutável",
+     "desc": "Nenhuma magia pode observar a esfinge remotamente ou detectar seus pensamentos sem a permissão dela. Testes de Sabedoria (Intuição) feitos para descobrir suas intenções ou sua sinceridade são feitos com desvantagem."
+    },
+    {
+     "name": "Resistência lendária (3/dia, ou 4/dia no covil)",
+     "desc": "Se a esfinge falhar em um teste de resistência, ela pode escolher ser bem-sucedida em vez disso."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "A esfinge faz três ataques de Garra."
+    },
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Rugido dilacera-mentes (Recarga 5–6)",
+     "reach": "cada inimigo em uma emanação de ⟦90⟧ originada na esfinge",
+     "desc": "Falha: 35 (10d6) de dano psíquico, e o alvo fica Incapacitado até o início do próximo turno da esfinge."
+    },
+    {
+     "name": "Conjuração",
+     "desc": "A esfinge conjura uma das seguintes magias, sem precisar de componentes materiais e usando Inteligência como atributo de conjuração (CD de resistência de magia 16):\nÀ vontade: Detectar Magia, Identificação, Mão Mágica, Ilusão Menor, Prestidigitação\n1/dia cada: Dissipar Magia, Conhecimento Lendário, Localizar Objeto, Viagem Planar, Remover Maldição, Idiomas"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de ações lendárias: 3 (4 no covil)",
+     "desc": "Imediatamente após o turno de outra criatura, a esfinge pode gastar um uso para realizar uma das seguintes ações. A esfinge recupera todos os usos gastos no início de cada um de seus turnos."
+    },
+    {
+     "name": "Espreita arcana",
+     "desc": "A esfinge pode se teletransportar até ⟦9⟧ para um espaço desocupado que possa ver, e faz um ataque de Garra."
+    },
+    {
+     "name": "Peso dos anos",
+     "desc": "Teste de Resistência de Constituição: CD 16, uma criatura que a esfinge possa ver a até ⟦36⟧. Falha: o alvo ganha 1 nível de Exaustão. Enquanto o alvo tiver qualquer nível de Exaustão, ele aparenta 3d10 anos a mais. Falha ou sucesso: a esfinge não pode realizar esta ação novamente até o início do próximo turno dela."
+    }
+   ]
+  }
+ },
+ "195": {
+  "_en": "Sphinx of Valor",
+  "_source_hash": "760701ea2f130c03b31d3c415b0d10f3858564a3d5f9c18fb49db210c0bf63af",
+  "names": {
+   "es": "Esfinge del valor",
+   "pt": "Esfinge do Valor"
+  },
+  "es": {
+   "langs": [
+    "Celestial, común"
+   ],
+   "traits": [
+    {
+     "name": "Inescrutable",
+     "desc": "Ninguna magia puede observar a la esfinge a distancia ni detectar sus pensamientos sin su permiso. Las pruebas de Sabiduría (Perspicacia) para averiguar sus intenciones o su sinceridad se hacen con desventaja."
+    },
+    {
+     "name": "Resistencia legendaria (3/día, o 4/día en su guarida)",
+     "desc": "Si la esfinge falla una tirada de salvación, puede elegir tener éxito en su lugar."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "La esfinge hace dos ataques de Garra y usa Rugido."
+    },
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Rugido (3/día)",
+     "desc": "La esfinge emite un rugido mágico. Cada vez que ruge, el rugido tiene un efecto distinto, como se detalla a continuación (la secuencia se reinicia cuando realiza un descanso largo):"
+    },
+    {
+     "name": "Primer rugido",
+     "reach": "cada enemigo en una emanación de ⟦150⟧ que surge de la esfinge",
+     "desc": "Fallo: el objetivo queda Asustado durante 1 minuto."
+    },
+    {
+     "name": "Segundo rugido",
+     "reach": "cada enemigo en una emanación de ⟦150⟧ que surge de la esfinge",
+     "desc": "Fallo: el objetivo queda Paralizado y repite la salvación al final de cada uno de sus turnos; el efecto termina para él si tiene éxito. Pasado 1 minuto, tiene éxito automáticamente."
+    },
+    {
+     "name": "Tercer rugido",
+     "reach": "cada enemigo en una emanación de ⟦150⟧ que surge de la esfinge",
+     "desc": "Fallo: 44 (8d10) de daño de trueno, y el objetivo queda Derribado. Éxito: solo mitad de daño."
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "La esfinge lanza uno de los siguientes conjuros, sin componentes materiales y usando Sabiduría como aptitud mágica (CD de salvación de conjuros 20):\nA voluntad: Detectar el bien y el mal, Taumaturgia\n1/día cada uno: Detectar magia, Disipar magia, Restablecimiento mayor, Festín de héroes, Zona de la verdad"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de acciones legendarias: 3 (4 en su guarida)",
+     "desc": "Inmediatamente después del turno de otra criatura, la esfinge puede gastar un uso para realizar una de las siguientes acciones. La esfinge recupera todos los usos gastados al inicio de cada uno de sus turnos."
+    },
+    {
+     "name": "Acecho arcano",
+     "desc": "La esfinge puede teletransportarse hasta ⟦9⟧ a un espacio desocupado que pueda ver, y hace un ataque de Garra."
+    },
+    {
+     "name": "Peso de los años",
+     "desc": "Tirada de salvación de Constitución: CD 16, una criatura que la esfinge pueda ver a ⟦36⟧ o menos de ella. Fallo: el objetivo gana 1 nivel de Cansancio. Mientras el objetivo tenga algún nivel de Cansancio, aparenta 3d10 años más. Fallo o éxito: la esfinge no puede volver a realizar esta acción hasta el inicio de su siguiente turno."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Celestial, Comum"
+   ],
+   "traits": [
+    {
+     "name": "Inescrutável",
+     "desc": "Nenhuma magia pode observar a esfinge remotamente ou detectar seus pensamentos sem a permissão dela. Testes de Sabedoria (Intuição) feitos para descobrir suas intenções ou sua sinceridade são feitos com desvantagem."
+    },
+    {
+     "name": "Resistência lendária (3/dia, ou 4/dia no covil)",
+     "desc": "Se a esfinge falhar em um teste de resistência, ela pode escolher ser bem-sucedida em vez disso."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "A esfinge faz dois ataques de Garra e usa Rugido."
+    },
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Rugido (3/dia)",
+     "desc": "A esfinge emite um rugido mágico. Sempre que ruge, o rugido tem um efeito diferente, conforme detalhado abaixo (a sequência recomeça quando ela faz um descanso longo):"
+    },
+    {
+     "name": "Primeiro rugido",
+     "reach": "cada inimigo em uma emanação de ⟦150⟧ originada na esfinge",
+     "desc": "Falha: o alvo fica Amedrontado por 1 minuto."
+    },
+    {
+     "name": "Segundo rugido",
+     "reach": "cada inimigo em uma emanação de ⟦150⟧ originada na esfinge",
+     "desc": "Falha: o alvo fica Paralisado e repete o teste no fim de cada um de seus turnos, encerrando o efeito em si mesmo em caso de sucesso. Após 1 minuto, ele obtém sucesso automaticamente."
+    },
+    {
+     "name": "Terceiro rugido",
+     "reach": "cada inimigo em uma emanação de ⟦150⟧ originada na esfinge",
+     "desc": "Falha: 44 (8d10) de dano trovejante, e o alvo fica Caído. Sucesso: apenas metade do dano."
+    },
+    {
+     "name": "Conjuração",
+     "desc": "A esfinge conjura uma das seguintes magias, sem precisar de componentes materiais e usando Sabedoria como atributo de conjuração (CD de resistência de magia 20):\nÀ vontade: Detectar o Bem e o Mal, Taumaturgia\n1/dia cada: Detectar Magia, Dissipar Magia, Restauração Maior, Banquete de Heróis, Zona da Verdade"
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de ações lendárias: 3 (4 no covil)",
+     "desc": "Imediatamente após o turno de outra criatura, a esfinge pode gastar um uso para realizar uma das seguintes ações. A esfinge recupera todos os usos gastos no início de cada um de seus turnos."
+    },
+    {
+     "name": "Espreita arcana",
+     "desc": "A esfinge pode se teletransportar até ⟦9⟧ para um espaço desocupado que possa ver, e faz um ataque de Garra."
+    },
+    {
+     "name": "Peso dos anos",
+     "desc": "Teste de Resistência de Constituição: CD 16, uma criatura que a esfinge possa ver a até ⟦36⟧. Falha: o alvo ganha 1 nível de Exaustão. Enquanto o alvo tiver qualquer nível de Exaustão, ele aparenta 3d10 anos a mais. Falha ou sucesso: a esfinge não pode realizar esta ação novamente até o início do próximo turno dela."
+    }
+   ]
+  }
+ }
+}

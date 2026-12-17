@@ -1,0 +1,1458 @@
+{
+ "128": {
+  "_en": "Lamia",
+  "_source_hash": "42e60b987caad75d18b3f6cf8bf9ed34061b962da25b29e90e1190d9acc00b7f",
+  "names": {
+   "es": "Lamia",
+   "pt": "Lâmia"
+  },
+  "es": {
+   "langs": [
+    "Abisal, común"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "La lamia hace dos ataques de Garra. Puede reemplazar un ataque por un uso de Toque corruptor."
+    },
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Toque corruptor",
+     "reach": "una criatura que la lamia pueda ver a ⟦1.5⟧ o menos de ella",
+     "desc": "Fallo: 13 (3d8) de daño psíquico, y el objetivo queda maldito durante 1 hora. Hasta que termine la maldición, el objetivo tiene las condiciones Hechizado y Envenenado."
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "La lamia lanza uno de los siguientes conjuros, sin necesitar componentes materiales y usando Carisma como aptitud mágica (CD de salvación de conjuros 13):\nA voluntad: Disfrazarse (puede parecer un bípedo Grande o Mediano), Ilusión menor\n1/día cada uno: Geas, Imagen mayor, Escudriñar"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Salto",
+     "desc": "La lamia salta hasta ⟦9⟧ gastando ⟦3⟧ de movimiento."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Abissal, Comum"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "A lâmia faz dois ataques de Garra. Ela pode substituir um ataque por um uso de Toque corruptor."
+    },
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Toque corruptor",
+     "reach": "uma criatura que a lâmia possa ver a até ⟦1.5⟧ dela",
+     "desc": "Falha: 13 (3d8) de dano psíquico, e o alvo fica amaldiçoado por 1 hora. Até a maldição terminar, o alvo tem as condições Enfeitiçado e Envenenado."
+    },
+    {
+     "name": "Conjuração",
+     "desc": "A lâmia conjura uma das seguintes magias, sem precisar de componentes materiais e usando Carisma como atributo de conjuração (CD de resistência de magia 13):\nÀ vontade: Disfarçar-se (pode parecer um bípede Grande ou Médio), Ilusão Menor\n1/dia cada: Missão, Imagem Maior, Vidência"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Salto",
+     "desc": "A lâmia salta até ⟦9⟧ gastando ⟦3⟧ de movimento."
+    }
+   ]
+  }
+ },
+ "129": {
+  "_en": "Lemure",
+  "_source_hash": "249f76bd1c92bb26af7ab3edd78d2b255d0f32c954ec00ddf87c172d0668c225",
+  "names": {
+   "es": "Lémur",
+   "pt": "Lêmure"
+  },
+  "es": {
+   "tag": "Diablo",
+   "langs": [
+    "Entiende infernal, pero no puede hablar"
+   ],
+   "sense_notes": {
+    "darkvision": "la Oscuridad mágica no la obstaculiza"
+   },
+   "traits": [
+    {
+     "name": "Restauración del averno",
+     "desc": "Si el lémur muere en los Nueve Infiernos, revive con todos sus puntos de golpe en 1d10 días, a menos que lo mate una criatura bajo los efectos de un conjuro de Bendición o que sus restos se rocíen con agua bendita."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Limo vil"
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Diabo",
+   "langs": [
+    "Entende Infernal, mas não consegue falar"
+   ],
+   "sense_notes": {
+    "darkvision": "não é obstruída por Escuridão mágica"
+   },
+   "traits": [
+    {
+     "name": "Restauração infernal",
+     "desc": "Se o lêmure morrer nos Nove Infernos, ele revive com todos os seus pontos de vida em 1d10 dias, a menos que seja morto por uma criatura sob os efeitos de uma magia Bênção ou que seus restos sejam aspergidos com Água Benta."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Lodo vil"
+    }
+   ]
+  }
+ },
+ "130": {
+  "_en": "Lich",
+  "_source_hash": "17b5ce0d1169a6073cf312e58768ceb6fbccbbc27b9a58881a889f89841f6d81",
+  "names": {
+   "es": "Liche",
+   "pt": "Lich"
+  },
+  "es": {
+   "tag": "Mago",
+   "langs": [
+    "Todos"
+   ],
+   "gear": [
+    "Saquito de componentes"
+   ],
+   "traits": [
+    {
+     "name": "Resistencia legendaria (4/día, o 5/día en su guarida)",
+     "desc": "Si el liche falla una tirada de salvación, puede elegir tener éxito en su lugar."
+    },
+    {
+     "name": "Vasija espiritual",
+     "desc": "Si lo destruyen, el liche se recompone en 1d10 días si tiene una vasija espiritual, y revive con todos sus puntos de golpe. El nuevo cuerpo aparece en un espacio desocupado dentro de la guarida del liche."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El liche hace tres ataques, usando Estallido sobrenatural o Toque paralizante en cualquier combinación."
+    },
+    {
+     "name": "Estallido sobrenatural"
+    },
+    {
+     "name": "Toque paralizante",
+     "desc": ", y el objetivo queda Paralizado hasta el comienzo del siguiente turno del liche."
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El liche lanza uno de los siguientes conjuros, usando Inteligencia como aptitud mágica (CD de salvación de conjuros 20):\nA voluntad: Detectar magia, Detectar pensamientos, Disipar magia, Bola de fuego (versión de nivel 5), Invisibilidad, Relámpago (versión de nivel 5), Mano de mago, Prestidigitación\n2/día cada uno: Animar a los muertos, Puerta dimensional, Desplazamiento entre planos\n1/día cada uno: Relámpago en cadena, Dedo de la muerte, Palabra de poder: matar, Escudriñar"
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Magia protectora",
+     "desc": "El liche lanza Contrahechizo o Escudo en respuesta al desencadenante del conjuro, usando la misma aptitud mágica que en Lanzamiento de conjuros."
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de acciones legendarias: 3 (4 en su guarida)",
+     "desc": "Inmediatamente después del turno de otra criatura, el liche puede gastar un uso para realizar una de las siguientes acciones. El liche recupera todos los usos gastados al comienzo de cada uno de sus turnos."
+    },
+    {
+     "name": "Teletransporte mortal",
+     "desc": "El liche se teletransporta hasta ⟦18⟧ a un espacio desocupado que pueda ver, y cada criatura a ⟦3⟧ o menos del espacio que dejó recibe 11 (2d10) de daño necrótico."
+    },
+    {
+     "name": "Perturbar la vida",
+     "desc": "Tirada de salvación de Constitución: CD 20, cada criatura que no sea un muerto viviente en una emanación de ⟦6⟧ que se origina en el liche. Fallo: 31 (9d6) de daño necrótico. Éxito: mitad de daño. Fallo o éxito: el liche no puede volver a realizar esta acción hasta el comienzo de su siguiente turno."
+    },
+    {
+     "name": "Mirada aterradora",
+     "desc": "El liche lanza Terror, usando la misma aptitud mágica que en Lanzamiento de conjuros. El liche no puede volver a realizar esta acción hasta el comienzo de su siguiente turno."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Mago",
+   "langs": [
+    "Todos"
+   ],
+   "gear": [
+    "Bolsa de Componentes"
+   ],
+   "traits": [
+    {
+     "name": "Resistência lendária (4/dia, ou 5/dia no covil)",
+     "desc": "Se o lich falhar em um teste de resistência, ele pode escolher ser bem-sucedido em vez disso."
+    },
+    {
+     "name": "Jarro espiritual",
+     "desc": "Se for destruído, o lich se recompõe em 1d10 dias se tiver um jarro espiritual, revivendo com todos os seus pontos de vida. O novo corpo aparece em um espaço desocupado dentro do covil do lich."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O lich faz três ataques, usando Explosão sobrenatural ou Toque paralisante em qualquer combinação."
+    },
+    {
+     "name": "Explosão sobrenatural"
+    },
+    {
+     "name": "Toque paralisante",
+     "desc": ", e o alvo fica Paralisado até o início do próximo turno do lich."
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O lich conjura uma das seguintes magias, usando Inteligência como atributo de conjuração (CD de resistência de magia 20):\nÀ vontade: Detectar Magia, Detectar Pensamentos, Dissipar Magia, Bola de Fogo (versão de nível 5), Invisibilidade, Relâmpago (versão de nível 5), Mão Mágica, Prestidigitação\n2/dia cada: Animar Mortos, Porta Dimensional, Viagem Planar\n1/dia cada: Corrente de Relâmpagos, Dedo da Morte, Palavra de Poder: Matar, Vidência"
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Magia protetora",
+     "desc": "O lich conjura Contramágica ou Escudo Arcano em resposta ao gatilho da magia, usando o mesmo atributo de conjuração usado em Conjuração."
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de ações lendárias: 3 (4 no covil)",
+     "desc": "Imediatamente após o turno de outra criatura, o lich pode gastar um uso para realizar uma das seguintes ações. O lich recupera todos os usos gastos no início de cada um de seus turnos."
+    },
+    {
+     "name": "Teletransporte mortal",
+     "desc": "O lich se teletransporta até ⟦18⟧ para um espaço desocupado que possa ver, e cada criatura a até ⟦3⟧ do espaço que ele deixou sofre 11 (2d10) de dano necrótico."
+    },
+    {
+     "name": "Perturbar a vida",
+     "desc": "Teste de Resistência de Constituição: CD 20, cada criatura que não seja um morto-vivo em uma emanação de ⟦6⟧ originada no lich. Falha: 31 (9d6) de dano necrótico. Sucesso: metade do dano. Falha ou Sucesso: o lich não pode realizar esta ação novamente até o início de seu próximo turno."
+    },
+    {
+     "name": "Olhar aterrador",
+     "desc": "O lich conjura Medo, usando o mesmo atributo de conjuração usado em Conjuração. O lich não pode realizar esta ação novamente até o início de seu próximo turno."
+    }
+   ]
+  }
+ },
+ "131": {
+  "_en": "Mage",
+  "_source_hash": "7000973ba5616964085aed10dbac159ca4a23c9f7d8d9dd5ea3521765d1c9a63",
+  "names": {
+   "es": "Mago",
+   "pt": "Mago"
+  },
+  "es": {
+   "tag": "Mago",
+   "langs": [
+    "Común y otros tres idiomas"
+   ],
+   "gear": [
+    "Varita"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El mago hace tres ataques de Estallido arcano."
+    },
+    {
+     "name": "Estallido arcano"
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El mago lanza uno de los siguientes conjuros, usando Inteligencia como aptitud mágica (CD de salvación de conjuros 14):\nA voluntad: Detectar magia, Luz, Armadura de mago (incluida en la CA), Mano de mago, Prestidigitación\n2/día cada uno: Bola de fuego (versión de nivel 4), Invisibilidad\n1/día cada uno: Cono de frío, Volar"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Paso brumoso (3/día)",
+     "desc": "El mago lanza Paso brumoso, usando la misma aptitud mágica que en Lanzamiento de conjuros."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Magia protectora (3/día)",
+     "desc": "El mago lanza Contrahechizo o Escudo en respuesta al desencadenante del conjuro, usando la misma aptitud mágica que en Lanzamiento de conjuros."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Mago",
+   "langs": [
+    "Comum e mais três idiomas"
+   ],
+   "gear": [
+    "Varinha"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O mago faz três ataques de Explosão arcana."
+    },
+    {
+     "name": "Explosão arcana"
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O mago conjura uma das seguintes magias, usando Inteligência como atributo de conjuração (CD de resistência de magia 14):\nÀ vontade: Detectar Magia, Luz, Armadura Arcana (incluída na CA), Mão Mágica, Prestidigitação\n2/dia cada: Bola de Fogo (versão de nível 4), Invisibilidade\n1/dia cada: Cone de Frio, Voo"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Passo Nebuloso (3/dia)",
+     "desc": "O mago conjura Passo Nebuloso, usando o mesmo atributo de conjuração usado em Conjuração."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Magia protetora (3/dia)",
+     "desc": "O mago conjura Contramágica ou Escudo Arcano em resposta ao gatilho da magia, usando o mesmo atributo de conjuração usado em Conjuração."
+    }
+   ]
+  }
+ },
+ "132": {
+  "_en": "Archmage",
+  "_source_hash": "4ad41b0cf148ae69481119da95d95f05af73edecfe15e9ccb86797acc0cfd056",
+  "names": {
+   "es": "Archimago",
+   "pt": "Arquimago"
+  },
+  "es": {
+   "tag": "Mago",
+   "langs": [
+    "Común y otros cinco idiomas"
+   ],
+   "gear": [
+    "Varita"
+   ],
+   "cond_imm": [
+    "Hechizado (con Mente en blanco)"
+   ],
+   "traits": [
+    {
+     "name": "Resistencia a la magia",
+     "desc": "El archimago tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El archimago hace cuatro ataques de Estallido arcano."
+    },
+    {
+     "name": "Estallido arcano"
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El archimago lanza uno de los siguientes conjuros, usando Inteligencia como aptitud mágica (CD de salvación de conjuros 17):\nA voluntad: Detectar magia, Detectar pensamientos, Disfrazarse, Invisibilidad, Luz, Armadura de mago (incluida en la CA), Mano de mago, Prestidigitación\n2/día cada uno: Volar, Relámpago (versión de nivel 7)\n1/día cada uno: Cono de frío (versión de nivel 9), Mente en blanco (lanzado antes del combate), Escudriñar, Teletransporte"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Paso brumoso (3/día)",
+     "desc": "El archimago lanza Paso brumoso, usando la misma aptitud mágica que en Lanzamiento de conjuros."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Magia protectora (3/día)",
+     "desc": "El archimago lanza Contrahechizo o Escudo en respuesta al desencadenante del conjuro, usando la misma aptitud mágica que en Lanzamiento de conjuros."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Mago",
+   "langs": [
+    "Comum e mais cinco idiomas"
+   ],
+   "gear": [
+    "Varinha"
+   ],
+   "cond_imm": [
+    "Enfeitiçado (com Mente Vazia)"
+   ],
+   "traits": [
+    {
+     "name": "Resistência à magia",
+     "desc": "O arquimago tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O arquimago faz quatro ataques de Explosão arcana."
+    },
+    {
+     "name": "Explosão arcana"
+    },
+    {
+     "name": "Conjuração",
+     "desc": "O arquimago conjura uma das seguintes magias, usando Inteligência como atributo de conjuração (CD de resistência de magia 17):\nÀ vontade: Detectar Magia, Detectar Pensamentos, Disfarçar-se, Invisibilidade, Luz, Armadura Arcana (incluída na CA), Mão Mágica, Prestidigitação\n2/dia cada: Voo, Relâmpago (versão de nível 7)\n1/dia cada: Cone de Frio (versão de nível 9), Mente Vazia (conjurada antes do combate), Vidência, Teletransporte"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Passo Nebuloso (3/dia)",
+     "desc": "O arquimago conjura Passo Nebuloso, usando o mesmo atributo de conjuração usado em Conjuração."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Magia protetora (3/dia)",
+     "desc": "O arquimago conjura Contramágica ou Escudo Arcano em resposta ao gatilho da magia, usando o mesmo atributo de conjuração usado em Conjuração."
+    }
+   ]
+  }
+ },
+ "133": {
+  "_en": "Magmin",
+  "_source_hash": "85bcd00797f43d8fa10b8abc4e00c8843825058a13257d668c3b738b66d472a0",
+  "names": {
+   "es": "Magmin",
+   "pt": "Magmin"
+  },
+  "es": {
+   "langs": [
+    "Primordial (ígneo)"
+   ],
+   "traits": [
+    {
+     "name": "Estallido mortal",
+     "desc": "El magmin explota al morir. Tirada de salvación de Destreza: CD 11, cada criatura en una emanación de ⟦3⟧ que se origina en el magmin. Fallo: 7 (2d6) de daño de fuego. Éxito: mitad de daño."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Toque",
+     "desc": "Si el objetivo es una criatura o un objeto inflamable que nadie lleve puesto ni cargue, empieza a arder."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Iluminación ígnea",
+     "desc": "El magmin se prende fuego o apaga sus llamas. Mientras arde, el magmin emite luz brillante en un radio de ⟦3⟧ y luz tenue en ⟦3⟧ adicionales."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Primordial (Ignano)"
+   ],
+   "traits": [
+    {
+     "name": "Explosão mortal",
+     "desc": "O magmin explode quando morre. Teste de Resistência de Destreza: CD 11, cada criatura em uma emanação de ⟦3⟧ originada no magmin. Falha: 7 (2d6) de dano de fogo. Sucesso: metade do dano."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Toque",
+     "desc": "Se o alvo for uma criatura ou um objeto inflamável que não esteja sendo vestido nem carregado, ele começa a queimar."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Iluminação ígnea",
+     "desc": "O magmin se incendeia ou apaga suas chamas. Enquanto está em chamas, o magmin emite luz plena em um raio de ⟦3⟧ e penumbra por mais ⟦3⟧."
+    }
+   ]
+  }
+ },
+ "134": {
+  "_en": "Manticore",
+  "_source_hash": "b36a717ebb4749c202607cf0430ad9db9b1713d750338da084af7c2bcddca5b4",
+  "names": {
+   "es": "Mantícora",
+   "pt": "Mantícora"
+  },
+  "es": {
+   "langs": [
+    "Común"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "La mantícora hace tres ataques, usando Desgarrar o Púa de la cola en cualquier combinación."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Púa de la cola"
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "A mantícora faz três ataques, usando Dilacerar ou Espinho da cauda em qualquer combinação."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Espinho da cauda"
+    }
+   ]
+  }
+ },
+ "135": {
+  "_en": "Marilith",
+  "_source_hash": "b543ba9b7d57c6b3d1a908d62788a3596041cfe01634b277b30713b1117bbf6b",
+  "names": {
+   "es": "Marilith",
+   "pt": "Marilith"
+  },
+  "es": {
+   "tag": "Demonio",
+   "langs": [
+    "Abisal; telepatía ⟦36⟧"
+   ],
+   "traits": [
+    {
+     "name": "Restauración demoníaca",
+     "desc": "Si la marilith muere fuera del Abismo, su cuerpo se disuelve en icor y obtiene un nuevo cuerpo al instante, reviviendo con todos sus puntos de golpe en algún lugar del Abismo."
+    },
+    {
+     "name": "Resistencia a la magia",
+     "desc": "La marilith tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    },
+    {
+     "name": "Reactiva",
+     "desc": "La marilith puede realizar una reacción en cada turno de combate."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "La marilith hace seis ataques de Hoja del pacto y usa Constreñir."
+    },
+    {
+     "name": "Hoja del pacto"
+    },
+    {
+     "name": "Constreñir",
+     "reach": "una criatura de tamaño Mediano o menor que la marilith pueda ver a ⟦1.5⟧ o menos de ella",
+     "desc": "Fallo: 15 (2d10 + 4) de daño contundente. El objetivo queda Agarrado (CD 14 para escapar) y queda Apresado hasta que termine el agarre."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Teletransporte (Recarga 5–6)",
+     "desc": "La marilith se teletransporta hasta ⟦36⟧ a un espacio desocupado que pueda ver."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Parada",
+     "desc": "Desencadenante: la marilith recibe un impacto de una tirada de ataque cuerpo a cuerpo mientras empuña un arma. Respuesta: la marilith suma 5 a su CA contra ese ataque, lo que puede hacer que falle."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Demônio",
+   "langs": [
+    "Abissal; telepatia ⟦36⟧"
+   ],
+   "traits": [
+    {
+     "name": "Restauração demoníaca",
+     "desc": "Se a marilith morrer fora do Abismo, seu corpo se dissolve em icor e ela ganha um novo corpo instantaneamente, revivendo com todos os seus pontos de vida em algum lugar do Abismo."
+    },
+    {
+     "name": "Resistência à magia",
+     "desc": "A marilith tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    },
+    {
+     "name": "Reativa",
+     "desc": "A marilith pode realizar uma reação em cada turno de combate."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "A marilith faz seis ataques de Lâmina do pacto e usa Constringir."
+    },
+    {
+     "name": "Lâmina do pacto"
+    },
+    {
+     "name": "Constringir",
+     "reach": "uma criatura de tamanho Médio ou menor que a marilith possa ver a até ⟦1.5⟧ dela",
+     "desc": "Falha: 15 (2d10 + 4) de dano contundente. O alvo fica Agarrado (CD 14 para escapar) e fica Contido até o agarrão terminar."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Teletransporte (Recarga 5–6)",
+     "desc": "A marilith se teletransporta até ⟦36⟧ para um espaço desocupado que possa ver."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Aparar",
+     "desc": "Gatilho: a marilith é atingida por uma jogada de ataque corpo a corpo enquanto empunha uma arma. Resposta: a marilith adiciona 5 à sua CA contra esse ataque, possivelmente fazendo-o errar."
+    }
+   ]
+  }
+ },
+ "136": {
+  "_en": "Medusa",
+  "_source_hash": "8ec6694f1852506917df874f8b7561d821bff9b5d3e12ec4091b4258d733e13a",
+  "names": {
+   "es": "Medusa",
+   "pt": "Medusa"
+  },
+  "es": {
+   "langs": [
+    "Común y otro idioma"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "La medusa hace dos ataques de Garra y un ataque de Cabellera de serpientes, o hace tres ataques de Rayo venenoso."
+    },
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Cabellera de serpientes"
+    },
+    {
+     "name": "Rayo venenoso"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Mirada petrificante (Recarga 5–6)",
+     "desc": "Tirada de salvación de Constitución: CD 13, cada criatura en un cono de ⟦9⟧. Si la medusa ve su reflejo en el cono, debe hacer esta tirada de salvación. Primer fallo: el objetivo queda Apresado y repite la tirada al final de su siguiente turno si sigue Apresado; con un éxito, el efecto termina para él. Segundo fallo: el objetivo queda Petrificado en lugar de Apresado."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum e mais um idioma"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "A medusa faz dois ataques de Garra e um ataque de Cabelos de serpente, ou faz três ataques de Raio venenoso."
+    },
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Cabelos de serpente"
+    },
+    {
+     "name": "Raio venenoso"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Olhar petrificante (Recarga 5–6)",
+     "desc": "Teste de Resistência de Constituição: CD 13, cada criatura em um cone de ⟦9⟧. Se a medusa vir seu reflexo no cone, ela deve fazer esse teste. Primeira Falha: o alvo fica Contido e repete o teste no final de seu próximo turno se ainda estiver Contido, encerrando o efeito sobre si com um sucesso. Segunda Falha: o alvo fica Petrificado em vez de Contido."
+    }
+   ]
+  }
+ },
+ "137": {
+  "_en": "Dust Mephit",
+  "_source_hash": "c81ab820d3e22f94ac566fb6c600c68cb71101cea49b59a6af292b981f57902f",
+  "names": {
+   "es": "Mephit de polvo",
+   "pt": "Mefite de Poeira"
+  },
+  "es": {
+   "langs": [
+    "Primordial (aurano, terrano)"
+   ],
+   "traits": [
+    {
+     "name": "Estallido mortal",
+     "desc": "El mephit explota al morir. Tirada de salvación de Destreza: CD 10, cada criatura en una emanación de ⟦1.5⟧ que se origina en el mephit. Fallo: 5 (2d4) de daño contundente. Éxito: mitad de daño."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Aliento cegador (Recarga 6)",
+     "reach": "cada criatura en un cono de ⟦4.5⟧",
+     "desc": "Fallo: el objetivo queda Cegado hasta el final del siguiente turno del mephit."
+    },
+    {
+     "name": "Dormir (1/día)",
+     "desc": "El mephit lanza el conjuro Dormir, sin necesitar componentes y usando Carisma como aptitud mágica (CD de salvación de conjuros 10)."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Primordial (Aurano, Terrano)"
+   ],
+   "traits": [
+    {
+     "name": "Explosão mortal",
+     "desc": "O mefite explode quando morre. Teste de Resistência de Destreza: CD 10, cada criatura em uma emanação de ⟦1.5⟧ originada no mefite. Falha: 5 (2d4) de dano contundente. Sucesso: metade do dano."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Sopro cegante (Recarga 6)",
+     "reach": "cada criatura em um cone de ⟦4.5⟧",
+     "desc": "Falha: o alvo fica Cego até o final do próximo turno do mefite."
+    },
+    {
+     "name": "Sono (1/dia)",
+     "desc": "O mefite conjura a magia Sono, sem precisar de componentes e usando Carisma como atributo de conjuração (CD de resistência de magia 10)."
+    }
+   ]
+  }
+ },
+ "138": {
+  "_en": "Ice Mephit",
+  "_source_hash": "97a4908baaf4f169d5d9e5d81308defdd3179bb0d5e03d9a2a33d0dc60d017b6",
+  "names": {
+   "es": "Mephit de hielo",
+   "pt": "Mefite de Gelo"
+  },
+  "es": {
+   "langs": [
+    "Primordial (acuano, aurano)"
+   ],
+   "traits": [
+    {
+     "name": "Estallido mortal",
+     "desc": "El mephit explota al morir. Tirada de salvación de Constitución: CD 10, cada criatura en una emanación de ⟦1.5⟧ que se origina en el mephit. Fallo: 5 (2d4) de daño de frío. Éxito: mitad de daño."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Nube de oscurecimiento (1/día)",
+     "desc": "El mephit lanza Nube de oscurecimiento, sin necesitar componentes y usando Carisma como aptitud mágica."
+    },
+    {
+     "name": "Aliento de escarcha (Recarga 6)",
+     "reach": "cada criatura en un cono de ⟦4.5⟧"
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Primordial (Aquano, Aurano)"
+   ],
+   "traits": [
+    {
+     "name": "Explosão mortal",
+     "desc": "O mefite explode quando morre. Teste de Resistência de Constituição: CD 10, cada criatura em uma emanação de ⟦1.5⟧ originada no mefite. Falha: 5 (2d4) de dano de frio. Sucesso: metade do dano."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Névoa Obscurecente (1/dia)",
+     "desc": "O mefite conjura Névoa Obscurecente, sem precisar de componentes e usando Carisma como atributo de conjuração."
+    },
+    {
+     "name": "Sopro de geada (Recarga 6)",
+     "reach": "cada criatura em um cone de ⟦4.5⟧"
+    }
+   ]
+  }
+ },
+ "139": {
+  "_en": "Magma Mephit",
+  "_source_hash": "891097a256ba783f4f5ef1d5f1ca3c12e3a2c87611417f12962e1e4adc987fc1",
+  "names": {
+   "es": "Mephit de magma",
+   "pt": "Mefite de Magma"
+  },
+  "es": {
+   "langs": [
+    "Primordial (ígneo, terrano)"
+   ],
+   "traits": [
+    {
+     "name": "Estallido mortal",
+     "desc": "El mephit explota al morir. Tirada de salvación de Destreza: CD 11, cada criatura en una emanación de ⟦1.5⟧ que se origina en el mephit. Fallo: 7 (2d6) de daño de fuego. Éxito: mitad de daño."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Aliento de fuego (Recarga 6)",
+     "reach": "cada criatura en un cono de ⟦4.5⟧"
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Primordial (Ignano, Terrano)"
+   ],
+   "traits": [
+    {
+     "name": "Explosão mortal",
+     "desc": "O mefite explode quando morre. Teste de Resistência de Destreza: CD 11, cada criatura em uma emanação de ⟦1.5⟧ originada no mefite. Falha: 7 (2d6) de dano de fogo. Sucesso: metade do dano."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Sopro de fogo (Recarga 6)",
+     "reach": "cada criatura em um cone de ⟦4.5⟧"
+    }
+   ]
+  }
+ },
+ "140": {
+  "_en": "Steam Mephit",
+  "_source_hash": "34c4a6a2f621e21614a7810b8ea2d141fcf35a760f218b020b777e6f4e7c3862",
+  "names": {
+   "es": "Mephit de vapor",
+   "pt": "Mefite de Vapor"
+  },
+  "es": {
+   "langs": [
+    "Primordial (acuano, ígneo)"
+   ],
+   "traits": [
+    {
+     "name": "Forma borrosa",
+     "desc": "Las tiradas de ataque contra el mephit se hacen con desventaja, salvo que el mephit esté Incapacitado."
+    },
+    {
+     "name": "Estallido mortal",
+     "desc": "El mephit explota al morir. Tirada de salvación de Destreza: CD 10, cada criatura en una emanación de ⟦1.5⟧ que se origina en el mephit. Fallo: 5 (2d4) de daño de fuego. Éxito: mitad de daño."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Aliento de vapor (Recarga 6)",
+     "reach": "cada criatura en un cono de ⟦4.5⟧",
+     "desc": "Fallo: 5 (2d4) de daño de fuego, y la velocidad del objetivo se reduce en ⟦3⟧ hasta el final del siguiente turno del mephit. Éxito: solo mitad de daño. Fallo o éxito: estar bajo el agua no otorga resistencia a este daño de fuego."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Primordial (Aquano, Ignano)"
+   ],
+   "traits": [
+    {
+     "name": "Forma turva",
+     "desc": "Jogadas de ataque contra o mefite são feitas com desvantagem, a menos que o mefite esteja Incapacitado."
+    },
+    {
+     "name": "Explosão mortal",
+     "desc": "O mefite explode quando morre. Teste de Resistência de Destreza: CD 10, cada criatura em uma emanação de ⟦1.5⟧ originada no mefite. Falha: 5 (2d4) de dano de fogo. Sucesso: metade do dano."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Sopro de vapor (Recarga 6)",
+     "reach": "cada criatura em um cone de ⟦4.5⟧",
+     "desc": "Falha: 5 (2d4) de dano de fogo, e o deslocamento do alvo diminui em ⟦3⟧ até o final do próximo turno do mefite. Sucesso: apenas metade do dano. Falha ou Sucesso: estar debaixo d'água não concede resistência a esse dano de fogo."
+    }
+   ]
+  }
+ },
+ "141": {
+  "_en": "Merfolk Skirmisher",
+  "_source_hash": "7b03ea42c8d8f0a57f4b42d7488480bab362bd221d0a9c83ff12b6c52dd2e284",
+  "names": {
+   "es": "Sirénido escaramuzador",
+   "pt": "Sereiano Escaramuçador"
+  },
+  "es": {
+   "langs": [
+    "Común, primordial (acuano)"
+   ],
+   "traits": [
+    {
+     "name": "Anfibio",
+     "desc": "El sirénido puede respirar aire y agua."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Lanza oceánica",
+     "desc": "Si el objetivo es una criatura, su velocidad se reduce en ⟦3⟧ hasta el final de su siguiente turno. Impacto o fallo: la lanza vuelve mágicamente a la mano del sirénido inmediatamente después de un ataque a distancia."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum, Primordial (Aquano)"
+   ],
+   "traits": [
+    {
+     "name": "Anfíbio",
+     "desc": "O sereiano pode respirar ar e água."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Lança oceânica",
+     "desc": "Se o alvo for uma criatura, seu deslocamento diminui em ⟦3⟧ até o final do próximo turno dele. Acerto ou Erro: a lança retorna magicamente à mão do sereiano imediatamente após um ataque à distância."
+    }
+   ]
+  }
+ },
+ "142": {
+  "_en": "Merrow",
+  "_source_hash": "4cfd516f5ff9febbe651c72fd776fc49ca8862161576830406b75ef43fc166ea",
+  "names": {
+   "es": "Merrow",
+   "pt": "Merrow"
+  },
+  "es": {
+   "langs": [
+    "Abisal, primordial (acuano)"
+   ],
+   "traits": [
+    {
+     "name": "Anfibio",
+     "desc": "El merrow puede respirar aire y agua."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El merrow hace dos ataques, usando Mordisco, Garra o Arpón en cualquier combinación."
+    },
+    {
+     "name": "Mordisco",
+     "desc": ", y el objetivo queda Envenenado hasta el final del siguiente turno del merrow."
+    },
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Arpón",
+     "desc": "Si el objetivo es una criatura de tamaño Grande o menor, el merrow lo arrastra hasta ⟦4.5⟧ en línea recta hacia sí."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Abissal, Primordial (Aquano)"
+   ],
+   "traits": [
+    {
+     "name": "Anfíbio",
+     "desc": "O merrow pode respirar ar e água."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O merrow faz dois ataques, usando Mordida, Garra ou Arpão em qualquer combinação."
+    },
+    {
+     "name": "Mordida",
+     "desc": ", e o alvo fica Envenenado até o final do próximo turno do merrow."
+    },
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Arpão",
+     "desc": "Se o alvo for uma criatura de tamanho Grande ou menor, o merrow o puxa até ⟦4.5⟧ em linha reta na sua direção."
+    }
+   ]
+  }
+ },
+ "143": {
+  "_en": "Mimic",
+  "_source_hash": "3d7c576f7807ca5a5e2c737a8707f78db96941e00172bd39a583d30557dacc25",
+  "names": {
+   "es": "Mimeto",
+   "pt": "Mímico"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Adhesivo (solo en forma de objeto)",
+     "desc": "El mimeto se adhiere a todo lo que lo toca. Una criatura de tamaño Enorme o menor adherida al mimeto queda Agarrada (CD 13 para escapar). Las pruebas de atributo para escapar de este agarre tienen desventaja."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": "Ataque cuerpo a cuerpo: +5 (con ventaja si el objetivo está Agarrado por el mimeto), alcance ⟦1.5⟧. Impacto: 7 (1d8 + 3) de daño perforante —o 12 (2d8 + 3) de daño perforante si el objetivo está Agarrado por el mimeto— más 4 (1d8) de daño de ácido."
+    },
+    {
+     "name": "Seudópodo",
+     "desc": "Si el objetivo es una criatura de tamaño Grande o menor, queda Agarrado (CD 13 para escapar). Las pruebas de atributo para escapar de este agarre tienen desventaja."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Cambiar de forma",
+     "desc": "El mimeto cambia de forma para parecer un objeto Mediano o Pequeño, conservando sus estadísticas de juego, o recupera su verdadera forma de masa amorfa. El equipo que lleve puesto o cargue no se transforma."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Adesivo (somente em forma de objeto)",
+     "desc": "O mímico adere a qualquer coisa que o toque. Uma criatura de tamanho Enorme ou menor aderida ao mímico fica Agarrada (CD 13 para escapar). Testes de atributo feitos para escapar desse agarrão têm desvantagem."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": "Ataque corpo a corpo: +5 (com vantagem se o alvo estiver Agarrado pelo mímico), alcance ⟦1.5⟧. Acerto: 7 (1d8 + 3) de dano perfurante — ou 12 (2d8 + 3) de dano perfurante se o alvo estiver Agarrado pelo mímico — mais 4 (1d8) de dano de ácido."
+    },
+    {
+     "name": "Pseudópode",
+     "desc": "Se o alvo for uma criatura de tamanho Grande ou menor, ele fica Agarrado (CD 13 para escapar). Testes de atributo feitos para escapar desse agarrão têm desvantagem."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Mudança de forma",
+     "desc": "O mímico muda de forma para se parecer com um objeto Médio ou Pequeno, mantendo suas estatísticas de jogo, ou retorna à sua verdadeira forma de massa amorfa. Qualquer equipamento que ele esteja vestindo ou carregando não é transformado."
+    }
+   ]
+  }
+ },
+ "144": {
+  "_en": "Minotaur of Baphomet",
+  "_source_hash": "83b675823fe3905d13bbb27c6569c29164ff4c1815d762579d607b520f1102b1",
+  "names": {
+   "es": "Minotauro de Baphomet",
+   "pt": "Minotauro de Baphomet"
+  },
+  "es": {
+   "langs": [
+    "Abisal"
+   ],
+   "actions": [
+    {
+     "name": "Guja abisal"
+    },
+    {
+     "name": "Cornada (Recarga 5–6)",
+     "desc": "Si el objetivo es una criatura de tamaño Grande o menor y el minotauro se movió ⟦3+⟧ en línea recta hacia él inmediatamente antes del impacto, el objetivo recibe 10 (3d6) de daño perforante adicional y queda Derribado."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Abissal"
+   ],
+   "actions": [
+    {
+     "name": "Glaive abissal"
+    },
+    {
+     "name": "Chifrada (Recarga 5–6)",
+     "desc": "Se o alvo for uma criatura de tamanho Grande ou menor e o minotauro tiver se movido ⟦3+⟧ em linha reta na direção dele imediatamente antes do acerto, o alvo sofre 10 (3d6) de dano perfurante extra e fica Caído."
+    }
+   ]
+  }
+ },
+ "145": {
+  "_en": "Mummy",
+  "_source_hash": "24d109734cb8ec83b8936201cc01cf69636d72a1c3f710a4e532a25ae6e545d5",
+  "names": {
+   "es": "Momia",
+   "pt": "Múmia"
+  },
+  "es": {
+   "langs": [
+    "Común y otros dos idiomas"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "La momia hace dos ataques de Puño putrefacto y usa Mirada pavorosa."
+    },
+    {
+     "name": "Puño putrefacto",
+     "desc": "Si el objetivo es una criatura, queda maldito. Mientras esté maldito, el objetivo no puede recuperar puntos de golpe, su máximo de puntos de golpe no vuelve a la normalidad al terminar un descanso largo y su máximo de puntos de golpe se reduce en 10 (3d6) cada 24 horas que pasen. Una criatura que llega a 0 puntos de golpe por este ataque muere y se convierte en polvo."
+    },
+    {
+     "name": "Mirada pavorosa",
+     "reach": "una criatura que la momia pueda ver a ⟦18⟧ o menos de ella",
+     "desc": "Fallo: el objetivo queda Asustado hasta el final del siguiente turno de la momia. Éxito: el objetivo es inmune a la Mirada pavorosa de esta momia durante 24 horas."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Comum e mais dois idiomas"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "A múmia faz dois ataques de Punho pútrido e usa Olhar pavoroso."
+    },
+    {
+     "name": "Punho pútrido",
+     "desc": "Se o alvo for uma criatura, ele fica amaldiçoado. Enquanto estiver amaldiçoado, o alvo não pode recuperar pontos de vida, seu máximo de pontos de vida não volta ao normal ao terminar um descanso longo e seu máximo de pontos de vida diminui em 10 (3d6) a cada 24 horas que passarem. Uma criatura reduzida a 0 pontos de vida por este ataque morre e vira pó."
+    },
+    {
+     "name": "Olhar pavoroso",
+     "reach": "uma criatura que a múmia possa ver a até ⟦18⟧ dela",
+     "desc": "Falha: o alvo fica Amedrontado até o final do próximo turno da múmia. Sucesso: o alvo fica imune ao Olhar pavoroso desta múmia por 24 horas."
+    }
+   ]
+  }
+ },
+ "146": {
+  "_en": "Mummy Lord",
+  "_source_hash": "397d24a897725ef9e2f6a5543eb98b25aff6acc7b0b8298f5d1227607b2b3581",
+  "names": {
+   "es": "Señor de las momias",
+   "pt": "Senhor das Múmias"
+  },
+  "es": {
+   "tag": "Clérigo",
+   "langs": [
+    "Común y otros tres idiomas"
+   ],
+   "traits": [
+    {
+     "name": "Resistencia legendaria (3/día, o 4/día en su guarida)",
+     "desc": "Si la momia falla una tirada de salvación, puede elegir tener éxito en su lugar."
+    },
+    {
+     "name": "Resistencia a la magia",
+     "desc": "La momia tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    },
+    {
+     "name": "Restauración de muerto viviente",
+     "desc": "Si la destruyen, la momia obtiene un nuevo cuerpo en 24 horas si su corazón está intacto, y revive con todos sus puntos de golpe. El nuevo cuerpo aparece en un espacio desocupado dentro de la guarida de la momia. El corazón es un objeto Diminuto que tiene CA 17, PG 10 e inmunidad a todo el daño salvo el de fuego."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "La momia hace un ataque de Puño putrefacto o de Canalizar energía negativa, y usa Mirada pavorosa."
+    },
+    {
+     "name": "Puño putrefacto",
+     "desc": "Si el objetivo es una criatura, queda maldito. Mientras esté maldito, el objetivo no puede recuperar puntos de golpe, no obtiene ningún beneficio al terminar un descanso largo y su máximo de puntos de golpe se reduce en 10 (3d6) cada 24 horas que pasen. Una criatura que llega a 0 puntos de golpe por este ataque muere y se convierte en polvo."
+    },
+    {
+     "name": "Canalizar energía negativa"
+    },
+    {
+     "name": "Mirada pavorosa",
+     "reach": "una criatura que la momia pueda ver a ⟦18⟧ o menos de ella",
+     "desc": "Fallo: 25 (6d6 + 4) de daño psíquico, y el objetivo queda Paralizado hasta el final del siguiente turno de la momia."
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "La momia lanza uno de los siguientes conjuros, sin necesitar componentes materiales y usando Sabiduría como aptitud mágica (CD de salvación de conjuros 17, +9 para impactar con ataques de conjuro):\nA voluntad: Disipar magia, Taumaturgia\n1/día cada uno: Animar a los muertos, Dañar, Plaga de insectos (versión de nivel 7)"
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Torbellino de arena",
+     "desc": "Desencadenante: la momia recibe un impacto de una tirada de ataque. Respuesta: la momia suma 2 a su CA contra ese ataque, lo que puede hacer que falle, y se teletransporta hasta ⟦18⟧ a un espacio desocupado que pueda ver. Cada criatura de su elección que pueda ver a ⟦1.5⟧ o menos de su espacio de destino queda Cegada hasta el final del siguiente turno de la momia."
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de acciones legendarias: 3 (4 en su guarida)",
+     "desc": "Inmediatamente después del turno de otra criatura, la momia puede gastar un uso para realizar una de las siguientes acciones. La momia recupera todos los usos gastados al comienzo de cada uno de sus turnos."
+    },
+    {
+     "name": "Orden terrible",
+     "desc": "La momia lanza Orden imperiosa (versión de nivel 2), usando la misma aptitud mágica que en Lanzamiento de conjuros. La momia no puede volver a realizar esta acción hasta el comienzo de su siguiente turno."
+    },
+    {
+     "name": "Mirada",
+     "desc": "La momia usa Mirada pavorosa. La momia no puede volver a realizar esta acción hasta el comienzo de su siguiente turno."
+    },
+    {
+     "name": "Golpe necrótico",
+     "desc": "La momia hace un ataque de Puño putrefacto o de Canalizar energía negativa."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Clérigo",
+   "langs": [
+    "Comum e mais três idiomas"
+   ],
+   "traits": [
+    {
+     "name": "Resistência lendária (3/dia, ou 4/dia no covil)",
+     "desc": "Se a múmia falhar em um teste de resistência, ela pode escolher ser bem-sucedida em vez disso."
+    },
+    {
+     "name": "Resistência à magia",
+     "desc": "A múmia tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    },
+    {
+     "name": "Restauração de morto-vivo",
+     "desc": "Se for destruída, a múmia ganha um novo corpo em 24 horas se seu coração estiver intacto, revivendo com todos os seus pontos de vida. O novo corpo aparece em um espaço desocupado dentro do covil da múmia. O coração é um objeto Miúdo que tem CA 17, PV 10 e imunidade a todo dano, exceto de fogo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "A múmia faz um ataque de Punho pútrido ou de Canalizar energia negativa e usa Olhar pavoroso."
+    },
+    {
+     "name": "Punho pútrido",
+     "desc": "Se o alvo for uma criatura, ele fica amaldiçoado. Enquanto estiver amaldiçoado, o alvo não pode recuperar pontos de vida, não recebe nenhum benefício ao terminar um descanso longo e seu máximo de pontos de vida diminui em 10 (3d6) a cada 24 horas que passarem. Uma criatura reduzida a 0 pontos de vida por este ataque morre e vira pó."
+    },
+    {
+     "name": "Canalizar energia negativa"
+    },
+    {
+     "name": "Olhar pavoroso",
+     "reach": "uma criatura que a múmia possa ver a até ⟦18⟧ dela",
+     "desc": "Falha: 25 (6d6 + 4) de dano psíquico, e o alvo fica Paralisado até o final do próximo turno da múmia."
+    },
+    {
+     "name": "Conjuração",
+     "desc": "A múmia conjura uma das seguintes magias, sem precisar de componentes materiais e usando Sabedoria como atributo de conjuração (CD de resistência de magia 17, +9 para acertar com ataques de magia):\nÀ vontade: Dissipar Magia, Taumaturgia\n1/dia cada: Animar Mortos, Ferir, Praga de Insetos (versão de nível 7)"
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Redemoinho de areia",
+     "desc": "Gatilho: a múmia é atingida por uma jogada de ataque. Resposta: a múmia adiciona 2 à sua CA contra esse ataque, possivelmente fazendo-o errar, e se teletransporta até ⟦18⟧ para um espaço desocupado que possa ver. Cada criatura à sua escolha que ela possa ver a até ⟦1.5⟧ de seu espaço de destino fica Cega até o final do próximo turno da múmia."
+    }
+   ],
+   "legendary": [
+    {
+     "name": "Usos de ações lendárias: 3 (4 no covil)",
+     "desc": "Imediatamente após o turno de outra criatura, a múmia pode gastar um uso para realizar uma das seguintes ações. A múmia recupera todos os usos gastos no início de cada um de seus turnos."
+    },
+    {
+     "name": "Comando terrível",
+     "desc": "A múmia conjura Comando (versão de nível 2), usando o mesmo atributo de conjuração usado em Conjuração. A múmia não pode realizar esta ação novamente até o início de seu próximo turno."
+    },
+    {
+     "name": "Olhar",
+     "desc": "A múmia usa Olhar pavoroso. A múmia não pode realizar esta ação novamente até o início de seu próximo turno."
+    },
+    {
+     "name": "Golpe necrótico",
+     "desc": "A múmia faz um ataque de Punho pútrido ou de Canalizar energia negativa."
+    }
+   ]
+  }
+ },
+ "147": {
+  "_en": "Nalfeshnee",
+  "_source_hash": "322a99ea415ec8d0e164efbd48d523bc89f4389e3fb94c7b1ebc78c9cc00de2a",
+  "names": {
+   "es": "Nalfeshnee",
+   "pt": "Nalfeshnee"
+  },
+  "es": {
+   "tag": "Demonio",
+   "langs": [
+    "Abisal; telepatía ⟦36⟧"
+   ],
+   "traits": [
+    {
+     "name": "Restauración demoníaca",
+     "desc": "Si el nalfeshnee muere fuera del Abismo, su cuerpo se disuelve en icor y obtiene un nuevo cuerpo al instante, reviviendo con todos sus puntos de golpe en algún lugar del Abismo."
+    },
+    {
+     "name": "Resistencia a la magia",
+     "desc": "El nalfeshnee tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El nalfeshnee hace tres ataques de Desgarrar."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Teletransporte",
+     "desc": "El nalfeshnee se teletransporta hasta ⟦36⟧ a un espacio desocupado que pueda ver."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Nimbo de horror (Recarga 5–6)",
+     "desc": "Tirada de salvación de Sabiduría: CD 15, cada criatura en una emanación de ⟦4.5⟧ que se origina en el nalfeshnee. Fallo: 28 (8d6) de daño psíquico, y el objetivo queda Asustado durante 1 minuto, hasta que reciba daño o hasta que termine su turno sin línea de visión hacia el nalfeshnee. Éxito:\nEl objetivo es inmune al Nimbo de horror de este nalfeshnee durante 24 horas."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Persecución",
+     "desc": "Desencadenante: otra criatura que el nalfeshnee pueda ver termina su movimiento a ⟦36⟧ o menos del nalfeshnee. Respuesta: el nalfeshnee usa Teletransporte, pero su espacio de destino debe estar a ⟦3⟧ o menos de la criatura que lo desencadenó."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Demônio",
+   "langs": [
+    "Abissal; telepatia ⟦36⟧"
+   ],
+   "traits": [
+    {
+     "name": "Restauração demoníaca",
+     "desc": "Se o nalfeshnee morrer fora do Abismo, seu corpo se dissolve em icor e ele ganha um novo corpo instantaneamente, revivendo com todos os seus pontos de vida em algum lugar do Abismo."
+    },
+    {
+     "name": "Resistência à magia",
+     "desc": "O nalfeshnee tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O nalfeshnee faz três ataques de Dilacerar."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Teletransporte",
+     "desc": "O nalfeshnee se teletransporta até ⟦36⟧ para um espaço desocupado que possa ver."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Nimbo de horror (Recarga 5–6)",
+     "desc": "Teste de Resistência de Sabedoria: CD 15, cada criatura em uma emanação de ⟦4.5⟧ originada no nalfeshnee. Falha: 28 (8d6) de dano psíquico, e o alvo fica Amedrontado por 1 minuto, até sofrer dano ou até terminar seu turno sem linha de visão para o nalfeshnee. Sucesso:\nO alvo fica imune ao Nimbo de horror deste nalfeshnee por 24 horas."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Perseguição",
+     "desc": "Gatilho: outra criatura que o nalfeshnee possa ver termina seu movimento a até ⟦36⟧ do nalfeshnee. Resposta: o nalfeshnee usa Teletransporte, mas seu espaço de destino deve estar a até ⟦3⟧ da criatura que o desencadeou."
+    }
+   ]
+  }
+ },
+ "148": {
+  "_en": "Night Hag",
+  "_source_hash": "97da8af27f7d92cb37d98354ae187a40f5092948d559ec98940bef18c04fbaf5",
+  "names": {
+   "es": "Saga de la noche",
+   "pt": "Bruxa Noturna"
+  },
+  "es": {
+   "langs": [
+    "Abisal, común, infernal, primordial"
+   ],
+   "traits": [
+    {
+     "name": "Magia de aquelarre",
+     "desc": "Mientras esté a ⟦9⟧ o menos de al menos dos sagas aliadas, la saga puede lanzar uno de los siguientes conjuros, sin necesitar componentes materiales, usando el tiempo de lanzamiento normal del conjuro y usando Inteligencia como aptitud mágica (CD de salvación de conjuros 14): Augurio, Encontrar familiar, Identificar, Localizar objeto, Escudriñar o Sirviente invisible. La saga debe terminar un descanso largo antes de volver a usar este rasgo para lanzar ese conjuro."
+    },
+    {
+     "name": "Resistencia a la magia",
+     "desc": "La saga tiene ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos."
+    },
+    {
+     "name": "Bolsa de almas",
+     "desc": "La saga tiene una bolsa de almas. Mientras sostenga o lleve la bolsa, la saga puede usar su acción Acecho de pesadilla.\nLa bolsa tiene CA 15, PG 20 y resistencia a todo el daño. La bolsa se convierte en polvo si queda reducida a 0 puntos de golpe. Si la bolsa es destruida, se liberan las almas que contenga. La saga puede crear una bolsa nueva después de 7 días."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "La saga hace dos ataques de Garra."
+    },
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Acecho de pesadilla (1/día; requiere la bolsa de almas)",
+     "desc": "Mientras está en el plano Etéreo, la saga lanza Ensueño, usando la misma aptitud mágica que en Lanzamiento de conjuros. Solo la saga puede ser la mensajera del conjuro, y el objetivo debe ser una criatura que la saga pueda ver en el plano Material. El conjuro falla y se desperdicia si el objetivo está bajo el efecto del conjuro Protección contra el bien y el mal o dentro de un conjuro de Círculo mágico.\nSi el objetivo recibe daño del conjuro Ensueño, su máximo de puntos de golpe se reduce en una cantidad igual a ese daño. Si el conjuro mata al objetivo, su alma queda atrapada en la bolsa de almas de la saga, y el objetivo no puede volver de entre los muertos hasta que su alma sea liberada."
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "La saga lanza uno de los siguientes conjuros, sin necesitar componentes materiales y usando Inteligencia como aptitud mágica (CD de salvación de conjuros 14):\nA voluntad: Detectar magia, Excursión etérea, Proyectil mágico (versión de nivel 4)\n2/día cada uno: Asesino fantasmal, Desplazamiento entre planos (solo sobre sí misma)"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Cambiar de forma",
+     "desc": "La saga cambia de forma a un humanoide Pequeño o Mediano, o recupera su verdadera forma. Salvo por su tamaño, sus estadísticas de juego son las mismas en cada forma. El equipo que lleve puesto o cargue no se transforma."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Abissal, Comum, Infernal, Primordial"
+   ],
+   "traits": [
+    {
+     "name": "Magia de conciliábulo",
+     "desc": "Enquanto estiver a até ⟦9⟧ de pelo menos duas bruxas aliadas, a bruxa pode conjurar uma das seguintes magias, sem precisar de componentes materiais, usando o tempo de conjuração normal da magia e usando Inteligência como atributo de conjuração (CD de resistência de magia 14): Augúrio, Convocar Familiar, Identificação, Localizar Objeto, Vidência ou Servo Invisível. A bruxa deve terminar um descanso longo antes de usar este traço para conjurar essa magia novamente."
+    },
+    {
+     "name": "Resistência à magia",
+     "desc": "A bruxa tem vantagem em testes de resistência contra magias e outros efeitos mágicos."
+    },
+    {
+     "name": "Bolsa de almas",
+     "desc": "A bruxa tem uma bolsa de almas. Enquanto segurar ou carregar a bolsa, a bruxa pode usar sua ação Assombro de pesadelo.\nA bolsa tem CA 15, PV 20 e resistência a todo dano. A bolsa vira pó se for reduzida a 0 pontos de vida. Se a bolsa for destruída, todas as almas que ela contém são libertadas. A bruxa pode criar uma nova bolsa após 7 dias."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "A bruxa faz dois ataques de Garra."
+    },
+    {
+     "name": "Garra"
+    },
+    {
+     "name": "Assombro de pesadelo (1/dia; requer a bolsa de almas)",
+     "desc": "Enquanto estiver no Plano Etéreo, a bruxa conjura Sonho, usando o mesmo atributo de conjuração usado em Conjuração. Somente a bruxa pode servir como mensageira da magia, e o alvo deve ser uma criatura que a bruxa possa ver no Plano Material. A magia falha e é desperdiçada se o alvo estiver sob o efeito da magia Proteção contra o Bem e o Mal ou dentro de uma magia Círculo Mágico.\nSe o alvo sofrer dano da magia Sonho, seu máximo de pontos de vida diminui em um valor igual a esse dano. Se a magia matar o alvo, sua alma fica presa na bolsa de almas da bruxa, e o alvo não pode ser trazido de volta dos mortos até que sua alma seja libertada."
+    },
+    {
+     "name": "Conjuração",
+     "desc": "A bruxa conjura uma das seguintes magias, sem precisar de componentes materiais e usando Inteligência como atributo de conjuração (CD de resistência de magia 14):\nÀ vontade: Detectar Magia, Forma Etérea, Mísseis Mágicos (versão de nível 4)\n2/dia cada: Assassino Fantasmagórico, Viagem Planar (apenas em si mesma)"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Mudança de forma",
+     "desc": "A bruxa muda de forma para um humanoide Pequeno ou Médio, ou retorna à sua forma verdadeira. Exceto pelo tamanho, suas estatísticas de jogo são as mesmas em cada forma. Qualquer equipamento que ela esteja vestindo ou carregando não é transformado."
+    }
+   ]
+  }
+ }
+}

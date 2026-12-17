@@ -1,0 +1,2670 @@
+{
+ "257": {
+  "_en": "Elk",
+  "_source_hash": "3db6b575f5d77f7e67a10bdf422c1f7723b77bcbf08d2d1381daa3bcce23a5d4",
+  "names": {
+   "es": "Alce",
+   "pt": "Alce"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Embestida",
+     "desc": "Si el objetivo es una criatura Grande o más pequeña y el alce se movió ⟦6+⟧ en línea recta hacia él justo antes del impacto, el objetivo recibe 3 (1d6) de daño contundente adicional y queda Derribado."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Investida",
+     "desc": "Se o alvo for uma criatura Grande ou menor e o alce tiver se movido ⟦6+⟧ em linha reta na direção dele imediatamente antes do acerto, o alvo sofre 3 (1d6) de dano contundente extra e fica Caído."
+    }
+   ]
+  }
+ },
+ "258": {
+  "_en": "Flying Snake",
+  "_source_hash": "02f8167aaae097ac394d26b40a31a28a6d3e8b4833b2ad4debfc8a068dacf476",
+  "names": {
+   "es": "Serpiente voladora",
+   "pt": "Cobra Voadora"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Vuelo rasante",
+     "desc": "La serpiente no provoca ataques de oportunidad cuando sale volando del alcance de un enemigo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": "Ataque cuerpo a cuerpo: +4, alcance ⟦1.5⟧. Impacto: 1 de daño perforante más 5 (2d4) de daño de veneno."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Voo rasante",
+     "desc": "A cobra não provoca ataques de oportunidade quando sai voando do alcance de um inimigo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": "Ataque corpo a corpo: +4, alcance ⟦1.5⟧. Acerto: 1 de dano perfurante mais 5 (2d4) de dano de veneno."
+    }
+   ]
+  }
+ },
+ "259": {
+  "_en": "Frog",
+  "_source_hash": "24cfb4f025a26ed4fa0bc95d0c572a86cfe6bfc4e49a302571b92cc65f878333",
+  "names": {
+   "es": "Rana",
+   "pt": "Rã"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Anfibio",
+     "desc": "La rana puede respirar aire y agua."
+    },
+    {
+     "name": "Salto sin carrera",
+     "desc": "El salto de longitud de la rana es de hasta ⟦3⟧ y su salto de altura, de hasta ⟦1.5⟧, con o sin carrera previa."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": "Ataque cuerpo a cuerpo: +3, alcance ⟦1.5⟧. Impacto: 1 de daño perforante."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Anfíbio",
+     "desc": "A rã pode respirar ar e água."
+    },
+    {
+     "name": "Salto parado",
+     "desc": "O salto em distância da rã é de até ⟦3⟧ e o salto em altura, de até ⟦1.5⟧, com ou sem corrida."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": "Ataque corpo a corpo: +3, alcance ⟦1.5⟧. Acerto: 1 de dano perfurante."
+    }
+   ]
+  }
+ },
+ "260": {
+  "_en": "Giant Ape",
+  "_source_hash": "7f5ffb25ab710c3eff54e4bec090d645293dc6a449eead21806f1b012f0c2eb1",
+  "names": {
+   "es": "Simio gigante",
+   "pt": "Símio Gigante"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El simio hace dos ataques de Puño."
+    },
+    {
+     "name": "Puño"
+    },
+    {
+     "name": "Arrojar roca (Recarga 6)",
+     "desc": "El simio arroja una roca a un punto que pueda ver a ⟦27⟧ o menos de él. Tirada de salvación de Destreza: CD 17, cada criatura en una esfera de ⟦1.5⟧ de radio centrada en ese punto. Fallo: 24 (7d6) de daño contundente. Si el objetivo es una criatura Grande o más pequeña, queda Derribado. Éxito: solo mitad de daño."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Salto",
+     "desc": "El simio salta hasta ⟦9⟧ gastando ⟦3⟧ de movimiento."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O símio faz dois ataques de Punho."
+    },
+    {
+     "name": "Punho"
+    },
+    {
+     "name": "Arremessar rocha (Recarga 6)",
+     "desc": "O símio arremessa uma rocha em um ponto que possa ver a até ⟦27⟧ de si. Teste de Resistência de Destreza: CD 17, cada criatura em uma esfera de ⟦1.5⟧ de raio centrada nesse ponto. Falha: 24 (7d6) de dano contundente. Se o alvo for uma criatura Grande ou menor, fica Caído. Sucesso: apenas metade do dano."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Salto",
+     "desc": "O símio salta até ⟦9⟧ gastando ⟦3⟧ de movimento."
+    }
+   ]
+  }
+ },
+ "261": {
+  "_en": "Giant Badger",
+  "_source_hash": "0710568b31307cf1ee7d4bb5efdd9e236e54ac81b5dba9f65af351bf14ecce85",
+  "names": {
+   "es": "Tejón gigante",
+   "pt": "Texugo Gigante"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Mordisco"
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Mordida"
+    }
+   ]
+  }
+ },
+ "262": {
+  "_en": "Giant Bat",
+  "_source_hash": "a4f62acd3403d4d7f89c520971a33b4bedb72ba36b686681859f2ab0581162ac",
+  "names": {
+   "es": "Murciélago gigante",
+   "pt": "Morcego Gigante"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Mordisco"
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Mordida"
+    }
+   ]
+  }
+ },
+ "263": {
+  "_en": "Giant Boar",
+  "_source_hash": "7187da46b4fe50c02a7627fe45fed53ace73a91bcd17a212ad185be47543a927",
+  "names": {
+   "es": "Jabalí gigante",
+   "pt": "Javali Gigante"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Furia ensangrentada",
+     "desc": "El jabalí tiene ventaja en las tiradas de ataque cuerpo a cuerpo mientras está Ensangrentado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Cornada",
+     "desc": "Si el objetivo es una criatura Grande o más pequeña y el jabalí se movió ⟦6+⟧ en línea recta hacia él justo antes del impacto, el objetivo recibe 7 (2d6) de daño perforante adicional y queda Derribado."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Fúria sangrenta",
+     "desc": "O javali tem vantagem nas jogadas de ataque corpo a corpo enquanto estiver Sangrando."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Chifrada",
+     "desc": "Se o alvo for uma criatura Grande ou menor e o javali tiver se movido ⟦6+⟧ em linha reta na direção dele imediatamente antes do acerto, o alvo sofre 7 (2d6) de dano perfurante extra e fica Caído."
+    }
+   ]
+  }
+ },
+ "264": {
+  "_en": "Giant Centipede",
+  "_source_hash": "f55322a902a9aacc1c9bbb285a3d0ed80764483f9b7c612a41ede005ff56b6a9",
+  "names": {
+   "es": "Ciempiés gigante",
+   "pt": "Centopeia Gigante"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": ", y el objetivo queda Envenenado hasta el comienzo del siguiente turno del ciempiés."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": ", e o alvo fica Envenenado até o início do próximo turno da centopeia."
+    }
+   ]
+  }
+ },
+ "265": {
+  "_en": "Giant Constrictor Snake",
+  "_source_hash": "37334506dcb0245605d25a6a719e43b82c476c9abcb307aff7a5681b146a8b32",
+  "names": {
+   "es": "Serpiente constrictora gigante",
+   "pt": "Cobra Constritora Gigante"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "La serpiente hace un ataque de Mordisco y usa Constreñir."
+    },
+    {
+     "name": "Mordisco"
+    },
+    {
+     "name": "Constreñir",
+     "reach": "una criatura Grande o más pequeña que la serpiente pueda ver a ⟦3⟧ o menos de ella",
+     "desc": "Fallo: 13 (2d8 + 4) de daño contundente, y el objetivo queda Agarrado (CD 14 para escapar)."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "A cobra faz um ataque de Mordida e usa Constringir."
+    },
+    {
+     "name": "Mordida"
+    },
+    {
+     "name": "Constringir",
+     "reach": "uma criatura Grande ou menor que a cobra possa ver a até ⟦3⟧ dela",
+     "desc": "Falha: 13 (2d8 + 4) de dano contundente, e o alvo fica Agarrado (CD 14 para escapar)."
+    }
+   ]
+  }
+ },
+ "266": {
+  "_en": "Giant Crab",
+  "_source_hash": "a7d4b55486656d4869084583ea73e6f9a6c56909179dadba1ff02b8521e62273",
+  "names": {
+   "es": "Cangrejo gigante",
+   "pt": "Caranguejo Gigante"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Anfibio",
+     "desc": "El cangrejo puede respirar aire y agua."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Garra",
+     "desc": "Si el objetivo es una criatura Mediana o más pequeña, queda Agarrado (CD 11 para escapar) por una de sus dos garras."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Anfíbio",
+     "desc": "O caranguejo pode respirar ar e água."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Garra",
+     "desc": "Se o alvo for uma criatura Média ou menor, fica Agarrado (CD 11 para escapar) por uma de suas duas garras."
+    }
+   ]
+  }
+ },
+ "267": {
+  "_en": "Giant Crocodile",
+  "_source_hash": "5162aaf8da4dd1143ce132af0744b58284776abafe26b6368ba3adcdcadbc217",
+  "names": {
+   "es": "Cocodrilo gigante",
+   "pt": "Crocodilo Gigante"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Contener la respiración",
+     "desc": "El cocodrilo puede contener la respiración durante 1 hora."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El cocodrilo hace un ataque de Mordisco y uno de Cola."
+    },
+    {
+     "name": "Mordisco",
+     "desc": "Si el objetivo es una criatura Grande o más pequeña, queda Agarrado (CD 15 para escapar). Mientras está Agarrado, el objetivo queda Apresado y no puede ser objetivo de la Cola del cocodrilo."
+    },
+    {
+     "name": "Cola",
+     "desc": "Si el objetivo es una criatura Grande o más pequeña, queda Derribado."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Prender a respiração",
+     "desc": "O crocodilo pode prender a respiração por 1 hora."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O crocodilo faz um ataque de Mordida e um de Cauda."
+    },
+    {
+     "name": "Mordida",
+     "desc": "Se o alvo for uma criatura Grande ou menor, fica Agarrado (CD 15 para escapar). Enquanto estiver Agarrado, o alvo fica Contido e não pode ser alvo da Cauda do crocodilo."
+    },
+    {
+     "name": "Cauda",
+     "desc": "Se o alvo for uma criatura Grande ou menor, fica Caído."
+    }
+   ]
+  }
+ },
+ "268": {
+  "_en": "Giant Eagle",
+  "_source_hash": "65796ba4f7f40fff6f3b9b5c3291de9f103a809a018cfbd265c3cb795445db51",
+  "names": {
+   "es": "Águila gigante",
+   "pt": "Águia Gigante"
+  },
+  "es": {
+   "langs": [
+    "Celestial; entiende común y primordial (aurano), pero no puede hablarlos"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El águila hace dos ataques de Desgarrar."
+    },
+    {
+     "name": "Desgarrar"
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Celestial; entende Comum e Primordial (Aurano), mas não consegue falá-los"
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "A águia faz dois ataques de Dilacerar."
+    },
+    {
+     "name": "Dilacerar"
+    }
+   ]
+  }
+ },
+ "269": {
+  "_en": "Giant Elk",
+  "_source_hash": "c162bd60a7485f5795094d1d3e6fb075ed30b41fab61a7c86d4616bf2f7543fd",
+  "names": {
+   "es": "Alce gigante",
+   "pt": "Alce Gigante"
+  },
+  "es": {
+   "langs": [
+    "Celestial; entiende común, élfico y silvano, pero no puede hablarlos"
+   ],
+   "actions": [
+    {
+     "name": "Embestida",
+     "desc": "Si el objetivo es una criatura Enorme o más pequeña y el alce se movió ⟦6+⟧ en línea recta hacia él justo antes del impacto, el objetivo recibe 5 (2d4) de daño contundente adicional y queda Derribado."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Celestial; entende Comum, Élfico e Silvestre, mas não consegue falá-los"
+   ],
+   "actions": [
+    {
+     "name": "Investida",
+     "desc": "Se o alvo for uma criatura Enorme ou menor e o alce tiver se movido ⟦6+⟧ em linha reta na direção dele imediatamente antes do acerto, o alvo sofre 5 (2d4) de dano contundente extra e fica Caído."
+    }
+   ]
+  }
+ },
+ "270": {
+  "_en": "Giant Fire Beetle",
+  "_source_hash": "4bc603f4f5c9482f0bc10653a792c4b647a0c2f42dd82fa0327a76673a321ab4",
+  "names": {
+   "es": "Escarabajo de fuego gigante",
+   "pt": "Besouro de Fogo Gigante"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Iluminación",
+     "desc": "El escarabajo emite luz brillante en un radio de ⟦3⟧ y luz tenue en otros ⟦3⟧."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": "Ataque cuerpo a cuerpo: +1, alcance ⟦1.5⟧. Impacto: 1 de daño de fuego."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Iluminação",
+     "desc": "O besouro emite luz plena em um raio de ⟦3⟧ e penumbra por mais ⟦3⟧."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": "Ataque corpo a corpo: +1, alcance ⟦1.5⟧. Acerto: 1 de dano de fogo."
+    }
+   ]
+  }
+ },
+ "271": {
+  "_en": "Giant Frog",
+  "_source_hash": "83db51db205899f40d9eba141a8d2823e564a7a461bd1db7d7b724a51740c57a",
+  "names": {
+   "es": "Rana gigante",
+   "pt": "Rã Gigante"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Anfibio",
+     "desc": "La rana puede respirar aire y agua."
+    },
+    {
+     "name": "Salto sin carrera",
+     "desc": "El salto de longitud de la rana es de hasta ⟦6⟧ y su salto de altura, de hasta ⟦3⟧, con o sin carrera previa."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": "Ataque cuerpo a cuerpo: +3, alcance ⟦1.5⟧. Impacto: 5 (1d6 + 2) de daño perforante. Si el objetivo es una criatura Mediana o más pequeña, queda Agarrado (CD 11 para escapar)."
+    },
+    {
+     "name": "Tragar",
+     "desc": "La rana se traga a un objetivo Pequeño o más pequeño al que tenga agarrado. Mientras está tragado, el objetivo no está Agarrado, pero tiene las condiciones Cegado y Apresado, y tiene cobertura total contra ataques y otros efectos que vengan de fuera de la rana. Mientras tiene al objetivo tragado, la rana no puede usar Mordisco, y si muere, el objetivo tragado deja de estar Apresado y puede escapar del cadáver usando ⟦1.5⟧ de movimiento; sale con la condición Derribado.\nAl final del siguiente turno de la rana, el objetivo tragado recibe 5 (2d4) de daño de ácido. Si ese daño no lo mata, la rana lo regurgita y el objetivo sale Derribado."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Anfíbio",
+     "desc": "A rã pode respirar ar e água."
+    },
+    {
+     "name": "Salto parado",
+     "desc": "O salto em distância da rã é de até ⟦6⟧ e o salto em altura, de até ⟦3⟧, com ou sem corrida."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": "Ataque corpo a corpo: +3, alcance ⟦1.5⟧. Acerto: 5 (1d6 + 2) de dano perfurante. Se o alvo for uma criatura Média ou menor, fica Agarrado (CD 11 para escapar)."
+    },
+    {
+     "name": "Engolir",
+     "desc": "A rã engole um alvo Pequeno ou menor que esteja agarrando. Enquanto engolido, o alvo não está Agarrado, mas tem as condições Cego e Contido, e tem cobertura total contra ataques e outros efeitos vindos de fora da rã. Enquanto tiver o alvo engolido, a rã não pode usar Mordida, e se ela morrer, o alvo engolido deixa de estar Contido e pode escapar do cadáver usando ⟦1.5⟧ de movimento, saindo com a condição Caído.\nNo final do próximo turno da rã, o alvo engolido sofre 5 (2d4) de dano de ácido. Se esse dano não o matar, a rã o regurgita, e ele sai Caído."
+    }
+   ]
+  }
+ },
+ "272": {
+  "_en": "Giant Goat",
+  "_source_hash": "1476493a15b987c4deaa3512e5bfbc6fb3d4768c0a17de90b9387f1d3353d492",
+  "names": {
+   "es": "Cabra gigante",
+   "pt": "Cabra Gigante"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Embestida",
+     "desc": "Si el objetivo es una criatura Grande o más pequeña y la cabra se movió ⟦6+⟧ en línea recta hacia él justo antes del impacto, el objetivo recibe 5 (2d4) de daño contundente adicional y queda Derribado."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Investida",
+     "desc": "Se o alvo for uma criatura Grande ou menor e a cabra tiver se movido ⟦6+⟧ em linha reta na direção dele imediatamente antes do acerto, o alvo sofre 5 (2d4) de dano contundente extra e fica Caído."
+    }
+   ]
+  }
+ },
+ "273": {
+  "_en": "Giant Hyena",
+  "_source_hash": "02336870b0d68bcb18a88d9e273620a11e3f5c479cc9e8651db832291ce21a58",
+  "names": {
+   "es": "Hiena gigante",
+   "pt": "Hiena Gigante"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Mordisco"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Desenfreno (1/día)",
+     "desc": "Inmediatamente después de causarle daño a una criatura que ya estaba Ensangrentada, la hiena puede moverse hasta la mitad de su velocidad y hace un ataque de Mordisco."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Mordida"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Massacre (1/dia)",
+     "desc": "Imediatamente após causar dano a uma criatura que já estava Sangrando, a hiena pode se mover até metade do seu deslocamento e faz um ataque de Mordida."
+    }
+   ]
+  }
+ },
+ "274": {
+  "_en": "Giant Lizard",
+  "_source_hash": "0bd5aef56f754fa97c0a62dc9b02db8522b546998afac2417bd4aa234051a690",
+  "names": {
+   "es": "Lagarto gigante",
+   "pt": "Lagarto Gigante"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Trepar como una araña",
+     "desc": "El lagarto puede trepar por superficies difíciles, incluso por los techos, sin necesidad de hacer una prueba de atributo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco"
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Escalada de aranha",
+     "desc": "O lagarto pode escalar superfícies difíceis, inclusive pelo teto, sem precisar fazer um teste de atributo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida"
+    }
+   ]
+  }
+ },
+ "275": {
+  "_en": "Giant Octopus",
+  "_source_hash": "5b9d979146ce7db891c5350cba41cdf5d17697fe4bd26826e69e97f7e9dea2db",
+  "names": {
+   "es": "Pulpo gigante",
+   "pt": "Polvo Gigante"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Respirar bajo el agua",
+     "desc": "El pulpo solo puede respirar bajo el agua. Fuera del agua puede contener la respiración durante 1 hora."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Tentáculos",
+     "desc": "Si el objetivo es una criatura Mediana o más pequeña, queda Agarrado (CD 13 para escapar) por los ocho tentáculos. Mientras está Agarrado, el objetivo queda Apresado."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Nube de tinta (1/día)",
+     "desc": "Desencadenante: el pulpo recibe daño mientras está bajo el agua. Respuesta: el pulpo suelta tinta que llena un cubo de ⟦3⟧ centrado en sí mismo y se mueve hasta su velocidad de nado. El cubo queda muy oscuro durante 1 minuto o hasta que una corriente fuerte o un efecto similar disperse la tinta."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Respiração aquática",
+     "desc": "O polvo só pode respirar debaixo d’água. Fora da água, pode prender a respiração por 1 hora."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Tentáculos",
+     "desc": "Se o alvo for uma criatura Média ou menor, fica Agarrado (CD 13 para escapar) pelos oito tentáculos. Enquanto estiver Agarrado, o alvo fica Contido."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Nuvem de tinta (1/dia)",
+     "desc": "Gatilho: o polvo sofre dano enquanto está debaixo d’água. Resposta: o polvo libera tinta que preenche um cubo de ⟦3⟧ centrado em si mesmo e se move até seu deslocamento de natação. O cubo fica muito obscurecido por 1 minuto ou até que uma corrente forte ou efeito semelhante disperse a tinta."
+    }
+   ]
+  }
+ },
+ "276": {
+  "_en": "Giant Owl",
+  "_source_hash": "d811d194f37d80cdf71f9dc3d817c4002a9c4f3747eb544ed3ab0a85ee91c195",
+  "names": {
+   "es": "Búho gigante",
+   "pt": "Coruja Gigante"
+  },
+  "es": {
+   "langs": [
+    "Celestial; entiende común, élfico y silvano, pero no puede hablarlos"
+   ],
+   "traits": [
+    {
+     "name": "Vuelo rasante",
+     "desc": "El búho no provoca ataques de oportunidad cuando sale volando del alcance de un enemigo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Garras"
+    },
+    {
+     "name": "Lanzamiento de conjuros",
+     "desc": "El búho lanza uno de los siguientes conjuros, sin necesitar componentes y usando Sabiduría como aptitud mágica:\nA voluntad: Detectar el bien y el mal, Detectar magia\n1/día: Clarividencia"
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Celestial; entende Comum, Élfico e Silvestre, mas não consegue falá-los"
+   ],
+   "traits": [
+    {
+     "name": "Voo rasante",
+     "desc": "A coruja não provoca ataques de oportunidade quando sai voando do alcance de um inimigo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Garras"
+    },
+    {
+     "name": "Conjuração",
+     "desc": "A coruja conjura uma das seguintes magias, sem precisar de componentes e usando Sabedoria como atributo de conjuração:\nÀ vontade: Detectar o Bem e o Mal, Detectar Magia\n1/dia: Clarividência"
+    }
+   ]
+  }
+ },
+ "277": {
+  "_en": "Giant Rat",
+  "_source_hash": "03ebbc4976df5c942f049bd3dee6c124f6a8021caa5455b04e5c21d844fdd69c",
+  "names": {
+   "es": "Rata gigante",
+   "pt": "Rato Gigante"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Tácticas de manada",
+     "desc": "La rata tiene ventaja en una tirada de ataque contra una criatura si al menos uno de los aliados de la rata está a ⟦1.5⟧ o menos de la criatura y ese aliado no tiene la condición Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": "Ataque cuerpo a cuerpo: +5, alcance ⟦1.5⟧. Impacto: 5 (1d4 + 3) de daño perforante."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Táticas de matilha",
+     "desc": "O rato tem vantagem em uma jogada de ataque contra uma criatura se pelo menos um dos aliados do rato estiver a até ⟦1.5⟧ da criatura e esse aliado não tiver a condição Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": "Ataque corpo a corpo: +5, alcance ⟦1.5⟧. Acerto: 5 (1d4 + 3) de dano perfurante."
+    }
+   ]
+  }
+ },
+ "278": {
+  "_en": "Giant Scorpion",
+  "_source_hash": "bb80ad00d9ebda4a2f0776d6ee14602790f48e1c2dc223b9baba09ab1f131f42",
+  "names": {
+   "es": "Escorpión gigante",
+   "pt": "Escorpião Gigante"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El escorpión hace dos ataques de Garra y uno de Aguijón."
+    },
+    {
+     "name": "Garra",
+     "desc": "Si el objetivo es una criatura Grande o más pequeña, queda Agarrado (CD 13 para escapar) por una de sus dos garras."
+    },
+    {
+     "name": "Aguijón"
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O escorpião faz dois ataques de Garra e um de Ferrão."
+    },
+    {
+     "name": "Garra",
+     "desc": "Se o alvo for uma criatura Grande ou menor, fica Agarrado (CD 13 para escapar) por uma de suas duas garras."
+    },
+    {
+     "name": "Ferrão"
+    }
+   ]
+  }
+ },
+ "279": {
+  "_en": "Giant Seahorse",
+  "_source_hash": "5df0f92e1fa56725a9cfac3cf1134063d13bfa4dff9400bc376d01649f9b2b4c",
+  "names": {
+   "es": "Caballito de mar gigante",
+   "pt": "Cavalo-Marinho Gigante"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Respirar bajo el agua",
+     "desc": "El caballito de mar solo puede respirar bajo el agua."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Embestida",
+     "desc": ", o 11 (2d8 + 2) de daño contundente si el caballito de mar se movió ⟦6+⟧ en línea recta hacia el objetivo justo antes del impacto."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Impulso de burbujas",
+     "desc": "Mientras está bajo el agua, el caballito de mar se mueve hasta la mitad de su velocidad de nado sin provocar ataques de oportunidad."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Respiração aquática",
+     "desc": "O cavalo-marinho só pode respirar debaixo d’água."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Investida",
+     "desc": ", ou 11 (2d8 + 2) de dano contundente se o cavalo-marinho tiver se movido ⟦6+⟧ em linha reta na direção do alvo imediatamente antes do acerto."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Impulso de bolhas",
+     "desc": "Enquanto estiver debaixo d’água, o cavalo-marinho se move até metade do seu deslocamento de natação sem provocar ataques de oportunidade."
+    }
+   ]
+  }
+ },
+ "280": {
+  "_en": "Giant Shark",
+  "_source_hash": "9fa44522c683adbca0663c05677ed1eb79d8ff5c5745b19561532c7ab682a186",
+  "names": {
+   "es": "Tiburón gigante",
+   "pt": "Tubarão Gigante"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Respirar bajo el agua",
+     "desc": "El tiburón solo puede respirar bajo el agua."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El tiburón hace dos ataques de Mordisco."
+    },
+    {
+     "name": "Mordisco",
+     "desc": "Ataque cuerpo a cuerpo: +9 (con ventaja si el objetivo no tiene todos sus puntos de golpe), alcance ⟦1.5⟧. Impacto: 22 (3d10 + 6) de daño perforante."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Respiração aquática",
+     "desc": "O tubarão só pode respirar debaixo d’água."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O tubarão faz dois ataques de Mordida."
+    },
+    {
+     "name": "Mordida",
+     "desc": "Ataque corpo a corpo: +9 (com vantagem se o alvo não estiver com todos os seus pontos de vida), alcance ⟦1.5⟧. Acerto: 22 (3d10 + 6) de dano perfurante."
+    }
+   ]
+  }
+ },
+ "281": {
+  "_en": "Giant Spider",
+  "_source_hash": "0964a8d59c4f3d55509cc3c85ad13085b51599f3b81dffd0a96726af04970f74",
+  "names": {
+   "es": "Araña gigante",
+   "pt": "Aranha Gigante"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Trepar como una araña",
+     "desc": "La araña puede trepar por superficies difíciles, incluso por los techos, sin necesidad de hacer una prueba de atributo."
+    },
+    {
+     "name": "Caminante de telarañas",
+     "desc": "La araña ignora las restricciones de movimiento causadas por telarañas y sabe dónde está cualquier otra criatura en contacto con la misma telaraña."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco"
+    },
+    {
+     "name": "Telaraña (Recarga 5–6)",
+     "reach": "una criatura que la araña pueda ver a ⟦18⟧ o menos de ella",
+     "desc": "Fallo: el objetivo queda Apresado hasta que la telaraña se destruya (CA 10; PG 5; vulnerabilidad al daño de fuego; inmunidad al daño de veneno y psíquico)."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Escalada de aranha",
+     "desc": "A aranha pode escalar superfícies difíceis, inclusive pelo teto, sem precisar fazer um teste de atributo."
+    },
+    {
+     "name": "Andarilho da teia",
+     "desc": "A aranha ignora restrições de movimento causadas por teias e sabe a localização de qualquer outra criatura em contato com a mesma teia."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida"
+    },
+    {
+     "name": "Teia (Recarga 5–6)",
+     "reach": "uma criatura que a aranha possa ver a até ⟦18⟧ dela",
+     "desc": "Falha: o alvo fica Contido até que a teia seja destruída (CA 10; PV 5; vulnerabilidade a dano de fogo; imunidade a dano de veneno e psíquico)."
+    }
+   ]
+  }
+ },
+ "282": {
+  "_en": "Giant Toad",
+  "_source_hash": "c82def84ca554a2ef23d338ff26dbbcec77a4c9c66fa52936fc15de5a718ccbf",
+  "names": {
+   "es": "Sapo gigante",
+   "pt": "Sapo Gigante"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Anfibio",
+     "desc": "El sapo puede respirar aire y agua."
+    },
+    {
+     "name": "Salto sin carrera",
+     "desc": "El salto de longitud del sapo es de hasta ⟦6⟧ y su salto de altura, de hasta ⟦3⟧, con o sin carrera previa."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": "Si el objetivo es una criatura Mediana o más pequeña, queda Agarrado (CD 12 para escapar)."
+    },
+    {
+     "name": "Tragar",
+     "desc": "El sapo se traga a un objetivo Mediano o más pequeño al que tenga agarrado. Mientras está tragado, el objetivo no está Agarrado, pero tiene las condiciones Cegado y Apresado, y tiene cobertura total contra ataques y otros efectos que vengan de fuera del sapo. Además, el objetivo recibe 10 (3d6) de daño de ácido al final de cada turno del sapo. El sapo solo puede tener un objetivo tragado a la vez y no puede usar Mordisco mientras tenga uno. Si el sapo muere, una criatura tragada deja de estar Apresada y puede escapar del cadáver usando ⟦1.5⟧ de movimiento; sale con la condición Derribado."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Anfíbio",
+     "desc": "O sapo pode respirar ar e água."
+    },
+    {
+     "name": "Salto parado",
+     "desc": "O salto em distância do sapo é de até ⟦6⟧ e o salto em altura, de até ⟦3⟧, com ou sem corrida."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": "Se o alvo for uma criatura Média ou menor, fica Agarrado (CD 12 para escapar)."
+    },
+    {
+     "name": "Engolir",
+     "desc": "O sapo engole um alvo Médio ou menor que esteja agarrando. Enquanto engolido, o alvo não está Agarrado, mas tem as condições Cego e Contido, e tem cobertura total contra ataques e outros efeitos vindos de fora do sapo. Além disso, o alvo sofre 10 (3d6) de dano de ácido no final de cada turno do sapo. O sapo só pode ter um alvo engolido por vez e não pode usar Mordida enquanto tiver um alvo engolido. Se o sapo morrer, uma criatura engolida deixa de estar Contida e pode escapar do cadáver usando ⟦1.5⟧ de movimento, saindo com a condição Caído."
+    }
+   ]
+  }
+ },
+ "283": {
+  "_en": "Giant Venomous Snake",
+  "_source_hash": "527b55554d4bc8e6eff7c07a3dd6a72f616852c653a928733579f0239afc593a",
+  "names": {
+   "es": "Serpiente venenosa gigante",
+   "pt": "Cobra Venenosa Gigante"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Mordisco"
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Mordida"
+    }
+   ]
+  }
+ },
+ "284": {
+  "_en": "Giant Vulture",
+  "_source_hash": "12e7d154668ed09481c10cb7ee198b5110b53c51124d648b586e3f761ec61ac9",
+  "names": {
+   "es": "Buitre gigante",
+   "pt": "Abutre Gigante"
+  },
+  "es": {
+   "langs": [
+    "Entiende común, pero no puede hablar"
+   ],
+   "traits": [
+    {
+     "name": "Tácticas de manada",
+     "desc": "El buitre tiene ventaja en una tirada de ataque contra una criatura si al menos uno de los aliados del buitre está a ⟦1.5⟧ o menos de la criatura y ese aliado no tiene la condición Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Picotazo",
+     "desc": ", y el objetivo queda Envenenado hasta el final de su siguiente turno."
+    }
+   ]
+  },
+  "pt": {
+   "langs": [
+    "Entende Comum, mas não consegue falar"
+   ],
+   "traits": [
+    {
+     "name": "Táticas de matilha",
+     "desc": "O abutre tem vantagem em uma jogada de ataque contra uma criatura se pelo menos um dos aliados do abutre estiver a até ⟦1.5⟧ da criatura e esse aliado não tiver a condição Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bicada",
+     "desc": ", e o alvo fica Envenenado até o final do próximo turno dele."
+    }
+   ]
+  }
+ },
+ "285": {
+  "_en": "Giant Wasp",
+  "_source_hash": "f5a02a7028993522170ebd3819be588e5345766bea58c1c2bd0df604fd2fc4c3",
+  "names": {
+   "es": "Avispa gigante",
+   "pt": "Vespa Gigante"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Vuelo rasante",
+     "desc": "La avispa no provoca ataques de oportunidad cuando sale volando del alcance de un enemigo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Aguijón"
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Voo rasante",
+     "desc": "A vespa não provoca ataques de oportunidade quando sai voando do alcance de um inimigo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ferrão"
+    }
+   ]
+  }
+ },
+ "286": {
+  "_en": "Giant Weasel",
+  "_source_hash": "eca35a346b84849d86fdd56658b0c4f81389e8681aaa34f4493353fbf2b4757b",
+  "names": {
+   "es": "Comadreja gigante",
+   "pt": "Doninha Gigante"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Mordisco"
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Mordida"
+    }
+   ]
+  }
+ },
+ "287": {
+  "_en": "Giant Wolf Spider",
+  "_source_hash": "5edf9a9e11b76769c230f9784b24fbbe43378916be82995edda4405f6c7165c8",
+  "names": {
+   "es": "Tarántula gigante",
+   "pt": "Aranha-Lobo Gigante"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Trepar como una araña",
+     "desc": "La tarántula puede trepar por superficies difíciles, incluso por los techos, sin necesidad de hacer una prueba de atributo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco"
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Escalada de aranha",
+     "desc": "A aranha pode escalar superfícies difíceis, inclusive pelo teto, sem precisar fazer um teste de atributo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida"
+    }
+   ]
+  }
+ },
+ "288": {
+  "_en": "Goat",
+  "_source_hash": "93ceb1006d48e31025672e11e68c0e4828f368ef92c133be1841a4fc2f3ce787",
+  "names": {
+   "es": "Cabra",
+   "pt": "Cabra"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Embestida",
+     "desc": "Ataque cuerpo a cuerpo: +2, alcance ⟦1.5⟧. Impacto: 1 de daño contundente, o 2 (1d4) de daño contundente si la cabra se movió ⟦6+⟧ en línea recta hacia el objetivo justo antes del impacto."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Investida",
+     "desc": "Ataque corpo a corpo: +2, alcance ⟦1.5⟧. Acerto: 1 de dano contundente, ou 2 (1d4) de dano contundente se a cabra tiver se movido ⟦6+⟧ em linha reta na direção do alvo imediatamente antes do acerto."
+    }
+   ]
+  }
+ },
+ "289": {
+  "_en": "Hawk",
+  "_source_hash": "5a03d0ba2df26c64331a989c73dcb3037173a16e7a7ad211373adb9402f7e2c3",
+  "names": {
+   "es": "Halcón",
+   "pt": "Falcão"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Garras",
+     "desc": "Ataque cuerpo a cuerpo: +5, alcance ⟦1.5⟧. Impacto: 1 de daño cortante."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Garras",
+     "desc": "Ataque corpo a corpo: +5, alcance ⟦1.5⟧. Acerto: 1 de dano cortante."
+    }
+   ]
+  }
+ },
+ "290": {
+  "_en": "Hippopotamus",
+  "_source_hash": "6c634186cffe5d50f274fb5545d97da6eb17410da4ed312684d98a3a1f879d0e",
+  "names": {
+   "es": "Hipopótamo",
+   "pt": "Hipopótamo"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Contener la respiración",
+     "desc": "El hipopótamo puede contener la respiración durante 10 minutos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El hipopótamo hace dos ataques de Mordisco."
+    },
+    {
+     "name": "Mordisco"
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Prender a respiração",
+     "desc": "O hipopótamo pode prender a respiração por 10 minutos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O hipopótamo faz dois ataques de Mordida."
+    },
+    {
+     "name": "Mordida"
+    }
+   ]
+  }
+ },
+ "291": {
+  "_en": "Hunter Shark",
+  "_source_hash": "c92cc11429f3e6b359554905072c6a4a4438196c4db2599ecb3d77cbfe81b6a7",
+  "names": {
+   "es": "Tiburón cazador",
+   "pt": "Tubarão Caçador"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Respirar bajo el agua",
+     "desc": "El tiburón solo puede respirar bajo el agua."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": "Ataque cuerpo a cuerpo: +6 (con ventaja si el objetivo no tiene todos sus puntos de golpe), alcance ⟦1.5⟧. Impacto: 14 (3d6 + 4) de daño perforante."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Respiração aquática",
+     "desc": "O tubarão só pode respirar debaixo d’água."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": "Ataque corpo a corpo: +6 (com vantagem se o alvo não estiver com todos os seus pontos de vida), alcance ⟦1.5⟧. Acerto: 14 (3d6 + 4) de dano perfurante."
+    }
+   ]
+  }
+ },
+ "292": {
+  "_en": "Hyena",
+  "_source_hash": "545f906ebf84ea8917f9cf759543ce1436fbe2beeaf4ab896621c6ee23a9de1a",
+  "names": {
+   "es": "Hiena",
+   "pt": "Hiena"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Tácticas de manada",
+     "desc": "La hiena tiene ventaja en una tirada de ataque contra una criatura si al menos uno de los aliados de la hiena está a ⟦1.5⟧ o menos de la criatura y ese aliado no tiene la condición Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco"
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Táticas de matilha",
+     "desc": "A hiena tem vantagem em uma jogada de ataque contra uma criatura se pelo menos um dos aliados da hiena estiver a até ⟦1.5⟧ da criatura e esse aliado não tiver a condição Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida"
+    }
+   ]
+  }
+ },
+ "293": {
+  "_en": "Jackal",
+  "_source_hash": "913d86f9774ea09ba545fe3ef32c6c507e8bafe6cb4baa0c9dd295adff8d8b66",
+  "names": {
+   "es": "Chacal",
+   "pt": "Chacal"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": "Ataque cuerpo a cuerpo: +1, alcance ⟦1.5⟧. Impacto: 1 (1d4 – 1) de daño perforante."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": "Ataque corpo a corpo: +1, alcance ⟦1.5⟧. Acerto: 1 (1d4 – 1) de dano perfurante."
+    }
+   ]
+  }
+ },
+ "294": {
+  "_en": "Killer Whale",
+  "_source_hash": "8fa41bc7efc953629d9ec10143c292413007f69fffe05122ba909215493b65d2",
+  "names": {
+   "es": "Orca",
+   "pt": "Orca"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Contener la respiración",
+     "desc": "La orca puede contener la respiración durante 30 minutos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco"
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Prender a respiração",
+     "desc": "A orca pode prender a respiração por 30 minutos."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida"
+    }
+   ]
+  }
+ },
+ "295": {
+  "_en": "Lion",
+  "_source_hash": "26bedd02972ff0c04b25232c2714b7f4b0c50e53cf4215a84c83159b453ee361",
+  "names": {
+   "es": "León",
+   "pt": "Leão"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Tácticas de manada",
+     "desc": "El león tiene ventaja en una tirada de ataque contra una criatura si al menos uno de los aliados del león está a ⟦1.5⟧ o menos de la criatura y ese aliado no tiene la condición Incapacitado."
+    },
+    {
+     "name": "Salto con carrera",
+     "desc": "Con ⟦3⟧ de carrera previa, el león puede hacer un salto de longitud de hasta ⟦7.5⟧."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El león hace dos ataques de Desgarrar. Puede sustituir un ataque por un uso de Rugido."
+    },
+    {
+     "name": "Desgarrar"
+    },
+    {
+     "name": "Rugido",
+     "reach": "una criatura a ⟦4.5⟧ o menos",
+     "desc": "Fallo: el objetivo queda Asustado hasta el comienzo del siguiente turno del león."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Táticas de matilha",
+     "desc": "O leão tem vantagem em uma jogada de ataque contra uma criatura se pelo menos um dos aliados do leão estiver a até ⟦1.5⟧ da criatura e esse aliado não tiver a condição Incapacitado."
+    },
+    {
+     "name": "Salto com corrida",
+     "desc": "Com ⟦3⟧ de corrida, o leão pode fazer um salto em distância de até ⟦7.5⟧."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O leão faz dois ataques de Dilacerar. Ele pode substituir um ataque por um uso de Rugido."
+    },
+    {
+     "name": "Dilacerar"
+    },
+    {
+     "name": "Rugido",
+     "reach": "uma criatura a até ⟦4.5⟧",
+     "desc": "Falha: o alvo fica Amedrontado até o início do próximo turno do leão."
+    }
+   ]
+  }
+ },
+ "296": {
+  "_en": "Lizard",
+  "_source_hash": "b71122e41c5f53d035b590613b9742713b415d5204fe21d6d795e9948edeb763",
+  "names": {
+   "es": "Lagarto",
+   "pt": "Lagarto"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Trepar como una araña",
+     "desc": "El lagarto puede trepar por superficies difíciles, incluso por los techos, sin necesidad de hacer una prueba de atributo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": "Ataque cuerpo a cuerpo: +2, alcance ⟦1.5⟧. Impacto: 1 de daño perforante."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Escalada de aranha",
+     "desc": "O lagarto pode escalar superfícies difíceis, inclusive pelo teto, sem precisar fazer um teste de atributo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": "Ataque corpo a corpo: +2, alcance ⟦1.5⟧. Acerto: 1 de dano perfurante."
+    }
+   ]
+  }
+ },
+ "297": {
+  "_en": "Mammoth",
+  "_source_hash": "50f953d54d165be4de8d04e12b6a50acd171fe06ee57b932731759d11c3d2f7b",
+  "names": {
+   "es": "Mamut",
+   "pt": "Mamute"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El mamut hace dos ataques de Cornada."
+    },
+    {
+     "name": "Cornada",
+     "desc": "Si el objetivo es una criatura Enorme o más pequeña y el mamut se movió ⟦6+⟧ en línea recta hacia él justo antes del impacto, el objetivo queda Derribado."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Pisotear",
+     "desc": "Tirada de salvación de Destreza: CD 18, una criatura a ⟦1.5⟧ o menos que tenga la condición Derribado. Fallo: 29 (4d10 + 7) de daño contundente. Éxito: mitad de daño."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O mamute faz dois ataques de Chifrada."
+    },
+    {
+     "name": "Chifrada",
+     "desc": "Se o alvo for uma criatura Enorme ou menor e o mamute tiver se movido ⟦6+⟧ em linha reta na direção dele imediatamente antes do acerto, o alvo fica Caído."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Pisotear",
+     "desc": "Teste de Resistência de Destreza: CD 18, uma criatura a até ⟦1.5⟧ que esteja com a condição Caído. Falha: 29 (4d10 + 7) de dano contundente. Sucesso: metade do dano."
+    }
+   ]
+  }
+ },
+ "298": {
+  "_en": "Mastiff",
+  "_source_hash": "4492cf5b20dac92563c2a3221aaf353a1177d1dac81a4b0a06fa6881a8976bc6",
+  "names": {
+   "es": "Mastín",
+   "pt": "Mastim"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": "Si el objetivo es una criatura Mediana o más pequeña, queda Derribado."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": "Se o alvo for uma criatura Média ou menor, fica Caído."
+    }
+   ]
+  }
+ },
+ "299": {
+  "_en": "Mule",
+  "_source_hash": "4cc45e5dd9b667a80f3e25cbaa725db19c9d3a75828a909c7584e8524348371b",
+  "names": {
+   "es": "Mula",
+   "pt": "Mula"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Bestia de carga",
+     "desc": "A efectos de determinar su capacidad de carga, la mula cuenta como si fuera de una categoría de tamaño mayor."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Cascos"
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Besta de carga",
+     "desc": "Para determinar sua capacidade de carga, a mula conta como se fosse de um tamanho maior."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Cascos"
+    }
+   ]
+  }
+ },
+ "300": {
+  "_en": "Octopus",
+  "_source_hash": "b71280f4659b7a63ff6d46d49ca6747b0fa0d08b8da3918adc0f340fd5fe1329",
+  "names": {
+   "es": "Pulpo",
+   "pt": "Polvo"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Compresión",
+     "desc": "El pulpo puede moverse por un espacio de apenas 2,5 cm de ancho sin gastar movimiento adicional para hacerlo."
+    },
+    {
+     "name": "Respirar bajo el agua",
+     "desc": "El pulpo solo puede respirar bajo el agua."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Tentáculos",
+     "desc": "Ataque cuerpo a cuerpo: +4, alcance ⟦1.5⟧. Impacto: 1 de daño contundente."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Nube de tinta (1/día)",
+     "desc": "Desencadenante: una criatura termina su turno a ⟦1.5⟧ o menos del pulpo mientras este está bajo el agua. Respuesta: el pulpo suelta tinta que llena un cubo de ⟦1.5⟧ centrado en sí mismo y se mueve hasta su velocidad de nado. El cubo queda muy oscuro durante 1 minuto o hasta que una corriente fuerte o un efecto similar disperse la tinta."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Compressão",
+     "desc": "O polvo pode se mover por um espaço de apenas 2,5 cm de largura sem gastar movimento extra para isso."
+    },
+    {
+     "name": "Respiração aquática",
+     "desc": "O polvo só pode respirar debaixo d’água."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Tentáculos",
+     "desc": "Ataque corpo a corpo: +4, alcance ⟦1.5⟧. Acerto: 1 de dano contundente."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Nuvem de tinta (1/dia)",
+     "desc": "Gatilho: uma criatura termina o turno a até ⟦1.5⟧ do polvo enquanto ele está debaixo d’água. Resposta: o polvo libera tinta que preenche um cubo de ⟦1.5⟧ centrado em si mesmo e se move até seu deslocamento de natação. O cubo fica muito obscurecido por 1 minuto ou até que uma corrente forte ou efeito semelhante disperse a tinta."
+    }
+   ]
+  }
+ },
+ "301": {
+  "_en": "Owl",
+  "_source_hash": "a8125adf61179d8abb63162dc1c12b8e0ae5080d5231d356e8f17976f9e9f950",
+  "names": {
+   "es": "Búho",
+   "pt": "Coruja"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Vuelo rasante",
+     "desc": "El búho no provoca ataques de oportunidad cuando sale volando del alcance de un enemigo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Garras",
+     "desc": "Ataque cuerpo a cuerpo: +3, alcance ⟦1.5⟧. Impacto: 1 de daño cortante."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Voo rasante",
+     "desc": "A coruja não provoca ataques de oportunidade quando sai voando do alcance de um inimigo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Garras",
+     "desc": "Ataque corpo a corpo: +3, alcance ⟦1.5⟧. Acerto: 1 de dano cortante."
+    }
+   ]
+  }
+ },
+ "302": {
+  "_en": "Panther",
+  "_source_hash": "ce4f66fc1a2f922d03587379288bb42577f4ab39649641d1f041b825b59da0bb",
+  "names": {
+   "es": "Pantera",
+   "pt": "Pantera"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Desgarrar"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Escape ágil",
+     "desc": "La pantera realiza la acción de Destrabarse o la de Esconderse."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Dilacerar"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Fuga ágil",
+     "desc": "A pantera realiza a ação de Desengajar ou a de Esconder."
+    }
+   ]
+  }
+ },
+ "303": {
+  "_en": "Piranha",
+  "_source_hash": "d897c53e59d64a5bc19694407650567b0249e9e547fe399081a360f188cb5391",
+  "names": {
+   "es": "Piraña",
+   "pt": "Piranha"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Respirar bajo el agua",
+     "desc": "La piraña solo puede respirar bajo el agua."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": "Ataque cuerpo a cuerpo: +5 (con ventaja si el objetivo no tiene todos sus puntos de golpe), alcance ⟦1.5⟧. Impacto: 1 de daño perforante."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Respiração aquática",
+     "desc": "A piranha só pode respirar debaixo d’água."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": "Ataque corpo a corpo: +5 (com vantagem se o alvo não estiver com todos os seus pontos de vida), alcance ⟦1.5⟧. Acerto: 1 de dano perfurante."
+    }
+   ]
+  }
+ },
+ "304": {
+  "_en": "Plesiosaurus",
+  "_source_hash": "615afef165373894d9809648f9f72e3b73f2ccf86a0a630960afedaea14ff912",
+  "names": {
+   "es": "Plesiosaurio",
+   "pt": "Plesiossauro"
+  },
+  "es": {
+   "tag": "Dinosaurio",
+   "traits": [
+    {
+     "name": "Contener la respiración",
+     "desc": "El plesiosaurio puede contener la respiración durante 1 hora."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco"
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Dinossauro",
+   "traits": [
+    {
+     "name": "Prender a respiração",
+     "desc": "O plesiossauro pode prender a respiração por 1 hora."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida"
+    }
+   ]
+  }
+ },
+ "305": {
+  "_en": "Polar Bear",
+  "_source_hash": "56bc745096520c7fb003bfa5f31aaf9f4493ba49ee45cbec43386acca62eb10f",
+  "names": {
+   "es": "Oso polar",
+   "pt": "Urso Polar"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El oso hace dos ataques de Desgarrar."
+    },
+    {
+     "name": "Desgarrar"
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O urso faz dois ataques de Dilacerar."
+    },
+    {
+     "name": "Dilacerar"
+    }
+   ]
+  }
+ },
+ "306": {
+  "_en": "Pony",
+  "_source_hash": "9e33880fc7a5c173e1dfac334fc3b539c98b659c7b5569690fb7f0c7111e3160",
+  "names": {
+   "es": "Poni",
+   "pt": "Pônei"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Cascos"
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Cascos"
+    }
+   ]
+  }
+ },
+ "307": {
+  "_en": "Pteranodon",
+  "_source_hash": "36e0eb0fcc0ea6850266ffb49b323ffe0d5a09b9f21d87317a951be70219f211",
+  "names": {
+   "es": "Pteranodon",
+   "pt": "Pteranodonte"
+  },
+  "es": {
+   "tag": "Dinosaurio",
+   "traits": [
+    {
+     "name": "Vuelo rasante",
+     "desc": "El pteranodon no provoca ataques de oportunidad cuando sale volando del alcance de un enemigo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco"
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Dinossauro",
+   "traits": [
+    {
+     "name": "Voo rasante",
+     "desc": "O pteranodonte não provoca ataques de oportunidade quando sai voando do alcance de um inimigo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida"
+    }
+   ]
+  }
+ },
+ "308": {
+  "_en": "Rat",
+  "_source_hash": "f63605c116a2f613701fcdb4f5cad4eea17de73cc276ef9f212104c06c97948a",
+  "names": {
+   "es": "Rata",
+   "pt": "Rato"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Ágil",
+     "desc": "La rata no provoca ataques de oportunidad cuando sale del alcance de un enemigo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": "Ataque cuerpo a cuerpo: +2, alcance ⟦1.5⟧. Impacto: 1 de daño perforante."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Ágil",
+     "desc": "O rato não provoca ataques de oportunidade quando sai do alcance de um inimigo."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": "Ataque corpo a corpo: +2, alcance ⟦1.5⟧. Acerto: 1 de dano perfurante."
+    }
+   ]
+  }
+ },
+ "309": {
+  "_en": "Raven",
+  "_source_hash": "b79666cc221c1e61742a439c05bb18dca64824c498f68c68b0e9979692440552",
+  "names": {
+   "es": "Cuervo",
+   "pt": "Corvo"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Mímica",
+     "desc": "El cuervo puede imitar sonidos simples que haya oído, como un susurro o un chillido. Quien los oiga puede darse cuenta de que son imitaciones con una prueba de Sabiduría (Perspicacia) CD 10 superada."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Pico",
+     "desc": "Ataque cuerpo a cuerpo: +4, alcance ⟦1.5⟧. Impacto: 1 de daño perforante."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Mímica",
+     "desc": "O corvo pode imitar sons simples que já tenha ouvido, como um sussurro ou um chilreio. Quem os ouvir pode perceber que são imitações com um teste de Sabedoria (Intuição) CD 10 bem-sucedido."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bico",
+     "desc": "Ataque corpo a corpo: +4, alcance ⟦1.5⟧. Acerto: 1 de dano perfurante."
+    }
+   ]
+  }
+ },
+ "310": {
+  "_en": "Reef Shark",
+  "_source_hash": "d0dd419614b943cda20b09662713274f98674565deca0f8f4b4d234435e06e9e",
+  "names": {
+   "es": "Tiburón de arrecife",
+   "pt": "Tubarão de Recife"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Tácticas de manada",
+     "desc": "El tiburón tiene ventaja en una tirada de ataque contra una criatura si al menos uno de los aliados del tiburón está a ⟦1.5⟧ o menos de la criatura y ese aliado no tiene la condición Incapacitado."
+    },
+    {
+     "name": "Respirar bajo el agua",
+     "desc": "El tiburón solo puede respirar bajo el agua."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco"
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Táticas de matilha",
+     "desc": "O tubarão tem vantagem em uma jogada de ataque contra uma criatura se pelo menos um dos aliados do tubarão estiver a até ⟦1.5⟧ da criatura e esse aliado não tiver a condição Incapacitado."
+    },
+    {
+     "name": "Respiração aquática",
+     "desc": "O tubarão só pode respirar debaixo d’água."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida"
+    }
+   ]
+  }
+ },
+ "311": {
+  "_en": "Rhinoceros",
+  "_source_hash": "4793275e0e999c4817c8e2b7eb9b39a56bdc304df463e80c6a481b328c0ff7c1",
+  "names": {
+   "es": "Rinoceronte",
+   "pt": "Rinoceronte"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Cornada",
+     "desc": "Si el objetivo es una criatura Grande o más pequeña y el rinoceronte se movió ⟦6+⟧ en línea recta hacia él justo antes del impacto, el objetivo recibe 9 (2d8) de daño perforante adicional y queda Derribado."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Chifrada",
+     "desc": "Se o alvo for uma criatura Grande ou menor e o rinoceronte tiver se movido ⟦6+⟧ em linha reta na direção dele imediatamente antes do acerto, o alvo sofre 9 (2d8) de dano perfurante extra e fica Caído."
+    }
+   ]
+  }
+ },
+ "312": {
+  "_en": "Riding Horse",
+  "_source_hash": "f00413049c36356a884802653fd219bfc1a1686232ca719b117e6131b03121e0",
+  "names": {
+   "es": "Caballo de monta",
+   "pt": "Cavalo de Montaria"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Cascos"
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Cascos"
+    }
+   ]
+  }
+ },
+ "313": {
+  "_en": "Saber-Toothed Tiger",
+  "_source_hash": "90c9d752c920a09d876e85159a6c2aedd321304d87833b455bde844aef7ef3f7",
+  "names": {
+   "es": "Tigre dientes de sable",
+   "pt": "Tigre-Dentes-de-Sabre"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Salto con carrera",
+     "desc": "Con ⟦3⟧ de carrera previa, el tigre puede hacer un salto de longitud de hasta ⟦7.5⟧."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El tigre hace dos ataques de Desgarrar."
+    },
+    {
+     "name": "Desgarrar"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Escape ágil",
+     "desc": "El tigre realiza la acción de Destrabarse o la de Esconderse."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Salto com corrida",
+     "desc": "Com ⟦3⟧ de corrida, o tigre pode fazer um salto em distância de até ⟦7.5⟧."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O tigre faz dois ataques de Dilacerar."
+    },
+    {
+     "name": "Dilacerar"
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Fuga ágil",
+     "desc": "O tigre realiza a ação de Desengajar ou a de Esconder."
+    }
+   ]
+  }
+ },
+ "314": {
+  "_en": "Scorpion",
+  "_source_hash": "622c725da91cbf19c58b5998e4dee4799449d2d6d9cc57372fe57a86ce3c3140",
+  "names": {
+   "es": "Escorpión",
+   "pt": "Escorpião"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Aguijón",
+     "desc": "Ataque cuerpo a cuerpo: +2, alcance ⟦1.5⟧. Impacto: 1 de daño perforante más 3 (1d6) de daño de veneno."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Ferrão",
+     "desc": "Ataque corpo a corpo: +2, alcance ⟦1.5⟧. Acerto: 1 de dano perfurante mais 3 (1d6) de dano de veneno."
+    }
+   ]
+  }
+ },
+ "315": {
+  "_en": "Seahorse",
+  "_source_hash": "083b61b3f57c552d8df2a9e8e82193ef905b49621db166654938876bad0fbf44",
+  "names": {
+   "es": "Caballito de mar",
+   "pt": "Cavalo-Marinho"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Respirar bajo el agua",
+     "desc": "El caballito de mar solo puede respirar bajo el agua."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Impulso de burbujas",
+     "desc": "Mientras está bajo el agua, el caballito de mar se mueve hasta su velocidad de nado sin provocar ataques de oportunidad."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Respiração aquática",
+     "desc": "O cavalo-marinho só pode respirar debaixo d’água."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Impulso de bolhas",
+     "desc": "Enquanto estiver debaixo d’água, o cavalo-marinho se move até seu deslocamento de natação sem provocar ataques de oportunidade."
+    }
+   ]
+  }
+ },
+ "316": {
+  "_en": "Spider",
+  "_source_hash": "f8386d24feae7a3c58e0f734cbebe93cb3b92ba97a435eac2f7ad7c9653da699",
+  "names": {
+   "es": "Araña",
+   "pt": "Aranha"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Trepar como una araña",
+     "desc": "La araña puede trepar por superficies difíciles, incluso por los techos, sin necesidad de hacer una prueba de atributo."
+    },
+    {
+     "name": "Caminante de telarañas",
+     "desc": "La araña ignora las restricciones de movimiento causadas por telarañas y sabe dónde está cualquier otra criatura en contacto con la misma telaraña."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": "Ataque cuerpo a cuerpo: +4, alcance ⟦1.5⟧. Impacto: 1 de daño perforante más 2 (1d4) de daño de veneno."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Escalada de aranha",
+     "desc": "A aranha pode escalar superfícies difíceis, inclusive pelo teto, sem precisar fazer um teste de atributo."
+    },
+    {
+     "name": "Andarilho da teia",
+     "desc": "A aranha ignora restrições de movimento causadas por teias e sabe a localização de qualquer outra criatura em contato com a mesma teia."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": "Ataque corpo a corpo: +4, alcance ⟦1.5⟧. Acerto: 1 de dano perfurante mais 2 (1d4) de dano de veneno."
+    }
+   ]
+  }
+ },
+ "317": {
+  "_en": "Swarm of Bats",
+  "_source_hash": "9eae8f97913cb6d8192b1a11b855623ca501fd8a9d87946049a0dc1a85055645",
+  "names": {
+   "es": "Enjambre de murciélagos",
+   "pt": "Enxame de Morcegos"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Enjambre",
+     "desc": "El enjambre puede ocupar el espacio de otra criatura y viceversa, y puede moverse a través de cualquier abertura lo bastante grande para un murciélago Diminuto. El enjambre no puede recuperar puntos de golpe ni obtener puntos de golpe temporales."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordiscos",
+     "desc": ", o 2 (1d4) de daño perforante si el enjambre está Ensangrentado."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Enxame",
+     "desc": "O enxame pode ocupar o espaço de outra criatura e vice-versa, e pode se mover através de qualquer abertura grande o bastante para um morcego Miúdo. O enxame não pode recuperar pontos de vida nem ganhar pontos de vida temporários."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordidas",
+     "desc": ", ou 2 (1d4) de dano perfurante se o enxame estiver Sangrando."
+    }
+   ]
+  }
+ },
+ "318": {
+  "_en": "Swarm of Insects",
+  "_source_hash": "d65bff3e3836fa8c09cbdc1a49e885f4be87cbfa2bb970dfbac627d10f6e069c",
+  "names": {
+   "es": "Enjambre de insectos",
+   "pt": "Enxame de Insetos"
+  },
+  "es": {
+   "speed_text": "⟦6⟧, trepar o volar ⟦6⟧ (a elección del DM)",
+   "traits": [
+    {
+     "name": "Trepar como una araña",
+     "desc": "Si el enjambre tiene velocidad de trepar, puede trepar por superficies difíciles, incluso por los techos, sin necesidad de hacer una prueba de atributo."
+    },
+    {
+     "name": "Enjambre",
+     "desc": "El enjambre puede ocupar el espacio de otra criatura y viceversa, y puede moverse a través de cualquier abertura lo bastante grande para un insecto Diminuto. El enjambre no puede recuperar puntos de golpe ni obtener puntos de golpe temporales."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordiscos",
+     "desc": ", o 3 (1d4 + 1) de daño de veneno si el enjambre está Ensangrentado."
+    }
+   ]
+  },
+  "pt": {
+   "speed_text": "⟦6⟧, escalada ou voo ⟦6⟧ (à escolha do Mestre)",
+   "traits": [
+    {
+     "name": "Escalada de aranha",
+     "desc": "Se o enxame tiver deslocamento de escalada, ele pode escalar superfícies difíceis, inclusive pelo teto, sem precisar fazer um teste de atributo."
+    },
+    {
+     "name": "Enxame",
+     "desc": "O enxame pode ocupar o espaço de outra criatura e vice-versa, e pode se mover através de qualquer abertura grande o bastante para um inseto Miúdo. O enxame não pode recuperar pontos de vida nem ganhar pontos de vida temporários."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordidas",
+     "desc": ", ou 3 (1d4 + 1) de dano de veneno se o enxame estiver Sangrando."
+    }
+   ]
+  }
+ },
+ "319": {
+  "_en": "Swarm of Piranhas",
+  "_source_hash": "9816d10214772cad39b77e0f1c2370f947137462c040b04727a3510dc88d87ae",
+  "names": {
+   "es": "Enjambre de pirañas",
+   "pt": "Enxame de Piranhas"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Enjambre",
+     "desc": "El enjambre puede ocupar el espacio de otra criatura y viceversa, y puede moverse a través de cualquier abertura lo bastante grande para una piraña Diminuta. El enjambre no puede recuperar puntos de golpe ni obtener puntos de golpe temporales."
+    },
+    {
+     "name": "Respirar bajo el agua",
+     "desc": "El enjambre solo puede respirar bajo el agua."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordiscos",
+     "desc": "Ataque cuerpo a cuerpo: +5 (con ventaja si el objetivo no tiene todos sus puntos de golpe), alcance ⟦1.5⟧. Impacto: 8 (2d4 + 3) de daño perforante, o 5 (1d4 + 3) de daño perforante si el enjambre está Ensangrentado."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Enxame",
+     "desc": "O enxame pode ocupar o espaço de outra criatura e vice-versa, e pode se mover através de qualquer abertura grande o bastante para uma piranha Miúda. O enxame não pode recuperar pontos de vida nem ganhar pontos de vida temporários."
+    },
+    {
+     "name": "Respiração aquática",
+     "desc": "O enxame só pode respirar debaixo d’água."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordidas",
+     "desc": "Ataque corpo a corpo: +5 (com vantagem se o alvo não estiver com todos os seus pontos de vida), alcance ⟦1.5⟧. Acerto: 8 (2d4 + 3) de dano perfurante, ou 5 (1d4 + 3) de dano perfurante se o enxame estiver Sangrando."
+    }
+   ]
+  }
+ },
+ "320": {
+  "_en": "Swarm of Rats",
+  "_source_hash": "d753dfc91ff071d49fd2d5a6854900feae5a8e16472c999f1c70f0821624e59a",
+  "names": {
+   "es": "Enjambre de ratas",
+   "pt": "Enxame de Ratos"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Enjambre",
+     "desc": "El enjambre puede ocupar el espacio de otra criatura y viceversa, y puede moverse a través de cualquier abertura lo bastante grande para una rata Diminuta. El enjambre no puede recuperar puntos de golpe ni obtener puntos de golpe temporales."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordiscos",
+     "desc": ", o 2 (1d4) de daño perforante si el enjambre está Ensangrentado."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Enxame",
+     "desc": "O enxame pode ocupar o espaço de outra criatura e vice-versa, e pode se mover através de qualquer abertura grande o bastante para um rato Miúdo. O enxame não pode recuperar pontos de vida nem ganhar pontos de vida temporários."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordidas",
+     "desc": ", ou 2 (1d4) de dano perfurante se o enxame estiver Sangrando."
+    }
+   ]
+  }
+ },
+ "321": {
+  "_en": "Swarm of Ravens",
+  "_source_hash": "2b8f1a856b531bbb80dd0bd333aa9e190231869adafd9e916b84a717920aefb9",
+  "names": {
+   "es": "Enjambre de cuervos",
+   "pt": "Enxame de Corvos"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Enjambre",
+     "desc": "El enjambre puede ocupar el espacio de otra criatura y viceversa, y puede moverse a través de cualquier abertura lo bastante grande para un cuervo Diminuto. El enjambre no puede recuperar puntos de golpe ni obtener puntos de golpe temporales."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Picos",
+     "desc": ", o 2 (1d4) de daño perforante si el enjambre está Ensangrentado."
+    },
+    {
+     "name": "Cacofonía (Recarga 6)",
+     "reach": "una criatura en el espacio del enjambre",
+     "desc": "Fallo: el objetivo queda Ensordecido hasta el comienzo del siguiente turno del enjambre. Mientras está Ensordecido, el objetivo también tiene desventaja en las pruebas de atributo y en las tiradas de ataque."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Enxame",
+     "desc": "O enxame pode ocupar o espaço de outra criatura e vice-versa, e pode se mover através de qualquer abertura grande o bastante para um corvo Miúdo. O enxame não pode recuperar pontos de vida nem ganhar pontos de vida temporários."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bicos",
+     "desc": ", ou 2 (1d4) de dano perfurante se o enxame estiver Sangrando."
+    },
+    {
+     "name": "Cacofonia (Recarga 6)",
+     "reach": "uma criatura no espaço do enxame",
+     "desc": "Falha: o alvo fica Surdo até o início do próximo turno do enxame. Enquanto estiver Surdo, o alvo também tem desvantagem em testes de atributo e em jogadas de ataque."
+    }
+   ]
+  }
+ },
+ "322": {
+  "_en": "Swarm of Venomous Snakes",
+  "_source_hash": "ab2435ac8f93ffda29637fd14332165ec143b41272c2ae3beb3cf9eb5fc857af",
+  "names": {
+   "es": "Enjambre de serpientes venenosas",
+   "pt": "Enxame de Cobras Venenosas"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Enjambre",
+     "desc": "El enjambre puede ocupar el espacio de otra criatura y viceversa, y puede moverse a través de cualquier abertura lo bastante grande para una serpiente Diminuta. El enjambre no puede recuperar puntos de golpe ni obtener puntos de golpe temporales."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordiscos",
+     "desc": "Ataque cuerpo a cuerpo: +6, alcance ⟦1.5⟧. Impacto: 8 (1d8 + 4) de daño perforante —o 6 (1d4 + 4) de daño perforante si el enjambre está Ensangrentado— más 10 (3d6) de daño de veneno."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Enxame",
+     "desc": "O enxame pode ocupar o espaço de outra criatura e vice-versa, e pode se mover através de qualquer abertura grande o bastante para uma cobra Miúda. O enxame não pode recuperar pontos de vida nem ganhar pontos de vida temporários."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordidas",
+     "desc": "Ataque corpo a corpo: +6, alcance ⟦1.5⟧. Acerto: 8 (1d8 + 4) de dano perfurante — ou 6 (1d4 + 4) de dano perfurante se o enxame estiver Sangrando — mais 10 (3d6) de dano de veneno."
+    }
+   ]
+  }
+ },
+ "323": {
+  "_en": "Tiger",
+  "_source_hash": "6d15b8f3d3e60b94095098df493a59642ea05540d09b4d8d8bf0b707125ad42c",
+  "names": {
+   "es": "Tigre",
+   "pt": "Tigre"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Desgarrar",
+     "desc": "Si el objetivo es una criatura Grande o más pequeña, queda Derribado."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Escape ágil",
+     "desc": "El tigre realiza la acción de Destrabarse o la de Esconderse."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Dilacerar",
+     "desc": "Se o alvo for uma criatura Grande ou menor, fica Caído."
+    }
+   ],
+   "bonus": [
+    {
+     "name": "Fuga ágil",
+     "desc": "O tigre realiza a ação de Desengajar ou a de Esconder."
+    }
+   ]
+  }
+ },
+ "324": {
+  "_en": "Triceratops",
+  "_source_hash": "94b2fe3e77fbb3a507238787113fce89a9a1b5d43951792eb6ddc2d946cea6ab",
+  "names": {
+   "es": "Triceratops",
+   "pt": "Tricerátops"
+  },
+  "es": {
+   "tag": "Dinosaurio",
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El triceratops hace dos ataques de Cornada."
+    },
+    {
+     "name": "Cornada",
+     "desc": "Si el objetivo es Enorme o más pequeño y el triceratops se movió ⟦6+⟧ en línea recta hacia él justo antes del impacto, el objetivo recibe 9 (2d8) de daño perforante adicional y queda Derribado."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Dinossauro",
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O tricerátops faz dois ataques de Chifrada."
+    },
+    {
+     "name": "Chifrada",
+     "desc": "Se o alvo for Enorme ou menor e o tricerátops tiver se movido ⟦6+⟧ em linha reta na direção dele imediatamente antes do acerto, o alvo sofre 9 (2d8) de dano perfurante extra e fica Caído."
+    }
+   ]
+  }
+ },
+ "325": {
+  "_en": "Tyrannosaurus Rex",
+  "_source_hash": "7d62d64928f0cf73c072dd0d090aa0a23835991e42aca030a48fd5f358b15857",
+  "names": {
+   "es": "Tiranosaurio rex",
+   "pt": "Tiranossauro Rex"
+  },
+  "es": {
+   "tag": "Dinosaurio",
+   "actions": [
+    {
+     "name": "Ataque múltiple",
+     "desc": "El tiranosaurio hace un ataque de Mordisco y uno de Cola."
+    },
+    {
+     "name": "Mordisco",
+     "desc": "Si el objetivo es una criatura Grande o más pequeña, queda Agarrado (CD 17 para escapar). Mientras está Agarrado, el objetivo queda Apresado y no puede ser objetivo de la Cola del tiranosaurio."
+    },
+    {
+     "name": "Cola",
+     "desc": "Si el objetivo es una criatura Enorme o más pequeña, queda Derribado."
+    }
+   ]
+  },
+  "pt": {
+   "tag": "Dinossauro",
+   "actions": [
+    {
+     "name": "Ataque múltiplo",
+     "desc": "O tiranossauro faz um ataque de Mordida e um de Cauda."
+    },
+    {
+     "name": "Mordida",
+     "desc": "Se o alvo for uma criatura Grande ou menor, fica Agarrado (CD 17 para escapar). Enquanto estiver Agarrado, o alvo fica Contido e não pode ser alvo da Cauda do tiranossauro."
+    },
+    {
+     "name": "Cauda",
+     "desc": "Se o alvo for uma criatura Enorme ou menor, fica Caído."
+    }
+   ]
+  }
+ },
+ "326": {
+  "_en": "Venomous Snake",
+  "_source_hash": "b455cc4fef93561157e2398d5985e6094211053f06504d2e2dbaac617d634fde",
+  "names": {
+   "es": "Serpiente venenosa",
+   "pt": "Cobra Venenosa"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Mordisco"
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Mordida"
+    }
+   ]
+  }
+ },
+ "327": {
+  "_en": "Vulture",
+  "_source_hash": "d702a44900ed1888bd67b900143afe1390cb64466710fdd48aad99fa774237c1",
+  "names": {
+   "es": "Buitre",
+   "pt": "Abutre"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Tácticas de manada",
+     "desc": "El buitre tiene ventaja en una tirada de ataque contra una criatura si al menos uno de los aliados del buitre está a ⟦1.5⟧ o menos de la criatura y ese aliado no tiene la condición Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Pico"
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Táticas de matilha",
+     "desc": "O abutre tem vantagem em uma jogada de ataque contra uma criatura se pelo menos um dos aliados do abutre estiver a até ⟦1.5⟧ da criatura e esse aliado não tiver a condição Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bico"
+    }
+   ]
+  }
+ },
+ "328": {
+  "_en": "Warhorse",
+  "_source_hash": "8526c6b190bc078fed512d6d42ce5e41413484f69a020bd998f3fffad30b26d5",
+  "names": {
+   "es": "Caballo de guerra",
+   "pt": "Cavalo de Guerra"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Cascos",
+     "desc": "Si el objetivo es una criatura Grande o más pequeña y el caballo se movió ⟦6+⟧ en línea recta hacia él justo antes del impacto, el objetivo recibe 5 (2d4) de daño contundente adicional y queda Derribado."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Cascos",
+     "desc": "Se o alvo for uma criatura Grande ou menor e o cavalo tiver se movido ⟦6+⟧ em linha reta na direção dele imediatamente antes do acerto, o alvo sofre 5 (2d4) de dano contundente extra e fica Caído."
+    }
+   ]
+  }
+ },
+ "329": {
+  "_en": "Weasel",
+  "_source_hash": "a32b9a1706dbcf69706d3c3447bf2065f3ec635780ea29a4a6377ea504435265",
+  "names": {
+   "es": "Comadreja",
+   "pt": "Doninha"
+  },
+  "es": {
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": "Ataque cuerpo a cuerpo: +5, alcance ⟦1.5⟧. Impacto: 1 de daño perforante."
+    }
+   ]
+  },
+  "pt": {
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": "Ataque corpo a corpo: +5, alcance ⟦1.5⟧. Acerto: 1 de dano perfurante."
+    }
+   ]
+  }
+ },
+ "330": {
+  "_en": "Wolf",
+  "_source_hash": "61a2cce4255a7110fee346cbbc7942f5729b14c459001f63071ae71b53ec7891",
+  "names": {
+   "es": "Lobo",
+   "pt": "Lobo"
+  },
+  "es": {
+   "traits": [
+    {
+     "name": "Tácticas de manada",
+     "desc": "El lobo tiene ventaja en las tiradas de ataque contra una criatura si al menos uno de los aliados del lobo está a ⟦1.5⟧ o menos de la criatura y ese aliado no tiene la condición Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordisco",
+     "desc": "Si el objetivo es una criatura Mediana o más pequeña, queda Derribado."
+    }
+   ]
+  },
+  "pt": {
+   "traits": [
+    {
+     "name": "Táticas de matilha",
+     "desc": "O lobo tem vantagem nas jogadas de ataque contra uma criatura se pelo menos um dos aliados do lobo estiver a até ⟦1.5⟧ da criatura e esse aliado não tiver a condição Incapacitado."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Mordida",
+     "desc": "Se o alvo for uma criatura Média ou menor, fica Caído."
+    }
+   ]
+  }
+ }
+}
