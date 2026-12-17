@@ -88,14 +88,20 @@ const TO_CANONICAL: Record<Locale, Map<string, string>> = Object.fromEntries(
 const mapSegments = (path: string, fn: (segment: string) => string) =>
   path.split("/").map((s) => (s ? fn(decodeURIComponent(s)) : s)).join("/");
 
+/**
+ * El valor de `key` solo si es una clave propia del mapa. Un segmento de la URL puede llamarse `constructor` o
+ * `__proto__`: leerlo directo de un objeto literal devolvería algo del prototipo (y el proxy redirigiría en bucle).
+ */
+const own = <T>(map: Readonly<Record<string, T>>, key: string): T | undefined => (Object.hasOwn(map, key) ? map[key] : undefined);
+
 /** Ruta canónica (sin prefijo de idioma) → ruta pública traducida, sin prefijo. `/characters` → `/personajes`. */
 export function localizePath(canonicalPath: string, locale: Locale): string {
-  return mapSegments(canonicalPath, (s) => (SEGMENTS as Record<string, Localized>)[s]?.[locale] ?? s);
+  return mapSegments(canonicalPath, (s) => own<Localized>(SEGMENTS, s)?.[locale] ?? s);
 }
 
 /** Ruta pública traducida (sin prefijo) → ruta canónica. `/personagens` (pt) → `/characters`. */
 export function canonicalizePath(localizedPath: string, locale: Locale): string {
-  return mapSegments(localizedPath, (s) => TO_CANONICAL[locale].get(s) ?? LEGACY_SEGMENTS[s] ?? s);
+  return mapSegments(localizedPath, (s) => TO_CANONICAL[locale].get(s) ?? own(LEGACY_SEGMENTS, s) ?? s);
 }
 
 /** Ruta pública completa, con prefijo: `href("es", "/characters")` → `/es/personajes`. */

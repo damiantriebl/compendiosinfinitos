@@ -54,6 +54,13 @@ describe("routes", () => {
     expect(localizePath("/characters", "es")).toBe("/personajes");
   });
 
+  it("leaves segments named like Object.prototype properties as they are", () => {
+    for (const segment of ["constructor", "toString", "__proto__", "hasOwnProperty"]) {
+      expect(canonicalizePath(`/bestiario/${segment}`, "es")).toBe(`/bestiary/${segment}`);
+      expect(localizePath(`/bestiary/${segment}`, "es")).toBe(`/bestiario/${segment}`);
+    }
+  });
+
   it("builds public hrefs with the locale prefix", () => {
     expect(href("es", "/characters")).toBe("/es/personajes");
     expect(href("en")).toBe("/en");
