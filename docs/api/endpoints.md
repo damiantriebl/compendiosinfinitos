@@ -937,3 +937,4 @@ con `+00:00`. Quien las lea tiene que aceptar las dos formas (cualquier parser I
 | `GET /cuenta` | `getAccount` de `apps/web/lib/account.ts` |
 | `POST`/`GET /personajes/{id}/retrato`, `…/retrato/estado`, `…/retrato/busto` | Route Handlers `apps/web/app/api/characters/[id]/portrait/` (`route.ts`, `status/route.ts` y `bust/route.ts`) |
 | `GET /compartidos/{token}/retrato` | Route Handler `apps/web/app/api/shared/[token]/portrait/route.ts` |
+| `GET /bestiario` y `GET /bestiario/subtipos` | `listMonsters` y `listSubtypes` de `apps/web/lib/bestiary.ts`, sin sesión, desde el listado `apps/web/app/[lang]/bestiary/page.tsx` |

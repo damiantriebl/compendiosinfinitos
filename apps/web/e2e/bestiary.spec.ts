@@ -1,39 +1,56 @@
 import { expect, test } from "@playwright/test";
 
-// El Bestiario: una criatura por página, con la ficha calculada por `@repo/rules`.
+// El Bestiario: el listado de las criaturas con filtros en la URL. Necesita la API local con `/bestiario` y el seed
+// cargado (las 330 de la SRD y las 2 de «Compendios»).
 
-test("the bestiary opens on its first creature, one per page", async ({ page }) => {
+test("the bestiary lists every creature by CR, 20 per page", async ({ page }) => {
   await page.goto("/es/bestiario");
   await expect(page.getByRole("heading", { level: 1, name: "Bestiario" })).toBeVisible();
-  await expect(page.getByRole("heading", { level: 2, name: "Farolera" })).toBeVisible();
-  await expect(page.getByRole("main").getByRole("heading", { level: 2 })).toHaveCount(1);
-
-  // Los números derivados salen del motor de reglas: PG de los dados de golpe, CD de 8 + competencia + Carisma.
-  const block = page.getByRole("region", { name: "Ficha de Farolera" });
-  await expect(block).toContainText("PG 27 (6d8)");
-  await expect(block).toContainText("Tirada de salvación de Sabiduría: CD 13, una criatura a 18 m o menos.");
+  await expect(page.getByText("332 criaturas")).toBeVisible();
+  await expect(page.getByText("Página 1 de 17")).toBeVisible();
+  await expect(page.locator(".ci-bestiary-row")).toHaveCount(20);
+  await expect(page.getByRole("heading", { name: "VD 0" })).toBeVisible();
 });
 
-test("the pager and the index lead to the next creature, on its translated URL", async ({ page }) => {
+test("filters live in the URL and narrow the list", async ({ page }) => {
   await page.goto("/es/bestiario");
-  await page.getByRole("link", { name: "Página siguiente: Cenizo" }).click();
-  await expect(page).toHaveURL(/\/es\/bestiario\/cenizo$/);
-  await expect(page.getByRole("heading", { level: 2, name: "Cenizo" })).toBeVisible();
-
-  const index = page.getByRole("navigation", { name: "Criaturas del bestiario" });
-  await expect(index.getByRole("link", { name: /Cenizo/ })).toHaveAttribute("aria-current", "page");
-  await expect(index.getByRole("link", { name: /Farolera/ })).not.toHaveAttribute("aria-current", "page");
-  await expect(page.getByRole("link", { name: "Página anterior: Farolera" })).toHaveAttribute("href", "/es/bestiario");
+  await page.getByLabel("Tipo", { exact: true }).selectOption("dragon");
+  await page.getByLabel("VD desde").selectOption("17");
+  await page.getByLabel("VD hasta").selectOption("17");
+  await page.getByRole("button", { name: "Aplicar" }).click();
+  await expect(page).toHaveURL(/tipo=dragon/);
+  await expect(page.getByText("3 criaturas")).toBeVisible();
+  await expect(page.getByText("Dragón rojo adulto")).toBeVisible();
 });
 
-test("creature routes: the canonical one redirects, English is in feet, an unknown creature is a 404", async ({ page }) => {
-  await page.goto("/es/bestiary/ashwalker");
-  await expect(page).toHaveURL(/\/es\/bestiario\/cenizo$/);
+test("more filters open when one of them is set", async ({ page }) => {
+  await page.goto("/es/bestiario?sentido=tremorsense");
+  await expect(page.locator("details.ci-more-filters")).toHaveAttribute("open", "");
+  await expect(page.getByText("7 criaturas")).toBeVisible();
+});
 
-  await page.goto("/en/bestiary/ashwalker");
-  await expect(page.getByRole("region", { name: "Ashwalker stat block" })).toContainText("Speed 40 ft., Burrow 20 ft.");
+test("invalid params are ignored", async ({ page }) => {
+  const response = await page.goto("/es/bestiario?tipo=dragn&vd_min=1/3&pagina=abc&ca_min=x");
+  expect(response?.status()).toBe(200);
+  await expect(page.getByText("332 criaturas")).toBeVisible();
+});
 
-  // La primera criatura es la portada del tomo: no tiene página propia debajo.
-  const missing = await page.goto("/es/bestiario/farolera");
-  expect(missing?.status()).toBe(404);
+test("a page past the end goes to the last page", async ({ page }) => {
+  await page.goto("/es/bestiario?pagina=99");
+  await expect(page).toHaveURL(/pagina=17/);
+});
+
+test("no results offers to clear the filters", async ({ page }) => {
+  await page.goto("/es/bestiario?vd_min=30&tipo=fey");
+  await expect(page.getByText("Ninguna criatura cumple estos filtros.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Limpiar" })).toHaveAttribute("href", "/es/bestiario");
+});
+
+test("without JavaScript a row shows the link to its page", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/es/bestiario?vd_min=30");
+  await page.locator(".ci-bestiary-row summary", { hasText: "Tarasca" }).click();
+  await expect(page.getByRole("link", { name: "Ver página completa" })).toHaveAttribute("href", "/es/bestiario/204-tarasca");
+  await context.close();
 });
