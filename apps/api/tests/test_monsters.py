@@ -10,7 +10,7 @@ import re
 import pytest
 from sqlmodel import func, select
 
-from catalog.models import Monster
+from catalog.models import Monster, localized
 from catalog.monsters import cr_value, hit_points, monster_columns
 from catalog.seed import SEEDS_DIR, seed_catalog
 from payloads import validation_errors
@@ -124,6 +124,14 @@ def test_seed_loads_the_monsters(session):
         {"en": "Aboleth"}, "10", 10.0, 150, "srd-5.2",
     )
     assert aboleth.payload == BY_NAME["Aboleth"]["payload"]
+
+
+def test_seed_loads_the_texts(session):
+    seed_catalog(session)
+    aboleth = session.get(Monster, ABOLETH)
+    assert aboleth.texts == SEED[0].get("texts", {})
+    names = SEED[0]["names"]
+    assert localized(aboleth.names, "es") == names.get("es", names["en"])
 
 
 def test_seed_is_idempotent(session):
