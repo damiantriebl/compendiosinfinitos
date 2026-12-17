@@ -166,7 +166,7 @@ def test_seed_loads_the_monsters(session):
     assert session.exec(select(func.count()).select_from(Monster).where(Monster.owner_id == None)).one() == 330  # noqa: E711
     aboleth = session.get(Monster, ABOLETH)
     assert (aboleth.names, aboleth.cr, aboleth.cr_value, aboleth.hp, aboleth.source) == (
-        {"en": "Aboleth"}, "10", 10.0, 150, "srd-5.2",
+        {"en": "Aboleth", "es": "Aboleth", "pt": "Abolete"}, "10", 10.0, 150, "srd-5.2",
     )
     assert aboleth.payload == BY_NAME["Aboleth"]["payload"]
 

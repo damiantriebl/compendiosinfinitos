@@ -2,17 +2,19 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { LOCALES } from "@repo/i18n";
 import { Monster, type MonsterPayload, type MonsterStatBlock } from "./monster";
+import { applyMonsterTexts, type MonsterTexts } from "./monster-texts";
 
 /**
  * Los 330 monstruos de la SRD 5.2.1 (`apps/api/seeds/monsters.json`, de `apps/api/scripts/srd/build_monster_seed.py`).
  *
- * Siempre: todos se leen sin avisos y dan bloque en los tres idiomas, y algunos dan exactamente lo que imprime la SRD.
- * Con `SRD_MONSTERS` apuntando al JSON crudo de `parse_monsters_en.py`, compara el bloque inglés entero de cada uno
- * contra lo impreso en el PDF.
+ * Siempre: todos se leen sin avisos y dan bloque en los tres idiomas, con sus traducciones (`texts`), y algunos dan
+ * exactamente lo que imprime la SRD. Con `SRD_MONSTERS` apuntando al JSON crudo de `parse_monsters_en.py`, compara el
+ * bloque inglés entero de cada uno contra lo impreso en el PDF.
  */
 interface SeedRow {
   id: number;
   names: Record<string, string>;
+  texts: Partial<Record<"es" | "pt", MonsterTexts>>;
   payload: MonsterPayload;
 }
 
@@ -78,6 +80,44 @@ describe("SRD monsters seed", () => {
     expect(block("Gladiator").actions.find((a) => a.name === "Spear")!.text).toBe(
       "Melee or Ranged Attack Roll: +7, reach 5 ft. or range 20/60 ft. Hit: 11 (2d6 + 4) Piercing damage.",
     );
+  });
+});
+
+/** El monstruo con su traducción al idioma encima, como lo va a armar la web. */
+const translated = (row: SeedRow, locale: "es" | "pt") =>
+  Monster.fromPayload(applyMonsterTexts(row.payload, { ...row.texts[locale], name: row.names[locale] }));
+
+describe("SRD monsters translated", () => {
+  const aboleth = byName.get("Aboleth")!;
+
+  it.each(["es", "pt"] as const)("every monster has %s texts and reads without warnings", (locale) => {
+    for (const row of seed) {
+      expect(row.texts[locale], `${row.payload.name} (${locale})`).toBeDefined();
+      const monster = translated(row, locale);
+      expect(monster.warnings, row.payload.name).toEqual([]);
+      expect(monster.toStatBlock(locale).name).toBe(row.names[locale]);
+    }
+  });
+
+  it.each(["es", "pt"] as const)("translated %s blocks have no feet and no markers left", (locale) => {
+    const leftovers = seed
+      .map((row) => [row.payload.name, JSON.stringify(translated(row, locale).toStatBlock(locale))] as const)
+      .filter(([, text]) => /\b(feet|foot|ft)\b|⟦|⟧/.test(text))
+      .map(([name]) => name);
+    expect(leftovers).toEqual([]);
+  });
+
+  it("the unit can be switched", () => {
+    const inFeet = JSON.stringify(translated(aboleth, "es").toStatBlock("es", { unit: "ft" }));
+    expect(inFeet).toContain("pies");
+    expect(inFeet).not.toMatch(/\d m\b/);
+    expect(Monster.fromPayload(aboleth.payload).toStatBlock("en", { unit: "m" }).languages).toBe("Deep Speech; telepathy 36 m.");
+  });
+
+  it("a monster without texts stays in English", () => {
+    const row = { ...aboleth, names: { en: "Aboleth" }, texts: {} };
+    expect(translated(row, "es").toStatBlock("es").name).toBe("Aboleth");
+    expect(translated(row, "pt").toStatBlock("pt").traits[0]).toEqual(Monster.fromPayload(aboleth.payload).toStatBlock("pt").traits[0]);
   });
 });
 

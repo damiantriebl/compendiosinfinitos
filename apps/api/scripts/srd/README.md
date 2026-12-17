@@ -238,7 +238,8 @@ SRD 5.2.1: los 235 de «Monsters A–Z» y los 95 de «Animals».
   interpretar reglas. Corrige lo que `pdftotext` desordena: las tablas de atributos partidas, los guiones de corte de
   palabra, los párrafos de «Success:», «Failure:» y «Hit:» que quedan sueltos, y las listas de conjuros. También tres
   erratas de tipeo del PDF: el «Int 6 −2 2» del Young White Dragon, un «Con22» y el «(700 XP; …)» del Gold Dragon
-  Wyrmling, con el orden al revés. Si un bloque no cierra, corta con el nombre del monstruo.
+  Wyrmling, con el orden al revés. Devuelve los guiones de las medidas que se pierden («5-footwide» → «5-foot-wide»,
+  «15foot» → «15-foot»; `fix_distances`). Si un bloque no cierra, corta con el nombre del monstruo.
 - **`build_monster_seed.py`** deduce las *decisiones* del payload desde lo impreso (`docs/packages/rules-monsters.md`):
   - saving throws, proficiency y expertise de skills a partir del bono (modificador + BC o + 2 × BC);
   - `over.init`, `over.hp` y `over.pp` solo cuando el cálculo no da lo impreso;
@@ -246,15 +247,21 @@ SRD 5.2.1: los 235 de «Monsters A–Z» y los 95 de «Animals».
     como texto en `speed_text`;
   - resistencias, inmunidades y vulnerabilidades como ids de `DAMAGE_TYPES`, e inmunidades a condiciones como ids de
     `CONDITIONS`, para que se traduzcan;
-  - `xp: 0` en los VD 0 que la SRD da con 0 PX, y `lair: true` en los que tienen PX en guarida.
+  - `xp: 0` en los VD 0 que la SRD da con 0 PX, y `lair: true` en los que tienen PX en guarida;
+  - al final, las distancias de la prosa como marcadores en metros con la forma inglesa (`mark_distances`): «30 feet»
+    → `⟦9|feet⟧`, «60-foot» → `⟦18|foot⟧`, «120 ft» → `⟦36|ft⟧` (el punto queda afuera), «20/60 ft» → `⟦6/18|ft⟧`,
+    «20+ feet» → `⟦6+|feet⟧`, «1 mile» → `⟦1500|mile⟧`. El motor los escribe en pies o en metros
+    (`renderDistances`); en inglés y en pies vuelven a dar el texto del PDF. Las pulgadas («as narrow as 1 inch»)
+    quedan como texto.
 - **Acciones:** un ataque o una salvación se guarda estructurado (dados, tipo de daño, daño extra, alcance) solo si
   `render()`, que replica `resolveAction` en inglés, da el mismo texto que el PDF. Si no, queda `{ name, desc }` con
-  el texto tal cual. Resultado: 503 estructuradas y 304 de texto (178 multiataques, 48 lanzamientos de conjuros, 44
+  el texto tal cual. Resultado: 505 estructuradas y 304 de texto (178 multiataques, 48 lanzamientos de conjuros, 44
   ataques con ventaja condicional, daño fijo como «Hit: 1» o «feet» en vez de «ft.», y 34 acciones de otro tipo).
-- **`monster_names.tsv`:** `id`, `en`, `es`, `pt`. Los ids van del 1 al 330 en el orden del PDF (Aboleth = 1, Lich =
-  130, Tarrasque = 204, Wolf = 330) y **no cambian nunca**: un monstruo nuevo toma el siguiente libre. Si la SRD trae
-  un monstruo que el TSV no tiene, o al revés, el script corta. Las columnas `es` y `pt` están vacías: los nombres y
-  los textos están solo en inglés por ahora.
+- **`monster_names.tsv`:** `id` y `en`. Los ids van del 1 al 330 en el orden del PDF (Aboleth = 1, Lich = 130,
+  Tarrasque = 204, Wolf = 330) y **no cambian nunca**: un monstruo nuevo toma el siguiente libre. Si la SRD trae un
+  monstruo que el TSV no tiene, o al revés, el script corta. Los nombres traducidos viven en los lotes (abajo).
+- **Al final**, `build_monster_seed.py` aplica los lotes de traducción (`merge_texts`): volver a armar el seed desde
+  el PDF no borra las traducciones.
 - **Erratas de la SRD** (`ERRATA`): cinco bloques donde lo impreso no cierra con los números del mismo bloque. El seed
   guarda lo que sí cierra:
 
@@ -276,5 +283,36 @@ SRD_MONSTERS=C:/tmp/srd/monsters_en.json pnpm --filter @repo/rules exec vitest r
 
 Saltea las erratas de arriba y la línea de VD del Gold Dragon Wyrmling (la del «(700 XP; …)» al revés). Sin
 `SRD_MONSTERS`, el mismo archivo comprueba el seed: 330 filas con ids únicos, que todos se lean sin avisos y armen su
-bloque en los tres idiomas, y los textos exactos de algunos (Aboleth, Air Elemental, Mage, Werewolf, Barbed Devil,
-Assassin, Gladiator, un enjambre).
+bloque en los tres idiomas, los textos exactos de algunos (Aboleth, Air Elemental, Mage, Werewolf, Barbed Devil,
+Assassin, Gladiator, un enjambre) y los 330 traducidos al español y al portugués: sin avisos, sin «feet» ni
+marcadores sin escribir, y con la unidad elegible.
+
+### Traducciones de los monstruos
+
+Los nombres y la prosa de los 330 (rasgos, acciones, `reach` de texto, idiomas, equipo, notas) en español y
+portugués. Viven en 11 lotes versionados, `monster_texts/monsters-01.json` … `monsters-11.json`, con rangos de ids
+fijos (`LOTS` en `monster_texts.py`), y se vuelcan en `seeds/monsters.json` como `names.es`/`names.pt` y `texts`. El
+diseño está en `docs/superpowers/specs/2026-12-16-monster-translations-design.md`.
+
+```sh
+uv run python scripts/srd/monster_texts.py --dump monsters-01    # el inglés del lote, para el traductor
+uv run python scripts/srd/monster_texts.py --check monsters-01   # valida un lote; sin nombre, todos los que hay
+uv run python scripts/srd/monster_texts.py --write               # valida todos y vuelca names y texts en el seed
+python -X utf8 scripts/srd/parse_monster_names_es.py C:/tmp/srd/es.txt C:/tmp/srd/es_monster_names.txt
+```
+
+- **Un lote** es `{ "<id>": { _en, _source_hash, names: {es, pt}, es: {…}, pt: {…} } }`. `es` y `pt` tienen la forma
+  de `MonsterTexts` (`packages/rules/src/monster-texts.ts`): los mismos campos y largos que el inglés que da
+  `english_texts`, con `null` en las posiciones de `res`/`imm`/`vuln`/`cond_imm` que son ids. Un lote que falta no
+  frena nada: sus monstruos quedan en inglés.
+- **`_source_hash`** es el sha256 del inglés que vio el traductor. Si el inglés cambia, `--check` avisa «traducción
+  vieja» y se carga igual: el script de sincronización (pendiente) es el que retraduce.
+- **`check_texts`** (importable, para validar también lo que devuelva un modelo) exige: la misma forma y los topes de
+  `fromPayload`; los mismos marcadores de distancia sin la forma inglesa (`⟦18|foot⟧` → `⟦18⟧`; `mile` y el `+` se
+  conservan) y ninguna distancia a mano; los mismos dados y números (con coma decimal; «1 inch» → «2,5 cm» no se
+  cuenta); los mismos párrafos y la coma inicial; los nombres de conjuros de `seeds/spells.json`, de condiciones de
+  `CONDITIONS` y de equipo de la Forja; y nada de inglés suelto («the», «damage», «Saving Throw»…). Los nombres, no
+  vacíos, sin `;` y sin repetirse en el idioma.
+- **Los términos** están en `docs/glossary.md` («Bloque de estadísticas (monstruos)»). Los nombres en español son los
+  oficiales de la SRD 5.1 cuando el monstruo existe ahí (`parse_monster_names_es.py` los lista); la prosa es la de la
+  2024, traducida.
