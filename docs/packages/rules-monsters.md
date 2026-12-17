@@ -57,8 +57,8 @@ flowchart LR
    listas de idiomas y resistencias, rasgos y acciones.
 3. Las reglas son getters: `proficiencyBonus` y `xp` salen del valor de desafío; `hitDie`, del tamaño; `hp`, de la
    cantidad de dados y el modificador de CON.
-4. `toStatBlock(locale)` arma el `MonsterStatBlock`: todo string, todo calculado, con distancias en pies («ft.») en
-   inglés y en metros en español y portugués.
+4. `toStatBlock(locale, { unit })` arma el `MonsterStatBlock`: todo string, todo calculado, con distancias en la
+   unidad pedida; por defecto, pies («ft.») en inglés y metros en español y portugués.
 5. `toJSON()` devuelve el payload compacto, sin claves en `undefined`, estable en ida y vuelta.
 
 ## `creature.ts`: la base común
@@ -184,7 +184,7 @@ de daño contundente. If the target is a Large…».
 | `hitDie` | `SIZES[size].hitDie` (Diminuto d4 … Gargantuesco d20) |
 | `hp` | `{ average, formula }`: `max(1, promedio(hd × dado) + hd × mod(CON))` o `over.hp`; fórmula «10d10 + 30» |
 | `saveDc(save)` | La fijada o la calculada |
-| `resolveAction(a, locale)` | El texto de una acción en el idioma |
+| `resolveAction(a, locale, unit?)` | El texto de una acción en el idioma, con los marcadores de distancia escritos |
 | `typeName(locale)` | El tipo en el idioma, o el texto homebrew |
 
 ### `toStatBlock(locale)`
@@ -213,6 +213,30 @@ Devuelve `MonsterStatBlock`, todo string:
   modificadores, las saving throws, las skills y el BC.
 - Las listas de daño y de condiciones salen en el orden en que vienen, que en la SRD es el alfabético inglés. No se
   reordenan por idioma.
+- **Unidad de distancia:** `toStatBlock(locale, { unit: "m" | "ft" })`. Lo calculado (velocidades, sentidos, alcances)
+  usa `formatDistance`; la prosa (rasgos, acciones, `reach` de texto, idiomas, `speed_text`, notas de sentidos, listas
+  de texto libre y descripción) pasa por `renderDistances`, que escribe los marcadores `⟦18⟧` del payload
+  ([`format.ts`](./rules-data.md#formatts)). En español con pies sale «60 pies»; en inglés con metros, «18 meters» o
+  «18-meter Cone».
+
+### Traducciones: `applyMonsterTexts`
+
+`applyMonsterTexts(payload, texts?)` (`monster-texts.ts`) pone una traducción (`MonsterTexts`) encima del payload,
+campo por campo, y devuelve un payload nuevo sin tocar el original. Lo que falta o no encaja queda en inglés:
+
+- un texto reemplaza solo si el original existe y la traducción es un string no vacío;
+- una lista (`langs`, `gear`, rasgos, acciones…) solo si tiene el mismo largo; `null` en `res`/`imm`/`vuln`/`cond_imm`
+  deja el id, que ya se traduce solo;
+- en rasgos y acciones cambia `name`, y `desc` y `reach` solo donde el original es texto;
+- `sense_notes`, solo de los sentidos que el payload tiene; un tipo equivocado se ignora.
+
+```ts
+const es = Monster.fromPayload(applyMonsterTexts(row.payload, { ...row.texts.es, name: row.names.es }));
+es.toStatBlock("es", { unit: "ft" });
+```
+
+Las traducciones de la SRD están en la columna `texts` de `monsters` ([Base de datos](../database.md)); cómo se
+generan y validan, en la sección «Traducciones de los monstruos» de `apps/api/scripts/srd/README.md`.
 
 ## Por qué así
 
@@ -265,8 +289,8 @@ Devuelve `MonsterStatBlock`, todo string:
   (`creatureStatBlock` en `apps/web/app/[lang]/bestiary/creatures.tsx`). Las criaturas de la web todavía son las de
   muestra, escritas a mano ([Páginas y rutas](../web/pages.md#bestiario-applangbestiary)).
 - La API guarda los 330 monstruos de la SRD 5.2.1 en la tabla `monsters` ([Base de datos](../database.md)), con los
-  payloads validados contra `monster.schema.json` (`build_monster_seed.py` y `tests/test_monsters.py`). No hay rutas
-  que los lean todavía. Los nombres y textos están solo en inglés.
+  payloads validados contra `monster.schema.json` (`build_monster_seed.py` y `tests/test_monsters.py`), y sus nombres
+  y prosa en español y portugués (`names` y `texts`). No hay rutas que los lean todavía.
 - En los tests, `Monster` se ejercita en `rules.test.ts`, `i18n.test.ts` y `srd-monsters.test.ts` (el seed entero,
   y el PDF con `SRD_MONSTERS`), y en el e2e del Bestiario (`apps/web/e2e/bestiary.spec.ts`).
 

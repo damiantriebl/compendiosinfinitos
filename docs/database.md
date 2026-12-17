@@ -135,7 +135,9 @@ Columnas:
   `published_at`, `created_at`, `updated_at`. El payload los referencia como `{"forge": id}` en equipo, armas y
   armadura.
 - `monsters`: las criaturas del Bestiario. `id`, `owner_id`, `names`, `payload` (el `MonsterPayload` de
-  `packages/rules`, validado contra `schemas/monster.schema.json`: decisiones, no números derivados), `cr`
+  `packages/rules`, validado contra `schemas/monster.schema.json`: decisiones, no números derivados), `texts` (`JSONB
+  NOT NULL DEFAULT '{}'`: la prosa traducida por idioma, `{ es: { source, source_hash, …campos } }`, que
+  `applyMonsterTexts` pone encima del payload; lo que falta queda en inglés), `cr`
   (`varchar(5)`, «1/4»), `cr_value` (`float`, 0.25, con índice), `size` (id de `SIZES`), `type` (id de
   `CREATURE_TYPES` o texto homebrew, `varchar(40)`), `alignment` (id de `ALIGNMENTS`), `ac` (`smallint`), `hp` (PG
   promedio), `locale`, `source`, `published_at`, `created_at`, `updated_at`. Las columnas de `cr` a `hp` son copias

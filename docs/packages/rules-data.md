@@ -144,9 +144,11 @@ Formato de números y distancias por idioma. Los datos se guardan **siempre en m
 | --- | --- |
 | `metersToFeet(m)` | `9 → 30`, `10.5 → 35`, `1.5 → 5` (múltiplos de 5) |
 | `formatNumber(n, locale)` | `1800 → "1,800"` (en), `"1.800"` (pt), con `HTML_LANG` como locale de `toLocaleString` |
-| `distanceValue(m, locale)` | Solo el número: `"10,5"` (es, pt) o `"35"` (en) |
-| `distanceUnit(locale, { statBlock })` | `"m"`; en inglés `"ft"`, o `"ft."` en los bloques de estadísticas, como la SRD |
-| `formatDistance(m, locale, { statBlock })` | `"9 m"`, `"30 ft"`, `"30 ft."` |
+| `defaultUnit(locale)` | `"ft"` en inglés, `"m"` en español y portugués (`DistanceUnit`) |
+| `distanceValue(m, locale, unit?)` | Solo el número: `"10,5"` (es, pt) o `"35"` (en); con `unit`, en esa unidad |
+| `distanceUnit(locale, { statBlock, unit })` | `"m"`; en pies `"ft"` (`"ft."` en los bloques de estadísticas, como la SRD), `"pies"`, `"pés"` |
+| `formatDistance(m, locale, { statBlock, unit })` | `"9 m"`, `"30 ft"`, `"30 ft."`, `"30 pies"` |
+| `renderDistances(text, locale, unit?)` | Escribe los marcadores de la prosa: `⟦9\|feet⟧` → «30 feet» / «9 meters»; `⟦18⟧` → «18 m» / «60 pies»; `⟦6+⟧` → «6+ m»; `⟦1500\|mile⟧` → «1 mile» / «1,5 km». Sin marcadores, el texto vuelve igual |
 | `localePreference(locale)` | `[locale, ...el resto en el orden de LOCALES]`: el orden en que `normalize.ts` busca nombres |
 
 ### Por qué así: metros en los datos
