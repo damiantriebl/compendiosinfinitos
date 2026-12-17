@@ -260,6 +260,9 @@ SRD 5.2.1: los 235 de «Monsters A–Z» y los 95 de «Animals».
 - **`monster_names.tsv`:** `id` y `en`. Los ids van del 1 al 330 en el orden del PDF (Aboleth = 1, Lich = 130,
   Tarrasque = 204, Wolf = 330) y **no cambian nunca**: un monstruo nuevo toma el siguiente libre. Si la SRD trae un
   monstruo que el TSV no tiene, o al revés, el script corta. Los nombres traducidos viven en los lotes (abajo).
+- **Ids reservados:** las criaturas propias del sitio (`seeds/monsters-compendios.json`, escrito a mano: la Farolera
+  = 331 y el Cenizo = 332) usan ids que el TSV no puede tomar. `check_reserved_ids` corta el script si algún id de
+  `monster_names.tsv` está en ese archivo; un monstruo nuevo de la SRD toma el siguiente id libre después de esos.
 - **Al final**, `build_monster_seed.py` aplica los lotes de traducción (`merge_texts`): volver a armar el seed desde
   el PDF no borra las traducciones.
 - **Erratas de la SRD** (`ERRATA`): cinco bloques donde lo impreso no cierra con los números del mismo bloque. El seed
