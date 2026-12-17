@@ -15,7 +15,7 @@ from catalog.monsters import cr_value, hit_points, monster_columns
 from catalog.seed import SEEDS_DIR, seed_catalog
 from payloads import validation_errors
 from scripts.srd.build_monster_seed import mark_distances
-from scripts.srd.parse_monsters_en import fix_distances
+from scripts.srd.parse_monsters_en import fix_distances, paragraphs, strip_headings
 
 SEED = json.loads((SEEDS_DIR / "monsters.json").read_text(encoding="utf8"))
 BY_NAME = {row["payload"]["name"]: row for row in SEED}
@@ -87,6 +87,51 @@ def test_mark_distances(text, marked):
 
 def test_parser_restores_lost_hyphens():
     assert fix_distances("a 15foot radius and a 5-footwide Line") == "a 15-foot radius and a 5-foot-wide Line"
+
+
+def test_parser_starts_a_new_entry_after_a_spell_list():
+    lines = [
+        "Spellcasting. The dragon casts one of the following spells (spell save DC 21):",
+        "At Will: Detect Magic",
+        "1/Day Each: Flame Strike, Zone of Truth",
+        "Weakening Breath. Strength Saving Throw: DC 21, each creature in a 60-foot",
+        "Cone. Failure: The target has Disadvantage.",
+    ]
+    assert paragraphs(lines) == [
+        "Spellcasting. The dragon casts one of the following spells (spell save DC 21):",
+        "At Will: Detect Magic",
+        "1/Day Each: Flame Strike, Zone of Truth",
+        "Weakening Breath. Strength Saving Throw: DC 21, each creature in a 60-foot Cone. Failure: The target has Disadvantage.",
+    ]
+    # Una lista de conjuros cortada en dos líneas sigue siendo una.
+    assert paragraphs(["1/Day Each: Creation, Invisibility, Major", "Image, Plane Shift"]) == [
+        "1/Day Each: Creation, Invisibility, Major Image, Plane Shift"
+    ]
+
+
+def test_strip_headings_keeps_the_end_of_a_spell_list():
+    cut = ["Spellcasting. The djinni casts:", "1/Day Each: Creation, Invisibility, Major", "Image, Plane Shift"]
+    assert strip_headings(cut) == cut
+    assert strip_headings(["Spellcasting. The rakshasa casts:", "1/Day Each: Fly, Plane Shift", "Red Dragons"]) == [
+        "Spellcasting. The rakshasa casts:",
+        "1/Day Each: Fly, Plane Shift",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("name", "ending"),
+    [("Djinni", "Major Image, Plane Shift"), ("Druid", "Animal Messenger, Longstrider, Moonbeam")],
+)
+def test_seed_spell_lists_are_whole(name, ending):
+    spellcasting = next(a for a in BY_NAME[name]["payload"]["actions"] if a["name"] == "Spellcasting")
+    assert spellcasting["desc"].endswith(ending)
+
+
+@pytest.mark.parametrize("name", ["Adult Gold Dragon", "Ancient Gold Dragon"])
+def test_seed_keeps_the_action_after_a_spell_list(name):
+    actions = {a["name"]: a for a in BY_NAME[name]["payload"]["actions"]}
+    assert "Weakening Breath" in actions
+    assert "Saving Throw" not in actions["Spellcasting"]["desc"]
 
 
 def prose(payload: dict):
