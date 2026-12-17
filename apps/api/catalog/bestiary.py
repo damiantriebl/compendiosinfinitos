@@ -3,6 +3,7 @@
 - **Listado** (`GET /bestiario`): resúmenes livianos (`MonsterSummary`) de a `PAGE_SIZE`, con el `total` de las que
   cumplen los filtros. Dentro de un filtro repetible, cualquiera de los valores (`?tipo=dragon&tipo=undead`); entre
   filtros, todos. Una página más allá de la última devuelve `items: []` con el `total` real.
+- **Subtipos** (`GET /bestiario/subtipos`): los valores de `subtipo`, con su etiqueta en el idioma pedido.
 - **Lectura** (`GET /bestiario/{id}`): el payload en inglés y solo los textos del idioma pedido; la web arma la ficha
   con `@repo/rules`.
 
@@ -13,10 +14,13 @@ Sin sesión se ve la SRD y lo de «Compendios»; con sesión, también las criat
 """
 
 import json
+import re
+from collections import Counter, defaultdict
 from collections.abc import Iterable
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
+from sqlalchemy import Text, cast
 from sqlmodel import col, func, or_, select
 
 from auth import OptionalUser
@@ -25,7 +29,7 @@ from db import SessionDep
 from payloads import SCHEMAS_DIR
 
 from .lookup import visible_to
-from .models import Monster, MonsterPage, MonsterRead, MonsterSummary, localized
+from .models import Monster, MonsterPage, MonsterRead, MonsterSummary, SubtypeOption, localized
 from .monsters import cr_value
 from .routes import LocaleQuery, SearchQuery, _name_matches, _owner_of
 
@@ -44,8 +48,18 @@ SOURCES = ("srd-5.2", "compendios")
 ORDERS = ("vd", "-vd", "nombre", "-nombre", "ca", "-ca", "pg", "-pg")
 _ORDER_COLUMNS = {"vd": Monster.cr_value, "ca": Monster.ac, "pg": Monster.hp}
 
+# Los filtros del payload con una lista de ids: parámetro → (clave del payload, lista de `BESTIARY_FILTERS`).
+_LIST_FILTERS = {
+    "resistencia": ("res", "damage_types"),
+    "inmunidad": ("imm", "damage_types"),
+    "vulnerabilidad": ("vuln", "damage_types"),
+    "inmune_condicion": ("cond_imm", "conditions"),
+    "salvacion": ("saves", "abilities"),
+}
+
 type Repeated = Annotated[list[str] | None, Query()]
 type Bound = Annotated[int | None, Query(ge=0)]
+type OnlyTrue = Annotated[Literal["true"] | None, Query()]
 type ChallengeRating = Annotated[str | None, Query(max_length=5, description="VD como en el bloque: `1/4`, `10`.")]
 
 
@@ -72,6 +86,18 @@ def bestiary_filters(
     pg_min: Bound = None,
     pg_max: Bound = None,
     fuente: Repeated = None,
+    subtipo: Repeated = None,
+    movimiento: Repeated = None,
+    sentido: Repeated = None,
+    idioma: Repeated = None,
+    resistencia: Repeated = None,
+    inmunidad: Repeated = None,
+    vulnerabilidad: Repeated = None,
+    inmune_condicion: Repeated = None,
+    salvacion: Repeated = None,
+    habilidad: Repeated = None,
+    legendario: OnlyTrue = None,
+    guarida: OnlyTrue = None,
     locale: LocaleQuery = Locale.es,
 ) -> list[Any]:
     """Las condiciones del `WHERE` que piden los parámetros, sin la de visibilidad. Las mismas para la página y para
@@ -99,7 +125,54 @@ def bestiary_filters(
             conditions.append(col(column) <= high)
     if fuente:
         conditions.append(col(Monster.source).in_(_known("fuente", fuente, SOURCES)))
+    payload = col(Monster.payload)
+    if subtipo:
+        # Sin validar: los subtipos salen de los datos (`/bestiario/subtipos`), y uno desconocido da 0.
+        conditions.append(payload["tag"].astext.in_(subtipo))
+    if movimiento:
+        conditions.append(or_(*(_moves(m) for m in _known("movimiento", movimiento, BESTIARY_FILTERS["movements"]))))
+    if sentido:
+        senses = _known("sentido", sentido, BESTIARY_FILTERS["senses"])
+        conditions.append(or_(*(payload["senses"].has_key(sense) for sense in senses)))
+    if idioma:
+        conditions.append(or_(*(_speaks(lang) for lang in _known("idioma", idioma, BESTIARY_FILTERS["languages"]))))
+    picked = {
+        "resistencia": resistencia,
+        "inmunidad": inmunidad,
+        "vulnerabilidad": vulnerabilidad,
+        "inmune_condicion": inmune_condicion,
+        "salvacion": salvacion,
+    }
+    for param, values in picked.items():
+        if values:
+            key, table = _LIST_FILTERS[param]
+            conditions.append(or_(*(payload[key].contains([v]) for v in _known(param, values, BESTIARY_FILTERS[table]))))
+    if habilidad:
+        skills = _known("habilidad", habilidad, BESTIARY_FILTERS["skills"])
+        conditions.append(or_(*(or_(payload["prof"].contains([s]), payload["expertise"].contains([s])) for s in skills)))
+    if legendario:
+        conditions.append(payload.has_key("legendary"))
+    if guarida:
+        conditions.append(payload["lair"].astext == "true")
     return conditions
+
+
+def _moves(movement: str) -> Any:
+    """Tiene esa velocidad; `hover` no es una velocidad sino una marca del vuelo."""
+    payload = col(Monster.payload)
+    return payload["hover"].astext == "true" if movement == "hover" else payload["speed"].has_key(movement)
+
+
+def _speaks(language: str) -> Any:
+    """`langs` nombra el idioma como palabra entera, sin mayúsculas («Understands Common» cuenta como Common).
+
+    `langs` es texto libre en inglés, una lista de entradas («Common, Thieves’ Cant»). Se busca en el JSON de la lista
+    pasado a texto, con el apóstrofo curvo como recto en los dos lados. Quien habla «All» entra en todos los idiomas,
+    salvo en telepatía, que no es un idioma que se aprenda.
+    """
+    langs = func.translate(cast(col(Monster.payload)["langs"], Text), "’", "'")
+    word = langs.op("~*")(rf"\m{re.escape(language.replace('’', "'"))}\M")
+    return word if language == "telepathy" else or_(word, langs.op("~")(r'"All\M'))
 
 
 BestiaryFilters = Annotated[list[Any], Depends(bestiary_filters)]
@@ -158,6 +231,28 @@ def list_monsters(
         .limit(PAGE_SIZE)
     ).all()
     return MonsterPage(items=[MonsterSummary(**_summary_fields(m, locale)) for m in monsters], total=total)
+
+
+@bestiary_router.get("/subtipos", response_model=list[SubtypeOption])
+def list_subtypes(session: SessionDep, user: OptionalUser, locale: LocaleQuery = Locale.es) -> list[SubtypeOption]:
+    """Un subtipo por cada `payload->>'tag'` de las criaturas visibles, con la traducción que más usan los lotes.
+
+    Los lotes no escriben igual todas las traducciones de un mismo subtipo («cromático» y «Cromático»): la etiqueta
+    va con la primera letra en mayúscula y gana la más frecuente. Va antes que `/{monster_id}`, que si no la tomaría.
+    """
+    tag = col(Monster.payload)["tag"].astext
+    label = func.coalesce(col(Monster.texts)[locale.value]["tag"].astext, tag)
+    rows = session.exec(
+        select(tag, label, func.count())
+        .where(visible_to(Monster, _owner_of(user)), tag.is_not(None))
+        .group_by(tag, label)
+    ).all()
+    labels: defaultdict[str, Counter[str]] = defaultdict(Counter)
+    for value, text, count in rows:
+        labels[value][text[:1].upper() + text[1:]] += count
+    # La más frecuente; si empatan, la primera en orden alfabético.
+    options = [SubtypeOption(value=v, label=min(c, key=lambda t: (-c[t], t))) for v, c in labels.items()]
+    return sorted(options, key=lambda o: o.label)
 
 
 @bestiary_router.get("/{monster_id}", response_model=MonsterRead)

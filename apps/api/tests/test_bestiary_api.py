@@ -5,6 +5,7 @@ Cada test carga el seed (las 330 criaturas de la SRD más la Farolera y el Ceniz
 
 import pytest
 
+from catalog.bestiary import BESTIARY_FILTERS
 from catalog.seed import seed_catalog
 
 
@@ -95,3 +96,79 @@ def test_tag_is_translated(client, seeded):
     assert [m["tag"] for m in items] == [None, None, "Metálico", "Metálico"]
     english = client.get("/bestiario", params={"tipo": "dragon", "vd_max": "1", "locale": "en"}).json()["items"]
     assert english[2]["tag"] == "Metallic"
+
+
+# ── Filtros sobre el payload ─────────────────────────────
+
+
+def total(client, **params):
+    return client.get("/bestiario", params=params).json()["total"]
+
+
+def names_en(client, **params):
+    return sorted(m["name"] for m in client.get("/bestiario", params={**params, "locale": "en"}).json()["items"])
+
+
+def test_movement_and_senses(client, seeded):
+    assert total(client, movimiento="hover") == 16
+    assert total(client, movimiento="burrow") == 22  # 21 de la SRD + el Cenizo
+    assert names_en(client, sentido="tremorsense") == [
+        "Ankheg", "Ashwalker", "Bulette", "Earth Elemental", "Purple Worm", "Remorhaz", "Xorn",
+    ]
+
+
+def test_or_within_a_filter_and_across_filters(client, seeded):
+    assert total(client, tipo=["dragon", "undead"], movimiento="fly") == 46
+
+
+def test_languages_count_all_and_understands(client, seeded):
+    assert names_en(client, idioma="Druidic") == ["Couatl", "Deva", "Druid", "Lich", "Planetar", "Solar", "Treant"]
+    assert names_en(client, idioma="Undercommon") == ["Cloaker", "Couatl", "Deva", "Drider", "Lich", "Planetar", "Solar"]
+    assert total(client, idioma="telepathy") == 25
+    assert total(client, idioma="Thieves’ Cant") == 8  # 3 con «Thieves’ Cant» y las 5 de «All»
+
+
+def test_every_filter_language_is_spoken_by_some_creature(client, seeded):
+    # Las 5 que hablan «All» entran en todos los idiomas salvo telepatía: hace falta alguna más.
+    for language in BESTIARY_FILTERS["languages"]:
+        assert total(client, idioma=language) > (0 if language == "telepathy" else 5), language
+
+
+def test_damage_and_conditions(client, seeded):
+    assert names_en(client, vulnerabilidad="fire") == [
+        "Awakened Shrub", "Awakened Tree", "Dust Mephit", "Ice Mephit", "Mummy", "Mummy Lord", "Treant",
+    ]
+    assert names_en(client, inmune_condicion="incapacitated") == ["Swarm of Crawling Claws"]
+    assert "Lamplighter" in names_en(client, resistencia="fire", vd_max="1")
+
+
+def test_saves_skills_legendary_lair_and_subtype(client, seeded):
+    assert total(client, legendario="true") == 30
+    assert total(client, guarida="true") == 27
+    assert total(client, subtipo="Metallic") == 20
+    assert total(client, salvacion="INT") == 11
+    assert total(client, habilidad="STE") == 123  # 122 de la SRD + el Cenizo
+
+
+def test_subtypes_are_translated(client, seeded):
+    options = client.get("/bestiario/subtipos", params={"locale": "es"}).json()
+    assert {"value": "Metallic", "label": "Metálico"} in options
+    # Los lotes traducen «Chromatic» como «cromático» (8) y «Cromático» (12): la etiqueta es una sola, con mayúscula.
+    assert [o for o in options if o["value"] == "Chromatic"] == [{"value": "Chromatic", "label": "Cromático"}]
+    assert [o["label"] for o in options] == sorted(o["label"] for o in options)
+
+
+@pytest.mark.parametrize(
+    "params",
+    [
+        {"idioma": "Klingon"},
+        {"movimiento": "walk"},
+        {"sentido": "smell"},
+        {"resistencia": "fuego"},
+        {"inmune_condicion": "sleepy"},
+        {"salvacion": "LCK"},
+        {"habilidad": "XYZ"},
+    ],
+)
+def test_unknown_payload_values_are_422(client, seeded, params):
+    assert client.get("/bestiario", params=params).status_code == 422

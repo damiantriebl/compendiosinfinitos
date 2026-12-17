@@ -670,6 +670,13 @@ class MonsterRead(MonsterSummary):
     texts: dict[str, Any]
 
 
+class SubtypeOption(SQLModel):
+    # En inglés, el valor que acepta `?subtipo=` («Metallic»).
+    value: str
+    # En el idioma pedido («Metálico»).
+    label: str
+
+
 # ── Lo que entra: una tarjeta, en un solo idioma ────────────
 # Los largos acompañan los recortes de `packages/rules/src/refs.ts` (nombre 80, tiempo y alcance 40, descripción de
 # dote 2000): lo que la hoja muestra de una tarjeta nunca se corta.
