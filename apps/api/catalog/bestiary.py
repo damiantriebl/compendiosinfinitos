@@ -192,8 +192,14 @@ def _order_by(orden: str, locale: Locale) -> list[Any]:
     return [first, *([] if key == "nombre" else [name]), col(Monster.id)]
 
 
+def _capitalized(text: str) -> str:
+    """Con la primera letra en mayúscula: los lotes escriben algunos subtipos en minúscula («cromático»)."""
+    return text[:1].upper() + text[1:]
+
+
 def _tag(monster: Monster, locale: Locale) -> str | None:
-    return (monster.texts.get(locale.value) or {}).get("tag") or monster.payload.get("tag")
+    tag = (monster.texts.get(locale.value) or {}).get("tag") or monster.payload.get("tag")
+    return _capitalized(tag) if tag else None
 
 
 def _summary_fields(monster: Monster, locale: Locale) -> dict[str, Any]:
@@ -249,7 +255,7 @@ def list_subtypes(session: SessionDep, user: OptionalUser, locale: LocaleQuery =
     ).all()
     labels: defaultdict[str, Counter[str]] = defaultdict(Counter)
     for value, text, count in rows:
-        labels[value][text[:1].upper() + text[1:]] += count
+        labels[value][_capitalized(text)] += count
     # La más frecuente; si empatan, la primera en orden alfabético.
     options = [SubtypeOption(value=v, label=min(c, key=lambda t: (-c[t], t))) for v, c in labels.items()]
     return sorted(options, key=lambda o: o.label)

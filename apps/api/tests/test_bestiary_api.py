@@ -98,6 +98,12 @@ def test_tag_is_translated(client, seeded):
     assert english[2]["tag"] == "Metallic"
 
 
+def test_tag_starts_with_a_capital_like_the_subtypes(client, seeded):
+    # Los lotes escriben algunos subtipos en minúscula («cromático»): la fila los muestra como `/bestiario/subtipos`.
+    items = client.get("/bestiario", params={"subtipo": "Chromatic", "locale": "es"}).json()["items"]
+    assert {m["tag"] for m in items} == {"Cromático"}
+
+
 # ── Filtros sobre el payload ─────────────────────────────
 
 
