@@ -487,7 +487,7 @@ describe("Monster", () => {
 
   it("stat block with computed attacks", () => {
     const block = Monster.fromPayload(CENIZO).toStatBlock();
-    expect(block.line).toBe("Grande monstruosidad, neutral");
+    expect(block.line).toBe("Monstruosidad grande, neutral");
     expect(block.hp).toBe("85 (10d10 + 30)");
     expect(block.skills).toBe("Percepción +5, Sigilo +4");
     expect(block.senses).toBe("Sentido sísmico 18 m; Percepción pasiva 15");

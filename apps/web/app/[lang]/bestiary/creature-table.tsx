@@ -1,5 +1,5 @@
 import { href, type Locale } from "@repo/i18n";
-import { CREATURE_TYPES, SIZES } from "@repo/rules";
+import { CREATURE_TYPES, creatureKind, SIZES } from "@repo/rules";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { abilityNames, creaturePath, type MonsterSummary, type Order } from "../../../lib/bestiary";
@@ -16,13 +16,18 @@ function typeName(monster: MonsterSummary, locale: Locale): string {
 
 const sizeName = (size: string, locale: Locale) => SIZES[size as keyof typeof SIZES]?.name[locale] ?? size;
 
-/** La fila como frase para el lector de pantalla: «Dragón azul joven, VD 10, dragón grande, CA 18, PG 152». */
+/**
+ * La fila como frase para el lector de pantalla: «Dragón azul joven, VD 9, dragón grande (cromático), CA 18, PG 152».
+ * Tipo, tamaño y subtipo salen de `creatureKind`, con el orden y la concordancia de la línea del bloque («bestia
+ * diminuta»). El listado no trae el enjambre ni el segundo tamaño, así que la fila no los dice: el Enjambre de
+ * murciélagos es «bestia grande» y no «enjambre grande de bestias diminutas».
+ */
 function rowSummary(monster: MonsterSummary, locale: Locale, t: Labels): string {
   const values: Record<string, string> = {
     name: monster.name,
     cr: monster.cr,
-    type: typeName(monster, locale).toLocaleLowerCase(locale),
-    size: sizeName(monster.size, locale).toLocaleLowerCase(locale),
+    kind: creatureKind({ type: monster.type, size: monster.size, tag: monster.tag ?? undefined }, locale).text
+      .toLocaleLowerCase(locale),
     ac: String(monster.ac),
     hp: String(monster.hp),
   };

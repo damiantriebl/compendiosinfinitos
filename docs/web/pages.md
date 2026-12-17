@@ -305,7 +305,7 @@ Design «Bestiario — Compendios Infinitos».
 | --- | --- |
 | `page.tsx` | El listado: `TomeHero`, el formulario, la cantidad, la tabla y el paginado de a 20. Una `pagina` más allá de la última redirige a la última; con la API caída, `ApiDownNotice` |
 | `bestiary-filters.tsx` | `BestiaryFilterForm`: un formulario GET (`role="search"`). Arriba, nombre, VD desde y hasta, tipo, tamaño y orden; el resto (subtipo, CA, PG, alineamiento, movimiento, sentidos, idiomas, daños, condiciones, salvaciones, pericias, fuente, legendaria, guarida) en «Más filtros», un `<details>` que arranca abierto si alguno está puesto |
-| `creature-table.tsx` | `CreatureTable`: una fila por criatura (VD, nombre, tipo, tamaño, CA, PG) con encabezados «VD n» cuando el orden es por VD. El `<summary>` de cada fila lleva una frase entera como `aria-label` |
+| `creature-table.tsx` | `CreatureTable`: una fila por criatura (VD, nombre, tipo, tamaño, CA, PG) con encabezados «VD n» cuando el orden es por VD. El `<summary>` de cada fila lleva una frase entera como `aria-label` («Murciélago, VD 0, bestia diminuta, CA 12, PG 1»), con tipo, tamaño y subtipo de `creatureKind` (de `@repo/rules`), con el orden y la concordancia de la línea del bloque. El listado no trae el enjambre ni el segundo tamaño, así que la fila no los dice (el Enjambre de murciélagos es «bestia grande») |
 | `creature-row.tsx` | `CreatureRow` (cliente): el `<details>` de una fila. Al abrirse por primera vez pide la ficha a `/api/bestiary/{id}` |
 | `stat-block.tsx` | `StatBlock`: acomoda el bloque ya calculado, en dos columnas de CSS cuando hay ancho. Muestra el equipo y las acciones adicionales si hay, y parte en párrafos (`\n`) los rasgos y acciones largos. `head={false}` saca la cabecera (nombre y línea). De `@repo/rules` importa solo tipos: también corre en el navegador |
 | `[creature]/page.tsx` | La página de una criatura: `/es/bestiario/204-tarasca` |
@@ -350,7 +350,7 @@ idioma de la cabecera, en cambio, arma el link desde la ruta: en `/es/bestiario/
 
 Arriba va `TomeHero` y un link «← Bestiario» al listado. Debajo, una de dos:
 
-- **Hoja sola** (`CreatureSheet`), para las criaturas sin relato: el nombre, la línea («Grande aberración, legal malvado») y
+- **Hoja sola** (`CreatureSheet`), para las criaturas sin relato: el nombre, la línea («Aberración grande, legal malvada») y
   la ficha sin su cabecera, en el mismo papel que la doble página (`Card` rasgada, `.ci-spread__page`), centrada.
 - **Doble página** (`CreatureSpread`), para las que están en `CREATURE_LORE`: a la izquierda, quién es (nombre,
   bajada, hábitat y tesoro, relato, la lámina, la primera tabla de tirada y una cita); a la derecha, cómo se juega

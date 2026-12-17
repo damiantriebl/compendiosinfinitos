@@ -28,7 +28,7 @@ const cenizo = Monster.fromPayload({
   ],
 });
 const block = cenizo.toStatBlock();
-block.line;   // "Grande monstruosidad, neutral"
+block.line;   // "Monstruosidad grande, neutral"
 block.hp;     // "85 (10d10 + 30)"
 block.senses; // "Sentido sísmico 18 m; Percepción pasiva 15"
 block.actions[1].text;
@@ -194,7 +194,7 @@ Devuelve `MonsterStatBlock`, todo string:
 
 | Campo | Ejemplo (inglés salvo que se diga) |
 | --- | --- |
-| `name`, `line` | «Large Aberration, Lawful Evil»; «Medium or Small Humanoid (Wizard), Neutral»; «Large Swarm of Tiny Beasts, Unaligned» («Grande enjambre de bestias de tamaño diminuto, sin alineamiento») |
+| `name`, `line` | «Large Aberration, Lawful Evil»; «Medium or Small Humanoid (Wizard), Neutral»; «Large Swarm of Tiny Beasts, Unaligned». En español y portugués, el tipo primero: «Aberración grande, legal malvada», «Enjambre grande de bestias diminutas, sin alineamiento» |
 | `ac`, `hp`, `initiative` | «17», «150 (20d10 + 40)», «+7 (17)» |
 | `speed` | «10 ft., Swim 40 ft.» («3 m, nadar 12 m»); «10 ft., Fly 90 ft. (hover)»; o `speed_text` tal cual |
 | `abilities` | Puntuación, modificador y saving throw de cada una: `{ score: 18, mod: "+4", save: "+8" }` |
@@ -208,8 +208,15 @@ Devuelve `MonsterStatBlock`, todo string:
 | `traits`, `actions`, `bonus`, `reactions`, `legendary` | `{ name, text }` |
 | `description` | La descripción, si hay |
 
-- En inglés el tipo y el alineamiento van con mayúscula, como en la SRD; en español y portugués, en minúscula. En
-  portugués los tipos de daño que son sustantivos llevan «de» («dano de fogo», pero «dano contundente»).
+- La línea: en inglés, el orden y las mayúsculas de la SRD. En español y portugués el tipo va primero, con
+  mayúscula, y el tamaño, el subtipo y el alineamiento, en minúscula; el tamaño y el alineamiento concuerdan en género
+  con el tipo (`CREATURE_TYPES[t].gender`, `SIZES[s].feminine`, `ALIGNMENTS[a].feminine`): «Aberración grande, legal
+  malvada», «Fada média, neutra». Un enjambre es masculino y sus criaturas concuerdan en plural con su tipo
+  («Enjambre mediano de muertos vivientes diminutos»); un tipo fuera de tabla va en masculino. La parte sin el
+  alineamiento la arma `creatureKind({ type, size, sizeAlt, tag, swarm }, locale)`, que devuelve `{ text, gender }`
+  y que la web usa también en la frase de cada fila del Bestiario.
+- Los tipos de daño van con mayúscula en inglés y en minúscula en español y portugués. En portugués los que son
+  sustantivos llevan «de» («dano de fogo», pero «dano contundente»).
 - Los negativos llevan el signo menos tipográfico (`−4`, no `-4`), como la SRD: en el ataque, la iniciativa, los
   modificadores, las saving throws, las skills y el BC.
 - Las listas de daño y de condiciones salen en el orden en que vienen, que en la SRD es el alfabético inglés. No se

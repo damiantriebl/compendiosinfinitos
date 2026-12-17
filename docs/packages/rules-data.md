@@ -59,8 +59,8 @@ español, los oficiales de la SRD 5.1; en portugués, la terminología de Brasil
 | --- | --- |
 | `ABILITIES`, `ABILITY_INFO` | Las seis abilities por acrónimo (`STR`…`CHA`), con nombre y abreviatura por idioma (`FUE`, `STR`, `FOR`) |
 | `SKILLS`, `SKILL_LIST` | 18 skills por acrónimo de 3 letras (`ATH`, `PER`…), con su ability y su clave de hoja (`athletics`) |
-| `ALIGNMENTS` | 10 alineamientos (`LG`…`CE` y `U`, sin alineamiento) |
-| `SIZES` | 6 tamaños (`T`…`G`) con abreviatura de hoja por idioma y dado de golpe de criatura |
+| `ALIGNMENTS` | 10 alineamientos (`LG`…`CE` y `U`, sin alineamiento), con su forma femenina en español y portugués (`feminine`: «Legal malvada», «Leal e Má») para la línea del bloque de una criatura |
+| `SIZES` | 6 tamaños (`T`…`G`) con forma femenina en español y portugués (`feminine`: «Diminuta», «Miúda»), abreviatura de hoja por idioma y dado de golpe de criatura |
 | `DAMAGE_TYPES`, `WEAPON_PROPERTIES`, `WEAPON_CATEGORIES` | 13 tipos de daño, 10 propiedades de arma y las categorías `simple` y `martial` |
 | `WEAPONS` | 26 armas (subconjunto de la SRD): categoría, dado, tipo de daño y propiedades |
 | `ARMOR`, `ARMOR_TYPES` | 12 armaduras sin el escudo, con tipo (`light`, `medium`, `heavy`) y CA base |
@@ -68,9 +68,10 @@ español, los oficiales de la SRD 5.1; en portugués, la terminología de Brasil
 | `HIT_DICE` | `[6, 8, 10, 12]`: los dados de golpe que acepta una clase homebrew |
 | `SUBCLASSES`, `BACKGROUNDS` | Las 12 subclases de la SRD 5.2 (una por clase) y los 4 trasfondos |
 | `SPECIES`, `GENERIC_SPECIES` | 10 especies con tamaño, velocidad y visión en la oscuridad en metros y rasgos por idioma |
-| `CREATURE_TYPES`, `CHALLENGE_RATINGS` | 14 tipos de criatura y los 34 valores de desafío (de `0` a `30`, con `1/8`, `1/4` y `1/2`) con su proficiency bonus y PX |
+| `CREATURE_TYPES`, `CHALLENGE_RATINGS` | 14 tipos de criatura, con su género en español y portugués (`gender`: «Fada» es femenino y «Feérico», masculino), y los 34 valores de desafío (de `0` a `30`, con `1/8`, `1/4` y `1/2`) con su proficiency bonus y PX |
 | `CONDITIONS` | Las 15 condiciones de la SRD (`blinded`…`unconscious`), con el nombre por idioma; el español es el de la SRD 5.1. Las inmunidades a condiciones de los monstruos las guardan por id ([Monstruos](./rules-monsters.md)) |
 | `sameInAllLocales(text)` | El mismo texto en los tres idiomas, para homebrew y nombres propios |
+| `GrammaticalGender`, `Feminine`, `inGender(entry, gender, locale)` | El género gramatical (`m`, `f`) y la forma femenina de un adjetivo en español y portugués. `inGender` da el `name` del idioma, o la forma femenina si el género es `f` y el idioma no es el inglés |
 
 Cada tabla termina en `as const satisfies Record<string, …>`: TypeScript saca los ids como tipo (`WeaponId`,
 `ClassId`…) y a la vez verifica que cada fila tenga todos los campos.

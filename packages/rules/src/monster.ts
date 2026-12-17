@@ -6,8 +6,8 @@ import {
 } from "./normalize";
 import { readTraits, type TraitPayload } from "./refs";
 import {
-  ABILITIES, ABILITY_INFO, ALIGNMENTS, CHALLENGE_RATINGS, CONDITIONS, CREATURE_TYPES, DAMAGE_TYPES, SIZES,
-  type Ability, type Alignment, type CreatureTypeId, type DamageType, type Size,
+  ABILITIES, ABILITY_INFO, ALIGNMENTS, CHALLENGE_RATINGS, CONDITIONS, CREATURE_TYPES, DAMAGE_TYPES, inGender, SIZES,
+  type Ability, type Alignment, type CreatureTypeId, type DamageType, type GrammaticalGender, type Size,
 } from "./tables";
 
 const t = (es: string, en: string, pt: string): Localized => ({ es, en, pt });
@@ -219,6 +219,7 @@ const TEXT = {
   xp: t("PX", "XP", "XP"),
   proficiencyBonus: t("BC", "PB", "BP"),
   or: t("o", "or", "ou"),
+  swarm: t("Enjambre", "Swarm", "Enxame"),
   hover: t("levitar", "hover", "pairar"),
   inLair: t("en su guarida", "in lair", "no covil"),
   none: t("Ninguno", "None", "Nenhum"),
@@ -243,16 +244,56 @@ const TYPE_PLURALS: Record<CreatureTypeId, Localized> = {
 };
 
 /**
- * "Swarm of Tiny Beasts". En español y portugués el tamaño no concuerda con el plural de cada tipo (bestias
- * diminutas, muertos vivientes diminutos), así que va aparte: "enjambre de bestias de tamaño diminuto".
+ * El tamaño en el idioma pedido; en español y portugués, en minúscula y concordando en género y número («diminutas»).
+ * Un id que no está en `SIZES` (tampoco «constructor», que el objeto hereda) se muestra tal cual.
  */
-const swarmOf = (unit: Size, type: string, locale: Locale) => {
-  const plural = TYPE_PLURALS[type as CreatureTypeId]?.[locale] ?? type;
-  const size = SIZES[unit].name[locale];
-  if (locale === "en") return `Swarm of ${size} ${plural}`;
-  const lower = size.toLocaleLowerCase(locale);
-  return locale === "pt" ? `enxame de ${plural} de tamanho ${lower}` : `enjambre de ${plural} de tamaño ${lower}`;
+const sizeIn = (size: string, g: GrammaticalGender, locale: Locale, plural = false) => {
+  if (!Object.hasOwn(SIZES, size)) return size;
+  const entry = SIZES[size as Size];
+  const name = inGender(entry, g, locale);
+  // En los dos idiomas el plural de todas las formas de tamaño es la forma más «s» («grandes», «miúdas»).
+  return locale === "en" ? name : `${name.toLocaleLowerCase(locale)}${plural ? "s" : ""}`;
 };
+
+/** Lo que `creatureKind` necesita de una criatura: el payload o una fila del listado del Bestiario. */
+export interface CreatureKindInput {
+  /** Id de `CREATURE_TYPES`, o el texto de un tipo fuera de tabla. */
+  type: string;
+  /** Id de `SIZES`; uno desconocido se muestra tal cual. */
+  size: string;
+  /** Segundo tamaño posible: «Medium or Small». */
+  sizeAlt?: string;
+  /** Subtipo, ya traducido. */
+  tag?: string;
+  /** Tamaño de cada criatura, si es un enjambre. */
+  swarm?: string;
+}
+
+/**
+ * Tipo, tamaño y subtipo de una criatura en el orden de cada idioma, y el género con el que concuerda su alineamiento
+ * (en inglés, siempre `m`). En inglés, como en la SRD: «Medium or Small Humanoid (Wizard)», «Large Swarm of Tiny
+ * Beasts». En español y portugués el sustantivo va primero, con mayúscula, y el resto en minúscula y concordando con
+ * él: «Humanoide mediano o pequeño (mago)», «Enjambre grande de bestias diminutas». Un enjambre es masculino y sus
+ * criaturas concuerdan con su propio tipo; un tipo fuera de tabla va en masculino.
+ */
+export function creatureKind({ type, size, sizeAlt, tag, swarm }: CreatureKindInput, locale: Locale): { text: string; gender: GrammaticalGender } {
+  // `Object.hasOwn`: un tipo inventado como «constructor» no tiene que leer el prototipo de la tabla.
+  const known = Object.hasOwn(CREATURE_TYPES, type) ? CREATURE_TYPES[type as CreatureTypeId] : undefined;
+  const typeName = known?.name[locale] ?? type;
+  const plural = known ? TYPE_PLURALS[type as CreatureTypeId][locale] : type;
+  if (locale === "en") {
+    const sizes = `${sizeIn(size, "m", locale)}${sizeAlt ? ` ${TEXT.or.en} ${sizeIn(sizeAlt, "m", locale)}` : ""}`;
+    const noun = swarm ? `${TEXT.swarm.en} of ${sizeIn(swarm, "m", locale)} ${plural}` : typeName;
+    return { text: `${sizes} ${noun}${tag ? ` (${tag})` : ""}`, gender: "m" };
+  }
+  const typeGender: GrammaticalGender = known?.gender[locale] ?? "m";
+  const gender: GrammaticalGender = swarm ? "m" : typeGender;
+  const head = swarm ? TEXT.swarm[locale] : typeName;
+  const sizes = `${sizeIn(size, gender, locale)}${sizeAlt ? ` ${TEXT.or[locale]} ${sizeIn(sizeAlt, gender, locale)}` : ""}`;
+  const members = swarm ? ` de ${plural} ${sizeIn(swarm, typeGender, locale, true)}` : "";
+  const subtype = tag ? ` (${tag.toLocaleLowerCase(locale)})` : "";
+  return { text: `${head.charAt(0).toLocaleUpperCase(locale)}${head.slice(1)} ${sizes}${members}${subtype}`, gender };
+}
 
 /** Con signo y el menos tipográfico de la SRD ("−1", no "-1"), como la fórmula de los PG. */
 const signed = (n: number) => withSign(n).replace("-", "−");
@@ -643,7 +684,7 @@ export class Monster extends Creature {
     });
     const passive = `${TEXT.passivePerception[locale]} ${this.passivePerception}`;
     const senses = special.length ? `${special.join(", ")}; ${passive}` : passive;
-    // En inglés el tipo y el alineamiento van con mayúscula, como en la SRD; en español y portugués, en minúscula.
+    // En inglés el alineamiento y los daños van con mayúscula, como en la SRD; en español y portugués, en minúscula.
     const lower = (text: string) => (locale === "en" ? text : text.toLocaleLowerCase(locale));
     // Daños y condiciones de la tabla, en el idioma pedido ("Fire" → "fuego"); el texto libre queda tal cual.
     const named = <K extends string>(table: Readonly<Record<K, { readonly name: Localized }>>, l: readonly string[]) =>
@@ -651,8 +692,7 @@ export class Monster extends Creature {
         const id = findId(table, x);
         return id ? lower(table[id].name[locale]) : x;
       }));
-    const size = `${SIZES[this.size].name[locale]}${this.sizeAlt ? ` ${TEXT.or[locale]} ${lower(SIZES[this.sizeAlt].name[locale])}` : ""}`;
-    const kind = this.swarm ? swarmOf(this.swarm, this.type, locale) : lower(this.typeName(locale));
+    const kind = creatureKind({ type: this.type, size: this.size, sizeAlt: this.sizeAlt, tag: this.tag, swarm: this.swarm }, locale);
     const { average: hpAverage, formula } = this.hp;
     const asResolved = (t: TraitPayload): ResolvedAction => ({ name: prose(t.name), text: prose(t.desc ?? "") });
     // Con guarida, los PX en la guarida son los del VD siguiente: "XP 5,900, or 7,200 in lair".
@@ -663,7 +703,7 @@ export class Monster extends Creature {
       .filter(Boolean).join("; ") || undefined;
     return {
       name: this.name,
-      line: `${size} ${kind}${this.tag ? ` (${this.tag})` : ""}, ${lower(ALIGNMENTS[this.alignment].name[locale])}`,
+      line: `${kind.text}, ${lower(inGender(ALIGNMENTS[this.alignment], kind.gender, locale))}`,
       ac: `${this.baseAc}${this.acNote ? ` (${this.acNote})` : ""}`,
       hp: `${hpAverage} (${formula})`,
       initiative: `${signed(this.initiative)} (${10 + this.initiative})`,
