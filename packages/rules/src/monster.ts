@@ -263,15 +263,21 @@ const savingThrow = (ability: Ability, locale: Locale) => {
   return { es: `Tirada de salvación de ${name}`, en: `${name} Saving Throw`, pt: `Teste de Resistência de ${name}` }[locale];
 };
 
-/** En portugués los tipos de daño que son sustantivos van con "de": "dano de fogo", pero "dano contundente". */
-const PT_DAMAGE_NOUNS: ReadonlySet<DamageType> = new Set(["acid", "cold", "fire", "force", "poison"]);
+/**
+ * Los tipos de daño que son sustantivos van con "de": "daño de fuego" / "dano de fogo", pero "daño contundente".
+ * En portugués "elétrico" y "trovejante" son adjetivos; en español "relámpago" y "trueno", no.
+ */
+const DAMAGE_NOUNS: Record<"es" | "pt", ReadonlySet<DamageType>> = {
+  es: new Set(["acid", "cold", "fire", "force", "lightning", "thunder", "poison"]),
+  pt: new Set(["acid", "cold", "fire", "force", "poison"]),
+};
 
-/** " de daño fuego", " Fire damage", " de dano de fogo" (con el espacio inicial). */
+/** " de daño de fuego", " Fire damage", " de dano de fogo" (con el espacio inicial). */
 const damagePhrase = (type: DamageType, locale: Locale) => {
   const name = DAMAGE_TYPES[type].name[locale];
   if (locale === "en") return ` ${name} damage`;
-  if (locale === "pt") return ` de dano ${PT_DAMAGE_NOUNS.has(type) ? "de " : ""}${name}`;
-  return ` de daño ${name}`;
+  const de = DAMAGE_NOUNS[locale].has(type) ? "de " : "";
+  return locale === "pt" ? ` de dano ${de}${name}` : ` de daño ${de}${name}`;
 };
 
 export class Monster extends Creature {

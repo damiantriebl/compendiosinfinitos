@@ -133,7 +133,7 @@ describe("i18n: monster stat block", () => {
     expect(b.actions.map((a) => a.text)).toEqual([
       "Ataque cuerpo a cuerpo: +7, alcance 1,5 m. Impacto: 13 (2d8 + 4) de daño contundente.",
       "Ataque a distancia: +4, alcance 24/96 m. Impacto: 4 (1d6 + 1) de daño contundente.",
-      "Tirada de salvación de Destreza: CD 14, cono de 9 m. Fallo: 21 (6d6) de daño fuego. Éxito: mitad de daño.",
+      "Tirada de salvación de Destreza: CD 14, cono de 9 m. Fallo: 21 (6d6) de daño de fuego. Éxito: mitad de daño.",
     ]);
   });
 
