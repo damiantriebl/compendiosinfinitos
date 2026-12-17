@@ -34,7 +34,7 @@ export const SENSES = {
   truesight: t("Visión verdadera", "Truesight", "Visão Verdadeira"),
 } as const satisfies Record<string, Localized>;
 type SpeedKey = keyof typeof SPEEDS;
-type SenseKey = keyof typeof SENSES;
+export type SenseKey = keyof typeof SENSES;
 
 /** Acción que pide una tirada de salvación (alientos, miradas, venenos). */
 export interface SavePayload {

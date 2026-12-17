@@ -6,6 +6,7 @@ export * from "./refs";
 export * from "./creature";
 export * from "./character";
 export * from "./monster";
+export * from "./monster-texts";
 export * from "./schema";
 export * from "./loot";
 export * from "./format";
