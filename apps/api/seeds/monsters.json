@@ -4,6 +4,7 @@
   "names": {
    "en": "Aboleth"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Aboleth",
@@ -126,6 +127,7 @@
   "names": {
    "en": "Air Elemental"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Air Elemental",
@@ -209,6 +211,7 @@
   "names": {
    "en": "Animated Armor"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Animated Armor",
@@ -265,6 +268,7 @@
   "names": {
    "en": "Animated Flying Sword"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Animated Flying Sword",
@@ -323,6 +327,7 @@
   "names": {
    "en": "Animated Rug of Smothering"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Animated Rug of Smothering",
@@ -376,6 +381,7 @@
   "names": {
    "en": "Ankheg"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Ankheg",
@@ -430,6 +436,7 @@
   "names": {
    "en": "Assassin"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Assassin",
@@ -528,6 +535,7 @@
   "names": {
    "en": "Awakened Shrub"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Awakened Shrub",
@@ -570,6 +578,7 @@
   "names": {
    "en": "Awakened Tree"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Awakened Tree",
@@ -615,6 +624,7 @@
   "names": {
    "en": "Axe Beak"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Axe Beak",
@@ -648,6 +658,7 @@
   "names": {
    "en": "Azer Sentinel"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Azer Sentinel",
@@ -711,6 +722,7 @@
   "names": {
    "en": "Balor"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Balor",
@@ -825,6 +837,7 @@
   "names": {
    "en": "Bandit"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Bandit",
@@ -875,6 +888,7 @@
   "names": {
    "en": "Bandit Captain"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Bandit Captain",
@@ -948,6 +962,7 @@
   "names": {
    "en": "Barbed Devil"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Barbed Devil",
@@ -1046,6 +1061,7 @@
   "names": {
    "en": "Basilisk"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Basilisk",
@@ -1094,6 +1110,7 @@
   "names": {
    "en": "Bearded Devil"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Bearded Devil",
@@ -1172,6 +1189,7 @@
   "names": {
    "en": "Behir"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Behir",
@@ -1256,6 +1274,7 @@
   "names": {
    "en": "Berserker"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Berserker",
@@ -1304,6 +1323,7 @@
   "names": {
    "en": "Black Dragon Wyrmling"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Black Dragon Wyrmling",
@@ -1392,6 +1412,7 @@
   "names": {
    "en": "Young Black Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Young Black Dragon",
@@ -1481,6 +1502,7 @@
   "names": {
    "en": "Adult Black Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Adult Black Dragon",
@@ -1597,6 +1619,7 @@
   "names": {
    "en": "Ancient Black Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Ancient Black Dragon",
@@ -1713,6 +1736,7 @@
   "names": {
    "en": "Black Pudding"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Black Pudding",
@@ -1787,6 +1811,7 @@
   "names": {
    "en": "Blink Dog"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Blink Dog",
@@ -1841,6 +1866,7 @@
   "names": {
    "en": "Blue Dragon Wyrmling"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Blue Dragon Wyrmling",
@@ -1923,6 +1949,7 @@
   "names": {
    "en": "Young Blue Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Young Blue Dragon",
@@ -2006,6 +2033,7 @@
   "names": {
    "en": "Adult Blue Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Adult Blue Dragon",
@@ -2118,6 +2146,7 @@
   "names": {
    "en": "Ancient Blue Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Ancient Blue Dragon",
@@ -2230,6 +2259,7 @@
   "names": {
    "en": "Bone Devil"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Bone Devil",
@@ -2326,6 +2356,7 @@
   "names": {
    "en": "Brass Dragon Wyrmling"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Brass Dragon Wyrmling",
@@ -2407,6 +2438,7 @@
   "names": {
    "en": "Young Brass Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Young Brass Dragon",
@@ -2494,6 +2526,7 @@
   "names": {
    "en": "Adult Brass Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Adult Brass Dragon",
@@ -2617,6 +2650,7 @@
   "names": {
    "en": "Ancient Brass Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Ancient Brass Dragon",
@@ -2740,6 +2774,7 @@
   "names": {
    "en": "Bronze Dragon Wyrmling"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Bronze Dragon Wyrmling",
@@ -2831,6 +2866,7 @@
   "names": {
    "en": "Young Bronze Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Young Bronze Dragon",
@@ -2924,6 +2960,7 @@
   "names": {
    "en": "Adult Bronze Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Adult Bronze Dragon",
@@ -3050,6 +3087,7 @@
   "names": {
    "en": "Ancient Bronze Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Ancient Bronze Dragon",
@@ -3176,6 +3214,7 @@
   "names": {
    "en": "Bugbear Stalker"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Bugbear Stalker",
@@ -3259,6 +3298,7 @@
   "names": {
    "en": "Bugbear Warrior"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Bugbear Warrior",
@@ -3323,6 +3363,7 @@
   "names": {
    "en": "Bulette"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Bulette",
@@ -3381,6 +3422,7 @@
   "names": {
    "en": "Centaur Trooper"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Centaur Trooper",
@@ -3448,6 +3490,7 @@
   "names": {
    "en": "Chain Devil"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Chain Devil",
@@ -3538,6 +3581,7 @@
   "names": {
    "en": "Chimera"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Chimera",
@@ -3611,6 +3655,7 @@
   "names": {
    "en": "Chuul"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Chuul",
@@ -3689,6 +3734,7 @@
   "names": {
    "en": "Clay Golem"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Clay Golem",
@@ -3784,6 +3830,7 @@
   "names": {
    "en": "Cloaker"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Cloaker",
@@ -3861,6 +3908,7 @@
   "names": {
    "en": "Cloud Giant"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Cloud Giant",
@@ -3944,6 +3992,7 @@
   "names": {
    "en": "Cockatrice"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Cockatrice",
@@ -3986,6 +4035,7 @@
   "names": {
    "en": "Commoner"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Commoner",
@@ -4033,6 +4083,7 @@
   "names": {
    "en": "Copper Dragon Wyrmling"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Copper Dragon Wyrmling",
@@ -4114,6 +4165,7 @@
   "names": {
    "en": "Young Copper Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Young Copper Dragon",
@@ -4201,6 +4253,7 @@
   "names": {
    "en": "Adult Copper Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Adult Copper Dragon",
@@ -4323,6 +4376,7 @@
   "names": {
    "en": "Ancient Copper Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Ancient Copper Dragon",
@@ -4445,6 +4499,7 @@
   "names": {
    "en": "Couatl"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Couatl",
@@ -4525,6 +4580,7 @@
   "names": {
    "en": "Swarm of Crawling Claws"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Swarm of Crawling Claws",
@@ -4596,6 +4652,7 @@
   "names": {
    "en": "Cultist"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Cultist",
@@ -4644,6 +4701,7 @@
   "names": {
    "en": "Cultist Fanatic"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Cultist Fanatic",
@@ -4711,6 +4769,7 @@
   "names": {
    "en": "Darkmantle"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Darkmantle",
@@ -4759,6 +4818,7 @@
   "names": {
    "en": "Death Dog"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Death Dog",
@@ -4816,6 +4876,7 @@
   "names": {
    "en": "Deva"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Deva",
@@ -4905,6 +4966,7 @@
   "names": {
    "en": "Djinni"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Djinni",
@@ -4985,6 +5047,7 @@
   "names": {
    "en": "Doppelganger"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Doppelganger",
@@ -5057,6 +5120,7 @@
   "names": {
    "en": "Dragon Turtle"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Dragon Turtle",
@@ -5145,6 +5209,7 @@
   "names": {
    "en": "Dretch"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Dretch",
@@ -5205,6 +5270,7 @@
   "names": {
    "en": "Drider"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Drider",
@@ -5287,6 +5353,7 @@
   "names": {
    "en": "Druid"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Druid",
@@ -5358,6 +5425,7 @@
   "names": {
    "en": "Dryad"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Dryad",
@@ -5439,6 +5507,7 @@
   "names": {
    "en": "Earth Elemental"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Earth Elemental",
@@ -5518,6 +5587,7 @@
   "names": {
    "en": "Efreeti"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Efreeti",
@@ -5600,6 +5670,7 @@
   "names": {
    "en": "Erinyes"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Erinyes",
@@ -5702,6 +5773,7 @@
   "names": {
    "en": "Ettercap"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Ettercap",
@@ -5785,6 +5857,7 @@
   "names": {
    "en": "Ettin"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Ettin",
@@ -5854,6 +5927,7 @@
   "names": {
    "en": "Fire Elemental"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Fire Elemental",
@@ -5937,6 +6011,7 @@
   "names": {
    "en": "Fire Giant"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Fire Giant",
@@ -6018,6 +6093,7 @@
   "names": {
    "en": "Flesh Golem"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Flesh Golem",
@@ -6102,6 +6178,7 @@
   "names": {
    "en": "Frost Giant"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Frost Giant",
@@ -6189,6 +6266,7 @@
   "names": {
    "en": "Shrieker Fungus"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Shrieker Fungus",
@@ -6232,6 +6310,7 @@
   "names": {
    "en": "Violet Fungus"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Violet Fungus",
@@ -6280,6 +6359,7 @@
   "names": {
    "en": "Gargoyle"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Gargoyle",
@@ -6348,6 +6428,7 @@
   "names": {
    "en": "Gelatinous Cube"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Gelatinous Cube",
@@ -6409,6 +6490,7 @@
   "names": {
    "en": "Ghast"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Ghast",
@@ -6481,6 +6563,7 @@
   "names": {
    "en": "Ghost"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Ghost",
@@ -6583,6 +6666,7 @@
   "names": {
    "en": "Ghoul"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Ghoul",
@@ -6649,6 +6733,7 @@
   "names": {
    "en": "Gibbering Mouther"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Gibbering Mouther",
@@ -6710,6 +6795,7 @@
   "names": {
    "en": "Glabrezu"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Glabrezu",
@@ -6803,6 +6889,7 @@
   "names": {
    "en": "Gladiator"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Gladiator",
@@ -6885,6 +6972,7 @@
   "names": {
    "en": "Gnoll Warrior"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Gnoll Warrior",
@@ -6941,6 +7029,7 @@
   "names": {
    "en": "Goblin Minion"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Goblin Minion",
@@ -7003,6 +7092,7 @@
   "names": {
    "en": "Goblin Warrior"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Goblin Warrior",
@@ -7071,6 +7161,7 @@
   "names": {
    "en": "Goblin Boss"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Goblin Boss",
@@ -7149,6 +7240,7 @@
   "names": {
    "en": "Gold Dragon Wyrmling"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Gold Dragon Wyrmling",
@@ -7240,6 +7332,7 @@
   "names": {
    "en": "Young Gold Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Young Gold Dragon",
@@ -7334,6 +7427,7 @@
   "names": {
    "en": "Adult Gold Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Adult Gold Dragon",
@@ -7452,6 +7546,7 @@
   "names": {
    "en": "Ancient Gold Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Ancient Gold Dragon",
@@ -7562,6 +7657,7 @@
   "names": {
    "en": "Gorgon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Gorgon",
@@ -7624,6 +7720,7 @@
   "names": {
    "en": "Gray Ooze"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Gray Ooze",
@@ -7693,6 +7790,7 @@
   "names": {
    "en": "Green Dragon Wyrmling"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Green Dragon Wyrmling",
@@ -7784,6 +7882,7 @@
   "names": {
    "en": "Young Green Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Young Green Dragon",
@@ -7877,6 +7976,7 @@
   "names": {
    "en": "Adult Green Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Adult Green Dragon",
@@ -7998,6 +8098,7 @@
   "names": {
    "en": "Ancient Green Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Ancient Green Dragon",
@@ -8119,6 +8220,7 @@
   "names": {
    "en": "Green Hag"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Green Hag",
@@ -8197,6 +8299,7 @@
   "names": {
    "en": "Grick"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Grick",
@@ -8247,6 +8350,7 @@
   "names": {
    "en": "Griffon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Griffon",
@@ -8295,6 +8399,7 @@
   "names": {
    "en": "Grimlock"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Grimlock",
@@ -8348,6 +8453,7 @@
   "names": {
    "en": "Guardian Naga"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Guardian Naga",
@@ -8445,6 +8551,7 @@
   "names": {
    "en": "Guard"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Guard",
@@ -8496,6 +8603,7 @@
   "names": {
    "en": "Guard Captain"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Guard Captain",
@@ -8561,6 +8669,7 @@
   "names": {
    "en": "Half-Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Half-Dragon",
@@ -8641,6 +8750,7 @@
   "names": {
    "en": "Harpy"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Harpy",
@@ -8683,6 +8793,7 @@
   "names": {
    "en": "Hell Hound"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Hell Hound",
@@ -8759,6 +8870,7 @@
   "names": {
    "en": "Hezrou"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Hezrou",
@@ -8849,6 +8961,7 @@
   "names": {
    "en": "Hill Giant"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Hill Giant",
@@ -8910,6 +9023,7 @@
   "names": {
    "en": "Hippogriff"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Hippogriff",
@@ -8960,6 +9074,7 @@
   "names": {
    "en": "Hobgoblin Warrior"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Hobgoblin Warrior",
@@ -9032,6 +9147,7 @@
   "names": {
    "en": "Hobgoblin Captain"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Hobgoblin Captain",
@@ -9113,6 +9229,7 @@
   "names": {
    "en": "Homunculus"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Homunculus",
@@ -9170,6 +9287,7 @@
   "names": {
    "en": "Horned Devil"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Horned Devil",
@@ -9273,6 +9391,7 @@
   "names": {
    "en": "Hydra"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Hydra",
@@ -9346,6 +9465,7 @@
   "names": {
    "en": "Ice Devil"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Ice Devil",
@@ -9451,6 +9571,7 @@
   "names": {
    "en": "Imp"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Imp",
@@ -9532,6 +9653,7 @@
   "names": {
    "en": "Incubus"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Incubus",
@@ -9615,6 +9737,7 @@
   "names": {
    "en": "Invisible Stalker"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Invisible Stalker",
@@ -9710,6 +9833,7 @@
   "names": {
    "en": "Iron Golem"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Iron Golem",
@@ -9810,6 +9934,7 @@
   "names": {
    "en": "Knight"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Knight",
@@ -9892,6 +10017,7 @@
   "names": {
    "en": "Kobold Warrior"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Kobold Warrior",
@@ -9951,6 +10077,7 @@
   "names": {
    "en": "Kraken"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Kraken",
@@ -10074,6 +10201,7 @@
   "names": {
    "en": "Lamia"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Lamia",
@@ -10151,6 +10279,7 @@
   "names": {
    "en": "Lemure"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Lemure",
@@ -10213,6 +10342,7 @@
   "names": {
    "en": "Lich"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Lich",
@@ -10343,6 +10473,7 @@
   "names": {
    "en": "Mage"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Mage",
@@ -10417,6 +10548,7 @@
   "names": {
    "en": "Archmage"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Archmage",
@@ -10509,6 +10641,7 @@
   "names": {
    "en": "Magmin"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Magmin",
@@ -10566,6 +10699,7 @@
   "names": {
    "en": "Manticore"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Manticore",
@@ -10621,6 +10755,7 @@
   "names": {
    "en": "Marilith"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Marilith",
@@ -10732,6 +10867,7 @@
   "names": {
    "en": "Medusa"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Medusa",
@@ -10814,6 +10950,7 @@
   "names": {
    "en": "Dust Mephit"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Dust Mephit",
@@ -10889,6 +11026,7 @@
   "names": {
    "en": "Ice Mephit"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Ice Mephit",
@@ -10973,6 +11111,7 @@
   "names": {
    "en": "Magma Mephit"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Magma Mephit",
@@ -11051,6 +11190,7 @@
   "names": {
    "en": "Steam Mephit"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Steam Mephit",
@@ -11129,6 +11269,7 @@
   "names": {
    "en": "Merfolk Skirmisher"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Merfolk Skirmisher",
@@ -11185,6 +11326,7 @@
   "names": {
    "en": "Merrow"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Merrow",
@@ -11253,6 +11395,7 @@
   "names": {
    "en": "Mimic"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Mimic",
@@ -11328,6 +11471,7 @@
   "names": {
    "en": "Minotaur of Baphomet"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Minotaur of Baphomet",
@@ -11389,6 +11533,7 @@
   "names": {
    "en": "Mummy"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Mummy",
@@ -11467,6 +11612,7 @@
   "names": {
    "en": "Mummy Lord"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Mummy Lord",
@@ -11605,6 +11751,7 @@
   "names": {
    "en": "Nalfeshnee"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Nalfeshnee",
@@ -11705,6 +11852,7 @@
   "names": {
    "en": "Night Hag"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Night Hag",
@@ -11793,6 +11941,7 @@
   "names": {
    "en": "Nightmare"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Nightmare",
@@ -11855,6 +12004,7 @@
   "names": {
    "en": "Noble"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Noble",
@@ -11909,6 +12059,7 @@
   "names": {
    "en": "Ochre Jelly"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Ochre Jelly",
@@ -11978,6 +12129,7 @@
   "names": {
    "en": "Ogre"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Ogre",
@@ -12032,6 +12184,7 @@
   "names": {
    "en": "Oni"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Oni",
@@ -12131,6 +12284,7 @@
   "names": {
    "en": "Otyugh"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Otyugh",
@@ -12195,6 +12349,7 @@
   "names": {
    "en": "Owlbear"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Owlbear",
@@ -12242,6 +12397,7 @@
   "names": {
    "en": "Pegasus"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Pegasus",
@@ -12298,6 +12454,7 @@
   "names": {
    "en": "Phase Spider"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Phase Spider",
@@ -12373,6 +12530,7 @@
   "names": {
    "en": "Pirate"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Pirate",
@@ -12441,6 +12599,7 @@
   "names": {
    "en": "Pirate Captain"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Pirate Captain",
@@ -12524,6 +12683,7 @@
   "names": {
    "en": "Pit Fiend"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Pit Fiend",
@@ -12636,6 +12796,7 @@
   "names": {
    "en": "Planetar"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Planetar",
@@ -12744,6 +12905,7 @@
   "names": {
    "en": "Priest Acolyte"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Priest Acolyte",
@@ -12816,6 +12978,7 @@
   "names": {
    "en": "Priest"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Priest",
@@ -12897,6 +13060,7 @@
   "names": {
    "en": "Pseudodragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Pseudodragon",
@@ -12965,6 +13129,7 @@
   "names": {
    "en": "Purple Worm"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Purple Worm",
@@ -13040,6 +13205,7 @@
   "names": {
    "en": "Quasit"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Quasit",
@@ -13120,6 +13286,7 @@
   "names": {
    "en": "Rakshasa"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Rakshasa",
@@ -13209,6 +13376,7 @@
   "names": {
    "en": "Red Dragon Wyrmling"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Red Dragon Wyrmling",
@@ -13291,6 +13459,7 @@
   "names": {
    "en": "Young Red Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Young Red Dragon",
@@ -13374,6 +13543,7 @@
   "names": {
    "en": "Adult Red Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Adult Red Dragon",
@@ -13486,6 +13656,7 @@
   "names": {
    "en": "Ancient Red Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Ancient Red Dragon",
@@ -13598,6 +13769,7 @@
   "names": {
    "en": "Remorhaz"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Remorhaz",
@@ -13663,6 +13835,7 @@
   "names": {
    "en": "Roc"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Roc",
@@ -13727,6 +13900,7 @@
   "names": {
    "en": "Roper"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Roper",
@@ -13793,6 +13967,7 @@
   "names": {
    "en": "Rust Monster"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Rust Monster",
@@ -13853,6 +14028,7 @@
   "names": {
    "en": "Sahuagin Warrior"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Sahuagin Warrior",
@@ -13928,6 +14104,7 @@
   "names": {
    "en": "Salamander"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Salamander",
@@ -14005,6 +14182,7 @@
   "names": {
    "en": "Satyr"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Satyr",
@@ -14067,6 +14245,7 @@
   "names": {
    "en": "Scout"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Scout",
@@ -14137,6 +14316,7 @@
   "names": {
    "en": "Sea Hag"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Sea Hag",
@@ -14205,6 +14385,7 @@
   "names": {
    "en": "Shadow"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Shadow",
@@ -14291,6 +14472,7 @@
   "names": {
    "en": "Shambling Mound"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Shambling Mound",
@@ -14368,6 +14550,7 @@
   "names": {
    "en": "Shield Guardian"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Shield Guardian",
@@ -14450,6 +14633,7 @@
   "names": {
    "en": "Silver Dragon Wyrmling"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Silver Dragon Wyrmling",
@@ -14534,6 +14718,7 @@
   "names": {
    "en": "Young Silver Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Young Silver Dragon",
@@ -14620,6 +14805,7 @@
   "names": {
    "en": "Adult Silver Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Adult Silver Dragon",
@@ -14741,6 +14927,7 @@
   "names": {
    "en": "Ancient Silver Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Ancient Silver Dragon",
@@ -14862,6 +15049,7 @@
   "names": {
    "en": "Skeleton"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Skeleton",
@@ -14923,6 +15111,7 @@
   "names": {
    "en": "Warhorse Skeleton"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Warhorse Skeleton",
@@ -14971,6 +15160,7 @@
   "names": {
    "en": "Minotaur Skeleton"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Minotaur Skeleton",
@@ -15027,6 +15217,7 @@
   "names": {
    "en": "Solar"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Solar",
@@ -15151,6 +15342,7 @@
   "names": {
    "en": "Specter"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Specter",
@@ -15231,6 +15423,7 @@
   "names": {
    "en": "Sphinx of Wonder"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Sphinx of Wonder",
@@ -15301,6 +15494,7 @@
   "names": {
    "en": "Sphinx of Lore"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Sphinx of Lore",
@@ -15408,6 +15602,7 @@
   "names": {
    "en": "Sphinx of Valor"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Sphinx of Valor",
@@ -15538,6 +15733,7 @@
   "names": {
    "en": "Spirit Naga"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Spirit Naga",
@@ -15616,6 +15812,7 @@
   "names": {
    "en": "Sprite"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Sprite",
@@ -15679,6 +15876,7 @@
   "names": {
    "en": "Spy"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Spy",
@@ -15768,6 +15966,7 @@
   "names": {
    "en": "Stirge"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Stirge",
@@ -15807,6 +16006,7 @@
   "names": {
    "en": "Stone Giant"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Stone Giant",
@@ -15886,6 +16086,7 @@
   "names": {
    "en": "Stone Golem"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Stone Golem",
@@ -15975,6 +16176,7 @@
   "names": {
    "en": "Storm Giant"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Storm Giant",
@@ -16082,6 +16284,7 @@
   "names": {
    "en": "Succubus"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Succubus",
@@ -16175,6 +16378,7 @@
   "names": {
    "en": "Tarrasque"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Tarrasque",
@@ -16307,6 +16511,7 @@
   "names": {
    "en": "Tough"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Tough",
@@ -16366,6 +16571,7 @@
   "names": {
    "en": "Tough Boss"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Tough Boss",
@@ -16435,6 +16641,7 @@
   "names": {
    "en": "Treant"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Treant",
@@ -16504,6 +16711,7 @@
   "names": {
    "en": "Troll"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Troll",
@@ -16571,6 +16779,7 @@
   "names": {
    "en": "Troll Limb"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Troll Limb",
@@ -16618,6 +16827,7 @@
   "names": {
    "en": "Unicorn"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Unicorn",
@@ -16712,6 +16922,7 @@
   "names": {
    "en": "Vampire Familiar"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Vampire Familiar",
@@ -16807,6 +17018,7 @@
   "names": {
    "en": "Vampire Spawn"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Vampire Spawn",
@@ -16904,6 +17116,7 @@
   "names": {
    "en": "Vampire"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Vampire",
@@ -17040,6 +17253,7 @@
   "names": {
    "en": "Vrock"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Vrock",
@@ -17134,6 +17348,7 @@
   "names": {
    "en": "Warrior Infantry"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Warrior Infantry",
@@ -17187,6 +17402,7 @@
   "names": {
    "en": "Warrior Veteran"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Warrior Veteran",
@@ -17257,6 +17473,7 @@
   "names": {
    "en": "Water Elemental"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Water Elemental",
@@ -17338,6 +17555,7 @@
   "names": {
    "en": "Werebear"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Werebear",
@@ -17414,6 +17632,7 @@
   "names": {
    "en": "Wereboar"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Wereboar",
@@ -17490,6 +17709,7 @@
   "names": {
    "en": "Wererat"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Wererat",
@@ -17571,6 +17791,7 @@
   "names": {
    "en": "Weretiger"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Weretiger",
@@ -17654,6 +17875,7 @@
   "names": {
    "en": "Werewolf"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Werewolf",
@@ -17742,6 +17964,7 @@
   "names": {
    "en": "White Dragon Wyrmling"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "White Dragon Wyrmling",
@@ -17830,6 +18053,7 @@
   "names": {
    "en": "Young White Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Young White Dragon",
@@ -17919,6 +18143,7 @@
   "names": {
    "en": "Adult White Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Adult White Dragon",
@@ -18031,6 +18256,7 @@
   "names": {
    "en": "Ancient White Dragon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Ancient White Dragon",
@@ -18143,6 +18369,7 @@
   "names": {
    "en": "Wight"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Wight",
@@ -18243,6 +18470,7 @@
   "names": {
    "en": "Will-o’-Wisp"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Will-o’-Wisp",
@@ -18333,6 +18561,7 @@
   "names": {
    "en": "Winter Wolf"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Winter Wolf",
@@ -18399,6 +18628,7 @@
   "names": {
    "en": "Worg"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Worg",
@@ -18446,6 +18676,7 @@
   "names": {
    "en": "Wraith"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Wraith",
@@ -18528,6 +18759,7 @@
   "names": {
    "en": "Wyvern"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Wyvern",
@@ -18585,6 +18817,7 @@
   "names": {
    "en": "Xorn"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Xorn",
@@ -18668,6 +18901,7 @@
   "names": {
    "en": "Zombie"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Zombie",
@@ -18724,6 +18958,7 @@
   "names": {
    "en": "Ogre Zombie"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Ogre Zombie",
@@ -18780,6 +19015,7 @@
   "names": {
    "en": "Allosaurus"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Allosaurus",
@@ -18826,6 +19062,7 @@
   "names": {
    "en": "Ankylosaurus"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Ankylosaurus",
@@ -18869,6 +19106,7 @@
   "names": {
    "en": "Ape"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Ape",
@@ -18922,6 +19160,7 @@
   "names": {
    "en": "Archelon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Archelon",
@@ -18965,6 +19204,7 @@
   "names": {
    "en": "Baboon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Baboon",
@@ -19005,6 +19245,7 @@
   "names": {
    "en": "Badger"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Badger",
@@ -19047,6 +19288,7 @@
   "names": {
    "en": "Bat"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Bat",
@@ -19083,6 +19325,7 @@
   "names": {
    "en": "Black Bear"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Black Bear",
@@ -19131,6 +19374,7 @@
   "names": {
    "en": "Blood Hawk"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Blood Hawk",
@@ -19179,6 +19423,7 @@
   "names": {
    "en": "Boar"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Boar",
@@ -19219,6 +19464,7 @@
   "names": {
    "en": "Brown Bear"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Brown Bear",
@@ -19269,6 +19515,7 @@
   "names": {
    "en": "Camel"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Camel",
@@ -19308,6 +19555,7 @@
   "names": {
    "en": "Cat"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Cat",
@@ -19357,6 +19605,7 @@
   "names": {
    "en": "Constrictor Snake"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Constrictor Snake",
@@ -19406,6 +19655,7 @@
   "names": {
    "en": "Crab"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Crab",
@@ -19451,6 +19701,7 @@
   "names": {
    "en": "Crocodile"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Crocodile",
@@ -19498,6 +19749,7 @@
   "names": {
    "en": "Deer"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Deer",
@@ -19543,6 +19795,7 @@
   "names": {
    "en": "Dire Wolf"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Dire Wolf",
@@ -19593,6 +19846,7 @@
   "names": {
    "en": "Draft Horse"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Draft Horse",
@@ -19626,6 +19880,7 @@
   "names": {
    "en": "Eagle"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Eagle",
@@ -19665,6 +19920,7 @@
   "names": {
    "en": "Elephant"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Elephant",
@@ -19709,6 +19965,7 @@
   "names": {
    "en": "Elk"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Elk",
@@ -19749,6 +20006,7 @@
   "names": {
    "en": "Flying Snake"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Flying Snake",
@@ -19792,6 +20050,7 @@
   "names": {
    "en": "Frog"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Frog",
@@ -19842,6 +20101,7 @@
   "names": {
    "en": "Giant Ape"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Ape",
@@ -19899,6 +20159,7 @@
   "names": {
    "en": "Giant Badger"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Badger",
@@ -19942,6 +20203,7 @@
   "names": {
    "en": "Giant Bat"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Bat",
@@ -19980,6 +20242,7 @@
   "names": {
    "en": "Giant Boar"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Boar",
@@ -20023,6 +20286,7 @@
   "names": {
    "en": "Giant Centipede"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Centipede",
@@ -20062,6 +20326,7 @@
   "names": {
    "en": "Giant Constrictor Snake"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Constrictor Snake",
@@ -20115,6 +20380,7 @@
   "names": {
    "en": "Giant Crab"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Crab",
@@ -20162,6 +20428,7 @@
   "names": {
    "en": "Giant Crocodile"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Crocodile",
@@ -20220,6 +20487,7 @@
   "names": {
    "en": "Giant Eagle"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Eagle",
@@ -20278,6 +20546,7 @@
   "names": {
    "en": "Giant Elk"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Elk",
@@ -20340,6 +20609,7 @@
   "names": {
    "en": "Giant Fire Beetle"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Fire Beetle",
@@ -20385,6 +20655,7 @@
   "names": {
    "en": "Giant Frog"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Frog",
@@ -20439,6 +20710,7 @@
   "names": {
    "en": "Giant Goat"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Goat",
@@ -20483,6 +20755,7 @@
   "names": {
    "en": "Giant Hyena"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Hyena",
@@ -20528,6 +20801,7 @@
   "names": {
    "en": "Giant Lizard"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Lizard",
@@ -20574,6 +20848,7 @@
   "names": {
    "en": "Giant Octopus"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Octopus",
@@ -20633,6 +20908,7 @@
   "names": {
    "en": "Giant Owl"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Owl",
@@ -20700,6 +20976,7 @@
   "names": {
    "en": "Giant Rat"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Rat",
@@ -20748,6 +21025,7 @@
   "names": {
    "en": "Giant Scorpion"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Scorpion",
@@ -20800,6 +21078,7 @@
   "names": {
    "en": "Giant Seahorse"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Seahorse",
@@ -20847,6 +21126,7 @@
   "names": {
    "en": "Giant Shark"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Shark",
@@ -20899,6 +21179,7 @@
   "names": {
    "en": "Giant Spider"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Spider",
@@ -20969,6 +21250,7 @@
   "names": {
    "en": "Giant Toad"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Toad",
@@ -21027,6 +21309,7 @@
   "names": {
    "en": "Giant Venomous Snake"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Venomous Snake",
@@ -21075,6 +21358,7 @@
   "names": {
    "en": "Giant Vulture"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Vulture",
@@ -21129,6 +21413,7 @@
   "names": {
    "en": "Giant Wasp"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Wasp",
@@ -21176,6 +21461,7 @@
   "names": {
    "en": "Giant Weasel"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Weasel",
@@ -21219,6 +21505,7 @@
   "names": {
    "en": "Giant Wolf Spider"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Giant Wolf Spider",
@@ -21277,6 +21564,7 @@
   "names": {
    "en": "Goat"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Goat",
@@ -21319,6 +21607,7 @@
   "names": {
    "en": "Hawk"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Hawk",
@@ -21358,6 +21647,7 @@
   "names": {
    "en": "Hippopotamus"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Hippopotamus",
@@ -21408,6 +21698,7 @@
   "names": {
    "en": "Hunter Shark"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Hunter Shark",
@@ -21453,6 +21744,7 @@
   "names": {
    "en": "Hyena"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Hyena",
@@ -21498,6 +21790,7 @@
   "names": {
    "en": "Jackal"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Jackal",
@@ -21540,6 +21833,7 @@
   "names": {
    "en": "Killer Whale"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Killer Whale",
@@ -21587,6 +21881,7 @@
   "names": {
    "en": "Lion"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Lion",
@@ -21650,6 +21945,7 @@
   "names": {
    "en": "Lizard"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Lizard",
@@ -21692,6 +21988,7 @@
   "names": {
    "en": "Mammoth"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Mammoth",
@@ -21744,6 +22041,7 @@
   "names": {
    "en": "Mastiff"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Mastiff",
@@ -21790,6 +22088,7 @@
   "names": {
    "en": "Mule"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Mule",
@@ -21832,6 +22131,7 @@
   "names": {
    "en": "Octopus"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Octopus",
@@ -21891,6 +22191,7 @@
   "names": {
    "en": "Owl"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Owl",
@@ -21941,6 +22242,7 @@
   "names": {
    "en": "Panther"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Panther",
@@ -21992,6 +22294,7 @@
   "names": {
    "en": "Piranha"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Piranha",
@@ -22034,6 +22337,7 @@
   "names": {
    "en": "Plesiosaurus"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Plesiosaurus",
@@ -22080,6 +22384,7 @@
   "names": {
    "en": "Polar Bear"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Polar Bear",
@@ -22131,6 +22436,7 @@
   "names": {
    "en": "Pony"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Pony",
@@ -22167,6 +22473,7 @@
   "names": {
    "en": "Pteranodon"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Pteranodon",
@@ -22212,6 +22519,7 @@
   "names": {
    "en": "Rat"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Rat",
@@ -22257,6 +22565,7 @@
   "names": {
    "en": "Raven"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Raven",
@@ -22299,6 +22608,7 @@
   "names": {
    "en": "Reef Shark"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Reef Shark",
@@ -22349,6 +22659,7 @@
   "names": {
    "en": "Rhinoceros"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Rhinoceros",
@@ -22383,6 +22694,7 @@
   "names": {
    "en": "Riding Horse"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Riding Horse",
@@ -22416,6 +22728,7 @@
   "names": {
    "en": "Saber-Toothed Tiger"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Saber-Toothed Tiger",
@@ -22480,6 +22793,7 @@
   "names": {
    "en": "Scorpion"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Scorpion",
@@ -22515,6 +22829,7 @@
   "names": {
    "en": "Seahorse"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Seahorse",
@@ -22562,6 +22877,7 @@
   "names": {
    "en": "Spider"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Spider",
@@ -22611,6 +22927,7 @@
   "names": {
    "en": "Swarm of Bats"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Swarm of Bats",
@@ -22673,6 +22990,7 @@
   "names": {
    "en": "Swarm of Insects"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Swarm of Insects",
@@ -22740,6 +23058,7 @@
   "names": {
    "en": "Swarm of Piranhas"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Swarm of Piranhas",
@@ -22802,6 +23121,7 @@
   "names": {
    "en": "Swarm of Rats"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Swarm of Rats",
@@ -22866,6 +23186,7 @@
   "names": {
    "en": "Swarm of Ravens"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Swarm of Ravens",
@@ -22939,6 +23260,7 @@
   "names": {
    "en": "Swarm of Venomous Snakes"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Swarm of Venomous Snakes",
@@ -22997,6 +23319,7 @@
   "names": {
    "en": "Tiger"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Tiger",
@@ -23047,6 +23370,7 @@
   "names": {
    "en": "Triceratops"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Triceratops",
@@ -23086,6 +23410,7 @@
   "names": {
    "en": "Tyrannosaurus Rex"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Tyrannosaurus Rex",
@@ -23143,6 +23468,7 @@
   "names": {
    "en": "Venomous Snake"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Venomous Snake",
@@ -23187,6 +23513,7 @@
   "names": {
    "en": "Vulture"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Vulture",
@@ -23231,6 +23558,7 @@
   "names": {
    "en": "Warhorse"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Warhorse",
@@ -23268,6 +23596,7 @@
   "names": {
    "en": "Weasel"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Weasel",
@@ -23309,6 +23638,7 @@
   "names": {
    "en": "Wolf"
   },
+  "texts": {},
   "payload": {
    "v": 1,
    "name": "Wolf",

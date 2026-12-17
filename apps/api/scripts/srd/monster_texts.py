@@ -5,27 +5,40 @@ El inglés sale de `seeds/monsters.json`; cada traducción tiene la forma de `Mo
 está en `docs/superpowers/specs/2026-12-16-monster-translations-design.md` («Qué revisa el chequeo»).
 
 `check_texts` es importable para que el script de sincronización valide lo que devuelva un modelo con las mismas reglas.
+
+Desde `apps/api`:
+
+    uv run python scripts/srd/monster_texts.py --dump monsters-01   # el inglés de un lote, para el traductor
+    uv run python scripts/srd/monster_texts.py --check [monsters-01] # valida un lote, o todos los que existen
+    uv run python scripts/srd/monster_texts.py --write               # vuelca names y texts en seeds/monsters.json
 """
 
+import argparse
 import hashlib
 import json
 import re
+import sys
 from collections import Counter
 from collections.abc import Iterator
 from functools import cache
 from pathlib import Path
 from typing import Literal
 
+Locale = Literal["es", "pt"]
+
 HERE = Path(__file__).resolve().parent
 API = HERE.parent.parent
 SEEDS = API / "seeds"
+SEED = SEEDS / "monsters.json"
+# Un archivo por lote: `monster_texts/monsters-01.json`.
+TEXTS_DIR = HERE / "monster_texts"
+LOCALES: tuple[Locale, ...] = ("es", "pt")
 
-Locale = Literal["es", "pt"]
-
-# Los 11 lotes, por rango de ids (inclusive). Fijos: el archivo de un lote no cambia de monstruos.
+# Los 11 lotes, por nombre de archivo y rango de ids (inclusive). Fijos: un lote no cambia de monstruos.
 LOTS: dict[str, tuple[int, int]] = {
-    "01": (1, 29), "02": (30, 51), "03": (52, 72), "04": (73, 96), "05": (97, 127), "06": (128, 148),
-    "07": (149, 175), "08": (176, 195), "09": (196, 214), "10": (215, 256), "11": (257, 330),
+    "monsters-01": (1, 29), "monsters-02": (30, 51), "monsters-03": (52, 72), "monsters-04": (73, 96),
+    "monsters-05": (97, 127), "monsters-06": (128, 148), "monsters-07": (149, 175), "monsters-08": (176, 195),
+    "monsters-09": (196, 214), "monsters-10": (215, 256), "monsters-11": (257, 330),
 }
 
 # Copias de `DAMAGE_TYPES` y `CONDITIONS` de `packages/rules/src/tables.ts`: un id se traduce solo, no va en el lote.
@@ -80,7 +93,7 @@ SPELL_CONTEXT = re.compile(r"spell save DC|At Will|/Day")
 
 
 def lot_of(monster_id: int) -> str:
-    """El lote de un monstruo: `lot_of(30)` → "02"."""
+    """El lote de un monstruo: `lot_of(30)` → "monsters-02"."""
     for lot, (first, last) in LOTS.items():
         if first <= monster_id <= last:
             return lot
@@ -279,3 +292,177 @@ def _check_text(path: str, en: str, tr: str, locale: Locale) -> list[str]:
                 if names.get(locale) and names[locale].casefold() not in folded:
                     errors.append(f"conjuro «{spell}»: va como «{names[locale]}»")
     return errors
+
+
+# ── Lotes ───────────────────────────────────────────────────
+
+# Las claves de cada monstruo en un lote.
+LOT_KEYS = {"_en", "_source_hash", "names", *LOCALES}
+
+
+def _in_lot(rows: list[dict], lot: str) -> list[dict]:
+    first, last = LOTS[lot]
+    return [row for row in rows if first <= row["id"] <= last]
+
+
+class BrokenLot(ValueError):
+    """Un archivo de lote que no es JSON (por ejemplo, a medio escribir)."""
+
+
+def load_lot(lot: str) -> dict[str, dict] | None:
+    """El archivo de un lote, o `None` si todavía no existe. Lanza `BrokenLot` si no es JSON."""
+    path = TEXTS_DIR / f"{lot}.json"
+    if not path.exists():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf8"))
+    except json.JSONDecodeError as e:
+        raise BrokenLot(f"{lot}: JSON inválido ({e})") from e
+
+
+def dump_lot(rows: list[dict], lot: str) -> dict:
+    """El inglés de un lote con la forma del archivo: lo que recibe el traductor."""
+    out = {}
+    for row in _in_lot(rows, lot):
+        name, english = row["payload"]["name"], english_texts(row["payload"])
+        out[str(row["id"])] = {"_en": name, "_source_hash": source_hash(name, english), "en": english}
+    return out
+
+
+def check_lot(rows: list[dict], lot: str, data: dict) -> tuple[list[str], list[str]]:
+    """Errores y avisos de un lote. Un error frena `--write`; un aviso («vieja») no: se carga igual."""
+    errors: list[str] = []
+    warnings: list[str] = []
+    by_id = {str(row["id"]): row for row in _in_lot(rows, lot)}
+    errors += [f"{lot}: falta el {i} ({by_id[i]['payload']['name']})" for i in by_id if i not in data]
+    errors += [f"{lot}: sobra el {i}" for i in data if i not in by_id]
+    taken = _names_in_other_lots(lot)
+    seen: dict[tuple[str, str], str] = {}
+    for i, entry in data.items():
+        row = by_id.get(i)
+        if row is None:
+            continue
+        name = row["payload"]["name"]
+        label = f"{i} {name}"
+        if not isinstance(entry, dict):
+            errors.append(f"{label}: tiene que ser un objeto")
+            continue
+        errors += [f"{label}: falta «{k}»" for k in sorted(LOT_KEYS - set(entry))]
+        errors += [f"{label}: sobra «{k}»" for k in sorted(set(entry) - LOT_KEYS)]
+        if entry.get("_en") != name:
+            errors.append(f"{label}: _en es «{entry.get('_en')}» y el monstruo se llama «{name}»")
+        english = english_texts(row["payload"])
+        if "_source_hash" in entry and entry["_source_hash"] != source_hash(name, english):
+            warnings.append(f"{label}: traducción vieja (el inglés cambió desde que se tradujo)")
+        names = entry.get("names") if isinstance(entry.get("names"), dict) else {}
+        for loc in LOCALES:
+            translated = names.get(loc)
+            errors += [f"{label} [{loc}] {e}" for e in check_name(translated)]
+            if isinstance(translated, str):
+                key = (loc, translated.casefold())
+                other = seen.get(key) or taken.get(key)
+                if other:
+                    errors.append(f"{label} [{loc}] nombre «{translated}» repetido con el {other}")
+                seen[key] = i
+            if loc in entry:
+                errors += [f"{label} [{loc}] {e}" for e in check_texts(english, entry[loc], loc)]
+    return errors, warnings
+
+
+def _names_in_other_lots(lot: str) -> dict[tuple[str, str], str]:
+    """(idioma, nombre en minúscula) → id, de los demás lotes que existen."""
+    taken = {}
+    for other in LOTS:
+        try:
+            data = load_lot(other) if other != lot else None
+        except BrokenLot:
+            # Su propio chequeo lo informa; acá no frena al resto.
+            continue
+        for i, entry in (data or {}).items():
+            for loc, name in (entry.get("names") or {}).items() if isinstance(entry, dict) else ():
+                if isinstance(name, str):
+                    taken[(loc, name.casefold())] = i
+    return taken
+
+
+def merge_texts(rows: list[dict]) -> list[dict]:
+    """Las filas del seed con los nombres y textos de los lotes que existen; sin lote, solo inglés.
+
+    Corta con todos los errores si un lote no pasa el chequeo. Los avisos se imprimen y se carga igual.
+    """
+    errors: list[str] = []
+    lots = {}
+    for lot in LOTS:
+        try:
+            data = load_lot(lot)
+        except BrokenLot as e:
+            errors.append(str(e))
+            continue
+        if data is None:
+            continue
+        lot_errors, warnings = check_lot(rows, lot, data)
+        errors += lot_errors
+        for w in warnings:
+            print(f"aviso: {w}", file=sys.stderr)
+        lots |= data
+    if errors:
+        raise SystemExit("Los lotes de traducción tienen errores; no se escribe nada:\n" + "\n".join(errors))
+    out = []
+    for row in rows:
+        entry = lots.get(str(row["id"]))
+        names = {"en": row["names"]["en"]}
+        texts = {}
+        if entry:
+            names |= {loc: entry["names"][loc] for loc in LOCALES}
+            texts = {loc: {"source": "en", "source_hash": entry["_source_hash"], **entry[loc]} for loc in LOCALES}
+        out.append({"id": row["id"], "names": names, "texts": texts, "payload": row["payload"]})
+    return out
+
+
+def write_seed(rows: list[dict]) -> None:
+    """`seeds/monsters.json` como lo escribe `build_monster_seed.py`: `indent=1` y LF."""
+    SEED.write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf8", newline="\n")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Traducciones de los monstruos de la SRD (lotes de monster_texts/).")
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--dump", metavar="LOTE", choices=LOTS, help="imprime el inglés de un lote para el traductor")
+    group.add_argument("--check", metavar="LOTE", nargs="?", const="", help="valida un lote; sin lote, todos los que existen")
+    group.add_argument("--write", action="store_true", help="valida todos y vuelca names y texts en seeds/monsters.json")
+    args = parser.parse_args()
+    rows = json.loads(SEED.read_text(encoding="utf8"))
+    if args.dump:
+        print(json.dumps(dump_lot(rows, args.dump), ensure_ascii=False, indent=1))
+    elif args.write:
+        rows = merge_texts(rows)
+        write_seed(rows)
+        print(f"{sum(bool(r['texts']) for r in rows)} de {len(rows)} monstruos con traducción → {SEED.relative_to(API)}")
+    else:
+        if args.check and args.check not in LOTS:
+            parser.error(f"lote desconocido «{args.check}»")
+        lots = [args.check] if args.check else [lot for lot in LOTS if (TEXTS_DIR / f"{lot}.json").exists()]
+        failed = False
+        for lot in lots:
+            try:
+                data = load_lot(lot)
+            except BrokenLot as e:
+                print(e)
+                failed = True
+                continue
+            if data is None:
+                print(f"{lot}: no existe todavía")
+                failed = True
+                continue
+            errors, warnings = check_lot(rows, lot, data)
+            for line in warnings:
+                print(f"aviso: {line}")
+            for line in errors:
+                print(line)
+            print(f"{lot}: {len(data)} monstruos, {len(errors)} errores, {len(warnings)} avisos")
+            failed |= bool(errors)
+        sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()

@@ -20,6 +20,9 @@ que imprime la SRD y comprueba que el motor (`packages/rules/src/monster.ts`) vu
 Los ids salen de `monster_names.tsv` y no cambian nunca: un monstruo nuevo toma el siguiente libre. Si la SRD trae un
 monstruo que el TSV no tiene, o al revés, el script corta.
 
+Al final aplica los lotes de traducción (`monster_texts/`, ver `monster_texts.py`): los nombres en español y portugués
+y la prosa traducida (`texts`). Así, volver a armar el seed desde el PDF no borra las traducciones.
+
 La comprobación completa (todo el bloque en inglés, contra lo impreso) es un test de `@repo/rules` que corre solo con
 el JSON crudo: `python scripts/srd/parse_monsters_en.py en.txt monsters_en.json` y
 `SRD_MONSTERS=…/monsters_en.json pnpm --filter @repo/rules exec vitest run src/srd-monsters.test.ts`.
@@ -27,7 +30,6 @@ el JSON crudo: `python scripts/srd/parse_monsters_en.py en.txt monsters_en.json`
 
 import argparse
 import csv
-import json
 import re
 import sys
 from collections import Counter
@@ -38,6 +40,7 @@ API = HERE.parent.parent
 sys.path.insert(0, str(API))
 sys.path.insert(0, str(HERE))
 
+from monster_texts import merge_texts, write_seed  # noqa: E402
 from parse_monsters_en import parse_monsters  # noqa: E402
 from payloads import validation_errors  # noqa: E402
 
@@ -527,8 +530,7 @@ def main() -> None:
             problems.append(f"{raw['name']}: el esquema rechaza el payload: {errors}")
             continue
         row = by_name[raw["name"]]
-        names_by_locale = {k: row[k] for k in ("en", "es", "pt") if row.get(k)}
-        seed.append({"id": int(row["id"]), "names": names_by_locale, "payload": payload})
+        seed.append({"id": int(row["id"]), "names": {"en": row["en"]}, "payload": payload})
         for a in payload["actions"]:
             stats["estructuradas" if "dice" in a or "save" in a else "texto"] += 1
         if args.report:
@@ -537,7 +539,8 @@ def main() -> None:
     if problems:
         raise SystemExit("No se escribe nada:\n" + "\n".join(problems))
     seed.sort(key=lambda s: s["id"])
-    SEED.write_text(json.dumps(seed, ensure_ascii=False, indent=1) + "\n", encoding="utf8", newline="\n")
+    seed = merge_texts(seed)
+    write_seed(seed)
     print(f"{len(seed)} monstruos → {SEED.relative_to(API)} · acciones: {dict(stats)}")
 
 

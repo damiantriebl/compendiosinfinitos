@@ -199,3 +199,135 @@ def test_check_name(name):
 
 def test_check_name_accepts_a_normal_name():
     assert mt.check_name("Dragón rojo adulto") == []
+
+
+# ── Lotes ───────────────────────────────────────────────────
+
+BOG = {
+    "id": 1,
+    "names": {"en": "Bog Lurker"},
+    "payload": {"name": "Bog Lurker", "traits": [{"name": "Amphibious", "desc": "It can breathe air and water."}]},
+}
+MARSH = {
+    "id": 30,
+    "names": {"en": "Marsh Hag"},
+    "payload": {"name": "Marsh Hag", "traits": [{"name": "Mimicry", "desc": "It can mimic voices."}]},
+}
+
+
+def bog_lot(**changes) -> dict:
+    """Un lote `monsters-01` válido con solo el Bog Lurker."""
+    english = mt.english_texts(BOG["payload"])
+    entry = {
+        "_en": "Bog Lurker",
+        "_source_hash": mt.source_hash("Bog Lurker", english),
+        "names": {"es": "Acechador del pantano", "pt": "Espreitador do pântano"},
+        "es": {"traits": [{"name": "Anfibio", "desc": "Puede respirar aire y agua."}]},
+        "pt": {"traits": [{"name": "Anfíbio", "desc": "Pode respirar ar e água."}]},
+    }
+    return {"1": {**entry, **changes}}
+
+
+def test_lots_are_named_like_their_files():
+    assert list(mt.LOTS)[0] == "monsters-01"
+    assert [mt.lot_of(n) for n in (1, 29, 30, 330)] == ["monsters-01", "monsters-01", "monsters-02", "monsters-11"]
+
+
+def test_dump_has_the_lot_ids():
+    dump = mt.dump_lot(SEED, "monsters-01")
+    assert list(dump) == [str(n) for n in range(1, 30)]
+    aboleth = dump["1"]
+    assert aboleth["_en"] == "Aboleth"
+    assert aboleth["_source_hash"] == mt.source_hash("Aboleth", mt.english_texts(ABOLETH["payload"]))
+    assert aboleth["en"] == mt.english_texts(ABOLETH["payload"])
+
+
+def test_a_good_lot_passes():
+    assert mt.check_lot([BOG, MARSH], "monsters-01", bog_lot()) == ([], [])
+
+
+def test_check_lot_reports_missing_and_extra_ids():
+    second = {**BOG, "id": 2}
+    errors, _ = mt.check_lot([BOG, second], "monsters-01", {**bog_lot(), "3": bog_lot()["1"]})
+    text = "\n".join(errors)
+    assert "falta el 2" in text
+    assert "sobra el 3" in text
+
+
+def test_check_lot_checks_names_and_texts():
+    errors, _ = mt.check_lot([BOG], "monsters-01", bog_lot(_en="Bog", names={"es": "Uno; dos", "pt": "Espreitador"}))
+    text = "\n".join(errors)
+    assert "_en" in text
+    assert "«;»" in text
+    errors, _ = mt.check_lot([BOG], "monsters-01", bog_lot(pt={"traits": [{"name": "Anfíbio", "desc": "Pode respirar the ar."}]}))
+    assert any(e.startswith("1 Bog Lurker [pt] traits[0].desc") for e in errors)
+
+
+def test_names_cannot_repeat_within_a_locale(tmp_path, monkeypatch):
+    monkeypatch.setattr(mt, "TEXTS_DIR", tmp_path)
+    marsh_english = mt.english_texts(MARSH["payload"])
+    other = {"30": {
+        "_en": "Marsh Hag", "_source_hash": mt.source_hash("Marsh Hag", marsh_english),
+        "names": {"es": "Acechador del pantano", "pt": "Bruxa do brejo"},
+        "es": {"traits": [{"name": "Mímica", "desc": "Puede imitar voces."}]},
+        "pt": {"traits": [{"name": "Mímica", "desc": "Pode imitar vozes."}]},
+    }}
+    (tmp_path / "monsters-02.json").write_text(json.dumps(other), encoding="utf8")
+    errors, _ = mt.check_lot([BOG, MARSH], "monsters-01", bog_lot())
+    assert any("Acechador del pantano" in e and "30" in e for e in errors)
+
+
+def test_a_half_written_lot_does_not_break_the_others(tmp_path, monkeypatch):
+    # Los traductores escriben en paralelo: el lote de otro puede estar a medio escribir.
+    monkeypatch.setattr(mt, "TEXTS_DIR", tmp_path)
+    (tmp_path / "monsters-02.json").write_text('{"30": {', encoding="utf8")
+    assert mt.check_lot([BOG, MARSH], "monsters-01", bog_lot()) == ([], [])
+    with pytest.raises(SystemExit, match="monsters-02: JSON inválido"):
+        mt.merge_texts([BOG, MARSH])
+
+
+def test_stale_hash_is_a_warning():
+    errors, warnings = mt.check_lot([BOG], "monsters-01", bog_lot(_source_hash="0" * 64))
+    assert errors == []
+    assert any("1 Bog Lurker" in w and "vieja" in w for w in warnings)
+
+
+def test_merge_without_lots_keeps_english(tmp_path, monkeypatch):
+    monkeypatch.setattr(mt, "TEXTS_DIR", tmp_path)
+    rows = mt.merge_texts([BOG, MARSH])
+    assert [row["texts"] for row in rows] == [{}, {}]
+    assert [row["names"] for row in rows] == [{"en": "Bog Lurker"}, {"en": "Marsh Hag"}]
+    assert list(rows[0]) == ["id", "names", "texts", "payload"]
+
+
+def test_merge_with_a_lot(tmp_path, monkeypatch):
+    monkeypatch.setattr(mt, "TEXTS_DIR", tmp_path)
+    (tmp_path / "monsters-01.json").write_text(json.dumps(bog_lot()), encoding="utf8")
+    bog, marsh = mt.merge_texts([BOG, MARSH])
+    assert bog["names"] == {"en": "Bog Lurker", "es": "Acechador del pantano", "pt": "Espreitador do pântano"}
+    assert bog["texts"]["es"] == {
+        "source": "en", "source_hash": bog_lot()["1"]["_source_hash"],
+        "traits": [{"name": "Anfibio", "desc": "Puede respirar aire y agua."}],
+    }
+    assert marsh["texts"] == {}
+
+
+def test_merge_refuses_a_broken_lot(tmp_path, monkeypatch):
+    monkeypatch.setattr(mt, "TEXTS_DIR", tmp_path)
+    (tmp_path / "monsters-01.json").write_text(json.dumps(bog_lot(es={"traits": []})), encoding="utf8")
+    with pytest.raises(SystemExit, match="largo"):
+        mt.merge_texts([BOG, MARSH])
+
+
+def test_every_seed_row_has_texts():
+    assert {tuple(row) for row in SEED} == {("id", "names", "texts", "payload")}
+
+
+# Los lotes versionados: CI ataja uno roto.
+COMMITTED_LOTS = sorted(p.stem for p in mt.TEXTS_DIR.glob("monsters-*.json"))
+
+
+@pytest.mark.parametrize("lot", COMMITTED_LOTS or [pytest.param(None, marks=pytest.mark.skip(reason="todavía no hay lotes"))])
+def test_committed_lots_pass(lot):
+    errors, _ = mt.check_lot(SEED, lot, mt.load_lot(lot))
+    assert errors == []
