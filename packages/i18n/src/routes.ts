@@ -120,3 +120,29 @@ export function parsePath(pathname: string): { locale: Locale; canonical: string
   const localized = `/${rest.join("/")}`;
   return { locale, canonical: canonicalizePath(localized, locale), localized };
 }
+
+/**
+ * Slug ASCII del nombre de una criatura: minúsculas, sin tildes ni ñ («Araña gigante» → `arana-gigante`), sin
+ * apóstrofos («Will-o’-Wisp» → `will-o-wisp`) y con guiones en lugar de todo lo demás.
+ */
+export function creatureSlug(name: string): string {
+  return name
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/** Segmento de la página de una criatura: `204-tarasca`. El id manda; el nombre es para quien lee la URL. */
+export const creatureSegment = (id: number, name: string): string => `${id}-${creatureSlug(name)}`;
+
+/**
+ * Lee un segmento `<id>-<slug>` (o solo `<id>`). Devuelve `undefined` si no empieza con un id de hasta 7 dígitos,
+ * como los segmentos viejos con nombre (`cenizo`), que la página resuelve aparte.
+ */
+export function parseCreatureSegment(segment: string): { id: number; slug: string } | undefined {
+  const match = /^(\d{1,7})(?:-(.*))?$/.exec(segment);
+  return match ? { id: Number(match[1]), slug: match[2] ?? "" } : undefined;
+}
