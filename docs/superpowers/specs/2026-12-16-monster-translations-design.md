@@ -13,6 +13,9 @@ script que sincronice en todos los idiomas, incluyendo los homebrew»**. De ahí
 - Una traducción que falta o quedó vieja no rompe nada: se cae al texto original.
 - Cada traducción guarda de qué texto salió, para que ese script encuentre lo que falta o cambió.
 
+Y pidió, ya con el diseño aprobado, que **la unidad de distancia (metros o pies) se elija con una función** y no quede
+fija en la prosa de cada idioma. Por eso las distancias de los textos van como marcadores (ver «Distancias»).
+
 ## Objetivos
 
 - Nombres y prosa de los 330 monstruos en `es` y `pt`, en archivos versionados por lote, validados por un chequeo
@@ -101,6 +104,31 @@ Migración nueva, solo expand: `monsters.texts` JSONB `NOT NULL DEFAULT '{}'`. L
 - `source` es el idioma del que se tradujo (`en` en la SRD; en un homebrew, el idioma en que se escribió).
   `source_hash` es el sha256 de los textos de origen tal como los vio el traductor.
 
+### Distancias: marcadores y unidad elegible
+
+Las distancias de la prosa (en `desc`, `reach`, `langs`, `speed_text` y `sense_notes`), en los tres idiomas, van como
+un marcador con los metros, la misma unidad que guarda el payload: `⟦18⟧`, `⟦6/18⟧` (un rango). Las escribe una sola
+función, con la unidad que se pida.
+
+- **Formas.** El inglés necesita saber cómo se escribía la distancia para reproducir la SRD letra por letra:
+  - `⟦9|feet⟧` → «30 feet» o «9 meters»;
+  - `⟦36|ft⟧` → «120 ft» o «36 m» (el punto de «ft.» queda en el texto);
+  - `⟦18|foot⟧` → «60-foot» o «18-meter»;
+  - `⟦1500|mile⟧` → «1 mile» o «1.5 km».
+
+  En español y portugués van sin forma (`⟦18⟧` → «18 m» o «60 pies» / «60 pés»), salvo `mile` («1 milla», «1,5 km»).
+- **Pies exactos.** Los pies de un marcador salen de los metros sin redondear a múltiplos de 5 (0,6 m → 2 pies), para
+  reproducir los «2 feet» y «1-foot» de la SRD. Lo calculado por el motor (alcances, velocidades, sentidos) sigue con
+  `metersToFeet`.
+- **Unidad.** `toStatBlock(locale, { unit })`, con `unit` = `"m"` o `"ft"`. Por defecto, la del idioma: pies en inglés,
+  metros en español y portugués. Usa la unidad en lo que calcula y en los marcadores. Dónde la elige el usuario se
+  decide en el proyecto del listado.
+- **El inglés del seed también lleva marcadores.** `build_monster_seed.py` los pone al final. Antes, el parser corrige
+  los errores de `pdftotext`: «5-footwide» → «5-foot-wide» (19 casos) y «30foot» → «30-foot» (3). El test contra el PDF
+  sigue comparando letra por letra, con pies.
+- **Lo que no cambia:** la ficha de personaje y las criaturas de muestra de la web, que no tienen marcadores. Un texto
+  sin marcadores se muestra tal cual.
+
 ### Aplicar las traducciones: `applyMonsterTexts`
 
 Va en `packages/rules` y la usa quien arma el bloque: el test ahora, y la web cuando lea los monstruos de la API (en el
@@ -163,9 +191,9 @@ Si algo de esto falla, no se escribe nada. Por monstruo y por idioma:
 4. **Números:** los mismos dados (`2d6`), CD, bonos `+N`, usos («3/Day» → «3/día»), recargas («Recharge 5–6») y
    puntos de golpe.
 5. **Distancias** (en `desc`, `reach`, `langs`, `sense_notes` y `speed_text`):
-   - cada «N feet» o «N ft.» del inglés aparece en metros (N × 0,3, con coma decimal: 5 ft → 1,5 m), y 1 mile → 1,5 km;
-   - no quedan «feet», «foot», «ft», «pies», «pés», «lb» ni «libras»;
-   - se toleran las erratas de `pdftotext` en el inglés («5-footwide», 19 casos).
+   - los mismos marcadores que el inglés, con los mismos metros;
+   - en español y portugués, sin forma o con `mile`;
+   - ninguna distancia escrita a mano: no quedan «N m», «N km», «feet», «foot», «ft», «pies», «pés», «lb» ni «libras».
 6. **Párrafos:** la misma cantidad de saltos de línea.
 7. **Términos:**
    - los conjuros del inglés que están en `seeds/spells.json`, con su nombre en el idioma;
@@ -181,7 +209,7 @@ Si algo de esto falla, no se escribe nada. Por monstruo y por idioma:
   - **Nombres:** el oficial de la SRD 5.1 en español (`C:/tmp/srd/es.txt`; un helper lista los nombres de sus
     bloques) cuando el monstruo existe ahí. Si no, una traducción propia.
   - **Prosa:** la de la 2024, traducida. No se copia la 5.1, porque los textos cambiaron.
-  - Voseo, `docs/glossary.md` y metros.
+  - Voseo, `docs/glossary.md` y marcadores para las distancias.
 - **Portugués:** traducción propia, con los mismos criterios.
 - **Términos fijos:** una sección «Bloque de estadísticas» en `docs/glossary.md`, escrita antes de traducir. Está
   alineada con lo que el motor ya imprime («Impacto», «Fallo», «Éxito: mitad de daño», «CD», «en su guarida»), con

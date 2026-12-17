@@ -24,7 +24,11 @@ módulo Python (`scripts/srd/monster_texts.py`) los extrae del seed, los valida 
   los ids), `traits`/`actions`/`bonus`/`reactions`/`legendary` (`name`, `desc` y, en las acciones, `reach` si es texto).
 - Topes de largo de `fromPayload` (`packages/rules/src/monster.ts`): nombre del monstruo 80, nombre de rasgo 80, de
   acción 60, `tag` 40, `reach` y `speed_text` 200, nota de sentido 80, `desc` 2000.
-- Distancias: N pies → N × 0,3 m con coma decimal (5 ft → 1,5 m; 60 ft → 18 m); 1 mile → 1,5 km.
+- Distancias en la prosa: marcadores con metros, `⟦18⟧`, `⟦6/18⟧`; en inglés con forma (`feet`, `ft`, `foot`,
+  `mile`), en es/pt sin forma o `mile`. Regex: `⟦(\d+(?:\.\d+)?(?:/\d+(?:\.\d+)?)?)(?:\|(feet|ft|foot|mile))?⟧`.
+  Metros de un marcador = pies × 0,3 redondeado a 2 decimales; de vuelta, pies = `Math.round(m * 10 / 3)` (exacto).
+- **Orden de ejecución:** Task 1, Task 9, Task 10, Task 2, Task 4, Task 3, Task 5, Task 6, Task 7, Task 8 (las 9 y 10
+  se agregaron después de aprobar el plan; ver los `Ruling:` del ledger).
 - Lotes fijos: `monsters-01` 1–29, `-02` 30–51, `-03` 52–72, `-04` 73–96, `-05` 97–127, `-06` 128–148, `-07` 149–175,
   `-08` 176–195, `-09` 196–214, `-10` 215–256, `-11` 257–330.
 - Términos: la tabla del spec, copiada al glosario (Task 5), manda en los 11 lotes.
@@ -123,9 +127,10 @@ módulo Python (`scripts/srd/monster_texts.py`) los extrae del seed, los valida 
     - `test_dice_must_match`: «2d6» → «2d8».
     - `test_dc_must_match`: «DC 14» → «CD 15».
     - `test_bonus_and_uses_must_match`: «+9» y «3/Day».
-    - `test_feet_must_become_meters`: «60-foot Cone» → «cono de 60 m» falla; «cono de 18 m» pasa; «cono de 18 pies»
-      falla.
-    - `test_decimal_comma_is_one_number`: «5 feet» → «1,5 m» pasa; «1,000 feet» → «300 m» pasa.
+    - `test_distances_use_the_same_markers`: inglés «a ⟦18|foot⟧ Cone» → «un cono de ⟦18⟧» pasa; «⟦17⟧» falla; «un
+      cono de 18 m» (a mano) falla; «⟦18|foot⟧» en español falla (forma solo del inglés).
+    - `test_marker_numbers_are_not_counted`: los números de adentro de los marcadores no entran en la comparación de
+      números («⟦4.5⟧» no es un 4 ni un 5 sueltos).
     - `test_paragraphs_must_match`: un `\n` de menos.
     - `test_leading_comma_is_kept`.
     - `test_list_lengths_must_match`.
@@ -140,12 +145,11 @@ módulo Python (`scripts/srd/monster_texts.py`) los extrae del seed, los valida 
   - `test_check_name`: vacío, con `;` o con salto de línea → error.
 - [ ] **Step 2:** `cd apps/api; uv run pytest tests/test_monster_texts.py -q` → FAIL (ImportError).
 - [ ] **Step 3: Implementar.**
-  - **Números:** quitar primero los dados (`\d+d\d+`) y compararlos aparte. Las distancias del inglés (`(\d[\d,]*)(-|
-    )?(feet|foot|ft\.?)`, más los 19 «N-footwide» de `pdftotext`) se pasan a metros con `meters()`, que redondea a
-    medio metro como `build_monster_seed.py`. 1 mile → 1,5 km.
-  - Después se compara el multiconjunto de números del inglés (con las distancias ya en metros) con el de la
-    traducción. En inglés, la coma es de miles. En es/pt, «N,M» con un dígito después de la coma es decimal, y el punto
-    es de miles.
+  - **Marcadores:** el multiconjunto de valores (`18`, `6/18`) del inglés tiene que ser igual al de la traducción; las
+    formas en es/pt, vacías o `mile`. Una distancia a mano (`\d+(?:[.,]\d+)?\s?(?:m|km)\b`) es error.
+  - **Números:** quitar primero los marcadores y los dados (`\d+d\d+`; los dados se comparan aparte). Después se
+    compara el multiconjunto de números que quedan. En inglés la coma es de miles; en es/pt el punto es de miles y la
+    coma, decimal.
   - **Palabras prohibidas**, con límite de palabra y respetando mayúsculas: `the`, `and`, `creature`, `creatures`,
     `damage`, `target`, `its`, `with`, `that`, `feet`, `foot`, `ft`, `Saving Throw`, `Attack Roll`, `Hit Points`.
     Además «pies», «pés», «lb» y «libras».
@@ -276,7 +280,7 @@ guarda (el inglés ya está en el seed).
 - Respetar la coma inicial.
 - Los `\n` iguales.
 - `reach` de texto traducido.
-- Metros con coma decimal.
+- Las distancias, con el marcador del inglés sin la forma (`⟦9|feet⟧` → `⟦9⟧`; `⟦1500|mile⟧` queda igual).
 - Voseo.
 - No inventa ni saca reglas.
 
@@ -302,7 +306,10 @@ guarda (el inglés ya está en el seed).
   MonsterTexts>>`.
   - `translated blocks read without warnings`: para `es` y `pt`, cada fila con
     `applyMonsterTexts(payload, { ...texts[loc], name: names[loc] })` → `warnings` vacío, y el bloque se arma.
-  - `translated blocks have no feet`: en esos bloques, ningún string tiene `/\b(feet|foot|ft)\b/`.
+  - `translated blocks have no feet`: en esos bloques (unidad por defecto), ningún string tiene `/\b(feet|foot|ft)\b/`
+    ni `⟦`.
+  - `the unit can be switched`: el Aboleth en `es` con `{ unit: "ft" }` tiene «pies» y no «m»; en `en` con
+    `{ unit: "m" }`, «36 m» en los idiomas.
   - `a monster without texts stays in English`: una fila con `texts: {}` → `name` igual al inglés.
 - [ ] **Step 2:**
   - `uv run python scripts/srd/monster_texts.py --write`, que valida todo y reescribe el seed;
@@ -330,3 +337,69 @@ guarda (el inglés ya está en el seed).
 - [ ] **Step 3:** commit de docs.
   - Push de `feat/monster-translations` y PR con el template.
   - Avisar en el PR que al mergear `migrate-production.yml` aplica la columna y el seed en `main`.
+
+### Task 9: Unidad de distancia en el motor (va después de la Task 1)
+
+**Files:**
+- Modify: `packages/rules/src/format.ts`
+- Modify: `packages/rules/src/monster.ts` (`toStatBlock`, `resolveAction`)
+- Test: `packages/rules/src/distance.test.ts` (nuevo); `i18n.test.ts` y `rules.test.ts` siguen pasando sin cambios
+
+**Interfaces:**
+- Produces (en `format.ts`):
+  - `export type DistanceUnit = "m" | "ft"`; `export const defaultUnit = (locale: Locale): DistanceUnit` («ft» en
+    inglés, «m» en es/pt).
+  - `distanceValue`, `distanceUnit` y `formatDistance` suman `unit?: DistanceUnit` (el último parámetro u opción),
+    sin cambiar lo que devuelven sin él.
+  - `export function renderDistances(text: string, locale: Locale, unit?: DistanceUnit): string`: reemplaza cada
+    marcador. Un texto sin marcadores vuelve igual.
+- Produces (en `monster.ts`): `toStatBlock(locale?: Locale, options?: { unit?: DistanceUnit })` y
+  `resolveAction(a, locale, unit?)`. Todo string de prosa del bloque pasa por `renderDistances`: rasgos, acciones,
+  `reach` de texto, idiomas, `speed_text`, notas de sentidos, listas de texto libre y descripción.
+
+- [ ] **Step 1: Tests que fallan** (`distance.test.ts`):
+  - `renderDistances` en `en` con pies: «⟦9|feet⟧» → «30 feet»; «⟦0.6|feet⟧» → «2 feet»; «⟦18|foot⟧ Cone» →
+    «60-foot Cone»; «⟦36|ft⟧.» → «120 ft.»; «⟦6/18|ft⟧.» → «20/60 ft.»; «⟦1500|mile⟧» → «1 mile».
+  - En `en` con metros: «⟦9|feet⟧» → «9 meters»; «⟦18|foot⟧» → «18-meter»; «⟦4.5|ft⟧» → «4.5 m»; «⟦1500|mile⟧» →
+    «1.5 km».
+  - En `es`: «⟦4.5⟧» → «4,5 m»; con pies, «15 pies»; «⟦0.3⟧» con pies → «1 pie». En `pt` con pies, «15 pés».
+  - Un texto sin marcadores vuelve igual; un marcador mal formado (`⟦x⟧`) queda tal cual.
+  - `toStatBlock("en", { unit: "m" })` del monstruo de `rules.test.ts`: velocidad y sentidos en metros, ataque «reach
+    1.5 m»; `toStatBlock("es", { unit: "ft" })`: «pies».
+- [ ] **Step 2:** `pnpm --filter @repo/rules exec vitest run src/distance.test.ts` → FAIL.
+- [ ] **Step 3:** implementar. La unidad de los bloques en pies sigue siendo «ft.» en inglés.
+- [ ] **Step 4:** `pnpm --filter @repo/rules exec vitest run` → PASS (incluidos `i18n.test.ts` y `rules.test.ts`
+  sin cambios), y `check-types` y `lint`.
+- [ ] **Step 5:** commit `feat(rules): unidad de distancia elegible y marcadores en la prosa de los monstruos`.
+
+### Task 10: Marcadores en el inglés del seed (va después de la Task 9)
+
+**Files:**
+- Modify: `apps/api/scripts/srd/parse_monsters_en.py` (corregir «N-footwide» → «N-foot-wide» y «Nfoot» → «N-foot»)
+- Modify: `apps/api/scripts/srd/build_monster_seed.py` (`mark_distances(text: str) -> str`, aplicada a los campos de
+  prosa del payload al final de `build()`)
+- Modify: `apps/api/seeds/monsters.json` (regenerado)
+- Test: `apps/api/tests/test_monsters.py`; `packages/rules/src/srd-monsters.test.ts` (gated con `SRD_MONSTERS`)
+
+**Interfaces:**
+- Produces:
+  - `mark_distances(text)`, que pasa «30 feet» → «⟦9|feet⟧», «60-foot» → «⟦18|foot⟧», «120 ft» → «⟦36|ft⟧» (el
+    punto queda afuera), «20/60 ft» → «⟦6/18|ft⟧» y «1 mile» → «⟦1500|mile⟧»;
+  - el seed con marcadores en la prosa inglesa. `english_texts` (Task 2) los ve tal cual.
+
+- [ ] **Step 1: Tests que fallan:**
+  - `test_mark_distances`: un caso por forma, con los de arriba, y un texto sin distancias que vuelve igual.
+  - `test_seed_prose_has_no_raw_distances`: ningún campo de prosa del seed tiene `\b(feet|foot|ft|miles?)\b` fuera de
+    un marcador.
+- [ ] **Step 2:** `uv run pytest tests/test_monsters.py -q` → FAIL.
+- [ ] **Step 3:**
+  - Implementar `mark_distances` y aplicarla.
+  - Corregir el parser.
+  - Regenerar el crudo: `python -X utf8 scripts/srd/parse_monsters_en.py C:/tmp/srd/en.txt C:/tmp/srd/monsters_en.json`.
+  - Regenerar el seed: `uv run python -X utf8 scripts/srd/build_monster_seed.py`. Tienen que seguir saliendo 503
+    acciones estructuradas y 304 de texto.
+- [ ] **Step 4:**
+  - `uv run pytest tests/test_monsters.py -q` → PASS.
+  - `SRD_MONSTERS=C:/tmp/srd/monsters_en.json pnpm --filter @repo/rules exec vitest run src/srd-monsters.test.ts` →
+    PASS: el bloque inglés con pies sigue igual al PDF, letra por letra.
+- [ ] **Step 5:** commit `feat: marcadores de distancia en el inglés de los monstruos`.
