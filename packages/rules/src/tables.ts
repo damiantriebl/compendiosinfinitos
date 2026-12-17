@@ -379,14 +379,50 @@ export const CONDITIONS = {
 } as const satisfies Record<string, { name: Localized }>;
 export type Condition = keyof typeof CONDITIONS;
 
+/** Valor de desafío, bonificador de competencia y PX, de menor a mayor. */
+const CHALLENGE_RATING_TABLE = [
+  ["0", 2, 10], ["1/8", 2, 25], ["1/4", 2, 50], ["1/2", 2, 100], ["1", 2, 200], ["2", 2, 450], ["3", 2, 700],
+  ["4", 2, 1100], ["5", 3, 1800], ["6", 3, 2300], ["7", 3, 2900], ["8", 3, 3900], ["9", 4, 5000], ["10", 4, 5900],
+  ["11", 4, 7200], ["12", 4, 8400], ["13", 5, 10000], ["14", 5, 11500], ["15", 5, 13000], ["16", 5, 15000],
+  ["17", 6, 18000], ["18", 6, 20000], ["19", 6, 22000], ["20", 6, 25000], ["21", 7, 33000], ["22", 7, 41000],
+  ["23", 7, 50000], ["24", 7, 62000], ["25", 8, 75000], ["26", 8, 90000], ["27", 8, 105000], ["28", 8, 120000],
+  ["29", 9, 135000], ["30", 9, 155000],
+] as const;
+
 /** Valor de desafío → bonificador de competencia y PX. */
 export const CHALLENGE_RATINGS: Record<string, { proficiencyBonus: number; xp: number }> = Object.fromEntries(
-  ([
-    ["0", 2, 10], ["1/8", 2, 25], ["1/4", 2, 50], ["1/2", 2, 100], ["1", 2, 200], ["2", 2, 450], ["3", 2, 700],
-    ["4", 2, 1100], ["5", 3, 1800], ["6", 3, 2300], ["7", 3, 2900], ["8", 3, 3900], ["9", 4, 5000], ["10", 4, 5900],
-    ["11", 4, 7200], ["12", 4, 8400], ["13", 5, 10000], ["14", 5, 11500], ["15", 5, 13000], ["16", 5, 15000],
-    ["17", 6, 18000], ["18", 6, 20000], ["19", 6, 22000], ["20", 6, 25000], ["21", 7, 33000], ["22", 7, 41000],
-    ["23", 7, 50000], ["24", 7, 62000], ["25", 8, 75000], ["26", 8, 90000], ["27", 8, 105000], ["28", 8, 120000],
-    ["29", 9, 135000], ["30", 9, 155000],
-  ] as const).map(([cr, proficiencyBonus, xp]) => [cr, { proficiencyBonus, xp }]),
+  CHALLENGE_RATING_TABLE.map(([cr, proficiencyBonus, xp]) => [cr, { proficiencyBonus, xp }]),
 );
+/**
+ * Los valores de desafío de menor a mayor. `Object.keys(CHALLENGE_RATINGS)` no sirve para eso: JavaScript ordena
+ * primero las claves que parecen enteros («0», «1»… «30») y deja «1/8», «1/4» y «1/2» al final.
+ */
+export const CHALLENGE_RATING_LIST: readonly string[] = CHALLENGE_RATING_TABLE.map(([cr]) => cr);
+
+/**
+ * Idiomas que hablan las criaturas de la SRD, más la telepatía. La clave es el nombre en inglés tal como figura en
+ * `langs` del payload (con el apóstrofo curvo de «Thieves’ Cant»): es lo que busca el filtro de idioma del Bestiario.
+ * Los nombres en español y portugués son los de los lotes traducidos y del glosario.
+ */
+export const LANGUAGES = {
+  Common: { name: t("Común", "Common", "Comum") },
+  Draconic: { name: t("Dracónico", "Draconic", "Dracônico") },
+  Primordial: { name: t("Primordial", "Primordial", "Primordial") },
+  Abyssal: { name: t("Abisal", "Abyssal", "Abissal") },
+  Infernal: { name: t("Infernal", "Infernal", "Infernal") },
+  Giant: { name: t("Gigante", "Giant", "Gigante") },
+  Elvish: { name: t("Élfico", "Elvish", "Élfico") },
+  Sylvan: { name: t("Silvano", "Sylvan", "Silvestre") },
+  Celestial: { name: t("Celestial", "Celestial", "Celestial") },
+  Goblin: { name: t("Goblin", "Goblin", "Goblin") },
+  Aquan: { name: t("Acuano", "Aquan", "Aquano") },
+  Ignan: { name: t("Ígneo", "Ignan", "Ignano") },
+  Auran: { name: t("Aurano", "Auran", "Aurano") },
+  Terran: { name: t("Terrano", "Terran", "Terrano") },
+  "Deep Speech": { name: t("Habla de las profundidades", "Deep Speech", "Dialeto Obscuro") },
+  "Thieves’ Cant": { name: t("Jerga de ladrones", "Thieves’ Cant", "Gíria dos Ladrões") },
+  Druidic: { name: t("Druídico", "Druidic", "Druídico") },
+  Undercommon: { name: t("Infracomún", "Undercommon", "Subcomum") },
+  telepathy: { name: t("Telepatía", "Telepathy", "Telepatia") },
+} as const satisfies Record<string, { name: Localized }>;
+export type LanguageId = keyof typeof LANGUAGES;

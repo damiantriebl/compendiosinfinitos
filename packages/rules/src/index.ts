@@ -9,6 +9,7 @@ export * from "./monster";
 export * from "./monster-texts";
 export * from "./schema";
 export * from "./loot";
+export * from "./bestiary-filters";
 export * from "./format";
 export * from "./sheet-options";
 export * from "./sheet-scores";
