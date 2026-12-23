@@ -52,7 +52,21 @@
       "Bash(git diff *--ext-diff*)",
       "PowerShell(git diff *--ext-diff*)",
       "Bash(git log *--ext-diff*)",
-      "PowerShell(git log *--ext-diff*)"
+      "PowerShell(git log *--ext-diff*)",
+      "Bash(uv run pytest *--basetemp*)",
+      "PowerShell(uv run pytest *--basetemp*)",
+      "Bash(pnpm *--basetemp*)",
+      "PowerShell(pnpm *--basetemp*)",
+      "Bash(uv run pytest *--junit*xml*)",
+      "PowerShell(uv run pytest *--junit*xml*)",
+      "Bash(pnpm *--junit*xml*)",
+      "PowerShell(pnpm *--junit*xml*)",
+      "Bash(pnpm *--outputFile*)",
+      "PowerShell(pnpm *--outputFile*)",
+      "Bash(pnpm *--output-file*)",
+      "PowerShell(pnpm *--output-file*)",
+      "Bash(pnpm lint *-o *)",
+      "PowerShell(pnpm lint *-o *)"
     ],
     "ask": [
       "Bash(pnpm --filter @repo/api db:seed *)",
